@@ -71,6 +71,17 @@ describe('region atlas', () => {
     expect(codes).toContain('lonlat_range');
   });
 
+  it('answers the same without the outlines, which it lets go', () => {
+    const plain = createRegionResolver(atlas, { metersPerUnit, outlines: false });
+    expect(plain.atlas.regions.every((region) => region.polygons === undefined)).toBe(true);
+    expect(atlas.regions.some((region) => region.polygons !== undefined)).toBe(true);
+    for (let lat = -52; lat <= 68; lat += 7.3)
+      for (let lon = -170; lon <= 175; lon += 5.7)
+        expect(plain.resolve(...world(lon, lat))?.id).toBe(
+          resolver.resolve(...world(lon, lat))?.id,
+        );
+  });
+
   it('resolves regions by bbox, polygon, and priority in projected meters', () => {
     expect(resolver.resolve(...world(-122.3, 47.6))?.id).toBe('us.pnw');
     expect(resolver.resolve(...world(-105.9, 35.7))?.id).toBe('us.southwest');

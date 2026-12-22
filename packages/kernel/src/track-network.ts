@@ -48,6 +48,13 @@ interface Branch {
   dx: number;
   dz: number;
 }
+/** Segments `from` to `to` of a line, which all pass through one cell, and the cell's next. */
+interface Run {
+  line: Line;
+  from: number;
+  to: number;
+  next: Run | undefined;
+}
 interface Projection {
   line: Line;
   s: number;
@@ -76,6 +83,11 @@ const ALIGN = m.cos((42 * m.PI) / 180);
 const SAME_TRACK = 0.8;
 const PROBE = 25;
 
+/** One number for a cell, unique within 2^25 cells of the origin either way. */
+function cellKey(cx: number, cz: number): number {
+  return (cx + 0x2000000) * 0x4000000 + cz + 0x2000000;
+}
+
 function yawOf(dx: number, dz: number): number {
   return m.atan2(dx, dz);
 }
@@ -83,8 +95,13 @@ function yawOf(dx: number, dz: number): number {
 export class TrackNetwork implements TrackGuide {
   private readonly groups = new Map<string, Line[]>();
   private readonly lines = new Map<string, Line>();
-  private readonly cells = new Map<string, { line: Line; seg: number }[]>();
-  private readonly ends = new Map<string, { line: Line; atStart: boolean }[]>();
+  /**
+   * The segments through each cell, in the order they were added, as a chain of runs: a region's
+   * railways are a quarter of a million segments, and an entry and a list slot for each was more
+   * memory than their points.
+   */
+  private readonly cells = new Map<number, Run>();
+  private readonly ends = new Map<number, { line: Line; atStart: boolean }[]>();
   private version = 0;
   private sequence = 0;
 
@@ -150,9 +167,14 @@ export class TrackNetwork implements TrackGuide {
           m.max(xs[seg] as number, xs[seg + 1] as number),
           m.max(zs[seg] as number, zs[seg + 1] as number),
           (key) => {
-            const list = this.cells.get(key);
-            if (list) list.push({ line, seg });
-            else this.cells.set(key, [{ line, seg }]);
+            let run = this.cells.get(key);
+            if (!run) {
+              this.cells.set(key, { line, from: seg, to: seg, next: undefined });
+              return;
+            }
+            while (run.next) run = run.next;
+            if (run.line === line && run.to === seg - 1) run.to = seg;
+            else run.next = { line, from: seg, to: seg, next: undefined };
           },
         );
       for (const atStart of [true, false]) {
@@ -184,11 +206,16 @@ export class TrackNetwork implements TrackGuide {
           m.max(line.xs[seg] as number, line.xs[seg + 1] as number),
           m.max(line.zs[seg] as number, line.zs[seg + 1] as number),
           (key) => {
-            const list = this.cells.get(key);
-            if (!list) return;
-            const kept = list.filter((entry) => !gone.has(entry.line));
-            if (kept.length) this.cells.set(key, kept);
-            else this.cells.delete(key);
+            let first = this.cells.get(key);
+            while (first && gone.has(first.line)) first = first.next;
+            if (!first) {
+              this.cells.delete(key);
+              return;
+            }
+            this.cells.set(key, first);
+            for (let run = first; run.next; )
+              if (gone.has(run.next.line)) run.next = run.next.next;
+              else run = run.next;
           },
         );
       for (const i of [0, line.xs.length - 1]) {
@@ -328,8 +355,8 @@ export class TrackNetwork implements TrackGuide {
 
   // ---- internals ----
 
-  private key(x: number, z: number): string {
-    return `${m.floor(x / this.cell)},${m.floor(z / this.cell)}`;
+  private key(x: number, z: number): number {
+    return cellKey(m.floor(x / this.cell), m.floor(z / this.cell));
   }
 
   private forCells(
@@ -337,13 +364,13 @@ export class TrackNetwork implements TrackGuide {
     minZ: number,
     maxX: number,
     maxZ: number,
-    visit: (key: string) => void,
+    visit: (key: number) => void,
   ): void {
     const x0 = m.floor(minX / this.cell),
       x1 = m.floor(maxX / this.cell),
       z0 = m.floor(minZ / this.cell),
       z1 = m.floor(maxZ / this.cell);
-    for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) visit(`${cx},${cz}`);
+    for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) visit(cellKey(cx, cz));
   }
 
   private point(line: Line, s: number): [number, number] {
@@ -381,31 +408,34 @@ export class TrackNetwork implements TrackGuide {
   private project(x: number, z: number, radius: number): Projection[] {
     const best = new Map<Line, Projection>();
     this.forCells(x - radius, z - radius, x + radius, z + radius, (key) => {
-      for (const { line, seg } of this.cells.get(key) ?? []) {
-        const ax = line.xs[seg] as number,
-          az = line.zs[seg] as number;
-        const bx = line.xs[seg + 1] as number,
-          bz = line.zs[seg + 1] as number;
-        const dx = bx - ax,
-          dz = bz - az;
-        const length2 = dx * dx + dz * dz;
-        const f = length2 > 1e-12 ? m.clamp(((x - ax) * dx + (z - az) * dz) / length2, 0, 1) : 0;
-        const px = ax + dx * f,
-          pz = az + dz * f;
-        const distance = m.hypot(x - px, z - pz);
-        if (distance > radius) continue;
-        const previous = best.get(line);
-        if (previous && previous.distance <= distance) continue;
-        const length = m.sqrt(length2) || 1;
-        best.set(line, {
-          line,
-          s: (line.cum[seg] as number) + f * length,
-          x: px,
-          z: pz,
-          distance,
-          dx: dx / length,
-          dz: dz / length,
-        });
+      for (let run = this.cells.get(key); run; run = run.next) {
+        const { line } = run;
+        for (let seg = run.from; seg <= run.to; seg++) {
+          const ax = line.xs[seg] as number,
+            az = line.zs[seg] as number;
+          const bx = line.xs[seg + 1] as number,
+            bz = line.zs[seg + 1] as number;
+          const dx = bx - ax,
+            dz = bz - az;
+          const length2 = dx * dx + dz * dz;
+          const f = length2 > 1e-12 ? m.clamp(((x - ax) * dx + (z - az) * dz) / length2, 0, 1) : 0;
+          const px = ax + dx * f,
+            pz = az + dz * f;
+          const distance = m.hypot(x - px, z - pz);
+          if (distance > radius) continue;
+          const previous = best.get(line);
+          if (previous && previous.distance <= distance) continue;
+          const length = m.sqrt(length2) || 1;
+          best.set(line, {
+            line,
+            s: (line.cum[seg] as number) + f * length,
+            x: px,
+            z: pz,
+            distance,
+            dx: dx / length,
+            dz: dz / length,
+          });
+        }
       }
     });
     return [...best.values()].sort(

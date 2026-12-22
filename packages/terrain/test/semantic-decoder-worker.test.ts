@@ -98,12 +98,10 @@ describe('semantic tiles decoded in a worker', () => {
     tile.pois = [{ class: 'bus_stop', point: [0.25, 0.75] }];
     const original = structuredClone(tile);
     const packed = packTerrainSemanticTile(tile);
-    expect(packed.points).toHaveLength((4 + 4 + 4 + 2 + 2) * 2);
+    expect(packed.points).toHaveLength((4 + 4 + 4 + 2 + 2 + 1) * 2);
     // No point arrays are left to clone one by one.
-    expect(packed.json).not.toMatch(/\[\s*0\.1\s*,/);
-    expect(unpackTerrainSemanticTile(JSON.parse(packed.json ?? ''), packed.points)).toEqual(
-      original,
-    );
+    expect(new TextDecoder().decode(packed.json)).not.toMatch(/\[\s*0\.1\s*,/);
+    expect(unpackTerrainSemanticTile(packed.json, packed.points)).toEqual(original);
     // Numbers JSON would change go marked in the JSON, and come back exactly.
     const odd = structuredClone(original);
     (odd.buildings[0] as { height?: number }).height = Number.NaN;
@@ -114,7 +112,7 @@ describe('semantic tiles decoded in a worker', () => {
     } as never;
     const marked = packTerrainSemanticTile(odd);
     expect(marked.json).toBeDefined();
-    const back = unpackTerrainSemanticTile(JSON.parse(marked.json ?? ''), marked.points);
+    const back = unpackTerrainSemanticTile(marked.json, marked.points);
     expect(back).toEqual(odd);
     expect(Object.is(back.buildings[0]?.minHeight, -0)).toBe(true);
     expect(Object.is(back.pois?.[0]?.point[0], -0)).toBe(true);
@@ -139,7 +137,7 @@ describe('semantic tiles decoded in a worker', () => {
     // Hashed in the worker for content-keyed caches: equal content, equal hash.
     const hash = terrainSemanticTileContentHash(decoded);
     // It keeps the packet it arrived as, for the workers it goes on to.
-    expect(terrainSemanticTilePacket(decoded)?.points).toHaveLength((4 + 4 + 4 + 2 + 2) * 2);
+    expect(terrainSemanticTilePacket(decoded)?.points).toHaveLength((4 + 4 + 4 + 2 + 2 + 1) * 2);
     expect(hash).toMatch(/^packed:/);
     expect(terrainSemanticTileContentHash(await decoder.decode(new Uint8Array([2]), context))).toBe(
       hash,

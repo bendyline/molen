@@ -35,15 +35,16 @@ import type { TerrainPyramidTileLayerContext } from '@bendyline/molen-terrain/cl
 import {
   isAeroway,
   isTrackTransport,
+  keepTerrainFeatures,
   landcoverAppearance,
   orderLandcover,
-  pointInPolygon,
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   type TerrainBuildingCoverage,
+  type TerrainKeptFeatures,
   type TerrainLandcoverFeature,
-  type TerrainSemanticPolygon,
+  type TerrainPackedLines,
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
   terrainUrbanGroundCoverage,
@@ -55,8 +56,6 @@ import { isLandcoverDesignation } from '@bendyline/molen-worldgen-earth/kernel';
 import type * as THREE from 'three';
 import type { SemanticTileObserver } from './ambient-tiles';
 import { isFineTile } from './fine-tiles';
-
-type Point = readonly [number, number];
 
 /** Ground a land-cover appearance names outright, by vehicle surface name. */
 const LAND_GROUND: Readonly<Record<string, string>> = {
@@ -249,59 +248,69 @@ export interface EarthGroundSurfaceOptions {
   paveBuiltUp?: boolean;
 }
 
-interface LandPolygon {
-  polygon: TerrainSemanticPolygon;
-  bounds: [number, number, number, number];
-}
 interface Land {
   feature: TerrainLandcoverFeature;
+  /** Its place in the tile's kept land cover. */
+  index: number;
   ground: string;
-  polygons: LandPolygon[];
 }
 interface Road {
-  feature: TerrainTransportationFeature;
+  /** Its place in the tile's kept roads. */
+  index: number;
   ground: string;
   rank: number;
   /** Half the carriageway plus its margin, in tile units. */
   reach: number;
-  lines: { line: Point[]; bounds: [number, number, number, number] }[];
 }
 interface Tile {
   object: THREE.Object3D;
   origin: readonly [number, number];
   tileSize: number;
-  /** Bottom first, as painted: the last that holds the point is its ground. */
-  land: Land[];
-  roads: Road[];
+  landcover: TerrainKeptFeatures<TerrainLandcoverFeature>;
+  transportation: TerrainKeptFeatures<TerrainTransportationFeature>;
   coverage: TerrainBuildingCoverage | undefined;
+  /**
+   * What its ground is by, worked out when a point of the tile is first asked about: a wheel is
+   * on one tile, or two, of the hundred shown.
+   */
+  read: { land: readonly Land[]; roads: readonly Road[] } | undefined;
 }
 
-function boundsOf(points: readonly Point[]): [number, number, number, number] {
-  const box: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [x, z] of points) {
-    if (x < box[0]) box[0] = x;
-    if (z < box[1]) box[1] = z;
-    if (x > box[2]) box[2] = x;
-    if (z > box[3]) box[3] = z;
-  }
-  return box;
-}
-function nearLine(u: number, v: number, line: readonly Point[], reach: number): boolean {
+/** Whether (u, v) is within `reach` of line `i` of `lines`. */
+function nearLine(
+  u: number,
+  v: number,
+  lines: TerrainPackedLines,
+  i: number,
+  reach: number,
+): boolean {
   const limit = reach * reach;
-  for (let i = 1; i < line.length; i++) {
-    const a = line[i - 1] as Point,
-      b = line[i] as Point;
-    const dx = b[0] - a[0],
-      dz = b[1] - a[1];
-    const t = Math.max(
-      0,
-      Math.min(1, ((u - a[0]) * dx + (v - a[1]) * dz) / (dx * dx + dz * dz || 1)),
-    );
-    const ex = u - a[0] - t * dx,
-      ez = v - a[1] - t * dz;
+  const { points } = lines;
+  for (let k = lines.start(i) + 1, end = lines.ends[i] as number; k < end; k++) {
+    const au = points[k * 2 - 2] as number,
+      av = points[k * 2 - 1] as number;
+    const dx = (points[k * 2] as number) - au,
+      dz = (points[k * 2 + 1] as number) - av;
+    const t = Math.max(0, Math.min(1, ((u - au) * dx + (v - av) * dz) / (dx * dx + dz * dz || 1)));
+    const ex = u - au - t * dx,
+      ez = v - av - t * dz;
     if (ex * ex + ez * ez <= limit) return true;
   }
   return false;
+}
+
+/** Whether (u, v) is in polygon `p` of `kept`: inside its outline and outside every hole. */
+function inPolygon(
+  u: number,
+  v: number,
+  { rings, ringEnds }: TerrainKeptFeatures<object>,
+  p: number,
+): boolean {
+  const outer = p === 0 ? 0 : (ringEnds[p - 1] as number);
+  if (rings.boundsDistance(outer, u, v) > 0 || !rings.encloses(outer, u, v)) return false;
+  for (let hole = outer + 1; hole < (ringEnds[p] as number); hole++)
+    if (rings.encloses(hole, u, v)) return false;
+  return true;
 }
 
 /** Reads the classification tiles the ground is painted from: see the module notes. */
@@ -328,41 +337,47 @@ export class EarthGroundSurface {
     tile: TerrainSemanticTile,
     context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize'>,
   ): Tile {
-    const land: Land[] = [];
-    for (const feature of orderLandcover(tile.landcover)) {
-      if (isLandcoverDesignation(feature)) continue;
-      land.push({
-        feature,
-        ground: landGround(landcoverAppearance(feature)),
-        polygons: feature.polygons.map((polygon) => ({
-          polygon,
-          bounds: boundsOf(polygon.outer),
-        })),
-      });
-    }
-    const roads: Road[] = [];
-    for (const feature of tile.transportation) {
-      if (feature.tunnel === true) continue;
-      const kind = transportKind(feature);
-      roads.push({
-        feature,
-        ground: roadGround(feature),
-        rank: ROAD_RANK[kind],
-        reach: (transportWidth(feature, kind) / 2 + PAVED_BESIDE[kind]) / context.tileSize,
-        lines: feature.lines.map((line) => ({ line, bounds: boundsOf(line) })),
-      });
-    }
-    // Unmapped ground is open ground, which paves over too, so every tile keeps its coverage: a
-    // 16 x 16 grid, worked out once here rather than holding the tile's buildings.
-    const coverage = this.paveBuiltUp ? terrainUrbanGroundCoverage(tile) : undefined;
     return {
       object,
       origin: context.origin,
       tileSize: context.tileSize,
-      land,
-      roads,
-      coverage,
+      landcover: keepTerrainFeatures(tile.landcover),
+      transportation: keepTerrainFeatures(tile.transportation),
+      // Unmapped ground is open ground, which paves over too, so every tile keeps its coverage: a
+      // 16 x 16 grid, worked out once here rather than holding the tile's buildings.
+      coverage: this.paveBuiltUp ? terrainUrbanGroundCoverage(tile) : undefined,
+      read: undefined,
     };
+  }
+  /** The tile's land cover as painted, bottom first, and its roads: see `Tile.read`. */
+  private reading(tile: Tile): NonNullable<Tile['read']> {
+    if (tile.read !== undefined) return tile.read;
+    // In painting order, which their areas decide.
+    const features = tile.landcover.features();
+    const places = new Map(features.map((feature, index) => [feature, index]));
+    const land: Land[] = [];
+    for (const feature of orderLandcover(features)) {
+      if (isLandcoverDesignation(feature)) continue;
+      const index = places.get(feature) as number;
+      land.push({
+        feature: tile.landcover.records[index] as TerrainLandcoverFeature,
+        index,
+        ground: landGround(landcoverAppearance(feature)),
+      });
+    }
+    const roads: Road[] = [];
+    tile.transportation.records.forEach((feature, index) => {
+      if (feature.tunnel === true) return;
+      const kind = transportKind(feature);
+      roads.push({
+        index,
+        ground: roadGround(feature),
+        rank: ROAD_RANK[kind],
+        reach: (transportWidth(feature, kind) / 2 + PAVED_BESIDE[kind]) / tile.tileSize,
+      });
+    });
+    tile.read = { land, roads };
+    return tile.read;
   }
   /** Whether built-up ground paves over this feature's ground, as the painter does. */
   private paves(feature: TerrainLandcoverFeature): boolean {
@@ -392,37 +407,30 @@ export class EarthGroundSurface {
     if (best === undefined) return undefined;
     const u = (x - best.origin[0]) / best.tileSize,
       v = (z - best.origin[1]) / best.tileSize;
+    const { land, roads } = this.reading(best);
+    const { lines, lineEnds } = best.transportation;
     let road: Road | undefined;
-    for (const candidate of best.roads) {
+    for (const candidate of roads) {
       if (road !== undefined && candidate.rank <= road.rank) continue;
-      const reach = candidate.reach;
-      for (const { line, bounds } of candidate.lines) {
-        if (
-          u < bounds[0] - reach ||
-          u > bounds[2] + reach ||
-          v < bounds[1] - reach ||
-          v > bounds[3] + reach
-        )
-          continue;
-        if (nearLine(u, v, line, reach)) {
+      const { index, reach } = candidate;
+      const end = lineEnds[index] as number;
+      for (let i = index === 0 ? 0 : (lineEnds[index - 1] as number); i < end; i++) {
+        if (lines.boundsDistance(i, u, v) > reach) continue;
+        if (nearLine(u, v, lines, i, reach)) {
           road = candidate;
           break;
         }
       }
     }
     if (road !== undefined) return road.ground;
+    const { polygonEnds } = best.landcover;
     let top: Land | undefined;
-    for (let i = best.land.length - 1; i >= 0 && top === undefined; i--) {
-      const land = best.land[i] as Land;
-      for (const { polygon, bounds } of land.polygons)
-        if (
-          u >= bounds[0] &&
-          u <= bounds[2] &&
-          v >= bounds[1] &&
-          v <= bounds[3] &&
-          pointInPolygon([u, v], polygon)
-        ) {
-          top = land;
+    for (let i = land.length - 1; i >= 0 && top === undefined; i--) {
+      const over = land[i] as Land;
+      const end = polygonEnds[over.index] as number;
+      for (let p = over.index === 0 ? 0 : (polygonEnds[over.index - 1] as number); p < end; p++)
+        if (inPolygon(u, v, best.landcover, p)) {
+          top = over;
           break;
         }
     }

@@ -7,8 +7,9 @@
  * keeps everything that runs on or across the ground, named or not: the locator keeps only named
  * streets (`isStreet` drops rail, unnamed roads and tunnels). The view chains it inside
  * `withMapOverrides`, so it reads the edited map (a road an override cleared is gone from it).
- * Per rendered tile it keeps references to the decoded features (nothing copied) and, the first
- * time a query reaches the tile, indexes its lines once: each line's world bounds, grown by the
+ * Per rendered tile it keeps the ways and water as every reader of the map's tiles does
+ * (`keepTerrainFeatures`, one copy between them) and, the first time a query reaches the tile,
+ * indexes its lines once: each line's world bounds, grown by the
  * way's half width, in one `Float64Array`, as worldgen's building index does for footprints. A
  * query scans those arrays for the tiles under its square and converts only the lines that reach
  * it, clipped to the square.
@@ -43,6 +44,8 @@ import type {
 } from '@bendyline/molen-terrain/client';
 import {
   isAeroway,
+  keepTerrainFeatures,
+  type TerrainKeptFeatures,
   transportKind,
   transportWidth,
   waterwayWidth,
@@ -159,8 +162,8 @@ interface SurveyTile {
   /** The pyramid's finest level and its root square, from the tile's context. */
   maxLevel: number | undefined;
   root: { origin: readonly [number, number]; size: number } | undefined;
-  transportation: readonly TerrainTransportationFeature[];
-  water: readonly TerrainWaterFeature[];
+  transportation: TerrainKeptFeatures<TerrainTransportationFeature>;
+  water: TerrainKeptFeatures<TerrainWaterFeature>;
   /** Added order: of two held tiles at one address, the later is the one to read. */
   order: number;
   index?: TileIndex;
@@ -199,7 +202,7 @@ function indexTile(tile: SurveyTile): TileIndex {
       origin[1] + maxV * size + grow,
     );
   };
-  for (const feature of tile.transportation) {
+  for (const feature of tile.transportation.features()) {
     const kind = surveyWayKind(feature);
     if (kind === undefined) continue;
     const width = surveyWayWidth(feature, kind);
@@ -216,7 +219,7 @@ function indexTile(tile: SurveyTile): TileIndex {
   bounds.length = 0;
   const water: TileIndex['water'] = [];
   const pieces: WaterPiece[] = [];
-  for (const feature of tile.water) {
+  for (const feature of tile.water.features()) {
     const record = water.length;
     const width = waterwayWidth(feature.class, feature.width);
     water.push({ feature, width });
@@ -363,8 +366,8 @@ export class EarthSiteSurvey {
         pyramid?.origin !== undefined && pyramid.rootSize !== undefined
           ? { origin: pyramid.origin, size: pyramid.rootSize }
           : undefined,
-      transportation: tile.transportation,
-      water: tile.water,
+      transportation: keepTerrainFeatures(tile.transportation),
+      water: keepTerrainFeatures(tile.water),
       order: ++this.added,
     };
     this.tiles.set(object, entry);

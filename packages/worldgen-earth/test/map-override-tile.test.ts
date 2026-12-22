@@ -730,12 +730,8 @@ describe('map overrides applied to a tile', () => {
     if (packet === undefined) throw new Error('edited tile has no packet');
     expect(packet.points).toBe(terrainSemanticTilePacket(source)?.points);
     expect(packet.edits).toHaveLength(1);
-    expect(Object.keys(packet.edits?.[0] ?? {}).sort()).toEqual([
-      'buildings',
-      'landcover',
-      'pois',
-      'transportation',
-    ]);
+    // Its new features go as text and points, as a tile does.
+    expect(Object.keys(packet.edits?.[0] ?? {})).toEqual(['packed']);
     expect(terrainSemanticTileFromPacket(structuredClone(packet))).toEqual(first);
     const hash = terrainSemanticTileContentHash(first);
     expect(hash).toBe(`source|${mapOverrideTileKey(geometry(), set.forTile(geometry()))}`);

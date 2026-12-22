@@ -580,6 +580,20 @@ const POI_KINDS: ReadonlySet<string> = new Set([
   'aerodrome',
 ]);
 
+/** The kind of place the network reads a POI as, if it reads it at all. */
+function poiKind(poi: TerrainPoiFeature): string | undefined {
+  const kind = (poi.subclass ?? poi.class).toLowerCase();
+  return POI_KINDS.has(kind) ? kind : POI_KINDS.has(poi.class) ? poi.class : undefined;
+}
+
+/**
+ * The POIs of a tile that a transport network reads (signals, stops, crossings, stations): what a
+ * host that keeps tiles to register later need keep of them. A city tile has thousands of others.
+ */
+export function transportPois(pois: readonly TerrainPoiFeature[]): readonly TerrainPoiFeature[] {
+  return pois.filter((poi) => poiKind(poi) !== undefined);
+}
+
 /** Convert a tile's POIs to world points (only those inside the tile). */
 /**
  * A tile's POIs matched and placed once: a tile registered in parts read and matched every one of
@@ -606,8 +620,7 @@ export function tilePois(
   ) {
     const all: WorldPoi[] = [];
     for (const poi of pois) {
-      const kind = (poi.subclass ?? poi.class).toLowerCase();
-      const matched = POI_KINDS.has(kind) ? kind : POI_KINDS.has(poi.class) ? poi.class : undefined;
+      const matched = poiKind(poi);
       if (matched === undefined) continue;
       if (['traffic_signals', 'stop', 'give_way'].includes(matched) && (poi.bridge || poi.tunnel))
         continue;

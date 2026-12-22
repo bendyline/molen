@@ -9,6 +9,7 @@ import {
   deriveTerrainSemanticTilePacket,
   keepTerrainSemanticTile,
   packTerrainSemanticTile,
+  packTerrainSemanticTileSteps,
   rememberTerrainSemanticTilePacket,
   terrainSemanticTileFromPacket,
   terrainSemanticTilePacket,
@@ -237,7 +238,8 @@ describe('semantic tile packets', () => {
       expect(packet.points).toBe(terrainSemanticTilePacket(base)?.points);
       expect(terrainSemanticTileFromPacket(structuredClone(packet))).toEqual(tile);
     }
-    expect(terrainSemanticTilePacket(roads)?.edits).toHaveLength(2);
+    // An edit of an edit is one edit of the tile they began with.
+    expect(terrainSemanticTilePacket(roads)?.edits).toHaveLength(1);
   });
 
   it('carries a derived tile whose POIs changed, with or without POIs to start from', () => {
@@ -293,6 +295,113 @@ describe('semantic tile packets', () => {
     const dropped = rest as typeof base;
     deriveTerrainSemanticTilePacket(base, dropped);
     expect(terrainSemanticTilePacket(dropped)).toBeUndefined();
+  });
+
+  it('packs the new features of an edit, bridge profiles among them, and keeps them as packed', async () => {
+    const road = (at: number): TerrainSemanticTile['transportation'][number] => ({
+      id: at,
+      class: 'primary',
+      lines: [
+        [
+          [at, -0],
+          [at, 1],
+        ],
+      ],
+    });
+    const base = createEmptyTerrainSemanticTile();
+    base.transportation.push(road(0.1), road(0.2), road(0.3));
+    rememberTerrainSemanticTilePacket(base, packTerrainSemanticTile(base));
+    const connections = [{ point: [0.2, 0.5] as [number, number], elevation: 7, radius: 2 }];
+    const deck = {
+      ...road(0.2),
+      bridge: true,
+      // Shared by both pieces, as a clone would keep them.
+      bridgeConnections: connections,
+      bridgeApproachProfile: [
+        {
+          point: [0.2, 0] as [number, number],
+          elevation: 1 / 3,
+          flatness: 0,
+          ground: 0,
+          anchor: 1,
+        },
+        { point: [0.2, 1] as [number, number], elevation: -0, flatness: 1 },
+      ],
+    };
+    const rest = { ...road(0.25), bridgeConnections: connections };
+    const make = (): TerrainSemanticTile => {
+      const [first, , third] = base.transportation as [typeof deck, typeof deck, typeof deck];
+      const graded = { ...base, transportation: [first, deck, rest, third] };
+      deriveTerrainSemanticTilePacket(base, graded);
+      return graded;
+    };
+    const graded = make();
+    const packet = terrainSemanticTilePacket(graded);
+    if (packet === undefined) throw new Error('graded tile has no packet');
+    // No object of the new roads goes with the message, nor stays with whoever keeps the packet.
+    const [edit] = packet.edits ?? [];
+    expect(Object.keys(edit ?? {})).toEqual(['packed']);
+    const received = terrainSemanticTileFromPacket(structuredClone(packet));
+    expect(received).toStrictEqual(graded);
+    expect(received.transportation[1]?.bridgeConnections).toBe(
+      received.transportation[2]?.bridgeConnections,
+    );
+    // Read again and again, each time a copy of its own.
+    expect(terrainSemanticTileFromPacket(packet)).toStrictEqual(graded);
+    expect(terrainSemanticTileFromPacket(packet)).toStrictEqual(graded);
+    // An odd sample goes as it is, not as numbers that would lose it.
+    const odd = {
+      ...base,
+      transportation: [
+        {
+          ...road(0.4),
+          bridgeApproachProfile: [
+            { point: [0, 0] as [number, number], elevation: 1, flatness: 1, ground: Number.NaN },
+          ],
+        },
+      ],
+    };
+    deriveTerrainSemanticTilePacket(base, odd);
+    const oddPacket = terrainSemanticTilePacket(odd);
+    if (oddPacket === undefined) throw new Error('odd tile has no packet');
+    expect(terrainSemanticTileFromPacket(oddPacket)).toStrictEqual(odd);
+    // What a layer keeps of it is the packet: the tile can go, and comes back the same.
+    const kept = keepTerrainSemanticTile(make());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    setFlagsFromString('--expose_gc');
+    (runInNewContext('gc') as () => void)();
+    expect(kept()).toStrictEqual(graded);
+  });
+
+  it('packs in steps to the packet it packs in one', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    const shared: [number, number][] = [
+      [0, 0],
+      [1, Number.POSITIVE_INFINITY],
+    ];
+    for (let i = 0; i < 700; i++)
+      tile.transportation.push({
+        id: i,
+        class: 'service',
+        lines: [i % 100 === 0 ? shared : [[i, 1 / (i + 1)]]],
+        ...(i % 9 === 0 ? { layer: -0 } : {}),
+      });
+    const steps = packTerrainSemanticTileSteps(tile);
+    let count = 0;
+    let packet: ReturnType<typeof packTerrainSemanticTile>;
+    for (;;) {
+      const step = steps.next();
+      if (step.done === true) {
+        packet = step.value;
+        break;
+      }
+      count++;
+    }
+    expect(count).toBeGreaterThan(8);
+    expect(packet).toStrictEqual(packTerrainSemanticTile(tile));
+    const received = terrainSemanticTileFromPacket(packet);
+    expect(received).toStrictEqual(tile);
+    expect(received.transportation[100]?.lines[0]).toBe(received.transportation[0]?.lines[0]);
   });
 
   it('derives a content hash from the base tile and what the edit was', () => {

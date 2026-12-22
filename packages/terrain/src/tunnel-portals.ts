@@ -46,6 +46,7 @@ import {
   type RoadEarthworkLine,
   roadProfileHeight,
 } from './road-earthworks';
+import { deriveTerrainSemanticTilePacket } from './semantic-packet';
 import type {
   TerrainSemanticLine,
   TerrainSemanticPoint,
@@ -534,15 +535,25 @@ export interface TerrainTunnelCutting {
   /** The approach from the portal outward: world X/Z pairs, and the distance from the portal at each. */
   chain: Float64Array;
   distances: Float64Array;
-  /** The approach itself, for an approach the ground is not graded for of its own (a path). */
+  /**
+   * The approach itself, for an approach the ground is not graded for of its own (a path):
+   * without its lines (empty), as the tunnel is. A map joins every street of a kind in a tile
+   * into one feature, and a cutting is kept long after the tiles it was found in.
+   */
   approach: TerrainTransportationFeature;
-  /** The tunnel that opens at the portal. */
+  /** The tunnel that opens at the portal, without its lines. */
   tunnel: TerrainTransportationFeature;
   /**
    * The approach's own profile `along` meters out from the portal, as the earthworks read it
    * there (`roadProfileHeight`): the ground it is graded to before its cutting takes it down.
    */
   profileAt(along: number): number;
+}
+
+/** What a way is, without where it runs. */
+function withoutLines(feature: TerrainTransportationFeature): TerrainTransportationFeature {
+  const { bridgeApproachProfile: _profile, ...rest } = feature;
+  return { ...rest, lines: [] };
 }
 
 /**
@@ -607,6 +618,8 @@ export function terrainTunnelCutting(
   if (need === Number.NEGATIVE_INFINITY) need = full;
   const depth = Math.min(Math.max(0, Math.min(full, need)), grade * seed.limit);
   const { chain, distances } = seed;
+  let lastReach = Number.NaN,
+    lastProfile = profile;
   return {
     x: seed.x,
     z: seed.z,
@@ -615,11 +628,13 @@ export function terrainTunnelCutting(
     grade,
     chain,
     distances,
-    approach: seed.approach,
-    tunnel: seed.tunnel,
+    approach: withoutLines(seed.approach),
+    tunnel: withoutLines(seed.tunnel),
     profileAt(along) {
       if (distances.length < 2) return profile;
       const reach = Math.max(0, Math.min(distances.at(-1) as number, along));
+      // Asked again and again for where its trough ends, once for every portal near it.
+      if (reach === lastReach) return lastProfile;
       let k = 1;
       while (k + 1 < distances.length && (distances[k] as number) < reach) k++;
       const ax = chain[k * 2 - 2] as number,
@@ -628,7 +643,9 @@ export function terrainTunnelCutting(
         sz = (chain[k * 2 + 1] as number) - az;
       const span = Math.hypot(sx, sz) || 1;
       const t = (reach - (distances[k - 1] as number)) / span;
-      return profileOf(ax + sx * t, az + sz * t, sx / span, sz / span, reach);
+      lastProfile = profileOf(ax + sx * t, az + sz * t, sx / span, sz / span, reach);
+      lastReach = reach;
+      return lastProfile;
     },
   };
 }
@@ -1183,7 +1200,10 @@ export function withTerrainTunnelApproaches(
       transportation.push({ ...tunnel, tunnel: true, tunnelOpen: true, lines });
     }
   }
-  return changed ? { ...tile, transportation } : tile;
+  if (!changed) return tile;
+  const approached: TerrainSemanticTile = { ...tile, transportation };
+  deriveTerrainSemanticTilePacket(tile, approached);
+  return approached;
 }
 
 /** A bore's floor along it, and the ground over it as the floor was fitted to. */

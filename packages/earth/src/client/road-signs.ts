@@ -62,7 +62,10 @@ export function createEarthRoadSigns(
       if (!countries.has(region.id.toUpperCase()) && !subdivisions.has(region.id.toUpperCase()))
         throw new Error(`Unbound sign country: ${region.id}`);
   }
-  const regions = atlas ? createRegionResolver(atlas, { metersPerUnit }) : undefined;
+  // Only a region's id is read: the atlas checked above, a copy, need not stay for it.
+  const regions = atlas
+    ? createRegionResolver(atlas, { metersPerUnit, outlines: false })
+    : undefined;
   const profileForCountry = (code: string | undefined): TerrainRoadSignProfile =>
     countries.get(code?.toUpperCase() ?? '') ?? fallback;
   const profileForSubdivision = (code: string | undefined): TerrainRoadSignProfile =>

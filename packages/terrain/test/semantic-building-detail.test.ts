@@ -394,7 +394,7 @@ describe('building detail source', () => {
     expect((await whole.load({ level: 13, x: 5, z: 10 }, signal))?.buildings).toHaveLength(640);
   });
 
-  it('packs a crowded composed tile once, so it crosses to workers and is kept as a packet', async () => {
+  it('packs a composed tile as it is made, so it crosses to workers and is kept as a packet', async () => {
     // 1,200 footprints a detail tile: 4,800 under a level-14 tile, 300 with only one child.
     const crowd = (address: TerrainPyramidTileAddress, count: number): TerrainSemanticTile =>
       tileWith(
@@ -414,26 +414,66 @@ describe('building detail source', () => {
         })),
       );
     const signal = new AbortController().signal;
-    const source = (count: number) =>
-      createBuildingDetailTerrainSemanticSource(
+    // Composed of four detail tiles, and cut from the one that covers a finer tile.
+    for (const [address, count, kept] of [
+      [{ level: 14, x: 10, z: 20 }, 1200, 4800],
+      [{ level: 14, x: 10, z: 20 }, 75, 300],
+      [{ level: 15, x: 20, z: 40 }, 75, 75],
+    ] as const) {
+      const tile = await createBuildingDetailTerrainSemanticSource(
         { load: async () => coarse() },
-        { load: async (address) => crowd(address, count) },
+        { load: async (at) => crowd(at, count) },
+        { level: 15 },
+      ).load(address, signal);
+      if (tile === undefined) throw new Error('no tile');
+      expect(tile.buildings).toHaveLength(kept);
+      const packet = terrainSemanticTilePacket(tile);
+      if (packet === undefined) throw new Error('no packet');
+      expect(packet.json).toBeDefined();
+      expect(terrainSemanticTileFromPacket(structuredClone(packet))).toEqual(tile);
+    }
+  });
+
+  it('composes a tile once for the layers that ask for it, and stops when none waits', async () => {
+    const base = coarse();
+    const detail = tileWith(
+      Array.from({ length: 600 }, (_, index) => ({
+        id: index,
+        polygons: [{ outer: rect(0.1, 0.1, 0.2, 0.2) }],
+      })),
+    );
+    const make = () =>
+      createBuildingDetailTerrainSemanticSource(
+        { load: async () => base },
+        { load: async () => detail },
         { level: 15 },
       );
-    const big = await source(1200).load({ level: 14, x: 10, z: 20 }, signal);
-    if (big === undefined) throw new Error('no tile');
-    expect(big.buildings).toHaveLength(4800);
-    const packet = terrainSemanticTilePacket(big);
-    expect(packet?.json).toBeDefined();
-    const received = terrainSemanticTileFromPacket(
-      structuredClone(packet as typeof packet & object),
+    const address = { level: 14, x: 10, z: 20 };
+    const source = make();
+    const signal = new AbortController().signal;
+    const [ground, features] = await Promise.all([
+      source.load(address, signal),
+      source.load(address, signal),
+    ]);
+    expect(features).toBe(ground);
+    expect(await source.load(address, signal)).toBe(ground);
+    // One caller gone: the other still gets its tile.
+    const left = new AbortController();
+    const other = make();
+    const both = [other.load(address, left.signal), other.load(address, signal)];
+    left.abort();
+    const [gone, wanted] = await Promise.all(both);
+    expect(gone).toBeUndefined();
+    expect(wanted?.buildings).toHaveLength(ground?.buildings.length as number);
+    // Every caller gone, and then one who wants it after all.
+    const last = new AbortController();
+    const third = make();
+    const abandoned = third.load(address, last.signal);
+    last.abort();
+    expect(await abandoned).toBeUndefined();
+    expect((await third.load(address, signal))?.buildings).toHaveLength(
+      ground?.buildings.length as number,
     );
-    expect(received.buildings).toEqual(big.buildings);
-    expect(received.buildingSourceLevel).toBe(15);
-    // A small one is cheaper to clone than to pack.
-    const small = await source(75).load({ level: 14, x: 10, z: 20 }, signal);
-    expect(small?.buildings).toHaveLength(300);
-    expect(small && terrainSemanticTilePacket(small)).toBeUndefined();
   });
 
   it('keeps fewer detail tiles when they are crowded', async () => {

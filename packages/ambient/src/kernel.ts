@@ -45,7 +45,13 @@ export type {
 } from './kernel/graph/doc';
 export { TRANSPORT_NETWORK_EXAMPLE, TRANSPORT_NETWORK_FORMAT } from './kernel/graph/doc';
 export type { EdgeDraft, WorldPoi } from './kernel/graph/drafts';
-export { classifyFeature, clipPolyline, featureDrafts, KIND_SPEED } from './kernel/graph/drafts';
+export {
+  classifyFeature,
+  clipPolyline,
+  featureDrafts,
+  KIND_SPEED,
+  transportPois,
+} from './kernel/graph/drafts';
 export { networkToDocument } from './kernel/graph/export';
 export { pseudoAngle } from './kernel/graph/junctions';
 export type {

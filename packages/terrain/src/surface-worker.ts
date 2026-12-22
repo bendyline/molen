@@ -38,7 +38,7 @@ import {
 import { appendTerrainRailLamps, type TerrainRailLamp } from './surface-rail';
 import type { SurfaceSign } from './surface-sign-mesh';
 import { appendTerrainSignalLenses, type TerrainSignalHead } from './surface-signals';
-import type { TerrainSurfaceOptions } from './surface-styles';
+import type { TerrainParkedVehicle, TerrainSurfaceOptions } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
 
 export type TerrainSurfaceWorker = TerrainLandcoverWorker;
@@ -65,6 +65,28 @@ interface Request {
   /** Sent once per change, not per tile. Empty update clears the library. */
   fontUpdate?: { fonts?: FontLibrary };
   shieldUpdate?: { routeShields?: TerrainRouteShieldLibrary };
+  /**
+   * The kinds the tile may park (`details.parkedVehicles`), by number, and the list itself the
+   * first time: see `rememberFleet`.
+   */
+  fleet?: { id: number; vehicles?: readonly TerrainParkedVehicle[] };
+}
+
+/** A placement as it crosses: its spec as an index into the request's fleet, when it is of it. */
+type SentPlacement = Omit<VehiclePlacement, 'spec'> & { spec: number | VehiclePlacement['spec'] };
+
+/** Fleets either side of a worker keeps: a view meets a region's or two. */
+const KEPT_FLEETS = 12;
+
+/**
+ * Keep a fleet, forgetting the oldest past `KEPT_FLEETS`. The page and the worker do the same in
+ * the same order, so each knows what the other still has. A model's spec lists hundreds of points
+ * to test for a crash; a regional fleet was cloned with every tile, a few milliseconds of the
+ * page's time, and each tile's cars came back with specs of their own, kept while it showed.
+ */
+function rememberFleet<K, V>(fleets: Map<K, V>, key: K, value: V): void {
+  fleets.set(key, value);
+  if (fleets.size > KEPT_FLEETS) fleets.delete(fleets.keys().next().value as K);
 }
 
 interface MeshData {
@@ -98,9 +120,9 @@ interface Result {
   stats?: TerrainSurfaceStats;
   style?: string;
   inferredParkingAreas?: number;
-  vehicles?: VehiclePlacement[];
+  vehicles?: SentPlacement[];
   /** Curbside cars: instanced with `vehicles`, offered as entities only near the player. */
-  curbVehicles?: VehiclePlacement[];
+  curbVehicles?: SentPlacement[];
   signalHeads?: TerrainSignalHead[];
   streetLights?: TerrainStreetLight[];
   roadSigns?: SurfaceSign[];
@@ -115,12 +137,21 @@ export function installTerrainSurfaceWorker(
 ): void {
   let fonts: FontLibrary | undefined;
   let routeShields: TerrainRouteShieldLibrary | undefined;
+  const fleets = new Map<number, readonly TerrainParkedVehicle[]>();
   scope.addEventListener('message', (event) => {
     const request = event.data as Request;
     let object: THREE.Group | undefined;
     try {
       if (request.fontUpdate) fonts = request.fontUpdate.fonts;
       if (request.shieldUpdate) routeShields = request.shieldUpdate.routeShields;
+      const { fleet } = request;
+      if (fleet?.vehicles) rememberFleet(fleets, fleet.id, fleet.vehicles);
+      const parkedVehicles = fleet && fleets.get(fleet.id);
+      const sent = (placements: readonly VehiclePlacement[]): SentPlacement[] =>
+        placements.map((placement) => {
+          const at = parkedVehicles?.findIndex(({ spec }) => spec === placement.spec) ?? -1;
+          return at < 0 ? placement : { ...placement, spec: at };
+        });
       const ground = request.ground;
       object = createTerrainSurfaceObject(
         request.packet ? readPacket(request.packet) : (request.tile as TerrainSemanticTile),
@@ -132,7 +163,12 @@ export function installTerrainSurfaceWorker(
           }),
           signal: new AbortController().signal,
         },
-        { ...request.options, fonts, routeShields },
+        {
+          ...request.options,
+          ...(parkedVehicles ? { details: { ...request.options.details, parkedVehicles } } : {}),
+          fonts,
+          routeShields,
+        },
         undefined,
         false,
       );
@@ -198,8 +234,8 @@ export function installTerrainSurfaceWorker(
           stats: object.userData.surfaceStats as TerrainSurfaceStats,
           style: object.userData.surfaceStyle as string,
           inferredParkingAreas: object.userData.inferredParkingAreas as number,
-          vehicles: object.userData.vehicles as VehiclePlacement[],
-          curbVehicles: object.userData.curbVehicles as VehiclePlacement[],
+          vehicles: sent(object.userData.vehicles as VehiclePlacement[]),
+          curbVehicles: sent(object.userData.curbVehicles as VehiclePlacement[]),
           signalHeads: object.userData.trafficSignalHeads as TerrainSignalHead[],
           streetLights: object.userData.streetLights as TerrainStreetLight[],
           roadSigns: object.userData.roadSigns as SurfaceSign[],
@@ -263,6 +299,9 @@ export function createTerrainSurfaceWorkerBridge(
   let failure: Error | undefined;
   let sentFonts: FontLibrary | undefined;
   let sentShields: TerrainRouteShieldLibrary | undefined;
+  /** The fleets the worker has, by the host's list. */
+  const sentFleets = new Map<readonly TerrainParkedVehicle[], number>();
+  let nextFleet = 1;
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: 0.96,
@@ -289,6 +328,16 @@ export function createTerrainSurfaceWorkerBridge(
         ...context
       } = job.context;
       const { fonts, routeShields, ...options } = job.options;
+      const parkedVehicles = options.details?.parkedVehicles;
+      const known = parkedVehicles && sentFleets.get(parkedVehicles);
+      const fleet = parkedVehicles && {
+        id: known ?? nextFleet++,
+        ...(known === undefined ? { vehicles: parkedVehicles } : {}),
+      };
+      if (options.details && parkedVehicles) {
+        const { parkedVehicles: _parkedVehicles, ...details } = options.details;
+        options.details = details;
+      }
       const request: Request = {
         id: job.id,
         ...((packet) => (packet ? { packet } : { tile: job.tile }))(
@@ -306,12 +355,14 @@ export function createTerrainSurfaceWorkerBridge(
         options,
         ...(fonts !== sentFonts ? { fontUpdate: { fonts } } : {}),
         ...(routeShields !== sentShields ? { shieldUpdate: { routeShields } } : {}),
+        ...(fleet ? { fleet } : {}),
       };
       active = job;
       try {
         worker.postMessage(request, [request.ground.samples.buffer]);
         sentFonts = fonts;
         sentShields = routeShields;
+        if (parkedVehicles && fleet?.vehicles) rememberFleet(sentFleets, parkedVehicles, fleet.id);
         return;
       } catch (error) {
         active = undefined;
@@ -345,6 +396,15 @@ export function createTerrainSurfaceWorkerBridge(
     }
     pump();
   };
+  /** Placements as the worker made them, each with its fleet's own spec. */
+  const placed = (job: Job, sent: readonly SentPlacement[] | undefined): VehiclePlacement[] =>
+    (sent ?? []).map(({ spec, ...placement }) => ({
+      ...placement,
+      spec:
+        typeof spec === 'number'
+          ? (job.options.details?.parkedVehicles?.[spec] as TerrainParkedVehicle).spec
+          : spec,
+    }));
   const assemble = (job: Job, result: Result): THREE.Group => {
     const group = new THREE.Group();
     group.name = 'semantic:surfaces';
@@ -353,14 +413,15 @@ export function createTerrainSurfaceWorkerBridge(
     group.userData.roadSigns = result.roadSigns ?? [];
     group.userData.surfaceStyle = result.style;
     group.userData.inferredParkingAreas = result.inferredParkingAreas;
-    group.userData.vehicles = result.vehicles ?? [];
+    const vehicles = placed(job, result.vehicles);
+    group.userData.vehicles = vehicles;
     // As surface-client builds it: curbside cars become entities only near the player.
-    const curbVehicles = result.curbVehicles ?? [];
+    const curbVehicles = placed(job, result.curbVehicles);
     group.userData.curbVehicles = curbVehicles;
     if (curbVehicles.length)
       group.userData.vehiclesNear = (position: readonly [number, number, number]) =>
         curbCarsNear(curbVehicles, position);
-    if (result.vehicles?.length || curbVehicles.length) tagTerrainObject('parked-vehicles', group);
+    if (vehicles.length || curbVehicles.length) tagTerrainObject('parked-vehicles', group);
     for (const data of result.meshes ?? []) {
       const sphere = new THREE.Sphere(
         new THREE.Vector3(data.sphere[0], data.sphere[1], data.sphere[2]),
@@ -412,10 +473,8 @@ export function createTerrainSurfaceWorkerBridge(
       if (isAircraftPavementMesh(data.name)) tagAirportPavement(mesh);
       group.add(mesh);
     }
-    if (result.vehicles?.length || curbVehicles.length)
-      group.add(
-        createParkedVehicleBatch([...(result.vehicles ?? []), ...curbVehicles], job.context.origin),
-      );
+    if (vehicles.length || curbVehicles.length)
+      group.add(createParkedVehicleBatch([...vehicles, ...curbVehicles], job.context.origin));
     appendTerrainSignalLenses(group, result.signalHeads ?? []);
     appendTerrainStreetLights(group, result.streetLights ?? [], job.context);
     appendTerrainRailLamps(group, result.railLamps ?? []);

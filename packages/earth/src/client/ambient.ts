@@ -32,6 +32,7 @@ import {
   signalColor,
   signalTiming,
   type TransportJunction,
+  transportPois,
 } from '@bendyline/molen-ambient/kernel';
 import type { SceneAdmission } from '@bendyline/molen-client';
 import type { FigureStyle } from '@bendyline/molen-figures/client';
@@ -42,9 +43,16 @@ import type {
   TerrainSemanticTile,
   TerrainTrafficSignal,
   TerrainTrafficSignalResolver,
+  TerrainTransportationFeature,
 } from '@bendyline/molen-terrain/client';
 import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
-import { renderedGroundSampler, terrainPyramidTileKey } from '@bendyline/molen-terrain/kernel';
+import {
+  keepTerrainFeatures,
+  renderedGroundSampler,
+  type TerrainKeptFeatures,
+  type TerrainPoiFeature,
+  terrainPyramidTileKey,
+} from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
 import type { OBB } from 'three/addons/math/OBB.js';
 import type { SemanticTileObserver } from './ambient-tiles';
@@ -203,9 +211,12 @@ interface Entry {
   /**
    * The tile's roads and places, all its kernel parts read. The rest of the decoded tile is not
    * kept: tiles held whole by this, audio and wildlife until they left the stream were 40 MB of a
-   * 240 MB main heap, walked by every collection.
+   * 240 MB main heap, walked by every collection. Nor are the roads as decoded, which most tiles
+   * leave the stream without being asked for: they are made again when the tile registers.
    */
-  roads: Pick<TerrainSemanticTile, 'transportation' | 'pois'>;
+  roads: TerrainKeptFeatures<TerrainTransportationFeature>;
+  /** Those the network reads (`transportPois`). */
+  pois: readonly TerrainPoiFeature[] | undefined;
   context: TerrainPyramidTileLayerContext;
   registered: boolean;
   /** The keys it is registered under: the tile's own, or one per part (see PART_SIZE). */
@@ -214,9 +225,9 @@ interface Entry {
    * A registered split tile's parts by key. Only those within reach of the observer are handed
    * over (`parts`); the rest wait until it comes near (see `reachParts`).
    */
-  inputs?: Map<string, AmbientTileInput>;
+  inputs: Map<string, AmbientTileInput> | undefined;
   /** When the object was first seen detached from the stream (for forgetting stale tiles). */
-  detachedAt?: number;
+  detachedAt: number | undefined;
 }
 
 /** Meters from (x, z) to a tile part's bounds (0 for an unsplit tile, which has none). */
@@ -523,13 +534,13 @@ export class EarthAmbient implements SemanticTileObserver {
     if (this.disposed || !isFineTile(context, MAX_TILE_SIZE)) return;
     this.entries.set(object, {
       key: terrainPyramidTileKey(context.address),
-      roads: {
-        transportation: tile.transportation,
-        ...(tile.pois !== undefined ? { pois: tile.pois } : {}),
-      },
+      roads: keepTerrainFeatures(tile.transportation),
+      pois: tile.pois && transportPois(tile.pois),
       context,
       registered: false,
       parts: [],
+      inputs: undefined,
+      detachedAt: undefined,
     });
   }
 
@@ -550,7 +561,7 @@ export class EarthAmbient implements SemanticTileObserver {
 
   private unregister(entry: Entry): void {
     entry.registered = false;
-    delete entry.inputs;
+    entry.inputs = undefined;
     for (const key of entry.parts.splice(0)) this.unregisterPart(key);
   }
 
@@ -629,7 +640,7 @@ export class EarthAmbient implements SemanticTileObserver {
     // Roads only matter within reach of the spawn rings (the activity radius plus a margin).
     const reach = Math.max(600, this.budget?.activityRadius ?? 600) + 250;
     for (const [object, entry] of this.entries) {
-      if (object.parent !== null) delete entry.detachedAt;
+      if (object.parent !== null) entry.detachedAt = undefined;
       else if (entry.detachedAt === undefined) entry.detachedAt = now;
       else if (now - entry.detachedAt > DETACHED_MS) {
         this.removed(object);
@@ -661,7 +672,7 @@ export class EarthAmbient implements SemanticTileObserver {
       nearest = entry;
     }
     if (nearest !== undefined) {
-      const { context, roads } = nearest;
+      const { context, roads, pois } = nearest;
       nearest.registered = true;
       const [ox, oz] = context.origin;
       const size = context.tileSize;
@@ -669,8 +680,8 @@ export class EarthAmbient implements SemanticTileObserver {
         origin: context.origin,
         tileSize: size,
         drivingSide: this.drivingSideAt(ox + size / 2, oz + size / 2),
-        features: roads.transportation,
-        ...(roads.pois !== undefined ? { pois: roads.pois } : {}),
+        features: roads.features(),
+        ...(pois !== undefined ? { pois } : {}),
         heightAt: renderedGroundSampler(
           context.heightfield,
           context.origin,

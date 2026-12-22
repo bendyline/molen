@@ -14,6 +14,7 @@
  * is not an underpass, and opening it would cut the bore's route short.
  */
 import { terrainLinePath } from './line-path';
+import { deriveTerrainSemanticTilePacket } from './semantic-packet';
 import type {
   TerrainSemanticLine,
   TerrainSemanticPoint,
@@ -167,5 +168,7 @@ export function withTerrainUnderpasses(
     const bored = feature.lines.filter((line) => !open.has(line));
     return bored.length ? [{ ...feature, lines: bored }, opened] : [opened];
   });
-  return { ...tile, transportation };
+  const result: TerrainSemanticTile = { ...tile, transportation };
+  deriveTerrainSemanticTilePacket(tile, result);
+  return result;
 }

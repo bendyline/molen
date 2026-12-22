@@ -264,6 +264,34 @@ describe('worldgen tile cache', () => {
     expect(cache.hits).toBe(1);
   });
 
+  it('passes by a cache given no room, without working out a key', async () => {
+    let keys = 0;
+    const calls: string[] = [];
+    const cache = createWorldgenTileCache({ maxBytes: 0 });
+    const generator = withWorldgenTileCache(
+      {
+        prepare: () => void calls.push('prepare'),
+        generate: async () => {
+          calls.push('generate');
+          return output(10);
+        },
+        dispose: () => {},
+      },
+      cache,
+      () => `${keys++}`,
+    );
+    const request = {} as Parameters<WorldgenGenerator['generate']>[0];
+    generator.prepare?.(request);
+    await generator.generate(request, new AbortController().signal);
+    expect(calls).toEqual(['prepare', 'generate']);
+    expect(keys).toBe(0);
+    // Given room again, it is asked and filled.
+    cache.setLimits({ maxBytes: 1024 * 1024 });
+    await generator.generate(request, new AbortController().signal);
+    expect(keys).toBe(1);
+    expect(cache.size).toBe(1);
+  });
+
   it('prepares only what the cache cannot serve', async () => {
     const prepared: number[] = [];
     const inner: WorldgenGenerator = {

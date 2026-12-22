@@ -2,8 +2,15 @@
  * Semantic tiles as they cross between threads. A decoded town tile is up to 100k small point
  * arrays, and structured cloning them one by one held the main thread 30-80 ms each way: once
  * as a decoder worker's reply, and again for every worker the tile went on to (surfaces, land
- * cover, worldgen). A packet carries the points in one Float64Array and the rest as JSON text.
+ * cover, worldgen). A packet carries the points in one Float64Array and the rest as text
+ * (packed-records.ts). It is also how a tile is kept while it shows (`keepTerrainSemanticTile`).
+ *
+ * A tile made from another on the way to the screen (its roads graded, its streets fitted) is
+ * told so (`deriveTerrainSemanticTilePacket`), and its packet is worked out if it is ever wanted:
+ * the first tile's, with what the last one replaced. Three or four edits follow one another on a
+ * bridged town tile, each replacing most roads of the one before, and nothing reads those between.
  */
+import { finishSteps, type PackedRecord, packRecordSteps, unpackRecord } from './packed-records';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import { overzoomTerrainSemanticTile } from './semantic-overzoom';
 import {
@@ -19,10 +26,10 @@ import {
   terrainSemanticTileContentHash,
 } from './semantic-types';
 
-/** A tile packed by packTerrainSemanticTile: the skeleton as JSON (or, failing that, as an
- * object) and every line's points in `points`. */
+/** A tile packed by packTerrainSemanticTile: the skeleton as UTF-8 text (or, failing that, as an
+ * object) and every line's points in `points` (packed-records.ts). */
 export interface TerrainSemanticTilePacket {
-  json?: string;
+  json?: Uint8Array;
   tile?: unknown;
   points: Float64Array;
   /** A tile composed with another's land cover (see composeTerrainSemanticTile). */
@@ -48,9 +55,15 @@ export interface TerrainSemanticTilePacket {
 
 /**
  * A derived tile's replacement for a collection: each entry the feature at that index of the
- * collection as it stood, or a new feature (cloned with the message).
+ * collection as it stood, or a new feature.
  */
 export interface TerrainSemanticTileEdit {
+  /**
+   * The collections below, packed as a tile is when there are new features among them: the other
+   * fields are then absent. A bridged town tile's graded roads are some thousands of small
+   * objects, which would be cloned with every message and kept whole with every kept packet.
+   */
+  packed?: { json: Uint8Array; points: Float64Array };
   buildings?: readonly (number | TerrainBuildingFeature)[];
   transportation?: readonly (number | TerrainTransportationFeature)[];
   landcover?: readonly (number | TerrainLandcoverFeature)[];
@@ -60,157 +73,63 @@ export interface TerrainSemanticTileEdit {
 
 const EDITABLE = ['buildings', 'transportation', 'landcover', 'pois'] as const;
 
-/** Marks a line moved into a packed tile's point buffer: `n` points from point `at`. */
-const LINE = '~line';
-interface PackedLine {
-  [LINE]: number;
-  n: number;
-}
 /**
- * An object or line the tile holds in more than one place (two features sharing a polygon list):
- * its first appearance defines it, `{ '~def': k, v }`, and later ones refer back, `{ '~ref': k }`,
- * so the receiver gets one object again, as a structured clone would give it. Points inside a
- * line are not tracked.
- */
-const DEF = '~def';
-const REF = '~ref';
-/**
- * A number JSON would lose (NaN, an infinity, -0), as `{ '~num': String(value) }`. Without it one
- * such number (a place at -0) sent the whole tile as an object, without a packet or a content
- * hash: cloned whole to every worker and serialized whole for cache keys.
- */
-const NUM = '~num';
-
-function isLine(value: readonly unknown[]): boolean {
-  if (value.length === 0) return false;
-  for (const point of value)
-    if (
-      !Array.isArray(point) ||
-      point.length !== 2 ||
-      typeof point[0] !== 'number' ||
-      typeof point[1] !== 'number'
-    )
-      return false;
-  return true;
-}
-
-function isPlainObject(value: object): boolean {
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
-}
-
-/**
- * A copy of `tile` whose lines (arrays of [u, v] points) are moved into one Float64Array; the
- * rest goes as JSON (numbers JSON would lose marked, see NUM) unless an undefined array entry or
- * a non-plain object would not survive it, else as an object. A browser parses JSON several times
- * faster than it deserializes the same objects from a structured clone.
- * unpackTerrainSemanticTile rebuilds every point and number exactly.
+ * A copy of `tile` whose points are moved into one Float64Array; the rest goes as text unless an
+ * undefined array entry or a non-plain object would not survive it, else as an object. A browser
+ * reads the text several times faster than it deserializes the same objects from a structured
+ * clone. unpackTerrainSemanticTile rebuilds every point and number exactly.
  */
 export function packTerrainSemanticTile(tile: TerrainSemanticTile): TerrainSemanticTilePacket {
-  // Which objects and lines appear more than once (see DEF).
-  const seen = new Set<object>();
-  const shared = new Map<object, number>();
-  const visit = (value: unknown): void => {
-    if (value === null || typeof value !== 'object') return;
-    if (seen.has(value)) {
-      if (!shared.has(value)) shared.set(value, -1);
-      return;
-    }
-    seen.add(value);
-    if (Array.isArray(value)) {
-      if (!isLine(value)) for (const entry of value) visit(entry);
-    } else if (isPlainObject(value)) for (const entry of Object.values(value)) visit(entry);
-  };
-  visit(tile);
-  let definitions = 0;
-  const values: number[] = [];
-  let jsonSafe = true;
-  const packValue = (value: object): unknown => {
-    if (Array.isArray(value)) {
-      if (isLine(value)) {
-        const line: PackedLine = { [LINE]: values.length / 2, n: value.length };
-        for (const point of value as [number, number][]) values.push(point[0], point[1]);
-        return line;
-      }
-      return value.map(pack);
-    }
-    if (!isPlainObject(value)) {
-      jsonSafe = false;
-      return value;
-    }
-    const copy: Record<string, unknown> = {};
-    // An absent optional property is the same with or without its undefined key.
-    for (const [key, entry] of Object.entries(value))
-      if (entry !== undefined) copy[key] = pack(entry);
-    return copy;
-  };
-  const pack = (value: unknown): unknown => {
-    if (typeof value === 'number') {
-      if (!Number.isFinite(value) || Object.is(value, -0))
-        return { [NUM]: Object.is(value, -0) ? '-0' : String(value) };
-      return value;
-    }
-    if (value === undefined) jsonSafe = false;
-    if (value === null || typeof value !== 'object') return value;
-    const id = shared.get(value);
-    if (id === undefined) return packValue(value);
-    if (id >= 0) return { [REF]: id };
-    const k = definitions++;
-    shared.set(value, k);
-    return { [DEF]: k, v: packValue(value) };
-  };
-  const packed = pack(tile);
-  const points = Float64Array.from(values);
-  return jsonSafe ? { json: JSON.stringify(packed), points } : { tile: packed, points };
+  return finishSteps(packRecordSteps(tile));
 }
 
-/** Rebuild a packed tile in place (it is the receiver's own copy). */
+/**
+ * `packTerrainSemanticTile` in steps: it yields every hundred or so features, a fraction of a
+ * millisecond of work each time, for a thread that also draws. The packet is the same.
+ */
+export function packTerrainSemanticTileSteps(
+  tile: TerrainSemanticTile,
+): Generator<void, TerrainSemanticTilePacket, void> {
+  return packRecordSteps(tile);
+}
+
+/**
+ * The tile a packet's `json`, or its `tile`, and `points` make. An object is taken apart in place
+ * (it is the receiver's own copy).
+ */
 export function unpackTerrainSemanticTile(
   packed: unknown,
   points: Float64Array,
 ): TerrainSemanticTile {
-  const defined: unknown[] = [];
-  const unpack = (value: unknown): unknown => {
-    if (value === null || typeof value !== 'object') return value;
-    if (Array.isArray(value)) {
-      for (let i = 0; i < value.length; i++) value[i] = unpack(value[i]);
-      return value;
-    }
-    if (!isPlainObject(value)) return value;
-    const record = value as Record<string, unknown>;
-    if (typeof record[NUM] === 'string') return Number(record[NUM]);
-    // Definitions come before their references in packing order, which unpacking follows.
-    if (typeof record[REF] === 'number') return defined[record[REF] as number];
-    if (typeof record[DEF] === 'number') {
-      const object = unpack(record.v);
-      defined[record[DEF] as number] = object;
-      return object;
-    }
-    const at = record[LINE];
-    if (typeof at === 'number') {
-      const n = record.n as number;
-      const line: [number, number][] = new Array(n);
-      for (let i = 0; i < n; i++)
-        line[i] = [points[(at + i) * 2] as number, points[(at + i) * 2 + 1] as number];
-      return line;
-    }
-    for (const key of Object.keys(record)) record[key] = unpack(record[key]);
-    return record;
-  };
-  return unpack(packed) as TerrainSemanticTile;
+  return unpackRecord(packed, points) as TerrainSemanticTile;
 }
 
 const packets = new WeakMap<TerrainSemanticTile, TerrainSemanticTilePacket>();
+/** Tiles told to be another with some features replaced, by the tile with a packet they are of. */
+const edited = new WeakMap<TerrainSemanticTile, TerrainSemanticTile>();
+
+/** A tile's packet, worked out now for one derived from another. */
+function packetOf(tile: TerrainSemanticTile): TerrainSemanticTilePacket | undefined {
+  const known = packets.get(tile);
+  if (known !== undefined) return known;
+  const base = edited.get(tile);
+  if (base === undefined) return undefined;
+  edited.delete(tile);
+  const packet = editedPacket(base, tile);
+  if (packet !== undefined) packets.set(tile, packet);
+  return packet;
+}
 
 /**
- * The packet `tile` arrived as from a decoder worker, to post on to other workers as is (without
- * transferring `points`: it is reused). Undefined for a tile made on this thread: post the tile
- * itself, as packing it here would cost more than the structured clone it saves.
+ * The packet `tile` arrived as from a decoder worker, or its base did (see
+ * deriveTerrainSemanticTilePacket), to post on to other workers as is (without transferring its
+ * buffers: it is reused). Undefined for a tile made on this thread from nothing packed: post the
+ * tile itself, or pack it if it is wanted more than once.
  */
 export function terrainSemanticTilePacket(
   tile: TerrainSemanticTile,
 ): TerrainSemanticTilePacket | undefined {
-  return packets.get(tile);
+  return packetOf(tile);
 }
 
 /** Internal: keep the packet a tile arrived as (see terrainSemanticTilePacket). */
@@ -260,19 +179,25 @@ export function createTerrainSemanticReader(
 } {
   if (!Number.isFinite(maxBytes) || maxBytes < 0)
     throw new RangeError('Invalid semantic cache budget');
-  const recent: { json: string; points: Float64Array; tile: TerrainSemanticTile; bytes: number }[] =
-    [];
+  const recent: {
+    json: Uint8Array;
+    points: Float64Array;
+    tile: TerrainSemanticTile;
+    bytes: number;
+  }[] = [];
   let bytes = 0;
   let peakBytes = 0;
   let hits = 0;
   let misses = 0;
-  const base = (json: string, points: Float64Array): TerrainSemanticTile => {
-    const cost = 256 + json.length * 8 + points.buffer.byteLength + points.byteLength * 5;
+  const base = (json: Uint8Array, points: Float64Array): TerrainSemanticTile => {
+    // Read back, a byte of text by shape makes some thirty of records.
+    const cost = 256 + json.length * 32 + points.buffer.byteLength + points.byteLength * 5;
     // Multiple tiles can have identical structure but different coordinates. Check the
     // actual content, including signed zeros. A hash or a tile address alone is insufficient.
     for (let i = recent.length - 1; i >= 0; i--) {
       const entry = recent[i];
-      if (!entry || entry.points.length !== points.length || entry.json !== json) continue;
+      if (!entry || entry.points.length !== points.length) continue;
+      if (!sameBytes(entry.json, json)) continue;
       if (!points.every((v, j) => Object.is(v, entry.points[j]))) continue;
       hits++;
       if (i !== recent.length - 1) {
@@ -282,7 +207,7 @@ export function createTerrainSemanticReader(
       return entry.tile;
     }
     misses++;
-    const tile = unpackTerrainSemanticTile(JSON.parse(json), points);
+    const tile = unpackTerrainSemanticTile(json, points);
     if (options.freeze === true) freezeTile(tile);
     if (cost <= maxBytes) {
       while (recent.length >= 12 || bytes + cost > maxBytes) {
@@ -306,19 +231,22 @@ export function createTerrainSemanticReader(
   };
 }
 
+function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
 function readPacket(
   packet: TerrainSemanticTilePacket,
-  base?: (json: string, points: Float64Array) => TerrainSemanticTile,
+  base?: (json: Uint8Array, points: Float64Array) => TerrainSemanticTile,
 ): TerrainSemanticTile {
   // A fresh top-level record keeps land cover, replacement indices, and built-up
   // evidence specific to this request. Object skeletons must be unpacked in place.
   let tile =
     base && packet.json !== undefined
       ? { ...base(packet.json, packet.points) }
-      : unpackTerrainSemanticTile(
-          packet.json !== undefined ? JSON.parse(packet.json) : packet.tile,
-          packet.points,
-        );
+      : unpackTerrainSemanticTile(packet.json ?? packet.tile, packet.points);
   if (packet.overzoom !== undefined) {
     const { from, to, buffer } = packet.overzoom;
     tile = overzoomTerrainSemanticTile(tile, from, to, buffer === undefined ? {} : { buffer });
@@ -329,7 +257,11 @@ function readPacket(
     if (packet.landcoverPois && tile.pois === undefined && land.pois !== undefined)
       tile.pois = land.pois;
   }
-  for (const edit of packet.edits ?? []) {
+  for (const given of packet.edits ?? []) {
+    const edit: TerrainSemanticTileEdit =
+      given.packed === undefined
+        ? given
+        : (unpackRecord(given.packed.json, given.packed.points) as TerrainSemanticTileEdit);
     const buildings = edit.buildings;
     if (buildings !== undefined) {
       const from = tile.buildings;
@@ -364,7 +296,7 @@ function readPacket(
   return tile;
 }
 
-/** Whether a packet decodes afresh each time: its skeleton, and any it derives from, is JSON text. */
+/** Whether a packet decodes afresh each time: its skeleton, and any it derives from, is text. */
 function redecodable(packet: TerrainSemanticTilePacket): boolean {
   return (
     packet.json !== undefined && (packet.landcover === undefined || redecodable(packet.landcover))
@@ -379,7 +311,7 @@ function redecodable(packet: TerrainSemanticTilePacket): boolean {
  * that each collection walks. Other tiles are kept as they are.
  */
 export function keepTerrainSemanticTile(tile: TerrainSemanticTile): () => TerrainSemanticTile {
-  const packet = packets.get(tile);
+  const packet = packetOf(tile);
   // Each call made in a function of its own: closures share their function's scope, and one
   // holding the tile would keep it for the other too.
   if (packet === undefined || !redecodable(packet)) return keptWhole(tile);
@@ -428,7 +360,7 @@ export function deriveOverzoomTerrainSemanticTilePacket(
   buffer?: number,
 ): void {
   if (tile === ancestor) return;
-  const packet = packets.get(ancestor);
+  const packet = packetOf(ancestor);
   if (
     packet !== undefined &&
     packet.overzoom === undefined &&
@@ -468,7 +400,7 @@ export function deriveBuiltUpTerrainSemanticTilePacket(
     packets.has(derived)
   )
     return;
-  const packet = packets.get(base);
+  const packet = packetOf(base);
   if (packet === undefined) return;
   const before = base as unknown as Record<string, unknown>;
   const after = derived as unknown as Record<string, unknown>;
@@ -519,37 +451,50 @@ export function deriveTerrainSemanticTileContentHash(
 }
 
 /**
- * Remember a packet for `derived`, made from `base` by replacing its buildings, transportation,
- * land cover or POIs while keeping most features as they are: `base`'s packet and the edit. A
- * footprint-filtered or road-replaced town tile then crosses to a worker without being cloned
- * whole, 7-10 ms of main thread each time. Nothing is remembered when `base` has no packet, when
- * anything else differs, when the derived tile drops its POI list altogether, or when a new
- * feature shares a line, ring or object with a kept one: a clone keeps that sharing and an edit
- * would not.
+ * Note that `derived` is `base` with some of its buildings, transportation, land cover or POIs
+ * replaced and most features kept as they are, so that its packet, when one is wanted, is
+ * `base`'s and the edit. A footprint-filtered or road-replaced town tile then crosses to a worker
+ * without being cloned whole, 7-10 ms of main thread each time, and is kept without its features.
+ * It has no packet when `base` has none, when anything else differs, when the derived tile drops
+ * its POI list altogether, or when a new feature shares a line, ring or object with a kept one: a
+ * clone keeps that sharing and an edit would not.
  */
 export function deriveTerrainSemanticTilePacket(
   base: TerrainSemanticTile,
   derived: TerrainSemanticTile,
 ): void {
-  if (derived === base || packets.has(derived)) return;
-  const packet = packets.get(base);
-  if (packet === undefined) return;
+  if (derived === base || packets.has(derived) || edited.has(derived)) return;
+  // Of an edit of an edit, only the first tile and the last are read (see the module comment).
+  const from = packets.has(base) ? base : edited.get(base);
+  if (from !== undefined && editable(from, derived)) edited.set(derived, from);
+}
+
+/** Whether two tiles differ, if at all, in what an edit replaces. */
+function editable(base: TerrainSemanticTile, derived: TerrainSemanticTile): boolean {
   const before = base as unknown as Record<string, unknown>;
   const after = derived as unknown as Record<string, unknown>;
   for (const key of new Set([...Object.keys(before), ...Object.keys(after)]))
-    if (!(EDITABLE as readonly string[]).includes(key) && before[key] !== after[key]) return;
+    if (!(EDITABLE as readonly string[]).includes(key) && before[key] !== after[key]) return false;
+  // Only `pois` is optional. A tile without the list is not the tile with an empty one.
+  return EDITABLE.every((key) => base[key] === derived[key] || derived[key] !== undefined);
+}
+
+/** `base`'s packet and what `derived` replaced of it: see deriveTerrainSemanticTilePacket. */
+function editedPacket(
+  base: TerrainSemanticTile,
+  derived: TerrainSemanticTile,
+): TerrainSemanticTilePacket | undefined {
+  const packet = packets.get(base);
+  if (packet === undefined) return undefined;
   const edit: { -readonly [K in keyof TerrainSemanticTileEdit]: TerrainSemanticTileEdit[K] } = {};
   const kept: object[] = [];
   const fresh = new Set<object>();
   for (const key of EDITABLE) {
     if (base[key] === derived[key]) continue;
-    // Only `pois` is optional. A tile without the list is not the tile with an empty one.
-    const to = derived[key] as readonly object[] | undefined;
-    if (to === undefined) return;
     const from = (base[key] ?? []) as readonly object[];
     const index = new Map<object, number>();
     for (const [i, feature] of from.entries()) index.set(feature, i);
-    const entries = to.map((feature) => {
+    const entries = ((derived[key] ?? []) as readonly object[]).map((feature) => {
       const at = index.get(feature);
       if (at !== undefined) kept.push(feature);
       else for (const part of featureParts(feature)) fresh.add(part);
@@ -557,13 +502,18 @@ export function deriveTerrainSemanticTilePacket(
     });
     (edit as Record<string, unknown>)[key] = entries;
   }
+  if (Object.keys(edit).length === 0) return packet;
   if (fresh.size > 0)
     for (const feature of kept)
-      for (const part of featureParts(feature)) if (fresh.has(part)) return;
-  packets.set(
-    derived,
-    Object.keys(edit).length === 0 ? packet : { ...packet, edits: [...(packet.edits ?? []), edit] },
-  );
+      for (const part of featureParts(feature)) if (fresh.has(part)) return undefined;
+  const { json, points }: Partial<PackedRecord> = finishSteps(packRecordSteps(edit));
+  return {
+    ...packet,
+    edits: [
+      ...(packet.edits ?? []),
+      json !== undefined && points !== undefined ? { packed: { json, points } } : edit,
+    ],
+  };
 }
 
 /**
@@ -583,8 +533,8 @@ export function composeTerrainSemanticTile(
       ? { pois: land.pois }
       : {}),
   };
-  const base = packets.get(features);
-  const cover = packets.get(land);
+  const base = packetOf(features);
+  const cover = packetOf(land);
   if (base !== undefined && cover !== undefined && base.landcover === undefined)
     packets.set(tile, {
       ...base,

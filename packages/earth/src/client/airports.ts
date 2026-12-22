@@ -5,6 +5,7 @@ import type {
 } from '@bendyline/molen-terrain/client';
 import {
   createEmptyTerrainSemanticTile,
+  deriveTerrainSemanticTilePacket,
   pointInPolygon,
   type TerrainPackageAttribution,
   type TerrainSemanticPoint,
@@ -298,7 +299,7 @@ export async function createEarthAirports(
           ),
         );
       };
-      return {
+      const augmented: TerrainSemanticTile = {
         ...tile,
         landcover: [
           ...tile.landcover.filter(
@@ -329,6 +330,8 @@ export async function createEarthAirports(
           })),
         ],
       };
+      deriveTerrainSemanticTilePacket(tile, augmented);
+      return augmented;
     },
   };
 }

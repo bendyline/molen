@@ -20,6 +20,7 @@
  */
 import type { TerrainGroundCorrection } from './ground-caps';
 import type { Heightfield } from './heightfield';
+import { keepTerrainFeatures, type TerrainKeptFeatures } from './kept-features';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import {
   type TerrainPyramidDescriptor,
@@ -36,6 +37,7 @@ import {
   ROAD_CARRIAGEWAY_REACH,
   ROAD_PROFILE_WINDOW,
   type RoadEarthworkLine,
+  type RoadProfiles,
   roadCarriagewayKey,
   roadEarthworkLineReaches,
   roadEarthworkLines,
@@ -60,6 +62,7 @@ import {
   roadSeparationSignature,
 } from './road-separation';
 import type { TerrainSemanticTileRenderer, TerrainSemanticTileSource } from './semantic-client';
+import { deriveTerrainSemanticTilePacket } from './semantic-packet';
 import type {
   TerrainBridgeProfileSample,
   TerrainSemanticLine,
@@ -75,6 +78,7 @@ import {
   TERRAIN_TUNNEL_INWARD_REACH,
   TERRAIN_TUNNEL_TROUGH_MAX,
   type TerrainTunnelCutting,
+  type TerrainTunnelPortalSeed,
   type TerrainTunnelPortalSource,
   terrainTunnelCutting,
   terrainTunnelCuttingDepthsFor,
@@ -188,85 +192,84 @@ const NO_LINES: TerrainSemanticLine[] = [];
  * A tile's roads as the cache keeps them (`roadsOf`). The cache keeps the roads of the 160 tiles
  * around those graded last, where the source keeps a few dozen tiles whole, and a town tile's
  * roads are thousands of points, each an array of its own: 0.8 million objects along the Strip
- * that every full collection walked. So the ways are kept here without their lines and the
- * points in one array; while the source's tile lives its roads are answered as they are, and
- * after, the lines are made again, the same numbers in the same order.
+ * that every full collection walked. So they are kept as `keepTerrainFeatures` keeps them: while
+ * the source's tile lives its roads are answered as they are, and after, made again.
  */
 class KeptRoads implements TileRoads {
-  readonly water: readonly TerrainWaterFeature[];
   lines?: RoadEarthworkLine[];
   open?: Float64Array;
-  /** The roads as last answered, or the source's own. */
-  private live: WeakRef<readonly TerrainTransportationFeature[]>;
-  /** The source tile's roads, monorails among them, when guideways are left out of these. */
-  private readonly source: WeakRef<readonly TerrainTransportationFeature[]> | undefined;
-  private readonly ways: readonly TerrainTransportationFeature[];
-  /** Where each way's lines end in `pointEnds`. */
-  private readonly lineEnds: Uint32Array;
-  /** Where each line's points end in `points`, counted in points. */
-  private readonly pointEnds: Uint32Array;
-  private readonly points: Float64Array;
+  private readonly roads: TerrainKeptFeatures<TerrainTransportationFeature>;
+  private readonly waters: TerrainKeptFeatures<TerrainWaterFeature>;
 
   constructor(
     tile: Pick<TerrainSemanticTile, 'transportation' | 'water'>,
     withoutMonorails: boolean,
   ) {
-    const roads = withoutMonorails
-      ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
-      : tile.transportation;
-    this.water = tile.water;
-    this.live = new WeakRef(roads);
-    this.source = withoutMonorails ? new WeakRef(tile.transportation) : undefined;
-    let lineCount = 0,
-      pointCount = 0;
-    for (const feature of roads) {
-      lineCount += feature.lines.length;
-      for (const line of feature.lines) pointCount += line.length;
-    }
-    this.ways = roads.map((feature) => ({ ...feature, lines: NO_LINES }));
-    this.lineEnds = new Uint32Array(roads.length);
-    this.pointEnds = new Uint32Array(lineCount);
-    this.points = new Float64Array(pointCount * 2);
-    let line = 0,
-      at = 0;
-    roads.forEach((feature, f) => {
-      for (const points of feature.lines) {
-        for (const [u, v] of points) {
-          this.points[at++] = u;
-          this.points[at++] = v;
-        }
-        this.pointEnds[line++] = at / 2;
-      }
-      this.lineEnds[f] = line;
-    });
+    this.roads = keepTerrainFeatures(
+      withoutMonorails
+        ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+        : tile.transportation,
+    );
+    this.waters = keepTerrainFeatures(tile.water);
   }
 
   get transportation(): readonly TerrainTransportationFeature[] {
-    let roads = this.live.deref();
-    if (roads === undefined) {
-      const source = this.source?.deref();
-      roads = source
-        ? source.filter((feature) => !isTerrainMonorail(feature))
-        : this.ways.map((way, f) => ({ ...way, lines: this.linesOf(f) }));
-      this.live = new WeakRef(roads);
-    }
-    return roads;
+    return this.roads.features();
   }
 
-  private linesOf(f: number): TerrainSemanticLine[] {
-    const { lineEnds, pointEnds, points } = this;
-    const first = f === 0 ? 0 : (lineEnds[f - 1] as number);
-    const lines: TerrainSemanticLine[] = new Array((lineEnds[f] as number) - first);
-    for (let l = first; l < (lineEnds[f] as number); l++) {
-      const from = l === 0 ? 0 : (pointEnds[l - 1] as number),
-        to = pointEnds[l] as number;
-      const line: TerrainSemanticLine = new Array(to - from);
-      for (let k = from; k < to; k++)
-        line[k - from] = [points[k * 2] as number, points[k * 2 + 1] as number];
-      lines[l - first] = line;
-    }
-    return lines;
+  get water(): readonly TerrainWaterFeature[] {
+    return this.waters.features();
   }
+}
+
+/** Side of the cells `approachesReach` marks, meters. */
+const APPROACH_CELL = 64;
+
+/**
+ * Whether a way (`reach` its half width) or an end within world bounds can be read by the profile
+ * of one of these approaches (`roadProfiles`): it comes near enough to some approach, give or
+ * take a cell.
+ */
+function approachesReach(
+  seeds: readonly TerrainTunnelPortalSeed[],
+): (bounds: readonly [number, number, number, number], reach: number) => boolean {
+  const cellOf = (value: number): number => Math.floor(value / APPROACH_CELL);
+  const marked = new Set<number>();
+  const key = (cx: number, cz: number): number => (cx + 0x2000000) * 0x4000000 + cz + 0x2000000;
+  for (const { x, z, chain, approach } of seeds) {
+    const reach = roadGradedHalfWidth(approach) + ROAD_CARRIAGEWAY_REACH + ROAD_PROFILE_WINDOW;
+    let minX = x,
+      minZ = z,
+      maxX = x,
+      maxZ = z;
+    for (let i = 0; i + 1 < chain.length; i += 2) {
+      minX = Math.min(minX, chain[i] as number);
+      maxX = Math.max(maxX, chain[i] as number);
+      minZ = Math.min(minZ, chain[i + 1] as number);
+      maxZ = Math.max(maxZ, chain[i + 1] as number);
+    }
+    for (let cz = cellOf(minZ - reach); cz <= cellOf(maxZ + reach); cz++)
+      for (let cx = cellOf(minX - reach); cx <= cellOf(maxX + reach); cx++) marked.add(key(cx, cz));
+  }
+  return ([minX, minZ, maxX, maxZ], reach) => {
+    for (let cz = cellOf(minZ - reach); cz <= cellOf(maxZ + reach); cz++)
+      for (let cx = cellOf(minX - reach); cx <= cellOf(maxX + reach); cx++)
+        if (marked.has(key(cx, cz))) return true;
+    return false;
+  };
+}
+
+/**
+ * An approach's profile as its cutting reads it. A function of its own: a cutting is kept long
+ * after the tiles around it, and a closure made beside theirs would hold all nine.
+ */
+function approachProfile(
+  profiles: RoadProfiles,
+  approach: TerrainTransportationFeature,
+): (x: number, z: number, dx: number, dz: number, behind: number) => number {
+  const road = roadCarriagewayKey(approach);
+  const halfWidth = roadGradedHalfWidth(approach);
+  return (x, z, dx, dz, behind) => profiles.at(road, halfWidth, x, z, dx, dz, behind);
 }
 
 /** One graded way of a solve: what kind of road it is, and its stations (see `SOLVED_STRIDE`). */
@@ -631,25 +634,28 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       // An approach is graded as the ways around it read their profiles together (where it
       // ends, the divided road it is part of or runs into: `roadProfiles`), and its bore begins
       // at that height.
+      // Read from the ways near the approaches alone: the cuttings keep what they read, and the
+      // ways of all nine tiles were most of what 64 tiles' cuttings held.
+      const reached = approachesReach(seeds);
+      const lines: RoadEarthworkLine[] = [];
       const open: number[] = [];
-      const profiles = roadProfiles(
-        ground,
-        around.flatMap(({ dx, dz, roads: tile }) => {
-          const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
-          tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
-          tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
-          for (const value of tile.open) open.push(value);
-          return tile.lines;
-        }),
-        Float64Array.from(open),
+      for (const { dx, dz, roads: tile } of around) {
+        const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+        tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
+        for (const line of tile.lines) if (reached(line.bounds, line.halfWidth)) lines.push(line);
+        tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
+        const ends = tile.open;
+        for (let i = 0; i + 3 < ends.length; i += 4) {
+          const x = ends[i] as number,
+            z = ends[i + 1] as number;
+          if (reached([x, z, x, z], 0))
+            open.push(x, z, ends[i + 2] as number, ends[i + 3] as number);
+        }
+      }
+      const profiles = roadProfiles(ground, lines, Float64Array.from(open));
+      return seeds.map((seed) =>
+        terrainTunnelCutting(seed, ground, approachProfile(profiles, seed.approach)),
       );
-      return seeds.map((seed) => {
-        const road = roadCarriagewayKey(seed.approach);
-        const halfWidth = roadGradedHalfWidth(seed.approach);
-        return terrainTunnelCutting(seed, ground, (x, z, dx, dz, behind) =>
-          profiles.at(road, halfWidth, x, z, dx, dz, behind),
-        );
-      });
     })().catch(() => undefined);
     void work.then((value) => {
       if (value === undefined && cuttings.get(key) === work) cuttings.delete(key);
@@ -1437,7 +1443,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
           profiles.set(f, lines);
         }
         if (profiles.size === 0) return tile;
-        return {
+        const graded: TerrainSemanticTile = {
           ...tile,
           transportation: tile.transportation.flatMap((feature, f) => {
             const lines = profiles.get(f);
@@ -1450,6 +1456,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             });
           }),
         };
+        // The packet the tile came as, and these roads: without it the graded tile was cloned
+        // whole to each worker, and kept whole by every layer that keeps its tiles.
+        deriveTerrainSemanticTilePacket(tile, graded);
+        return graded;
       })();
       gradedTiles.set(tile, work);
       // A cancelled or failed pass is tried again by the next caller.
