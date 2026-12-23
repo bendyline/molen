@@ -17,11 +17,16 @@ function flag(params: URLSearchParams, name: string): boolean | undefined {
   throw new Error(`invalid ?${name}=${value}; expected 0 or 1`);
 }
 
-/** On WebGL, `?ao=0` and `?bloom=0` leave out ambient occlusion and bloom, for comparison. */
-export function selectedScreenEffects(params: URLSearchParams): EarthScreenEffects {
+/**
+ * On WebGL, `?ao=0`, `?contact=0`, `?bloom=0` and `?grade=0` leave out ambient occlusion, contact
+ * shadows, bloom and the color grade, for comparison.
+ */
+export function selectedScreenEffects(params: URLSearchParams): Required<EarthScreenEffects> {
   return {
     occlusion: flag(params, 'ao') !== false,
+    contactShadows: flag(params, 'contact') !== false,
     bloom: flag(params, 'bloom') !== false,
+    grade: flag(params, 'grade') !== false,
   };
 }
 

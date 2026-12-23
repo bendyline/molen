@@ -313,6 +313,16 @@ export default function design({ kit: k, space, slots: all }) {
         .filter((name) => name.startsWith('body-'))
         .map((name) => [name, { color }]),
     );
+  /**
+   * The parts in the model's second gray besides fins and stabilators: chin pods, spoilers and
+   * (the airframe slot) the ventral fins. Left out, they keep that gray under every scheme.
+   */
+  const trim = (color, ventral = color) =>
+    Object.fromEntries(
+      Object.keys(all)
+        .filter((name) => /^upper-F14-(airframe|chin|spoiler)-/.test(name))
+        .map((name) => [name, { color: name.startsWith('upper-F14-airframe-') ? ventral : color }]),
+    );
   const rudder = (side) => `body-F14-rudder-${side}-F14-gray`;
   /** Fin and rudder paint on both sides; `zones(slot)` builds a slot's zones. */
   const tail = (color, zones) =>
@@ -390,11 +400,12 @@ export default function design({ kit: k, space, slots: all }) {
         label: 'VF-103 Jolly Rogers, 2002',
         provenance: {
           kind: 'inspired',
-          note: 'VF-103 F-14B scheme from the referenced US Navy photograph, applied to the F-14D model: FS 36375 light ghost gray airframe, gloss black fins and rudders with a yellow cap, the white skull and crossbones redrawn as original vector art and centred on fin and rudder, white 03 under the cap, the black sash with yellow edges across the forward fuselage carrying the full-color national insignia, NAVY titles and modex 103. The ship name on the fin, the VF-103 ventral titles and the striped tanks are omitted. Colors and marking sizes are approximations.',
+          note: 'VF-103 F-14B scheme from the referenced US Navy photograph, applied to the F-14D model: FS 36375 light ghost gray airframe, gloss black fins, rudders and ventral fins with a yellow fin cap, the white skull and crossbones redrawn as original vector art and centred on fin and rudder, white 03 under the cap, the black sash with yellow edges across the forward fuselage carrying the full-color national insignia, NAVY titles and modex 103. The ship name on the fin, the VF-103 titles and yellow edge of the ventral fins and the striped tanks are omitted. Colors and marking sizes are approximations.',
           references: [references.vf103],
         },
         paints: {
           ...wholeBody(GHOST_LIGHT),
+          ...trim(GHOST_LIGHT, BLACK),
           ...tail(BLACK, cap(YELLOW)),
           ...stabilators(GHOST_LIGHT),
         },
@@ -419,6 +430,7 @@ export default function design({ kit: k, space, slots: all }) {
         },
         paints: {
           ...wholeBody(GHOST_DARK),
+          ...trim(GHOST_DARK),
           ...tail(GHOST_LIGHT),
           ...stabilators(GHOST_DARK),
         },
@@ -438,11 +450,12 @@ export default function design({ kit: k, space, slots: all }) {
         label: 'VF-2 Bounty Hunters CAG, 2002',
         provenance: {
           kind: 'inspired',
-          note: "VF-2 F-14D commander's aircraft from the referenced 2002 US Navy photograph: ghost gray airframe, orange fin cap, and the band of blue, white and red that fans across fins and rudders from the leading-edge root to the trailing edge, with white stars in the blue and red, the black italic NE tail code and the squadron skull (original vector art) at its forward end; maroon 00 under the cap, the blue-white-red sash with the full-color national insignia under the front cockpit, modex 100 and NAVY titles. The orange ventral fins and the striped tanks are omitted. Approximate colors; band edges measured from the photograph.",
+          note: "VF-2 F-14D commander's aircraft from the referenced 2002 US Navy photograph: ghost gray airframe, orange fin cap and ventral fins, and the band of blue, white and red that fans across fins and rudders from the leading-edge root to the trailing edge, with white stars in the blue and red, the black italic NE tail code and the squadron skull (original vector art) at its forward end; maroon 00 under the cap, the blue-white-red sash with the full-color national insignia under the front cockpit, modex 100 and NAVY titles. The black band and lettering on the ventral fins and the striped tanks are omitted. Approximate colors; band edges measured from the photograph.",
           references: [references.vf2],
         },
         paints: {
           ...wholeBody(GHOST_LIGHT),
+          ...trim(GHOST_LIGHT, ORANGE),
           ...tail(GHOST_LIGHT, bountyBand),
           ...stabilators(GHOST_LIGHT),
         },
@@ -470,6 +483,7 @@ export default function design({ kit: k, space, slots: all }) {
         },
         paints: {
           ...wholeBody(GHOST_LIGHT),
+          ...trim(GHOST_LIGHT),
           ...tail(GHOST_LIGHT),
           ...stabilators(GHOST_LIGHT),
         },

@@ -92,10 +92,17 @@ export { computeClipTime, ThreeSceneBackend } from './three/backend';
 export type { EnvironmentData } from './three/environment';
 export { applyEnvironment, defaultEnvironment } from './three/environment';
 export type { FarShadowInfo } from './three/far-shadow';
-export type { BloomSettings } from './three/frame-effects';
-export { BLOOM_DEFAULTS, resolveBloom } from './three/frame-effects';
+export type { BloomSettings, ContactShadowSettings } from './three/frame-effects';
+export {
+  BLOOM_DEFAULTS,
+  CONTACT_SHADOW_DEFAULTS,
+  resolveBloom,
+  resolveContactShadows,
+} from './three/frame-effects';
 export type { GpuFrameTimer, GpuFrameTimerOptions } from './three/gpu-frame-timer';
 export { createGpuFrameTimer } from './three/gpu-frame-timer';
+export type { GradeSettings } from './three/grade';
+export { GRADE_DEFAULTS, resolveGrade } from './three/grade';
 export type { GroupDrawListInfo } from './three/group-draw-lists';
 export type { HazeSettings } from './three/haze';
 export { HAZE_DEFAULTS } from './three/haze';
@@ -217,6 +224,16 @@ export {
 export type { StaticBatchOptions } from './three/static-batches';
 export type { ShadowSubject, SubjectShadowInfo } from './three/subject-shadow';
 export { measureShadowSubject } from './three/subject-shadow';
+export type {
+  MaterialLayers,
+  TextureLayerFormat,
+  TextureLayersOptions,
+} from './three/texture-layers';
+export {
+  createMaterialLayers,
+  supportsTextureLayers,
+  TextureLayers,
+} from './three/texture-layers';
 export type { AmbientOcclusionOptions } from './three/webgpu-ambient-occlusion';
 export type { CloudPeak } from './weather/cloud-formations';
 export type { CloudQuality } from './weather/clouds';

@@ -78,6 +78,8 @@ const OPEN = [
 /** Where the walls meet, and the foot of the back wall. */
 const CORNER = [135, 140] as const;
 const FOOT = [260, 194] as const;
+/** The ground beside the low block, away from the sun. */
+const BESIDE_BLOCK = [261, 249] as const;
 
 it('undoes every tone curve it says it can', async () => {
   const steps = await page.evaluate(() => window.curveQA());
@@ -119,6 +121,52 @@ it('glows round a lamp, not round a pin, and leaves the rest as drawn', async ()
   // Its middle is white, and beside it the wall is what it is without the pin.
   expect(pinned.at(338, 147)).toBe(255);
   for (const x of [354, 360, 370]) expect(pinned.at(x, 147)).toBe(bloom.at(x, 147));
+}, 60_000);
+
+it('casts a short shadow of the sun beside a low block, by day and not onto open ground', async () => {
+  const sunny = await draw('sunny', { sun: 3 });
+  const contact = await draw('contact', { sun: 3, contact: { length: 1 } });
+  for (const [x, y] of OPEN) expect(contact.at(x, y), `open at ${x}, ${y}`).toBe(sunny.at(x, y));
+  // The ground at the block's foot has lost the sun, and keeps the sky.
+  const [x, y] = BESIDE_BLOCK;
+  expect(contact.at(x, y)).toBeLessThan(sunny.at(x, y) - 40);
+  const plain = await draw('plain');
+  expect(contact.at(x, y)).toBeGreaterThanOrEqual(plain.at(x, y) - 2);
+  // Nothing to take where the sun gives nothing, nor after dark, when what is not sky is a lamp's.
+  const dull = await draw('contact-dull', { contact: { length: 1 } });
+  expect(dull.pixels).toEqual(plain.pixels);
+  const night = await draw('contact-night', { sun: 3, contact: { length: 1 }, night: 1 });
+  expect(night.pixels).toEqual(sunny.pixels);
+}, 60_000);
+
+it('leaves no dark outline round the leaves of a crown', async () => {
+  // The leaves in front stand in the sun of those behind. A leaf's alpha is how much of a pixel it
+  // covers, which along its edge must not be taken for how much of its light is the sun's.
+  const sunny = await draw('leaves', { sun: 3, leaves: true });
+  const contact = await draw('leaves-contact', { sun: 3, leaves: true, contact: { length: 1 } });
+  let darker = 0;
+  for (let y = 70; y < 150; y++)
+    for (let x = 175; x < 305; x++) if (contact.at(x, y) < sunny.at(x, y) - 12) darker++;
+  expect(darker).toBeLessThan(20);
+}, 60_000);
+
+it('grades the finished frame a little, and only once', async () => {
+  const plain = await draw('plain');
+  const graded = await draw('graded', { grade: {} });
+  let most = 0;
+  let changed = 0;
+  for (let i = 0; i < plain.pixels.length; i++) {
+    const by = Math.abs((graded.pixels[i] as number) - (plain.pixels[i] as number));
+    most = Math.max(most, by);
+    if (by > 0) changed++;
+  }
+  expect(changed).toBeGreaterThan(plain.pixels.length / 10);
+  expect(most).toBeLessThan(12);
+  // A lens brings its own.
+  const lens = { blur: 0, vignette: 0 };
+  const alone = await draw('lens-grade', { lens });
+  const both = await draw('lens-grade-both', { lens, grade: {} });
+  expect(both.pixels).toEqual(alone.pixels);
 }, 60_000);
 
 it('draws the same through the lens, and through a target the renderer had from the start', async () => {

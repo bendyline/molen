@@ -41,8 +41,9 @@ export interface EarthPerformanceTier {
    */
   lens: boolean;
   /**
-   * Whether ambient occlusion and bloom are drawn on WebGL (`EarthViewEffects`): High and Ultra
-   * only, as they are full-screen passes over a frame that must then be drawn off the canvas.
+   * Whether the screen effects are drawn on WebGL, and the sun's shadows blur with distance
+   * (`EarthViewEffects`): High and Ultra only. The effects are full-screen passes over a frame that
+   * must then be drawn off the canvas, and the blur is some forty shadow lookups along an edge.
    */
   screenEffects: boolean;
   /**

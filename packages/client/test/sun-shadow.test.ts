@@ -6,7 +6,7 @@ import {
   NearShadow,
   type NearShadowView,
 } from '../src/three/near-shadow';
-import { injectSunShadow } from '../src/three/sun-shadow';
+import { createSunSoftUniforms, injectSunShadow } from '../src/three/sun-shadow';
 import { createCloudShadowUniforms, injectCloudShadows } from '../src/weather/cloud-shadows';
 
 const shaderOf = (lib: {
@@ -25,9 +25,10 @@ describe('the sun shadow lookup', () => {
   it('replaces three’s in lit shaders only, with or without the cloud shadow before it', () => {
     const near = createNearShadowUniforms();
     const far = createFarShadowUniforms();
+    const soft = createSunSoftUniforms();
     const lit = shaderOf(THREE.ShaderLib.standard);
     // Guards three upgrades: the chunks and the shadow lookup it replaces must still exist.
-    expect(injectSunShadow(lit, near, far)).toBe(true);
+    expect(injectSunShadow(lit, near, far, soft)).toBe(true);
     expect(lit.vertexShader).toContain('vMolenNearShadowCoord = ( molenNearShadowMatrix');
     expect(lit.vertexShader).toContain('vMolenFarShadowCoord = ( molenFarShadowMatrix');
     expect(lit.fragmentShader).toContain(CHOICE);
@@ -35,15 +36,16 @@ describe('the sun shadow lookup', () => {
     expect(lit.fragmentShader).not.toContain('getShadow( directionalShadowMap[ i ]');
     expect(lit.uniforms.molenNearShadowMap).toBe(near.molenNearShadowMap);
     expect(lit.uniforms.molenFarShadowMap).toBe(far.molenFarShadowMap);
+    expect(lit.uniforms.molenSunSoft).toBe(soft.molenSunSoft);
 
     const clouded = shaderOf(THREE.ShaderLib.standard);
     injectCloudShadows(clouded, createCloudShadowUniforms(new THREE.Texture()));
-    expect(injectSunShadow(clouded, near, far)).toBe(true);
+    expect(injectSunShadow(clouded, near, far, soft)).toBe(true);
     expect(clouded.fragmentShader).toContain('molenCloudShadowAt( geometryPosition');
     expect(clouded.fragmentShader).toContain(CHOICE);
 
     const unlit = shaderOf(THREE.ShaderLib.basic);
-    expect(injectSunShadow(unlit, near, far)).toBe(false);
+    expect(injectSunShadow(unlit, near, far, soft)).toBe(false);
     expect(unlit.fragmentShader).toBe(THREE.ShaderLib.basic.fragmentShader);
     expect(unlit.uniforms).toEqual({});
   });

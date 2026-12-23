@@ -123,8 +123,11 @@ export interface TerrainFeatureGeometry {
   bridgeApproachProfile?: TerrainBridgeProfileSample[];
 }
 
-/** Numbers to a profile sample: its point, elevation, flatness, and ground and anchor or NaN. */
-const SAMPLE_STRIDE = 6;
+/**
+ * Numbers to a profile sample: its point, elevation and flatness, and its ground, anchor, bank
+ * (x and z) and where its ground is (x and z), each NaN where the sample leaves it out.
+ */
+export const SAMPLE_STRIDE = 10;
 
 /** A bridge profile's samples as numbers, `SAMPLE_STRIDE` each, put at `at` of `into`. */
 export function packBridgeProfile(
@@ -132,13 +135,18 @@ export function packBridgeProfile(
   into: Float64Array | number[],
   at: number,
 ): number {
-  for (const { point, elevation, flatness, ground, anchor } of samples) {
+  for (const sample of samples) {
+    const { point, elevation, flatness, ground, anchor, bankX, bankZ, anchorX, anchorZ } = sample;
     into[at++] = point[0];
     into[at++] = point[1];
     into[at++] = elevation;
     into[at++] = flatness;
     into[at++] = ground ?? Number.NaN;
     into[at++] = anchor ?? Number.NaN;
+    into[at++] = bankX ?? Number.NaN;
+    into[at++] = bankZ ?? Number.NaN;
+    into[at++] = anchorX ?? Number.NaN;
+    into[at++] = anchorZ ?? Number.NaN;
   }
   return at;
 }
@@ -157,9 +165,17 @@ export function unpackBridgeProfile(
       flatness: values[at + 3] as number,
     };
     const ground = values[at + 4] as number,
-      anchor = values[at + 5] as number;
+      anchor = values[at + 5] as number,
+      bankX = values[at + 6] as number,
+      bankZ = values[at + 7] as number,
+      anchorX = values[at + 8] as number,
+      anchorZ = values[at + 9] as number;
     if (!Number.isNaN(ground)) sample.ground = ground;
     if (!Number.isNaN(anchor)) sample.anchor = anchor;
+    if (!Number.isNaN(bankX)) sample.bankX = bankX;
+    if (!Number.isNaN(bankZ)) sample.bankZ = bankZ;
+    if (!Number.isNaN(anchorX)) sample.anchorX = anchorX;
+    if (!Number.isNaN(anchorZ)) sample.anchorZ = anchorZ;
     samples[i] = sample;
   }
   return samples;

@@ -481,6 +481,30 @@ pixels and its old entries are pruned. Store failures fall back to baking. `crea
 and `mountEarthView` accept the store as `materialStore`; World Explorer passes the IndexedDB store
 unless `materialCache=0`.
 
+On Macs and PCs, WebGL views draw generated buildings with two shared materials: one for every
+wall, roof and piece of trim, one for glass. Their textures are layers of two compressed texture
+arrays, and each vertex carries the number of its surface, so a cell of buildings takes two draws
+however many surfaces it has. Pass `materialLayers: createMaterialLayers(renderer)`
+(`@bendyline/molen-client`) to `createEarthWorldgen`; `mountEarthView` does so itself. Hosts that
+compose their own renderers use `createLayeredMaterialSet(resolver, layers)` from
+`@bendyline/molen-worldgen/client` in place of `createResolvedMaterialSet`.
+
+- A layer is 512 pixels a side and takes 350 KB of GPU memory with its smaller levels, which is what
+  an uncompressed texture takes at 256. The page keeps no copy of it in its heap. Pass `size` to
+  `createMaterialLayers` to change it: 1024 takes four times as much.
+- A texture that finishes baking fills its layer, and the walls that use it change from their flat
+  color in the next frame. No material changes, so no shader is built.
+- Rough surfaces share one more layer, a fine grain seen from a few meters away. Landmarks take it
+  too, where they have no texture of their own: pass the set's `grainModel` to
+  `StructureModelLibrary` or `StructureLodStreamer` as `finishSurface`.
+- Cutout screens and pixel art keep materials of their own, as do all surfaces where the arrays
+  are not available: on WebGPU, and on phones, whose GPUs do not read the BC5 and BC7 formats.
+  `createMaterialLayers` returns undefined there, which `materialLayers` accepts.
+- Decorators (`buildingDecorator`) are called once, for the shared material, with the slot `wall`.
+
+World Explorer takes `materialLayers=0` to give each surface its own material, for comparison, and
+`materialSize=` for the size of a layer.
+
 Terrain and content bytes persist the same way through a `BlockCache` from
 `@bendyline/molen-pack/cache`, passed to `mountEarthView` as `byteCache` (see
 [the Earth view](earth-view.md)). It saves network and decompression time, not frame time: decoding
@@ -516,6 +540,12 @@ A model whose near levels draw leaf cards chooses them by 160 m cells while the 
 their reach, and a closed canopy gives its cards up sooner than open ground (see
 [World generation](worldgen.md), `detailCells`): over dense forest the cards, not the tree count,
 were most of the GPU's frame.
+On WebGL the plants of a cell are drawn together from a distance, whatever their species: one draw
+covers every species the camera is far enough from to see at its distant level, and each of the
+others keeps its own. Over central Osaka that took a frame at High from 1,390 draws to 901 and the
+renderer's share of the main thread from 4.9 ms to 3.4 ms; at street level in a Seattle suburb,
+where most plants are near, it saved 94 draws of 564. See `mergeDistant` in
+[World generation](worldgen.md).
 On WebGPU, three.js keys an `InstancedMesh`'s node state by the mesh (about 11 ms of main thread
 for a plant batch, per draw target and material) and declared its matrices as a uniform array sized
 to the batch and named after its node, so every batch also compiled a GPU pipeline of its own; when a

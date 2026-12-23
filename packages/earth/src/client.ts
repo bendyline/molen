@@ -256,8 +256,13 @@ export {
   earthFilmReplayShots,
   earthFilmReplaySpec,
 } from './client/film-replay';
-export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
-export { createEarthFleet } from './client/fleet';
+export type {
+  EarthFleet,
+  EarthFleetContent,
+  EarthFleetOptions,
+  EarthHarborFleet,
+} from './client/fleet';
+export { createEarthFleet, createEarthHarborFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
 export {
   EarthGroundSurface,
@@ -732,6 +737,7 @@ export {
 export {
   type EarthTrain,
   type EarthTrainCar,
+  type EarthTrainEvent,
   type EarthTrainKind,
   type EarthTrainStatus,
   EarthTrains,

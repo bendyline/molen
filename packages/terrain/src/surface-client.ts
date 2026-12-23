@@ -221,6 +221,11 @@ function appendAreaFringe(
   }
 }
 
+/**
+ * Meters that a lifted road's paving, cut where it meets a more important one on the level, runs
+ * on into it: two decks agree to some centimeters, and cut at the edge that was a crack.
+ */
+const PAVING_OVERLAP = 0.3;
 /** Meters between the stations along a street at which its sidewalks are decided. */
 const SIDEWALK_STATION = 10;
 /** Meters between the stations at which a two-lane road's passing zones are decided. */
@@ -909,6 +914,35 @@ export function createTerrainSurfaceObject(
         pointInPolygon([u, v], polygon),
     );
   };
+  // Major roads first: where a dense tile runs out of detail budget, the side streets furnished
+  // last go without some sidewalk and paint, not the arterials.
+  const byImportance = network.roads
+    .map((road, order) => ({ road, order, rank: roadImportance(road) }))
+    .sort((a, b) => a.rank - b.rank || a.order - b.order)
+    .map(({ road }) => road);
+  const placeOf = new Map(byImportance.map((road, place) => [road, place]));
+  /**
+   * What cuts a quad of a road off the ground out of the roads it meets there on the level: its
+   * paving and paint out of those more important, so that a junction has one of each, and what
+   * lines it (shoulder, curb, sidewalk) or is a footway out of them all.
+   */
+  const levelClip = (
+    road: SurfaceRoad,
+    lining: boolean,
+    overlap = 0,
+  ): ((points: readonly TerrainSemanticPoint[]) => TerrainSemanticPoint[][]) | undefined => {
+    if (!detailed || !bridgeProfiles.has(road)) return undefined;
+    const place = placeOf.get(road) as number;
+    const all = lining || road.kind === 'path';
+    return (points) =>
+      network.clipLevel(
+        points,
+        road,
+        heightOnRoad,
+        (other) => all || (placeOf.get(other) as number) < place,
+        overlap,
+      );
+  };
   const band = (
     builder: TerrainSurfaceMeshBuilder,
     road: SurfaceRoad,
@@ -916,7 +950,9 @@ export function createTerrainSurfaceObject(
     filter?: (points: readonly TerrainSemanticPoint[], distance: number) => boolean,
   ): void => {
     if (remaining <= parkingReserve) return;
+    const clip = levelClip(road, builder === edges);
     remaining -= appendTerrainLineBand(builder, road.path, spec, {
+      ...(clip ? { clip } : {}),
       maxElements: Math.max(0, remaining - parkingReserve),
       spacing: 3,
       filter,
@@ -1192,12 +1228,6 @@ export function createTerrainSurfaceObject(
       );
     roads.surfaceSince(start, TERRAIN_SURFACE_KIND.road, () => [0, 60], 127);
   }
-  // Major roads first: where a dense tile runs out of detail budget, the side streets furnished
-  // last go without some sidewalk and paint, not the arterials.
-  const byImportance = network.roads
-    .map((road, order) => ({ road, order, rank: roadImportance(road) }))
-    .sort((a, b) => a.rank - b.rank || a.order - b.order)
-    .map(({ road }) => road);
   for (const road of byImportance) {
     stats.roads++;
     // Railways draw their own beds, rails and equipment (appendTerrainRailways, below).
@@ -1209,15 +1239,18 @@ export function createTerrainSurfaceObject(
     // placed before it (`SurfaceRoad.under`) under those.
     const path = road.kind === 'path' && !road.feature.bridge;
     const under = road.under !== undefined;
-    const clipPath =
-      path || under
-        ? {
-            clip: (points: readonly TerrainSemanticPoint[]): TerrainSemanticPoint[][] =>
-              (path ? network.clipPath(points, road) : [[...points]]).flatMap((piece) =>
-                under ? network.clipUnder(piece, road) : [piece],
-              ),
-          }
-        : {};
+    const clipFor = (
+      lining: boolean,
+    ): { clip?: (points: readonly TerrainSemanticPoint[]) => TerrainSemanticPoint[][] } => {
+      const level = levelClip(road, lining, lining || road.kind === 'path' ? 0 : PAVING_OVERLAP);
+      if (!path && !under && !level) return {};
+      return {
+        clip: (points) =>
+          (path ? network.clipPath(points, road) : [[...points]])
+            .flatMap((piece) => (under ? network.clipUnder(piece, road) : [piece]))
+            .flatMap((piece) => (level ? level(piece) : [piece])),
+      };
+    };
     // A dirt track is earth-coloured and rutted (below); a dirt footpath keeps the path's colour.
     const track = isTrackTransport(road.feature);
     const color =
@@ -1252,7 +1285,7 @@ export function createTerrainSurfaceObject(
       },
       {
         spacing: detailed ? 6 : 16,
-        ...clipPath,
+        ...clipFor(false),
         heightAt: bridgeProfiles.get(road),
         followGrid: !road.feature.bridge,
         ...(surface === TERRAIN_SURFACE_KIND.road ? { tone: toneFor(road) } : {}),
@@ -1278,7 +1311,7 @@ export function createTerrainSurfaceObject(
           },
           {
             spacing: 6,
-            ...clipPath,
+            ...clipFor(true),
             heightAt: bridgeProfiles.get(road),
             followGrid: !road.feature.bridge,
             // A freeway's paved shoulder is resurfaced with its lanes.

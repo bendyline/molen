@@ -435,6 +435,44 @@ describe('railway surfaces', () => {
     disposeTerrainSurfaceObject(object);
   });
 
+  it('sets the rails of a streetcar in its street where that is lifted to a bridge', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    const ends = [at(20, 200), at(380, 200)];
+    const bridgeApproachProfile = ends.map((point) => ({ point, elevation: 12, flatness: 1 }));
+    tile.transportation.push(
+      {
+        class: 'major_road',
+        subclass: 'secondary',
+        width: 14,
+        lines: [ends],
+        bridgeApproachProfile,
+      },
+      { ...rail([], { subclass: 'tram' }), lines: [ends], bridgeApproachProfile },
+    );
+    const object = createTerrainSurfaceObject(tile, context());
+    const rails = (y: (height: number) => boolean): number => {
+      let count = 0;
+      object.traverse((child) => {
+        const geometry = (child as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+        const detail = geometry?.getAttribute('surfaceDetail');
+        const position = geometry?.getAttribute('position');
+        if (!detail || !position) return;
+        // Within a rail's width of either rail, 0.72 m from the middle of the track.
+        for (let i = 0; i < position.count; i++)
+          if (
+            Math.abs(Math.abs(position.getZ(i) - 200) - 0.72) < 0.08 &&
+            Math.floor(detail.getZ(i) / 128) === TERRAIN_SURFACE_KIND.plain &&
+            y(position.getY(i))
+          )
+            count++;
+      });
+      return count;
+    };
+    expect(rails((height) => Math.abs(height - 12) < 0.2)).toBeGreaterThan(20);
+    expect(rails((height) => height < 11)).toBe(0);
+    disposeTerrainSurfaceObject(object);
+  });
+
   it('leaves monorail guideways to a host that draws them itself', () => {
     const tile = (): TerrainSemanticTile => ({
       ...fixture(),

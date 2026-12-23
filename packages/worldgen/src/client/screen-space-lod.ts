@@ -54,6 +54,13 @@ export interface ScreenSpaceLodPolicy {
    */
   distantShadows?: boolean;
   /**
+   * Whether plants of different species at their distant levels are drawn together, one draw a
+   * cell (default true), where the host's groups allow it (`PlacementSetGroup.mergeDistant`).
+   * WebGL only, and not while `distantShadows` is on: together they cast none. A host whose
+   * renderer does not run three's shader hooks (`onBeforeCompile`) turns it off.
+   */
+  mergeDistant?: boolean;
+  /**
    * How long a change of level dissolves from one level to the other, ms (default 400; 0 changes
    * at once). Both levels are drawn for its length, and both cast shadows.
    */

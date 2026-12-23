@@ -2,6 +2,8 @@
 // every house that uses them, so walls get a broad per-facade tone drift and faint rain streaks,
 // and roofs weathered patches with a touch of lichen. All from model-space position and normal
 // in the shader: no textures or uploads, and the same pattern wherever the batch is rebased.
+// Positions are taken at the object's scale, which is where a building cell keeps its meters
+// (building-cells.ts normalizes its vertices).
 
 import type * as THREE from 'three';
 import type { Node } from 'three/webgpu';
@@ -16,9 +18,10 @@ export type BuildingMaterialDecorator = (
   slot: MaterialSlot,
 ) => void;
 
-/** Facade tone patches, rain-streak width and roof patch size, meters. */
+/** Facade tone patches, stained stretches of wall, the threads of run-off in them, roof patches: m. */
 const TONE = 9;
 const STREAK = 0.45;
+const THREAD = 0.07;
 const PATCH = 2.5;
 /** Streak height: long enough to read as run-off, not as noise. */
 const STREAK_LENGTH = 6;
@@ -58,6 +61,10 @@ const GLSL = /* glsl */ `
     float streak = smoothstep(0.52, 0.9,
       weatherNoise(vec2(across / ${STREAK.toFixed(2)}, q.y / ${STREAK_LENGTH.toFixed(1)})));
     streak *= 1.0 - smoothstep(0.25, 0.6, footprint / ${STREAK.toFixed(2)});
+    // In threads close by, or a stained stretch looks like the shadow of a post.
+    float thread = smoothstep(0.25, 0.75,
+      weatherNoise(vec2(across / ${THREAD.toFixed(2)}, q.y / ${(STREAK_LENGTH / 2).toFixed(1)} + 17.0)));
+    streak *= mix(thread, 0.5, smoothstep(0.25, 0.6, footprint / ${THREAD.toFixed(2)}));
     factor *= 1.0 - wall * streak * 0.22;
     // Weathered patches and a little lichen on whatever faces the sky.
     float roof = smoothstep(0.35, 0.7, n.y);
@@ -92,7 +99,7 @@ export function createBuildingWeathering(): BuildingMaterialDecorator {
       ${shader.vertexShader}`.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-         vWeatherLocal = transformed;
+         vWeatherLocal = transformed * length(modelMatrix[0].xyz);
          vWeatherNormal = objectNormal;`,
       );
       shader.fragmentShader = `${GLSL}
@@ -102,7 +109,7 @@ export function createBuildingWeathering(): BuildingMaterialDecorator {
          diffuseColor.rgb *= buildingWeather();`,
       );
     };
-    material.customProgramCacheKey = (): string => `${previousKey()}|worldgen-weathering@3`;
+    material.customProgramCacheKey = (): string => `${previousKey()}|worldgen-weathering@5`;
     material.needsUpdate = true;
   };
 }
@@ -124,6 +131,7 @@ export async function createBuildingWeatheringAsync(
     materialColor,
     max,
     mix,
+    modelWorldMatrix,
     normalGeometry,
     normalize,
     positionGeometry,
@@ -152,7 +160,8 @@ export async function createBuildingWeatheringAsync(
       u.y,
     ) as unknown as F;
   };
-  const q = varying(positionGeometry).toVar() as unknown as V3;
+  const metersPerUnit = modelWorldMatrix.mul(vec4(1, 0, 0, 0)).xyz.length();
+  const q = varying(positionGeometry.mul(metersPerUnit)).toVar() as unknown as V3;
   const n = normalize(varying(normalGeometry)).toVar() as unknown as V3;
   const footprint = max(fwidth(q).length(), 0.0001);
   const fade = (cell: number): F =>
@@ -170,7 +179,19 @@ export async function createBuildingWeatheringAsync(
     0.52,
     0.9,
     noise(vec2(across.div(STREAK), q.y.div(STREAK_LENGTH)) as unknown as V2),
-  ).mul(fade(STREAK));
+  )
+    .mul(fade(STREAK))
+    .mul(
+      mix(
+        0.5,
+        smoothstep(
+          0.25,
+          0.75,
+          noise(vec2(across.div(THREAD), q.y.div(STREAK_LENGTH / 2).add(17)) as unknown as V2),
+        ),
+        fade(THREAD),
+      ),
+    );
   const roof = smoothstep(0.35, 0.7, n.y);
   const lichen = smoothstep(0.5, 0.82, noise(q.xz.div(PATCH).add(7) as unknown as V2)).mul(
     fade(PATCH),

@@ -1,5 +1,5 @@
 import { castByPart, inSlices } from '@bendyline/molen-ambient/client';
-import type { AmbientOccupant } from '@bendyline/molen-ambient/kernel';
+import type { AmbientOccupant, AmbientSolid } from '@bendyline/molen-ambient/kernel';
 import { MOVING_CASTERS, readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
@@ -45,6 +45,7 @@ import {
   mountEntity,
   placeVehicle,
   repairVehicle,
+  rerailVehicles,
   rightVehicle,
   stepActuators,
   type TrackGuide,
@@ -107,6 +108,14 @@ type ContactCar = Parameters<typeof vehicleObstacleContacts>[1]['cars'][number];
  * entities, to approach, board and collide with; farther ones are only their tile's merged mesh.
  */
 const PARKED_ENTITY_RADIUS = 300;
+/**
+ * Rail cars parked this near (m) a point trains run up to ({@link EarthVehicles.watchRails}) are
+ * in the world too, and those this much nearer have their models, up to so many more than parked
+ * cars otherwise get.
+ */
+const RAIL_WATCH_RADIUS = 250;
+const RAIL_WATCH_NEAR = 70;
+const RAIL_WATCH_MODELS = 6;
 /**
  * Height (m) above or below a parked car at which that distance has shrunk to nothing: the
  * radius is a cone's, widest at the observer's own level. Measured over the ground alone, a
@@ -496,6 +505,15 @@ export interface EarthVehiclesOptions {
  * unload outside the near set. The mounted car and explicitly host-owned cars stay resident.
  */
 /** How a host adds a car with {@link EarthVehicles.spawn} or {@link EarthVehicles.spawnNear}. */
+/** The wait before a model that failed to load is tried again: doubled each time, up to the most. */
+const MODEL_RETRY_MS = 1000;
+const MODEL_RETRY_MAX_MS = 30_000;
+
+/** Said while a vehicle is held for its model (`EarthVehicles.unshown`). */
+function loadingMessage(vehicle: VehicleData | BoatData): string {
+  return `${vehicle.spec.label} is loading…`;
+}
+
 export interface EarthSpawnOptions {
   /** Entity id (default `earth-car-<n>`); must be unique in the world. */
   id?: string;
@@ -578,6 +596,14 @@ export class EarthVehicles {
    */
   private preloaded = new Map<string, { kind: string; visual?: VehicleVisual; done: boolean }>();
   private retained = new Set<string>();
+  /**
+   * Moored boats and traffic cars someone took whose model has yet to show: the berth or the
+   * traffic still draws them where they stand. They are held there (see {@link update}): driven
+   * off, the driver would ride an invisible double away from the one still drawn.
+   */
+  private readonly unshown = new Set<string>();
+  /** Models that failed to load, by entity id: when to try again, and what was said about it. */
+  private readonly retries = new Map<string, { at: number; wait: number; said: string }>();
   private nearby = new Set<string>();
   private disposed = false;
   /** Drawing a recording (see `present`): nothing is spawned, synced or simulated here. */
@@ -627,6 +653,10 @@ export class EarthVehicles {
   private readonly inputFilters: ((id: string, input: VehicleInputData) => VehicleInputData)[] = [];
   /** Rail vehicles standing in the shown yards at the last sync (terrain placements). */
   private railParked: VehiclePlacement[] = [];
+  /** Where trains run up to: rail cars parked near these are kept ready (see {@link watchRails}). */
+  private railWatch: readonly { x: number; z: number }[] = [];
+  /** Parked rail cars a train took ({@link claim}) that the terrain still draws, by id. */
+  private readonly claimed = new Set<string>();
   /** Each boat model's sails (its `sail-cloth` meshes), found once per model. */
   private readonly sails = new WeakMap<VehicleVisual, THREE.Object3D[]>();
   /** Each sailboat model's rig and trim, or null for a model without one. */
@@ -1036,8 +1066,17 @@ export class EarthVehicles {
         Math.abs((position[1] ?? 0) - observer[1]) /
           (PARKED_ENTITY_HEIGHT * (radius / PARKED_ENTITY_RADIUS)) <=
         1;
+    // A long train's far end meets cars well away from the observer.
+    const watched = (id: string, radius: number): boolean => {
+      if (this.railWatch.length === 0 || resident.get(id)?.spec.rail === undefined) return false;
+      const at = resident.get(id)?.position ?? [0, 0, 0];
+      return this.railWatch.some((w) => Math.hypot(at[0] - w.x, at[2] - w.z) < radius);
+    };
     for (const [id, p] of resident)
-      if (!this.world.exists(id) && near(p.position, PARKED_ENTITY_RADIUS)) {
+      if (
+        !this.world.exists(id) &&
+        (near(p.position, PARKED_ENTITY_RADIUS) || watched(id, RAIL_WATCH_RADIUS))
+      ) {
         const components = this.types.components(p.kind);
         const vehicle = components.vehicle as unknown as VehicleData;
         vehicle.color = p.color;
@@ -1069,10 +1108,11 @@ export class EarthVehicles {
     // detail work and retain interacted cars independently of this disposable near LOD.
     if (observer !== undefined) {
       // Boats too: one stepped off at a dock keeps its model while the walker is near.
-      const candidates = [
+      const standing = [
         ...this.world.query(Transform, Vehicle),
         ...this.world.query(Transform, Boat),
-      ]
+      ];
+      const candidates = standing
         .map(([id, t, v]) => ({
           id,
           vehicle: v,
@@ -1094,13 +1134,30 @@ export class EarthVehicles {
         )
         .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
         .slice(0, 8);
+      // The cars a train is about to touch: pushed off, they must not wait for their models.
+      if (this.railWatch.length > 0)
+        for (const [id, , vehicle] of standing)
+          if (
+            candidates.length < 8 + RAIL_WATCH_MODELS &&
+            !this.owned.has(id) &&
+            watched(id, RAIL_WATCH_NEAR) &&
+            !candidates.some((c) => c.id === id)
+          )
+            candidates.push({ id, vehicle, distance: 0 });
       this.nearby = new Set(candidates.map(({ id }) => id));
       for (const id of this.openedDoors.keys())
         if (this.entryDistance(id, observer) > this.reach(id) + 1) this.closeOpenedDoor(id);
       for (const [id, controller] of this.loading)
         if (id !== this.mountedId && !this.owned.has(id) && !this.nearby.has(id))
           controller.abort();
-      for (const { id, vehicle } of candidates) void this.activate(id, vehicle);
+      for (const { id, vehicle } of candidates) void this.activate(id, vehicle, now);
+    }
+    // The mounted vehicle and the ones kept for their owner are no candidates: one whose model
+    // failed to load is tried again here, or it would stay invisible for good.
+    for (const id of this.retries.keys()) {
+      const vehicle = this.data(id);
+      if (vehicle === undefined) this.retries.delete(id);
+      else if (id === this.mountedId || this.owned.has(id)) void this.activate(id, vehicle, now);
     }
     for (const [id, visual] of this.active) {
       if (
@@ -1121,7 +1178,8 @@ export class EarthVehicles {
         resident.has(id) &&
         id !== this.mountedId &&
         !this.owned.has(id) &&
-        !near(this.world.get(id, Transform)?.pos ?? [], PARKED_ENTITY_RADIUS * 1.2);
+        !near(this.world.get(id, Transform)?.pos ?? [], PARKED_ENTITY_RADIUS * 1.2) &&
+        !watched(id, RAIL_WATCH_RADIUS * 1.2);
       if (!resident.has(id) || far) this.world.destroy(id);
     }
     // Parent/child LOD overlap and regenerated tiles must never resurrect the car at its bay.
@@ -1130,11 +1188,67 @@ export class EarthVehicles {
       const ids = mesh.userData.vehicleIds as string[];
       for (let i = 0; i < ids.length; i++) {
         const id = ids[i] as string;
-        const hide = this.active.has(id) || this.retained.has(id) || visible.has(id);
+        const hide =
+          this.active.has(id) ||
+          (this.retained.has(id) && !this.claimed.has(id)) ||
+          visible.has(id);
         setParkedVehicleHidden(mesh, i, hide);
         if (!hide) visible.add(id);
       }
     }
+  }
+  /** Where the host last said the observer was (see {@link sync}). */
+  get observedFrom(): readonly [number, number, number] | undefined {
+    return this.observer;
+  }
+  /**
+   * Where trains run up to, from the next {@link sync} on: rail cars parked near these points are
+   * in the world, and those within reach have their models, however far the observer is.
+   */
+  watchRails(points: readonly { x: number; z: number }[]): void {
+    this.railWatch = points;
+  }
+  /**
+   * Take a parked rail car over for good: a train coupled to it or knocked it away. It is kept,
+   * wherever it goes, until {@link remove}d (then the yard has it back in its place). The
+   * terrain goes on drawing it where it stood until its own model shows.
+   */
+  claim(id: string): void {
+    const vehicle = this.world.get(id, Vehicle);
+    if (vehicle?.spec.rail === undefined || this.owned.has(id)) return;
+    this.owned.add(id);
+    this.retained.add(id);
+    if (this.active.has(id)) return;
+    this.claimed.add(id);
+    this.retries.delete(id);
+    void this.activate(id, vehicle);
+  }
+  /**
+   * Build the model of a vehicle that {@link spawn} is about to add under `id`, so that it is drawn
+   * from its first frame. {@link ready} says when; {@link unprepare} drops one not needed after all.
+   */
+  prepare(id: string, kind: string, color?: string): void {
+    if (this.preloaded.has(id)) return;
+    const components = this.types.components(kind);
+    const vehicle = components.vehicle as unknown as VehicleData | undefined;
+    if (vehicle === undefined) return;
+    if (color !== undefined) vehicle.color = color;
+    const livery = components.livery as import('@bendyline/molen-schema').LiveryData | undefined;
+    this.preloadPresent(
+      id,
+      vehicle,
+      livery !== undefined && color !== undefined ? tintLivery(livery, color) : livery,
+      components.glass as Parameters<typeof createVehicleVisual>[3],
+    );
+  }
+  /** Whether a model asked for with {@link prepare} is built. */
+  ready(id: string): boolean {
+    return this.preloaded.get(id)?.done === true;
+  }
+  unprepare(id: string): void {
+    const entry = this.preloaded.get(id);
+    this.preloaded.delete(id);
+    entry?.visual?.dispose();
   }
   /** Nothing but terrain within 40 m above the ground at X/Z (no roof, deck or landmark). */
   private openSky(x: number, z: number, ground: number): boolean {
@@ -1607,6 +1721,7 @@ export class EarthVehicles {
       replaces: agentId,
     });
     if (id === undefined) return undefined;
+    if (!this.active.has(id)) this.unshown.add(id);
     const renderable = this.world.get(agentId, Renderable);
     this.promotions.set(id, {
       agent: agentId,
@@ -1630,11 +1745,20 @@ export class EarthVehicles {
     const source = this.moorings?.();
     if (parts === undefined || source === undefined) return undefined;
     const { moored } = parts;
+    // The named livery of its paint, so a host's picker says what it wears.
+    const livery = (
+      this.types.components(moored.type).livery as
+        | import('@bendyline/molen-schema').LiveryData
+        | undefined
+    )?.variants.find(
+      (variant) => variant.paints.body?.color?.toLowerCase() === moored.paint?.toLowerCase(),
+    )?.id;
     // Its berth's boat is no obstacle to the boat taking its place.
     source.setBerth(moored.key, 'boarding');
     const taken = this.spawn(moored.type, [...moored.position], moored.yaw, {
       id,
       retain: true,
+      ...(moored.paint !== undefined && livery !== undefined ? { livery } : {}),
       ...(moored.paint !== undefined ? { color: moored.paint } : {}),
     });
     if (taken === undefined) {
@@ -1645,6 +1769,7 @@ export class EarthVehicles {
     this.berths.set(taken, moored.key);
     // A model already shown (loaded at once) has left the berth empty in `activate`.
     if (this.active.has(taken)) source.setBerth(moored.key, 'away');
+    else this.unshown.add(taken);
     return taken;
   }
   /**
@@ -1694,11 +1819,23 @@ export class EarthVehicles {
    * Circles ambient traffic yields to around the cars a driver has used and left standing (taken
    * traffic, parked cars driven elsewhere): pass them to `EarthAmbient.sync` with the walker, so
    * the cars queued behind a car taken out of traffic keep their gap. The mounted car is already
-   * yielded to.
+   * yielded to. Rail cars are marked for ambient trains to stop short of.
    */
-  trafficSolids(): { x: number; z: number; radius: number }[] {
-    const solids: { x: number; z: number; radius: number }[] = [];
-    for (const id of this.retained) if (id !== this.mountedId) solids.push(...this.footprint(id));
+  trafficSolids(): AmbientSolid[] {
+    const solids: AmbientSolid[] = [];
+    for (const id of this.retained) {
+      if (this.world.get(id, Vehicle)?.spec.rail === undefined) {
+        if (id !== this.mountedId) solids.push(...this.footprint(id));
+        continue;
+      }
+      // Trains stop for these, or follow them: every car of the viewer's own train too.
+      const y = this.world.get(id, Transform)?.pos[1] ?? 0;
+      const state = this.world.get(id, VehicleState);
+      const speed = state?.speed ?? 0;
+      const yaw = state?.yaw ?? 0;
+      const velocity = [Math.sin(yaw) * speed, Math.cos(yaw) * speed] as const;
+      for (const circle of this.footprint(id)) solids.push({ ...circle, rail: true, y, velocity });
+    }
     return solids;
   }
   /**
@@ -1819,7 +1956,8 @@ export class EarthVehicles {
       }
       position = [position[0], support.sample.height, position[2]];
     }
-    this.collision.update(this.root, position[0], position[2], position[1]);
+    if (options.onTrack !== true)
+      this.collision.update(this.root, position[0], position[2], position[1]);
     if (
       options.onTrack !== true &&
       !this.canOccupy(
@@ -1922,6 +2060,16 @@ export class EarthVehicles {
       : 'No open ground for a car here';
     return undefined;
   }
+  /** The viewer sits in `id`: it is kept, and its model loaded at once if it has none. */
+  private keepTaken(id: string, vehicle: VehicleData | BoatData): void {
+    this.closeOpenedDoor(id);
+    if (!this.active.has(id)) {
+      if (this.unshown.has(id)) this.message = loadingMessage(vehicle);
+      this.retries.delete(id);
+      void this.activate(id, vehicle);
+    }
+    this.retained.add(id);
+  }
   /**
    * Seat the viewer in `id` wherever they are (no reach or wall checks): in `seat`, or the free
    * driver's seat, or else the first free passenger seat (a coach has only those).
@@ -1935,9 +2083,7 @@ export class EarthVehicles {
     const anchor = this.world.get(id, Mountable)?.seats.find((s) => s.id === seatId)?.position;
     this.world.patch(PLAYER, Transform, { pos: vehicleLocalPoint(t, anchor ?? v.spec.driverEye) });
     if (seatId === undefined || !mountEntity(this.world, PLAYER, id, seatId)) return false;
-    this.closeOpenedDoor(id);
-    this.retained.add(id);
-    if (!this.active.has(id)) void this.activate(id, v);
+    this.keepTaken(id, v);
     this.view = 'chase';
     this.lookYaw = 0;
     this.lookPitch = 0;
@@ -1974,6 +2120,9 @@ export class EarthVehicles {
     this.active.get(id)?.dispose();
     this.active.delete(id);
     this.retained.delete(id);
+    this.unshown.delete(id);
+    this.claimed.delete(id);
+    this.retries.delete(id);
     this.spawned.delete(id);
     this.owned.delete(id);
     if (this.world.exists(id)) this.world.destroy(id);
@@ -2031,11 +2180,7 @@ export class EarthVehicles {
     if (!mountEntity(this.world, PLAYER, id, seat)) return false;
     const v = this.data(id);
     if (!v) return false;
-    this.closeOpenedDoor(id);
-    this.retained.add(id);
-    if (!this.active.has(id)) {
-      void this.activate(id, v);
-    }
+    this.keepTaken(id, v);
     this.view = 'cockpit';
     this.lookYaw = 0;
     this.lookPitch = 0;
@@ -2420,10 +2565,36 @@ export class EarthVehicles {
     const righted = rightVehicle(this.world, id, this.environment);
     return repairVehicle(this.world, id) || righted;
   }
-  /** {@link repair} the mounted road vehicle (the recover key). */
+  /**
+   * {@link repair} the mounted road vehicle, or {@link rerail} what lies around a rail vehicle (the
+   * recover key).
+   */
   recover(): boolean {
     const id = this.mountedId;
-    return id !== undefined && this.repair(id);
+    if (id === undefined) return false;
+    if (this.world.get(id, Vehicle)?.spec.rail !== undefined) return this.rerail(id).length > 0;
+    return this.repair(id);
+  }
+  /**
+   * Clear a derailment: every rail car lying at rest off its track within `radius` meters of rail
+   * car `id` is lifted back onto the nearest free track, `id` itself first, then from the nearest
+   * out. Returns the ids re-railed; none while they still slide.
+   */
+  rerail(id: string, radius = 500): string[] {
+    const from = this.world.get(id, Transform)?.pos;
+    if (from === undefined) return [];
+    const wrecks: { id: string; distance: number }[] = [];
+    for (const [other, t, state] of this.world.query(Transform, VehicleState)) {
+      if (state.derailed === undefined) continue;
+      const distance = Math.hypot(t.pos[0] - from[0], t.pos[2] - from[2]);
+      if (distance <= radius) wrecks.push({ id: other, distance });
+    }
+    wrecks.sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id));
+    return rerailVehicles(
+      this.world,
+      wrecks.map((wreck) => wreck.id),
+      this.environment,
+    );
   }
   /**
    * Set a stopped road vehicle down at world X/Z, nose along `yaw`, upright and at rest, where it
@@ -2451,9 +2622,14 @@ export class EarthVehicles {
    * positive) is the rider's own on a cycle or a board: a ridden machine's steering asks for a
    * lean, so it adds to the steering there. Every other vehicle ignores it.
    */
-  update(dt: number, input: VehicleInputData, lean = 0): void {
+  update(dt: number, driver: VehicleInputData, lean = 0): void {
     this.settleSpawned();
     const id = this.mountedId;
+    // Held where it stands until its model shows (see `unshown`).
+    const input =
+      id !== undefined && this.unshown.has(id)
+        ? { ...driver, throttle: 0, steering: 0, brake: true, handbrake: true }
+        : driver;
     if (id && this.data(id)) {
       // A rail car's leader reads the ground for the whole train: keep the collision
       // neighborhood around it when riding further back.
@@ -2635,6 +2811,8 @@ export class EarthVehicles {
       if (state.freeBody !== undefined) continue;
       // Rail vehicles stand on the track the kernel laid them on.
       if (state.track !== undefined || this.world.has(id, Coupled)) continue;
+      // Or lie where a derailment left them.
+      if (state.derailed !== undefined) continue;
       // Walking around a parked car must refresh its collision neighborhood too. Otherwise a
       // stale road mesh can keep it floating after terrain refinement until it is driven again.
       this.collision.update(this.root, t.pos[0], t.pos[2], t.pos[1]);
@@ -3066,15 +3244,19 @@ export class EarthVehicles {
     }
     if (nodes.front === undefined && nodes.rear === undefined) return;
     const coupled = this.world.get(id, Coupled);
-    const trail = this.world.get(coupled?.leader ?? id, VehicleState)?.track?.trail;
+    const track = this.world.get(coupled?.leader ?? id, VehicleState)?.track;
+    const trail = track?.trail;
     if (trail === undefined || trail.length < 6) return;
     const offset = coupled?.offset ?? 0;
-    const half = truckCenters / 2;
+    // A turned car's front truck is the one toward the rear of the train, and it faces back.
+    const turned = (coupled ?? track)?.turned === true;
+    const half = turned ? -truckCenters / 2 : truckCenters / 2;
     // Track direction at a point on the trail, smoothed over 4 m of its 2 m samples.
     const turn = (s: number): number => {
       const ahead = trailAt(trail, s - 2);
       const behind = trailAt(trail, s + 2);
-      const along = Math.atan2(ahead.x - behind.x, ahead.z - behind.z) - yaw;
+      const along =
+        Math.atan2(ahead.x - behind.x, ahead.z - behind.z) - yaw + (turned ? Math.PI : 0);
       return Math.max(-0.35, Math.min(0.35, Math.atan2(Math.sin(along), Math.cos(along))));
     };
     if (nodes.front) nodes.front.rotation.y = turn(offset - half);
@@ -3170,8 +3352,14 @@ export class EarthVehicles {
       z: t.pos[2],
     });
   }
-  private async activate(id: string, vehicle: VehicleData | BoatData): Promise<void> {
+  /** Load `id`'s model and show it; after a failure, not before its next try is due at `now`. */
+  private async activate(
+    id: string,
+    vehicle: VehicleData | BoatData,
+    now = performance.now(),
+  ): Promise<void> {
     if (this.loading.has(id) || this.active.has(id)) return;
+    if (now < (this.retries.get(id)?.at ?? 0)) return;
     // Built ahead for a playback (`preloadPresent`): taken as it appears; still building, waited for.
     const ahead = this.preloaded.get(id);
     if (ahead !== undefined && ahead.kind === vehicle.kind) {
@@ -3216,15 +3404,23 @@ export class EarthVehicles {
       this.install(id, visual, vehicle);
     } catch (error) {
       if (controller.signal.aborted) return;
-      this.message = `Vehicle model could not load: ${String(error)}`;
-      console.error(this.message);
+      const failed = this.retries.get(id);
+      const reason = `Vehicle model could not load: ${String(error)}`;
+      if (failed === undefined) console.error(reason);
       // A taken traffic car stays traffic, and a moored boat moored, rather than become an
       // invisible double.
       if (
         (this.promotions.get(id)?.shown === false || this.berths.has(id)) &&
         id !== this.mountedId
-      )
+      ) {
+        this.message = reason;
         this.remove(id);
+        return;
+      }
+      const wait = Math.min(MODEL_RETRY_MAX_MS, (failed?.wait ?? MODEL_RETRY_MS / 2) * 2);
+      const said = `${reason}. Trying again…`;
+      this.retries.set(id, { at: performance.now() + wait, wait, said });
+      this.message = said;
     } finally {
       this.loading.delete(id);
     }
@@ -3234,6 +3430,12 @@ export class EarthVehicles {
     this.dressPlates(id, visual, this.data(id) ?? vehicle);
     this.object.add(visual.object);
     this.active.set(id, visual);
+    // It shows: nothing holds it any more, and what was said about its loading is over.
+    this.unshown.delete(id);
+    this.claimed.delete(id);
+    if (this.message === loadingMessage(vehicle) || this.message === this.retries.get(id)?.said)
+      this.message = '';
+    this.retries.delete(id);
     this.showPromoted(id);
     // A taken moored boat's model shows: nothing is drawn at its berth from now on.
     const berth = this.berths.get(id);

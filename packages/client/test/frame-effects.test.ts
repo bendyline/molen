@@ -5,10 +5,14 @@ import { FloatDepthTarget } from '../src/three/depth-target';
 import { displayCurve } from '../src/three/display-curve';
 import {
   BLOOM_DEFAULTS,
+  CONTACT_SHADOW_DEFAULTS,
   FrameEffects,
   OCCLUSION_DEFAULTS,
   resolveBloom,
+  resolveContactShadows,
 } from '../src/three/frame-effects';
+import { GRADE_DEFAULTS, gradeIsNeutral, resolveGrade } from '../src/three/grade';
+import { LENS_DEFAULTS } from '../src/three/lens';
 import { type Call, fakeRenderer, GL } from './fake-webgl';
 
 // What the passes draw is checked on a real context: the frame-effects golden test in
@@ -17,6 +21,8 @@ import { type Call, fakeRenderer, GL } from './fake-webgl';
 const camera = new THREE.PerspectiveCamera(45, 1.6, 1, 500_000);
 const occlusion = OCCLUSION_DEFAULTS;
 const bloom = BLOOM_DEFAULTS;
+const contact = { ...CONTACT_SHADOW_DEFAULTS, toSun: new THREE.Vector3(0.3, 0.8, 0.5).normalize() };
+const grade = GRADE_DEFAULTS;
 
 function begun(options?: Parameters<typeof fakeRenderer>[0]) {
   const fake = fakeRenderer(options);
@@ -56,6 +62,27 @@ describe('bloom settings', () => {
   });
 });
 
+describe('contact shadow and grade settings', () => {
+  it('fill in their defaults and reject nonsense', () => {
+    expect(resolveContactShadows(undefined)).toBeUndefined();
+    expect(resolveContactShadows({ length: 1 })).toEqual({ ...CONTACT_SHADOW_DEFAULTS, length: 1 });
+    expect(() => resolveContactShadows({ strength: 2 })).toThrow(RangeError);
+    expect(() => resolveContactShadows({ reach: Number.NaN })).toThrow(RangeError);
+    expect(resolveGrade(undefined)).toBeUndefined();
+    expect(resolveGrade({ contrast: 1.2 })).toEqual({ ...GRADE_DEFAULTS, contrast: 1.2 });
+    expect(() => resolveGrade({ splitTone: -1 })).toThrow(RangeError);
+  });
+
+  it('grade a frame without a lens more gently than a lens does', () => {
+    expect(gradeIsNeutral({ saturation: 1, vibrance: 0, contrast: 1, splitTone: 0 })).toBe(true);
+    expect(gradeIsNeutral(GRADE_DEFAULTS)).toBe(false);
+    // Palettes are what they should be: a grade does not saturate the world.
+    expect(GRADE_DEFAULTS.saturation).toBe(1);
+    for (const key of ['vibrance', 'contrast', 'splitTone'] as const)
+      expect(GRADE_DEFAULTS[key]).toBeLessThan(LENS_DEFAULTS[key]);
+  });
+});
+
 describe('FrameEffects', () => {
   it('writes the finished frame to the canvas, with nothing left to present', () => {
     const { target, effects, renderer, named, calls } = begun();
@@ -73,6 +100,32 @@ describe('FrameEffects', () => {
     // world's and a few shadow maps', these must stay well under that (frame-effects.ts).
     expect(passesIn(calls)).toBe(3 + 2 + 1);
     expect(target.present()).toBe(false);
+  });
+
+  it('adds no pass for contact shadows beside occlusion, nor for the grade', () => {
+    const { target, effects, named, calls } = begun();
+    expect(target.applyEffects(effects, { occlusion, contact, bloom, grade }, camera, true)).toBe(
+      true,
+    );
+    expect(passesIn(calls)).toBe(3 + 2 + 1);
+    // Contact shadows alone still need the surfaces, and the grade alone only the last pass.
+    calls.length = 0;
+    target.begin();
+    expect(
+      target.applyEffects(
+        effects,
+        { occlusion: undefined, contact, bloom: undefined },
+        camera,
+        true,
+      ),
+    ).toBe(true);
+    expect(named('drawArrays')).toHaveLength(3 + 1);
+    calls.length = 0;
+    target.begin();
+    expect(
+      target.applyEffects(effects, { occlusion: undefined, bloom: undefined, grade }, camera, true),
+    ).toBe(true);
+    expect(named('drawArrays')).toHaveLength(1);
   });
 
   it('gives back the copy only a presented frame needs', () => {

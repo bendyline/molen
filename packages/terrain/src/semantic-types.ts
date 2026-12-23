@@ -183,6 +183,22 @@ export interface TerrainBridgeProfileSample {
   /** How much of that difference the sample takes, 0 to 1: all of it on the ground, less and
    * less along a deck away from where it lands. */
   anchor?: number;
+  /**
+   * How the cross-section is tilted: meters the surface rises for each meter east (x) and south
+   * (z) of the road's line, over what `flatness` gives it. Where a road runs into another on a
+   * slope, it lies in the plane of the other, so their paving is one surface; absent, or zero,
+   * where it is not tilted.
+   */
+  bankX?: number;
+  bankZ?: number;
+  /**
+   * Where `ground` is the ground at, in meters east (x) and south (z) of `point`, when that is
+   * not `point` itself: a road that lies in the surface of another moves with the ground the
+   * other rests on, or the two would part again wherever the ground drawn is not the ground they
+   * were graded over.
+   */
+  anchorX?: number;
+  anchorZ?: number;
 }
 
 export interface TerrainBuildingFeature extends TerrainStructureIdentity {
@@ -623,6 +639,10 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       assertFinite(sample.flatness, 'bridge approach flatness');
       if (sample.flatness < 0 || sample.flatness > 1)
         throw new Error('bridge approach flatness must be between zero and one');
+      if (sample.bankX !== undefined) assertFinite(sample.bankX, 'bridge approach bank x');
+      if (sample.bankZ !== undefined) assertFinite(sample.bankZ, 'bridge approach bank z');
+      if (sample.anchorX !== undefined) assertFinite(sample.anchorX, 'bridge approach anchor x');
+      if (sample.anchorZ !== undefined) assertFinite(sample.anchorZ, 'bridge approach anchor z');
     }
     if (feature.service !== undefined)
       assertClass(feature.service, `/transportation/${index}/service`);

@@ -38,6 +38,7 @@ import {
   type AdaptiveQualityReason,
   type AssetProvider,
   applyEnvironment,
+  createMaterialLayers,
   createNightGlowMaterialAsync,
   createViewer,
   type EnvironmentData,
@@ -168,6 +169,7 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import {
   BuildingDetailBudget,
+  createBuildingWeatheringAsync,
   createNightWindowMaterialAsync,
   createScatterMaterialAsync,
   createStreamingSignMaterial,
@@ -270,7 +272,7 @@ import {
   EarthLandmarkScenes,
 } from './dioramas';
 import { leaveDisposedShell } from './disposed-shell';
-import { createEarthFleet, type EarthFleetOptions } from './fleet';
+import { createEarthFleet, createEarthHarborFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
 import { EarthGroundSurface } from './ground-surface';
@@ -492,8 +494,11 @@ export interface EarthTrainRequest {
  * nearest suitable track to a place once that track has streamed (until then `spawn` answers
  * undefined, and a host asks again), and ridden in drive mode: as a passenger an engineer drives,
  * keeping to line speed, slowing for curves, stopping at stations and turning back at the end of
- * the line; as the driver the viewer's throttle and brake work it. Trains are not kept through a
- * re-anchor of the view to a far place.
+ * the line; as the driver the viewer's throttle and brake work it. Cars couple when they meet
+ * slowly, are pushed or thrown off the rails when they meet faster, and are let go with
+ * `uncouple` (C in drive mode); {@link EarthView.recover} (Backspace) puts derailed cars around the
+ * viewer's train back on the track. Trains are not kept through a re-anchor of the view to a far
+ * place.
  */
 export interface EarthViewTrains {
   /** Put a train on the track: its id, or undefined with {@link message} saying why. */
@@ -503,12 +508,18 @@ export interface EarthViewTrains {
    * engineer drives, or `driver`, at the controls. False with {@link message} when there is no seat.
    */
   ride(id: string, options?: { role?: 'driver' | 'passenger' }): boolean;
+  /**
+   * Let go of the cars ahead of the locomotives of the train the viewer drives, or when there are
+   * none the cars behind them, standing or rolling. False with {@link message} when nothing is
+   * coupled there.
+   */
+  uncouple(): boolean;
   /** Take a train away (the viewer, aboard, steps off into walk mode). */
   remove(id: string): void;
   list(): EarthTrain[];
   /** The train the viewer rides, for a HUD. */
   status(): EarthTrainStatus | undefined;
-  /** Why the last `spawn` or `ride` did not work. */
+  /** Why the last `spawn`, `ride` or `uncouple` did not work. */
   readonly message: string;
 }
 
@@ -1024,9 +1035,10 @@ export interface EarthViewOptions {
   /**
    * Screen effects on WebGL, drawn at the High and Ultra performance levels and never with
    * `lowMemory`: ambient occlusion, which takes the sky's light from corners, ledges and the feet
-   * of walls, and bloom, a small glow round lamps, lit windows and the sun on water, stronger at
-   * night. Both by default; `{ occlusion: false }` or `{ bloom: false }` leaves one out, `false`
-   * both. Markers are drawn after them, as they are.
+   * of walls; contact shadows, short ones of the sun's that small and distant things stand in;
+   * bloom, a small glow round lamps, lit windows and the sun on water, stronger at night; and a
+   * gentle color grade, which a `cameraLens` replaces with its own. All by default;
+   * `{ bloom: false }` leaves one out, `false` all. Markers are drawn after them, as they are.
    */
   screenEffects?: EarthScreenEffects | false;
   style?: EarthViewStyle;
@@ -2777,6 +2789,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Trees, shrubs and props: leaf speckle and crown occlusion.
     const scatterMaterial = await createScatterMaterialAsync(renderer.backend);
     disposers.push(() => scatterMaterial.dispose());
+    // Generated buildings: facade tone drift, rain streaks and weathered roofs.
+    const buildingDecorator = await createBuildingWeatheringAsync(renderer.backend);
     // Lit windows: one material over the renderer's night uniforms, so the hour sets how many.
     const nightWindowMaterial = await createNightWindowMaterialAsync(
       renderer.backend,
@@ -3073,6 +3087,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   ? { farLandcover: { material: farGroundMaterial } }
                   : {}),
                 modelMaterial: scatterMaterial,
+                buildingDecorator,
                 ...(signMaterial !== undefined ? { signMaterial } : {}),
                 nightWindowMaterial,
                 nightGlowMaterial,
@@ -3105,6 +3120,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   renderer.prepareObject(object, prepareSignal, parent),
                 prepareMaterialChange: (current, next) =>
                   renderer.prepareMaterialChange(current, next),
+                materialLayers: createMaterialLayers(renderer),
                 onMaterialFailures: (failures) =>
                   report(new Error([...failures.keys()].join(', ')), 'worldgen materials'),
               })
@@ -3740,10 +3756,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         if (harborTiles !== undefined && ambientContent !== undefined) {
           const types = content?.types;
+          const boats = ambientContent.types.boat ?? [];
+          const harborFleet = content?.harborFleet
+            ? createEarthHarborFleet(content.harborFleet, boats, metersPerUnit)
+            : undefined;
           const created = new EarthHarbors({
             ...(wakes ? { wakes } : {}),
             parent: stream.object,
-            boats: ambientContent.types.boat ?? [],
+            boats,
+            ...(harborFleet ? { boatsAt: harborFleet.boatsAt } : {}),
             paints: (type) => {
               const livery = (types?.isLoaded(type) ? types.components(type).livery : undefined) as
                 | { variants?: { paints?: { body?: { color?: string } } }[] }
@@ -7309,7 +7330,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): NavigationPose => {
       const vehicles = current.vehicles as EarthVehicles;
       if ((frameInput.recover ?? 0) > 0 && !recoverMounted(current))
-        emit('message', { text: 'Stop the damaged vehicle before repairing (Backspace)' });
+        emit('message', {
+          text:
+            current.trains?.trainOf(vehicles.mountedId) === undefined
+              ? 'Stop the damaged vehicle before repairing (Backspace)'
+              : 'No derailed cars at rest here to put back on the track',
+        });
+      // Any other vehicle has nothing to uncouple, and the key does nothing in it.
+      if (
+        (frameInput.uncouple ?? 0) > 0 &&
+        current.trains?.trainOf(vehicles.mountedId) !== undefined &&
+        !current.trains.uncouple()
+      )
+        emit('message', { text: current.trains.message });
       filmExterior(vehicles);
       stepVehicleView(vehicles, frameInput.view > 0);
       const zoom = zoomView(vehicles, frameInput.zoom);
@@ -7475,6 +7508,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
       }
       // Cars hold still; the shared world step runs the flight model.
+      current.trains?.update(dt);
       current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
       current.stepWorld(dt);
       current.vehicles?.render();
@@ -8488,6 +8522,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(current.vehicles?.trafficSolids() ?? []),
         ]);
         if (pending !== undefined || (mode !== 'drive' && mode !== 'fly')) {
+          current.trains?.update(dt);
           current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
           current.stepWorld(dt);
           current.vehicles?.render();
@@ -8968,6 +9003,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               if (mode === 'drive' && train.cars.includes(current.vehicles?.mountedId ?? ''))
                 setMode('walk', { force: true });
               current.trains.remove(train);
+            },
+            uncouple() {
+              const trains = stack?.trains;
+              const done = trains?.uncouple() ?? false;
+              trainMessage = done ? '' : (trains?.message ?? 'This view has no trains yet');
+              return done;
             },
             list() {
               return stack?.trains?.list() ?? [];
@@ -9454,6 +9495,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   canvas,
                   terrain: terrainMemory,
                   worldgenCacheBytes: stack?.worldgen?.stats().cache?.bytes,
+                  materialLayerBytes: stack?.worldgen?.materialLayerBytes(),
                   semanticCache: sharedWorkers?.semanticCache,
                   buildings: lodPolicy.buildings,
                 }),

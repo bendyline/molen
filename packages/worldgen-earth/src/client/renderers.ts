@@ -96,6 +96,7 @@ import {
   type InteriorSite,
   type NearPlacements,
   NIGHT_ROWS,
+  PLACEMENT_STRIDE,
   type PlacementSet,
   type ResolvedStylePack,
   type ScatterDoc,
@@ -775,6 +776,15 @@ function now(): number {
   return typeof performance !== 'undefined' ? performance.now() : Date.now();
 }
 
+/** The box around where every instance of `sets` stands. */
+function placementExtent(sets: readonly PlacementSet[]): THREE.Box3 {
+  const extent = new THREE.Box3();
+  const at = new THREE.Vector3();
+  for (const { count, data } of sets)
+    for (let i = 0; i < count; i++) extent.expandByPoint(at.fromArray(data, i * PLACEMENT_STRIDE));
+  return extent;
+}
+
 /**
  * Mark a plant's batch for vehicles, as `createInstancedPlacementLod` marks its own: a soft plant
  * (`PreparedModel.soft`) to drive through, and a tree with the trunk it strikes
@@ -1242,6 +1252,7 @@ export function createWorldgenSemanticRenderers(
       built: Promise<THREE.Object3D>;
       lamps?: PreparedModel['lamps'];
     }> = [];
+    const extent = placementExtent(sets);
     for (const set of sets) {
       if (buildingBoxGeometry(set.modelRef) !== undefined || set.count === 0) continue;
       try {
@@ -1275,8 +1286,11 @@ export function createWorldgenSemanticRenderers(
                     ? { cellSize: Number.POSITIVE_INFINITY }
                     : {
                         cellSize: context.tileSize / 2,
-                        cellGrid: { cellsPerAxis: 2 },
+                        cellGrid: { cellsPerAxis: 2, corner: [extent.min.x, extent.min.z] },
                       }),
+                  // Every set about one point, in cells that line up, so that a cell's species
+                  // can be drawn together from a distance (`PlacementSetGroup.mergeDistant`).
+                  origin: extent.getCenter(new THREE.Vector3()).toArray(),
                   // A quarter is still hundreds of meters, and in closed forest thousands of
                   // crowns: within reach of leaf cards a batch chooses by smaller cells, and is
                   // one draw again beyond it.
@@ -2967,6 +2981,7 @@ export function createWorldgenSemanticRenderers(
           const open = tunnelGroundOpenings(tile.transportation, context.tileSize, () => group);
           const placed = await instancedProps(generated.output.placements, context, group.name);
           for (const object of placed) group.add(object);
+          group.mergeDistant();
           if (open !== undefined && placed.length > 0)
             group.add(createGroundOpeningGuard(placed, open, `${group.name}:openings`));
           // The plants on the painted crowns stand only around the camera; they choose

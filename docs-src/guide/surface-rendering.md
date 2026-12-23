@@ -139,6 +139,11 @@ their stroke (the screen gradient of their across coordinate), so a lane line ru
 driver stays as long as it is still a pixel or so wide, though the pixel's reach along the road is
 ten or more times that; marks without band coordinates (arrows, symbols) take the pixel's longest
 reach.
+On WebGL the same detail sets the gloss: wheel tracks, oil, seal and paint are smoother than the
+asphalt round them, slabs and pavers differ a little, covers and grates are iron, cracks and broken
+edges are matt. Joints, cracks and potholes have relief until water fills them. Pavement takes
+[ambient occlusion](sky.md#ambient-occlusion) like any solid surface, so its frayed edges are cut at
+the pixel; WebGPU smooths them with alpha to coverage.
 Detail fades to the plain swatch with distance, so it never shimmers, and each layer's
 noise is evaluated only where it still shows: distant pavement skips the fine layers, and only
 fragments within 2 m of a frayed edge evaluate the fray. `setMaterial(undefined)` restores the plain material. Your own geometry can opt in with

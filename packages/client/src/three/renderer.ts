@@ -34,16 +34,20 @@ import { applyEnvironment, defaultEnvironment, findEnvironmentRig } from './envi
 import { FarShadow, type FarShadowInfo, type FarShadowView } from './far-shadow';
 import {
   type BloomSettings,
+  type ContactShadowSettings,
+  type FrameContactShadows,
   type FrameEffectSettings,
   FrameEffects,
   OCCLUSION_DEFAULTS,
   resolveBloom,
+  resolveContactShadows,
 } from './frame-effects';
 import {
   createGpuFrameTimer,
   type GpuFrameTimer,
   type GpuFrameTimerOptions,
 } from './gpu-frame-timer';
+import { type GradeSettings, gradeIsNeutral, resolveGrade } from './grade';
 import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
 import {
   createHazeUniforms,
@@ -111,7 +115,7 @@ import {
   type SubjectShadowInfo,
   type SubjectShadowView,
 } from './subject-shadow';
-import { injectSunShadow } from './sun-shadow';
+import { createSunSoftUniforms, injectSunShadow, SUN_WIDTH } from './sun-shadow';
 import { armUploadRelease, releaseUploaded } from './upload-release';
 import type { AmbientOcclusionOptions, WebGpuAmbientOcclusion } from './webgpu-ambient-occlusion';
 import { createWebGpuFrameTimer } from './webgpu-frame-timer';
@@ -641,8 +645,11 @@ export class Renderer {
   private readonly lensFrame: LensFrame = { camera: new THREE.Camera(), focus: 1_000, amount: 0 };
   private lensPass: LensPass | undefined;
   private lensFailed = false;
-  /** Screen effects (frame-effects.ts): the bloom set, and the passes. */
+  /** Screen effects (frame-effects.ts): what is set beside occlusion, and the passes. */
   private bloomSettings: Required<BloomSettings> | undefined;
+  private contactSettings: Required<ContactShadowSettings> | undefined;
+  private readonly contactSun = new THREE.Vector3();
+  private gradeSettings: Required<GradeSettings> | undefined;
   private frameEffects: FrameEffects | undefined;
   /** A float depth target made for the lens or effects where the canvas needs none for its depth. */
   private finishTarget: FloatDepthTarget | undefined;
@@ -682,6 +689,8 @@ export class Renderer {
   private heldShadowFrames = 0;
   /** The sun's near shadow map (WebGL); see `ShadowFocus.near`. */
   private nearShadow: NearShadow | undefined;
+  /** How wide the sun's shadows blur with distance from what casts them (sun-shadow.ts). */
+  private readonly sunSoft = createSunSoftUniforms();
   private readonly nearShadowCenter = new THREE.Vector3();
   private readonly nearShadowDirection = new THREE.Vector3();
   /** Small things near the camera, for the sun's maps alone (WebGL); see `SMALL_CASTER`. */
@@ -961,6 +970,7 @@ export class Renderer {
     let street: SmallCasterMap | undefined;
     let far: FarShadowView | undefined;
     let subject: SubjectShadowView | undefined;
+    const soft = this.sunSoft.molenSunSoft.value;
     if (this.three.shadowMap.enabled) {
       const center =
         focus === undefined
@@ -1005,8 +1015,12 @@ export class Renderer {
           direction.y <= 0.02
         )
           continue;
+        if (subject === undefined) {
+          this.subjectShadowDirection.copy(direction).normalize();
+          soft.set(...this.subjectShadowDirection.toArray(), soft.w);
+        }
         subject ??= {
-          direction: this.subjectShadowDirection.copy(direction).normalize(),
+          direction: this.subjectShadowDirection,
           biasAddsTowardLight: reversedPcf,
           mapSize: Math.min(2048, light.shadow.mapSize.x),
         };
@@ -1193,6 +1207,25 @@ export class Renderer {
   }
 
   /**
+   * Shadows that blur with distance from what casts them (WebGL): a curb's stays sharp, a tower's
+   * ends in an edge a hand or two wide. `amount` is how wide the sun is, against the real one's half
+   * a degree: 1 is as outdoors, 0 (the default) gives every shadow the same sharp edge. It costs a
+   * few more lookups in every lit pixel, and some forty along soft edges; no memory, and no shader is
+   * built again. Only where the sun's focused map is fine enough to show it (`setShadowFocus`):
+   * texels of some 20 cm or less.
+   */
+  setShadowSoftness(amount: number): void {
+    if (!Number.isFinite(amount) || amount < 0 || amount > 10)
+      throw new RangeError('Shadow softness must be a number from 0 to 10');
+    this.sunSoft.molenSunSoft.value.w = amount * SUN_WIDTH;
+  }
+
+  /** The softness `setShadowSoftness` set. */
+  get shadowSoftness(): number {
+    return this.sunSoft.molenSunSoft.value.w / SUN_WIDTH;
+  }
+
+  /**
    * The camera lens (WebGL with reversed depth): a shallow depth of field around the focus
    * `setLensFocus` gives, a vignette, and a gentle colour grade, over the finished frame (see
    * three/lens.ts). `{}` takes `LENS_DEFAULTS`; `undefined` turns it off. Objects registered with
@@ -1241,6 +1274,38 @@ export class Renderer {
   /** The bloom `setBloom` set, with its defaults; undefined when off. */
   get bloom(): Required<BloomSettings> | undefined {
     return this.bloomSettings === undefined ? undefined : { ...this.bloomSettings };
+  }
+
+  /**
+   * Contact shadows (WebGL with reversed depth): each point looks a short way toward the sun, in the
+   * frame itself, for something in the way (see three/frame-effects.ts). They ground what the shadow
+   * maps are too coarse to show at its distance, or leave out. `{}` takes `CONTACT_SHADOW_DEFAULTS`;
+   * `undefined` turns them off. There are none at night, and `suspendAmbientOcclusion` suspends them
+   * too: both come from one pass, so with occlusion on they add no pass of their own.
+   */
+  setContactShadows(settings: ContactShadowSettings | undefined): void {
+    this.contactSettings = resolveContactShadows(settings);
+    if (this.contactSettings === undefined) this.releaseFinish();
+  }
+
+  /** The contact shadows `setContactShadows` set, with their defaults; undefined when off. */
+  get contactShadows(): Required<ContactShadowSettings> | undefined {
+    return this.contactSettings === undefined ? undefined : { ...this.contactSettings };
+  }
+
+  /**
+   * A color grade over the finished frame (WebGL with reversed depth; see three/grade.ts). `{}`
+   * takes `GRADE_DEFAULTS`; `undefined` turns it off. While a lens shows, its own grade stands in
+   * for this one: a frame is never graded twice.
+   */
+  setColorGrade(settings: GradeSettings | undefined): void {
+    this.gradeSettings = resolveGrade(settings);
+    if (this.gradeSettings === undefined) this.releaseFinish();
+  }
+
+  /** The grade `setColorGrade` set, with its defaults; undefined when off. */
+  get colorGrade(): Required<GradeSettings> | undefined {
+    return this.gradeSettings === undefined ? undefined : { ...this.gradeSettings };
   }
 
   /**
@@ -1553,7 +1618,7 @@ export class Renderer {
         this.cloudShadows,
         (shader, material) => {
           injectSubjectShadow(shader, subject.uniforms);
-          injectSunShadow(shader, near.uniforms, far.uniforms);
+          injectSunShadow(shader, near.uniforms, far.uniforms, this.sunSoft);
           injectSnowCover(shader, this.snowCover, material);
           injectLampField(shader, this.lampField.uniforms);
           injectHaze(shader, this.hazeUniforms);
@@ -2224,10 +2289,13 @@ export class Renderer {
     // Such an LOD shows again only what it hid itself (molen-worldgen's plant sets keep their own
     // list), so a child hidden here is shown again here once its preparation is done: left hidden,
     // a whole tile's trees stayed invisible for the session.
+    //
+    // What a guarded LOD within a child has pending, that LOD holds itself: holding the child for
+    // it left out a plant set's every batch while one the set had hidden was still in the queue.
     if (lod.levels.length === 0) {
       let pending = false;
       for (const child of lod.children) {
-        if (this.pendingWithin(child, child.visible || this.heldLodChildren.has(child))) {
+        if (this.pendingWithin(child, child.visible || this.heldLodChildren.has(child), true)) {
           pending = true;
           if (child.visible) {
             this.heldLodChildren.add(child);
@@ -2256,15 +2324,24 @@ export class Renderer {
     return true;
   }
 
-  /** Whether `object` still has deferred preparation, optionally moving it to the normal lane. */
-  private pendingWithin(object: THREE.Object3D | undefined, promote: boolean): boolean {
+  /**
+   * Whether `object` still has deferred preparation, optionally moving it to the normal lane; with
+   * `own`, beside what the guarded LODs within it (or it, being one) hold for themselves.
+   */
+  private pendingWithin(
+    object: THREE.Object3D | undefined,
+    promote: boolean,
+    own = false,
+  ): boolean {
+    if (object === undefined || (own && this.guardedLods.has(object as THREE.LOD))) return false;
     let pending = false;
-    object?.traverse((child) => {
-      const interest = this.deferredMeshes.get(child);
-      if (interest === undefined) return;
+    const interest = this.deferredMeshes.get(object as THREE.Mesh);
+    if (interest !== undefined) {
       pending = true;
       if (promote) for (const promise of interest.promises()) this.admission.promote(promise);
-    });
+    }
+    for (const child of object.children)
+      if (this.pendingWithin(child, promote, own)) pending = true;
     return pending;
   }
 
@@ -2851,10 +2928,19 @@ export class Renderer {
   private effectsNow(): FrameEffectSettings | undefined {
     const bloom = this.bloomSettings;
     const options = this.occlusionSuspended ? undefined : this.occlusionOptions;
-    if ((bloom === undefined && options === undefined) || !this.frameEffectsAvailable)
+    const contact = this.occlusionSuspended ? undefined : this.contactNow();
+    const grade =
+      this.gradeSettings === undefined ||
+      gradeIsNeutral(this.gradeSettings) ||
+      this.frameLens() !== undefined
+        ? undefined
+        : this.gradeSettings;
+    if ((bloom ?? options ?? contact ?? grade) === undefined || !this.frameEffectsAvailable)
       return undefined;
     return {
       bloom,
+      contact,
+      grade,
       occlusion: options && {
         ...OCCLUSION_DEFAULTS,
         radius: options.radius ?? OCCLUSION_DEFAULTS.radius,
@@ -2862,6 +2948,24 @@ export class Renderer {
         reach: options.reach ?? OCCLUSION_DEFAULTS.reach,
       },
     };
+  }
+
+  /** This frame's contact shadows: none without a sun over the horizon, fading out as night falls. */
+  private contactNow(): FrameContactShadows | undefined {
+    const settings = this.contactSettings;
+    if (settings === undefined || this.backend !== 'webgl') return undefined;
+    const light = this.sunLights().find((sun) => sun.visible && sun.intensity > 0);
+    if (light === undefined) return undefined;
+    const toSun =
+      light === this.activeSky?.sunLight
+        ? this.contactSun.fromArray(this.activeSky.frame.sunDirection)
+        : this.contactSun.copy(light.userData.molenSunDirection as THREE.Vector3);
+    toSun.normalize();
+    // What is not sky light in a pixel may be a lamp's as well as the sun's, and after dark is.
+    const day =
+      (1 - this.night.molenNight.value.x) * THREE.MathUtils.smoothstep(toSun.y, 0.02, 0.1);
+    const strength = settings.strength * day;
+    return strength > 0.01 ? { ...settings, strength, toSun } : undefined;
   }
 
   /**
@@ -2881,7 +2985,7 @@ export class Renderer {
   /** Give back what only effects and the lens needed, once neither is on. */
   private releaseFinish(): void {
     if (
-      this.bloomSettings === undefined &&
+      (this.bloomSettings ?? this.contactSettings ?? this.gradeSettings) === undefined &&
       (this.occlusionOptions === undefined || this.backend !== 'webgl')
     ) {
       this.frameEffects?.dispose();

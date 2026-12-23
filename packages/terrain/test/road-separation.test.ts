@@ -269,6 +269,10 @@ describe('road separation requests', () => {
                 sample.flatness,
                 sample.anchor ?? 0,
                 sample.ground ?? 0,
+                sample.bankX ?? 0,
+                sample.bankZ ?? 0,
+                sample.anchorX ?? 0,
+                sample.anchorZ ?? 0,
               ],
               i * ROAD_SEPARATION_WAY_STRIDE,
             );

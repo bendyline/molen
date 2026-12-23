@@ -33,10 +33,16 @@ describe('explorer rendering backend selection', () => {
   });
 
   it('draws both WebGL effects unless one is left out', () => {
-    expect(selectedScreenEffects(new URLSearchParams())).toEqual({ occlusion: true, bloom: true });
+    const all = { occlusion: true, contactShadows: true, bloom: true, grade: true };
+    expect(selectedScreenEffects(new URLSearchParams())).toEqual(all);
     expect(selectedScreenEffects(new URLSearchParams({ ao: '0', bloom: '1' }))).toEqual({
+      ...all,
       occlusion: false,
-      bloom: true,
+    });
+    expect(selectedScreenEffects(new URLSearchParams({ contact: '0', grade: '0' }))).toEqual({
+      ...all,
+      contactShadows: false,
+      grade: false,
     });
     expect(selectedScreenEffects(new URLSearchParams({ bloom: '0' })).bloom).toBe(false);
     expect(() => selectedScreenEffects(new URLSearchParams({ bloom: 'soft' }))).toThrow(

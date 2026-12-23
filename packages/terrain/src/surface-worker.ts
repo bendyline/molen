@@ -18,6 +18,7 @@ import {
   packUnorm8x4,
 } from './compact-attributes';
 import { curbCarsNear } from './curb-parking';
+import { createFixtureMaterial } from './fixture-material';
 import {
   markTerrainGroundSurfaceKind,
   type TerrainGroundSurfaceKind,
@@ -352,7 +353,7 @@ export function createTerrainSurfaceWorkerBridge(
     roughness: 0.96,
     side: THREE.DoubleSide,
   });
-  const fixtureMaterial = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+  const fixtureMaterial = createFixtureMaterial();
   const box = new THREE.BoxGeometry(1, 1, 1);
   const pump = (): void => {
     if (active || disposed || failure) return;

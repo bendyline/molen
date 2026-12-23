@@ -536,8 +536,8 @@ A stopped [ambient traffic](ambient-life.md#taking-a-stopped-car) car (slower th
 car in reach too, in `mountEarthView` and for these methods: `openDoor` or `enter` takes it out
 of traffic, and a drivable car of its type and paint stands at its pose, after which the doors,
 seats and exits work as for any parked car. `trafficSolids()` lists circles around the cars a
-driver has left standing, for `EarthAmbient.sync`, so traffic queued behind one keeps its gap
-until it drives off. A taken car nobody drove away rejoins traffic once its model unloads 65 m
+driver has left standing and the rail cars near the viewer, for `EarthAmbient.sync`, so traffic
+queued behind a car keeps its gap until it drives off and ambient trains stop short of rail cars. A taken car nobody drove away rejoins traffic once its model unloads 65 m
 away; one driven elsewhere stays parked. Moving traffic is never boardable.
 
 Parked cars become simulation entities only within 300 m of the observer passed to `sync`, to
@@ -622,6 +622,48 @@ cars.forEach((id, i) => world.set(id, Coupled, { leader: 'loco', offset: offsets
 settleRailConsist(world, 'loco', env); // lay the trail and stand each car on the track
 ```
 
+The front car always leads. A driver may sit in any car with a cab: throttle runs the train the way
+that cab faces, so a locomotive can push cars ahead of it.
+
+### Coupling, collisions and derailments
+
+`installVehicles` compares rail cars every tick. What happens when two trains, or a train and a
+standing car, meet depends on their closing speed:
+
+| Closing speed | What happens |
+|---|---|
+| up to 3 m/s (7 mph) | They couple into one train, which keeps their shared momentum |
+| 3 to 8 m/s | They bump: momentum is shared by mass, and a standing car is pushed off and rolls until it slows |
+| 8 m/s (18 mph) and more | The cars that met leave the rails, and more of them on both sides the harder the hit |
+
+A car struck from beside its track, at a switch or a crossing, leaves the rails from 5 m/s, and so
+does a car that runs into a derailed one. What stays on the rails of a train that lost cars goes
+into emergency braking. The limits are exported as `RAIL_COUPLING_SPEED` and `RAIL_DERAIL_SPEED`.
+A travel boost does not count toward them.
+
+A derailed car is on its own: it slides, turns, leans and pushes other derailed cars aside, with
+`vehicleState.derailed` set. It does not take power and does not collide with buildings.
+`rerailVehicles(world, ids, env)` lifts cars that have come to rest back onto the nearest free track
+and returns the ids it placed.
+
+`uncoupleRail(world, id, 'front' | 'rear')` opens the coupler at one end of a car, standing or
+rolling, and returns the car that now leads the part behind the cut (undefined when nothing is
+coupled there). The two parts do not couple again until they have drawn 1.5 m apart, so a train can
+push cars, let them go and brake while they roll on. `railConsist(world, id)` lists the train a car
+is in, front to back.
+
+`installVehicles` emits an event for each of these:
+
+| Event | Payload |
+|---|---|
+| `rail-coupled` | `entity` (the car that was met), `to`, `leader`, `speed` |
+| `rail-uncoupled` | `entity`, `from` |
+| `rail-struck` | `entity` (the car that was hit), `by`, `speed` |
+| `rail-derailed` | `entity`, `speed` |
+
+`rerailVehicles` emits `rail-rerailed` with the `entity`. Hits also emit `vehicle-bump` or
+`vehicle-impact` as a car's do. The results are deterministic, so replays and networked worlds agree.
+
 ### Track guides
 
 A `TrackGuide` has two calls. `snap(pose, radius)` finds the nearest track point. `advance(pose,
@@ -679,11 +721,22 @@ train and pressing **R** takes the cab's driver's seat, or a free passenger seat
 `EarthVehicles.freeSeat` picks it. `trains.status()` describes the train the viewer is aboard for a
 HUD: speed, mass, line name, route at the next switch and next stop.
 
-A train you drive stops against standing cars and other trains rather than running through them.
-Power toward them does nothing while it is up against them, and reversing takes it away. Engineers
-stop short of them too. `EarthVehicles.parkedRailCars()` lists the cars standing in the shown yards
-(see [rolling stock in yards](surface-rendering.md#railways)), and `addInputFilter` is the hook
-`EarthTrains` uses to hold the throttle.
+A train you drive couples to, pushes or derails what it runs into, as described in
+[Coupling, collisions and derailments](#coupling-collisions-and-derailments). That includes the cars
+standing in the shown yards (`EarthVehicles.parkedRailCars()`, see
+[rolling stock in yards](surface-rendering.md#railways)) and
+[ambient trains](ambient-life.md): one that your train closes on becomes a real train, with an
+engineer, shortly before they meet. Trains that engineers drive stop short of whatever is ahead.
+
+`trains.uncouple()` lets go of the cars ahead of the locomotives, the way the viewer's cab faces, or
+when there are none the cars behind them. With only locomotives left it parts them behind the
+viewer's. It returns false, with `trains.message`, when nothing is coupled there.
+`vehicles.recover()` puts derailed cars within 500 m back on the track once they lie still. In
+`trains.list()`, `loose` marks a train that nobody spawned, such as cars that were let go. Loose
+trains are removed 1.5 km from the viewer, and yard cars then stand in their yard again.
+`status().event` holds what just happened to the viewer's train for a few seconds (`coupled`,
+`uncoupled`, `bumped` or `derailed`), and `status().derailed` says that the viewer's car is off the
+rails.
 
 `trains.yard(observer, { max, radius })`, called every frame, keeps up to `max` switchers (default
 2) working yard and siding tracks within `radius` meters (default 1400). Each is a yard locomotive
@@ -725,6 +778,8 @@ trains keep off monorail beams.
 
 In World Explorer, **Drive freight**, **Drive commuter** and **Ride commuter** put you on a train
 on the nearest railway, and `?train=freight|commuter|ride|light-rail` does the same at startup.
+Driving, **C** uncouples: the cars ahead of the locomotives, or else those behind them. Touch cars
+slowly to couple to them again, and press **Backspace** to put derailed cars back on the track.
 **Ride monorail** (`?train=monorail`) seats you on a monorail. Walking up to a monorail station is
 enough, though. A train waits along the platform of the beam nearest you, and **R** by its door
 boards it. It leaves a few seconds later, runs to the other station and waits there, and **R**

@@ -9,6 +9,7 @@ import {
   type EarthGuidewayStation,
   EarthGuideways,
   EarthRailNetwork,
+  type EarthTrainEvent,
   type EarthTrainKind,
   EarthTrains,
   type EarthVehicles,
@@ -24,7 +25,7 @@ import { worldToWgs84 } from '@bendyline/molen-terrain/kernel';
 import type { StructureIndex } from '@bendyline/molen-worldgen-earth/kernel';
 
 export const TRAIN_HELP =
-  'W power · S brake, then reverse from a stand · Space brake · A/D take the left/right route at the next switch · V view · drag to look · R exit when stopped';
+  'W power · S brake, then reverse from a stand · Space brake · A/D take the left/right route at the next switch · touch cars slowly to couple · C uncouple · Backspace re-rail · V view · drag to look · R exit when stopped';
 export const TRAIN_RIDE_HELP =
   'Riding · the engineer stops at stations and turns back at the end of the line · V view · drag to look · R exit when the train stands';
 export const MONORAIL_RIDE_HELP =
@@ -44,6 +45,14 @@ const REQUESTS: Readonly<
 export function isTrainRequest(value: string | null | undefined): value is ExplorerTrainRequest {
   return value !== null && value !== undefined && Object.hasOwn(REQUESTS, value);
 }
+
+/** The HUD's words for what just happened to the viewer's train. */
+const TRAIN_EVENTS: Readonly<Record<EarthTrainEvent, string>> = {
+  coupled: 'Coupled',
+  uncoupled: 'Uncoupled',
+  bumped: 'Bumped the cars · touch them slower to couple',
+  derailed: 'Cars derailed · Backspace to re-rail',
+};
 
 /** Seconds a request keeps looking for track while tiles stream in. */
 const SEARCH_SECONDS = 60;
@@ -82,6 +91,8 @@ export class ExplorerTrains {
   private monorailSeed = 0;
   /** Why the last request did not put the viewer on a train. */
   message = '';
+  /** Why C let nothing go, shown on the HUD line for a few seconds. */
+  private refusal: { text: string; left: number } | undefined;
 
   constructor(private readonly options: ExplorerTrainsOptions = {}) {
     this.guideways = new EarthGuideways({
@@ -253,6 +264,10 @@ export class ExplorerTrains {
     position: readonly number[],
     yaw: number,
   ): 'driver' | 'passenger' | undefined {
+    if (this.refusal !== undefined) {
+      this.refusal.left -= dt;
+      if (this.refusal.left <= 0) this.refusal = undefined;
+    }
     const trains = this.trains;
     if (!trains) return undefined;
     trains.update(dt);
@@ -300,6 +315,13 @@ export class ExplorerTrains {
     return TRAIN_HELP;
   }
 
+  /** Let go of the cars the driven train pushes, or else of those behind it (C). */
+  uncouple(): void {
+    const trains = this.trains;
+    if (trains?.trainOf(this.vehicles?.mountedId) === undefined) return;
+    this.refusal = trains.uncouple() ? undefined : { text: trains.message, left: 3 };
+  }
+
   /** The HUD line while aboard a train. */
   status(): string | undefined {
     const status = this.trains?.status();
@@ -321,11 +343,15 @@ export class ExplorerTrains {
       );
     } else {
       parts.push(
-        status.blocked
-          ? 'Stopped against standing cars · S to back away'
-          : status.ended
-            ? 'End of track · S to back up'
-            : `Next switch: ${status.route < 0 ? 'left' : status.route > 0 ? 'right' : 'straight'}`,
+        status.derailed
+          ? 'Derailed · Backspace to re-rail'
+          : status.event !== undefined
+            ? TRAIN_EVENTS[status.event]
+            : this.refusal !== undefined
+              ? this.refusal.text
+              : status.ended
+                ? 'End of track · S to back up'
+                : `Next switch: ${status.route < 0 ? 'left' : status.route > 0 ? 'right' : 'straight'}`,
       );
     }
     return parts.join(' · ');

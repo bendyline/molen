@@ -1104,6 +1104,333 @@ describe('grade separation', () => {
     }
   });
 
+  /** A street bridged over a motorway from x = 180 to 220, on z = 200, landing both ends. */
+  const overpass = (): Feature[] => [
+    way([
+      [0, 0.5],
+      [0.45, 0.5],
+    ]),
+    way(
+      [
+        [0.45, 0.5],
+        [0.55, 0.5],
+      ],
+      { bridge: true },
+    ),
+    way([
+      [0.55, 0.5],
+      [1, 0.5],
+    ]),
+    motorway([
+      [0.5, 0],
+      [0.5, 1],
+    ]),
+  ];
+  /** Heights of the first `count` ways every 10 m along the street. */
+  const along = (features: readonly Feature[]): number[] =>
+    Array.from({ length: 41 }, (_, i) => i * 10).map((x) =>
+      heightAt(features[x < 180 ? 0 : x <= 220 ? 1 : 2] as Feature, x, 200),
+    );
+
+  it('takes a crosswalk, a stop and a station outline for no railway or street to clear', () => {
+    const alone = along(gradeTransportSeparations(overpass(), SIZE, flat));
+    const among = gradeTransportSeparations(
+      [
+        ...overpass(),
+        // Over the deck's landing, where the street is mapped as a bridge already.
+        footway(
+          [
+            [0.46, 0.45],
+            [0.46, 0.55],
+          ],
+          { subclass: 'crosswalk' },
+        ),
+        rail(
+          [
+            [0.3, 0.45],
+            [0.54, 0.45],
+            [0.54, 0.55],
+            [0.3, 0.55],
+          ],
+          { subclass: 'station' },
+        ),
+        way(
+          [
+            [0.47, 0.49],
+            [0.47, 0.51],
+          ],
+          { class: 'other', subclass: 'platform', width: undefined },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    along(among).forEach((height, i) => {
+      expect(height).toBeCloseTo(alone[i] as number, 2);
+    });
+  });
+
+  it('runs a streetcar along the street it is laid in, over the bridge and off it', () => {
+    const alone = along(gradeTransportSeparations(overpass(), SIZE, flat));
+    // Mapped on the ground, as a track in a street often is, though its street is a bridge.
+    const graded = gradeTransportSeparations(
+      [
+        ...overpass(),
+        rail(
+          [
+            [0, 0.505],
+            [1, 0.505],
+          ],
+          { subclass: 'tram' },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    along(graded).forEach((height, i) => {
+      expect(height).toBeCloseTo(alone[i] as number, 1);
+      expect(Math.abs(heightAt(graded[4] as Feature, i * 10, 202) - height)).toBeLessThan(0.15);
+    });
+    // A railway of its own is still cleared.
+    const line = gradeTransportSeparations(
+      [
+        ...overpass(),
+        rail([
+          [0.47, 0],
+          [0.47, 1],
+        ]),
+      ],
+      SIZE,
+      flat,
+    );
+    expect(heightAt(line[1] as Feature, 188, 200)).toBeGreaterThan(6.5);
+  });
+
+  it('keeps a bridge and the sidewalk mapped beside it on one deck', () => {
+    // The road beneath ends under the street, short of the sidewalk, which has nothing to clear.
+    const graded = gradeTransportSeparations(
+      [
+        ...overpass().slice(0, 3),
+        motorway([
+          [0.5, 0],
+          [0.5, 0.505],
+        ]),
+        footway(
+          [
+            [0, 0.535],
+            [0.45, 0.535],
+          ],
+          { subclass: 'sidewalk' },
+        ),
+        footway(
+          [
+            [0.45, 0.535],
+            [0.55, 0.535],
+          ],
+          { subclass: 'sidewalk', bridge: true },
+        ),
+        footway(
+          [
+            [0.55, 0.535],
+            [1, 0.535],
+          ],
+          { subclass: 'sidewalk' },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    expect(heightAt(graded[1] as Feature, 200, 200)).toBeGreaterThan(6);
+    for (const x of [182, 190, 200, 210, 218])
+      expect(
+        Math.abs(heightAt(graded[5] as Feature, x, 214) - heightAt(graded[1] as Feature, x, 200)),
+      ).toBeLessThan(0.25);
+  });
+
+  it('makes one surface of a junction on a slope, over all their paving and not at its middle alone', () => {
+    // A street climbing off a bridge, and one leaving it at 45 degrees while it still climbs.
+    const graded = gradeTransportSeparations(
+      [
+        ...overpass(),
+        way(
+          [
+            [0.6, 0.5],
+            [0.7, 0.6],
+            [0.7, 1],
+          ],
+          { subclass: 'residential', width: 8 },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    const street = graded[2] as Feature,
+      side = graded[4] as Feature;
+    // The street has to be falling here for the test to say anything.
+    expect(heightAt(street, 236, 200) - heightAt(street, 256, 200)).toBeGreaterThan(0.6);
+    // Every point both pave: 5 m either side of the street, 4 m either side of the one leaving.
+    let checked = 0;
+    for (let x = 236; x <= 262; x += 2)
+      for (let z = 196; z <= 204; z += 2) {
+        const across = Math.abs(x - 240 - (z - 200)) / Math.SQRT2,
+          out = (x - 240 + (z - 200)) / Math.SQRT2;
+        if (across > 3.5 || out < 0) continue;
+        checked++;
+        expect(
+          Math.abs(heightAt(side, x, z) - heightAt(street, x, z)),
+          `at ${x}, ${z}`,
+        ).toBeLessThan(0.12);
+      }
+    expect(checked).toBeGreaterThan(8);
+    // And it is back on the ground of its own accord further on.
+    expect(heightAt(side, 280, 380)).toBeCloseTo(0.32, 2);
+  });
+
+  it('joins ways that end on a road whose own vertex there was simplified away', () => {
+    // Both sides of a cross street end at x = 240 on a street that runs through without a vertex.
+    const graded = gradeTransportSeparations(
+      [
+        ...overpass(),
+        way(
+          [
+            [0.6, 0.2],
+            [0.6, 0.5],
+          ],
+          { subclass: 'residential', width: 8 },
+        ),
+        way(
+          [
+            [0.6, 0.5],
+            [0.6, 0.8],
+          ],
+          { subclass: 'residential', width: 8 },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    const at = heightAt(graded[2] as Feature, 240, 200);
+    expect(at).toBeGreaterThan(1);
+    expect(heightAt(graded[4] as Feature, 240, 200)).toBeCloseTo(at, 1);
+    expect(heightAt(graded[5] as Feature, 240, 200)).toBeCloseTo(at, 1);
+  });
+
+  it('holds a deck clear for as long as it lies over a road it crosses at a slant', () => {
+    // Crossing at about 11 degrees, the deck is over some of the motorway's 24 m for 170 m.
+    const graded = gradeTransportSeparations(
+      [
+        way([
+          [0, 0.4],
+          [0.25, 0.45],
+        ]),
+        way(
+          [
+            [0.25, 0.45],
+            [0.75, 0.55],
+          ],
+          { bridge: true },
+        ),
+        way([
+          [0.75, 0.55],
+          [1, 0.6],
+        ]),
+        motorway(
+          [
+            [0, 0.5],
+            [1, 0.5],
+          ],
+          { width: 24 },
+        ),
+      ],
+      SIZE,
+      flat,
+    );
+    for (let x = 120; x <= 280; x += 10)
+      expect(
+        heightAt(graded[1] as Feature, x, 180 + (x - 100) * 0.2) -
+          heightAt(graded[3] as Feature, x, 200),
+        `at ${x}`,
+      ).toBeGreaterThan(5);
+  });
+
+  /**
+   * A freeway's two carriageways on one viaduct, on z = 200 and 205 (mapped 5 m apart, paved 11 m
+   * wide each), over a street at x = 60, and a ramp between `from` on the nearer one and `to`.
+   */
+  const viaduct = (...ramp: TerrainSemanticPoint[][]): Feature[] => {
+    const oneway = { bridge: true, oneway: true, width: 11 };
+    const joints = ramp.map((line) => line[0] as TerrainSemanticPoint).filter((p) => p[1] === 0.5);
+    return [
+      motorway([[0.05, 0.5], ...joints, [0.95, 0.5]], oneway),
+      motorway(
+        [
+          [0.95, 0.5125],
+          [0.05, 0.5125],
+        ],
+        oneway,
+      ),
+      way([
+        [0.15, 0],
+        [0.15, 1],
+      ]),
+      ...ramp.map((line) =>
+        way(line, {
+          class: 'highway',
+          subclass: 'motorway_link',
+          link: true,
+          bridge: true,
+          oneway: true,
+          width: 7,
+        }),
+      ),
+    ];
+  };
+
+  it('keeps carriageways on one deck where a ramp leaves the one across the other', () => {
+    const graded = gradeTransportSeparations(
+      viaduct([
+        [0.4, 0.5],
+        [0.65, 0.545],
+        [0.9, 0.7],
+      ]),
+      SIZE,
+      flat,
+    );
+    const [near, far, , ramp] = graded as [Feature, Feature, Feature, Feature];
+    for (let x = 30; x <= 370; x += 10)
+      expect(
+        Math.abs(heightAt(near, x, 202) - heightAt(far, x, 202)),
+        `carriageways at ${x}`,
+      ).toBeLessThan(0.1);
+    // The ramp is in their paving until its near edge is past the far one's, at about x = 243.
+    for (let x = 165; x <= 240; x += 5) {
+      const z = 200 + (x - 160) * 0.18;
+      expect(Math.abs(heightAt(ramp, x, z) - heightAt(far, x, z)), `ramp at ${x}`).toBeLessThan(
+        0.15,
+      );
+    }
+    expect(steepest(near)).toBeLessThan(0.055);
+  });
+
+  it('still flies a ramp over both carriageways of a viaduct it does not join there', () => {
+    const graded = gradeTransportSeparations(
+      viaduct([
+        [0.4, 0.1],
+        [0.6, 0.9],
+      ]),
+      SIZE,
+      flat,
+    );
+    const [near, far, , ramp] = graded as [Feature, Feature, Feature, Feature];
+    for (const [road, z] of [
+      [near, 200],
+      [far, 205],
+    ] as const) {
+      const x = 160 + ((z - 40) / 320) * 80;
+      expect(heightAt(ramp, x, z) - heightAt(road, x, z)).toBeGreaterThan(6.4);
+    }
+  });
+
   it('is still reachable under its original name', () => {
     const source = [
       motorway(

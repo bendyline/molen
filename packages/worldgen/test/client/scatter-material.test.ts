@@ -8,6 +8,7 @@ import {
   SCATTER_CANOPY_ATTRIBUTE,
   SCATTER_MASS_UV,
   SCATTER_SOLID_UV,
+  scatterFinishCode,
   setScatterCanopy,
 } from '../../src/client/scatter-material';
 
@@ -23,14 +24,67 @@ describe('scatter material', () => {
     material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
     expect(shader.vertexShader).toContain(`attribute float ${SCATTER_CANOPY_ATTRIBUTE};`);
     expect(shader.vertexShader).toContain('vScatterLocal = transformed;');
-    // The factor is told whether the surface is a foliage mass, by its atlas coordinate.
-    expect(shader.fragmentShader).toContain('diffuseColor.rgb *= scatterFactor( vMapUv );');
+    // The factor is told whether the surface is a foliage mass, by its atlas coordinate, and
+    // whether it is a blade or bark, by its color.
+    expect(shader.fragmentShader).toContain(
+      'diffuseColor.rgb *= scatterFactor( vMapUv, diffuseColor.rgb );',
+    );
     // Crowns and props take the weather's lying snow, thinner than a roof does; the mark is part
     // of the key, so a WebGPU build is not shared with an unmarked material.
     expect(material.customProgramCacheKey()).toBe(
-      'worldgen-scatter@8|molen-snow-cover:0.8:-0.05,0.55',
+      'worldgen-scatter@9|molen-snow-cover:0.8:-0.05,0.55',
     );
     expect(snowCoverAmount(material)).toBe(0.8);
+    material.dispose();
+  });
+
+  it('packs a finish below every canopy height, and unpacks it in the shader', () => {
+    for (const [roughness, metalness] of [
+      [0.05, 0],
+      [0.5, 0.1],
+      [0.92, 0],
+      [1, 0.4],
+      [1, 1],
+    ] as const) {
+      const code = scatterFinishCode({ roughness, metalness });
+      expect(code).toBeLessThan(-1);
+      // As the fragment shader takes it apart.
+      const finish = -1 - Math.fround(code);
+      expect(finish - 2 * Math.floor(finish / 2)).toBeCloseTo(roughness, 5);
+      expect(Math.floor(finish / 2) / 10).toBeCloseTo(metalness, 5);
+    }
+    // Nonsense is matt, not a mirror.
+    expect(scatterFinishCode({ roughness: Number.NaN, metalness: 0 })).toBe(-2);
+    const material = createScatterMaterial();
+    const shader = {
+      uniforms: {},
+      vertexShader: THREE.ShaderLib.standard.vertexShader,
+      fragmentShader: THREE.ShaderLib.standard.fragmentShader,
+    } as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.fragmentShader).toContain('roughnessFactor = scatterFinish - 2.0 *');
+    expect(shader.fragmentShader).toContain('metalnessFactor = floor( scatterFinish * 0.5 ) * 0.1');
+    material.dispose();
+  });
+
+  it('lets the sun through leaves, before it lights their faces', () => {
+    const material = createScatterMaterial();
+    const shader = {
+      uniforms: {},
+      vertexShader: THREE.ShaderLib.standard.vertexShader,
+      fragmentShader: THREE.ShaderLib.standard.fragmentShader,
+    } as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    const { fragmentShader } = shader;
+    // Guards three upgrades: the sun's light must be caught before its own shadow dims it, and
+    // the function must stand after three's lighting types.
+    const caught = fragmentShader.indexOf('scatterSun = directLight.color');
+    const used = fragmentShader.indexOf('scatterThrough(', caught);
+    expect(caught).toBeGreaterThan(0);
+    expect(used).toBeGreaterThan(caught);
+    expect(fragmentShader.indexOf('scatterThrough(')).toBeLessThan(
+      fragmentShader.indexOf('void main() {'),
+    );
     material.dispose();
   });
 

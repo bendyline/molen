@@ -1,6 +1,7 @@
 /** Shared, metric line construction for roads, tracks, fences and utility corridors. */
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
+import { createFixtureMaterial } from './fixture-material';
 import { markTerrainGroundSurface, markTerrainPavementSurface } from './ground-cutout';
 import { hypot2, hypot3 } from './hypot';
 import {
@@ -1154,7 +1155,7 @@ export function appendTerrainWire(
 }
 
 const BOX = new THREE.BoxGeometry(1, 1, 1);
-const FIXTURE_MATERIAL = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+const FIXTURE_MATERIAL = createFixtureMaterial();
 
 /** One draw for a collection of colored fixture parts; geometry/material are shared. */
 export function createTerrainBoxInstances(

@@ -52,7 +52,11 @@ export interface PreparedBuildingCell {
   positionScale: number;
   /** Cell center in the batch's coordinates. */
   center: [number, number, number];
-  /** Unit normals as normalized signed bytes, (x, y, z, pad) per vertex. */
+  /**
+   * Unit normals as normalized signed bytes, (x, y, z, surface) per vertex. The fourth is the
+   * place in `groups` of the first group that draws the vertex, less 128: what a renderer
+   * that draws many surfaces with one material numbers them from. Past 255 it stays 255.
+   */
   normals: Int8Array;
   /**
    * In texture repeats. Each piece of surface but the panes is moved by whole repeats toward 0,
@@ -192,8 +196,13 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
     const remap = new Map<number, number>();
     const indices: number[] = [],
       structural: number[] = [],
-      ranges: MeshGroup[] = [];
-    for (const [g, values] of groups) {
+      ranges: MeshGroup[] = [],
+      surfaces: number[] = [];
+    // Glass last: a renderer that draws every other surface with one material, and glass with
+    // another, then needs no copy of the indices in an order of its own.
+    const glass = ([g]: [number, number[]]): number =>
+      buffers.groups[g]?.slot === 'window' ? 1 : 0;
+    for (const [g, values] of [...groups].sort((a, b) => glass(a) - glass(b))) {
       const source = buffers.groups[g] as MeshGroup;
       const start = indices.length;
       // Windows stay too: they are flat quads, and a facade without them reads as a blank box.
@@ -207,6 +216,7 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
         if (index === undefined) {
           index = remap.size;
           remap.set(old, index);
+          surfaces.push(Math.min(ranges.length, 255));
         }
         indices.push(index);
         if (keep) structural.push(index);
@@ -264,6 +274,7 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
           ),
         );
       }
+      normals[index * CELL_VERTEX_STRIDE + 3] = (surfaces[index] as number) - 128;
       for (let axis = 0; axis < 2; axis++)
         uvs[index * 2 + axis] =
           (buffers.uvs[old * 2 + axis] as number) - (shifts[index * 2 + axis] as number);

@@ -8,6 +8,10 @@ export interface SunShadowOptions {
   reversed?: boolean;
   /** Two posts in one batch, which casts nothing itself: marked as small casters, or not. */
   posts?: 'marked' | 'plain';
+  /** A plate 40 m up, whose shadow's edge runs away from the eye over the ground at the right. */
+  plate?: boolean;
+  /** `Renderer.setShadowSoftness`. */
+  soft?: number;
 }
 
 export interface SunShadowFrame {
@@ -71,7 +75,7 @@ function twoPosts(marked: boolean): THREE.InstancedMesh {
  * to 1.9 m; dark ground in front, with a rail 3 cm thick over it at the left and, at the right, the
  * shadow of a tall slab running away from the eye past the near map's edge.
  */
-window.sunShadowQA = async ({ near = true, reversed = true, posts }) => {
+window.sunShadowQA = async ({ near = true, reversed = true, posts, plate = false, soft = 0 }) => {
   viewer?.dispose();
   const canvas = document.createElement('canvas');
   document.querySelector('canvas')?.replaceWith(canvas);
@@ -99,6 +103,8 @@ window.sunShadowQA = async ({ near = true, reversed = true, posts }) => {
     block('#404040', [-2, 0.7, 0.5], [3, 0.03, 0.03]),
     block('#404040', [6.5, 0, -14], [0.5, 5, 24]),
   );
+  if (plate) renderer.worldRoot.add(block('#404040', [19, 40, 2], [8, 0.5, 14]));
+  renderer.setShadowSoftness(soft);
   // Looked for in render groups, as a streamed world's tiles are.
   if (posts !== undefined) {
     const tile = renderer.createRenderGroup().add(twoPosts(posts === 'marked'));

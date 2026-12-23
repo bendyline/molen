@@ -19,7 +19,7 @@ export const CONTROL_SETTINGS_TEXT: Readonly<Record<string, string>> = {
   'modes.advanced': 'Advanced',
   'keyboard.progressive': 'Progressive movement keys',
   'keyboard.progressiveHint':
-    'With Caps Lock on, or Shift held in an aircraft, W A S D and Q/E move the stick, wheel, pedals or walk a little at a time: it stays where you let go, and a quick tap eases it back to centre. Otherwise keys push all the way and spring back.',
+    'With Shift held in an aircraft, W A S D and Q/E move the stick and pedals a little at a time: each stays where you let go, and a quick tap eases it back to centre. Otherwise keys push all the way and spring back.',
   'search.label': 'Search actions',
   'search.empty': 'No action matches “{query}”.',
   'group.more': 'More',

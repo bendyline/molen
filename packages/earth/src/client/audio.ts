@@ -227,6 +227,10 @@ export const EARTH_AUDIO_ENVIRONMENT: AudioEnvironmentData = {
   events: {
     'vehicle-impact': { sound: 'impact.metal.heavy' },
     'vehicle-bump': { sound: 'impact.metal.light', gain: 0.7 },
+    // Couplers closing and opening, and each car leaving the rails (its hit sounds as well).
+    'rail-coupled': { sound: 'impact.metal.light' },
+    'rail-uncoupled': { sound: 'impact.metal.light', gain: 0.5 },
+    'rail-derailed': { sound: 'impact.metal.heavy', gain: 0.5 },
   },
   // Loud nearby engines lower the beds; the nearest eight vehicles in range are voiced.
   masking: 0.6,

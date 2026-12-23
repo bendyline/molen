@@ -1,11 +1,12 @@
 /**
  * Graphics both Earth hosts (`mountEarthView` and World Explorer) set up alike from one render
  * profile (see `earthRenderProfile`): the near-field water wakes, the cap on glossy lamp
- * highlights, the screen effects (ambient occlusion and bloom), and the tunnel fittings a
- * low-memory view builds only near the camera. Kept here so the two hosts cannot drift apart;
- * terrain fades are shared the same way by `earthTerrainFades`.
+ * highlights, the screen effects (ambient occlusion, contact shadows, bloom and the grade), how
+ * soft the sun's shadows get, and the tunnel fittings a low-memory view builds only near the
+ * camera. Kept here so the two hosts cannot drift apart; terrain fades are shared the same way by
+ * `earthTerrainFades`.
  */
-import type { BloomSettings } from '@bendyline/molen-client';
+import type { BloomSettings, ContactShadowSettings, GradeSettings } from '@bendyline/molen-client';
 import {
   type TerrainPyramidStream,
   updateTerrainTunnelFittings,
@@ -15,18 +16,47 @@ import { earthPerformanceTier } from './performance';
 
 /** The lowest quality level (High) that simulates wakes; low-memory views never do. */
 const WAKE_LEVEL = 3;
+/**
+ * How fast the sun's shadows blur with distance from what casts them where the level draws screen
+ * effects, against the real sun's 1: a little faster, so a tower's edge reads as far away.
+ */
+const SHADOW_SOFTNESS = 1.5;
 /** Glossy lamp highlights a low-memory view allows, whatever its level. */
 const LOW_MEMORY_HIGHLIGHTS = 1;
 /** Wake strength per m/s a swimmer moves, and per m/s it falls into the water. */
 const SWIM_WAKE = 0.24;
 const FALL_WAKE = 0.14;
 
-/** The screen effects a host may leave out, for comparison or its own look: both by default. */
+/** The screen effects a host may leave out, for comparison or its own look: all by default. */
 export interface EarthScreenEffects {
   /** Ambient occlusion: corners, ledges and the feet of walls lose the sky's light. */
   occlusion?: boolean;
+  /** Contact shadows: small and distant things stand in a short shadow of the sun's. */
+  contactShadows?: boolean;
   /** Bloom: lamps, lit windows and the sun on water glow a little. */
   bloom?: boolean;
+  /** A gentle grade: a little depth, warm light, cool shade. A camera lens brings its own. */
+  grade?: boolean;
+}
+
+const NO_EFFECTS: Required<EarthScreenEffects> = {
+  occlusion: false,
+  contactShadows: false,
+  bloom: false,
+  grade: false,
+};
+
+/** What a host asked for, with everything it did not mention on. */
+function wantedEffects(
+  effects: EarthScreenEffects | false | undefined,
+): Required<EarthScreenEffects> {
+  if (effects === false) return NO_EFFECTS;
+  return {
+    occlusion: effects?.occlusion !== false,
+    contactShadows: effects?.contactShadows !== false,
+    bloom: effects?.bloom !== false,
+    grade: effects?.grade !== false,
+  };
 }
 
 /**
@@ -51,8 +81,7 @@ export function earthDrawsOffscreen(
 ): boolean {
   return (
     !lowMemory &&
-    effects !== false &&
-    (effects.occlusion !== false || effects.bloom !== false) &&
+    Object.values(wantedEffects(effects)).includes(true) &&
     earthPerformanceTier(highestLevel).screenEffects
   );
 }
@@ -75,8 +104,8 @@ export interface EarthViewEffectsOptions {
    */
   deferTunnelFittings?: boolean;
   /**
-   * Screen effects on WebGL, drawn at High and Ultra without low memory. Default both; `false`
-   * for neither. (On WebGPU a host turns occlusion on itself: `Renderer.setAmbientOcclusion`.)
+   * Screen effects on WebGL, drawn at High and Ultra without low memory. Default all; `false`
+   * for none. (On WebGPU a host turns occlusion on itself: `Renderer.setAmbientOcclusion`.)
    */
   screenEffects?: EarthScreenEffects | false;
 }
@@ -87,7 +116,10 @@ export interface EarthEffectsRenderer {
   readonly lampField: { setHighlights(limit: number): void };
   readonly night: { readonly molenNight: { readonly value: { readonly x: number } } };
   setAmbientOcclusion(enabled: boolean): void;
+  setContactShadows(settings: ContactShadowSettings | undefined): void;
+  setColorGrade(settings: GradeSettings | undefined): void;
   setBloom(settings: BloomSettings | undefined): void;
+  setShadowSoftness(amount: number): void;
 }
 
 export class EarthViewEffects {
@@ -98,17 +130,14 @@ export class EarthViewEffects {
   readonly deferTunnelFittings: boolean;
   private readonly lowMemory: boolean;
   private readonly renderer: EarthEffectsRenderer;
-  private readonly wanted: EarthScreenEffects;
+  private readonly wanted: Required<EarthScreenEffects>;
   /** How dark it was when the bloom was last set; undefined while there is none. */
   private bloomNight: number | undefined;
 
   constructor(options: EarthViewEffectsOptions) {
     this.lowMemory = options.lowMemory;
     this.renderer = options.renderer;
-    this.wanted =
-      options.screenEffects === false
-        ? { occlusion: false, bloom: false }
-        : (options.screenEffects ?? {});
+    this.wanted = wantedEffects(options.screenEffects);
     this.deferTunnelFittings = options.deferTunnelFittings ?? options.lowMemory;
     this.wakes =
       !options.lowMemory && options.level >= WAKE_LEVEL ? new WaterWakeField() : undefined;
@@ -123,8 +152,11 @@ export class EarthViewEffects {
     );
     if (this.renderer.backend !== 'webgl') return;
     const drawn = tier.screenEffects && !this.lowMemory;
-    this.renderer.setAmbientOcclusion(drawn && this.wanted.occlusion !== false);
-    const bloom = drawn && this.wanted.bloom !== false;
+    this.renderer.setShadowSoftness(drawn ? SHADOW_SOFTNESS : 0);
+    this.renderer.setAmbientOcclusion(drawn && this.wanted.occlusion);
+    this.renderer.setContactShadows(drawn && this.wanted.contactShadows ? {} : undefined);
+    this.renderer.setColorGrade(drawn && this.wanted.grade ? {} : undefined);
+    const bloom = drawn && this.wanted.bloom;
     this.bloomNight = bloom ? this.renderer.night.molenNight.value.x : undefined;
     this.renderer.setBloom(this.bloomNight === undefined ? undefined : earthBloom(this.bloomNight));
   }

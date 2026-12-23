@@ -2539,9 +2539,35 @@ registerComponent(
           .string()
           .optional()
           .describe("The host track guide's reference for the piece of track under the head."),
+        turned: z
+          .boolean()
+          .optional()
+          .describe(
+            'The leader itself faces the rear of the train: its yaw is half a turn round from the way its trail runs.',
+          ),
+        emergency: z
+          .boolean()
+          .optional()
+          .describe('The brakes are on in emergency until the train stands: cars of it derailed.'),
       })
       .optional()
       .describe('Track-guided vehicles (spec.rail with a host track guide): where the rails ran.'),
+    derailed: z
+      .strictObject({
+        lean: num.describe(
+          'Roll the car settles to where it lies, radians, right side down positive.',
+        ),
+      })
+      .optional()
+      .describe(
+        'Rail vehicles: thrown off the rails by a collision. It slides to rest and lies there until it is re-railed.',
+      ),
+    uncoupledFrom: z
+      .string()
+      .optional()
+      .describe(
+        'Rail vehicles: the car its coupler was just opened from. The two push each other without coupling until they have drawn apart.',
+      ),
   }),
   {
     description:
@@ -2652,7 +2678,7 @@ registerComponent(
   }),
   {
     description:
-      "A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes.",
+      "A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail.",
     owner: 'kernel/vehicles',
     examples: [{ leader: 'train-1-loco', offset: 21.5 }],
     docsRef: 'guide/vehicles.md',

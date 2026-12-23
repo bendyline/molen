@@ -125,8 +125,11 @@ export class HarborCruising {
   private spawnIn = 0;
   private serial = 0;
 
+  /** `kinds`: the boats that may set out, the same everywhere or by the camera's X/Z. */
   constructor(
-    private readonly kinds: readonly HarborCruisingKind[],
+    private readonly kinds:
+      | readonly HarborCruisingKind[]
+      | ((x: number, z: number) => readonly HarborCruisingKind[]),
     seed = 0x5eab0a7,
   ) {
     this.next = random(seed);
@@ -199,7 +202,9 @@ export class HarborCruising {
     sample: HarborWaterSampler,
     budget: HarborCruisingBudget,
   ): void {
-    const kind = this.pickKind();
+    const kind = this.pickKind(
+      typeof this.kinds === 'function' ? this.kinds(camera[0], camera[2]) : this.kinds,
+    );
     if (kind === undefined) return;
     for (let attempt = 0; attempt < 10; attempt++) {
       const angle = this.next() * Math.PI * 2;
@@ -251,14 +256,14 @@ export class HarborCruising {
     }
   }
 
-  private pickKind(): HarborCruisingKind | undefined {
-    const total = this.kinds.reduce((sum, k) => sum + k.weight, 0);
+  private pickKind(kinds: readonly HarborCruisingKind[]): HarborCruisingKind | undefined {
+    const total = kinds.reduce((sum, k) => sum + k.weight, 0);
     let left = this.next() * total;
-    for (const kind of this.kinds) {
+    for (const kind of kinds) {
       left -= kind.weight;
       if (left < 0) return kind;
     }
-    return this.kinds.at(-1);
+    return kinds.at(-1);
   }
 
   /**

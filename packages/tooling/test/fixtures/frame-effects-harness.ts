@@ -1,7 +1,9 @@
 import {
   applyEnvironment,
   type BloomSettings,
+  type ContactShadowSettings,
   createViewer,
+  type GradeSettings,
   type LensSettings,
   type Viewer,
 } from '@bendyline/molen-client';
@@ -22,10 +24,16 @@ export interface FrameEffectsFrame {
 export interface FrameEffectsOptions {
   occlusion?: boolean;
   bloom?: BloomSettings;
+  contact?: ContactShadowSettings;
+  grade?: GradeSettings;
+  /** `Renderer.setNight`'s darkness. */
+  night?: number;
   /** The sun's intensity: 0 leaves sky light alone. */
   sun?: number;
   /** A white pin in front of the back wall, drawn after the effects. */
   pin?: boolean;
+  /** Two sheets of leaves, one close behind the other, in front of the back wall. */
+  leaves?: boolean;
   /** The camera lens as well, which draws the effects back into the frame rather than out. */
   lens?: LensSettings;
   /** The renderer's own target from the start, on a canvas without samples. */
@@ -58,15 +66,42 @@ function block(
   return mesh;
 }
 
+/** A sheet of leaves cut out of a texture by alpha to coverage, as the plants' are. */
+function sheet(z: number, shift: number): THREE.Mesh {
+  const size = 32;
+  const data = new Uint8Array(size * size * 4).fill(255);
+  for (let i = 0; i < size * size; i++) {
+    const off = Math.hypot((i % size) + 0.5 - size / 2, Math.floor(i / size) + 0.5 - size / 2);
+    data[i * 4 + 3] = 255 * Math.min(1, Math.max(0, 1.4 - (off / size) * 2.6));
+  }
+  const map = new THREE.DataTexture(data, size, size);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(9, 5);
+  map.offset.set(shift, shift);
+  map.magFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.5, 2.5),
+    new THREE.MeshStandardMaterial({ map, roughness: 1, alphaTest: 0.5, alphaToCoverage: true }),
+  );
+  mesh.position.set(0, 4, z);
+  return mesh;
+}
+
 /**
- * A courtyard: a wall at the back, one along the left that runs away from the eye, open ground, and
- * a small lamp far brighter than anything round it on the right of the back wall.
+ * A courtyard: a wall at the back, one along the left that runs away from the eye, open ground with
+ * a low block on it, and a small lamp far brighter than anything round it on the right of the back
+ * wall. No shadow map: the sun stands behind the eye, and the block's shadow would fall behind it.
  */
 window.frameEffectsQA = async ({
   occlusion = false,
   bloom,
+  contact,
+  grade,
+  night = 0,
   sun = 0,
   pin = false,
+  leaves = false,
   lens,
   offscreenFrame = false,
 }) => {
@@ -98,8 +133,10 @@ window.frameEffectsQA = async ({
     block('#9a9a9a', [0, -1, 0], [60, 1, 60]),
     block('#9a9a9a', [0, 0, -12], [24, 9, 1]),
     block('#9a9a9a', [-8, 0, -2], [1, 9, 20]),
+    block('#9a9a9a', [1.2, 0, 1], [1.2, 0.4, 0.4]),
     lamp,
   );
+  if (leaves) renderer.worldRoot.add(sheet(-4, 0), sheet(-4.3, 0.4));
   if (pin) {
     const marker = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#ffffff', fog: false }));
     marker.material.toneMapped = false;
@@ -110,6 +147,9 @@ window.frameEffectsQA = async ({
   renderer.setCamera({ position: [0, 2.4, 8], lookAt: [0, 2.6, -12] });
   renderer.setAmbientOcclusion(occlusion);
   renderer.setBloom(bloom);
+  renderer.setContactShadows(contact);
+  renderer.setColorGrade(grade);
+  renderer.night.molenNight.value.x = night;
   renderer.setLens(lens);
   renderer.setLensFocus(20, 1);
   const gl = canvas.getContext('webgl2') as WebGL2RenderingContext;

@@ -1,4 +1,4 @@
-import type { BloomSettings } from '@bendyline/molen-client';
+import type { BloomSettings, ContactShadowSettings, GradeSettings } from '@bendyline/molen-client';
 import { WaterWakeField } from '@bendyline/molen-terrain/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthPerformanceTier } from '../src/client/performance';
@@ -16,6 +16,9 @@ const rendererWithLamps = (backend: 'webgl' | 'webgpu' = 'webgl') => {
       night,
       setAmbientOcclusion: vi.fn<(enabled: boolean) => void>(),
       setBloom: vi.fn<(settings: BloomSettings | undefined) => void>(),
+      setContactShadows: vi.fn<(settings: ContactShadowSettings | undefined) => void>(),
+      setColorGrade: vi.fn<(settings: GradeSettings | undefined) => void>(),
+      setShadowSoftness: vi.fn<(amount: number) => void>(),
     },
   };
 };
@@ -63,6 +66,10 @@ describe('EarthViewEffects', () => {
       new EarthViewEffects({ renderer, lowMemory, level });
       expect(renderer.setAmbientOcclusion).toHaveBeenLastCalledWith(wanted);
       expect(renderer.setBloom).toHaveBeenLastCalledWith(wanted ? earthBloom(0) : undefined);
+      expect(renderer.setContactShadows).toHaveBeenLastCalledWith(wanted ? {} : undefined);
+      expect(renderer.setColorGrade).toHaveBeenLastCalledWith(wanted ? {} : undefined);
+      const [[softness = 0] = []] = renderer.setShadowSoftness.mock.calls;
+      expect(softness > 0).toBe(wanted);
       expect(earthDrawsOffscreen(level, lowMemory)).toBe(wanted);
     }
     // There a host turns occlusion on itself.
@@ -74,7 +81,7 @@ describe('EarthViewEffects', () => {
 
   it('leaves out the effects a host does not want', () => {
     const one = rendererWithLamps().renderer;
-    const occlusionOnly = { bloom: false };
+    const occlusionOnly = { bloom: false, contactShadows: false, grade: false };
     new EarthViewEffects({
       renderer: one,
       lowMemory: false,
@@ -83,6 +90,8 @@ describe('EarthViewEffects', () => {
     });
     expect(one.setAmbientOcclusion).toHaveBeenLastCalledWith(true);
     expect(one.setBloom).toHaveBeenLastCalledWith(undefined);
+    expect(one.setContactShadows).toHaveBeenLastCalledWith(undefined);
+    expect(one.setColorGrade).toHaveBeenLastCalledWith(undefined);
     expect(earthDrawsOffscreen(5, false, occlusionOnly)).toBe(true);
 
     const none = rendererWithLamps().renderer;
@@ -90,7 +99,9 @@ describe('EarthViewEffects', () => {
     expect(none.setAmbientOcclusion).toHaveBeenLastCalledWith(false);
     expect(none.setBloom).toHaveBeenLastCalledWith(undefined);
     expect(earthDrawsOffscreen(5, false, false)).toBe(false);
-    expect(earthDrawsOffscreen(5, false, { occlusion: false, bloom: false })).toBe(false);
+    expect(earthDrawsOffscreen(5, false, { ...occlusionOnly, occlusion: false })).toBe(false);
+    // One of them is enough.
+    expect(earthDrawsOffscreen(5, false, { occlusion: false, bloom: false })).toBe(true);
   });
 
   it('lets the bloom follow the night, and only while there is any', () => {

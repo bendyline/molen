@@ -861,6 +861,27 @@ the wing's surface and its swept hinge line. They still rise with roll input.
 
 The seat and exterior leak scans are unchanged under the baseline's conditions.
 
+### F-14D glove, overwing fairings and second gray (2026-12-22)
+
+The owner said the swing-wing gloves beside the intakes looked detached and off color.
+
+**Detached.** The upper glove was a closed airfoil slab lying on the deck. It stood 2 to 11 cm proud,
+with a step along the fuselage and across its trailing edge at z 0.82, and it overhung the intake lip.
+- One skin now runs from the intake's upper lip, over the nacelle and deck, to the leading edge.
+- Aft of the seam at z 0.82 the same skin goes on as the overwing fairings of the SAC plan view, down
+  onto the nacelles at z -1.86. The model had none, so the wing root was open from above.
+- The wing's trailing edge now runs inboard of the flaps to the fairing. This closed the two
+  wing-root slits on the daylight list.
+- The notch between the intake lip and the fuselage is real (SAC plan view) and is listed as intended.
+
+The wing stays under the skin at every sweep, except the fairing's last 0.5 m: at 68 degrees the flap
+rides up to 7 cm through its outer corner, where the real fairing rests on the wing.
+
+**Off color.** The gloves, spoilers, chin pods and ventral fins use the F14-upper material, and no
+livery painted those slots, so they kept the base gray under every scheme. The gloves are now body
+paint and the livery module paints the rest. The spoilers show by the gap lines around them. The
+ventral fins are black for VF-103 and orange for VF-2, as in the referenced photographs.
+
 ### UH-1H shading and nose (2026-11-26)
 
 The owner said the UH-1H looked a little boxy and its nose was not quite right. Against the TM

@@ -179,7 +179,7 @@ export function brushPlants(plant) {
       'columnar',
       3,
       1.8,
-      '#284a3b',
+      '#3a5f45',
       { crownBase: 0.08, stemRadius: 0.045 },
     ),
     plant(

@@ -144,6 +144,54 @@ describe('InstanceBatch', () => {
     }).toThrow(/its own or another batch/);
   });
 
+  it('draws a run of a buffer it shares, and writes its own part of it', () => {
+    // Two batches of two and one, and a third that draws all of their instances.
+    const buffer = new THREE.InstancedInterleavedBuffer(new Float32Array(3 * 16), 16, 1);
+    const tints = new THREE.InstancedInterleavedBuffer(new Float32Array(3 * 3), 3, 1);
+    const box = new THREE.BoxGeometry();
+    const batches = [
+      [0, 2],
+      [2, 1],
+      [0, 3],
+    ].map(([start, count]) =>
+      new InstanceBatch(box, material, 0).shareInstances(
+        buffer,
+        tints,
+        start as number,
+        count as number,
+      ),
+    ) as [InstanceBatch, InstanceBatch, InstanceBatch];
+    const [first, second, all] = batches;
+    expect(batches.map((batch) => batch.count)).toEqual([2, 1, 3]);
+    placed(first, [
+      [1, 0, 0],
+      [2, 0, 0],
+    ]);
+    placed(second, [[7, 0, 0]]);
+    second.setColorAt(0, new THREE.Color(0.25, 0.5, 0.75));
+    const matrix = new THREE.Matrix4();
+    const x = [0, 1, 2].map((index) => {
+      all.getMatrixAt(index, matrix);
+      return matrix.elements[12];
+    });
+    expect(x).toEqual([1, 2, 7]);
+    expect(Array.from(all.instanceColor?.array ?? []).slice(6)).toEqual([0.25, 0.5, 0.75]);
+    expect(second.instanceMatrix.array).toHaveLength(16);
+    // Each reads the one buffer from its own place, as one upload: a change to any is to all.
+    const column = second.geometry.getAttribute('instanceMatrix3');
+    expect((column as THREE.InterleavedBufferAttribute).data).toBe(buffer);
+    expect((column as THREE.InterleavedBufferAttribute).offset).toBe(2 * 16 + 12);
+    const version = all.instanceMatrix.version;
+    second.instanceMatrix.needsUpdate = true;
+    expect(all.instanceMatrix.version).toBe(version + 1);
+    // A copy keeps the instances it draws, in buffers of its own.
+    const copy = new InstanceBatch(box, material, 0).copy(second);
+    expect(copy.count).toBe(1);
+    expect(copy.instanceMatrix.array).toHaveLength(16);
+    copy.getMatrixAt(0, matrix);
+    expect(matrix.elements[12]).toBe(7);
+  });
+
   it('bounds and raycasts per instance, as InstancedMesh does', () => {
     const batch = new InstanceBatch(new THREE.BoxGeometry(1, 1, 1), material, 2);
     placed(batch, [

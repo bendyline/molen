@@ -9,9 +9,15 @@
 // blends the right way by itself: glass, smoke or a glow drawn over a wall adds its own alpha,
 // which leaves less of the wall to dim. Haze adds light of its own, so it lowers the share.
 //
+// What is left is the sun's to within a little, and a contact shadow takes it. It must not take the
+// light of a signal's lens under its visor, or a lit window's: a surface that mostly shines by
+// itself says 1, all but no sky, which reads as nothing to dim at all.
+//
 // Unlit materials, and transparent ones, write the alpha they always did, 1 for a solid one: no
-// share. So do those whose alpha is their coverage (frayed edges, leaf cards: alpha to coverage):
-// where they are whole they take no occlusion, and their fringes a little.
+// share. So do those whose alpha is their coverage (leaf cards: alpha to coverage) where they are
+// whole. Along a leaf's edge that alpha reads as a share it is not; the reader knows such a pixel by
+// the whole leaf beside it. Having the material blend its alpha to 1 instead is exact, but blending
+// has the GPU shade every card of a crown, the hidden ones too: 6 ms a frame on a leafy street.
 //
 // Related: frame-effects.ts (the reader), renderer.ts (the shader hook), depth-target.ts.
 
@@ -42,7 +48,9 @@ export function injectAmbientShare(shader: THREE.WebGLProgramParametersWithUnifo
 		#ifdef USE_FOG
 			molenShare *= 1.0 - fogFactor;
 		#endif
-		gl_FragColor.a = 1.0 - molenShare;
+		// What mostly shines by itself has neither to lose.
+		float molenOwn = dot( totalEmissiveRadiance, molenLuma ) / max( dot( outgoingLight, molenLuma ), 1e-4 );
+		gl_FragColor.a = mix( 1.0 - molenShare, 1.0, smoothstep( 0.4, 0.7, molenOwn ) );
 	}
 #endif
 ${AT}`,

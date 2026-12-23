@@ -152,7 +152,8 @@ with no room for hidden tiles loses everything the moment it leaves the view.
 Each tier also names its sun shadow quality (`EarthPerformanceTier.shadows`): off at Minimum and
 Low, medium at Medium, and high from Balanced up. From Balanced up the vehicle in hand also
 reflects its own surroundings (`EarthPerformanceTier.reflections`: `'surroundings'`, else `'sky'`;
-see the [sky guide](sky.md)). High and Ultra also draw ambient occlusion and bloom on WebGL
+see the [sky guide](sky.md)). High and Ultra also draw the
+[screen effects](earth-view.md#screen-effects) on WebGL, and blur the sun's shadows with distance
 (`EarthPerformanceTier.screenEffects`). On WebGPU the main pass keeps its render bundles
 while shadows are on. In a replayed bundle that has not changed since it was recorded, only the
 first object of each material refreshes in a render: that refresh redraws the shadow map and

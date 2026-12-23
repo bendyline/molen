@@ -278,7 +278,7 @@ const plants = [
     taxa: ['citrus'],
   }),
   plant('spruce', 'Boreal spruce form', 'conifer', 'columnar', 17, 5, '#426b56'),
-  plant('fir', 'Mountain fir form', 'conifer', 'columnar', 20, 6, '#1f393a'),
+  plant('fir', 'Mountain fir form', 'conifer', 'columnar', 20, 6, '#33573f'),
   plant('pine', 'Temperate pine form', 'conifer', 'round', 18, 7, '#69844e', { crownBase: 0.32 }),
   // Reuse the same broad crown with needle sprays as stone pine. Stacked fir skirts have a
   // different silhouette from the open, high crowns of these mature plantation trees.
@@ -290,20 +290,20 @@ const plants = [
     leafType: 'needleleaved',
     taxa: ['pinus sylvestris'],
   }),
-  plant('cedar', 'Pacific coastal conifer form', 'conifer', 'columnar', 29, 9, '#1a3436', {
+  plant('cedar', 'Pacific coastal conifer form', 'conifer', 'columnar', 29, 9, '#2f5540', {
     crownBase: 0.12,
   }),
   // Second-growth Douglas-fir self-prunes: a tall clear trunk under a dark, slightly warmer crown
   // than redcedar's blue-green; western hemlock is shorter, fuller and a shade lighter.
-  plant('douglas_fir', 'Pacific Douglas-fir form', 'conifer', 'columnar', 32, 9, '#1f3a2e', {
+  plant('douglas_fir', 'Pacific Douglas-fir form', 'conifer', 'columnar', 32, 9, '#35573a', {
     bark: '#5e4a3a',
     crownBase: 0.3,
   }),
-  plant('hemlock', 'Pacific western hemlock form', 'conifer', 'columnar', 28, 8, '#23423b', {
+  plant('hemlock', 'Pacific western hemlock form', 'conifer', 'columnar', 28, 8, '#3d6247', {
     bark: '#6a5444',
     crownBase: 0.1,
   }),
-  plant('sitka_spruce', 'Pacific Sitka spruce form', 'conifer', 'columnar', 38, 10, '#29443f', {
+  plant('sitka_spruce', 'Pacific Sitka spruce form', 'conifer', 'columnar', 38, 10, '#3f6150', {
     bark: '#6e6152',
     crownBase: 0.18,
   }),
@@ -1084,19 +1084,20 @@ function repaint(name, title, match, parent, surface, priority = 40) {
 }
 
 const wet = colors('#6e8065', '#406047', '#7b8b63');
-// Aerial review of Bellevue's open lawn: the shared wet grass was pale yellow-green
-// under the Earth sun. Cooler, deeper turf belongs to this coastal region; rough ground
-// stays lighter and woodland keeps its own dark green without adding trees to open lawns.
-// Matched NAIP frames of Bellevue and Sammamish: lawns, verges and woodland floor all read
-// darker and bluer than the earlier palette, under near-continuous conifer canopy.
-const pacificCoastal = colors('#344947', '#1a3132', '#2f5440');
+// Bellevue's open lawns read cooler and deeper than the shared wet grass, which looks pale and
+// yellow there, and the woodland floor is dark under near-continuous conifers. These are the colors
+// of the plants themselves. An aerial photograph's greens also hold the shade between the blades and
+// the blue of the air above them, which the renderer adds on its own: painted straight from one, the
+// lawns came out teal and the conifers nearly black from the street. So grass stays at a hue of
+// 90-115 degrees, and conifers at 125-150 and no darker than a quarter lightness.
+const pacificCoastal = colors('#59694f', '#2f4a35', '#577a48');
 Object.assign(pacificCoastal.colors, {
-  scrub: '#354a40',
-  grassland: '#3f5448',
-  meadow: '#3f5448',
-  garden: '#30523e',
-  residential: '#4a6150',
-  wetland: '#38524a',
+  scrub: '#4f6547',
+  grassland: '#5f7a4e',
+  meadow: '#5f7a4e',
+  garden: '#4f7444',
+  residential: '#5d7056',
+  wetland: '#4d6a4c',
 });
 // Puget Sound, Lake Washington and the Cascade lakes read near-black navy in summer NAIP: deep,
 // cold water under a high sun shows almost none of the sky. Measured on the explorer's Seattle

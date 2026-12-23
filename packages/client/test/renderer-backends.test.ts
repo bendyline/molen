@@ -774,6 +774,51 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('leaves what an LOD within a child has pending for that LOD to hold back', async () => {
+    // A plant set with one batch hidden (drawn by another mesh from a distance) in a group that
+    // hides something of its own: the set's other batches were prepared, and are drawn.
+    const renderer = await Renderer.create({ admission: { schedule: () => {}, maxJobs: 1 } });
+    const batch = (): THREE.InstancedMesh =>
+      new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial(), 2);
+    const shown = batch(),
+      hidden = batch(),
+      other = batch();
+    const set = new THREE.LOD().add(shown, hidden);
+    set.update = () => {};
+    const group = new THREE.LOD().add(set, other);
+    group.update = () => {};
+    hidden.visible = false;
+    other.visible = false;
+    const tile = new THREE.Group();
+    renderer.worldRoot.add(tile);
+    const ready = renderer.prepareObject(group, new AbortController().signal, tile);
+    renderer.admission.flush();
+    await ready;
+    tile.add(group);
+    const update = (): void => {
+      group.update(renderer.camera);
+      if (set.visible) set.update(renderer.camera);
+    };
+    update();
+    expect([set.visible, shown.visible]).toEqual([true, true]);
+    // Wanted before it is prepared: that batch alone waits.
+    hidden.visible = true;
+    update();
+    expect([set.visible, shown.visible, hidden.visible]).toEqual([true, true, false]);
+    for (let i = 0; i < 4; i++) {
+      renderer.admission.flush();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    update();
+    expect(hidden.visible).toBe(true);
+    for (const mesh of [shown, hidden, other]) {
+      mesh.dispose();
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+    }
+    renderer.dispose();
+  });
+
   it('drops queued preparation once every caller waiting for it has aborted', async () => {
     const renderer = await Renderer.create({ admission: { schedule: () => {} } });
     const geometry = new THREE.BoxGeometry(),

@@ -14,6 +14,7 @@ export const GL = {
   TEXTURE0: 0x84c0,
   TEXTURE1: 0x84c1,
   R8: 0x8229,
+  RG8: 0x822b,
   R32F: 0x822e,
   RGB10_A2: 0x8059,
   R11F_G11F_B10F: 0x8c3a,

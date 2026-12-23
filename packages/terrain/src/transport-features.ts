@@ -53,15 +53,36 @@ export function isUnpavedTransport(feature: TerrainTransportationFeature): boole
   return isTrackTransport(feature) && !PAVED_SURFACE.test(surface);
 }
 
-/** Classify a feature from its class, subclass and service tags. Tracks are paths, in any schema. */
+/**
+ * Classify a feature from its class, subclass and service tags. Tracks are paths, in any schema,
+ * and so is the platform of a bus or tram stop (Protomaps `other`/`platform`), which taken for a
+ * street lay 6 m of asphalt along the avenue it stands in.
+ */
 export function transportKind(feature: TerrainTransportationFeature): TransportKind {
   const tag = `${feature.class} ${feature.subclass ?? ''} ${feature.service ?? ''}`.toLowerCase();
   if (/rail|tram|train/.test(tag)) return 'rail';
-  if (/path|foot|cycle|pedestrian|steps|trail|bridle/.test(tag) || isTrackTransport(feature))
+  if (
+    /path|foot|cycle|pedestrian|steps|trail|bridle|platform/.test(tag) ||
+    isTrackTransport(feature)
+  )
     return 'path';
   if (/service|parking|driveway|alley/.test(tag)) return 'service';
   if (/motorway|freeway|highway/.test(tag)) return 'motorway';
   return 'street';
+}
+
+/**
+ * A railway line that carries no track: a station's or platform's outline, or a line abandoned,
+ * proposed or still being built. Protomaps files them with the tracks (`kind: rail`), and read as
+ * track, the outline of Seattle's King Street Station was a railway for every street bridge over
+ * the yard to clear.
+ */
+export function isTracklessRail(
+  feature: Pick<TerrainTransportationFeature, 'class' | 'subclass'>,
+): boolean {
+  return /abandon|razed|proposed|construction|station|platform|halt|dismantled/.test(
+    (feature.subclass ?? feature.class).toLowerCase(),
+  );
 }
 
 /** True for slip roads and ramps. */

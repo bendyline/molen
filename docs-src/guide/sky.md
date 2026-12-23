@@ -204,7 +204,19 @@ shadow pass (see `AircraftVisual.updateShadows` in the aircraft guide and
 On WebGL the sun's maps are read through a smooth filter three texels across, not three.js's own
 (five taps turned by a noise): where the sun runs almost along a wall, that one ended a ledge's
 shadow in a comb of stretched texels. A light with `shadow.radius` over 1 keeps three.js's own,
-softer filter. WebGL shadow maps hold depth alone: three.js gives each a color
+softer filter.
+
+`renderer.setShadowSoftness(amount)` lets the sun's shadows blur with distance from what casts them,
+as they do outdoors (WebGL). The shadow of a curb or a railing keeps its sharp edge, a tree's crown
+softens and a tower's edge is a hand or two wide. `amount` is how wide the sun is against the real
+one's half a degree: 1 is as outdoors, 0 (the default) gives every shadow the same edge. The blur
+starts 3 to 6 m from the caster, stops growing at 60 m, and needs a focused map with texels of
+some 20 cm or less, which is a walker's or a driver's; from the air shadows stay as they were. It
+rebuilds no shader and takes no memory. Along a soft edge it takes some forty lookups, and a few in
+the rest of a lit surface: under 0.2 ms on a suburban street, and about 1 ms in an alley mostly in
+shade, at 2528 × 1463 (M5 Max). The Earth view sets 1.5 at High and Ultra.
+
+WebGL shadow maps hold depth alone: three.js gives each a color
 texture beside it that nothing reads, 64 MB for a 4096-texel map.
 `sun.visible`/`moon.visible` control the disks independently of lighting. Use the corresponding
 light intensity to disable illumination. `sun.size` and `moon.size` are visual multipliers;
@@ -223,7 +235,13 @@ reach. The two backends work differently.
 Occlusion takes away the sky's light only. A sunlit wall keeps its sun, and flat ground and open
 walls are left exactly as they were drawn. It is computed from the drawn frame at half resolution,
 so it adds no shader and no draw of the scene; every lit material leaves the sky's share of its
-light in the frame's alpha channel, which nothing else reads.
+light in the frame's alpha channel, which nothing else reads. A material whose alpha is its
+coverage (`alphaToCoverage`, `transparent`) has none to spare and takes no occlusion: leaf cards
+are drawn that way, streets and sidewalks are not. Neither does a surface that mostly shines by
+itself, such as a signal's lens. If you write a solid material with `alphaToCoverage`, let it add its
+alpha to the frame's (`blending: CustomBlending`, `blendSrc: OneFactor`, `blendDst: ZeroFactor`,
+`blendDstAlpha: OneFactor`), or its cut edges read as sunlit and
+[contact shadows](#contact-shadows) outline them.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -269,6 +287,45 @@ a 44 ms rooftop frame on an Apple M2 at High).
 > turning it on in a host that warms shaders, look at materials that gain their textures after
 > they are first drawn.
 
+## Contact shadows
+
+`renderer.setContactShadows({ strength, length, growth, reach })` gives small and distant things a
+short shadow of the sun's (WebGL): grass on its lawn, a curb on the road, the ledge of a storefront,
+a car 150 m off. Shadow maps are too coarse for those, or leave them out. Each point of the drawn
+frame looks a short way toward the sun for something in the way. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `strength` | 0.9 | Share of the sun's light that something in the way takes, 0 to 1 |
+| `length` | 0.4 m | How far toward the sun each point looks |
+| `growth` | 0.02 | At a distance it looks at least this share of it, up to 3 m |
+| `reach` | 250 m | View distance past which there are none; they fade out over the last part of it |
+
+They take the sun's light and leave the sky's, so they are no darker than a cast shadow, and where a
+shadow map has put a shadow already they change nothing. What rises less than 4 to 8 cm over a
+surface casts none, so road paint is not outlined. There are none at night, and they show only what
+the picture shows: something outside the frame, or hidden behind something else, casts none.
+
+They come from the same passes as [ambient occlusion](#on-webgl), so with occlusion on they add no
+pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [bloom](#bloom) needs, and
+`suspendAmbientOcclusion` suspends them too.
+
+## Color grade
+
+`renderer.setColorGrade({ saturation, vibrance, contrast, splitTone })` grades the finished frame
+(WebGL), in the pass that ends the effects. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `saturation` | 1 | 1 for none |
+| `vibrance` | 0.08 | Extra saturation for muted colors only |
+| `contrast` | 1.04 | An S-curve, 1 for none |
+| `splitTone` | 0.3 | Warm light and cool shade, 0 to 1 |
+
+The defaults move a color by a few steps of 255: light and shade stand a little farther apart, and a
+palette stays what it is. Deep shade is left as it is, so it never turns blue. While a [camera lens](earth-view.md#camera-lens) shows, its stronger grade
+stands in for this one, so a frame is never graded twice.
+
 ## Bloom
 
 `renderer.setBloom({ strength, threshold, spread })` lets what is much brighter than the rest of
@@ -286,7 +343,7 @@ only what is beside it brightens. With the defaults almost nothing glows by day.
 night is far below that threshold: lower it as night falls, which costs nothing to change from frame
 to frame. The Earth view does this itself (`earthBloom`).
 
-Bloom and WebGL's ambient occlusion need reversed depth (`reverseDepthBuffer: true`), a context that
+Bloom, contact shadows, the grade and WebGL's ambient occlusion need reversed depth (`reverseDepthBuffer: true`), a context that
 can draw into float textures, sRGB output, and a tone mapping of `none`, `aces`, `agx` or `neutral`:
 they turn the drawn picture back into the light it stands for, so each needs a curve that can be
 undone. `renderer.frameEffectsAvailable` says whether all of that holds.

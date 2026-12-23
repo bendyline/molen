@@ -143,11 +143,12 @@ exported from `@bendyline/molen-earth/client` as `EARTH_SKY_PALETTE`, `EARTH_LIG
 | Sun | Near-neutral white `#fff8f0`, intensity 4.9, `referenceElevation` 26° | Sunlit horizontal faces render near their authored color at any time of day: above 26° the rig adapts as a camera's exposure would, so midday is not brighter than the palette |
 | Sky fill | `dayAmbient` 1.4 from the sky dome at `skyLightSaturation` 0.3, warm ground bounce `#9a8f70` that brightens with the sun on the ground; `circumsolar`: half of it cast with the sun | Level ground in open shade gets a quarter of the light of the same ground in sun and shows at about 40% of its value (pale paving at half), gently cool rather than blue. A cast shadow also hides the bright sky around the sun: ground in a building's shadow gets about an eighth of the light in sun, near black from the air as in aerial photographs, while faces turned from the sun keep the light from sunlit ground, so no face goes black |
 | Tone mapping | ACES filmic, exposure 1.05 | Authored colors keep their hue with a little mid-tone contrast; shade reads cool grey, not navy |
-| Cast shadows | On from the Medium tier up, in shadow maps that follow the camera, finest in front of it | Do not bake shadows or ambient occlusion into colors or textures |
+| Cast shadows | On from the Medium tier up, in shadow maps that follow the camera, finest in front of it. At High and Ultra (WebGL) they blur with distance from the caster: a railing's stays sharp, a tower's edge is a hand or two wide | Do not bake shadows or ambient occlusion into colors or textures |
 | Sky | Saturated zenith `#2a6cc4` over a pale horizon `#b2cde4`, both lifted by ACES on screen | Large pure-white surfaces outshine it; prefer off-whites and creams |
 | Haze | Aerial perspective (`EARTH_HAZE`, WebGL) in the sky's horizon color, warmer toward the sun: 4% at 500 m, 15% at 2 km and about half at 8 km over ground at sea level, thinning with height | Distant ground dissolves into the horizon and ridges stand above valleys; do not add a fog color of your own |
-| Contact shade | Ambient occlusion at High and Ultra (WebGL): corners, ledges, recesses and the feet of walls lose the sky's light, never the sun's | Model the recess or the ledge and it shades itself; a gap drawn as a dark line shades twice |
+| Contact shade | Ambient occlusion at High and Ultra (WebGL): corners, ledges, recesses and the feet of walls lose the sky's light, never the sun's. Contact shadows: what stands 8 cm or more out of a surface casts a short shadow of the sun's on it, up to 250 m away | Model the recess or the ledge and it shades itself; a gap drawn as a dark line shades twice |
 | Glow | Bloom at High and Ultra (WebGL): nearly nothing by day but the low sun and glints; at night lamps, signs and lit windows | Keep emissive color true to the lamp. Do not paint halos, and do not raise emission to make a thing glow |
+| Grade | At High and Ultra (WebGL): a few steps of 255 more contrast, warmer light and cooler shade, without added saturation | Paint a palette as it should read: the grade does not repair one |
 | Lens | None unless the host asks for one (`cameraLens`): depth of field around the orbit target at rest, a slight vignette and a gentle grade, at High and Ultra | Never author blur, vignettes or grading into textures; every frame must stand without the lens |
 | Level changes | Terrain layers and building levels dissolve into each other over about 0.4 s (WebGL; `fadeMilliseconds`, 0 for a cut). Instanced trees still switch level at once | A fade shows only what differs between levels: keep every level's average color and outline the same, trees most closely of all |
 | Far ground | Roofs in a distant roof palette (mean about `#75736c`, each building keeping its color), roads in the asphalt's mean `#646766`, woods as a clumped canopy with a gentle relief shade | Far ground stands in for the models until they arrive: keep a roof, a road or a stand of trees near these averages, or it changes value as it loads |
@@ -761,6 +762,17 @@ A rain or snow frame is recognizable with its particles turned off.
   Generated crowns bend their foliage normals toward the crown's rounded volume, so a crown
   shades as one soft mass. Each cluster catches the light a little differently from its
   neighbors, its cards darken toward their lower edge, and the core sits in the crown's shade.
+  On WebGL the sun also comes through leaves, blades and fronds to the side you see, a little
+  yellower than it fell, so a crown between you and the sun glows green instead of going black;
+  what stands over a tree still shades it. Foliage and open ground mirror little of a grazing sun
+  (leaves and turf shade one another), so a lawn toward a low sun stays green.
+- **Each part has its own finish.** On WebGL a prop keeps the roughness and metalness its model's
+  materials were authored with, though it is merged into one mesh: they travel with its vertices.
+  Set them, in steps of 0.1 for metalness: a painted post at about 0.5, bare timber at 0.9. The
+  street's own fixtures take theirs from their color: cool greys are galvanized steel, strong
+  colors are paint, browns and warm greys are timber and concrete. Asphalt is polished where wheels
+  run and by oil, seal and paint, covers and grates are worn iron, and joints, cracks and potholes
+  have relief, so a low sun picks out the lane.
   Cards cast leafy shadows through the same cut. On WebGPU the cut is a node (`alphaTestNode`,
   with `maskShadowNode` for the shadow pass) rather than `alphaTest`: Three copies each caster's
   `alphaTest` onto the light's one shadow-pass material, and every switch between a carded and a
@@ -768,9 +780,10 @@ A rain or snow frame is recognizable with its particles turned off.
   warmth and shade, so an autumn stand ranges from yellow to russet rather than one swatch.
 - **Generated buildings weather in the shader.** The shared facade and roof textures repeat on
   every house, so `createBuildingWeatheringAsync` (`@bendyline/molen-worldgen/client`, passed as
-  a material set's `decorate`) drifts each stretch of wall and roof a little in tone, runs faint
-  rain streaks down walls and lays weathered patches with a touch of lichen on roofs. Do not bake
-  that grime into the shared textures; authored landmark models carry their own.
+  a material set's `decorate`; `mountEarthView` has it on) drifts each stretch of wall and roof a little in tone, runs faint
+  threads of rain stain down walls and lays weathered patches with a touch of lichen on roofs. Do not bake
+  that grime into the shared textures; authored landmark models carry their own. A landmark's rough
+  surfaces that borrow no shared texture take the walls' fine grain close by, on WebGL.
 - **Houses carry their own details.** North American homes have dark shutters, the odd dormer
   and a chimney, and lap-sided homes case their outside corners with trim boards
   (`cornerBoards`), all in the shared trim and roof materials, so they cost vertices but no draws.

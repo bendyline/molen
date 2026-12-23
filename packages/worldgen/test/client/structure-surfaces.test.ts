@@ -203,4 +203,23 @@ describe('landmark shared-surface integration', () => {
     borrowed.map?.dispose();
     borrowed.dispose();
   });
+
+  it("finishes a landmark's own opaque surfaces once, never borrowed or clear ones", async () => {
+    const borrowed = new THREE.MeshPhysicalMaterial();
+    const stone = new THREE.MeshStandardMaterial({ name: 'stone' });
+    const pane = new THREE.MeshStandardMaterial({ name: 'pane', transparent: true });
+    const tagged = new THREE.MeshStandardMaterial({ name: 'tagged' });
+    tagged.userData.molenSurface = surface;
+    const scene = new THREE.Group();
+    for (const material of [stone, stone, pane, tagged])
+      scene.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+    const finishSurface = vi.fn();
+    const library = new StructureModelLibrary(async () => scene, {
+      resolveSurface: () => borrowed,
+      finishSurface,
+    });
+    await library.acquire('landmark');
+    expect(finishSurface.mock.calls).toEqual([[stone]]);
+    library.dispose();
+  });
 });

@@ -12,7 +12,8 @@ import type { WorldgenMaterialSet } from './upload';
 
 export { TEXTURED_SURFACE_MEAN };
 
-const SLOT_ROUGHNESS: Readonly<Record<MaterialSlot, number>> = {
+/** @internal Roughness a surface is drawn flat with. */
+export const SLOT_ROUGHNESS: Readonly<Record<MaterialSlot, number>> = {
   wall: 0.86,
   roof: 0.92,
   trim: 0.7,
@@ -26,7 +27,7 @@ const SLOT_ROUGHNESS: Readonly<Record<MaterialSlot, number>> = {
  * more at a glance, as coated architectural glass does. The default 1.5 reflects 4%, which left a
  * glazed tower its dark base color: a black slab whenever it was seen against the sun.
  */
-const GLASS_IOR = 2.333;
+export const GLASS_IOR = 2.333;
 
 /**
  * Generated glass's color factor: one over `WINDOW_GLASS` as its vertex color reaches the GPU

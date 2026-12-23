@@ -1162,6 +1162,18 @@ level casts as well (and still receives none; the horizon level below never cast
 ground past the near trees carries tree shadows too. That draws every tree out to the horizon
 level into the shadow map: over a wooded town at High detail 350 more draws and 0.85 million
 more triangles a frame, and 1.9 ms more main thread, so it is off unless a host turns it on.
+
+On WebGL, plant sets at their distant levels can be drawn together. Build the sets that stand on
+the same ground with one `origin` (and one `cellGrid.corner`, so that their cells line up), add
+them to a `PlacementSetGroup` and call its `mergeDistant()` before the group is first drawn. Each
+cell then has one more batch, which draws every set whose distant level the camera is far enough
+for, while nearer sets draw themselves. The sets share one buffer of instances with it, so it
+costs eight bytes a plant, and its shader reads the distant models' vertices from a small texture.
+The semantic renderers do this for each tile's plants. Sets with a material other than the scatter
+material, with `vanishPixels`, or on WebGPU stay as they are. Plants drawn together cast no
+shadows, so `distantShadows` turns merging off, as does the policy's `mergeDistant: false`, which
+a renderer that ignores three's `onBeforeCompile` needs.
+
 `createInstancedPlacementLod` takes an
 optional fourth, horizon model (`ModelLibrary.prepare(ref, 'horizon')`): a conifer's far level
 keeps three plain skirts, so a stand of firs is not a field of cones from a few hundred meters,

@@ -652,6 +652,9 @@ function snowPatchNoise(
   return sum as Node<'float'>;
 }
 
+/** What open ground reflects at a grazing angle, where a smooth surface reflects all of it. */
+const GROUND_SHEEN = 0.2;
+
 function parameters(options: TerrainGroundMaterialOptions): THREE.MeshStandardMaterialParameters {
   return { vertexColors: true, roughness: options.roughness ?? 0.97, metalness: 0 };
 }
@@ -768,10 +771,17 @@ export function createTerrainGroundMaterial(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
        normal = terrainGroundBump(-vViewPosition, normal, terrainGroundRelief, faceDirection);`,
+      )
+      // Turf and soil shade themselves from a grazing sun, which a smooth sheet would mirror:
+      // without this a lawn seen toward a low sun was white.
+      .replace(
+        '#include <lights_physical_fragment>',
+        `#include <lights_physical_fragment>
+       material.specularF90 = ${GROUND_SHEEN.toFixed(2)};`,
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-ground@40:${options.agriculture === true}`;
+    `terrain-ground@41:${options.agriculture === true}`;
   states.set(material, state);
   return material;
 }
@@ -1344,6 +1354,10 @@ const STONE_DARK = 0.22;
  * head's finish. */
 const RAIL_FOOTPRINT = 0.05;
 const RAIL_SHEEN = { roughness: 0.3, metalness: 0.55 };
+/** Dry paving's finish, a manhole cover's or a grate's, and how much smoother wear makes a road. */
+const PAVEMENT_ROUGHNESS = 0.94;
+const IRON = { roughness: 0.46, metalness: 0.5 };
+const POLISH = { tracks: 0.16, oil: 0.3, repair: 0.14, paint: 0.26 };
 /** `TERRAIN_PAINT_ON_PARKING` (linear-features.ts), kept here so the shaders stay standalone. */
 const PAINT_ON_PARKING = 262_144;
 /** How far tufts of lawn creep over cast paving, and the size of a tuft, meters. */
@@ -1374,6 +1388,12 @@ const PAVEMENT_GLSL = /* glsl */ `
     vec2 inside = clamp((local - low) / aa + 0.5, 0.0, 1.0) * clamp((high - local) / aa + 0.5, 0.0, 1.0);
     return inside.x * inside.y;
   }
+
+  // Set by terrainPavementFactor beside its color: how matt the dry surface is, how much of it is
+  // bare iron, and how high it stands, meters, for the light to catch.
+  float terrainMatt = ${PAVEMENT_ROUGHNESS.toFixed(2)};
+  float terrainIron = 0.0;
+  float terrainRelief = 0.0;
 
   // rgb: the detail factor; a: meters inside the band's frayed edge (negative is ground).
   vec4 terrainPavementFactor(vec3 base) {
@@ -1447,6 +1467,7 @@ const PAVEMENT_GLSL = /* glsl */ `
     // Asphalt: aggregate and patchy wear, polished wheel tracks, an oil line down each lane and
     // the odd darker repaired section, all fading to the plain swatch with distance.
     float wear = isRoad * step(0.5, lane) * mid;
+    float polish = 0.0;
     if (wear > 0.0) {
       float q = fract(across / max(lane, 0.5));
       float tracks = exp(-pow((q - 0.27) / 0.075, 2.0)) + exp(-pow((q - 0.73) / 0.075, 2.0));
@@ -1457,6 +1478,8 @@ const PAVEMENT_GLSL = /* glsl */ `
       vec2 patchLocal = vec2(along - patchCell.x * 9.0, across - patchCell.y * max(lane, 0.5));
       float repair = step(0.8 - 0.12 * decay, patchPick) * terrainPavementBox(patchLocal,
         vec2(1.0 + patchPick * 2.0, 0.3), vec2(6.5 + patchPick * 2.0, max(lane, 0.5) - 0.3), aa);
+      // Tires polish the stone in their tracks; oil and the fresh binder of a repair shine more.
+      polish = wear * (${POLISH.tracks.toFixed(2)} * tracks + ${POLISH.oil.toFixed(2)} * drip + ${POLISH.repair.toFixed(2)} * repair);
       wear *= 0.16 * tracks + 0.12 * drip + 0.06 * repair;
     }
     // Grit and oil collect along a road's edges, in the gutters.
@@ -1466,6 +1489,7 @@ const PAVEMENT_GLSL = /* glsl */ `
     float stains = (isParking + isPaint * onParking) * mid * 0.24;
     if (stains > 0.0) stains *= smoothstep(0.62, 0.86,
       terrainGroundNoise(p + vec2(31.0, 7.0), 2.0) * 0.6 + terrainGroundNoise(p + vec2(9.0, 47.0), 1.0) * 0.4);
+    polish += stains * ${(POLISH.oil / 0.24).toFixed(3)};
     float asphalt = (1.0 + grain * 0.24 + blotch * 0.26) * (1.0 + stones) * (1.0 - wear) *
       (1.0 - stains) * (1.0 - 0.22 * gutter);
     // Concrete: slabs with saw-cut joints (1.5 m sidewalk, 3 m curb), each slab its own tone.
@@ -1602,6 +1626,20 @@ const PAVEMENT_GLSL = /* glsl */ `
       mix(1.0, 0.58 + 0.12 * coverRim + 0.06 * grain, cover) * mix(1.0, 0.5 - 0.3 * slats, drain);
     float scalar = (isAsphalt * asphalt + isConcrete * concrete + isPlaza * plaza +
       isLoose * loose + isPlain * plain + isPaint) * lived;
+    // Paint and cast paving are smoother than asphalt, each slab and paver by its own amount;
+    // loose stone, cracks and broken edges are matt; covers and grates are worn iron.
+    float broken = clamp(crack + gator + halo + (1.0 - hole) * 2.0, 0.0, 1.0);
+    float smoothness = (isAsphalt * polish + isConcrete * (0.04 + 0.08 * slabTone) * mid +
+      isPlaza * (0.08 + 0.12 * paverTone) * mid + isPaint * (1.0 - worn) * ${POLISH.paint.toFixed(2)} +
+      grain * 0.06) * (1.0 - broken);
+    terrainIron = max(cover, drain * (1.0 - slats)) * terrainGroundStrength;
+    terrainMatt = mix(${PAVEMENT_ROUGHNESS.toFixed(2)} - smoothness * terrainGroundStrength, ${IRON.roughness.toFixed(2)}, terrainIron);
+    // Joints, cracks and drains cut in. Not the chips: their edges are a step, whose slope between
+    // neighboring pixels is noise, and a low sun picked it out.
+    terrainRelief = (grain * 0.0016 * (1.0 - isPaint * 0.6) * close -
+      isConcrete * joint * 0.004 * near - crack * 0.003 - gator * 0.003 +
+      cover * (0.004 - 0.003 * coverRim) - drain * slats * 0.012 - (1.0 - hole) * 0.03) *
+      terrainGroundStrength;
     // Track: sleepers and rails across a ballast band's middle (rail-material.ts).
     vec3 track = vec3(1.0);
     if (abs(kind - 10.0) < 0.5)
@@ -1685,7 +1723,7 @@ function pavementParameters(
 ): THREE.MeshStandardMaterialParameters {
   return {
     vertexColors: true,
-    roughness: options.roughness ?? 0.94,
+    roughness: options.roughness ?? PAVEMENT_ROUGHNESS,
     metalness: 0,
     side: THREE.DoubleSide,
     // The frayed edges' coverage (multisampled renders only; otherwise they are cut at half).
@@ -1705,6 +1743,11 @@ export function createTerrainPavementMaterial(
   state.wetness = { value: 0 };
   state.railFootprint = { value: RAIL_FOOTPRINT };
   const material = new THREE.MeshStandardMaterial(pavementParameters(options));
+  // Its alpha carries how much of its light is the sky's, for ambient occlusion to dim
+  // (molen-client's ambient-share.ts). Alpha to coverage needs that alpha for itself: streets
+  // drawn with it had no occlusion at the foot of a wall or under a car, which most of a street
+  // view is. The margin that frays over a lawn is cut at the pixel instead.
+  material.alphaToCoverage = false;
   material.name = 'terrain-pavement';
   material.onBeforeCompile = (shader, renderer): void => {
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
@@ -1739,11 +1782,7 @@ export function createTerrainPavementMaterial(
         '#include <color_fragment>',
         `#include <color_fragment>
        vec4 terrainPavement = terrainPavementFactor(diffuseColor.rgb);
-       // Coverage ramps across about a pixel at the frayed edge, so with multisampling alpha to
-       // coverage antialiases the ragged margin instead of stair-stepping it.
-       float terrainFray = terrainPavement.a / max(fwidth(terrainPavement.a), 0.0001);
-       if (terrainFray < -0.5) discard;
-       diffuseColor.a *= clamp(terrainFray + 0.5, 0.0, 1.0);
+       if (terrainPavement.a < 0.0) discard;
        diffuseColor.rgb *= terrainPavement.rgb;
        float terrainSnow = molenSnowLine(vTerrainGround, vTerrainSnow.x, terrainGroundSnow);
        float surfaceKind = floor(vSurfaceDetail.z / 128.0 + 0.001);
@@ -1770,6 +1809,7 @@ export function createTerrainPavementMaterial(
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
+       roughnessFactor *= terrainMatt * ${(1 / PAVEMENT_ROUGHNESS).toFixed(5)};
        // Wet road markings retain their pale pigment but catch passing lamps.
        float sheen = surfaceKind == 4.0 ? min(1.0, film * 5.0) : film;
        roughnessFactor = mix(roughnessFactor, 0.16, sheen * sheen);
@@ -1778,10 +1818,17 @@ export function createTerrainPavementMaterial(
       .replace(
         '#include <metalnessmap_fragment>',
         `#include <metalnessmap_fragment>
-       metalnessFactor = mix(metalnessFactor, ${RAIL_SHEEN.metalness.toFixed(2)}, terrainRailSheen);`,
+       metalnessFactor = mix(mix(metalnessFactor, ${IRON.metalness.toFixed(2)}, terrainIron),
+         ${RAIL_SHEEN.metalness.toFixed(2)}, terrainRailSheen);`,
+      )
+      // Under a film of water the surface is the water's, level.
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+       normal = terrainGroundBump(-vViewPosition, normal, terrainRelief * (1.0 - film), faceDirection);`,
       );
   };
-  material.customProgramCacheKey = (): string => 'terrain-pavement@37';
+  material.customProgramCacheKey = (): string => 'terrain-pavement@39';
   states.set(material, state);
   return material;
 }

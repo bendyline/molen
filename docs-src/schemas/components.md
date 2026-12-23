@@ -52,7 +52,7 @@ with `registerComponent(name, zodSchema, meta)` from `@bendyline/molen-schema`. 
 | `collider` | kernel/kinematics | 2.5D kinematic collider (circle or XZ AABB) with layer/mask bitmasks. |
 | `collider3d` | physics-rapier | 3D collider (ball/cuboid/capsule/hull/trimesh/asset/heightfield) with layer/mask, sensor, and material params. Static without a rigidbody. |
 | `controller` | kernel/gameplay | Bind declared commands (move { dir: [x, y] }, jump { held }) to this entity: kinematicBody.vel, platformIntent, or moveIntent. |
-| `coupled` | kernel/vehicles | A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. |
+| `coupled` | kernel/vehicles | A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail. |
 | `cues` | kernel/gameplay | Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. |
 | `environment` | client | Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. |
 | `figure` | figures | The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure". |
@@ -13270,7 +13270,7 @@ Required: `vel`, `slide`
 
 ### `coupled`
 
-A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes.
+A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail.
 
 Required: `leader`, `offset`
 
@@ -15602,6 +15602,14 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
         "ref": {
           "description": "The host track guide's reference for the piece of track under the head.",
           "type": "string"
+        },
+        "turned": {
+          "description": "The leader itself faces the rear of the train: its yaw is half a turn round from the way its trail runs.",
+          "type": "boolean"
+        },
+        "emergency": {
+          "description": "The brakes are on in emergency until the train stands: cars of it derailed.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -15609,6 +15617,24 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
         "prefer"
       ],
       "additionalProperties": false
+    },
+    "derailed": {
+      "description": "Rail vehicles: thrown off the rails by a collision. It slides to rest and lies there until it is re-railed.",
+      "type": "object",
+      "properties": {
+        "lean": {
+          "type": "number",
+          "description": "Roll the car settles to where it lies, radians, right side down positive."
+        }
+      },
+      "required": [
+        "lean"
+      ],
+      "additionalProperties": false
+    },
+    "uncoupledFrom": {
+      "description": "Rail vehicles: the car its coupler was just opened from. The two push each other without coupling until they have drawn apart.",
+      "type": "string"
     }
   },
   "required": [

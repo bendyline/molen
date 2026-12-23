@@ -167,6 +167,16 @@ function instrument() {
       .map(([name, bytes]) => [gl[name], bytes])
       .filter(([format]) => format !== undefined),
   );
+  // Compressed formats of 4x4 blocks: 8 bytes a block (BC1, BC4, ETC2 without alpha) or 16 (BC2,
+  // BC3, BC5, BC7, ETC2 with alpha, ASTC 4x4). Their names are in extensions, their numbers fixed.
+  for (const format of [
+    0x83f0, 0x83f1, 0x8c4c, 0x8c4d, 0x8dbb, 0x8dbc, 0x9274, 0x9275, 0x9276, 0x9277,
+  ])
+    texel.set(format, 0.5);
+  for (const format of [
+    0x83f2, 0x83f3, 0x8c4e, 0x8c4f, 0x8dbd, 0x8dbe, 0x8e8c, 0x8e8d, 0x9278, 0x9279, 0x93b0, 0x93d0,
+  ])
+    texel.set(format, 1);
   const isFace = (target) =>
     target >= gl.TEXTURE_CUBE_MAP_POSITIVE_X && target < gl.TEXTURE_CUBE_MAP_POSITIVE_X + 6;
   wrap('bindTexture', (target, texture) => bound.set(target, texture));

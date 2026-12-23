@@ -322,17 +322,25 @@ export function appendTerrainRailways(
     !input.blocked(x, z) &&
     !network.occupied(x, z, 0.3) &&
     clearOfTracks(x, z, trackReach);
-  // Street-running trams: rails set in the carriageway, no ballast or crossing panels.
+  const heightOn = (road: SurfaceRoad, x: number, z: number): number =>
+    bridgeProfiles.get(road)?.(x, z) ?? ground(x, z) + road.elevation;
+  // Street-running trams: rails set in the carriageway, no ballast or crossing panels. On a
+  // bridge, those in the paving of a road's deck; light rail has a deck of its own there.
   const embedded = roads.map((road, i) => {
     const track = tracks[i];
-    if (!track || (track.mode !== 'tram' && track.mode !== 'light') || road.feature.bridge)
-      return false;
+    const bridge = road.feature.bridge === true;
+    if (!track || (track.mode !== 'tram' && (track.mode !== 'light' || bridge))) return false;
     let paved = 0,
       count = 0;
     for (let d = 0; d <= road.path.length; d += 5) {
       const p = sampleTerrainLine(road.path, d);
       count++;
-      if (network.occupied(p.x, p.z, -0.5)) paved++;
+      if (
+        bridge
+          ? network.overlappingPavement(p.x, p.z, road, heightOn)
+          : network.occupied(p.x, p.z, -0.5)
+      )
+        paved++;
     }
     return count > 0 && paved / count > 0.6;
   });
@@ -368,7 +376,11 @@ export function appendTerrainRailways(
             elevation: elevation + 0.035,
             surface: TERRAIN_SURFACE_KIND.plain,
           },
-          { spacing: 6 },
+          // In the street where it is lifted to a bridge, not on the ground beneath it.
+          {
+            spacing: 6,
+            ...(profile ? { heightAt: profile, followGrid: !road.feature.bridge } : {}),
+          },
         );
       continue;
     }

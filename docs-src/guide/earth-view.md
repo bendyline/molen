@@ -101,7 +101,7 @@ the same regional water color. These visual effects leave tyre grip and wave phy
 Trees, shrubs and props take
 `createScatterMaterialAsync` (`@bendyline/molen-worldgen/client`) as `createEarthWorldgen`'s
 `modelMaterial`, and generated buildings `createBuildingWeatheringAsync` as its
-`buildingDecorator`. The [medium-fi style guide](medium-fi.md) explains the look and the rules
+`buildingDecorator`; `mountEarthView` passes both. The [medium-fi style guide](medium-fi.md) explains the look and the rules
 models follow inside it.
 
 `style` sets the look: `sky.sunElevation` and `sky.sunAzimuth` (degrees; the azimuth is a
@@ -699,7 +699,16 @@ seat while the train's engineer drives at line speed, slowing for curves, stoppi
 turning back at the end of the line (a freight train's passenger rides in the lead cab);
 `ride(id, { role: 'driver' })` puts the viewer at the controls. The director films the train the
 viewer rides like any vehicle (`view.stage.film`), framed by its lead unit, and recordings keep
-every car. `remove(id)` takes a train away. Trains are not kept through a re-anchor of the view to a
+every car.
+
+Trains [couple, push and derail](vehicles.md#coupling-collisions-and-derailments). Touch cars at up
+to 3 m/s (7 mph) to couple to them. Faster, they are knocked along the track, and from 8 m/s (18 mph)
+cars leave the rails. At the controls **C**, or `view.trains.uncouple()`, lets go of the cars the
+locomotives push, or when there are none the cars behind them. **Backspace**, or `view.recover()`,
+puts derailed cars around the train back on the track once they lie still. `status().event` says
+what just happened, for a HUD, and `message` events explain a key that did nothing.
+
+`remove(id)` takes a train away. Trains are not kept through a re-anchor of the view to a
 far place.
 
 ### Actors: companions and NPCs
@@ -1358,18 +1367,26 @@ use both.
 
 ## Screen effects
 
-At the High and Ultra levels, and never with `lowMemory`, the view draws two effects over the
+At the High and Ultra levels, and never with `lowMemory`, the view draws four effects over the
 finished frame (WebGL):
 
 - **Ambient occlusion**: corners, ledges, window recesses and the feet of walls lose the sky's
   light. The sun's is left alone.
+- **Contact shadows**: grass, curbs, ledges and distant cars stand in a short shadow of the sun's.
 - **Bloom**: the low sun, glints, and at night street lamps, signs and lit windows glow a little.
   It follows the sky clock: faint by day, stronger after dark.
+- **Grade**: a little contrast, warmer light and cooler shade. A [camera lens](#camera-lens) brings a
+  stronger one, which then stands in for this.
 
-Both are on by default. `screenEffects: { bloom: false }` or `{ occlusion: false }` at mount leaves
-one out, and `screenEffects: false` both. Markers are drawn after them, as they are. A custom host
-has the same effects through `EarthViewEffects`, or through
-[`Renderer.setAmbientOcclusion`](sky.md#ambient-occlusion) and [`Renderer.setBloom`](sky.md#bloom).
+All are on by default. `screenEffects: { bloom: false }` at mount leaves one out (`occlusion`,
+`contactShadows`, `bloom`, `grade`), and `screenEffects: false` all. Markers are drawn after them, as
+they are. A custom host has the same effects through `EarthViewEffects`, or through
+[`Renderer.setAmbientOcclusion`](sky.md#ambient-occlusion),
+[`Renderer.setContactShadows`](sky.md#contact-shadows), [`Renderer.setBloom`](sky.md#bloom) and
+[`Renderer.setColorGrade`](sky.md#color-grade).
+
+At the same levels the sun's shadows blur with distance from what casts them
+(`Renderer.setShadowSoftness`, in the [sky guide](sky.md)).
 
 ## Camera lens
 

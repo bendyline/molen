@@ -305,6 +305,7 @@ function driveMode(): ControlMode {
           button(A.view, 'Change view', ['view']),
           hold(A.horn, 'Horn', ['horn']),
           button(A.recover, 'Recover', ['recover']),
+          button(A.uncouple, 'Uncouple rail cars'),
           button(A.boost, 'Travel boost', ['boost']),
           LOOK_X,
           LOOK_Y,

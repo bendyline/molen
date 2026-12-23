@@ -3,7 +3,12 @@
  * the nearest suitable track of an {@link EarthRailNetwork}, which the viewer can drive from the
  * cab or ride as a passenger while an engineer drives (stopping at stations and reversing at the
  * end of the line).
+ *
+ * The kernel couples, uncouples and derails rail cars as they meet; the trains here follow it: a
+ * train takes in the cars it coupled to (the yard's own standing cars included), and cars that come
+ * off it are a train of their own. An ambient train a real one runs up to becomes a real one too.
  */
+import type { AmbientAgentData } from '@bendyline/molen-ambient/kernel';
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
   Coupled,
@@ -11,17 +16,22 @@ import {
   driveVehicle,
   Mountable,
   Mounted,
+  railCarTurned,
+  railConsist,
+  railEnd,
   refreshRailHeights,
   settleRailConsist,
   type TrackPose,
   type TrackRoute,
   trailAt,
+  trailSpeed,
+  trailYaw,
+  uncoupleRail,
   Vehicle,
-  VehicleInput,
   type VehicleInputData,
   VehicleState,
 } from '@bendyline/molen-kernel/vehicles';
-import { Transform } from '@bendyline/molen-kernel/world';
+import { type ComponentType, componentHandle, Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehicleSpec } from '@bendyline/molen-schema';
 import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
 import { type EarthRailNetwork, isLightRailTrack, isMonorailTrack, isRunningTrack } from './rail';
@@ -46,13 +56,23 @@ export type EarthTrainKind = 'freight' | 'passenger' | 'light-rail' | 'yard' | '
 export interface EarthTrain {
   id: string;
   kind: EarthTrainKind;
-  /** Entity ids front to back; the first leads. */
+  /** Entity ids front to back; the first leads. They change as cars couple, uncouple and derail. */
   cars: string[];
   /** The engineer driving it while the viewer rides as a passenger. */
   engineer?: string;
   /** Its engineer works it whether or not anyone rides (a yard switcher). */
   autonomous?: boolean;
+  /**
+   * Nobody put it here: cars that came off another train, or that one ran into in a yard, or an
+   * ambient train that was in the way. It goes once the viewer is far from it.
+   */
+  loose?: boolean;
+  /** A car thrown off the rails, on its own. */
+  derailed?: boolean;
 }
+
+/** What just happened to the viewer's train. */
+export type EarthTrainEvent = 'coupled' | 'uncoupled' | 'bumped' | 'derailed';
 
 /** The train the viewer is aboard, for a HUD. */
 export interface EarthTrainStatus {
@@ -62,14 +82,16 @@ export interface EarthTrainStatus {
   consist: string;
   /** Total mass in tonnes. */
   tonnes: number;
-  /** Signed speed of the train, m/s. */
+  /** Speed of the train the way the viewer's cab faces (a passenger's: its lead car), m/s. */
   speed: number;
   /** Route the train will take at the next facing switch. */
   route: TrackRoute;
   /** The train stands at the end of its track. */
   ended: boolean;
-  /** The train has just stopped against standing cars (or another train). */
-  blocked: boolean;
+  /** The viewer's car is off the rails. */
+  derailed: boolean;
+  /** What happened to the train in the last few seconds. */
+  event?: EarthTrainEvent;
   /** Name of the line under the lead (OSM name, or ref). */
   line?: string;
   /** The viewer rides while an engineer drives. */
@@ -135,7 +157,7 @@ export interface EarthTrainsOptions {
 
 /** Autopilot memory for a train an engineer drives. */
 interface Engineer {
-  /** +1 runs the lead first, -1 backs the train (after reversing at the end of a line). */
+  /** +1 runs the way the engineer's cab faces, -1 backs (after reversing at the end of a line). */
   direction: 1 | -1;
   /** Stops already made (rounded positions), so the train leaves them. */
   visited: Set<string>;
@@ -157,7 +179,39 @@ interface Obstacle {
   az: number;
   bx: number;
   bz: number;
+  /** How near a track may pass it, meters. */
+  clear: number;
 }
+/** A track clears a car on its rails by this much, and one lying beside them by this, meters. */
+const CLEAR = 1.6;
+const CLEAR_WRECK = 4;
+
+/** One of the view's ambient trains: its agents, lead first. */
+interface AmbientTrain {
+  lead: string;
+  speed: number;
+  cars: { id: string; agent: AmbientAgentData; x: number; y: number; z: number; yaw: number }[];
+}
+const AmbientAgent = componentHandle('ambientAgent') as ComponentType<AmbientAgentData>;
+/**
+ * An ambient train this far up the track of a train that may hit it gets its models built, and
+ * becomes a real train inside the second distance plus a few seconds of closing speed, meters.
+ */
+const MEET_PREPARE = 700;
+const MEET_TAKE = 100;
+const MEET_SECONDS = 5;
+/** Cars nobody put here go once the viewer is this far from them, meters. */
+const LOOSE_LEAVE = 1500;
+/** Seconds a train's last event is told in its status. */
+const EVENT_SECONDS = 4;
+/** What the kernel says of rail cars, by the event a viewer's train shows for it. */
+const RAIL_EVENTS: Readonly<Record<string, EarthTrainEvent | undefined>> = {
+  'rail-coupled': 'coupled',
+  'rail-uncoupled': 'uncoupled',
+  'rail-struck': 'bumped',
+  'rail-derailed': 'derailed',
+  'rail-rerailed': undefined,
+};
 
 /** Distance from a point to an obstacle's centerline, meters. */
 function obstacleDistance(x: number, z: number, o: Obstacle): number {
@@ -167,6 +221,13 @@ function obstacleDistance(x: number, z: number, o: Obstacle): number {
   const t =
     length2 > 1e-9 ? Math.max(0, Math.min(1, ((x - o.ax) * dx + (z - o.az) * dz) / length2)) : 0;
   return Math.hypot(x - (o.ax + dx * t), z - (o.az + dz * t));
+}
+
+/** A rail car `length` meters long over its couplers, standing at X/Z along `yaw`. */
+function obstacle(x: number, z: number, yaw: number, length: number, clear = CLEAR): Obstacle {
+  const hx = (Math.sin(yaw) * length) / 2,
+    hz = (Math.cos(yaw) * length) / 2;
+  return { ax: x - hx, az: z - hz, bx: x + hx, bz: z + hz, clear };
 }
 
 /** Yard switching speed, m/s (about 10 mph), and the shortest and longest move, meters. */
@@ -187,12 +248,17 @@ export class EarthTrains {
   private boredAt = 0;
   private nextYard = 0;
   private yardSeed = 0;
-  /** When each driven train last stopped against standing cars (seconds of this clock). */
-  private readonly blockedAt = new Map<string, number>();
+  /** Rail cars the kernel moved or parted since the trains were last read (see `reconcile`). */
+  private readonly touched = new Set<string>();
+  private event: { kind: EarthTrainEvent; at: number } | undefined;
+  /** Ambient trains whose real models are being built: the ids their cars will take. */
+  private readonly preparing = new Map<string, string[]>();
+  private nextMeet = 0;
+  private nextLeave = 0;
   /** A short explanation when spawning or boarding did not work. */
   message = '';
 
-  private readonly removeFilter: () => void;
+  private readonly unsubscribe: (() => void)[] = [];
 
   constructor(options: EarthTrainsOptions) {
     this.vehicles = options.vehicles;
@@ -201,15 +267,23 @@ export class EarthTrains {
     // Trains run through the tunnels the terrain draws, on their bores' floors.
     const root = this.vehicles.root;
     if (!this.rail.boring) this.rail.bores((x, z) => sampleTerrainTunnelFloor(root, x, z));
-    // Power toward standing cars a train is up against does nothing; the brakes hold it.
-    this.removeFilter = this.vehicles.addInputFilter((id, input) => {
-      const train = this.trainOf(id);
-      if (!train || train.cars[0] !== id || input.throttle === 0) return input;
-      const end = this.runningEnd(train, input.throttle > 0 ? 1 : -1);
-      if (!end || this.clearance(train, end, 1.2) > 1.2) return input;
-      this.blockedAt.set(train.id, this.clock);
-      return { ...input, throttle: 0, brake: true };
-    });
+    for (const [type, kind] of Object.entries(RAIL_EVENTS))
+      this.unsubscribe.push(
+        this.world.on(type, (event) => {
+          const payload = event.payload as Record<string, string | undefined>;
+          const { entity, to, by, from } = payload;
+          const cars = [entity, to, by, from].filter((id) => id !== undefined);
+          for (const id of cars) this.touched.add(id);
+          // Judged by the trains as they were: a car the viewer's train just took in is not yet
+          // one of its cars, but the one that touched it is.
+          const riding = this.trainNow(this.vehicles.mountedId);
+          // Cars let go and pushed on are touched all the time.
+          if (kind === 'bumped' && Number(payload.speed) < 0.5) return;
+          if (kind !== undefined && cars.some((id) => riding?.cars.includes(id)))
+            if (this.event?.kind !== 'derailed' || this.clock - this.event.at > EVENT_SECONDS)
+              this.event = { kind, at: this.clock };
+        }),
+      );
   }
 
   private get world() {
@@ -447,26 +521,175 @@ export class EarthTrains {
 
   /** The train an entity belongs to. */
   trainOf(entity: string | undefined): EarthTrain | undefined {
+    this.reconcile();
+    return this.trainNow(entity);
+  }
+
+  private trainNow(entity: string | undefined): EarthTrain | undefined {
     if (entity === undefined) return undefined;
     for (const train of this.trains.values()) if (train.cars.includes(entity)) return train;
     return undefined;
   }
 
-  /** Trains in the world. */
+  /** Trains in the world, cars left standing or lying off the rails among them (`loose`). */
   list(): EarthTrain[] {
+    this.reconcile();
     return [...this.trains.values()];
   }
 
+  private powered(car: string): boolean {
+    return (this.world.get(car, Vehicle)?.spec.rail?.power ?? 0) > 0;
+  }
+
+  /** The car whose seat a train's engineer holds, or undefined without one. */
+  private cabOf(train: EarthTrain): string | undefined {
+    return train.engineer === undefined
+      ? undefined
+      : this.world.get(train.engineer, Mounted)?.vehicle;
+  }
+
   /**
-   * Seat the viewer aboard: `driver` in the lead cab (the engineer, if any, steps out), or
+   * After the kernel coupled, parted or derailed cars: make each train the cars it has now. A train
+   * that came apart stays the part its driver is in (or its locomotive); the other parts, and yard
+   * cars that were run into, become trains of their own; one coupled into another is no more.
+   */
+  private reconcile(): void {
+    if (this.touched.size === 0) return;
+    const ids = new Set(this.touched);
+    this.touched.clear();
+    for (const train of this.trains.values()) for (const car of train.cars) ids.add(car);
+    const groups = new Map<string, string[]>();
+    const grouped = new Set<string>();
+    for (const id of ids) {
+      if (grouped.has(id) || !this.world.has(id, Vehicle)) continue;
+      const cars = railConsist(this.world, id);
+      if (cars.length === 0) continue;
+      for (const car of cars) {
+        grouped.add(car);
+        this.vehicles.claim(car);
+      }
+      groups.set(cars[0] as string, cars);
+    }
+    const mounted = this.vehicles.mountedId;
+    const riding = this.trainNow(mounted);
+    const matches: { train: EarthTrain; cars: string[]; score: number }[] = [];
+    for (const cars of groups.values())
+      for (const train of this.trains.values()) {
+        const shared = cars.filter((car) => train.cars.includes(car)).length;
+        if (shared === 0) continue;
+        let score = shared;
+        if (cars.some((car) => this.powered(car))) score += 1e3;
+        const cab = this.cabOf(train);
+        if (cab !== undefined && cars.includes(cab)) score += 1e4;
+        // The viewer's own train first of all, and it stays whatever they sit in.
+        if (train === riding) score += cars.includes(mounted ?? '') ? 1e6 : -1e5;
+        else if (!train.loose) score += 10;
+        matches.push({ train, cars, score });
+      }
+    matches.sort((a, b) => b.score - a.score || (a.train.id < b.train.id ? -1 : 1));
+    // Where the cars of each part came from, before any list changes.
+    const source = new Map<string, EarthTrain>();
+    for (const train of this.trains.values()) for (const car of train.cars) source.set(car, train);
+    const kept = new Set<EarthTrain>();
+    const placed = new Set<string[]>();
+    for (const { train, cars } of matches) {
+      if (kept.has(train) || placed.has(cars)) continue;
+      kept.add(train);
+      placed.add(cars);
+      train.cars = cars;
+    }
+    for (const train of [...this.trains.values()])
+      if (!kept.has(train)) {
+        this.dismissEngineer(train);
+        this.trains.delete(train.id);
+      }
+    for (const cars of groups.values()) {
+      if (placed.has(cars)) continue;
+      const id = `train-${++this.count}`;
+      const kind = source.get(cars[0] as string)?.kind;
+      this.trains.set(id, {
+        id,
+        kind: kind === undefined || kind === 'yard' ? 'freight' : kind,
+        cars,
+        loose: true,
+      });
+    }
+    for (const train of this.trains.values()) {
+      const lying = this.world.get(train.cars[0] ?? '', VehicleState)?.derailed !== undefined;
+      if (lying) train.derailed = true;
+      else delete train.derailed;
+      const cab = this.cabOf(train);
+      // An engineer leaves a wreck, and gives up the train to a viewer who drives it.
+      if (
+        train.engineer !== undefined &&
+        (lying ||
+          cab === undefined ||
+          !train.cars.includes(cab) ||
+          (train.cars.includes(mounted ?? '') && !this.vehicles.ridingAsPassenger()))
+      ) {
+        this.dismissEngineer(train);
+        delete train.autonomous;
+      }
+    }
+  }
+
+  /**
+   * Open a coupler of the train the viewer drives: the cars ahead of its locomotives (the way the
+   * cab faces) are let go, or when there are none the cars behind. Locomotives on their own part
+   * behind the viewer's. It works standing or rolling: cars being pushed roll on when the train
+   * brakes. False, with {@link message}, when there is nothing to let go.
+   */
+  uncouple(): boolean {
+    this.message = '';
+    const mounted = this.vehicles.mountedId;
+    const train = this.trainOf(mounted);
+    if (mounted === undefined || train === undefined) {
+      this.message = 'Drive a train to uncouple its cars';
+      return false;
+    }
+    if (this.vehicles.ridingAsPassenger()) {
+      this.message = 'Only the driver can uncouple cars';
+      return false;
+    }
+    if (train.kind === 'monorail') {
+      this.message = "A monorail's cars do not uncouple";
+      return false;
+    }
+    const { cars } = train;
+    const at = cars.indexOf(mounted);
+    let first = at,
+      last = at;
+    while (first > 0 && this.powered(cars[first - 1] as string)) first--;
+    while (last + 1 < cars.length && this.powered(cars[last + 1] as string)) last++;
+    const facesHead = !railCarTurned(this.world, mounted);
+    const cuts = facesHead ? [first, last + 1, at + 1, at] : [last + 1, first, at, at + 1];
+    const cut = cuts.find((index) => index > 0 && index < cars.length);
+    const car = cut === undefined ? undefined : cars[cut];
+    if (
+      car === undefined ||
+      uncoupleRail(this.world, car, railCarTurned(this.world, car) ? 'rear' : 'front') === undefined
+    ) {
+      this.message = 'No cars are coupled to this one';
+      return false;
+    }
+    this.reconcile();
+    return true;
+  }
+
+  /**
+   * Seat the viewer aboard: `driver` in the lead cab, or the nearest car to it that has one (the
+   * engineer, if any, steps out), or
    * `passenger` in a coach (a seat in the cab when the train has no coach) while an engineer
    * drives.
    */
   board(train: EarthTrain, role: 'driver' | 'passenger'): boolean {
     this.message = '';
-    const lead = train.cars[0];
-    if (lead === undefined) return false;
+    const lead = this.cab(train);
     if (role === 'driver') {
+      if (lead === undefined) {
+        this.message = 'No car of this train has a cab';
+        return false;
+      }
       this.dismissEngineer(train);
       if (!this.vehicles.board(lead, 'driver')) {
         this.message = this.vehicles.message || 'Could not reach the cab';
@@ -489,6 +712,25 @@ export class EarthTrains {
     return true;
   }
 
+  /**
+   * The car a train is driven from: its first with a cab, or its last where only that one has (a
+   * train backed onto its cars), else the nearest to the head.
+   */
+  private cab(train: EarthTrain): string | undefined {
+    const seated = train.cars.filter((car) =>
+      this.world.get(car, Mountable)?.seats.some((seat) => seat.role === 'driver'),
+    );
+    const tail = train.cars[train.cars.length - 1];
+    return (
+      seated.find((car) => car === train.cars[0]) ?? seated.find((car) => car === tail) ?? seated[0]
+    );
+  }
+
+  private drives(mounted: { vehicle: string; seat: string }): boolean {
+    const seats = this.world.get(mounted.vehicle, Mountable)?.seats;
+    return seats?.find((seat) => seat.id === mounted.seat)?.role === 'driver';
+  }
+
   private passengerSeat(car: string): string | undefined {
     const taken = new Set<string>();
     for (const [, mounted] of this.world.query(Mounted))
@@ -499,23 +741,24 @@ export class EarthTrains {
   }
 
   /**
-   * An engineer takes the lead cab's driver's seat and drives while the viewer rides elsewhere
+   * An engineer takes the driver's seat in the train's cab and drives while the viewer rides elsewhere
    * in the train (call after the viewer took a passenger seat on foot). No-op when someone
    * already drives.
    */
   ride(train: EarthTrain): void {
-    const lead = train.cars[0];
+    const lead = this.cab(train);
     if (lead === undefined || train.engineer !== undefined) return;
+    const seat = this.world.get(lead, Mountable)?.seats.find((s) => s.role === 'driver')?.id;
     const occupied = [...this.world.query(Mounted)].some(
-      ([, mounted]) => mounted.vehicle === lead && mounted.seat === 'driver',
+      ([, mounted]) => train.cars.includes(mounted.vehicle) && this.drives(mounted),
     );
-    if (occupied) return;
+    if (occupied || seat === undefined) return;
     const engineer = `${train.id}-engineer`;
     const t = this.world.get(lead, Transform);
     if (!t) return;
     if (!this.world.exists(engineer))
       this.world.spawnRaw({ transform: { pos: [...t.pos], rot: [...t.rot] } }, engineer);
-    this.world.set(engineer, Mounted, { vehicle: lead, seat: 'driver' });
+    this.world.set(engineer, Mounted, { vehicle: lead, seat });
     train.engineer = engineer;
     this.engineers.set(train.id, {
       direction: train.kind === 'monorail' ? this.awayFromEnd(train) : 1,
@@ -560,11 +803,12 @@ export class EarthTrains {
   }
 
   /**
-   * Once a frame: engineers drive the trains the viewer rides as a passenger, and leave trains
-   * nobody rides any more.
+   * Once a frame: engineers drive the trains the viewer rides as a passenger and leave trains
+   * nobody rides any more, and trains take in and give up cars as they couple, part and derail.
    */
   update(dt: number): void {
     this.clock += dt;
+    this.reconcile();
     // A tile's bores are built after its track is handed over, and shown later still.
     if (this.clock - this.boredAt > 0.5) {
       this.boredAt = this.clock;
@@ -586,12 +830,17 @@ export class EarthTrains {
       for (const train of this.trains.values())
         if (train.cars[0] !== undefined) refreshRailHeights(this.world, train.cars[0], refresh);
     }
-    const riding = this.trainOf(this.vehicles.mountedId);
+    const riding = this.trainNow(this.vehicles.mountedId);
+    if (this.clock >= this.nextLeave) {
+      this.nextLeave = this.clock + 2;
+      this.leaveBehind(riding);
+    }
+    if (this.clock >= this.nextMeet) {
+      this.nextMeet = this.clock + 0.25;
+      this.lookAhead(riding);
+    }
     for (const train of this.trains.values()) {
-      if (train.engineer === undefined) {
-        this.buffer(train, dt);
-        continue;
-      }
+      if (train.engineer === undefined) continue;
       if (!train.autonomous && (riding !== train || !this.vehicles.ridingAsPassenger())) {
         // Nobody aboard: bring it to a stand and leave it there.
         const speed = this.world.get(train.cars[0] ?? '', VehicleState)?.speed ?? 0;
@@ -604,17 +853,200 @@ export class EarthTrains {
     }
   }
 
+  /** Loose cars, wrecks and trains taken from ambient traffic go once the viewer is far away. */
+  private leaveBehind(riding: EarthTrain | undefined): void {
+    const from = this.vehicles.observedFrom;
+    if (from === undefined) return;
+    for (const train of [...this.trains.values()]) {
+      if (train.loose !== true || train === riding) continue;
+      const near = train.cars.some((car) => {
+        const at = this.world.get(car, Transform)?.pos;
+        return at !== undefined && Math.hypot(at[0] - from[0], at[2] - from[2]) < LOOSE_LEAVE;
+      });
+      if (!near) this.remove(train);
+    }
+  }
+
+  /**
+   * What the trains with nobody minding the track ahead (the viewer's own, and cars rolling loose)
+   * may run into: parked cars near their ends are kept ready, and an ambient train on their track
+   * becomes a real one, driven on by an engineer, in time to be struck, coupled to or pushed.
+   */
+  private lookAhead(riding: EarthTrain | undefined): void {
+    const track = this.vehicles.environment.track;
+    const watch: { x: number; z: number }[] = [];
+    const traffic = track === undefined ? [] : this.ambientTrains();
+    const met = new Set<string>();
+    if (track !== undefined)
+      for (const train of [...this.trains.values()]) {
+        const lead = train.cars[0];
+        const state = lead === undefined ? undefined : this.world.get(lead, VehicleState);
+        if (train.engineer !== undefined || lead === undefined || !state?.track) continue;
+        const speed = trailSpeed(state);
+        if (train !== riding && Math.abs(speed) < 0.5) continue;
+        for (const sense of [1, -1] as const) {
+          const end = railEnd(this.world, lead, sense, track);
+          if (!end) continue;
+          watch.push(end);
+          if (traffic.length === 0 || (Math.abs(speed) > 0.5 && speed * sense < 0)) continue;
+          const y = this.world.get(lead, Transform)?.pos[1] ?? 0;
+          const found = this.trafficAhead(end, y, traffic);
+          if (!found || met.has(found.train.lead)) continue;
+          met.add(found.train.lead);
+          const ready = this.prepare(found.train);
+          const closing = Math.abs(speed) + found.train.speed;
+          // At the last moment whether its models are built or not: a hit may not pass through.
+          if (
+            found.distance < MEET_TAKE + closing * MEET_SECONDS &&
+            (ready || found.distance < 30 + closing * 2)
+          )
+            this.take(found.train);
+        }
+      }
+    this.vehicles.watchRails(watch);
+    for (const [lead, ids] of this.preparing)
+      if (!met.has(lead)) {
+        for (const id of ids) this.vehicles.unprepare(id);
+        this.preparing.delete(lead);
+      }
+  }
+
+  /** The view's ambient trains whose every car is a rail vehicle of the library. */
+  private ambientTrains(): AmbientTrain[] {
+    const trains = new Map<string, AmbientTrain>();
+    for (const [id, agent, t] of this.world.query(AmbientAgent, Transform)) {
+      if (agent.kind !== 'train' || agent.hidden === true) continue;
+      const lead = agent.consist ?? id;
+      let train = trains.get(lead);
+      if (train === undefined) {
+        train = { lead, speed: agent.speed, cars: [] };
+        trains.set(lead, train);
+      }
+      const [x, y, z, w] = t.rot;
+      train.cars.push({
+        id,
+        agent,
+        x: t.pos[0],
+        y: t.pos[1],
+        z: t.pos[2],
+        yaw: Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y)),
+      });
+    }
+    return [...trains.values()].filter((train) => {
+      const behind = ({ agent }: AmbientTrain['cars'][number]): number =>
+        agent.offset ?? (agent.carIndex ?? 0) * agent.length;
+      train.cars.sort((a, b) => behind(a) - behind(b));
+      const lead = train.cars.findIndex((car) => car.id === train.lead);
+      if (lead < 0) return false;
+      train.cars.unshift(...train.cars.splice(lead, 1));
+      return train.cars.every(({ agent }) => this.spec(agent.type)?.rail !== undefined);
+    });
+  }
+
+  private trafficAhead(
+    from: TrackPose,
+    y: number,
+    traffic: readonly AmbientTrain[],
+  ): { train: AmbientTrain; distance: number } | undefined {
+    const obstacles: Obstacle[] = [];
+    const owners: AmbientTrain[] = [];
+    for (const train of traffic)
+      for (const car of train.cars) {
+        if (Math.hypot(car.x - from.x, car.z - from.z) > MEET_PREPARE + 30) continue;
+        if (Math.abs(car.y - y) > 25) continue;
+        obstacles.push(obstacle(car.x, car.z, car.yaw, car.agent.length));
+        owners.push(train);
+      }
+    const hit = this.firstOnTrack(from, obstacles, MEET_PREPARE);
+    const train = hit && owners[hit.index];
+    return train && { train, distance: hit.distance };
+  }
+
+  private takenId(agent: string): string {
+    return `taken-${agent}`;
+  }
+
+  /** Have the models of an ambient train's cars built; whether all of them are. */
+  private prepare(train: AmbientTrain): boolean {
+    let ids = this.preparing.get(train.lead);
+    if (ids === undefined) {
+      ids = train.cars.map(({ id, agent }) => {
+        this.vehicles.prepare(this.takenId(id), agent.type, agent.color);
+        return this.takenId(id);
+      });
+      this.preparing.set(train.lead, ids);
+    }
+    return ids.every((id) => this.vehicles.ready(id));
+  }
+
+  /** Make an ambient train a real one where it runs, at its speed, with an engineer in its cab. */
+  private take(train: AmbientTrain): void {
+    const head = train.cars[0];
+    if (head === undefined) return;
+    this.preparing.delete(train.lead);
+    const specs = train.cars.map(({ agent }) => this.spec(agent.type) as VehicleSpec);
+    const offsets = consistOffsets(specs);
+    const cars: string[] = [];
+    for (const { id: agent, agent: data } of train.cars) {
+      const id = this.takenId(agent);
+      // One still being built is loaded as any other car's.
+      if (!this.vehicles.ready(id)) this.vehicles.unprepare(id);
+      const car = this.vehicles.spawn(data.type, [head.x, head.y, head.z], head.yaw, {
+        id,
+        retain: true,
+        onTrack: true,
+        ...(data.color !== undefined ? { color: data.color } : {}),
+      });
+      if (car === undefined) break;
+      if (cars[0] !== undefined)
+        this.world.set(car, Coupled, { leader: cars[0], offset: offsets[cars.length] ?? 0 });
+      cars.push(car);
+    }
+    const lead = cars[0];
+    const path = train.cars.map((car): [number, number] => [car.x, car.z]);
+    if (
+      lead === undefined ||
+      cars.length < train.cars.length ||
+      !settleRailConsist(this.world, lead, this.vehicles.environment, path)
+    ) {
+      for (const car of cars) this.vehicles.remove(car);
+      return;
+    }
+    for (const { id } of train.cars) this.world.destroy(id);
+    this.world.patch(lead, VehicleState, { speed: train.speed });
+    const tags = this.rail.network.tagsAt({ x: head.x, z: head.z, yaw: head.yaw });
+    const id = `train-${++this.count}`;
+    const taken: EarthTrain = {
+      id,
+      kind:
+        tags && isLightRailTrack(tags)
+          ? 'light-rail'
+          : specs.some((spec) => spec.bodyStyle === 'passenger-car')
+            ? 'passenger'
+            : 'freight',
+      cars,
+      autonomous: true,
+      loose: true,
+    };
+    this.trains.set(id, taken);
+    this.ride(taken);
+  }
+
   /** The engineer's control input this frame. */
   private drive(train: EarthTrain, engineer: Engineer, dt: number): VehicleInputData {
     engineer.clock += dt;
     const lead = train.cars[0] as string;
+    const cab = this.cabOf(train) ?? lead;
     const state = this.world.get(lead, VehicleState);
     const t = this.world.get(lead, Transform);
     const spec = this.world.get(lead, Vehicle)?.spec;
+    const cabSpec = this.world.get(cab, Vehicle)?.spec ?? spec;
     const track = this.vehicles.environment.track;
     const hold: VehicleInputData = { throttle: 0, steering: 0, brake: true };
-    if (!state?.track || !t || !spec || !track) return hold;
-    const speed = state.speed * engineer.direction;
+    if (!state?.track || !t || !spec || !cabSpec || !track) return hold;
+    // Which way the train runs along its trail: its cab may face the rear of it.
+    const way = railCarTurned(this.world, cab) ? -engineer.direction : engineer.direction;
+    const speed = trailSpeed(state) * way;
     if (engineer.dwellUntil !== undefined) {
       if (engineer.clock < engineer.dwellUntil) return hold;
       delete engineer.dwellUntil;
@@ -622,8 +1054,8 @@ export class EarthTrains {
     // Where the train runs from: its head, or its tail when backing.
     const length = this.consistLength(lead);
     const from =
-      engineer.direction > 0
-        ? { x: t.pos[0], z: t.pos[2], yaw: state.yaw }
+      way > 0
+        ? { x: t.pos[0], z: t.pos[2], yaw: trailYaw(state) }
         : (() => {
             const tail = trailAt(state.track.trail, length);
             return { x: tail.x, z: tail.z, yaw: tail.yaw + Math.PI };
@@ -645,7 +1077,10 @@ export class EarthTrains {
             : passenger
               ? 26
               : 22;
-    const cruise = Math.min(lineSpeed, engineer.direction > 0 ? spec.maxSpeed : spec.reverseSpeed);
+    const cruise = Math.min(
+      lineSpeed,
+      engineer.direction > 0 ? cabSpec.maxSpeed : cabSpec.reverseSpeed,
+    );
     const braking = passenger ? 0.6 : yard ? 0.3 : 0.35;
     const lateral = passenger ? 1.0 : 0.8;
     // Look along the route: curves, the end of the track and the next stop limit the speed.
@@ -670,9 +1105,7 @@ export class EarthTrains {
       if (!next || next.moved < 0.5) {
         // The end of the track: stand 12 m short of it (a monorail at its buffer).
         // Running forward, `from` is the lead's centre: its nose is half a car further on.
-        const margin = monorail
-          ? MONORAIL_END + (engineer.direction > 0 ? coupledLength(spec) / 2 : 0)
-          : 12;
+        const margin = monorail ? MONORAIL_END + (way > 0 ? coupledLength(spec) / 2 : 0) : 12;
         allowed = Math.min(allowed, Math.sqrt(Math.max(0, 2 * braking * (walked - margin))));
         endAhead = walked < 40;
         endPose = pose;
@@ -700,7 +1133,7 @@ export class EarthTrains {
       for (const stop of stops)
         if (!stopAt && Math.hypot(stop.x - pose.x, stop.z - pose.z) < 18)
           // Stop with the middle of the train at the platform.
-          stopAt = { distance: walked + (engineer.direction > 0 ? length / 2 : -length / 2), stop };
+          stopAt = { distance: walked + (way > 0 ? length / 2 : -length / 2), stop };
     }
     if (stopAt) {
       engineer.target = { x: stopAt.stop.x, z: stopAt.stop.z, name: stopAt.stop.name };
@@ -792,26 +1225,38 @@ export class EarthTrains {
     return best && { x: best.x, z: best.z, name: best.name };
   }
 
-  /** Standing cars and every other train's cars, as segments along their tracks. */
+  /** Standing cars and every other train's cars, ambient ones too, as segments along their tracks. */
   private obstacles(except: EarthTrain, x: number, z: number, reach: number): Obstacle[] {
     const list: Obstacle[] = [];
-    const add = (px: number, pz: number, yaw: number, length: number): void => {
-      if (Math.hypot(px - x, pz - z) > reach + length) return;
-      const hx = (Math.sin(yaw) * length) / 2,
-        hz = (Math.cos(yaw) * length) / 2;
-      list.push({ ax: px - hx, az: pz - hz, bx: px + hx, bz: pz + hz });
+    const add = (px: number, pz: number, yaw: number, length: number, clear?: number): void => {
+      if (Math.hypot(px - x, pz - z) <= reach + length)
+        list.push(obstacle(px, pz, yaw, length, clear));
     };
-    for (const p of this.vehicles.parkedRailCars())
-      add(p.position[0], p.position[2], p.yaw, coupledLength(p.spec));
+    const taken = new Set<string>();
     for (const train of this.trains.values()) {
+      for (const car of train.cars) taken.add(car);
       if (train === except) continue;
       for (const car of train.cars) {
         const t = this.world.get(car, Transform);
         const state = this.world.get(car, VehicleState);
         const spec = this.world.get(car, Vehicle)?.spec;
-        if (t && state && spec) add(t.pos[0], t.pos[2], state.yaw, coupledLength(spec));
+        if (t && state && spec)
+          add(
+            t.pos[0],
+            t.pos[2],
+            state.yaw,
+            coupledLength(spec),
+            state.derailed === undefined ? CLEAR : CLEAR_WRECK,
+          );
       }
     }
+    for (const p of this.vehicles.parkedRailCars())
+      if (!taken.has(p.id)) add(p.position[0], p.position[2], p.yaw, coupledLength(p.spec));
+    const y = this.world.get(except.cars[0] ?? '', Transform)?.pos[1];
+    for (const train of this.ambientTrains())
+      for (const car of train.cars)
+        if (y === undefined || Math.abs(car.y - y) < 25)
+          add(car.x, car.z, car.yaw, car.agent.length);
     return list;
   }
 
@@ -820,65 +1265,38 @@ export class EarthTrains {
    * meters: the distance to the first standing car or other train on it, or Infinity.
    */
   private clearance(train: EarthTrain, from: TrackPose, horizon: number): number {
-    const track = this.vehicles.environment.track;
     const obstacles = this.obstacles(train, from.x, from.z, horizon + 30);
-    if (!track || obstacles.length === 0) return Number.POSITIVE_INFINITY;
+    return this.firstOnTrack(from, obstacles, horizon)?.distance ?? Number.POSITIVE_INFINITY;
+  }
+
+  /** The first of `obstacles` on the track from `from`, within `horizon` meters. */
+  private firstOnTrack(
+    from: TrackPose,
+    obstacles: readonly Obstacle[],
+    horizon: number,
+  ): { index: number; distance: number } | undefined {
+    const track = this.vehicles.environment.track;
+    if (!track || obstacles.length === 0) return undefined;
     let pose = from;
     let walked = 0;
     while (walked < horizon) {
-      for (const o of obstacles) if (obstacleDistance(pose.x, pose.z, o) < 1.6) return walked;
+      for (const [index, o] of obstacles.entries())
+        if (obstacleDistance(pose.x, pose.z, o) < o.clear) return { index, distance: walked };
       const next = track.advance(pose, 3, 0);
       if (!next || next.moved < 0.5) break;
       walked += next.moved;
       pose = next.pose;
     }
-    return Number.POSITIVE_INFINITY;
+    return undefined;
   }
 
-  /** The coupler end a train runs from: the lead's front, or the last car's rear when backing. */
+  /** The coupler end a train runs from: +1 the way its cab faces, -1 behind it. */
   private runningEnd(train: EarthTrain, direction: 1 | -1): TrackPose | undefined {
+    const track = this.vehicles.environment.track;
     const lead = train.cars[0];
-    const state = lead !== undefined ? this.world.get(lead, VehicleState) : undefined;
-    const spec = lead !== undefined ? this.world.get(lead, Vehicle)?.spec : undefined;
-    if (!state?.track || !spec) return undefined;
-    if (direction > 0) {
-      const head = trailAt(state.track.trail, 0);
-      const ahead = this.vehicles.environment.track?.advance(
-        { x: head.x, z: head.z, yaw: state.yaw },
-        coupledLength(spec) / 2,
-        0,
-      );
-      return ahead?.pose ?? { x: head.x, z: head.z, yaw: state.yaw };
-    }
-    const tail = trailAt(state.track.trail, this.consistLength(lead as string));
-    return { x: tail.x, z: tail.z, yaw: tail.yaw + Math.PI };
-  }
-
-  /**
-   * A train the viewer drives runs into standing cars and other trains rather than through
-   * them: it stops against the first one in its way.
-   */
-  private buffer(train: EarthTrain, dt: number): void {
-    const lead = train.cars[0];
-    const state = lead !== undefined ? this.world.get(lead, VehicleState) : undefined;
-    if (lead === undefined || !state) return;
-    // Rolling, or about to: power held against standing cars must not creep it into them.
-    const throttle = this.world.get(lead, VehicleInput)?.throttle ?? 0;
-    const sense = Math.abs(state.speed) > 1e-4 ? state.speed : throttle;
-    if (sense === 0) return;
-    const direction = sense > 0 ? 1 : -1;
-    const end = this.runningEnd(train, direction);
-    if (!end) return;
-    const reach = Math.abs(state.speed) * dt * 2 + 0.6;
-    if (this.clearance(train, end, reach) <= reach) {
-      const hit = Math.abs(state.speed);
-      for (const car of train.cars)
-        if (this.world.has(car, VehicleState)) this.world.patch(car, VehicleState, { speed: 0 });
-      if (hit >= 1.5)
-        this.world.emit(hit >= 5 ? 'vehicle-impact' : 'vehicle-bump', { entity: lead, speed: hit });
-      this.message = 'Stopped against standing cars';
-      this.blockedAt.set(train.id, this.clock);
-    }
+    if (lead === undefined || track === undefined) return undefined;
+    const turned = railCarTurned(this.world, this.cabOf(train) ?? lead);
+    return railEnd(this.world, lead, (turned ? -direction : direction) as 1 | -1, track);
   }
 
   /**
@@ -939,13 +1357,18 @@ export class EarthTrains {
 
   /** The train the viewer is aboard, for a HUD. */
   status(): EarthTrainStatus | undefined {
-    const train = this.trainOf(this.vehicles.mountedId);
+    const mounted = this.vehicles.mountedId;
+    const train = this.trainOf(mounted);
     const lead = train?.cars[0];
-    if (!train || lead === undefined) return undefined;
+    if (!train || lead === undefined || mounted === undefined) return undefined;
     const state = this.world.get(lead, VehicleState);
+    const own = this.world.get(mounted, VehicleState);
     const t = this.world.get(lead, Transform);
-    const spec = this.world.get(lead, Vehicle)?.spec;
-    if (!state || !t || !spec) return undefined;
+    // Named for the locomotive that pulls or pushes it, wherever that is in the train.
+    const unit = this.powered(mounted) ? mounted : train.cars.find((car) => this.powered(car));
+    const spec = this.world.get(unit ?? lead, Vehicle)?.spec;
+    if (!state || !own || !t || !spec) return undefined;
+    const passenger = this.vehicles.ridingAsPassenger();
     let tonnes = 0;
     let units = 0;
     for (const car of train.cars) {
@@ -955,7 +1378,11 @@ export class EarthTrains {
       if ((s.rail?.power ?? 0) > 0) units++;
     }
     const cars = train.cars.length - units;
-    const tags = this.rail.network.tagsAt({ x: t.pos[0], z: t.pos[2], yaw: state.yaw });
+    const tags = this.rail.network.tagsAt({
+      x: t.pos[0],
+      z: t.pos[2],
+      yaw: trailYaw(state),
+    });
     const engineer = this.engineers.get(train.id);
     const line = tags?.name || tags?.ref || undefined;
     return {
@@ -963,12 +1390,15 @@ export class EarthTrains {
       label: spec.label,
       consist: `${units} unit${units === 1 ? '' : 's'}${cars > 0 ? ` + ${cars} car${cars === 1 ? '' : 's'}` : ''}`,
       tonnes: Math.round(tonnes),
-      speed: state.speed,
+      speed: passenger ? trailSpeed(state) : own.speed,
       route: state.track?.prefer ?? 0,
       ended: state.track?.ended === true,
-      blocked: this.clock - (this.blockedAt.get(train.id) ?? Number.NEGATIVE_INFINITY) < 1,
+      derailed: own.derailed !== undefined,
+      ...(this.event !== undefined && this.clock - this.event.at < EVENT_SECONDS
+        ? { event: this.event.kind }
+        : {}),
       ...(line !== undefined ? { line } : {}),
-      passenger: train.engineer !== undefined && this.vehicles.ridingAsPassenger(),
+      passenger: train.engineer !== undefined && passenger,
       ...(engineer?.target
         ? {
             nextStop: {
@@ -984,7 +1414,10 @@ export class EarthTrains {
   }
 
   dispose(): void {
-    this.removeFilter();
+    for (const unsubscribe of this.unsubscribe) unsubscribe();
+    for (const ids of this.preparing.values()) for (const id of ids) this.vehicles.unprepare(id);
+    this.preparing.clear();
+    this.vehicles.watchRails([]);
     for (const train of [...this.trains.values()]) this.remove(train);
   }
 }

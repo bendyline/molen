@@ -5,6 +5,15 @@
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
+import {
+  between,
+  bodyLines,
+  carModule,
+  fillPolygon,
+  MIRROR_STYLES,
+  mirrorHead,
+  windowPanels,
+} from './road/coachwork.mjs';
 import { articulateRoadVehicle } from './road-articulation.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 import {
@@ -145,7 +154,8 @@ export const ROAD_FASCIA_STYLES = {
     sideStepFinish: ['black', 'chrome'],
     railStyle: ['flush', 'raised', 'feet'],
     mirrorFinish: ['body', 'black', 'chrome', 'roof'],
-    mirrorShape: ['round', 'square'],
+    mirrorShape: MIRROR_STYLES,
+    mirrorFoot: ['sail', 'door'],
     handleFinish: ['body', 'black', 'chrome'],
     cPillar: ['black', 'body', 'roof'],
     dPillar: ['black', 'body', 'roof'],
@@ -226,7 +236,14 @@ export const PAINT_FINISHES = {
 export function roadVehicleModel(s) {
   const root = new T.Group();
   root.name = s.id;
-  const { length: L, width: W, height: H, wheelRadius: R, wheelbase: WB, form: f } = s;
+  const { length: L, width: W, height: H, wheelRadius: R, wheelbase: WB } = s;
+  // The car's own module (road/cars/<slug>.mjs): its body lines replace the curves derived from
+  // the recipe below wherever it gives them, `omit` leaves out standard parts it draws itself
+  // and `dress` adds those. `coachwork: false` in a recipe builds the plain recipe shell.
+  const car = s.coachwork === false ? undefined : carModule(s.id),
+    lines = bodyLines(car?.lines, s),
+    omit = new Set(car?.omit);
+  const f = lines.hood ? { ...s.form, nose: lines.hood(L / 2) / H } : s.form;
   const pickup = s.bodyStyle === 'pickup',
     rugged = s.bodyStyle === 'offroad',
     tall = s.bodyStyle === 'suv' || s.bodyStyle === 'crossover';
@@ -297,7 +314,10 @@ export function roadVehicleModel(s) {
   const roofPaint = f.roofColor ? lacquer('contrast-roof', f.roofColor) : paint;
   // accentColor (#hex): the painted accent trim of garnish 'accent' (Veloster's red lip line).
   const accentTrim = lacquer('accent-trim', f.accentColor ?? '#c8102e');
-  const endWidth = (end) => (W / 2) * (end > 0 ? f.frontTaper : f.rearTaper);
+  const endWidth = (end) =>
+    lines.plan
+      ? lines.plan(end * (L / 2 - (end > 0 ? noseRound : tailRound)))
+      : (W / 2) * (end > 0 ? f.frontTaper : f.rearTaper);
   // Setback of the plan outline at lateral offset x (the rounded corner profile when present);
   // the fascia conform uses it without y. Given a height y, a rounded corner also follows the
   // body section (tuck and shoulder): the setback of the actual panel at (x, y).
@@ -418,18 +438,22 @@ export function roadVehicleModel(s) {
   const boxy = pickup || rugged || style === 'cargo-van';
   // The belt rises from the A pillar to the C pillar on most modern bodies (a wedge), so the
   // side glass tapers toward the rear instead of standing as a tall rectangle.
-  const beltRise = f.beltRise ?? (boxy ? 0 : sedanLike ? 0.035 : 0.025);
+  const beltRise = lines.belt
+    ? lines.belt(rb) - belt
+    : (f.beltRise ?? (boxy ? 0 : sedanLike ? 0.035 : 0.025));
   // Height of the rear deck (trunk lid, tailgate top or bed rail) at the tail.
   // A pickup's bed rail (form.bedRail, y/H) runs level from the bed's front wall to the tailgate,
   // independent of the cab's belt and its rise toward the rear door glass.
   const bedRail = pickup && f.bedRail !== undefined ? H * f.bedRail : undefined;
-  const deckEnd = bedRail ?? (f.deck !== undefined ? H * f.deck : belt * 0.94 + beltRise);
+  const deckEnd =
+    bedRail ??
+    (lines.deck ? lines.deck(-L / 2) : f.deck !== undefined ? H * f.deck : belt * 0.94 + beltRise);
   const roofCrown = f.roofCrown ?? (pickup || rugged ? 0.035 : 0.075);
   const roofDrop = f.roofDrop ?? (pickup || rugged ? 0.025 : 0.06);
   // Published SUV heights often include the roof rails; then the roof itself stands below H.
   const roofTop = f.rails && f.railsInHeight ? H - 0.055 : H;
-  const roofY = roofTop - roofCrown - roofDrop,
-    roofW = W * f.roofWidth;
+  const roofY = lines.roof ? lines.roof(rf) : roofTop - roofCrown - roofDrop,
+    roofW = lines.roofHalf ? lines.roofHalf(rf) : W * f.roofWidth;
   // Greenhouses narrow in plan toward the rear header: a full-width roof all the way back reads
   // as a wagon from the rear three-quarter. roofTaper is the fraction lost at the rear header.
   const roofTaper =
@@ -444,7 +468,9 @@ export function roadVehicleModel(s) {
             ? 0.07
             : 0.1);
   const roofWAt = (z) =>
-    roofW * (1 - roofTaper * Math.pow(Math.min(1, Math.max(0, (rf - z) / (rf - rr))), 1.5));
+    lines.roofHalf
+      ? lines.roofHalf(Math.max(rr, Math.min(rf, z)))
+      : roofW * (1 - roofTaper * Math.pow(Math.min(1, Math.max(0, (rf - z) / (rf - rr))), 1.5));
   const frontGlassY = f.windshieldTop ?? roofY;
   // The roof arc peaks over the front seats on most cars (roofPeak 0 = rear header, 1 = front).
   // A fastback's roof keeps falling behind the peak into the rear glass: roofDropRear is the
@@ -452,10 +478,12 @@ export function roadVehicleModel(s) {
   const roofPeak = rr + (rf - rr) * (f.roofPeak ?? 0.5);
   const roofDropRear = f.roofDropRear ?? roofDrop;
   const arcEdge = (z) =>
-    roofTop -
-    roofCrown -
-    (z > roofPeak ? roofDrop : roofDropRear) *
-      ((z - roofPeak) / (z > roofPeak ? rf - roofPeak : roofPeak - rr)) ** 2;
+    lines.roof
+      ? lines.roof(z)
+      : roofTop -
+        roofCrown -
+        (z > roofPeak ? roofDrop : roofDropRear) *
+          ((z - roofPeak) / (z > roofPeak ? rf - roofPeak : roofPeak - rr)) ** 2;
   // A raised roof above a lower windshield header (windshieldTop) rises from the header as a cap
   // that slopes up and back over capRun (m) and rolls into the roof, instead of a vertical face.
   const capRun = Math.min(
@@ -495,6 +523,7 @@ export function roadVehicleModel(s) {
           : Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, 1 - u), p)), 1 / p))
       );
     }
+    if (lines.plan) return lines.plan(z);
     const t = Math.max(0, (Math.abs(z) / L - 0.32) / 0.18);
     const waist = f.waist ?? 0;
     const swell = Math.max(
@@ -646,7 +675,13 @@ export function roadVehicleModel(s) {
       return k * k * (3 - 2 * k);
     };
   const beltLine = (z) =>
-    (z > cowl ? belt : z < rb ? belt + beltRise : belt + beltRise * riseAt(z)) -
+    (lines.belt
+      ? lines.belt(Math.max(rb, Math.min(cowl, z)))
+      : z > cowl
+        ? belt
+        : z < rb
+          ? belt + beltRise
+          : belt + beltRise * riseAt(z)) -
     (beltDip > 0 && z <= cowl
       ? beltDip * Math.max(0, Math.min(1, (z - dipEnd + dipRamp) / dipRamp))
       : 0) -
@@ -671,19 +706,25 @@ export function roadVehicleModel(s) {
   const cabRake = pickup ? Math.max(0, f.cabRake ?? 0) : 0,
     cabBack = rb - cabRake;
   const railAt = (z) =>
-    bedRail !== undefined && z <= cabBack - 0.06
-      ? bedRail
-      : bedRail !== undefined
-        ? belt + beltRise
-        : glassFootY +
-          ((deckEnd - glassFootY) * (rb - z)) / (rb + L / 2) -
-          (ducktail * Math.pow((rb - z) / (rb + L / 2), 3) * ((z + L / 2) / (rb + L / 2))) / 0.105;
+    lines.deck && (!pickup || z <= cabBack - 0.06)
+      ? lines.deck(z)
+      : bedRail !== undefined && z <= cabBack - 0.06
+        ? bedRail
+        : bedRail !== undefined
+          ? belt + beltRise
+          : glassFootY +
+            ((deckEnd - glassFootY) * (rb - z)) / (rb + L / 2) -
+            (ducktail * Math.pow((rb - z) / (rb + L / 2), 3) * ((z + L / 2) / (rb + L / 2))) /
+              0.105;
   const beltAt = (z) =>
     (z > cowl
-      ? belt -
-        hoodDrop +
-        cowlStep +
-        (H * f.nose - belt + hoodDrop - cowlStep) * Math.pow((z - cowl) / (L / 2 - cowl), hoodCurve)
+      ? lines.hood
+        ? lines.hood(z)
+        : belt -
+          hoodDrop +
+          cowlStep +
+          (H * f.nose - belt + hoodDrop - cowlStep) *
+            Math.pow((z - cowl) / (L / 2 - cowl), hoodCurve)
       : z < rb
         ? cabRake > 0 && z >= cabBack - 0.06
           ? railAt(cabBack - 0.07) +
@@ -735,11 +776,13 @@ export function roadVehicleModel(s) {
         ),
       );
   const shoulderAt = (z) =>
-    (shoulder +
-      (z < axleRear
-        ? rearShoulder * Math.pow(Math.min(1, (axleRear - z) / (axleRear + L / 2)), 1.5)
-        : 0)) *
-    (haunchFront || haunchRear ? 1 - haunchAt(z) : 1);
+    lines.sections
+      ? 1 - knotsAt(z).at(-1)[1]
+      : (shoulder +
+          (z < axleRear
+            ? rearShoulder * Math.pow(Math.min(1, (axleRear - z) / (axleRear + L / 2)), 1.5)
+            : 0)) *
+        (haunchFront || haunchRear ? 1 - haunchAt(z) : 1);
   const sectionKnots = [
     [0, 1 - tuck],
     [0.1, 1 - tuck * 0.4],
@@ -763,7 +806,14 @@ export function roadVehicleModel(s) {
       z < axleFront - arch && z > axleRear + arch
         ? doorCrease * (1 - Math.pow(2 * doorSpan(z) - 1, 4))
         : 0;
+  // A car module's own sections: its knots at z, each running along the body as one line.
+  const ownKnots = new Map(),
+    ownSection = (z) => {
+      if (!ownKnots.has(z)) ownKnots.set(z, lines.sections(z));
+      return ownKnots.get(z);
+    };
   const knotsAt = (z) => {
+    if (lines.sections) return ownSection(z);
     if (!doorCrease) return sectionKnots;
     const [t0, k0] = sectionKnots[1],
       [t1, k1] = sectionKnots[2],
@@ -777,6 +827,7 @@ export function roadVehicleModel(s) {
   };
   const sectionAt = (z, y) => {
     const t = Math.max(0, Math.min(1, (y - clearance) / (beltAt(z) - clearance)));
+    if (lines.sections) return between(knotsAt(z), t);
     // Above the crease the knot values give the fraction of the shoulder roll still to come.
     const roll = (k) => 1 - shoulderAt(z) + shoulderAt(z) * k;
     const knots = knotsAt(z);
@@ -901,6 +952,9 @@ export function roadVehicleModel(s) {
   // Height of the hood or deck skin above beltAt(z) at fraction u of its half-width.
   const deckLift = (z, u) => {
     const a = Math.min(1, Math.abs(u));
+    const own =
+      z >= cowl - 1e-6 ? lines.hoodSections : z <= rb + 1e-6 ? lines.deckSections : undefined;
+    if (own) return between(own(z), a);
     let i = 1;
     while (i < deckKnots.length - 1 && deckKnots[i][0] < a) i++;
     const [u0, c0, p0] = deckKnots[i - 1],
@@ -979,6 +1033,19 @@ export function roadVehicleModel(s) {
       stations.add(pontoonFoot + (pontoonFront - pontoonFoot) * k);
       stations.add(pontoonRearFoot - (pontoonRearFoot - pontoonRearTop) * k * k);
     }
+  if (lines.stations) {
+    // A module's own stations, and none further apart than its curves bend.
+    stations.add(cowl + 0.0001);
+    if (lines.deck) stations.add(rb - 0.0001);
+    const near = (z) => [...stations].some((other) => Math.abs(other - z) < 0.012);
+    for (const z of lines.stations) if (Math.abs(z) < L / 2 && !near(z)) stations.add(z);
+    const sorted = [...stations].filter((z) => Math.abs(z) <= L / 2).sort((a, b) => a - b);
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i] - sorted[i - 1],
+        count = Math.ceil(gap / 0.24 - 1e-9);
+      for (let k = 1; k < count; k++) stations.add(sorted[i - 1] + (gap * k) / count);
+    }
+  }
   const zs = [...stations].filter((z) => z >= -L / 2 && z <= L / 2).sort((a, b) => a - b);
   // A pickup bed is about 0.55 m deep below its rails, not a well down to the sills.
   const bedFloor = Math.max(clearance + 0.3, belt - 0.56);
@@ -987,7 +1054,7 @@ export function roadVehicleModel(s) {
   // Added tail rows include every knot and lie on the straight section between them, so the
   // strips stay watertight where they meet the side's rows at tailStart, which the end lean does
   // not move.
-  const rows = sectionKnots.map(([t]) => t);
+  const rows = (lines.sections ? knotsAt(0) : sectionKnots).map(([t]) => t);
   // Side rows at z: the knots there (a door crease's row moves with z).
   const sideRows = (z) =>
     pontoon > 0
@@ -996,6 +1063,21 @@ export function roadVehicleModel(s) {
   const noseRows = (z) =>
     [...new Set([...sideRows(z), 0.2, 0.3, 0.4, 0.5, 0.6])].sort((a, b) => a - b);
   const rowsAt = (z) => {
+    const ownRows =
+      z >= noseStart - 1e-6 ? lines.noseRows : z <= tailStart + 1e-6 ? lines.tailRows : undefined;
+    if (lines.sections || ownRows) {
+      // Every row kept, even where two meet, so both stations of a strip have the same count.
+      if (z > tailStart + 1e-6 && z < noseStart - 1e-6) return sideRows(z);
+      const span = Math.max(0.2, beltAt(z) - clearance),
+        rolled = z < 0 && !ownRows ? [1, 0.55, 0.2].map((k) => 1 - (tailLip * k) / span) : [];
+      return [
+        ...sideRows(z),
+        ...rolled,
+        ...(ownRows
+          ? ownRows.map((y) => Math.max(0, Math.min(1, (y - clearance) / span)))
+          : [0.2, 0.32, 0.46, 0.6]),
+      ].sort((a, b) => a - b);
+    }
     if (z >= noseStart - 1e-6) return noseRows(z);
     if (z > tailStart + 1e-6) return sideRows(z);
     const span = Math.max(0.2, beltAt(z) - bottomAt(z)),
@@ -1480,8 +1562,23 @@ export function roadVehicleModel(s) {
         : undefined;
   function deck(a, b, isBed = false) {
     const cuts = [...new Set([a, ...zs.filter((z) => z > a && z < b), b])],
-      fractions = a >= cowl ? deckFractions : rearDeckFractions;
-    for (let j = 1; j < cuts.length; j++)
+      own = isBed ? undefined : a >= cowl ? lines.hoodSections : lines.deckSections,
+      fixed = a >= cowl ? deckFractions : rearDeckFractions,
+      // A module's own panel lines run along the hood, so its columns move with z.
+      fractionsAt = (z) => {
+        if (!own) return fixed;
+        const us = own(z).map(([u]) => u);
+        return [
+          ...us
+            .slice(1)
+            .reverse()
+            .map((u) => -u),
+          ...us,
+        ];
+      };
+    for (let j = 1; j < cuts.length; j++) {
+      const near = fractionsAt(cuts[j - 1]),
+        fractions = fractionsAt(cuts[j]);
       for (let k = 1; k < fractions.length; k++) {
         const point = (z, x) => [
           x * topX(z),
@@ -1489,8 +1586,8 @@ export function roadVehicleModel(s) {
           z,
         ];
         const quad = [
-          point(cuts[j - 1], fractions[k - 1]),
-          point(cuts[j - 1], fractions[k]),
+          point(cuts[j - 1], near[k - 1]),
+          point(cuts[j - 1], near[k]),
           point(cuts[j], fractions[k]),
           point(cuts[j], fractions[k - 1]),
         ];
@@ -1507,6 +1604,7 @@ export function roadVehicleModel(s) {
           [0, 1, 0],
         );
       }
+    }
   }
   deck(cowl, L / 2);
   if (cabRake > 0) {
@@ -1662,6 +1760,12 @@ export function roadVehicleModel(s) {
     .filter((z) => !capRun || z < rf - capRun || z === rf)
     .concat(capRun ? [1, 0.75, 0.5, 0.32, 0.18, 0.07].map((s) => rf - capRun * s) : [])
     .sort((a, b) => a - b);
+  if (lines.roofStations)
+    for (const z of lines.roofStations)
+      if (z > rr && z < rf && !roofSections.some((other) => Math.abs(other - z) < 0.03)) {
+        roofSections.push(z);
+        roofSections.sort((a, b) => a - b);
+      }
   const across = [-1, -0.75, -0.4, 0, 0.4, 0.75, 1];
   const roofPoint = (z, u) => [u * roofWAt(z), roofEdge(z) + roofCrown * (1 - u * u), z];
   // roofBubble (m) sinks a shallow valley roofBubbleWidth (/W, default 0.25) wide down the
@@ -1740,7 +1844,7 @@ export function roadVehicleModel(s) {
     front: {
       zBase: cowl,
       zTop: rf,
-      baseY: belt + cowlStep,
+      baseY: (lines.belt ? beltLine(cowl) : belt) + cowlStep,
       topY: frontGlassY,
       width: sill,
       topWidth: roofW,
@@ -1977,6 +2081,94 @@ export function roadVehicleModel(s) {
   const pillarFinishes = { black, body: paint, roof: f.blackRoof ? black : roofPaint },
     cPillarMaterial = pillarFinishes[f.cPillar] ?? (f.blackPillar ? black : paint),
     dPillarMaterial = pillarFinishes[f.dPillar] ?? (f.blackPillar ? black : paint);
+  // A module's own daylight opening: painted panels round the outline it draws, a black band
+  // inside that, and the panes between its posts, all on the one surface from belt to roof edge.
+  const ownWindows = f.openTop ? undefined : lines.windows;
+  function drawWindows(side, upper) {
+    const edge = upper.map((p) => [Math.abs(p[0]), p[1], p[2]]).sort((a, b) => a[2] - b[2]);
+    const along = (z, k) => {
+      let i = 1;
+      while (i < edge.length - 1 && edge[i][2] < z) i++;
+      const [a, b] = [edge[i - 1], edge[i]],
+        t = Math.max(0, Math.min(1, (z - a[2]) / (b[2] - a[2] || 1)));
+      return a[k] + (b[k] - a[k]) * t;
+    };
+    const top = (z) => along(z, 1),
+      zMin = edge[0][2],
+      zMax = edge.at(-1)[2];
+    const on = ([z, y], lift = 0) => {
+      const low = beltLine(z),
+        t = Math.max(0, Math.min(1, (y - low) / Math.max(0.02, top(z) - low)));
+      return [side * (glassX(z) + (along(z, 0) - glassX(z)) * t + lift), y, z];
+    };
+    const feet = zs.filter((z) => z > zMin + 0.01 && z < zMax - 0.01);
+    const panels = windowPanels(ownWindows, {
+      L,
+      H,
+      foot: beltLine,
+      top,
+      zMin,
+      zMax,
+      border: [...feet, zMax]
+        .map((z) => [z, beltLine(z)])
+        .concat(
+          edge
+            .slice(0, -1)
+            .reverse()
+            .map(([, y, z]) => [z, y]),
+        ),
+    });
+    const fill = (d, outer, holes, material, lift = 0) => {
+      const batches = new Map();
+      for (const tri of fillPolygon(outer, holes)) {
+        const m = typeof material === 'function' ? material(tri) : material;
+        if (!batches.has(m)) batches.set(m, []);
+        batches.get(m).push(tri.map((p) => on(p, lift)));
+      }
+      for (const [m, triangles] of batches)
+        quadMesh(
+          d,
+          triangles.map((t) => [...t, t[2]]),
+          m,
+          [side, 0, 0],
+        );
+    };
+    const zs0 = panels.outline.map(([z]) => z),
+      back = Math.min(...zs0),
+      ys0 = panels.outline.map(([, y]) => y),
+      high = Math.max(...ys0),
+      finishes = { black, body: paint, roof: f.blackRoof ? black : roofPaint };
+    fill(shell, panels.border, [panels.outline], (tri) => {
+      const z = (tri[0][0] + tri[1][0] + tri[2][0]) / 3,
+        y = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      if (z < back + 0.03) return finishes[ownWindows.quarter] ?? dPillarMaterial;
+      if (y > high - 0.06) return finishes[ownWindows.header] ?? finishes.roof;
+      return finishes[f.aPillar ?? (f.blackPillar || f.blackRoof ? 'black' : 'body')];
+    });
+    fill(details, panels.outline, panels.panes, black, 0.001);
+    for (const { finish, poly } of panels.painted)
+      if (poly.length > 2) fill(details, poly, [], finishes[finish] ?? paint, 0.004);
+    for (const pane of panels.panes) fill(windows, pane, [], glass, -0.002);
+    if (panels.trim.length) {
+      const w = ownWindows.trimWidth ?? 0.012,
+        m = { chrome: polished, body: paint }[ownWindows.trim] ?? black;
+      quadMesh(
+        details,
+        panels.trim.flatMap(([p, q]) => {
+          const run = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1,
+            // Outward of a counterclockwise outline.
+            n = [((q[1] - p[1]) / run) * w, (-(q[0] - p[0]) / run) * w],
+            out = (a) => [a[0] + n[0], a[1] + n[1]];
+          return [
+            [on(p, 0.007), on(q, 0.007), on(out(q), 0.007), on(out(p), 0.007)],
+            [on(p, 0), on(q, 0), on(q, 0.007), on(p, 0.007)],
+          ];
+        }),
+        m,
+        [side, 0.2, 0],
+      );
+    }
+  }
   for (const side of [-1, 1]) {
     const aPillar = screenSteps.map((t) => screenPoint(screens.front, t, side));
     const cPillar = screenSteps.map((t) => screenPoint(screens.rear, t, side));
@@ -2100,7 +2292,7 @@ export function roadVehicleModel(s) {
         path(details, [...poly, poly[0]], frameRadius, frameMaterial);
       }
     }
-    if (dropped && !f.openTop && !f.cargoVan) {
+    if (dropped && !f.openTop && !f.cargoVan && !ownWindows) {
       for (let i = 1; i < roofSections.length; i++) {
         const a = roofSections[i - 1],
           b = roofSections[i];
@@ -2143,7 +2335,7 @@ export function roadVehicleModel(s) {
         }
       }
     }
-    if (f.cargoVan) {
+    if (f.cargoVan && !ownWindows) {
       const splitBottom = [side * glassX(bz), beltLine(bz), bz];
       const splitTop = [side * roofWAt(bz), frontGlassY, bz];
       const frontTop = aPillar.at(-1);
@@ -2190,7 +2382,7 @@ export function roadVehicleModel(s) {
       const insetX = side * (glassX(bz) - 0.002);
       for (const y of [belt + 0.18, roofY - 0.2])
         details.rod([insetX, y, rb + 0.18], [insetX, y, bz - 0.18], 0.008, paint);
-    } else if (!f.openTop && blindQuarter) {
+    } else if (!f.openTop && blindQuarter && !ownWindows) {
       // The side glass ends at dloEnd (at the belt) / dloEndTop (at the roof edge) along a
       // straight or D-shaped edge; body colour fills the quarter from there to the rear glass.
       const foot = cPillar[0];
@@ -2227,12 +2419,14 @@ export function roadVehicleModel(s) {
         [side, 0, 0],
       );
       if (f.quarterApplique > 0) quarterAppliqueAt(edge[0], edge.at(-1));
+    } else if (ownWindows) {
+      drawWindows(side, windowOutline);
     } else if (!f.openTop) {
       sideGlass(fullOutline);
     } else details.rod(points[0], points[3], 0.024, black);
     // ventWindow: true divides a quarter vent from the front door glass with a post; 'sail' fills
     // that corner with the black mirror sail most vans and trucks carry instead.
-    if (f.ventWindow && !f.openTop) {
+    if (f.ventWindow && !f.openTop && !ownWindows) {
       const foot = aPillar[0],
         sail = f.ventWindow === 'sail',
         back = foot[2] - (sail ? 0.22 : 0.3),
@@ -2263,7 +2457,7 @@ export function roadVehicleModel(s) {
     path(
       details,
       aPillar,
-      rugged ? 0.045 : 0.04,
+      ownWindows ? 0.022 : rugged ? 0.045 : 0.04,
       { black, roof: roofPaint, body: paint }[
         f.aPillar ?? (f.blackPillar || f.blackRoof ? 'black' : 'body')
       ] ?? paint,
@@ -2272,7 +2466,7 @@ export function roadVehicleModel(s) {
     function raggedQuarter() {
       return rugged ? 0.12 : s.bodyStyle === 'sedan' || s.bodyStyle === 'coupe' ? 0.25 : 0.18;
     }
-    if (!f.openTop && !blindQuarter) {
+    if (!f.openTop && !blindQuarter && !ownWindows) {
       const quarterFoot = [points[3][0], beltLine(rb + quarterWidth), rb + quarterWidth],
         quarterHead = [points[2][0], roofEdge(rr + quarterWidth * 0.45), rr + quarterWidth * 0.45];
       face(shell, [quarterFoot, ...cPillar, quarterHead], dPillarMaterial, [side, 0, 0]);
@@ -2434,28 +2628,46 @@ export function roadVehicleModel(s) {
         [0, 1, 0],
       );
       // Door trim, kept inside the rolled shoulder.
-      const trimX = (z) =>
-        Math.min(widthAt(z) * 0.91 - 0.025, sideX(z, belt - 0.055) - 0.02, glassX(z) - 0.005);
+      const trimTop = (z) => beltLine(z) - 0.03,
+        trimX = (z) =>
+          Math.min(
+            widthAt(z) * 0.91 - 0.025,
+            sideX(z, trimTop(z)) - 0.02,
+            sideX(z, clearance + 0.035) - 0.01,
+            glassX(z) - 0.005,
+          );
       face(
         cabin,
         [
           [side * trimX(a), clearance + 0.035, a],
           [side * trimX(b), clearance + 0.035, b],
-          [side * trimX(b), belt - 0.055, b],
-          [side * trimX(a), belt - 0.055, a],
+          [side * trimX(b), trimTop(b), b],
+          [side * trimX(a), trimTop(a), a],
         ],
         black,
         [-side, 0, 0],
+      );
+      // The trim turns in to the glass at the top, so no painted ledge shows from the seats.
+      face(
+        cabin,
+        [
+          [side * trimX(a), trimTop(a), a],
+          [side * trimX(b), trimTop(b), b],
+          [side * (glassX(b) - 0.001), beltLine(b) + 0.006, b],
+          [side * (glassX(a) - 0.001), beltLine(a) + 0.006, a],
+        ],
+        black,
+        [-side, 1, 0],
       );
     }
     if (!f.openTop)
       path(
         details,
-        roofSections.map((z) => [side * roofWAt(z), roofEdge(z) - 0.015, z]),
-        0.025,
+        roofSections.map((z) => [side * roofWAt(z), roofEdge(z) - (ownWindows ? 0.006 : 0.015), z]),
+        ownWindows ? 0.013 : 0.025,
         f.blackRoof ? black : roofPaint,
       );
-    if (!f.openTop)
+    if (!f.openTop && !ownWindows)
       details.rod(
         [side * glassX(bz), beltLine(bz), bz],
         [side * roofWAt(bz), f.cargoVan ? frontGlassY : roofEdge(bz) - dropAt(bz), bz],
@@ -2466,6 +2678,7 @@ export function roadVehicleModel(s) {
       );
     if (
       !f.openTop &&
+      !ownWindows &&
       !pickup &&
       !['sedan', 'coupe', 'fastback'].includes(s.bodyStyle) &&
       !(blindQuarter && rr + 0.08 < blindQuarter.top)
@@ -2488,6 +2701,7 @@ export function roadVehicleModel(s) {
     const twoDoor = f.twoDoor || (f.asymmetricDoors && side > 0);
     if (
       !f.openTop &&
+      !ownWindows &&
       !f.cargoVan &&
       !twoDoor &&
       rearShut - rr > 0.3 &&
@@ -2632,17 +2846,25 @@ export function roadVehicleModel(s) {
       if (!f.flushHandles && f.handleFinish !== 'chrome')
         details.box([0.008, 0.012, 0.08], [x + side * 0.017, y, z], chrome);
     }
-    // Door mirror: a rounded housing, wider than it is deep, on a short arm from the sail at
-    // the door's front upper corner, behind the A-pillar foot; glass to the rear, a repeater
-    // on the leading face. mirrorScale sizes it (pickups 1.3 by default; vans about 1.5; 0
-    // leaves it off where a cab draws its own); above 1.2 trucks get a taller rounded head and
-    // vans a tall black box with rectangular glass. mirrorFinish ('body', 'black', 'chrome',
-    // 'roof') caps the housing in gloss black, bright chrome or the contrast-roof colour instead
-    // of paint; mirrorShape 'square' draws the boxy head of an off-roader or work truck.
+    // Door mirror on a short arm from the door's front upper corner, glass to the rear and a
+    // repeater on its leading face. mirrorShape picks the head (road/coachwork.mjs): 'pod' a
+    // current car's, 'blade' a sports car's, 'round', 'square' an off-roader's box, 'tall' a
+    // truck's or van's; unset, the body style does. mirrorScale sizes it (pickups 1.3 by default;
+    // vans about 1.5; 0 leaves it off where a cab draws its own). mirrorFinish ('body', 'black',
+    // 'chrome', 'roof') caps it in gloss black, bright chrome or the contrast-roof colour instead
+    // of paint. mirrorFoot 'door' stands the arm on the door skin below the glass (most cars since
+    // about 2015), 'sail' (default) at the window's front corner.
     const mk = f.mirrorScale ?? (pickup ? 1.3 : 1),
       vanHead = mk > 1.2 && (style === 'van' || style === 'cargo-van'),
-      squareMirror = vanHead || f.mirrorShape === 'square',
-      mt = vanHead ? 1.4 : mk > 1.2 && boxy ? 1.2 : 1,
+      mirrorStyle =
+        f.mirrorShape ??
+        (vanHead || (mk > 1.2 && boxy)
+          ? 'tall'
+          : rugged
+            ? 'square'
+            : ['coupe', 'roadster'].includes(style)
+              ? 'blade'
+              : 'pod'),
       mirrorCap =
         f.mirrorFinish === undefined
           ? vanHead
@@ -2651,33 +2873,56 @@ export function roadVehicleModel(s) {
           : ({ body: paint, black, chrome: polished, roof: f.blackRoof ? black : roofPaint }[
               f.mirrorFinish
             ] ?? paint);
-    if (mk > 0) {
-      const mz = cowl - (f.windshieldWrap ?? (boxy ? 0.02 : 0.07)) - 0.2,
-        my = belt + 0.09 + 0.055 * (mk * mt - 1) * 0.8,
-        mx = side * (sideX(mz, belt - 0.02) + 0.08 * mk);
-      details.rod(
-        [side * (sideX(mz, belt - 0.02) - 0.01), belt + 0.01, mz + 0.04],
-        [mx - side * 0.045 * mk, my - 0.012 * mk * mt, mz],
-        0.016 * Math.sqrt(mk),
-        black,
-      );
-      const housing = details.add(
-        squareMirror
-          ? new T.BoxGeometry(2, 2, 1).translate(0, 0, 0.5)
-          : new T.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2),
-        mirrorCap,
-        [mx, my, mz],
-      );
-      housing.scale.set(0.08 * mk, 0.055 * mk * mt, (vanHead || !squareMirror ? 0.065 : 0.05) * mk);
-      const mirrorGlass = details.add(
-        (squareMirror ? new T.PlaneGeometry(2, 2) : new T.CircleGeometry(1, 14)).rotateY(Math.PI),
-        chrome,
-        [mx, my, mz - 0.002],
-      );
-      mirrorGlass.scale.set(0.073 * mk, 0.048 * mk * mt, 1);
+    if (mk > 0 && !omit.has('mirrors')) {
+      const [mw, mh, md] = {
+          pod: [0.098, 0.062, 0.095],
+          blade: [0.095, 0.054, 0.1],
+          round: [0.078, 0.066, 0.085],
+          square: [0.086, 0.074, 0.07],
+          tall: vanHead ? [0.078, 0.092, 0.07] : [0.084, 0.078, 0.075],
+        }[mirrorStyle].map((v) => v * mk),
+        mz = cowl - (f.windshieldWrap ?? (boxy ? 0.02 : 0.07)) - 0.2,
+        shelf = beltLine(mz),
+        my = shelf + mh + 0.03,
+        mx = side * (sideX(mz, shelf - 0.02) + mw * 0.98 + 0.012),
+        onDoor = f.mirrorFoot === 'door';
+      // The arm: a flat blade from the door skin or the sail into the housing's inner foot.
+      const footY = onDoor ? shelf - 0.045 : shelf + 0.012,
+        footX = side * (onDoor ? sideX(mz, footY) - 0.004 : glassX(mz) + 0.002),
+        armX = mx - side * mw * 0.5,
+        arm = [
+          [footX, footY - 0.004, mz - 0.03],
+          [footX, footY + 0.004, mz + 0.065],
+          [armX, my - mh * 0.72, mz + md * 0.66],
+          [armX, my - mh * 0.72, mz + 0.004],
+        ],
+        thick = 0.02 * Math.sqrt(mk),
+        under = arm.map(([x, y, z]) => [x, y - thick, z]);
+      face(details, arm, black, [0, 1, 0]);
+      face(details, under, black, [0, -1, 0]);
+      for (const [i, j, n] of [
+        [1, 2, [0, 0, 1]],
+        [3, 0, [0, 0, -1]],
+      ])
+        face(details, [arm[i], arm[j], under[j], under[i]], black, n);
+      if (!onDoor)
+        face(
+          details,
+          [
+            [footX + side * 0.004, footY - 0.01, mz - 0.05],
+            [footX + side * 0.004, footY - 0.01, mz + 0.115],
+            [side * (glassX(mz) - 0.004), footY + 0.09, mz + 0.02],
+          ],
+          black,
+          [side, 0, 0],
+        );
+      const head = mirrorHead(mirrorStyle, side, [mw, mh, md]);
+      details.add(head.housing, mirrorCap, [mx, my, mz]);
+      details.add(head.rim, black, [mx, my, mz]);
+      details.add(head.glass, chrome, [mx, my, mz]);
       details.box(
-        [0.05 * mk, 0.011, 0.012],
-        [mx + side * 0.03 * mk, my - 0.03 * mk * mt, mz + 0.045 * mk],
+        [mw * 0.62, 0.01, 0.012],
+        [mx + side * mw * 0.36, my - mh * 0.1, mz + md * 0.86],
         light,
       );
     }
@@ -4678,7 +4923,10 @@ export function roadVehicleModel(s) {
       edge = topX(z);
     if (ax <= edge) return deckBase(z) + deckLift(z, ax / edge);
     if (ax >= widthAt(z) * 0.999) return undefined;
-    let lo = clearance + (beltAt(z) - clearance) * crease,
+    let lo =
+        clearance +
+        (beltAt(z) - clearance) *
+          (lines.sections ? knotsAt(z).reduce((a, b) => (b[1] >= a[1] ? b : a))[0] : crease),
       hi = beltAt(z);
     for (let i = 0; i < 24; i++) {
       const y = (lo + hi) / 2;
@@ -4690,7 +4938,9 @@ export function roadVehicleModel(s) {
   for (const side of [-1, 1]) {
     const x = side * lampX;
     const sweep = f.lampSweep ?? 0;
-    if (f.lampMount === 'fender') {
+    if (omit.has('lamps')) {
+      // The car's module draws its own.
+    } else if (f.lampMount === 'fender') {
       // lampMount 'fender': the headlamp stands in the front of a raised wing, above the hood's
       // leading edge (911, Ford GT): a lens lampWidth across and lampHeight up its face, the
       // face raked back lampRake (deg from upright) and turned with the nose's plan corner, its
@@ -7566,6 +7816,77 @@ export function roadVehicleModel(s) {
       [-side, 0, 0],
     );
   }
+  car?.dress?.({
+    T,
+    s,
+    f,
+    L,
+    W,
+    H,
+    R,
+    lines,
+    root,
+    kits: { shell, details, windows, cabin, front, rear },
+    materials: {
+      paint,
+      roofPaint,
+      black,
+      rubber,
+      chrome,
+      polished,
+      light,
+      reversing,
+      red,
+      amber,
+      glass,
+      greyTrim,
+      darkAlloy,
+    },
+    mat,
+    lacquer,
+    face,
+    path,
+    quadMesh,
+    skinPatch,
+    skinAt,
+    arcAt,
+    onSkin,
+    fasciaFace,
+    fasciaLine,
+    infill,
+    skin,
+    sideX,
+    topX,
+    widthAt,
+    endWidth,
+    endOffset,
+    beltAt,
+    beltLine,
+    deckBase,
+    deckLift,
+    roofPoint,
+    roofEdge,
+    roofWAt,
+    glassX,
+    screenPoint,
+    screens,
+    cowl,
+    rf,
+    rr,
+    rb,
+    bz,
+    rearShut,
+    coupeShut,
+    axleFront,
+    axleRear,
+    arch,
+    archRise,
+    clearance,
+    belt,
+    lampX,
+    lampY,
+    zf,
+  });
   // Each wheel well has an inner wall; an open rear arch otherwise exposes the far-side sky.
   for (const axle of [axleFront, axleRear])
     for (const side of [-1, 1]) {
@@ -7650,6 +7971,7 @@ export function roadVehicleModel(s) {
         lean: f.noseSlope ?? (boxy ? 0.06 : sedanLike ? 0.2 : style === 'van' ? 0.13 : 0.15),
         chin: f.chin ?? (boxy ? 0.05 : 0.1),
         rake: f.noseRake ?? 0,
+        profile: lines.nose,
       },
       {
         sign: -1,
@@ -7659,6 +7981,7 @@ export function roadVehicleModel(s) {
         lean: f.tailSlope ?? (boxy ? 0.02 : sedanLike ? 0.12 : 0.07),
         chin: f.tailTuck ?? (boxy ? 0.06 : sedanLike ? 0.1 : 0.08),
         lip: tailLip,
+        profile: lines.tail,
       },
     ],
   });
@@ -7695,6 +8018,7 @@ function leanEnds(root, { L, clearance, ends, plates = [] }) {
     // grows evenly from nothing at the top edge to the rake at the sill, under the lean and chin.
     (end.rake ? end.rake * Math.max(0, Math.min(1, (end.top - y) / (end.top - clearance))) : 0);
   const lean = (end, y) => {
+    if (end.profile) return end.profile(y);
     // A rolled lip (quarter circle of radius end.lip) turns the top of the fascia into the deck.
     const lip = end.lip ?? 0,
       roll = Math.min(y, end.top) - (end.top - lip);

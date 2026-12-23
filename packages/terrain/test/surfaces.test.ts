@@ -617,6 +617,68 @@ describe('surface styles', () => {
     expect(near(raised)).toEqual([]);
   });
 
+  it('paves the crossing of two lifted roads once, with no shoulder or curb across it', () => {
+    /** Upward faces of the roads and their edges over a point: how high each is. */
+    const over = (object: THREE.Object3D, x: number, z: number): number[] => {
+      const ray = new THREE.Raycaster(new THREE.Vector3(x, 500, z), new THREE.Vector3(0, -1, 0));
+      object.updateMatrixWorld(true);
+      return ray
+        .intersectObject(object, true)
+        .filter((hit) => (hit.face?.normal.y ?? 0) > 0.9)
+        .map((hit) => hit.point.y);
+    };
+    const lifted = (heights: readonly [number, number]): THREE.Object3D => {
+      const tile = fixture();
+      tile.transportation = [0, 1].map((i) => {
+        const ends: [TerrainSemanticPoint, TerrainSemanticPoint] =
+          i === 0
+            ? [
+                [0.1, 0.3],
+                [0.6, 0.3],
+              ]
+            : [
+                [0.3, 0.1],
+                [0.3, 0.6],
+              ];
+        return {
+          class: i === 0 ? 'major_road' : 'minor_road',
+          subclass: i === 0 ? 'primary' : 'residential',
+          width: 10,
+          lines: [ends],
+          bridgeApproachProfile: ends.map((point) => ({
+            point,
+            elevation: heights[i] as number,
+            flatness: 1,
+          })),
+        };
+      });
+      return createTerrainSurfaceObject(tile, context());
+    };
+    const spots = [
+      [57.31, 56.83],
+      [58.12, 63.44],
+      [63.23, 57.71],
+      [61.74, 62.62],
+    ] as const;
+    // On one level: one surface, whichever quarter of the crossing is looked at.
+    const level = lifted([40, 40.02]);
+    for (const [x, z] of spots)
+      expect(
+        over(level, x, z).filter((y) => y > 39),
+        `${x}, ${z}`,
+      ).toHaveLength(1);
+    // The side street runs on a little way under the avenue's edge, so no crack opens there.
+    expect(over(level, 61.74, 55.17).filter((y) => y > 39)).toHaveLength(2);
+    // A road passing over another is not cut out of it.
+    const stacked = lifted([40, 46]);
+    for (const [x, z] of spots) {
+      const heights = over(stacked, x, z);
+      expect(heights.some((y) => Math.abs(y - 46) < 0.2)).toBe(true);
+      expect(heights.some((y) => Math.abs(y - 40) < 0.2)).toBe(true);
+    }
+    for (const object of [level, stacked]) disposeTerrainSurfaceObject(object);
+  });
+
   it('stands no lamp up through a deck passing low over its street', () => {
     // An overpass crossing the fixture's lit primary (along z = 60) at x = 140.
     const { heightfield, origin } = context();

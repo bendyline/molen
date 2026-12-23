@@ -7,11 +7,16 @@ import type { NightWindowLighting } from './night-windows';
 import type { OperatingStructureClock } from './structure-animation';
 
 /**
- * Let lying snow settle on a landmark's own opaque surfaces (see `enableSnowCover`): its roofs,
- * decks and ledges whiten above the weather's snow line as generated buildings' do. Glass and
- * glowing parts stay clear; shared surfaces borrowed from a material set come already marked.
+ * What a landmark's own opaque surfaces share with generated buildings: the host's finish (fine
+ * grain close by), and lying snow (see `enableSnowCover`), under which roofs, decks and ledges
+ * whiten above the weather's snow line. Glass and glowing parts stay clear; surfaces `borrowed`
+ * from a material set come already finished.
  */
-function settleSnow(scene: THREE.Object3D): void {
+function finishSurfaces(
+  scene: THREE.Object3D,
+  borrowed: ReadonlySet<THREE.Material> | undefined,
+  finish: ((material: THREE.MeshStandardMaterial) => void) | undefined,
+): void {
   scene.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -19,6 +24,7 @@ function settleSnow(scene: THREE.Object3D): void {
       const standard = material as THREE.MeshPhysicalMaterial;
       if (
         !standard.isMeshStandardMaterial ||
+        borrowed?.has(standard) ||
         standard.transparent ||
         (standard.transmission ?? 0) > 0 ||
         standard.userData.molenNightLight !== undefined ||
@@ -26,6 +32,7 @@ function settleSnow(scene: THREE.Object3D): void {
         snowCoverAmount(standard) > 0
       )
         continue;
+      finish?.(standard);
       enableSnowCover(standard);
     }
   });
@@ -44,6 +51,9 @@ export interface StructureModelLibraryOptions {
   /** Borrow a shared material owned by the caller. Undefined preserves the GLB's fallback.
    * The returned material must outlive acquired models and may upgrade progressively. */
   resolveSurface?: (surface: GlbSharedSurface) => THREE.Material | undefined;
+  /** Called once for each opaque lit material a model owns, before it is first drawn: the place
+   * to add shader detail (`LayeredMaterialSet.grainModel`). Not for borrowed surfaces. */
+  finishSurface?: (material: THREE.MeshStandardMaterial) => void;
   /** The loader transfers its decoded ImageBitmaps too (default false). A predicate can opt in
    * individual freshly parsed scenes after inspecting their image sources. Return false for URI
    * images shared with a host cache; never infer ownership from a cache-enabled snapshot.
@@ -324,7 +334,7 @@ export class StructureModelLibrary {
                 );
               }
               this.bindSurfaces(scene);
-              settleSnow(scene);
+              finishSurfaces(scene, this.borrowed.get(scene), this.options.finishSurface);
               markModelWater(scene);
             } catch (error) {
               this.disposeOwnedScene(scene);

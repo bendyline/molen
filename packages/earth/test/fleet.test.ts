@@ -6,7 +6,8 @@ import type { RegionAtlasDoc } from '@bendyline/molen-worldgen-earth/kernel';
 import { describe, expect, it } from 'vitest';
 import { ambientContentFromTypes } from '../src/client/ambient';
 import { earthParkedVehicles } from '../src/client/content';
-import { createEarthFleet } from '../src/client/fleet';
+import { createEarthFleet, createEarthHarborFleet } from '../src/client/fleet';
+import { earthHarborKinds } from '../src/client/harbors';
 
 const json = async (path: string) =>
   JSON.parse(await readFile(new URL(`../../../content/${path}`, import.meta.url), 'utf8'));
@@ -25,6 +26,56 @@ const fleet = createEarthFleet(
   earthParkedVehicles(types, true),
   1,
 );
+
+describe('Earth harbor fleets', () => {
+  const launch = 'molen.entities.watercraft.canal_launch';
+  const own = { id: 'host.gondola', length: 11, width: 1.4 };
+  const at = (lon: number, lat: number) => wgs84ToWorld(1, lon, lat);
+  it('keeps the Dutch canal launch to the Low Countries', async () => {
+    const water = (await json('entities/fleets/harbor.json')) as FleetCatalog;
+    const boatTypes = createTypeLibrary([await json('entities/types/watercraft.types.json')]);
+    const boats = ambientContentFromTypes(boatTypes, async () => undefined).types.boat ?? [];
+    for (const profile of water.profiles)
+      for (const id of Object.keys(profile.weights)) expect(boatTypes.has(id), id).toBe(true);
+    for (const id of Object.keys(water.regions))
+      expect(
+        atlas.regions.some((r) => r.id === id),
+        id,
+      ).toBe(true);
+    const harbor = createEarthHarborFleet({ catalogs: [water], atlas }, [...boats, own], 1);
+    const kinds = (lon: number, lat: number) => earthHarborKinds(harbor.boatsAt(...at(lon, lat)));
+    const elsewhere = [
+      ['Seattle', -122.28, 47.617],
+      ['Sydney', 151.21, -33.86],
+      ['Venice', 12.33, 45.44],
+      ['Hamburg', 9.97, 53.54],
+      ['mid-ocean', -140, 0],
+    ] as const;
+    for (const [name, lon, lat] of elsewhere) {
+      const { moored, cruising } = kinds(lon, lat);
+      const ids = moored.map((k) => k.id);
+      expect(ids, name).not.toContain(launch);
+      expect(
+        cruising.map((k) => k.id),
+        name,
+      ).not.toContain(launch);
+      // The rest of the mixture stands, and a boat no catalog names is everywhere.
+      expect(ids, name).toContain('molen.entities.watercraft.speedboat');
+      expect(ids, name).toContain('molen.entities.watercraft.sailboat');
+      expect(ids, name).toContain(own.id);
+    }
+    for (const [lon, lat] of [
+      [4.89, 52.37],
+      [5.12, 52.09],
+      [4.49, 52.16],
+    ] as const) {
+      const { moored } = kinds(lon, lat);
+      const weight = (id: string) => moored.find((k) => k.id === id)?.weights.marina ?? 0;
+      expect(weight(launch)).toBeGreaterThan(weight('molen.entities.watercraft.speedboat') * 2);
+    }
+    expect(harbor.boatsAt(...at(4.89, 52.37))).toBe(harbor.boatsAt(...at(5.12, 52.09)));
+  });
+});
 
 describe('Earth regional fleets', () => {
   it.each([

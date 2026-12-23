@@ -85,6 +85,8 @@ describe('packed records', () => {
           elevation: number(),
           flatness: random(),
           ...(random() < 0.5 ? { ground: random(), anchor: 1 } : {}),
+          ...(random() < 0.05 ? { bankX: number(), bankZ: number() } : {}),
+          ...(random() < 0.05 ? { anchorX: number(), anchorZ: number() } : {}),
           ...(random() < 0.05 ? { extra: 1 } : {}),
         })),
     };

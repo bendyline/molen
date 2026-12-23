@@ -2,8 +2,10 @@ import {
   type AssetProvider,
   applyEnvironment,
   createIndexedDbMaterialStore,
+  createMaterialLayers,
   createNightGlowMaterialAsync,
   createViewer,
+  type MaterialLayers,
   type MolenClient,
   type NightUniforms,
   observePageActivity,
@@ -34,6 +36,7 @@ import {
   createEarthAdmissionGovernor,
   createEarthFleet,
   createEarthFog,
+  createEarthHarborFleet,
   createEarthPlates,
   createEarthRecorder,
   createEarthRoadAlignments,
@@ -591,6 +594,8 @@ async function loadWorldgen(options: {
     parent?: THREE.Object3D,
   ) => Promise<void>;
   prepareMaterialChange?: (current: THREE.Material, next: THREE.Material) => Promise<void>;
+  /** Arrays that building surfaces share, where the renderer reads them. */
+  materialLayers: MaterialLayers | undefined;
   content: ExplorerWorldgenContent;
   /** Every pack's assets: entity models, style-pack props and material documents. */
   assets: AssetProvider;
@@ -654,6 +659,7 @@ async function loadWorldgen(options: {
     ...(options.prepareMaterialChange
       ? { prepareMaterialChange: options.prepareMaterialChange }
       : {}),
+    materialLayers: options.materialLayers,
     // Shared texture work starts after the first camera frame; buildings gain textures as it finishes.
     // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
     workers: options.worker
@@ -985,6 +991,8 @@ async function main(): Promise<void> {
     maxPixelError: objectPixelError,
     // Not relaxed with height, unlike the above: see the frame loop.
     horizonPixelError: objectPixelError,
+    // `?farPlants=apart` draws each species of distant plants by itself, to compare.
+    mergeDistant: params.get('farPlants') !== 'apart',
   };
   /** The camera's position in the scene, for the window lights built nearest it first. */
   const detailCamera = new THREE.Vector3();
@@ -1242,6 +1250,14 @@ async function main(): Promise<void> {
                 viewer.renderer.prepareMaterialChange(current, next),
             }
           : {}),
+        // `?materialLayers=0` gives each building surface a material of its own, as on WebGPU;
+        // `?materialSize=` sets the pixels along each side of a shared layer.
+        materialLayers:
+          params.get('materialLayers') === '0'
+            ? undefined
+            : createMaterialLayers(viewer.renderer, {
+                size: Number(params.get('materialSize') ?? 512),
+              }),
         // Without the landmarks an override clears, and with the models it places.
         content: explorerOverrides.worldgenContent({
           ...content.worldgen,
@@ -2485,10 +2501,16 @@ async function main(): Promise<void> {
         return undefined;
       }
     });
+    const harborBoats = boats.types.boat ?? [];
+    // Which of them moor and sail where: the Dutch canal launches keep to the Low Countries.
+    const harborFleet = content.harborFleet
+      ? createEarthHarborFleet(content.harborFleet, harborBoats, metersPerUnit)
+      : undefined;
     harbors = new EarthHarbors({
       ...(wakes ? { wakes } : {}),
       parent: stream.object,
-      boats: boats.types.boat ?? [],
+      boats: harborBoats,
+      ...(harborFleet ? { boatsAt: harborFleet.boatsAt } : {}),
       // Hull paints: the body colors of each boat's livery variants.
       paints: (type) => {
         const livery = content.types.components(type).livery as
@@ -3075,6 +3097,7 @@ async function main(): Promise<void> {
         canvas,
         terrain: pyramidEarth?.stream.pressure(),
         worldgenCacheBytes: worldgen?.stats().cache?.bytes,
+        materialLayerBytes: worldgen?.materialLayerBytes(),
         buildings: lodPolicy.buildings,
       }),
       stats: pyramidEarth?.stream.stats(),
@@ -3359,6 +3382,7 @@ async function main(): Promise<void> {
     }
     if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
     if ((frameInput.recover ?? 0) > 0) vehicles.recover();
+    if ((frameInput.uncouple ?? 0) > 0) explorerTrains.uncouple();
     // The driven car or the flown aircraft casts from a sun map of its own where there is one
     // (WebGL). Without it, from the seat it leaves a map too coarse for its cabin: last frame's.
     const ownShadow = viewer.renderer.setShadowSubject(
@@ -4114,7 +4138,7 @@ async function main(): Promise<void> {
             : flight.message ||
               (vehicles.mountedId
                 ? ((vehicles.waiting ? undefined : explorerTrains.status()) ??
-                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} ·${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
+                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
                 : vehicles.message ||
                   (nearDoor
                     ? doorPrompt(nearDoor)

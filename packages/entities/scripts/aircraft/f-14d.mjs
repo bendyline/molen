@@ -371,6 +371,93 @@ const centerBody = [
   [-6.2, 0.56, 2.1, 1.72],
   [-6.56, 0.31, 1.96, 1.72],
 ];
+/** Height of a nacelle ring's upper skin at a half-breadth, clamped to the crown's ends. */
+const crownY = (ring, x) => {
+  // The section's crown, inboard to outboard: its last three points, then its first six.
+  const top = [15, 16, 17, 0, 1, 2, 3, 4, 5].map((k) => [Math.abs(ring[k][0]), ring[k][1]]);
+  if (x <= top[0][0]) return top[0][1];
+  for (let i = 1; i < top.length; i++)
+    if (x <= top[i][0]) {
+      const [x0, y0] = top[i - 1],
+        [x1, y1] = top[i];
+      return x1 - x0 < 1e-9 ? y1 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    }
+  return top.at(-1)[1];
+};
+/** Half-breadth of the fuselage's upper body at a height, between stations. */
+const fuselageX = (z, y) => {
+  const i = Math.max(
+      1,
+      stations.findIndex((s) => s.z <= z),
+    ),
+    at = (s) => {
+      for (let k = 1; k <= QUARTER; k++) {
+        const [x0, y0] = ringPoint(s, k - 1),
+          [x1, y1] = ringPoint(s, k);
+        if (y >= y1)
+          return y0 - y1 < 1e-9 ? x1 : x1 + (x0 - x1) * Math.min(1, (y - y1) / (y0 - y1));
+      }
+      return s.w;
+    },
+    [a, b] = [stations[i - 1], stations[i]];
+  return at(b) + ((at(a) - at(b)) * (z - b.z)) / (a.z - b.z);
+};
+// The glove and, aft of its hinge seam at z 0.82, the overwing fairing: one skin over the nacelle,
+// the deck and the wing's root (SAC plan view; VF-84 and VF-124 photographs). Columns: z, inner
+// edge, its height, crown half-breadth, its height, outer edge, its height. A null inner edge runs
+// into the fuselage side. The skin clears the nacelle crown by 1 to 4 cm and the wing at every
+// sweep; the fairing then comes down onto the nacelle at z -1.86.
+const GLOVE_SEAM = 0.82,
+  FAIRING_END = -1.86,
+  gloveSkin = [
+    [5.6, 0.95, 2.52, 1.6, 2.622, 1.774, 2.6],
+    [5.5, null, 2.565, 1.62, 2.628, 1.787, 2.605],
+    [5, null, 2.605, 1.68, 2.65, 1.85, 2.618],
+    [4.8, null, 2.632, 1.7, 2.656, 1.924, 2.618],
+    [4.4, null, 2.634, 1.72, 2.668, 2.071, 2.616],
+    [3.9, null, 2.636, 1.74, 2.68, 2.256, 2.613],
+    [3.4, null, 2.638, 1.78, 2.69, 2.44, 2.61],
+    [2.9, null, 2.638, 1.85, 2.69, 2.646, 2.598],
+    [2.1, null, 2.638, 1.95, 2.685, 2.976, 2.571],
+    [1.8, null, 2.638, 2, 2.68, 3.1, 2.56],
+    [1.4, null, 2.636, 2.05, 2.67, 3.19, 2.552],
+    [GLOVE_SEAM, null, 2.63, 2.05, 2.652, 3.19, 2.545],
+    [0.4, null, 2.57, 1.95, 2.61, 2.908, 2.53],
+    // Behind the spine the inner edge crosses the deck, sunk into it, then runs aft just inside the
+    // deck's side (half-breadth 1 m) while the skin comes down onto the nacelle.
+    [-0.15, 0.16, 2.416, 1.75, 2.555, 2.54, 2.5],
+    [-0.4, 0.43, 2.412, 1.68, 2.532, 2.37, 2.48],
+    [-0.64, 0.554, 2.405, 1.6, 2.51, 2.21, 2.46],
+    [-1.25, 0.857, 2.4, 1.5, 2.45, 2.18, 2.38],
+    [-1.54, 0.985, 2.385, 1.5, 2.4, 2.14, 2.325],
+  ];
+/** Plan position to skin height: rows of [x, y, z], fuselage to outer edge, nose to tail. */
+const gloveRows = (side) => {
+  const lip = nacelleRing(99, side),
+    tail = nacelleRing(FAIRING_END, side),
+    across = (z, xi, xc, xo, height) =>
+      [0, 1 / 3, 2 / 3, 1, 1.3, 1.55, 1.78, 2].map((s) => {
+        const x = s <= 1 ? xi + (xc - xi) * s : xc + (xo - xc) * (s - 1);
+        return [x, height(x), z];
+      });
+  return [
+    // The intake's upper lip is the glove's front edge, so the skin starts sunk into its rim.
+    across(0, 0.98, 1.6, 1.715, (x) => crownY(lip, x) - 0.002).map(([x, y]) => [
+      x,
+      y,
+      lipZ(y) - 0.02,
+    ]),
+    ...gloveSkin.map(([z, inner, yi, xc, yc, xo, yo]) => {
+      const xi = inner ?? fuselageX(z, yi) - 0.03;
+      return across(z, xi, xc, xo, (x) =>
+        x < xc
+          ? yc - (yc - yi) * ((xc - x) / (xc - xi)) ** 2
+          : yc - (yc - yo) * ((x - xc) / (xo - xc)) ** 2,
+      );
+    }),
+    across(FAIRING_END, 0.985, 1.5, 2.1, (x) => crownY(tail, x) - 0.006),
+  ];
+};
 export function buildF14D(s) {
   const root = new T.Group();
   root.name = s.slug;
@@ -579,19 +666,49 @@ export function buildF14D(s) {
       );
     }
     nd.finish();
-    // Fixed upper glove: leading edge traced from the intake to the sweep pivot, trailing edge
-    // straight across at z 0.82. D-model glove vanes are omitted.
-    wing(
+    // Fixed glove and overwing fairing in the body's own paint: one skin from the intake lip to the
+    // nacelle behind the wing. The glove used to be a closed airfoil slab lying on the deck, with a
+    // step along the fuselage and across its trailing edge, in a second gray that no livery
+    // painted (owner report 12-22). D-model glove vanes are omitted.
+    const glove = gloveRows(side),
+      OUT = glove[0].length - 1,
+      // Where the underside meets the nacelle (ahead of the lip) or the lip's leading edge. The
+      // real glove is closed: its lower skin sweeps from the sharp leading edge down into the
+      // nacelle side, then onto the lip. Without it the glove overhung an open pocket that showed
+      // the sky through it from low ahead (owner report 11-26).
+      gloveFoot = (z) => {
+        if (z <= 3.2) {
+          const f = (3.2 - z) / (3.2 - 1.4);
+          return [2.05 + (3.19 - 2.05) * f, 2.3 + (2.34 - 2.3) * f, z];
+        }
+        const f = (z - 3.2) / (6.03 - 3.2),
+          y = 2.24 + 0.3 * f;
+        return [lookup(column(nacelle, 2), z) + 0.02, y, z];
+      },
+      // Aft of the lip's corner the wing's slot is open; the skin's edge just returns under itself.
+      slot = glove.findIndex((row) => row[0][2] < 1.4);
+    ruledSkin(
       d,
-      [
-        [side * 0.74, 2.64, 6.03, 0.82, 0.09],
-        [side * 1.72, 2.64, 6.03, 0.82, 0.1],
-        [side * 1.85, 2.64, 5, 0.82, 0.1],
-        [side * 2.44, 2.62, 3.4, 0.82, 0.085],
-        [side * 3.1, 2.56, 1.8, 0.82, 0.05],
-        [side * 3.19, 2.55, 1.4, 0.85, 0.03],
-      ],
-      upper,
+      glove.map((row, i) => {
+        const [x, y, z] = row[OUT],
+          thick = i < slot ? 0.012 : 0.022,
+          [fx, fy] = row[OUT - 2],
+          foot = i < slot ? gloveFoot(z) : [fx, fy - 0.03, z];
+        return [...row, [x, y - thick, z], foot].map(([px, py, pz]) => [side * px, py, pz]);
+      }),
+      (i, j) => (j === OUT + 2 || (j === OUT + 1 && i === slot - 1) ? null : paint),
+    );
+    // Hinge seam between the glove and the fairing.
+    outline(
+      d,
+      glove[glove.findIndex((row) => row[0][2] === GLOVE_SEAM)].map(([x, y, z]) => [
+        side * x,
+        y + 0.001,
+        z,
+      ]),
+      0.004,
+      dark,
+      false,
     );
     // Lower glove lip: the wing slides between the two.
     wing(
@@ -602,46 +719,6 @@ export function buildF14D(s) {
       ],
       paint,
     );
-    // Glove underside: the real glove is closed, its lower skin sweeping from the sharp leading
-    // edge down into the nacelle side ahead of the lip, then onto the lip's own leading edge.
-    // Without it the upper glove overhung an open pocket that showed the sky through it from
-    // low ahead (owner report 11-26).
-    const gloveLe = [
-        [1.72, 2.64, 6.03],
-        [1.85, 2.64, 5],
-        [2.44, 2.62, 3.4],
-        [3.1, 2.56, 1.8],
-        [3.19, 2.55, 1.4],
-      ],
-      along = (z) => {
-        let k = 0;
-        while (k < gloveLe.length - 2 && z < gloveLe[k + 1][2]) k++;
-        const a = gloveLe[k],
-          b = gloveLe[k + 1],
-          f = (a[2] - z) / (a[2] - b[2]);
-        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f - 0.012, z];
-      },
-      // Where the underside meets the nacelle (ahead of the lip) or the lip's leading edge.
-      gloveFoot = (z) => {
-        if (z <= 3.2) {
-          const f = (3.2 - z) / (3.2 - 1.4);
-          return [2.05 + (3.19 - 2.05) * f, 2.3 + (2.34 - 2.3) * f, z];
-        }
-        const f = (z - 3.2) / (6.03 - 3.2),
-          y = 2.24 + 0.3 * f;
-        return [lookup(column(nacelle, 2), z) + 0.02, y, z];
-      },
-      zs = [6.03, 5.5, 5, 4.5, 4, 3.6, 3.2, 2.7, 2.2, 1.8, 1.4];
-    for (let i = 0; i < zs.length - 1; i++)
-      quad(
-        d,
-        [side, 1, 1].map((m, n) => along(zs[i])[n] * (n ? 1 : m)),
-        [side, 1, 1].map((m, n) => along(zs[i + 1])[n] * (n ? 1 : m)),
-        [side, 1, 1].map((m, n) => gloveFoot(zs[i + 1])[n] * (n ? 1 : m)),
-        [side, 1, 1].map((m, n) => gloveFoot(zs[i])[n] * (n ? 1 : m)),
-        paint,
-        [side, -1, 0.6],
-      );
     // Wing plane sits at the fuselage side, well below the glove top; the panel droops outboard.
     const pivot = [side * 2.8, 2.4, 1.25],
       wg = group(root, `F14-wing-${side}`, pivot),
@@ -667,6 +744,22 @@ export function buildF14D(s) {
       ws.map(([x, y, le, te, h]) => {
         const p = toLocal(x, y, le);
         return [p[0], p[1], p[2], te + (le - te) * 0.26 - pivot[2], h];
+      }),
+      paint,
+    );
+    // Inboard of the flaps the trailing edge runs on to the fairing's side (SAC plan view). The
+    // wing used to stop at the hinge line here, open to the ground beside the nacelle. Its front
+    // corner stays under the glove when the wing sweeps.
+    wing(
+      wd,
+      [
+        [2.08, 2.335, 0.3, -1.55, 0.035],
+        [2.64, 2.4, 0.2, -1.555, 0.035],
+        [2.67, 2.4, -0.58, -1.555, 0.02],
+        [3.45, 2.39, -0.7, -1.6, 0.018],
+      ].map(([x, y, le, te, h]) => {
+        const p = toLocal(x, y, le);
+        return [p[0], p[1], p[2], te - pivot[2], h];
       }),
       paint,
     );
@@ -786,6 +879,23 @@ export function buildF14D(s) {
       dark,
       false,
     );
+    // The spoilers wear the wing's paint, so the gap around each one is what shows them.
+    for (const [lo, hi] of [
+      [3.47, 5.58],
+      [5.62, 7.68],
+      [7.72, 9.38],
+    ])
+      outline(
+        wd,
+        [
+          [lo, 0.35],
+          [hi, 0.35],
+          [hi, 0.04],
+          [lo, 0.04],
+        ].map(([x, ahead]) => onSkin(x, edge(x).h + ahead)),
+        0.004,
+        dark,
+      );
     for (let j = 0; j < 25; j++) {
       const x = 3.5 + j * 0.24;
       wd.add(new T.SphereGeometry(0.006, 4, 3), metal, onSkin(x, edge(x).le - 0.2));

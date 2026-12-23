@@ -25,10 +25,47 @@ export function scatterDistantShadowTerm(material: THREE.Material): Node<'float'
 }
 
 /**
- * Per-vertex `canopy` attribute: 0 for props, 1 + relative height (1 at the base to 2 at the
- * top) for plants. `ModelLibrary` writes it on every geometry it prepares.
+ * Per-vertex `canopy` attribute: 1 + relative height (1 at the base to 2 at the top) for plants;
+ * for props 0, or the finish of the part (`scatterFinishCode`, below -1). `ModelLibrary` writes it
+ * on every geometry it prepares.
  */
 export const SCATTER_CANOPY_ATTRIBUTE: 'canopy' = 'canopy';
+
+/** How a prop's surface takes light: glTF's roughness and metalness, 0 to 1. */
+export interface ScatterFinish {
+  roughness: number;
+  metalness: number;
+}
+
+/** The finish of plants, and of a prop that names none. */
+const MATT = 0.92;
+/** What foliage reflects at a grazing angle, where a smooth surface reflects all of it. */
+const LEAF_SHEEN = 0.2;
+
+/**
+ * What a prop's vertices carry in place of a canopy height: its finish, as one number below -1. A
+ * plant's vertices have no use for a finish, nor a prop's for a height, so neither costs memory.
+ */
+export function scatterFinishCode({ roughness, metalness }: ScatterFinish): number {
+  const within = (value: number, low: number): number =>
+    Math.min(1, Math.max(low, Number.isFinite(value) ? value : 1));
+  return -1 - within(roughness, 0.05) - 2 * Math.round(within(metalness, 0) * 10);
+}
+
+/** Give every vertex of a prop's geometry (or of one part, before it is merged) a finish. */
+export function setScatterFinish(geometry: THREE.BufferGeometry, finish: ScatterFinish): void {
+  const count = geometry.getAttribute('position')?.count ?? 0;
+  geometry.setAttribute(
+    SCATTER_CANOPY_ATTRIBUTE,
+    new THREE.BufferAttribute(new Float32Array(count).fill(scatterFinishCode(finish)), 1),
+  );
+}
+
+/**
+ * Defined for a material that reads its models' vertices from a texture
+ * (`./merged-placements.ts`): there the shader names the canopy height itself.
+ */
+export const SCATTER_FETCHED_DEFINE: 'WORLDGEN_FETCHED_MODELS' = 'WORLDGEN_FETCHED_MODELS';
 
 /** Leaf speckle and clump cell sizes, and the spacing of branch tiers, model meters. */
 const LEAF = 0.35;
@@ -145,6 +182,19 @@ const PUFF_MEAN = 0.87;
  * where they show. Their relief darkens a lit crown more than the grain's does.
  */
 const FOLIAGE_FAR_MEAN = 0.8;
+/**
+ * Sunlight comes through leaves: a leaf passes on about as much as it reflects, yellower. The
+ * share of the sun on a leaf's far side that leaves its near side, and what it is tinted by.
+ */
+const LEAF_THROUGH = 0.7;
+const LEAF_THROUGH_TINT: readonly [number, number, number] = [1.12, 1.08, 0.6];
+/**
+ * How much of that reaches a leaf with others of its own crown in the way, which the shadow map
+ * has in shade. All of a crown's underside is such leaves, so with none it was black at noon.
+ */
+const LEAF_DEEP = 0.4;
+/** How far toward the sun a crown's own leaves may stand over one, meters. */
+const LEAF_OVER = 5;
 /** Sunlit share of a crown's lower part among its neighbours: sun on the horizon, and overhead. */
 const STAND_SHADE_LOW = 0.12;
 const STAND_SHADE_HIGH = 0.7;
@@ -559,9 +609,12 @@ function leafAtlas(): THREE.DataTexture {
 /** Atlas alpha below which a leaf card is cut away. */
 const SCATTER_ALPHA_CUT = 0.5;
 
+const glslVec3 = (v: readonly [number, number, number]): string =>
+  `vec3(${v.map((n) => n.toFixed(3)).join(', ')})`;
+
 const parameters = (): THREE.MeshStandardMaterialParameters => ({
   vertexColors: true,
-  roughness: 0.92,
+  roughness: MATT,
   map: leafAtlas(),
   // Leaf cards cut out along the atlas's leaf edges; with multisampling, alpha to coverage
   // antialiases the cut instead of stair-stepping it.
@@ -745,8 +798,10 @@ const GLSL = /* glsl */ `
     return normalize(normal - ((ga * bb - gb * ab) * viewA + (gb * aa - ga * ab) * viewB) / det);
   }
 
+  // How much of this fragment is leaf rather than bark, blossom or a prop: set by scatterFactor.
+  float scatterLeaf = 0.0;
   // mass: 1 on a foliage mass (a crown drawn as one solid), 0 elsewhere.
-  float scatterFactor(vec2 atlas) {
+  float scatterFactor(vec2 atlas, vec3 color) {
     float mass = step(0.94, atlas.x) * step(0.7, atlas.y);
     vec3 q = vScatterLocal;
     // A slanted plane through the model, so the pattern varies with height as well.
@@ -805,6 +860,9 @@ const GLSL = /* glsl */ `
     // Light leaks through the thin foliage between tiers, especially under a
     // crown. Exclude the solid bark texel and retire with the clump detail.
     float leaves = plant * (mass + 1.0 - step(0.94, atlas.x));
+    // Blades, fronds and needle skirts are solids of the bark's texel: told from it by their green.
+    scatterLeaf = max(leaves,
+      plant * smoothstep(0.0, 0.15, (color.g - max(color.r, color.b)) / max(color.g, 0.001)));
     float bounce = leaves * clumpFade * (1.0 - height) * (1.0 - tier);
     return (1.0 + leaf * mix(0.12, 0.4, plant)) * (occlusion + 0.36 * bounce) * foliage;
   }
@@ -833,15 +891,51 @@ const UNSHADOWED = 'vDirectionalShadowCoord[ i ] ) : 1.0;';
 const SCATTER_SNOW = 0.8;
 const SCATTER_SNOW_FACING: readonly [number, number] = [-0.05, 0.55];
 
+/** Beside main, where three's lighting types are known. */
+const THROUGH_GLSL = /* glsl */ `
+  // The sun as it falls on the crown, and whether it does there (molenSunOver).
+  vec3 scatterSun = vec3(0.0);
+  float scatterOver = 1.0;
+
+  // Sunlight through a leaf to the side the camera sees, and through the leaves over that one.
+  // lit: the sun as the shadow map has it here.
+  void scatterThrough(vec3 lit, vec3 toSun, vec3 normal, vec3 leaf, inout ReflectedLight light) {
+    if (scatterLeaf <= 0.0) return;
+    float behind = clamp((0.2 - dot(normal, toSun)) / 1.2, 0.0, 1.0);
+    vec3 through = mix(lit, scatterSun * scatterOver, ${LEAF_DEEP.toFixed(2)}) * behind;
+    light.directDiffuse += through * leaf * ${glslVec3(LEAF_THROUGH_TINT)} *
+      (scatterLeaf * ${LEAF_THROUGH.toFixed(2)} * RECIPROCAL_PI);
+  }
+`;
+
+const SUN = 'getDirectionalLightInfo( directionalLight, directLight );';
+const REFLECT = 'RE_Direct( directLight,';
+
+/** Add the light that comes through leaves to a shader's directional lights. */
+function throughLeaves(fragment: string): string {
+  const sun = fragment.indexOf(SUN);
+  const reflect = fragment.indexOf(REFLECT, sun);
+  if (sun < 0 || reflect < 0) return fragment;
+  const lit = `${fragment.slice(0, sun)}${SUN}
+		scatterSun = directLight.color;
+		scatterOver = 1.0;${fragment.slice(sun + SUN.length, reflect)}scatterThrough( directLight.color, directLight.direction, geometryNormal, material.diffuseColor, reflectedLight );
+		${fragment.slice(reflect)}`;
+  return lit.replace('void main() {', () => `${THROUGH_GLSL}\nvoid main() {`);
+}
+
 /** WebGL scatter material: a standard vertex-color material with the detail in its hooks. */
 export function createScatterMaterial(): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial(parameters());
   material.name = 'worldgen:models';
+  // Its distant models may be drawn together (`./merged-placements.ts`); its clones stay marked.
+  material.userData.worldgenMergeable = true;
   material.onBeforeCompile = (shader, renderer): void => {
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
     shader.vertexShader = `
-      attribute float ${SCATTER_CANOPY_ATTRIBUTE};
+      #ifndef ${SCATTER_FETCHED_DEFINE}
+        attribute float ${SCATTER_CANOPY_ATTRIBUTE};
+      #endif
       varying vec3 vScatterLocal;
       varying float vScatterCanopy;
     ${shader.vertexShader}`.replace(
@@ -855,7 +949,26 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-       diffuseColor.rgb *= scatterFactor( vMapUv );`,
+       diffuseColor.rgb *= scatterFactor( vMapUv, diffuseColor.rgb );`,
+      )
+      // A prop's own finish (scatterFinishCode).
+      .replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+       float scatterFinish = - 1.0 - vScatterCanopy;
+       if ( scatterFinish > 0.0 ) roughnessFactor = scatterFinish - 2.0 * floor( scatterFinish * 0.5 );`,
+      )
+      .replace(
+        '#include <metalnessmap_fragment>',
+        `#include <metalnessmap_fragment>
+       if ( scatterFinish > 0.0 ) metalnessFactor = floor( scatterFinish * 0.5 ) * 0.1;`,
+      )
+      // Leaves and blades shade one another from a grazing sun, which a smooth sheet would mirror:
+      // without this a lawn seen toward a low sun was white.
+      .replace(
+        '#include <lights_physical_fragment>',
+        `#include <lights_physical_fragment>
+       if ( scatterFinish <= 0.0 ) material.specularF90 = ${LEAF_SHEEN.toFixed(2)};`,
       )
       // A foliage mass's leaves tilt its normal; elsewhere the relief is zero and this is the
       // normal unchanged.
@@ -869,10 +982,15 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
       // Only while the sun's shadows are drawn: a parked map shades the near levels no more.
       .replace(
         UNSHADOWED,
-        `vDirectionalShadowCoord[ i ] ) : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );`,
+        `vDirectionalShadowCoord[ i ] ) : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );
+		#if defined( MOLEN_SUN_OVER ) && UNROLLED_LOOP_INDEX == 0
+		if ( scatterLeaf > 0.0 && directLight.visible && receiveShadow )
+			scatterOver = molenSunOver( directionalShadowMap[ i ], directionalLightShadow.shadowIntensity, vDirectionalShadowCoord[ i ], inverseTransformDirection( directLight.direction, viewMatrix ), ${LEAF_OVER.toFixed(1)} );
+		#endif`,
       );
+    shader.fragmentShader = throughLeaves(shader.fragmentShader);
   };
-  material.customProgramCacheKey = (): string => 'worldgen-scatter@8';
+  material.customProgramCacheKey = (): string => 'worldgen-scatter@9';
   return enableSnowCover(material, SCATTER_SNOW, SCATTER_SNOW_FACING);
 }
 
@@ -1217,6 +1335,12 @@ export async function createScatterMaterialAsync(
   const factor = shade.w as unknown as F;
   const material = new MeshStandardNodeMaterial(parameters());
   material.name = 'worldgen:models';
+  // A prop's own finish, as in the GLSL path.
+  const finish = canopy.negate().sub(1).toVar() as unknown as F;
+  const metal = floor(finish.mul(0.5)).toVar() as unknown as F;
+  const finished = step(0.0001, finish) as unknown as F;
+  material.roughnessNode = mix(MATT, finish.sub(metal.mul(2)), finished) as unknown as F;
+  material.metalnessNode = metal.mul(0.1).mul(finished) as unknown as F;
   const color = materialColor as unknown as Node<'vec4'>;
   material.colorNode = vec4(color.rgb.mul(factor), color.a);
   // The normal of a foliage mass under its leaves, as scatterBump in GLSL: tilted down the slope

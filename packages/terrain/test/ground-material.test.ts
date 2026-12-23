@@ -195,9 +195,14 @@ describe('terrain ground variation', () => {
     expect(shader.fragmentShader).toContain(
       'vec4 terrainPavement = terrainPavementFactor(diffuseColor.rgb);',
     );
-    // Frayed band edges let the ground show through, antialiased by alpha to coverage.
-    expect(shader.fragmentShader).toContain('if (terrainFray < -0.5) discard;');
-    expect(webgl.alphaToCoverage).toBe(true);
+    // Frayed band edges let the ground show through. Not by alpha to coverage: a WebGL material's
+    // alpha tells ambient occlusion how much of its light is the sky's, and three gives that word
+    // (`OPAQUE`) only to materials without it.
+    expect(shader.fragmentShader).toContain('if (terrainPavement.a < 0.0) discard;');
+    expect(webgl.alphaToCoverage).toBe(false);
+    expect(webgl.transparent).toBe(false);
+    // Joints, cracks and stones stand in relief, under whatever water lies on them.
+    expect(shader.fragmentShader).toContain('terrainRelief * (1.0 - film)');
     for (const word of ['patch', 'sample', 'filter', 'common', 'partition', 'active'])
       expect(shader.fragmentShader, word).not.toMatch(new RegExp(`\\b${word}\\b`));
     expect(webgl.customProgramCacheKey()).not.toBe(

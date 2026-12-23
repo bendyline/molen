@@ -57,6 +57,10 @@ export interface EdgeDraft {
     /** See the terrain package's `TerrainBridgeProfileSample`. */
     ground?: number;
     anchor?: number;
+    bankX?: number;
+    bankZ?: number;
+    anchorX?: number;
+    anchorZ?: number;
   }[];
 }
 

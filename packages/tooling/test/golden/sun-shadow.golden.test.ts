@@ -145,6 +145,29 @@ it('casts small things near the camera from a batch that casts nothing itself', 
   expect(changed(0, WIDTH, 0, HEIGHT)[1]).toBe(0);
 }, 60_000);
 
+it('blurs an edge by how far off it is cast, and leaves a near one sharp', async () => {
+  const sharp = await draw('plate-sharp', { plate: true });
+  const soft = await draw('plate-soft', { plate: true, soft: 1 });
+  /** Pixels between dark and lit across the plate's edge, along a row of the ground. */
+  const width = (picture: Picture): number => {
+    let count = 0;
+    const row = Array.from({ length: 300 }, (_, i) => picture.at(330 + i, 380));
+    const [low, high] = [Math.min(...row), Math.max(...row)];
+    expect(high - low).toBeGreaterThan(60);
+    for (const v of row) if (v > low + (high - low) * 0.1 && v < high - (high - low) * 0.1) count++;
+    return count;
+  };
+  expect(width(sharp)).toBeLessThan(12);
+  expect(width(soft)).toBeGreaterThan(width(sharp) * 3);
+  // The rail and the ledge stand close to what they shade, and a sharp shadow is all they have.
+  expect(rail(soft)).toBe(rail(sharp));
+  const clear = (picture: Picture): number[] => shadowEnd(picture).slice(0, 120);
+  expect(clear(soft)).toEqual(clear(sharp));
+  // Where the plate's edge crosses the ledge's shadow, hardly any light gets in between the two
+  // (the wall is 46 in the shade and 148 in the sun).
+  for (let x = 320; x < 400; x++) expect(soft.at(x, 165), `under the ledge, ${x}`).toBeLessThan(75);
+}, 60_000);
+
 it('reports nothing to the console', () => {
   expect(errors).toEqual([]);
 });

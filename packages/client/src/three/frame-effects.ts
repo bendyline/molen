@@ -1,4 +1,4 @@
-// Screen effects over a drawn WebGL frame: ambient occlusion and bloom.
+// Screen effects over a drawn WebGL frame: ambient occlusion, contact shadows, bloom and a grade.
 //
 // They run on the frame's float depth target (depth-target.ts) once the world is drawn, before the
 // camera lens. The frame's color and depth are resolved to one sample a pixel, and from those:
@@ -12,13 +12,16 @@
 // 2. Occlusion (GTAO: how far the horizon stands up on each side, in two slices through the view),
 //    worked out in the same pass, then smoothed along each surface. It takes away sky light only:
 //    the materials leave its share of each pixel in the frame's alpha (ambient-share.ts).
+//    Contact shadows take the rest, the sun's: the same pass looks a short way toward the sun for
+//    something in the way, which grounds what the shadow maps are too coarse to show, or leave out.
+//    Where the maps have put a shadow already there is no sun left to take, so none is darker for it.
 // 3. Bloom: light over a threshold at a quarter, a sixteenth and a 64th of the size, so a small
 //    bright thing glows a little a long way out.
-// 4. The combined picture, on the canvas, or back in the target where more is drawn over it (the
-//    lens, pins).
+// 4. The combined picture, graded (grade.ts), on the canvas, or back in the target where more is
+//    drawn over it (the lens, pins).
 //
 // The frame holds display colors; the effects turn them back into light and show the result again
-// (display-curve.ts). A pixel no effect touches is copied as it is.
+// (display-curve.ts). A pixel no effect touches is copied as it is, but for the grade.
 //
 // Few passes, on purpose: six, and eight for the whole frame where no shadow map is redrawn. On Apple
 // GPUs, ANGLE (Chrome's WebGL over Metal) closes a command buffer after sixteen passes, or once its
@@ -30,12 +33,13 @@
 // again with the context. Half-resolution surfaces need a float texture to draw into: where the
 // context has none (EXT_color_buffer_float), there are no effects and frames are drawn as before.
 //
-// Related: renderer.ts (`setAmbientOcclusion`, `setBloom`), webgpu-ambient-occlusion.ts (WebGPU's
-// occlusion), docs-src/guide/sky.md.
+// Related: renderer.ts (`setAmbientOcclusion`, `setContactShadows`, `setBloom`, `setColorGrade`),
+// webgpu-ambient-occlusion.ts (WebGPU's occlusion), docs-src/guide/sky.md.
 
 import * as THREE from 'three';
 import { displayCurve } from './display-curve';
 import { screenProgram, screenTexture } from './gl-pass';
+import { GRADE, type GradeSettings } from './grade';
 
 /** Glow around what is brighter than its surroundings. Every field is optional. */
 export interface BloomSettings {
@@ -98,10 +102,64 @@ export const OCCLUSION_DEFAULTS: Readonly<OcclusionSettings> = Object.freeze({
   reach: 2_000,
 });
 
+/** Short shadows of the sun, found in the frame itself. Every field is optional. */
+export interface ContactShadowSettings {
+  /** Share of the sun's light a thing in the way takes, 0 to 1. */
+  strength?: number;
+  /** How far toward the sun each point looks for something in the way, meters. */
+  length?: number;
+  /** At a distance it looks at least this share of it, so a far car still stands on the road. */
+  growth?: number;
+  /** Distance past which there are none, meters; they fade out over the last part of it. */
+  reach?: number;
+}
+
+export const CONTACT_SHADOW_DEFAULTS: Readonly<Required<ContactShadowSettings>> = Object.freeze({
+  strength: 0.9,
+  length: 0.4,
+  growth: 0.02,
+  reach: 250,
+});
+
+const CONTACT_RANGES: { [K in keyof ContactShadowSettings]-?: readonly [number, number] } = {
+  strength: [0, 1],
+  length: [0, 20],
+  growth: [0, 1],
+  reach: [0, 10_000],
+};
+
+/** The longest contact shadow, whatever the distance, meters: the maps show what is larger. */
+const CONTACT_MOST = 3;
+
+/** Settings with defaults filled in, or `undefined` for none. Throws RangeError on nonsense. */
+export function resolveContactShadows(
+  settings: ContactShadowSettings | undefined,
+): Required<ContactShadowSettings> | undefined {
+  if (settings === undefined) return undefined;
+  const resolved = { ...CONTACT_SHADOW_DEFAULTS };
+  for (const key of Object.keys(CONTACT_RANGES) as (keyof ContactShadowSettings)[]) {
+    const value = settings[key];
+    if (value === undefined) continue;
+    const [low, high] = CONTACT_RANGES[key];
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < low || value > high)
+      throw new RangeError(`Contact shadow ${key} must be a number from ${low} to ${high}`);
+    resolved[key] = value;
+  }
+  return resolved;
+}
+
+/** One frame's contact shadows: the settings, and the sun they are cast by. */
+export interface FrameContactShadows extends Required<ContactShadowSettings> {
+  /** Toward the sun, in the scene: a unit vector. */
+  toSun: THREE.Vector3;
+}
+
 /** One frame's effects. */
 export interface FrameEffectSettings {
   occlusion: OcclusionSettings | undefined;
+  contact?: FrameContactShadows | undefined;
   bloom: Required<BloomSettings> | undefined;
+  grade?: Required<GradeSettings> | undefined;
 }
 
 /** The drawn frame: what three drew into, and its size in pixels. */
@@ -135,6 +193,51 @@ vec3 facingAt(ivec2 p) { return normalize(texelFetch(facingMap, p, 0).rgb * 2.0 
 vec3 surfaceAt(ivec2 p, float away) { return viewAt((vec2(p) * 2.0 + 0.5) / frameSize, away); }`;
 
 /**
+ * How much of the sun a point sees past what stands close to it: a march toward the sun through the
+ * frame's own depth. A sample counts where the frame shows something in front of the ray, but not
+ * so far in front that the ray more likely passes behind it (a lamp post, a branch), and only where
+ * that something stands up out of the point's own surface: open ground never shades itself, however
+ * low the sun, nor do a road's paint and paving, laid a few centimeters over each other, outline
+ * themselves in black.
+ */
+const CONTACT = `
+// Toward the sun, in view space, and how much of its light a thing in the way takes (0: no search).
+uniform vec4 sun;
+// How far the search goes: meters near the camera, as a share of the distance, meters at most; and
+// the distance past which there is none.
+uniform vec4 contact;
+const int MARCH = 8;
+// What stands no higher than this over a surface belongs to it, meters.
+const float LAID = 0.04;
+float sunAt(ivec2 p, vec3 here, vec3 n, float away, vec2 size) {
+  // A face the sun only grazes, or turned away from it, has its shade from its own lighting.
+  float share = sun.w * smoothstep(0.04, 0.2, dot(n, sun.xyz)) *
+    (1.0 - smoothstep(contact.w * 0.6, contact.w, away));
+  if (share <= 0.0) return 1.0;
+  float reach = min(max(contact.x, contact.y * away), contact.z);
+  // And what a pixel or two of the frame spans here: less is not to be told from the surface.
+  float low = LAID + 3.0 * lens.y * away / size.y;
+  float thickness = max(0.25, reach * 0.5);
+  // Sixteen staggers in squares of 4 x 4, which the smoothing takes the plain mean of.
+  int x = p.x ^ p.y;
+  float stagger = float(((x & 1) << 3) | ((p.y & 1) << 2) | (x & 2) | ((p.y >> 1) & 1)) / 16.0;
+  float hidden = 0.0;
+  for (int i = 0; i < MARCH; i++) {
+    float t = (float(i) + stagger) / float(MARCH);
+    vec3 at = here + sun.xyz * (reach * t);
+    if (at.z > -0.05) break;
+    vec2 uv = (at.xy / (lens.xy * -at.z) - lens.zw) * 0.5 + 0.5;
+    if (uv.x < 0.0 || uv.y < 0.0 || uv.x >= 1.0 || uv.y >= 1.0) break;
+    ivec2 q = ivec2(uv * size);
+    vec3 there = pointAt(q, depthAt(q), size);
+    float before = there.z - at.z;
+    if (before > 0.0 && before < thickness)
+      hidden = max(hidden, smoothstep(low, 2.0 * low, dot(there - here, n)) * min(1.0, (1.0 - t) * 3.0));
+  }
+  return 1.0 - hidden * share;
+}`;
+
+/**
  * Depth to distance and direction, one texel for each 2 x 2 pixels of the frame, and from those
  * ground truth ambient occlusion (Jimenez and others, 2016): in each of two slices through the
  * view, the highest thing on either side bounds what the surface sees of the sky, weighted by how
@@ -150,7 +253,8 @@ uniform vec4 occlusion;
 ${VIEW}
 layout(location = 0) out float distanceOut;
 layout(location = 1) out vec4 facingOut;
-layout(location = 2) out float open;
+// What a texel sees of the sky, and of the sun.
+layout(location = 2) out vec2 open;
 float depthAt(ivec2 p) { return texelFetch(depthMap, p, 0).r; }
 vec3 pointAt(ivec2 p, float d, vec2 size) {
   return viewAt((vec2(p) + 0.5) / size, planes.x / max(d + planes.y, 1e-12));
@@ -167,6 +271,7 @@ vec3 stepAlong(ivec2 p, ivec2 axis, float d, vec3 here, ivec2 edge, vec2 size) {
   if (before == p || (after != p && offAfter < offBefore)) return pointAt(after, a, size) - here;
   return here - pointAt(before, b, size);
 }
+${CONTACT}
 const float PI = 3.14159265;
 const int SLICES = 2;
 const int STEPS = 6;
@@ -180,7 +285,7 @@ void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   ivec2 edge = max(frameSize / 2, ivec2(1)) - 1;
   float d = depthAt(p * 2);
-  open = 1.0;
+  open = vec2(1.0);
   // Reversed depth: 0 is the cleared sky, infinitely far.
   if (d <= 0.0) {
     distanceOut = 1e9;
@@ -196,6 +301,10 @@ void main() {
   float away = -here.z;
   distanceOut = away;
   facingOut = vec4(n * 0.5 + 0.5, 1.0);
+  // Interleaved gradient noise turns the slices and staggers the steps; the smoothing takes it out.
+  float turn = fract(52.9829189 * fract(dot(vec2(p), vec2(0.06711056, 0.00583715))));
+  float stagger = fract(52.9829189 * fract(dot(vec2(p.yx) + 37.0, vec2(0.06711056, 0.00583715))));
+  open.y = sunAt(p, here, n, away, size);
   if (away >= occlusion.z) return;
   vec3 v = normalize(-here);
   float radius = max(occlusion.x, occlusion.y * away);
@@ -204,9 +313,6 @@ void main() {
   if (pixels < 1.0) return;
   // The search may end short of the radius: what lies within it then thins out sooner.
   float span = min(radius, pixels * away / occlusion.w);
-  // Interleaved gradient noise turns the slices and staggers the steps; the smoothing takes it out.
-  float turn = fract(52.9829189 * fract(dot(vec2(p), vec2(0.06711056, 0.00583715))));
-  float stagger = fract(52.9829189 * fract(dot(vec2(p.yx) + 37.0, vec2(0.06711056, 0.00583715))));
   float seen = 0.0;
   float whole = 0.0;
   for (int s = 0; s < SLICES; s++) {
@@ -244,35 +350,40 @@ void main() {
   }
   // Against what these slices see with nothing in the way: two of them stand for the half sphere
   // only roughly, and open ground must come out open to the last bit.
-  open = clamp(seen / max(whole, 1e-4), 0.0, 1.0);
+  open.x = clamp(seen / max(whole, 1e-4), 0.0, 1.0);
 }`;
 
-/** Smoothing, along one axis at a time, between texels on one surface. */
+/**
+ * Smoothing, along one axis at a time, between texels on one surface: the sky's share over seven
+ * texels, the sun's over four, which is what its staggers repeat after.
+ */
 const SMOOTH = `${HEAD}
 ${SURFACE_INPUTS}
 uniform sampler2D openMap;
 uniform ivec2 axis;
 uniform float reach;
-out float open;
+out vec2 open;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   ivec2 edge = textureSize(awayMap, 0) - 1;
   float away = awayAt(p);
   if (away >= reach) {
-    open = 1.0;
+    open = vec2(1.0);
     return;
   }
   vec3 here = surfaceAt(p, away);
   vec3 n = facingAt(p);
-  float sum = texelFetch(openMap, p, 0).r;
-  float total = 1.0;
+  vec2 sum = texelFetch(openMap, p, 0).rg;
+  vec2 total = vec2(1.0);
   for (int i = -3; i <= 3; i++) {
     if (i == 0) continue;
     ivec2 q = clamp(p + axis * i, ivec2(0), edge);
     // How far off this surface's plane the other texel lies, against what a pixel spans here.
     float off = abs(dot(surfaceAt(q, awayAt(q)) - here, n));
-    float weight = (1.0 - abs(float(i)) * 0.18) * max(0.0, 1.0 - off / (0.05 + away * 0.004));
-    sum += texelFetch(openMap, q, 0).r * weight;
+    float apart = abs(float(i));
+    vec2 weight = vec2(1.0 - apart * 0.18, clamp(2.5 - apart, 0.0, 1.0)) *
+      max(0.0, 1.0 - off / (0.05 + away * 0.004));
+    sum += texelFetch(openMap, q, 0).rg * weight;
     total += weight;
   }
   open = sum / total;
@@ -384,44 +495,65 @@ const combine = (curve: string): string => `${HEAD}
 ${curve}
 ${SPREADING}
 ${GLOW}
+${GRADE}
 uniform sampler2D frame;
 uniform highp sampler2D depthMap;
 uniform highp sampler2D awayMap;
 uniform sampler2D openMap;
 uniform vec2 planes;
-// Occlusion's strength and reach, bloom's strength.
-uniform vec3 amount;
+// Occlusion's strength and reach, bloom's strength, and how far sky and sun were looked for.
+uniform vec4 amount;
+uniform bool grading;
 out vec4 color;
 // The four half-resolution texels round a pixel, each by how near its distance is to the pixel's.
-float openAt(ivec2 p, float away) {
+vec2 openAt(ivec2 p, float away) {
   ivec2 edge = textureSize(awayMap, 0) - 1;
   vec2 at = vec2(p) * 0.5;
   ivec2 base = ivec2(floor(at));
   vec2 f = at - vec2(base);
-  float sum = 0.0;
+  vec2 sum = vec2(0.0);
   float total = 0.0;
   for (int i = 0; i < 4; i++) {
     ivec2 corner = ivec2(i & 1, i >> 1);
     ivec2 q = min(base + corner, edge);
     float near = (corner.x == 1 ? f.x : 1.0 - f.x) * (corner.y == 1 ? f.y : 1.0 - f.y) + 1e-3;
     float weight = near / (1e-3 + abs(texelFetch(awayMap, q, 0).r - away) / away);
-    sum += texelFetch(openMap, q, 0).r * weight;
+    sum += texelFetch(openMap, q, 0).rg * weight;
     total += weight;
   }
-  float open = sum / total;
-  // Twice over. The search is short, sky light comes mostly from overhead, which walls and ledges
-  // hide first, and what bounces about in a corner is dimmed again: once alone looks timid.
-  return open * open;
+  vec2 open = sum / total;
+  // The sky twice over. The search is short, sky light comes mostly from overhead, which walls and
+  // ledges hide first, and what bounces about in a corner is dimmed again: once alone looks timid.
+  return vec2(open.x * open.x, open.y);
+}
+// The highest alpha within two pixels. Beside one that says 1 the frame's alpha is no share of the
+// light but how much of a pixel a leaf covers (ambient-share.ts), and half a leaf would read as half
+// in the sun: every leaf in a crown would have a dark outline.
+float mostAround(ivec2 p, float most) {
+  ivec2 last = textureSize(frame, 0) - 1;
+  for (int i = 0; i < 8; i++) {
+    // Four beside it, then four at the corners, twice as far.
+    ivec2 side = ivec2((i & 1) * 2 - 1, (i & 2) - 1);
+    ivec2 to = i < 4 ? ((i & 2) == 0 ? ivec2(side.x, 0) : ivec2(0, side.x)) : side * 2;
+    most = max(most, texelFetch(frame, clamp(p + to, ivec2(0), last), 0).a);
+  }
+  return most;
 }
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   vec4 drawn = texelFetch(frame, p, 0);
   float left = 1.0;
-  if (amount.x > 0.0 && drawn.a < 0.998) {
+  if (amount.w > 0.0 && drawn.a < 0.998) {
     float away = planes.x / max(texelFetch(depthMap, p, 0).r + planes.y, 1e-12);
-    if (away < amount.y) {
+    if (away < amount.w) {
       float fade = 1.0 - smoothstep(amount.y * 0.67, amount.y, away);
-      left = 1.0 - (1.0 - openAt(p, away)) * amount.x * fade * (1.0 - drawn.a);
+      vec2 open = openAt(p, away);
+      // The alpha is 1 less the sky's share: what is left is the sun's, some 0.6 to 0.85 of a lit
+      // surface. Nearer to 1 it is a lamp's own light, or a glint, and stays.
+      float direct = open.y < 0.998
+        ? drawn.a * (1.0 - smoothstep(0.92, 0.985, mostAround(p, drawn.a)))
+        : 0.0;
+      left = 1.0 - (1.0 - open.x) * amount.x * fade * (1.0 - drawn.a) - (1.0 - open.y) * direct;
     }
   }
   vec3 light = lightOf(drawn.rgb);
@@ -433,12 +565,16 @@ void main() {
     // round it, stays as it is, and only what is beside it brightens.
     kept -= spreading(light).y * amount.z;
   }
+  bool touched = left <= 0.998 || kept <= 0.998 || max(glow.r, max(glow.g, glow.b)) >= 0.0005;
   // Untouched: as drawn, to the bit.
-  if (left > 0.998 && kept > 0.998 && max(glow.r, max(glow.g, glow.b)) < 0.0005) {
+  if (!touched && !grading) {
     color = vec4(drawn.rgb, 1.0);
     return;
   }
-  vec3 shown = shownFrom(light * left * kept + glow);
+  vec3 shown = touched ? shownFrom(light * left * kept + glow) : drawn.rgb;
+  // Deep shade keeps its hue: a step or two of blue there would turn a lawn navy.
+  if (grading)
+    shown = mix(shown, graded(shown), smoothstep(0.02, 0.3, dot(shown, vec3(0.2126, 0.7152, 0.0722))));
   // Half a step of noise, so a slow gradient does not turn into bands.
   float noise = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
   color = vec4(shown + noise / 255.0, 1.0);
@@ -476,6 +612,7 @@ type Place = readonly [number, number, number, number];
 type PassName = 'occlusion' | 'smooth' | 'bright' | 'shrink' | 'combine';
 
 const viewport = new THREE.Vector4();
+const sun = new THREE.Vector3();
 
 /** The passes' GL objects, built on first use. One per renderer; `dispose` gives them back. */
 export class FrameEffects {
@@ -535,12 +672,16 @@ export class FrameEffects {
     if (gl.isContextLost()) return false;
     const perspective = (camera as THREE.PerspectiveCamera).isPerspectiveCamera === true;
     const occlusion = perspective ? settings.occlusion : undefined;
-    const bloom = settings.bloom;
-    if (!this.build(gl, occlusion !== undefined, bloom !== undefined)) return this.fail();
+    const contact = perspective ? settings.contact : undefined;
+    const { bloom, grade } = settings;
+    // How far away either is looked for: the surfaces are worked out for both together.
+    const reach = Math.max(occlusion?.reach ?? 0, contact?.reach ?? 0);
+    const surfaced = occlusion !== undefined || contact !== undefined;
+    if (!this.build(gl, surfaced, bloom !== undefined)) return this.fail();
     if (this.width !== source.width || this.height !== source.height) this.release(gl);
     this.width = source.width;
     this.height = source.height;
-    if (!this.allocate(gl, occlusion !== undefined, bloom !== undefined)) return this.fail();
+    if (!this.allocate(gl, surfaced, bloom !== undefined)) return this.fail();
     const frame = this.frame as NonNullable<typeof this.frame>;
     const state = renderer.state;
     const { width, height } = source;
@@ -575,7 +716,7 @@ export class FrameEffects {
       p[8] as number,
       p[9] as number,
     ] as const;
-    if (occlusion !== undefined) {
+    if (surfaced) {
       const surfaces = this.surfaces as NonNullable<typeof this.surfaces>;
       const [open, other] = this.open as [Layer, Layer];
       const first = this.use('occlusion', surfaces.layer);
@@ -583,10 +724,26 @@ export class FrameEffects {
       gl.uniform4f(first.at('lens'), ...lens);
       gl.uniform4f(
         first.at('occlusion'),
-        occlusion.radius,
-        occlusion.growth,
-        occlusion.reach,
+        occlusion?.radius ?? 0,
+        occlusion?.growth ?? 0,
+        occlusion?.reach ?? 0,
         ((p[5] as number) * height) / 4,
+      );
+      const toSun =
+        contact && sun.copy(contact.toSun).transformDirection(camera.matrixWorldInverse);
+      gl.uniform4f(
+        first.at('sun'),
+        toSun?.x ?? 0,
+        toSun?.y ?? 0,
+        toSun?.z ?? 1,
+        contact?.strength ?? 0,
+      );
+      gl.uniform4f(
+        first.at('contact'),
+        contact?.length ?? 0,
+        contact?.growth ?? 0,
+        Math.max(contact?.length ?? 0, CONTACT_MOST),
+        contact?.reach ?? 1,
       );
       this.read(first, 'depthMap', 0, frame.depth);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -600,7 +757,7 @@ export class FrameEffects {
         this.read(smooth, 'awayMap', 0, surfaces.away);
         this.read(smooth, 'facingMap', 1, surfaces.facing);
         gl.uniform2i(smooth.at('axis'), 1 - axis, axis);
-        gl.uniform1f(smooth.at('reach'), occlusion.reach);
+        gl.uniform1f(smooth.at('reach'), reach);
         this.read(smooth, 'openMap', 2, from.texture);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
@@ -636,12 +793,22 @@ export class FrameEffects {
     state.setScissorTest(false);
     state.useProgram(last.program);
     gl.uniform2f(last.at('planes'), ...planes);
-    gl.uniform3f(
+    gl.uniform4f(
       last.at('amount'),
       occlusion?.strength ?? 0,
-      occlusion?.reach ?? 0,
+      occlusion?.reach ?? 1,
       bloom?.strength ?? 0,
+      reach,
     );
+    gl.uniform1i(last.at('grading'), grade === undefined ? 0 : 1);
+    if (grade !== undefined)
+      gl.uniform4f(
+        last.at('grade'),
+        grade.saturation,
+        grade.vibrance,
+        grade.contrast,
+        grade.splitTone,
+      );
     gl.uniform1f(last.at('threshold'), bloom?.threshold ?? 0);
     gl.uniform1f(last.at('toneMappingExposure'), renderer.toneMappingExposure);
     // Every sampler has a texture to read, used or not.
@@ -700,7 +867,7 @@ export class FrameEffects {
   }
 
   /** The programs asked for, built where missing. False where one does not build. */
-  private build(gl: WebGL2RenderingContext, occlusion: boolean, bloom: boolean): boolean {
+  private build(gl: WebGL2RenderingContext, surfaced: boolean, bloom: boolean): boolean {
     // Surfaces and bloom are drawn into float textures.
     if (gl.getExtension('EXT_color_buffer_float') === null) return false;
     this.vertexArray ??= gl.createVertexArray();
@@ -716,7 +883,7 @@ export class FrameEffects {
     }
     const curve = displayCurve(toneMapping) as string;
     const wanted: [PassName, () => string][] = [['combine', () => combine(curve)]];
-    if (occlusion) wanted.push(['occlusion', () => OCCLUSION], ['smooth', () => SMOOTH]);
+    if (surfaced) wanted.push(['occlusion', () => OCCLUSION], ['smooth', () => SMOOTH]);
     if (bloom) wanted.push(['bright', () => bright(curve)], ['shrink', () => SHRINK]);
     for (const [name, source] of wanted) {
       if (this.passes.has(name)) continue;
@@ -728,7 +895,7 @@ export class FrameEffects {
   }
 
   /** The textures asked for, at the frame's size. False where the context refuses one. */
-  private allocate(gl: WebGL2RenderingContext, occlusion: boolean, bloom: boolean): boolean {
+  private allocate(gl: WebGL2RenderingContext, surfaced: boolean, bloom: boolean): boolean {
     const { width, height } = this;
     const halfWidth = Math.max(1, width >> 1);
     const halfHeight = Math.max(1, height >> 1);
@@ -741,11 +908,11 @@ export class FrameEffects {
       if (framebuffer === null) return false;
       this.frame = { color, depth, framebuffer };
     }
-    if (occlusion && this.surfaces === null) {
+    if (surfaced && this.surfaces === null) {
       const away = this.texture(gl, gl.R32F, halfWidth, halfHeight, gl.NEAREST);
       const facing = this.texture(gl, gl.RGB10_A2, halfWidth, halfHeight, gl.NEAREST);
       if (away === null || facing === null) return false;
-      const open = [0, 1].map(() => this.layer(gl, gl.R8, halfWidth, halfHeight, gl.NEAREST));
+      const open = [0, 1].map(() => this.layer(gl, gl.RG8, halfWidth, halfHeight, gl.NEAREST));
       if (open.includes(null)) return false;
       const framebuffer = this.framebuffer(gl, [away, facing, (open[0] as Layer).texture]);
       if (framebuffer === null) return false;
