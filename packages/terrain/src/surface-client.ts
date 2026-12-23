@@ -1,5 +1,9 @@
 /** Styled roads and paved areas, built on the reusable line-feature renderer. */
-import { disposeInstancedLater } from '@bendyline/molen-client/instancing';
+import {
+  castStructure,
+  disposeInstancedLater,
+  SMALL_CASTER,
+} from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
 import * as THREE from 'three';
@@ -676,12 +680,12 @@ export function createTerrainSurfaceObject(
   }
   const bridgeMesh = bridges.weldedMesh('surfaces:bridges', roadMaterial);
   if (bridgeMesh) {
-    bridgeMesh.castShadow = true;
+    castStructureShadow(bridgeMesh);
     group.add(bridgeMesh);
   }
   const supportMesh = approachSupports.weldedMesh('surfaces:approach-supports', roadMaterial);
   if (supportMesh) {
-    supportMesh.castShadow = true;
+    castStructureShadow(supportMesh);
     supportMesh.receiveShadow = true;
     group.add(supportMesh);
   }
@@ -2518,7 +2522,10 @@ export function createTerrainSurfaceObject(
   const nameMesh = nameFaces.weldedMesh('surface:street-names', undefined, false);
   if (nameMesh) group.add(nameMesh);
   const backMesh = signBacks.weldedMesh('surface:sign-backs', undefined, false);
-  if (backMesh) group.add(backMesh);
+  if (backMesh) {
+    backMesh.userData[SMALL_CASTER] = true;
+    group.add(backMesh);
+  }
   // Reserve one box per wire first. Spend spare boxes on sag without displacing poles or hydrants.
   const extra = 2 * (WIRE_PIECES - 1);
   for (const [a, b] of spans) {
@@ -2528,7 +2535,11 @@ export function createTerrainSurfaceObject(
     appendTerrainWire(fixtures, a[1], b[1], 0.03, '#2a2a2a', sag);
   }
   const fixtureMesh = createTerrainBoxInstances(fixtures, 'surface:street-fixtures');
-  if (fixtureMesh) group.add(fixtureMesh);
+  if (fixtureMesh) {
+    // One batch for the tile: in it, posts and lamps cast near the camera.
+    fixtureMesh.userData[SMALL_CASTER] = true;
+    group.add(fixtureMesh);
+  }
   // Curbside cars become entities only near the player (`vehiclesNear`): a tile's curbs hold
   // hundreds, and every parked car in `vehicles` within 300 m becomes one.
   const curbVehicles = keepCurbCars();
@@ -2552,6 +2563,16 @@ export function createTerrainSurfaceObject(
     signs.length - stats.streetNameSigns >= 48 ||
     namedCorners >= STREET_NAME_SIGNS_PER_TILE;
   return group;
+}
+
+/**
+ * A raised road's structure stands clear of the ground it is grouped with, and shades it. The
+ * group casts nothing (`userData.shadowCaster`), so what does says so itself.
+ */
+export function castStructureShadow(mesh: THREE.Mesh): void {
+  mesh.castShadow = true;
+  mesh.userData.shadowCaster = true;
+  castStructure(mesh);
 }
 
 export interface TerrainSurfaceGenerator {

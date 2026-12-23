@@ -13,6 +13,10 @@
  * are held closer than the rest: paint lies 2.5 cm over the road, a road 14 cm over land cover, and
  * a version that sank under what it lies on would show through in patches however far off.
  *
+ * A raised road's structure also casts, and has versions for shadow maps alone. They keep its shape
+ * and none of its shading, so its hard edges, which hold a version to look at, come down with the
+ * rest: a city tile's 54,000 triangles are 9,000 in a flying view's map and 1,700 in the far one.
+ *
  * The simplifier is meshoptimizer's, handed in by the worker's entry (`TerrainMeshSimplifier`):
  * without one, meshes are drawn as built.
  *
@@ -24,6 +28,7 @@ import {
   RENDER_PARTS,
   type RenderLevel,
   type RenderParts,
+  type ShadowLevel,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { compactScale, isCompactAttribute } from './compact-attributes';
@@ -46,6 +51,16 @@ export interface TerrainMeshSimplifier {
     targetError: number,
     flags?: SimplifierFlag[],
   ): [indices: Uint32Array, error: number];
+  /** With both of these, meshes that cast get versions for shadow maps alone. */
+  simplify?(
+    indices: Uint32Array,
+    positions: Float32Array,
+    positionStride: number,
+    targetIndexCount: number,
+    targetError: number,
+    flags?: SimplifierFlag[],
+  ): [indices: Uint32Array, error: number];
+  generatePositionRemap?(positions: Float32Array, positionStride: number): Uint32Array;
 }
 
 /** How far a version may stray: across the ground, and in height, meters. */
@@ -60,6 +75,12 @@ const LEVELS: readonly Tolerance[] = [
 ];
 /** What the mesh as built may lose: faces of the ground grid that lie in one plane. */
 const LOSSLESS: Tolerance = { error: 0.01, height: 0.004 };
+/**
+ * How far a shadow map's versions may stray, meters: for the texels of a flying view's map, and for
+ * the far map's (2 to 4.5 m). A street's map (8 to 14 cm) draws the parts of the mesh it can see: a
+ * version for its texels kept two thirds of the triangles or more.
+ */
+const SHADOW_LEVELS: readonly number[] = [0.25, 1.5];
 /** A version is worth its index when it holds less than this share of the triangles before it. */
 const WORTHWHILE = 0.85;
 
@@ -174,6 +195,40 @@ export interface TerrainMeshLevelOptions {
    * areas are cut along every line of a ground grid that is flat over most of a city.
    */
   lossless?: boolean;
+  /** Add versions for shadow maps alone: for a raised road's structure, which casts. */
+  shadow?: boolean;
+}
+
+/**
+ * Runs of whole triangles that keep the shape of `built` to within each of SHADOW_LEVELS. A box has
+ * three vertices at a corner, one for each face's normal, and the simplifier moves none of them;
+ * depth needs one, and with one the box comes down with the rest of the deck.
+ */
+function shadowVersions(
+  built: Uint32Array,
+  positions: Float32Array,
+  simplifier: TerrainMeshSimplifier,
+): { error: number; index: Uint32Array }[] {
+  if (simplifier.simplify === undefined || simplifier.generatePositionRemap === undefined)
+    return [];
+  const first = simplifier.generatePositionRemap(positions, 3);
+  let source = built.map((vertex) => first[vertex] as number);
+  const versions: { error: number; index: Uint32Array }[] = [];
+  let strayed = 0;
+  for (const error of SHADOW_LEVELS) {
+    // Each from the one before, which is less work, with what is left of its error.
+    const [index] = simplifier.simplify(source, positions, 3, 0, error - strayed, [
+      'ErrorAbsolute',
+      // Leaves the vertices `source` does not use out of account: they would hold the others.
+      'Sparse',
+      'Prune',
+    ]);
+    if (index.length > source.length * WORTHWHILE) continue;
+    versions.push({ error, index });
+    source = index as Uint32Array<ArrayBuffer>;
+    strayed = error;
+  }
+  return versions;
 }
 
 /**
@@ -254,7 +309,14 @@ export function levelTerrainMesh(
     levels.push({ error: tolerance.error, starts: version.starts.map((start) => start + from) });
     length += version.index.length;
   }
-  const count = (geometry.getAttribute('position') as THREE.BufferAttribute).count;
+  const { array, count } = geometry.getAttribute('position') as THREE.BufferAttribute;
+  const shadow: ShadowLevel[] = [];
+  if (options.shadow === true)
+    for (const { error, index } of shadowVersions(built, array as Float32Array, simplifier)) {
+      versions.push(index as Uint32Array<ArrayBuffer>);
+      shadow.push({ error, start: length, count: index.length });
+      length += index.length;
+    }
   const index = count > 65535 ? new Uint32Array(length) : new Uint16Array(length);
   let at = 0;
   for (const version of versions) {
@@ -266,6 +328,7 @@ export function levelTerrainMesh(
     boxes: cut.boxes,
     starts,
     ...(levels.length > 0 ? { levels } : {}),
+    ...(shadow.length > 0 ? { shadow } : {}),
   };
   setTerrainMeshParts(geometry, parts);
   return parts;

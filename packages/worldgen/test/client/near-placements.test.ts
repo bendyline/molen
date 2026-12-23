@@ -1,3 +1,4 @@
+import { SMALL_CASTER } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { PreparedModel } from '../../src/client/instanced-models';
@@ -287,12 +288,16 @@ describe('near placements', () => {
       for (let i = 0; i < 20; i++) points.push([100 + i / 2, 100 + j / 2]);
     const object = createNearPlacements(placements(points), levels, options);
     const before = object.children.length;
-    for (const child of object.children) child.castShadow = false;
+    for (const child of object.children) {
+      child.castShadow = false;
+      child.userData[SMALL_CASTER] = true;
+    }
     object.choose(new THREE.Vector3(105, 11, 105));
     expect(object.drawn).toBe(400);
     expect(drawn(object)).toHaveLength(400);
     expect(object.children).toHaveLength(before);
     for (const child of object.children) expect(child.castShadow).toBe(false);
+    for (const child of object.children) expect(child.userData[SMALL_CASTER]).toBe(true);
     for (const child of object.children) expect(child.userData.walkIgnore).toBe(true);
     object.dispose();
   });

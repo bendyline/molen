@@ -4,9 +4,10 @@
 // in a texel or two. This one covers what is in front of the viewer at 1 to 2 cm.
 //
 // It takes every caster the focused map takes, standing or moving, and is drawn every frame: by
-// three's own shadow pass, for a light that is not in the scene, handed over with the scene's own.
-// It passes through the pruning of render groups with them, so what it draws is what can cast
-// into its few tens of meters. sun-shadow.ts reads it and fades it into the focused map.
+// three's own shadow pass, for a light that is not in the scene, once the scene's own are done. It
+// passes through the pruning of render groups, so what it draws is what can cast into its few tens
+// of meters, and it is given the small things that stand there (small-casters.ts). sun-shadow.ts
+// reads it and fades it into the focused map.
 
 import * as THREE from 'three';
 import { focusDirectionalShadow } from './shadow-focus';
@@ -66,9 +67,9 @@ export function createNearShadowUniforms(): NearShadowUniforms {
 export class NearShadow {
   readonly uniforms: NearShadowUniforms = createNearShadowUniforms();
   private readonly none: THREE.Texture = this.uniforms.molenNearShadowMap.value;
-  /** Never in the scene: handed to three's shadow pass beside the scene's lights. */
-  private readonly light = new THREE.DirectionalLight();
-  private readonly lights: THREE.Light[] = [];
+  /** Never in the scene: three's shadow pass draws for it when asked to. */
+  readonly light: THREE.DirectionalLight = new THREE.DirectionalLight();
+  private readonly lights: THREE.Light[] = [this.light];
   private scene: THREE.Object3D | undefined;
   /** The map is due this frame: a scene drawn twice in a frame draws it once. */
   private pending = false;
@@ -100,21 +101,11 @@ export class NearShadow {
       return;
     }
     shadowMap.render = (lights, scene, camera): void => {
-      if (!this.pending || scene !== this.scene) {
-        render.call(shadowMap, lights, scene, camera);
-        return;
-      }
+      render.call(shadowMap, lights, scene, camera);
+      if (!this.pending || scene !== this.scene) return;
       this.pending = false;
-      const all = this.lights;
-      all.length = 0;
-      // Three goes on using its own list after the pass: the scene's lights, without this one.
-      all.push(...lights, this.light);
       this.light.shadow.needsUpdate = true;
-      try {
-        render.call(shadowMap, all, scene, camera);
-      } finally {
-        all.length = 0;
-      }
+      render.call(shadowMap, this.lights, scene, camera);
       this.publish();
     };
     this.release = (): void => {

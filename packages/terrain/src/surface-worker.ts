@@ -3,6 +3,7 @@ import {
   markRecoverable,
   markUploadOnly,
   type RenderParts,
+  SMALL_CASTER,
 } from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { FontLibrary } from '@bendyline/molen-materials/text';
@@ -40,6 +41,7 @@ import {
 } from './semantic-packet';
 import type { TerrainSemanticTile } from './semantic-types';
 import {
+  castStructureShadow,
   createTerrainSurfaceObject,
   disposeTerrainSurfaceObject,
   markTerrainSurfaceDetail,
@@ -108,6 +110,10 @@ function rememberFleet<K, V>(fleets: Map<K, V>, key: K, value: V): void {
 interface MeshData {
   name: string;
   castShadow: boolean;
+  /** A raised road's structure, which casts though its group does not (`castStructureShadow`). */
+  structure?: boolean;
+  /** Casts near the camera (`SMALL_CASTER`). */
+  smallCaster?: boolean;
   pavement?: boolean;
   /**
    * How the mesh was marked as ground that openings cut, as built (`terrainGroundSurfaceKind`).
@@ -212,6 +218,8 @@ export function installTerrainSurfaceWorker(
           const data: MeshData = {
             name: mesh.name,
             castShadow: mesh.castShadow,
+            ...(mesh.userData.shadowCaster === true ? { structure: true } : {}),
+            ...(mesh.userData[SMALL_CASTER] === true ? { smallCaster: true } : {}),
             sphere: [0, 0, 0, 0],
           };
           if (instances.isInstancedMesh) {
@@ -223,7 +231,9 @@ export function installTerrainSurfaceWorker(
             if (data.instanceColors) transfer.push(data.instanceColors.buffer as ArrayBuffer);
           } else {
             if (simplify !== undefined && LEVELED.test(mesh.name)) {
-              const parts = levelTerrainMesh(mesh.geometry, simplify);
+              const parts = levelTerrainMesh(mesh.geometry, simplify, {
+                shadow: data.structure === true,
+              });
               if (parts !== undefined) data.parts = parts;
             }
             mesh.geometry.computeBoundingSphere();
@@ -471,7 +481,6 @@ export function createTerrainSurfaceWorkerBridge(
         if (data.instanceColors)
           instances.instanceColor = new THREE.InstancedBufferAttribute(data.instanceColors, 3);
         instances.boundingSphere = sphere;
-        instances.castShadow = true;
         instances.userData.terrainOwnedInstances = true;
         mesh = instances;
       } else {
@@ -510,6 +519,8 @@ export function createTerrainSurfaceWorkerBridge(
       }
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;
+      if (data.structure) castStructureShadow(mesh);
+      if (data.smallCaster) mesh.userData[SMALL_CASTER] = true;
       mesh.receiveShadow = true;
       if (isAircraftPavementMesh(data.name)) tagAirportPavement(mesh);
       group.add(mesh);

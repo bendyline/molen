@@ -530,7 +530,10 @@ vegetation and cover can share a parent and its four children.
 With `shadows: true` every tile surface and layer mesh receives sun shadows, and layer meshes
 taller than `shadowCasterHeight` (default 1.5 m: buildings, trees, landmarks) cast them. A layer
 marks draped parts with `userData.shadowCaster = false` (inherited by their children; landcover,
-water and road surfaces are marked) and water with `userData.shadowReceiver = false`.
+water and road surfaces are marked) and water with `userData.shadowReceiver = false`. A part that
+stands on such ground casts by saying so itself, `userData.shadowCaster = true`: bridges, ramps and
+parked cars do. On WebGL, batches of lower things (shrubs, racks, and a street's posts, lamps and
+signs) cast where the camera is close; see `SMALL_CASTER` in the sky guide.
 
 `TerrainPyramidTileLayer` provides the same classification/hydrology/human-feature lifecycle over
 adaptive tiles. Its optional inclusive `minLevel`/`maxLevel` bounds keep expensive decoration off

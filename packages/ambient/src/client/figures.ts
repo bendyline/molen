@@ -7,6 +7,7 @@
  * point (`lookAt`), which is how a host draws its own characters with the same bodies.
  */
 
+import { MOVING_CASTERS } from '@bendyline/molen-client/instancing';
 import {
   applyPose,
   createFigureMaterial,
@@ -184,6 +185,7 @@ export class AmbientFigures {
     private readonly figureStyle: FigureStyle = 'classic',
   ) {
     this.group.name = 'ambient:figures';
+    this.group.userData[MOVING_CASTERS] = true;
   }
 
   setBudget(budget: Partial<FigureBudget>): void {

@@ -5,11 +5,12 @@
 // reads this one instead (sun-shadow.ts), and it fades out toward its own edge.
 //
 // It is drawn by three's own shadow pass, for a light that is not in the scene, from the
-// host's static root only: a moving caster would leave its shadow behind between redraws. It is
-// redrawn when the camera has left its middle, when the sun has moved, and about once a second
+// host's static root only, less the groups under it that move (moving-casters.ts): a moving caster
+// would leave its shadow behind between redraws. It is redrawn when the camera has left its middle, when the sun has moved, and about once a second
 // for scenery that streamed in, not every frame.
 
 import * as THREE from 'three';
+import { MOVING_CASTERS } from './moving-casters';
 import { focusDirectionalShadow } from './shadow-focus';
 import { HANDOVER, noShadowMap } from './sun-shadow';
 
@@ -118,7 +119,15 @@ export class FarShadow {
       this.pending = false;
       const started = performance.now();
       this.light.shadow.needsUpdate = true;
-      render.call(shadowMap, [this.light], this.casters, camera);
+      const moving = this.casters.children.filter(
+        (child) => child.visible && child.userData[MOVING_CASTERS] === true,
+      );
+      for (const child of moving) child.visible = false;
+      try {
+        render.call(shadowMap, [this.light], this.casters, camera);
+      } finally {
+        for (const child of moving) child.visible = true;
+      }
       this.lastDrawMs = performance.now() - started;
       const map = this.light.shadow.map;
       const depth = map?.depthTexture;

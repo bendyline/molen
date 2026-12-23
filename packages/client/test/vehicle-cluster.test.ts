@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { speedometerAngle, speedometerScale } from '../src/speedometer';
+import { castOnly } from '../src/three/shadow-only';
 import {
   createVehicleClusterGauges,
   findVehicleCluster,
@@ -134,7 +135,10 @@ describe('findVehicleCluster', () => {
         ink,
       ),
     );
-    const model = new THREE.Group().add(glass, marks, wheel, needle(0.49, 0.95, 0.04));
+    // As does the car's shadow caster, one shape of the whole cabin that no view draws.
+    const caster = (wheel.children[0] as THREE.Mesh).clone();
+    castOnly(caster);
+    const model = new THREE.Group().add(glass, marks, wheel, caster, needle(0.49, 0.95, 0.04));
     const cluster = findVehicleCluster(model, { eye: EYE });
     expect(cluster?.kind).toBe('screen');
     if (cluster?.kind !== 'screen') return;

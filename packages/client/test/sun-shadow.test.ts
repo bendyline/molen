@@ -98,7 +98,7 @@ const view = (overrides: Partial<NearShadowView> = {}): NearShadowView => ({
 });
 
 describe('the near shadow map', () => {
-  it('is drawn with the scene’s own lights, once a frame, and leaves their list alone', () => {
+  it('is drawn in a pass of its own after the scene’s lights, once a frame', () => {
     const { renderer, drawn, frame } = fakeRenderer();
     const near = new NearShadow(renderer);
     const scene = new THREE.Scene();
@@ -112,10 +112,10 @@ describe('the near shadow map', () => {
     frame(new THREE.Scene(), lights);
     expect(drawn[0]).toEqual([sun]);
     frame(scene, lights);
-    expect(drawn[1]).toHaveLength(2);
-    expect(drawn[1]?.[0]).toBe(sun);
+    // By itself: each map's pass is given its own small things (small-casters.ts).
+    expect(drawn.slice(1)).toEqual([[sun], [near.light]]);
     // Never in the scene: three would light everything with it.
-    expect(drawn[1]?.[1]?.parent).toBeNull();
+    expect(near.light.parent).toBeNull();
     // Three hands this same list to its lighting after the pass.
     expect(lights).toEqual([sun]);
     expect(state.x).toBe(1);
@@ -123,7 +123,7 @@ describe('the near shadow map', () => {
     expect((near.uniforms.molenNearShadowMap.value as THREE.DepthTexture).image.width).toBe(4);
     // The scene drawn a second time in the frame: the map stands.
     frame(scene, lights);
-    expect(drawn[2]).toEqual([sun]);
+    expect(drawn.slice(3)).toEqual([[sun]]);
 
     near.update(scene, view());
     frame(scene, lights);

@@ -116,8 +116,8 @@ const AMBIENT = [
  * while it still filled a good part of the screen, from a car's own seat or a chase camera; High
  * and Ultra make the change farther off. Traffic's models are merged (molen-ambient's
  * car-merge.ts), some 45 draws each and one for the shadow. A parked car can be boarded, so it keeps
- * its model's hundred and twenty meshes, every one drawn again for its shadow: eight of them cost
- * what a downtown's buildings do, and only Ultra reaches for them past where Balanced does.
+ * its model's hundred and twenty meshes, and casts its shadow from some 17 (vehicles.ts,
+ * `castInParts`): only Ultra reaches for them past where Balanced does.
  */
 const CAR_MODEL_REACH = [45, 45, 45, 45, 70, 100] as const;
 const PARKED_CAR_REACH = [45, 45, 45, 45, 45, 100] as const;

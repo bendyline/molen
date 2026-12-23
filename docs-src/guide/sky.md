@@ -140,6 +140,18 @@ it, standing or moving, and it is drawn every frame the focus names it: in a Sea
 (3072 at `'high'`, 36 MB), lets them go after ten seconds unused, and is left out where it would be
 hardly finer than the focused map. `renderer.nearShadowInfo` reports its radius, texel size and
 how often it was drawn.
+Small things that come in thousands (lamp posts, signals, shrubs, bike racks) are better kept out
+of the maps as they stand: a district's posts are one batch, and WebGL draws all of a batch or none
+of it. Leave `castShadow` off and set `mesh.userData[SMALL_CASTER] = true` on the mesh, inside a
+group from `renderer.createRenderGroup()`. Those near the camera then cast on WebGL, copied into
+batches that only the near and the focused map draw: each as far off as 80 times its height, where
+it is at least a texel wide, and while the map's texels are 16 cm or finer (a walking or driving
+view). What is lower than 25 cm casts nothing. For a batch whose instances stand still, or a mesh
+of a few thousand triangles: the copies are made again as the camera moves on and at most four
+times a second for what changed. `renderer.smallCastersInfo` counts what each map was given.
+A thing of many meshes can cast from one plain shape instead: `castOnly(mesh)` puts a mesh in
+render layer 30 (`SHADOW_ONLY_LAYER`), which a `Renderer`'s shadow maps draw on both backends and
+views and raycasts pass over. Turn `castShadow` off on the meshes it stands for.
 A focused map sized for what is close ends close: over a city it stops a few hundred meters
 out, and buildings gain their shadows as it reaches them. `far: { center, radius }` is the wider
 square, drawn from the scenery a host passes to
@@ -147,7 +159,10 @@ square, drawn from the scenery a host passes to
 Surfaces past the focused map then read the far one, which fades out toward its own edge. Only
 what is under `root` casts into it, because it is not drawn every frame: it is redrawn when its
 center has moved an eighth of its radius, when the sun has moved, and once a second for scenery
-that has arrived, so a moving caster would leave its shadow behind. It is at most 2048 texels
+that has arrived, so a moving caster would leave its shadow behind. Where things that move hang
+under `root` too, set `group.userData[MOVING_CASTERS] = true` on the group that holds them, a direct
+child of `root`, and the far map leaves it out; the ambient renderers and the Earth view mark their
+own. It is at most 2048 texels
 across (meters a texel: a house's shadow, not a chimney's) and costs under a millisecond of
 main thread each time it is drawn. `renderer.farShadowInfo` reports its radius, how often it has
 been drawn and how long the last drawing took.
@@ -158,8 +173,10 @@ texels are over 0.3 m (a flying view above about 150 m at the high quality) stan
 drawings, longer the coarser it is, up to a quarter of a second from 1.2 m texels; and a map whose
 sun gives no light stands all night. A standing map keeps the box it was drawn for, so lookups go
 on matching it, and it is drawn again at once when the focus has left the middle of the box, when
-the sun or the world origin has moved, and when a new kind of caster arrives. Walking and driving
-views are unchanged (their texels are 4 to 14 cm), and a moving subject keeps its own map, below.
+the sun or the world origin has moved, and when a new kind of caster arrives. A car at 50 km/h is
+several meters past its own shadow by then: for an instanced batch of movers call `castMoving(mesh)`
+in place of setting `castShadow`, and it casts into the maps drawn every frame and no other. Walking
+and driving views are unchanged (their texels are 4 to 14 cm), and a moving subject keeps its own map, below.
 `holdShadows: false` on the viewer draws the map every frame, and `renderer.shadowHoldInfo` counts
 the frames it could have stood and the drawings among them.
 A focused map is fixed to the ground, so a moving object is drawn into different texels every

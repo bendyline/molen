@@ -221,6 +221,12 @@ frame's own draws alone, so collision, shadow maps and WebGPU see the mesh as bu
 street and land-cover workers make both (see
 [surface rendering](surface-rendering.md#shared-rendering-api)).
 
+A structure of thousands of triangles that casts (a tile's bridges and ramps) can have runs of its
+own for shadow maps, `renderParts.shadow`: they hold to its shape and not to its normals or colors.
+`castStructure(mesh)` has each of the sun's maps draw the smallest version that strays from the mesh
+by no more than a texel, and offsets its depth so that a wall drawn from both sides does not shade
+itself (WebGL).
+
 In that Osaka street a frame went from 1,470 draws and 9.7 million triangles to 390 and 2.1
 million, its GPU time from 9.6 to 3.6 ms and its main thread's from 6.6 to 5.8 ms, 1.4 ms of it
 spent finding what to leave out; 107 of 3.7 million pixels differed by more than two levels of
@@ -278,7 +284,23 @@ mesh of the whole body (glass left out, so light still falls through the windows
 car instead of 248. Standing on a downtown Seattle street at High, eight such cars had taken half of
 the shadow pass's 1,000 draws and the frame had 1,900; with them merged it has 1,170, the picture
 the same to a few hundred edge pixels. The merge runs in 3 ms slices, 15 ms in all. Cars parked
-where a viewer can board them stay as authored, so they are the dear ones (`parkedCarReach`).
+where a viewer can board them keep their meshes in the view, so they are the dear ones there
+(`parkedCarReach`); their shadows are cast by part, below.
+
+Traffic past the reach of those models is drawn as instanced proxies, a batch for every size of car,
+and casts its shadows from batches of its own: three for all sizes of car (a tall one, a hatchback
+and a saloon, each stretched to its car's size) and one for each kind of bus, cycle, rail car and
+boat. Eighty cars on a Seattle avenue add three draws and 12,000 triangles to a shadow map. In
+flight, where the map stands between drawings, they cast nothing.
+
+Every vehicle on land drawn in full casts by part: `castByPart` (molen-ambient's client) gives a
+model one caster for its body and one for each part that moves or comes off by itself, in place of
+each of its meshes. A car has its wheels, doors, hood and trunk apart, and its glass, which breaks
+pane by pane: a parked car took 126 draws in each shadow map it fell in and takes 16, for the same
+triangles, so a door's shadow still opens with the door. A rail car has its two trucks: six freight
+cars took 166 and take 18. The shapes are made as the model loads, in 3 ms slices, and hold about
+0.45 MB a car. No view draws them, only shadow maps (`castOnly`, see [the sky guide](sky.md)); the
+view still draws the models mesh by mesh.
 
 Far detail stops drawing: a surface tile's signs, fixtures,
 signal lenses, markings and parked cars past their draw distance (`updateDetail`, see

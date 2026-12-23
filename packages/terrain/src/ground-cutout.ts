@@ -847,7 +847,8 @@ function* terrainGroundCutSteps(
   const index = source.index;
   const count = index?.count ?? source.getAttribute('position').count;
   // A mesh in parts is cut part by part, and so is every coarser version of them, which lie past
-  // its draw range (mesh-levels.ts): the cut then has the same parts, wherever they landed.
+  // its draw range (mesh-levels.ts), and each version for shadow maps, which is one run: the cut
+  // then has the same parts, wherever they landed.
   const whole = partsOf(source);
   const ranges: { start: number; end: number; materialIndex?: number }[] =
     whole === undefined
@@ -862,12 +863,15 @@ function* terrainGroundCutSteps(
             ...(group.materialIndex === undefined ? {} : { materialIndex: group.materialIndex }),
           }),
         )
-      : partVersions(whole).flatMap((starts) =>
-          Array.from({ length: starts.length - 1 }, (_, part) => ({
-            start: starts[part] as number,
-            end: starts[part + 1] as number,
-          })),
-        );
+      : [
+          ...partVersions(whole).flatMap((starts) =>
+            Array.from({ length: starts.length - 1 }, (_, part) => ({
+              start: starts[part] as number,
+              end: starts[part + 1] as number,
+            })),
+          ),
+          ...(whole.shadow ?? []).map(({ start, count }) => ({ start, end: start + count })),
+        ];
   /** Where each range's triangles begin in the cut. */
   const landed: number[] = [];
   const result = new THREE.BufferGeometry();
@@ -1283,6 +1287,8 @@ function cutParts(
   );
   const boxes = parts.boxes.slice();
   for (let b = 1; b < boxes.length; b += 6) boxes[b] = Math.min(boxes[b] as number, lowest);
+  /** Where the runs for shadow maps landed, after the parts of every version. */
+  const runs = landed.slice(partVersions(parts).length * count);
   return {
     boxes,
     starts: versionAt(0),
@@ -1290,6 +1296,14 @@ function cutParts(
       ? {}
       : {
           levels: parts.levels.map(({ error }, level) => ({ error, starts: versionAt(level + 1) })),
+        }),
+    ...(parts.shadow === undefined
+      ? {}
+      : {
+          shadow: parts.shadow.map(({ error }, run) => {
+            const start = runs[run] as number;
+            return { error, start, count: (runs[run + 1] as number) - start };
+          }),
         }),
   };
 }

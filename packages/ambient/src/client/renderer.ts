@@ -7,6 +7,7 @@ import type { RailVehicleProfile, VehicleData } from '@bendyline/molen-schema';
  */
 
 import type { SceneAdmission } from '@bendyline/molen-client';
+import { MOVING_CASTERS } from '@bendyline/molen-client/instancing';
 import type { VehicleLamps } from '@bendyline/molen-client/vehicles';
 import { cycleRiderPose, type FigureData, type FigureStyle } from '@bendyline/molen-figures/client';
 import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
@@ -190,6 +191,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
   const { world } = options;
   const object = new THREE.Group();
   object.name = 'ambient';
+  object.userData[MOVING_CASTERS] = true;
   options.parent.add(object);
   const batches = new ProxyBatches(options.prepare);
   object.add(batches.group);

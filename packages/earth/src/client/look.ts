@@ -145,8 +145,9 @@ export function earthNightFactor(sunAltitudeDeg: number): number {
 
 /**
  * Layer meshes taller than this many meters cast sun shadows: buildings, trees and landmarks.
- * Shrubs, brambles and saplings (up to 3.4 m) stay out of the shadow pass, where they drew
- * about a sixth of its triangles for shadows lost under the canopy's.
+ * Shrubs, brambles and saplings (up to 3.4 m) stay out of the shadow pass over the whole map,
+ * where they drew about a sixth of its triangles for shadows lost under the canopy's. On WebGL
+ * those near the camera cast all the same (`SMALL_CASTER`).
  */
 export const EARTH_SHADOW_CASTER_HEIGHT = 3.5;
 

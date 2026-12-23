@@ -12,14 +12,14 @@
  * animation moves on a signal traffic sends (`TRAFFIC_SIGNALS`). Every other animated node (a door,
  * a wiper, the steering wheel) rests as authored, its meshes merged with the body.
  *
- * Related: merge.ts, detail.ts (the pool that calls this), molen-client's vehicle-lamps.ts.
+ * Related: merge.ts, shadow-caster.ts, detail.ts (the pool that calls this), molen-client's vehicle-lamps.ts.
  */
 
-import { isGlass, isVehicleLampMesh } from '@bendyline/molen-client/vehicles';
+import { isVehicleLampMesh } from '@bendyline/molen-client/vehicles';
 import type { VehicleData } from '@bendyline/molen-schema';
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mergeUnder, packed, transformedCopy } from './merge';
+import type * as THREE from 'three';
+import { mergeUnder } from './merge';
+import { casterSteps } from './shadow-caster';
 
 /** The signals `VehicleDetail.update` gives a car's visual; anything else in its model rests. */
 const TRAFFIC_SIGNALS: ReadonlySet<string> = new Set(['headlights', 'brake']);
@@ -47,47 +47,17 @@ function movingNodes(visual: VehicleData['visual']): Set<string> {
 /**
  * The whole car as one shape for the sun's map, in the model's frame, its wheels too (round, so
  * their turning does not show) and its glass not, so the sun still falls through the windows onto
- * the road. It draws no color and no depth of its own in the view. Yields
- * after each part.
+ * the road. Yields after each part.
  */
-function* shadowCaster(
+function shadowCaster(
   model: THREE.Object3D,
   paint: string | undefined,
 ): Generator<void, THREE.Mesh | undefined> {
-  const toModel = new THREE.Matrix4().copy(model.matrixWorld).invert();
-  const transform = new THREE.Matrix4();
-  const parts: THREE.BufferGeometry[] = [];
-  let side: THREE.Side = THREE.DoubleSide;
   const meshes: THREE.Mesh[] = [];
   model.traverseVisible((object) => {
     if ((object as THREE.Mesh).isMesh) meshes.push(object as THREE.Mesh);
   });
-  for (const mesh of meshes) {
-    if (Array.isArray(mesh.material) || isGlass(mesh)) continue;
-    if (mesh.material.name === paint) side = mesh.material.side;
-    const position = mesh.geometry.getAttribute('position');
-    if (position === undefined) continue;
-    const part = new THREE.BufferGeometry();
-    transform.multiplyMatrices(toModel, mesh.matrixWorld);
-    part.setAttribute(
-      'position',
-      new THREE.BufferAttribute(transformedCopy(position, transform), position.itemSize),
-    );
-    part.setIndex(
-      mesh.geometry.index?.clone() ?? [...new Array<number>(position.count)].map((_, i) => i),
-    );
-    parts.push(part);
-    yield;
-  }
-  const geometry = parts.length > 0 ? mergeGeometries(parts, false) : null;
-  for (const part of parts) part.dispose();
-  if (geometry === null) return undefined;
-  yield;
-  const material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side });
-  material.name = CASTER;
-  const caster = packed(geometry, material);
-  caster.name = CASTER;
-  return caster;
+  return casterSteps(model, meshes, paint, CASTER);
 }
 
 /**

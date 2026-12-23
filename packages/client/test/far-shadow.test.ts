@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { FarShadow, type FarShadowView } from '../src/three/far-shadow';
+import { MOVING_CASTERS } from '../src/three/moving-casters';
 
 /** three's shadow pass, as far as the far map uses it: a map for each light it is given. */
 function fakeRenderer(): {
@@ -91,6 +92,31 @@ describe('the far shadow map', () => {
     far.update(undefined);
     expect(state.x).toBe(0);
     expect(far.info).toBeUndefined();
+    far.dispose();
+  });
+
+  it('leaves out what moves, for its drawing alone', () => {
+    const { renderer, render, frame } = fakeRenderer();
+    const far = new FarShadow(renderer);
+    const scene = new THREE.Scene();
+    const casters = new THREE.Group();
+    const [ground, traffic, parked] = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
+    traffic.userData[MOVING_CASTERS] = true;
+    parked.userData[MOVING_CASTERS] = true;
+    parked.visible = false;
+    casters.add(ground, traffic, parked);
+    far.setCasters(scene, casters);
+    let drawn: boolean[] = [];
+    const draw = render.getMockImplementation() as (...args: unknown[]) => void;
+    render.mockImplementation((lights, root) => {
+      if (root === casters) drawn = casters.children.map((child) => child.visible);
+      draw(lights);
+    });
+    far.update(view());
+    frame(scene);
+    expect(drawn).toEqual([true, false, false]);
+    // On show again for the view, but for what its owner had hidden.
+    expect(casters.children.map((child) => child.visible)).toEqual([true, true, false]);
     far.dispose();
   });
 

@@ -161,6 +161,22 @@ export function threeWheelerProxyGeometry(spec: VehicleProxyDimensions): THREE.B
 }
 
 /**
+ * Which outline {@link vehicleProxyGeometry} gives a car of these dimensions. Two cars of the same
+ * outline differ by a scale along each axis, but for the size of their wheels and the few
+ * centimeters under their sills.
+ */
+export type VehicleSilhouette = 'tall' | 'hatch' | 'saloon';
+
+export function vehicleSilhouette({
+  width,
+  length,
+  height,
+}: Pick<VehicleProxyDimensions, 'width' | 'length' | 'height'>): VehicleSilhouette {
+  if (height / width > 0.9) return 'tall';
+  return length / width < 2.4 ? 'hatch' : 'saloon';
+}
+
+/**
  * Shared street-distance silhouette for parked cars and instanced traffic. Painted faces come
  * first so a static batch can tint the body and roof without tinting the glass, tyres or lamps.
  * 148 triangles, one material, no textures or model downloads. Never dispose the cached result.
@@ -190,8 +206,9 @@ export function vehicleProxyGeometry(spec: VehicleProxyDimensions): THREE.Buffer
   const bottom = r * 1.2;
   const belt = h * 0.57;
   // Tall vehicles and short hatchbacks get a longer cabin and a more upright rear window.
-  const tall = h / w > 0.9;
-  const hatch = tall || l / w < 2.4;
+  const outline = vehicleSilhouette(spec);
+  const tall = outline === 'tall';
+  const hatch = outline !== 'saloon';
   const rearBase = l * (hatch ? -0.44 : -0.32);
   const rearRoof = l * (hatch ? -0.34 : -0.18);
   const frontBase = l * 0.27;

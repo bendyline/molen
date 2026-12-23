@@ -1,5 +1,6 @@
+import { castByPart, inSlices } from '@bendyline/molen-ambient/client';
 import type { AmbientOccupant } from '@bendyline/molen-ambient/kernel';
-import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
+import { MOVING_CASTERS, readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import {
@@ -124,11 +125,11 @@ const PARKED_MODEL_NEAR = 45;
 const PARKED_MODEL_HOLD = 1.45;
 /**
  * The same for cars a crowd offers (`userData.vehiclesNear`: a garage's stalls, a street's curbs).
- * An authored car is dozens of meshes, each drawn again for every shadow cascade it falls in: a
- * street lined with parked cars held eight within 45 m of a walker, 600 to 900 draws more at High
- * on any residential street, and two within 20 m were still 400. Within 12 m it is the car
- * beside the walker; in a garage the nearest eight stalls are nearer than that. The top levels
- * reach a little farther (`EarthAmbientBudget.curbCarReach`).
+ * An authored car is some 120 meshes, and 17 more draws in every shadow map it falls in
+ * (`castInParts`): a street lined with parked cars held eight within 45 m of a walker, a thousand
+ * draws more on any residential street. Within 12 m it is the car beside the walker; in a garage the
+ * nearest eight stalls are nearer than that. The top levels reach a little farther
+ * (`EarthAmbientBudget.curbCarReach`).
  */
 const CROWD_MODEL_NEAR = 12;
 const CROWD_MODEL_HOLD = 1.5;
@@ -357,6 +358,41 @@ function sailRigPart(node: THREE.Object3D): SailRigPart {
     base: node.quaternion.clone(),
     camber,
   };
+}
+
+/** The nodes of a rail car's model that turn to the track under it (`EarthVehicles.swivelTrucks`). */
+const TRUCKS: readonly string[] = ['truck-front', 'truck-rear'];
+
+/**
+ * Have a vehicle on land cast its shadow part by part, not mesh by mesh: a car is some 120 meshes
+ * and a rail car 25 to 30, and a shadow map drew every one. A part is what moves or can break off by
+ * itself: the body, each wheel, door and lid, a train's trucks. The wipers rest with the body: their
+ * shadow is lost in the scuttle's. A boat keeps its own: its sails take their shape as they fill.
+ * Undefined where there is nothing to wait for.
+ */
+function castInParts(
+  visual: VehicleVisual,
+  vehicle: VehicleData | BoatData,
+): Promise<void> | undefined {
+  // Only a hull has a draft.
+  if ('draft' in vehicle.spec) return undefined;
+  const { spec, visual: model } = vehicle as VehicleData;
+  const parts = new Set([
+    ...TRUCKS,
+    ...model.wheelNodes,
+    ...(model.animation?.bindings ?? [])
+      .filter(({ source }) => source !== 'wipers')
+      .map(({ node }) => node),
+    ...(spec.collisionParts ?? []).flatMap(({ nodes }) => nodes),
+  ]);
+  return inSlices(
+    castByPart(visual.object, {
+      moves: (node) =>
+        parts.has((node.userData.name as string | undefined) ?? node.name) ||
+        node.name.startsWith('section:'),
+      ...(model.paintMaterial !== undefined ? { paint: model.paintMaterial } : {}),
+    }),
+  );
 }
 
 /** The entity id a moored boat's drivable stand-in takes: offered by `nearest` before it exists. */
@@ -649,6 +685,7 @@ export class EarthVehicles {
     this.clusterUnit = options.speedUnit ?? 'km/h';
     const root = this.root;
     this.object.name = 'earth:vehicles';
+    this.object.userData[MOVING_CASTERS] = true;
     root.add(this.object);
     if (!this.world.exists(PLAYER))
       this.world.spawnRaw({ transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] } }, PLAYER);
@@ -2736,8 +2773,11 @@ export class EarthVehicles {
     const wanted = (): boolean => !this.disposed && this.preloaded.get(id) === entry;
     void this.loadModel(vehicle.kind)
       .then(
-        (model) => {
-          if (wanted()) entry.visual = createVehicleVisual(model, vehicle, livery, glass);
+        async (model) => {
+          if (!wanted()) return;
+          entry.visual = createVehicleVisual(model, vehicle, livery, glass);
+          const casting = castInParts(entry.visual, vehicle);
+          if (casting !== undefined) await casting;
         },
         (error: unknown) => {
           this.message = `Vehicle model could not load: ${String(error)}`;
@@ -3162,6 +3202,8 @@ export class EarthVehicles {
         this.world.get(id, Livery),
         this.world.get(id, Glass),
       );
+      const casting = castInParts(visual, vehicle);
+      if (casting !== undefined) await casting;
       if (
         this.disposed ||
         controller.signal.aborted ||

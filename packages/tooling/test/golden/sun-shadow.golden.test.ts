@@ -119,6 +119,32 @@ it('draws the same with standard depth, into maps of depth alone', async () => {
   expect(apart).toBeLessThan(WIDTH * HEIGHT * 0.001);
 }, 60_000);
 
+it('casts small things near the camera from a batch that casts nothing itself', async () => {
+  const plain = await draw('posts-plain', { posts: 'plain' });
+  const marked = await draw('posts-marked', { posts: 'marked' });
+  expect(plain.posts).toEqual([0, 0]);
+  // The far post stands past what the near map takes in.
+  expect(marked.posts).toEqual([1, 2]);
+  expect(marked.scene[1]).toBe(marked.scene[0]);
+  /** Pixels the mark darkens and lightens in a part of the picture. */
+  const changed = (x0: number, x1: number, y0: number, y1: number): [number, number] => {
+    let darker = 0,
+      lighter = 0;
+    for (let y = y0; y < y1; y++)
+      for (let x = x0; x < x1; x++) {
+        const by = marked.at(x, y) - plain.at(x, y);
+        if (by < -20) darker++;
+        else if (by > 4) lighter++;
+      }
+    return [darker, lighter];
+  };
+  const [near] = changed(200, WIDTH, HEIGHT / 2 + 40, HEIGHT);
+  const [far] = changed(0, 178, 0, HEIGHT / 2 + 40);
+  expect(near, 'the near post on the ground').toBeGreaterThan(100);
+  expect(far, 'the far post on the ground').toBeGreaterThan(8);
+  expect(changed(0, WIDTH, 0, HEIGHT)[1]).toBe(0);
+}, 60_000);
+
 it('reports nothing to the console', () => {
   expect(errors).toEqual([]);
 });

@@ -148,6 +148,57 @@ describe('levelTerrainMesh', () => {
       expect(color.getX(v)).toBeCloseTo(position.getZ(v) < SIZE / 4 ? 0.2 : 0.5, 5);
   });
 
+  it('adds versions of a hard-edged deck for shadow maps, whole and far smaller', () => {
+    // A road 10 m wide and 1 m deep climbing round a bend, each of its four sides with its own
+    // normals: three vertices, or four, wherever two sections meet.
+    const sections = 1_200;
+    const at = (i: number, across: number, up: number): [number, number, number] => {
+      const turn = i / 600;
+      const radius = 400 + across;
+      return [radius * Math.cos(turn), 8 + i * 0.01 + up, radius * Math.sin(turn)];
+    };
+    const ring = [
+      [-5, 0],
+      [5, 0],
+      [5, -1],
+      [-5, -1],
+    ] as const;
+    const positions: number[] = [],
+      index: number[] = [];
+    for (let side = 0; side < 4; side++)
+      for (let i = 0; i <= sections; i++) {
+        const [a, b] = [ring[side], ring[(side + 1) % 4]] as [readonly [number, number], typeof a];
+        positions.push(...at(i, ...a), ...at(i, ...b));
+        const v = positions.length / 3;
+        if (i > 0) index.push(v - 4, v - 3, v - 2, v - 2, v - 3, v - 1);
+      }
+    const deck = (): THREE.BufferGeometry => {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setIndex(index);
+      geometry.computeVertexNormals();
+      return geometry;
+    };
+    const geometry = deck();
+    const parts = levelTerrainMesh(geometry, simplifier, { shadow: true }) as RenderParts;
+    expect(geometry.drawRange).toEqual({ start: 0, count: index.length });
+    const [near, far] = parts.shadow ?? [];
+    expect([near?.error, far?.error]).toEqual([0.25, 1.5]);
+    expect(near?.start).toBe(endOf(versionsOf(parts).at(-1) as Uint32Array));
+    expect(far?.start).toBe((near?.start ?? 0) + (near?.count ?? 0));
+    expect((far?.start ?? 0) + (far?.count ?? 0)).toBe(geometry.index?.count);
+    expect(near?.count).toBeLessThan(index.length / 20);
+    expect(far?.count).toBeLessThan(near?.count as number);
+    // What a high sun sees of it stays, top and bottom.
+    const whole = areaOf(geometry, 0, index.length);
+    for (const { start, count } of parts.shadow ?? [])
+      expect(areaOf(geometry, start, start + count) / whole).toBeCloseTo(1, 1);
+    // Not asked for, or by a host's simplifier that cannot: none.
+    expect(levelTerrainMesh(deck(), simplifier)?.shadow).toBeUndefined();
+    const { simplify: _, ...old } = MeshoptSimplifier;
+    expect(levelTerrainMesh(deck(), old, { shadow: true })?.shadow).toBeUndefined();
+  });
+
   it('leaves a small mesh as it was', () => {
     const geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
     const index = geometry.index;
@@ -158,7 +209,7 @@ describe('levelTerrainMesh', () => {
 
   it('is cut for an opening in every version, away as here', () => {
     const geometry = ground();
-    const parts = levelTerrainMesh(geometry, simplifier) as RenderParts;
+    const parts = levelTerrainMesh(geometry, simplifier, { shadow: true }) as RenderParts;
     const hole = [
       [300, 300],
       [420, 310],
@@ -176,7 +227,14 @@ describe('levelTerrainMesh', () => {
       made.setAttribute(name, new THREE.BufferAttribute(array, itemSize, normalized));
     made.setIndex(new THREE.BufferAttribute(result.index as Uint32Array, 1));
     const versions = versionsOf(cut);
-    expect(endOf(versions.at(-1) as Uint32Array)).toBe(made.index?.count);
+    // The versions for shadow maps follow the rest, to the end of the index.
+    let at = endOf(versions.at(-1) as Uint32Array);
+    expect(cut.shadow?.map(({ error }) => error)).toEqual([0.25, 1.5]);
+    for (const { start, count } of cut.shadow ?? []) {
+      expect(start).toBe(at);
+      at += count;
+    }
+    expect(at).toBe(made.index?.count);
     const shape = new THREE.Shape(hole.map(([x, z]) => new THREE.Vector2(x, z)));
     const open = Math.abs(THREE.ShapeUtils.area(shape.getPoints()));
     versionsOf(parts).forEach((before, version) => {
@@ -184,6 +242,13 @@ describe('levelTerrainMesh', () => {
       const taken =
         areaOf(geometry, before[0] as number, endOf(before)) -
         areaOf(made, after[0] as number, endOf(after));
+      expect(taken / open).toBeCloseTo(1, 1);
+    });
+    parts.shadow?.forEach((before, run) => {
+      const after = cut.shadow?.[run] as typeof before;
+      const taken =
+        areaOf(geometry, before.start, before.start + before.count) -
+        areaOf(made, after.start, after.start + after.count);
       expect(taken / open).toBeCloseTo(1, 1);
     });
   });

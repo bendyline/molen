@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { SMALL_CASTER } from '@bendyline/molen-client/instancing';
 import { loadFontLibrary } from '@bendyline/molen-materials/text';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
@@ -547,6 +548,12 @@ describe('surface worker', () => {
             attr,
           );
         expect(mesh.castShadow).toBe(expected.castShadow);
+        // What casts though the street does not, and what casts near the camera alone.
+        for (const key of ['shadowCaster', SMALL_CASTER])
+          expect(mesh.userData[key]).toBe(expected.userData[key]);
+        expect(Object.hasOwn(mesh, 'onBeforeShadow')).toBe(
+          Object.hasOwn(expected, 'onBeforeShadow'),
+        );
         expect(mesh.receiveShadow).toBe(expected.receiveShadow);
         expect((mesh.material as THREE.MeshStandardMaterial).roughness).toBe(
           (expected.material as THREE.MeshStandardMaterial).roughness,

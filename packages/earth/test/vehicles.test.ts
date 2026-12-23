@@ -111,6 +111,51 @@ describe('earth vehicles', () => {
     }
   });
 
+  it('casts a parked car’s shadow by what moves, and its glass pane by pane', async () => {
+    const { root, vehicles } = setup();
+    vehicles.dispose();
+    const paint = new THREE.MeshStandardMaterial({ name: 'paint' });
+    const glazing = new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.3 });
+    const node = (name: string, material: THREE.Material, meshes: number): THREE.Group => {
+      const group = new THREE.Group();
+      group.name = name;
+      for (let i = 0; i < meshes; i++) group.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+      return group;
+    };
+    const { visual } = ENTITY_TYPES.component<VehicleData>(SEDAN, 'vehicle');
+    const wheels = visual.wheelNodes.map((name) => node(name, paint, 3));
+    expect(wheels).toHaveLength(4);
+    const parked = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () =>
+        new THREE.Group().add(
+          node('shell', paint, 20),
+          node('windows', glazing, 2),
+          node('wiper-1', paint, 2),
+          node('doorFrontLeft', paint, 5).add(node('pane', glazing, 1)),
+          ...wheels,
+        ),
+      types: ENTITY_TYPES,
+    });
+    try {
+      parked.sync(0, [1000, 1.7, 2010]);
+      await vi.waitFor(() => expect(parked.object.children).toHaveLength(1));
+      const casts: string[] = [];
+      const model = parked.object.children[0] as THREE.Object3D;
+      model.traverse((object) => {
+        if ((object as THREE.Mesh).isMesh && object.castShadow)
+          casts.push(object.parent === model ? 'body' : (object.parent?.name ?? ''));
+      });
+      const panes = ['pane', 'windows', 'windows'];
+      expect(casts.sort()).toEqual(
+        ['body', 'doorFrontLeft', ...panes, ...visual.wheelNodes].sort(),
+      );
+    } finally {
+      parked.dispose();
+    }
+  });
+
   it('gives a crowd’s cars (a street’s curbs) their models from nearer, with the same hysteresis', async () => {
     vi.useFakeTimers({ toFake: ['performance'] });
     const { tile, placements, vehicles } = setup();
@@ -1487,8 +1532,7 @@ it('lays a live cluster on the driven car: a numbered speedometer left, the tach
   });
   try {
     const id = vehicles.spawn(SEDAN, [0, 0.3, 0], 0, { retain: true }) as string;
-    for (let i = 0; i < 4; i++) await Promise.resolve();
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await vi.waitFor(() => expect(vehicles.object.children).toHaveLength(1));
     vehicles.render();
     expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
     expect(vehicles.board(id)).toBe(true);

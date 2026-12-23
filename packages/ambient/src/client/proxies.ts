@@ -9,6 +9,7 @@ import {
   threeWheelerProxyGeometry,
   twoWheelerProxyGeometry,
   vehicleProxyGeometry,
+  vehicleSilhouette,
 } from '@bendyline/molen-client/vehicles';
 import type { RailVehicleProfile } from '@bendyline/molen-schema';
 import * as THREE from 'three';
@@ -142,13 +143,15 @@ export function proxyHeight(
   return 1.45;
 }
 
+const rounded = ({ length, width, height }: ProxyDimensions): ProxyDimensions => ({
+  length: Math.round(length * 10) / 10,
+  width: Math.round(width * 10) / 10,
+  height: Math.round(height * 10) / 10,
+});
+
 /** Cached geometry for a shape at given dimensions (rounded to 10 cm). Never dispose it. */
 export function proxyGeometry(shape: ProxyShape, dims: ProxyDimensions): THREE.BufferGeometry {
-  const d = {
-    length: Math.round(dims.length * 10) / 10,
-    width: Math.round(dims.width * 10) / 10,
-    height: Math.round(dims.height * 10) / 10,
-  };
+  const d = rounded(dims);
   const key = `${shape}:${d.length}:${d.width}:${d.height}`;
   let geometry = cache.get(key);
   if (geometry !== undefined) return geometry;
@@ -220,4 +223,38 @@ export function proxyGeometry(shape: ProxyShape, dims: ProxyDimensions): THREE.B
 /** The key `proxyGeometry` caches under (one instanced mesh per key). */
 export function proxyKey(shape: ProxyShape, dims: ProxyDimensions): string {
   return `${shape}:${Math.round(dims.length * 10) / 10}:${Math.round(dims.width * 10) / 10}:${Math.round(dims.height * 10) / 10}`;
+}
+
+/** What casts a proxy's shadow: `geometry`, stretched by `scale` to the proxy's own size. */
+export interface ProxyCaster {
+  /** One instanced mesh per key. */
+  key: string;
+  geometry: THREE.BufferGeometry;
+  scale: readonly [number, number, number];
+}
+
+/** A car of each outline, whose shadow stretches to that of any other of the same outline. */
+const OUTLINES = {
+  tall: { length: 4.8, width: 2, height: 1.9 },
+  hatch: { length: 4.2, width: 1.9, height: 1.6 },
+  saloon: { length: 4.8, width: 1.9, height: 1.5 },
+} as const;
+
+/**
+ * The caster for a shape at given dimensions. Traffic is a dozen or more sizes of car, each a
+ * batch of its own; their shadows are three outlines, so three draws in a shadow map rather than
+ * one for every size. Undefined for an aircraft: those drawn as proxies are far off and high up.
+ */
+export function proxyCaster(shape: ProxyShape, dims: ProxyDimensions): ProxyCaster | undefined {
+  if (shape === 'aircraft') return undefined;
+  if (shape !== 'car')
+    return { key: proxyKey(shape, dims), geometry: proxyGeometry(shape, dims), scale: [1, 1, 1] };
+  const d = rounded(dims);
+  const outline = vehicleSilhouette(d);
+  const model = OUTLINES[outline];
+  return {
+    key: `car:${outline}`,
+    geometry: proxyGeometry('car', model),
+    scale: [d.width / model.width, d.height / model.height, d.length / model.length],
+  };
 }

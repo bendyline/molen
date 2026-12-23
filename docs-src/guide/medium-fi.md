@@ -157,7 +157,8 @@ Three consequences matter for authoring:
 
 - **Walls receive less light than roofs.** Under a high sun a vertical wall gets about half the
   light a roof gets. A wall palette therefore needs to be lighter than the color you want to see.
-- **Shadows do the grounding.** A building, tree or car is seated by its cast shadow. Never fake
+- **Shadows do the grounding.** A building, tree or car is seated by its cast shadow, and close to
+  the camera so is a lamp post, a shrub or a bike rack (over 25 cm tall, WebGL). Never fake
   contact shading with a dark gradient or soot band at the base of a model; a foundation is its
   own material, not a shadow.
 - **The sky is part of a smooth material.** Glass, water, wet paving and polished metal show the

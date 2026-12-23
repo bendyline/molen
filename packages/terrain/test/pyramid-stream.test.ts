@@ -9,6 +9,7 @@ import {
   isReleasedArray,
   markRecoverable,
   recoverGeometry,
+  SMALL_CASTER,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
@@ -41,6 +42,7 @@ import {
   terrainPyramidTileOrigin,
   terrainPyramidTileSize,
 } from '../src/pyramid-types';
+import { castStructureShadow } from '../src/surface-client';
 import { taggedTerrainObjects, tagTerrainObject, terrainRootOffset } from '../src/tagged-objects';
 import { FakeBuffers } from './helpers/fake-buffers';
 
@@ -1782,6 +1784,72 @@ describe('screen-space terrain pyramid', () => {
       expect(prepared.get(surface.uuid)?.receive).toBe(true);
       expect(tile.matrixAutoUpdate).toBe(false);
       expect(tile.children.every((child) => !child.matrixAutoUpdate)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('casts what stands on a street that casts nothing, and batches of low things near the camera', async () => {
+    const d = descriptor({ maxLevel: 0 });
+    const solid = new THREE.MeshBasicMaterial();
+    const box = (name: string, height: number, material: THREE.Material = solid): THREE.Mesh => {
+      const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, height, 1), material, 2);
+      mesh.name = name;
+      return mesh;
+    };
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        shadows: true,
+        shadowCasterHeight: 3,
+        layers: [
+          {
+            id: 'human',
+            category: 'human-feature',
+            createTile() {
+              const street = new THREE.Group();
+              street.userData.shadowCaster = false;
+              const road = new THREE.Mesh(new THREE.BoxGeometry(9, 5, 9), solid);
+              road.name = 'road';
+              const bridge = new THREE.Mesh(new THREE.BoxGeometry(9, 1, 9), solid);
+              bridge.name = 'bridge';
+              castStructureShadow(bridge);
+              street.add(road, bridge);
+              const glow = new THREE.MeshBasicMaterial({ transparent: true });
+              const flat = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
+              flat.name = 'flat';
+              return new THREE.Group().add(
+                street,
+                box('trees', 6),
+                box('shrubs', 1),
+                box('glows', 1, glow),
+                flat,
+              );
+            },
+          },
+        ],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      const marks = (name: string): [boolean, boolean] => {
+        const mesh = stream.object.getObjectByName(name) as THREE.Mesh;
+        return [mesh.castShadow, mesh.userData[SMALL_CASTER] === true];
+      };
+      expect(marks('road')).toEqual([false, false]);
+      expect(marks('bridge')).toEqual([true, false]);
+      expect(marks('trees')).toEqual([true, false]);
+      expect(marks('shrubs')).toEqual([false, true]);
+      expect(marks('glows')).toEqual([false, false]);
+      expect(marks('flat')).toEqual([false, false]);
     } finally {
       stream.dispose();
     }

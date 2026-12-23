@@ -18,6 +18,7 @@ import {
   RENDER_BOUNDS_STALE,
   RENDER_MATRICES_STALE,
   recoverGeometry,
+  SMALL_CASTER,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { TerrainDescriptor } from './descriptor-types';
@@ -317,7 +318,8 @@ export interface TerrainPyramidStreamOptions
   /**
    * Sun shadows: every tile surface and layer mesh receives them, and layer meshes standing
    * taller than `shadowCasterHeight` meters (default 1.5: buildings, trees, landmarks) cast
-   * them; flat roads and landcover do not. A layer part can opt in or out explicitly with
+   * them; flat roads and landcover do not. Instanced things lower than that (shrubs, racks) cast
+   * near the camera on a WebGL renderer. A layer part can opt in or out explicitly with
    * `userData.shadowCaster` = true or false (inherited by its children), and out of receiving
    * with `userData.shadowReceiver = false` (water does).
    */
@@ -1557,10 +1559,17 @@ interface ObjectGeometryStats {
  */
 const casterBox = new THREE.Box3();
 
+/** Whether a mesh is drawn as something solid, not a glow or a pane blended over what is behind. */
+function isSolid(mesh: THREE.Mesh): boolean {
+  const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  return materials.every((material) => !material.transparent && material.depthWrite);
+}
+
 /**
- * Mark tile content for sun shadows: everything receives, and tall parts cast. An object's
- * `userData.shadowCaster` (true or false) decides for it and everything beneath it; draped
- * ground (landcover, water, road surfaces) is marked false where it is built.
+ * Mark tile content for sun shadows: everything receives, tall parts cast, and batches of lower
+ * things cast near the camera (`SMALL_CASTER`). An object's `userData.shadowCaster` (true or
+ * false) decides for it and everything beneath it; draped ground (landcover, water, road surfaces)
+ * is marked false where it is built.
  */
 function markShadows(
   root: THREE.Object3D,
@@ -1586,6 +1595,9 @@ function markShadows(
       // Instances stand at their own heights; their shared shape decides.
       if (!(mesh as THREE.InstancedMesh).isInstancedMesh) casterBox.applyMatrix4(matrix);
       mesh.castShadow = casterBox.max.y - casterBox.min.y > casterHeight;
+      // Batches of what is lower cast where the camera is close enough to see it.
+      if (!mesh.castShadow && (mesh as THREE.InstancedMesh).isInstancedMesh && isSolid(mesh))
+        mesh.userData[SMALL_CASTER] = true;
     }
   }
   for (const child of root.children) markShadows(child, casterHeight, decided, matrix);

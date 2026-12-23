@@ -29,6 +29,20 @@ export interface RenderParts {
   starts: Uint32Array;
   /** The same parts with fewer triangles, finest first. */
   levels?: readonly RenderLevel[];
+  /**
+   * The whole mesh for shadow maps alone, finest first, for one that casts (`castStructure`): only
+   * its positions hold to the mesh as built, so a structure of hard edges comes down to a few of
+   * its triangles, where a version to look at keeps the normals and colors on both sides of each.
+   */
+  shadow?: readonly ShadowLevel[];
+}
+
+/** A mesh again as one run of its index, to draw into a shadow map. */
+export interface ShadowLevel {
+  /** How far its surface may lie from the mesh as built, meters. */
+  error: number;
+  start: number;
+  count: number;
 }
 
 /** Every part of a mesh again, for a view from farther off. */
@@ -49,6 +63,98 @@ export interface PartitionOptions {
 /** A geometry's parts, if it states any. */
 export function partsOf(geometry: THREE.BufferGeometry): RenderParts | undefined {
   return geometry.userData[RENDER_PARTS] as RenderParts | undefined;
+}
+
+/**
+ * Slope and constant depth offset of a structure's caster (`polygonOffset`): its walls are drawn from
+ * both sides, so the lit face is the one compared with itself, and one the sun grazes came out in
+ * stripes. The sun shadow's filter reads three texels across, and the slope covers their depth.
+ */
+const STRUCTURE_SLOPE = 3;
+const STRUCTURE_UNITS = 4;
+
+/**
+ * The first of a mesh's parts that can cast into the map of `lens`, and the one after the last; both
+ * 0 where none can. `view` places the mesh before the lens. Parts that follow each other stand near
+ * each other, so a small map gets a short run of them.
+ */
+function partsCastInto(
+  { boxes }: RenderParts,
+  view: THREE.Matrix4,
+  lens: THREE.OrthographicCamera,
+): [first: number, end: number] {
+  const m = view.elements as unknown as readonly number[];
+  let first = 0,
+    end = 0;
+  /** Whether the box at `b` lies outside the map along its axis `row` (0 across, 1 up). */
+  const outside = (b: number, row: number, from: number, to: number): boolean => {
+    let middle = m[12 + row] as number,
+      half = 0;
+    for (let axis = 0; axis < 3; axis++) {
+      const low = boxes[b + axis] as number,
+        high = boxes[b + 3 + axis] as number,
+        along = m[axis * 4 + row] as number;
+      middle += (along * (low + high)) / 2;
+      half += (Math.abs(along) * (high - low)) / 2;
+    }
+    return middle + half < from || middle - half > to;
+  };
+  for (let part = 0; part * 6 < boxes.length; part++) {
+    if (outside(part * 6, 0, lens.left, lens.right)) continue;
+    if (outside(part * 6, 1, lens.bottom, lens.top)) continue;
+    if (end === 0) first = part;
+    end = part + 1;
+  }
+  return [first, end];
+}
+
+/**
+ * Have shadow maps draw `mesh`, a structure seen from both sides (a raised road and its walls), with
+ * no more triangles than they show and without shading itself. Of a mesh whose geometry has parts by
+ * the time it is drawn, a map gets the run of them that can cast into it, or a version made for
+ * shadow maps, whichever is less, and none that strays from the mesh by more than one of the map's
+ * texels: a city tile's raised roads are 60,000 triangles as built, for a map 40 m wide in a street
+ * or one whose texel is half a meter over the roofs.
+ *
+ * WebGL. On WebGPU it is drawn as built, and a wall the sun grazes shows faint stripes close up:
+ * three leaves the offset out of a pipeline's key, so a pipeline with it would go to other casters.
+ */
+export function castStructure(mesh: THREE.Mesh): void {
+  let start = 0,
+    count = Number.POSITIVE_INFINITY;
+  mesh.onBeforeShadow = (renderer, _object, _camera, shadowCamera, geometry, depth): void => {
+    ({ start, count } = geometry.drawRange);
+    if ((renderer as { isWebGLRenderer?: boolean }).isWebGLRenderer !== true) return;
+    // One depth material draws every caster, so this one's offset is taken back after it.
+    depth.polygonOffset = true;
+    depth.polygonOffsetFactor = STRUCTURE_SLOPE;
+    depth.polygonOffsetUnits = STRUCTURE_UNITS;
+    const parts = partsOf(geometry);
+    const lens = shadowCamera as THREE.OrthographicCamera;
+    // Three's shadow pass has the map it draws set as the target, and the mesh placed before it.
+    const width = (renderer as THREE.WebGLRenderer).getRenderTarget()?.width;
+    if (parts === undefined || width === undefined || lens.isOrthographicCamera !== true) return;
+    const texel = (lens.right - lens.left) / width;
+    const [first, end] = partsCastInto(parts, mesh.modelViewMatrix, lens);
+    let fewest = Number.POSITIVE_INFINITY;
+    const take = (error: number, from: number, length: number): void => {
+      if (error > texel || length >= fewest) return;
+      fewest = length;
+      geometry.setDrawRange(from, length);
+    };
+    for (const { error, starts } of [{ error: 0, starts: parts.starts }, ...(parts.levels ?? [])]) {
+      const from = starts[first] as number;
+      take(error, from, (starts[end] as number) - from);
+    }
+    for (const level of parts.shadow ?? []) take(level.error, level.start, level.count);
+  };
+  mesh.onAfterShadow = (renderer, _object, _camera, _shadowCamera, geometry, depth): void => {
+    geometry.setDrawRange(start, count);
+    if ((renderer as { isWebGLRenderer?: boolean }).isWebGLRenderer !== true) return;
+    depth.polygonOffset = false;
+    depth.polygonOffsetFactor = 0;
+    depth.polygonOffsetUnits = 0;
+  };
 }
 
 /** The two halves of a cell's column and row, bit by bit: cells near each other come near in it. */

@@ -215,7 +215,7 @@ async function measure() {
   });
   const count = { draws: 0, triangles: 0, shadowDraws: 0, shadowTriangles: 0 };
   // Drawn about once a second, in whichever frame that falls: left out, or the count is a matter of
-  // luck (129 draws over Osaka, or 295).
+  // luck. So is traffic, which counts: a train under the view over Osaka is 18 shadow draws.
   const far = renderer.farShadow?.light.shadow.camera;
   const draw = three.renderBufferDirect;
   three.renderBufferDirect = function (camera, scene, geometry, material, object, group) {

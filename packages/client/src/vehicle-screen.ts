@@ -44,6 +44,7 @@
  * (milliseconds); call it when a vehicle is boarded, not per frame.
  */
 import * as THREE from 'three';
+import { isShadowOnly } from './three/shadow-only';
 
 /** A screen's face in the model's frame (`createVehicleVisual`'s or `createAircraftVisual`'s `object`). */
 export interface VehicleDisplay {
@@ -199,7 +200,10 @@ export interface Face {
   area: number;
 }
 
-/** Each triangle of `mesh` (in groups whose material passes `include`) in the model's frame. */
+/**
+ * Each triangle of `mesh` (in groups whose material passes `include`) in the model's frame. None of
+ * a shape that only casts: a car's body has the wheel, the needles and the marks of the dash in it.
+ */
 function forEachTriangle(
   mesh: THREE.Mesh,
   toModel: THREE.Matrix4,
@@ -208,7 +212,7 @@ function forEachTriangle(
 ): void {
   const geometry = mesh.geometry;
   const position = geometry.getAttribute('position');
-  if (position === undefined) return;
+  if (position === undefined || isShadowOnly(mesh)) return;
   const index = geometry.getIndex();
   const count = index ? index.count : position.count;
   const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];

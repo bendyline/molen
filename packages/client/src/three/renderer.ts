@@ -93,6 +93,7 @@ import {
   type ShadowQuality,
   shadowHoldMs,
 } from './shadow-focus';
+import { castFor, installShadowOnly } from './shadow-only';
 import { installDepthOnlyShadowMaps } from './shadow-target';
 import {
   createWebGlReflectionProbeDriver,
@@ -102,6 +103,7 @@ import {
   type SkyReflectionFilter,
   SkyReflections,
 } from './sky-reflections';
+import { type SmallCasterMap, SmallCasters, type SmallCastersInfo } from './small-casters';
 import {
   injectSubjectShadow,
   type ShadowSubject,
@@ -508,6 +510,7 @@ export class Renderer {
   /** `holdShadows`: the focused sun map may stand between drawings. */
   private holdShadows = false;
   private releaseShadowCulling: (() => void) | undefined;
+  private releaseShadowOnly: (() => void) | undefined;
   private releaseContextRestore?: () => void;
   /** The scene's visible lights for warm-up builds, gathered once between rendered frames. */
   private preparationLights: THREE.Object3D[] | undefined;
@@ -681,6 +684,11 @@ export class Renderer {
   private nearShadow: NearShadow | undefined;
   private readonly nearShadowCenter = new THREE.Vector3();
   private readonly nearShadowDirection = new THREE.Vector3();
+  /** Small things near the camera, for the sun's maps alone (WebGL); see `SMALL_CASTER`. */
+  private smallCasters: SmallCasters | undefined;
+  private readonly smallCasterDirection = new THREE.Vector3();
+  private readonly smallCasterEye = new THREE.Vector3();
+  private readonly streetShadowCenter = new THREE.Vector3();
   /** The sun's far shadow map (WebGL); see setFarShadowCasters. */
   private farShadow: FarShadow | undefined;
   private readonly farShadowCenter = new THREE.Vector3();
@@ -757,7 +765,8 @@ export class Renderer {
    * city the focused map ends a few hundred meters out, and buildings gained their shadows as
    * it reached them. Only what is under `root` casts into it, and it is redrawn when the camera
    * has left its middle, when the sun has moved and about once a second for scenery that has
-   * arrived, so a moving caster would leave its shadow behind. WebGL; `undefined` turns it off.
+   * arrived, so a moving caster would leave its shadow behind: mark a child of `root` that holds
+   * such things (`MOVING_CASTERS`) and it is left out. WebGL; `undefined` turns it off.
    */
   setFarShadowCasters(root: THREE.Object3D | undefined): void {
     this.farShadow?.setCasters(this.scene, root);
@@ -766,6 +775,11 @@ export class Renderer {
   /** The near shadow map (`ShadowFocus.near`) as last drawn, or `undefined` while there is none. */
   get nearShadowInfo(): NearShadowInfo | undefined {
     return this.nearShadow?.info;
+  }
+
+  /** The small things the sun's maps were last given (`SMALL_CASTER`); `undefined` on WebGPU. */
+  get smallCastersInfo(): SmallCastersInfo | undefined {
+    return this.smallCasters?.info;
   }
 
   /** The far shadow map as last drawn, or `undefined` while there is none. */
@@ -944,6 +958,7 @@ export class Renderer {
   private applyShadowFocus(): void {
     const focus = this.shadowFocus;
     let near: NearShadowView | undefined;
+    let street: SmallCasterMap | undefined;
     let far: FarShadowView | undefined;
     let subject: SubjectShadowView | undefined;
     if (this.three.shadowMap.enabled) {
@@ -996,6 +1011,14 @@ export class Renderer {
           mapSize: Math.min(2048, light.shadow.mapSize.x),
         };
         const mapSize = light.shadow.mapSize.x;
+        if (street === undefined && focus !== undefined && center !== undefined) {
+          this.smallCasterDirection.copy(direction).normalize();
+          street = {
+            center: this.streetShadowCenter.copy(center),
+            radius: focus.radius,
+            mapSize,
+          };
+        }
         // Only where it is worth its drawing: a map no finer than the focused one adds nothing.
         const nearSize = mapSize * NEAR_SHADOW_SIZE;
         if (
@@ -1037,6 +1060,17 @@ export class Renderer {
       }
     }
     this.nearShadow?.update(this.scene, near);
+    this.smallCasters?.update(
+      this.scene,
+      this.renderGroups,
+      street && {
+        direction: this.smallCasterDirection,
+        eye: this.smallCasterEye.setFromMatrixPosition(this.camera.matrixWorld),
+        ...(near !== undefined ? { near } : {}),
+        street,
+        worldOrigin: this.worldOrigin,
+      },
+    );
     this.farShadow?.update(far);
     this.subjectShadow?.update(subject);
   }
@@ -1491,19 +1525,21 @@ export class Renderer {
     } else {
       const gl = this.three as THREE.WebGLRenderer;
       const subject = new SubjectShadow();
+      const small = new SmallCasters();
       const near = new NearShadow();
       const far = new FarShadow();
       this.subjectShadow = subject;
+      this.smallCasters = small;
       this.nearShadow = near;
       this.farShadow = far;
-      this.wrapShadowPass(gl, subject, near, far);
+      this.wrapShadowPass(gl, subject, small, near, far);
       let wrapped = gl.shadowMap;
       const restore = (): void => {
         // Three makes a new shadow pass on restoration: wrap it as at startup. Cached render
         // targets no longer hold the sky or the shadow depths.
         if (wrapped !== gl.shadowMap) {
           wrapped = gl.shadowMap;
-          this.wrapShadowPass(gl, subject, near, far);
+          this.wrapShadowPass(gl, subject, small, near, far);
         }
         for (const light of this.sunLights()) if (light.castShadow) light.shadow.needsUpdate = true;
         this.reflections?.invalidate();
@@ -2960,6 +2996,7 @@ export class Renderer {
     try {
       this.cullOutOfView();
       if (this.backend === 'webgl') advanceSkinningFrame(this.three as THREE.WebGLRenderer);
+      else if (this.three.shadowMap.enabled) this.sceneLights().forEach(castFor);
       this.optimized(() => this.three.render(this.scene, this.camera));
       this.drawLists?.finish(this.hiddenCulling?.leftOut);
     } finally {
@@ -3058,21 +3095,24 @@ export class Renderer {
    * Wrap a WebGL shadow pass none of these has wrapped yet (the renderer's first, or the one three
    * makes when a context is restored), innermost first: maps of depth alone for whatever is
    * drawn; the subject's map, drawn from its own root, which the pruning of render groups has no
-   * part in; then the pruning; then the near map, drawn with the scene's own, and the far one, so
-   * that their drawing comes through the pruning.
+   * part in; then the pruning; the small things each map is given; then the near map and the far
+   * one, so that their drawing comes through all of it.
    */
   private wrapShadowPass(
     gl: THREE.WebGLRenderer,
     subject: SubjectShadow,
+    small: SmallCasters,
     near: NearShadow,
     far: FarShadow,
   ): void {
     installDepthOnlyShadowMaps(gl);
+    this.releaseShadowOnly = installShadowOnly(gl);
     subject.install(gl);
     if (this.cullGroups) {
       this.releaseShadowCulling?.();
       this.installShadowCulling(gl);
     }
+    small.install(gl, near.light);
     near.install(gl);
     far.install(gl);
     if (this.hiddenCulling !== undefined) this.installHiddenCulling(gl, this.hiddenCulling);
@@ -3417,8 +3457,10 @@ export class Renderer {
     this.releaseCloudShadows?.();
     this.farShadow?.dispose();
     this.nearShadow?.dispose();
+    this.smallCasters?.dispose();
     this.releaseShadowCulling?.();
     this.subjectShadow?.dispose();
+    this.releaseShadowOnly?.();
     this.depthTarget?.dispose();
     this.depthTarget = undefined;
     this.finishTarget?.dispose();

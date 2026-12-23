@@ -144,6 +144,7 @@ export { LENS_DEFAULTS, resolveLens } from './three/lens';
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';
+export { castMoving, MOVING_CASTERS } from './three/moving-casters';
 export type { NearShadowInfo } from './three/near-shadow';
 export type {
   NightScheduleClass,
@@ -180,6 +181,7 @@ export {
   viewProjection,
 } from './three/render-bounds';
 export {
+  castStructure,
   type PartitionOptions,
   partitionIndex,
   partsBounds,
@@ -187,6 +189,7 @@ export {
   RENDER_PARTS,
   type RenderLevel,
   type RenderParts,
+  type ShadowLevel,
 } from './three/render-parts';
 export type {
   AutoWorldOriginOptions,
@@ -199,12 +202,18 @@ export type {
 } from './three/renderer';
 export { nextWorldOrigin, orthoFrustum, Renderer } from './three/renderer';
 export type { ShadowFocus, ShadowQuality } from './three/shadow-focus';
+export { castOnly, SHADOW_ONLY_LAYER } from './three/shadow-only';
 export type { SkyReflectionFilter, SkyReflectionState } from './three/sky-reflections';
 export {
   createWebGlSkyReflectionFilter,
   reflectionStateFromLights,
   SkyReflections,
 } from './three/sky-reflections';
+export {
+  SMALL_CASTER,
+  type SmallCastersInfo,
+  type SmallCastersSetInfo,
+} from './three/small-casters';
 export type { StaticBatchOptions } from './three/static-batches';
 export type { ShadowSubject, SubjectShadowInfo } from './three/subject-shadow';
 export { measureShadowSubject } from './three/subject-shadow';

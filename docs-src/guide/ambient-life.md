@@ -530,7 +530,9 @@ agent's colour. Their glazing (a transparent material named like `glass` or `gla
 dark and glossy, at least 62% opaque, so a passing car does not read as an open frame of pillars
 and seats. A car with [people drawn in it](#people-in-cars) has it at most 62% opaque, so they
 show; a car the player drives keeps its authored glass. Further
-out, and without content, every vehicle is a proxy shape built from its dimensions.
+out, and without content, every vehicle is a proxy shape built from its dimensions. Proxies on the
+road, on rails and on the water cast sun shadows as the models do, except into a shadow map that
+stands between drawings ([sky](sky.md)): from the air, where the car would leave its shadow behind.
 
 ## Water traffic
 

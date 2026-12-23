@@ -1,4 +1,4 @@
-import { applyEnvironment, createViewer, type Viewer } from '@bendyline/molen-client';
+import { applyEnvironment, createViewer, SMALL_CASTER, type Viewer } from '@bendyline/molen-client';
 import * as THREE from 'three';
 
 export interface SunShadowOptions {
@@ -6,6 +6,8 @@ export interface SunShadowOptions {
   near?: boolean;
   /** Reversed depth, which turns every map's comparison round. Default on, as Earth draws. */
   reversed?: boolean;
+  /** Two posts in one batch, which casts nothing itself: marked as small casters, or not. */
+  posts?: 'marked' | 'plain';
 }
 
 export interface SunShadowFrame {
@@ -17,6 +19,10 @@ export interface SunShadowFrame {
   texel?: number;
   /** Whether the sun's own map holds depth and no color. */
   depthOnly: boolean;
+  /** Posts copied for the near map and for the focused one. */
+  posts: [near: number, focused: number];
+  /** Objects at the top of the scene before and after the frame. */
+  scene: [before: number, after: number];
   pixels: number[];
 }
 
@@ -46,12 +52,26 @@ function block(
   return mesh;
 }
 
+/** A post in front of the wall, and one 30 m behind it at the left, past what the near map takes in. */
+function twoPosts(marked: boolean): THREE.InstancedMesh {
+  const mesh = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshStandardMaterial({ color: '#404040', roughness: 1 }),
+    2,
+  );
+  const matrix = new THREE.Matrix4();
+  mesh.setMatrixAt(0, matrix.makeScale(0.15, 2.4, 0.15).setPosition(1, 1.2, -0.5));
+  mesh.setMatrixAt(1, matrix.makeScale(0.8, 5, 0.8).setPosition(-15, 2.5, -30));
+  if (marked) mesh.userData[SMALL_CASTER] = true;
+  return mesh;
+}
+
 /**
  * A pale wall with a 15 cm ledge, and the sun almost along it, which draws the ledge's shadow out
  * to 1.9 m; dark ground in front, with a rail 3 cm thick over it at the left and, at the right, the
  * shadow of a tall slab running away from the eye past the near map's edge.
  */
-window.sunShadowQA = async ({ near = true, reversed = true }) => {
+window.sunShadowQA = async ({ near = true, reversed = true, posts }) => {
   viewer?.dispose();
   const canvas = document.createElement('canvas');
   document.querySelector('canvas')?.replaceWith(canvas);
@@ -79,6 +99,11 @@ window.sunShadowQA = async ({ near = true, reversed = true }) => {
     block('#404040', [-2, 0.7, 0.5], [3, 0.03, 0.03]),
     block('#404040', [6.5, 0, -14], [0.5, 5, 24]),
   );
+  // Looked for in render groups, as a streamed world's tiles are.
+  if (posts !== undefined) {
+    const tile = renderer.createRenderGroup().add(twoPosts(posts === 'marked'));
+    renderer.worldRoot.add(tile);
+  }
   renderer.setShadowQuality('medium');
   renderer.setShadowFocus({
     center: [0, 0, 0],
@@ -91,7 +116,9 @@ window.sunShadowQA = async ({ near = true, reversed = true }) => {
     renderer.render();
     await new Promise((done) => requestAnimationFrame(done));
   }
+  const before = renderer.scene.children.length;
   renderer.render();
+  const after = renderer.scene.children.length;
   const error = gl.getError();
   const pixels = new Uint8Array(WIDTH * HEIGHT * 4);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -109,11 +136,14 @@ window.sunShadowQA = async ({ near = true, reversed = true }) => {
       undefined;
   const nearInfo = renderer.nearShadowInfo;
   const texel = renderer.shadowTexelSize;
+  const small = renderer.smallCastersInfo;
   return {
     error,
     ...(nearInfo !== undefined ? { nearTexel: nearInfo.texel } : {}),
     ...(texel !== undefined ? { texel } : {}),
     depthOnly,
+    posts: [small?.near.instances ?? 0, small?.street.instances ?? 0],
+    scene: [before, after],
     pixels: Array.from(pixels),
   };
 };
