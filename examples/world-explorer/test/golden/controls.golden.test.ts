@@ -19,6 +19,9 @@ afterAll(async () => {
 
 it('moves the explorer from a connected joystick and suspends it while remapping', async () => {
   const page = await browser.newPage();
+  // A click waits for the page to draw, and on a slow CI runner closing the controls screen took
+  // more than Playwright's default 30s: a wedged threshold, not an expected duration.
+  page.setDefaultTimeout(120_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {

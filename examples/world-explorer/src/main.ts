@@ -4191,6 +4191,9 @@ async function main(): Promise<void> {
         ? (sunShadow.camera.right - sunShadow.camera.left).toFixed(2)
         : '0';
       navigationStatus.dataset.shadowMap = String(sunShadow?.map?.width ?? 0);
+      // The finer map nested in it near the ground, as last drawn: meters a texel, '' without one.
+      navigationStatus.dataset.shadowNearTexel =
+        viewer.renderer.nearShadowInfo?.texel.toFixed(4) ?? '';
       navigationStatus.dataset.apronAircraft = String(flight.apronCount);
       navigationStatus.dataset.apronLoading = String(flight.apronPending);
       navigationStatus.dataset.agl = (flight.state?.altitudeAGL ?? 0).toFixed(2);
