@@ -1749,6 +1749,9 @@ export function createTerrainPavementMaterial(
   // view is. The margin that frays over a lawn is cut at the pixel instead.
   material.alphaToCoverage = false;
   material.name = 'terrain-pavement';
+  // Wet, it reflects what stands on it, where the renderer has that on (molen-client's
+  // screen-reflections.ts).
+  material.userData.molenScreenReflections = { clear: 0.08 };
   material.onBeforeCompile = (shader, renderer): void => {
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
@@ -1828,7 +1831,7 @@ export function createTerrainPavementMaterial(
        normal = terrainGroundBump(-vViewPosition, normal, terrainRelief * (1.0 - film), faceDirection);`,
       );
   };
-  material.customProgramCacheKey = (): string => 'terrain-pavement@39';
+  material.customProgramCacheKey = (): string => 'terrain-pavement@40';
   states.set(material, state);
   return material;
 }

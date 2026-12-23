@@ -11,7 +11,7 @@ const selection = process.argv
   .split(',');
 const reportOverride = process.argv.find((arg) => arg.startsWith('--report='))?.slice(9);
 const report = [];
-for (const category of ['vehicles', 'cycles', 'watercraft', 'transit', 'aircraft']) {
+for (const category of ['vehicles', 'cycles', 'watercraft', 'transit', 'rail', 'aircraft']) {
   for (const name of (await readdir(`${root}/source/${category}`)).sort()) {
     if (selection && !selection.includes(name)) continue;
     const directory = `${root}/source/${category}/${name}`;

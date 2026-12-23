@@ -8,10 +8,10 @@ model's default paint is a real factory color, its selected livery and its ambie
 
 | Model | Paint | ID suffix | Triangles |
 | --- | --- | --- | --- |
-| [2020 Mercedes-AMG SLC 43](source/vehicles/mercedes-amg-slc-43-2020/README.md) | Polar White (solid) | mercedes_amg_slc_43_2020 | 25,685 |
-| [2020 Dodge Charger](source/vehicles/dodge-charger-2020/README.md) | Go Mango (pearl) | dodge_charger_2020 | 26,804 |
-| [1999 Dodge Ram 1500](source/vehicles/dodge-ram-1500-1999/README.md) | Patriot Blue Pearl, silver lower | dodge_ram_1500_1999 | 27,671 |
-| [2007 Dodge Ram 2500](source/vehicles/dodge-ram-2500-2007/README.md) | Bright Silver Metallic | dodge_ram_2500_2007 | 27,017 |
+| [2020 Mercedes-AMG SLC 43](source/vehicles/mercedes-amg-slc-43-2020/README.md) | Polar White (solid) | mercedes_amg_slc_43_2020 | 24,353 |
+| [2020 Dodge Charger](source/vehicles/dodge-charger-2020/README.md) | Go Mango (pearl) | dodge_charger_2020 | 26,088 |
+| [1999 Dodge Ram 1500](source/vehicles/dodge-ram-1500-1999/README.md) | Patriot Blue Pearl, silver lower | dodge_ram_1500_1999 | 25,015 |
+| [2007 Dodge Ram 2500](source/vehicles/dodge-ram-2500-2007/README.md) | Bright Silver Metallic | dodge_ram_2500_2007 | 25,455 |
 
 All IDs begin with `molen.entities.vehicle.` and are included in `MOLEN_VEHICLE_ENTITY_IDS` and the
 main entity helpers. [scenes/mercedes-dodge.scene.json](scenes/mercedes-dodge.scene.json) is the

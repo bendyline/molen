@@ -11,7 +11,15 @@
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
-import { group, letter, Mesher, railMaterials, roundedRect, sideText } from './rail-geometry.mjs';
+import {
+  corrugations,
+  group,
+  letter,
+  Mesher,
+  railMaterials,
+  roundedRect,
+  sideText,
+} from './rail-geometry.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 import { panelTools } from './vehicle-interiors.mjs';
 
@@ -31,6 +39,9 @@ const SLOT_TOP = 0.3;
 /** The skirt tucks in below TUCK to TUCK_X at its bottom edge. */
 const TUCK = -0.5;
 const TUCK_X = 1.44;
+/** The fluted aluminium skirt reaches up to here; the livery starts above it. */
+const SKIRT_TOP = 0.62;
+const FLUTE = 0.17;
 /** Sill stripe, window band, side-wall top (the roof curves in above it), door head. */
 const STRIPE = [1.4, 1.5];
 const WINDOW = [1.55, 2.58];
@@ -46,6 +57,8 @@ const HUMP = 1.2;
 const HUMP_HALF = 1.15;
 const WELL_HALF = 1.35;
 const CEILING = 2.92;
+/** The skylights fill these segments of the rounded roof edge (indices into its profile). */
+const SKYLIGHT = [1, 4];
 /** Load wheels in tandem on the beam top, guide and stabilising wheels on its sides. */
 const AXLE_DZ = 0.575;
 const GUIDE = { y: -0.3, r: 0.24, h: 0.16, dz: 0.95 };
@@ -58,8 +71,11 @@ const mat = (name, color, metalness, roughness, extra = {}) =>
   new T.MeshStandardMaterial({ name, color, metalness, roughness, flatShading: true, ...extra });
 
 function monorailMaterials(recipe) {
+  const shared = railMaterials({ body: recipe.color, stripe: recipe.stripe });
   return {
-    ...railMaterials({ body: recipe.color, stripe: recipe.stripe }),
+    ...shared,
+    // The seats are trimmed in the train's own colour.
+    seat: shared.body,
     alu: mat('rail-aluminium', '#c3c7c9', 0.45, 0.4),
     floor: mat('rail-floor', '#6e6b66', 0.05, 0.85),
     lining: mat('rail-interior-lining', '#dcd9cf', 0.05, 0.7),
@@ -67,7 +83,6 @@ function monorailMaterials(recipe) {
       emissive: '#f2ebd3',
       emissiveIntensity: 0.55,
     }),
-    seat: mat('rail-seat', '#4f6b78', 0.05, 0.82),
     seatFrame: mat('rail-seat-frame', '#8d9194', 0.5, 0.45),
   };
 }
@@ -88,6 +103,9 @@ function halfProfile(d = 0) {
   pts.push([0.62, ROOF - 0.012 - d], [0, ROOF - d]);
   return pts;
 }
+
+/** Half-width of the side at height y below the eave. */
+const sideX = (y) => (y >= TUCK ? HW : TUCK_X + ((HW - TUCK_X) * (y - SKIRT)) / (TUCK - SKIRT));
 
 /** Closed end section (x, y) inset by d, with the beam channel (half-width `slot`) cut from it. */
 function endSection(d = 0, slot = SLOT) {
@@ -310,7 +328,7 @@ function noseShape(z0, tip, slot) {
       c = u * u;
     return [a * EAVE + (b + c) * ROOF, a * eaveZ + b * control + c * z0];
   };
-  const xs = (y) => (y >= TUCK ? HW : TUCK_X + ((HW - TUCK_X) * (y - SKIRT)) / (TUCK - SKIRT));
+  const xs = sideX;
   const rows = NOSE_ROWS.map((y) => ({ xs: xs(y), ys: y, yf: y, zf: frontZ(y), n: noseN(y) }));
   const roof = halfProfile().slice(2);
   const lengths = [0];
@@ -372,7 +390,7 @@ function noseShape(z0, tip, slot) {
 /** Material of the nose skin between rows r0 and r1 at column k (counted from the side). */
 function noseMaterial(M, r0, r1, k) {
   const y = (r0.ys + r1.ys) / 2;
-  if (r1.ys > EAVE + 1e-6) return M.alu;
+  if (r1.ys > EAVE + 1e-6 || y < SKIRT_TOP) return M.alu;
   if (y < STRIPE[0]) return M.body;
   if (y < STRIPE[1]) return M.stripe;
   if (y > SCREEN[0] && y < SCREEN[1] && k >= K_WS) return M.glass;
@@ -449,16 +467,28 @@ function buildNose(m, detail, M, { z0, tip, slot, zChannel, cabRear, number }) {
     const pivot = surface(1.6, side * 0.62);
     cylAlong(m, M.frame, 0.025, 0.04, along(pivot.p, pivot.n, 0.01), pivot.n, 8);
   }
+  // The skirt's flutes carried round the nose, as far as the channel or right across above it.
+  for (const y of fluteHeights())
+    for (const side of [1, -1]) {
+      const half = sideX(y);
+      const edge = y < SLOT_TOP ? slot + 0.03 : 0;
+      const flute = [];
+      for (let k = 0; k <= K1; k++) {
+        const { p, n } = surface(y, edge + (half - edge) * Math.cos((k / K1) * (Math.PI / 2)));
+        flute.push(along([side * p[0], p[1], p[2]], [side * n[0], n[1], n[2]], -0.012));
+      }
+      m.path(M.alu, flute, 0.03, 3);
+    }
   // Headlights low on the nose and small red marker lamps outboard of them.
   const headlamps = [];
   for (const side of [1, -1]) {
-    const lamp = surface(0.55, side * 0.78);
+    const lamp = surface(0.82, side * 0.78);
     const axis = unit([lamp.n[0] * 0.5, lamp.n[1] * 0.5, lamp.n[2] + 0.5]);
     cylAlong(m, M.steel, 0.13, 0.1, along(lamp.p, axis, -0.02), axis, 16);
     const lens = along(lamp.p, axis, 0.035);
     cylAlong(m, M.lamp, 0.105, 0.02, lens, axis, 16);
     headlamps.push(lens);
-    const marker = surface(0.55, side * 1.12);
+    const marker = surface(0.82, side * 1.12);
     const maxis = unit([marker.n[0] * 0.5, marker.n[1] * 0.5, marker.n[2] + 0.5]);
     cylAlong(m, M.frame, 0.06, 0.06, along(marker.p, maxis, -0.01), maxis, 10);
     cylAlong(m, M.marker, 0.045, 0.02, along(marker.p, maxis, 0.025), maxis, 10);
@@ -543,19 +573,38 @@ function notchedBottom(zA, zB, y0, y1, doors) {
 const pane = (z0, z1, y0, y1, r = 0.09) =>
   roundedRect((z0 + z1) / 2, (y0 + y1) / 2, z1 - z0, y1 - y0, r, 2);
 
+/** Crest heights of the skirt's flutes. */
+function fluteHeights() {
+  const count = Math.round((SKIRT_TOP - SKIRT) / FLUTE);
+  return Array.from({ length: count }, (_, i) => SKIRT + ((i + 0.5) * (SKIRT_TOP - SKIRT)) / count);
+}
+
+/** Skylight panes [z0, z1] along the roof edge between zA and zB, evenly pitched. */
+function skylights(zA, zB) {
+  const count = Math.round((zB - zA - 0.1) / 0.86);
+  const pitch = (zB - zA - 0.1) / count;
+  return Array.from({ length: count }, (_, i) => {
+    const z = zA + 0.05 + i * pitch;
+    return [z + 0.05, z + pitch - 0.05];
+  });
+}
+
 /**
- * Both sides of the straight body between zA and zB: tucked skirt and lower side in the livery,
- * the flush sill stripe, the aluminium window band with rounded windows and gaskets, sliding
+ * Both sides of the straight body between zA and zB: a fluted aluminium skirt, the lower side in
+ * the livery, the flush sill stripe, the aluminium window band with rounded windows and gaskets, sliding
  * double doors (livery below the stripe, aluminium with a window above), door frames and steps.
  */
 function sides(m, M, { zA, zB, doors, windows }) {
   for (const s of [1, -1]) {
     const off = [s > 0 ? HW : -HW + WALL, 0, 0];
     m.slab(
-      M.body,
+      M.alu,
       [
-        [s * TUCK_X, SKIRT],
-        [s * HW, TUCK],
+        ...corrugations(SKIRT, SKIRT_TOP, FLUTE, 0.016, 0.3).map(([y, d]) => [
+          s * (sideX(y) - 0.016 + d),
+          y,
+        ]),
+        [s * (HW - WALL), SKIRT_TOP],
         [s * (HW - WALL), TUCK],
         [s * (TUCK_X - WALL), SKIRT + 0.03],
       ],
@@ -563,7 +612,7 @@ function sides(m, M, { zA, zB, doors, windows }) {
       'xy',
       [0, 0, zA],
     );
-    m.slab(M.body, notchedTop(zA, zB, TUCK, STRIPE[0], doors), WALL, 'zy', off);
+    m.slab(M.body, notchedTop(zA, zB, SKIRT_TOP, STRIPE[0], doors), WALL, 'zy', off);
     for (const [a, b] of between(zA, zB, doors))
       m.slab(M.stripe, rect(a, b, STRIPE[0], STRIPE[1]), WALL, 'zy', off);
     m.slab(
@@ -642,24 +691,47 @@ function sides(m, M, { zA, zB, doors, windows }) {
       m.span(M.steel, [s * (HW - 0.22), FLOOR - 0.025, d0], [s * (HW - 0.004), FLOOR + 0.004, d1]);
     }
   }
-  // Roof shell between the side walls.
+  // Roof shell between the side walls: the crown and the eaves run the whole length, and a row of
+  // curved skylights fills the shoulder between them.
   const outer = halfProfile().slice(2);
   const innerRoof = halfProfile(WALL).slice(2);
-  const arch = [
-    ...outer,
-    ...outer
+  const [low, high] = SKYLIGHT;
+  const strip = (a, b, s) => {
+    const mirror = ([x, y]) => [s * x, y];
+    return [...outer.slice(a, b + 1), ...innerRoof.slice(a, b + 1).reverse()].map(mirror);
+  };
+  const crown = outer.slice(high),
+    crownIn = innerRoof.slice(high);
+  const across = (half) => [
+    ...half,
+    ...half
       .slice(0, -1)
       .reverse()
       .map(([x, y]) => [-x, y]),
   ];
-  const archIn = [
-    ...innerRoof,
-    ...innerRoof
-      .slice(0, -1)
-      .reverse()
-      .map(([x, y]) => [-x, y]),
-  ];
-  m.slab(M.alu, [...arch, ...archIn.reverse()], zB - zA, 'xy', [0, 0, zA]);
+  m.slab(M.alu, [...across(crown), ...across(crownIn).reverse()], zB - zA, 'xy', [0, 0, zA]);
+  const panes = skylights(zA, zB);
+  for (const s of [1, -1]) {
+    m.slab(M.alu, strip(0, low, s), zB - zA, 'xy', [0, 0, zA]);
+    for (const [a, b] of between(zA, zB, panes))
+      m.slab(M.alu, strip(low, high, s), b - a, 'xy', [0, 0, a]);
+    const glass = outer.slice(low, high + 1).map(([x, y]) => [s * (x - 0.012), y - 0.012]);
+    for (const [a, b] of panes) {
+      for (let i = 0; i + 1 < glass.length; i++)
+        m.face(
+          M.tint,
+          [
+            [...glass[i], a],
+            [...glass[i], b],
+            [...glass[i + 1], b],
+            [...glass[i + 1], a],
+          ],
+          [s, 1, 0],
+        );
+      for (const i of [low, high])
+        m.box(M.dark, [0.03, 0.03, b - a], [s * outer[i][0], outer[i][1], (a + b) / 2]);
+    }
+  }
 }
 
 /**
@@ -766,7 +838,7 @@ function humpBenches(f, X, zc) {
 }
 
 /** Saloon lining, ceiling, light strips, grab rails and poles between zA and zB. */
-function saloonShell(f, X, { zA, zB, doors, humps, railEnd }) {
+function saloonShell(f, X, { zA, zB, shellFrom, shellTo, doors, humps, railEnd }) {
   for (const s of [1, -1]) {
     for (const [a, b] of between(zA, zB, doors))
       f.span(X.lining, [s * (INNER - 0.015), FLOOR, a], [s * INNER, WINDOW[0], b]);
@@ -778,25 +850,35 @@ function saloonShell(f, X, { zA, zB, doors, humps, railEnd }) {
         [s * (HW - 0.037), 1.6, d1 - 0.01],
       );
   }
-  const cove = [
-    [-INNER, EAVE - 0.02],
-    [-1.05, CEILING],
-    [1.05, CEILING],
-    [INNER, EAVE - 0.02],
-  ];
-  f.slab(
-    X.lining,
-    [
-      ...cove,
-      ...cove
-        .slice()
-        .reverse()
-        .map(([x, y]) => [x, y + 0.02]),
-    ],
-    zB - zA,
-    'xy',
-    [0, 0, zA],
-  );
+  // Flat ceiling, and between the skylights the ribs that close the cove out to the roof.
+  f.span(X.lining, [-1.05, CEILING, zA], [1.05, CEILING + 0.02, zB]);
+  const roofIn = halfProfile(WALL).slice(2);
+  const [low, high] = SKYLIGHT;
+  for (const s of [1, -1]) {
+    for (const [a, b] of between(zA, zB, skylights(shellFrom, shellTo)))
+      f.slab(
+        X.lining,
+        [
+          [s * INNER, EAVE - 0.02],
+          ...roofIn.slice(low, high + 1).map(([x, y]) => [s * x, y]),
+          [s * 1.05, CEILING + 0.02],
+          [s * 1.05, CEILING],
+        ],
+        b - a,
+        'xy',
+        [0, 0, a],
+      );
+    f.face(
+      X.lining,
+      [
+        [s * 1.05, CEILING + 0.02, zA],
+        [s * 1.05, CEILING + 0.02, zB],
+        [s * roofIn[high][0], roofIn[high][1], zB],
+        [s * roofIn[high][0], roofIn[high][1], zA],
+      ],
+      [0, -1, 0],
+    );
+  }
   for (const s of [1, -1]) {
     f.span(X.light, [s * 0.62, CEILING - 0.025, zA + 0.15], [s * 0.82, CEILING - 0.005, zB - 0.15]);
     f.rod(X.steel, [s * 0.5, 2.8, zA + 0.1], [s * 0.5, 2.8, railEnd - 0.1], 0.016, 6);
@@ -909,7 +991,7 @@ function alweg(recipe, cab) {
       number,
       s,
       s * (HW + 0.003),
-      0.72,
+      0.785,
       Math.min(-s * (end - 0.75), z0 - 0.6),
       0.2,
     );
@@ -952,6 +1034,8 @@ function alweg(recipe, cab) {
   saloonShell(f, X, {
     zA: -end + 0.05,
     zB: saloonEnd,
+    shellFrom: -end,
+    shellTo: z0,
     doors,
     humps,
     railEnd: cab ? cabRear : saloonEnd,
@@ -1061,6 +1145,13 @@ function cabFittings(root, detail, f, X, { eye, cabRear, z0 }) {
   f.span(X.dark, [-INNER, 1.6, cabRear - 0.05], [door[0], 1.64, cabRear + 0.01]);
   f.span(X.dark, [door[1], 1.6, cabRear - 0.05], [INNER, 1.64, cabRear + 0.01]);
   f.span(X.dark, [-1.1, HUMP, cabRear + 0.1], [1.1, HUMP + 0.012, z0 + 0.9]);
+  // Cover strips where the side linings meet the nose lining.
+  for (const s of [1, -1])
+    f.span(
+      X.lining,
+      [s * (INNER - 0.03), HUMP, z0 - 0.04],
+      [s * (INNER + 0.005), WINDOW[0], z0 + 0.04],
+    );
 
   const d = detailKit(detail, 'cab-detail');
   const panel = panelTools(d);
@@ -1106,6 +1197,36 @@ function cabFittings(root, detail, f, X, { eye, cabRear, z0 }) {
   panel.buttons(0, base + 0.635, deskZ + 0.185, 4, 0.04);
   d.text('POWER', [0.3, base + 0.6, deskZ + 0.06], 0.02, Math.PI);
   d.text('BRAKE', [-0.3, base + 0.6, deskZ + 0.06], 0.02, Math.PI);
+  // A return along the driver's left hand: door buttons in lit red rings, two amber switches, and
+  // at the corner a grey annunciator box with its row of lamps.
+  const sideX0 = 0.7;
+  d.box([0.32, 0.56, 0.62], [sideX0, HUMP + 0.28, deskZ - 0.3], d.dark);
+  const sideTop = HUMP + 0.56;
+  for (let i = 0; i < 6; i++) {
+    const at = [sideX0 - 0.06 + (i % 2) * 0.12, sideTop, deskZ - 0.24 - Math.floor(i / 2) * 0.11];
+    d.add(new T.CylinderGeometry(0.03, 0.03, 0.02, 10), d.metal, [at[0], at[1] + 0.01, at[2]]);
+    d.add(new T.CylinderGeometry(0.02, 0.02, 0.03, 10), i < 4 ? d.red : d.dark, [
+      at[0],
+      at[1] + 0.018,
+      at[2],
+    ]);
+  }
+  for (const x of [-0.05, 0.05])
+    d.box([0.06, 0.014, 0.035], [sideX0 + x, sideTop + 0.007, deskZ - 0.56], d.amber);
+  const boxAt = [sideX0 + 0.02, sideTop + 0.09, deskZ - 0.06];
+  d.box([0.26, 0.18, 0.1], boxAt, d.metal);
+  for (const [i, color] of [d.red, d.amber, d.amber, d.red].entries())
+    d.add(new T.CylinderGeometry(0.017, 0.017, 0.02, 10).rotateX(Math.PI / 2), color, [
+      boxAt[0] + 0.084 - i * 0.056,
+      boxAt[1] + 0.035,
+      boxAt[2] - 0.055,
+    ]);
+  for (let i = 0; i < 3; i++)
+    d.add(new T.CylinderGeometry(0.017, 0.017, 0.02, 10).rotateX(Math.PI / 2), d.red, [
+      boxAt[0] + 0.07 - i * 0.07,
+      boxAt[1] - 0.04,
+      boxAt[2] - 0.055,
+    ]);
   // End cheeks carry grab rails clear of the two working levers.
   for (const side of [-1, 1]) {
     const edge = side * 0.516;

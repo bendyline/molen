@@ -1385,6 +1385,10 @@ they are. A custom host has the same effects through `EarthViewEffects`, or thro
 [`Renderer.setContactShadows`](sky.md#contact-shadows), [`Renderer.setBloom`](sky.md#bloom) and
 [`Renderer.setColorGrade`](sky.md#color-grade).
 
+A fifth is off unless asked for: `screenEffects: { reflections: true }` has water, wet streets and
+near windows reflect the buildings and lights in view
+([`Renderer.setScreenReflections`](sky.md#screen-reflections)). It is a prototype.
+
 At the same levels the sun's shadows blur with distance from what casts them
 (`Renderer.setShadowSoftness`, in the [sky guide](sky.md)).
 

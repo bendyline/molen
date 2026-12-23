@@ -11,7 +11,7 @@
  * - One contact sheet per collection under `content/entities/`, built from the rosters in
  *   `content/entities/source/*.json` and the remaining bundles of each category, so a whole
  *   collection can be scanned on one page: `<collection>-preview.png` (exteriors) and
- *   `<collection>-interiors-preview.png` (operator views; none for cycles). The file names are
+ *   `<collection>-interiors-preview.png` (operator views; none for cycles and rail). The file names are
  *   the ones the review documents already link.
  *
  * Nothing is rendered here, so no browser is needed; run it after a capture pass. Missing
@@ -41,11 +41,12 @@ const sheetNames = process.argv
   ?.slice(9)
   .split(',');
 const sheetsOnly = process.argv.includes('--sheets') || sheetNames !== undefined;
-const categories = ['vehicles', 'cycles', 'watercraft', 'transit', 'aircraft'];
+const categories = ['vehicles', 'cycles', 'watercraft', 'transit', 'rail', 'aircraft'];
 
 // Scene captures are 1000 × 750 and turntable captures 900 × 650. The exterior camera frames
 // every model by its length, so one crop fits all of them; the operator view keeps most of its
-// frame; the side view stands in for cycles, whose rider's view shows no vehicle at all.
+// frame; the side view stands in for cycles, whose rider's view shows no vehicle at all, and for
+// rail, where most cars have no cab.
 // The exterior crop keeps the 640:430 tile shape. It was 640 × 430 at (180, 195) until the
 // 2026-12-07 recapture, when that cut the nose off every car and truck in the current captures.
 const EXTERIOR = { left: 10, top: 112, width: 940, height: 632 };
@@ -84,7 +85,7 @@ async function bundles() {
         title: source.title,
         exterior: await shot('three-quarter.png'),
         interior:
-          category === 'cycles'
+          category === 'cycles' || category === 'rail'
             ? undefined
             : ((await shot('cabin.png')) ?? (await shot('operator.png'))),
         side: await shot('angle_1.png'),
@@ -227,6 +228,7 @@ async function collections(all) {
     { name: 'cycles', interiors: 'cycle-interiors', slugs: rest('cycles') },
     { name: 'watercraft', interiors: 'watercraft-interiors', slugs: rest('watercraft') },
     { name: 'transit', interiors: 'transit-interiors', slugs: rest('transit') },
+    { name: 'rail', interiors: 'rail-interiors', slugs: rest('rail') },
     { name: 'aircraft', interiors: 'aircraft-interiors', slugs: rest('aircraft') },
   );
   return sheets;

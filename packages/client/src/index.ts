@@ -208,6 +208,12 @@ export type {
   TopDownOrtho,
 } from './three/renderer';
 export { nextWorldOrigin, orthoFrustum, Renderer } from './three/renderer';
+export type { ScreenReflectionSettings, ScreenReflectionSurface } from './three/screen-reflections';
+export {
+  enableScreenReflections,
+  resolveScreenReflections,
+  SCREEN_REFLECTION_DEFAULTS,
+} from './three/screen-reflections';
 export type { ShadowFocus, ShadowQuality } from './three/shadow-focus';
 export { castOnly, SHADOW_ONLY_LAYER } from './three/shadow-only';
 export type { SkyReflectionFilter, SkyReflectionState } from './three/sky-reflections';

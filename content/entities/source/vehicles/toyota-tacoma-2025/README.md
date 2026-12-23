@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2024 Toyota Tacoma TRD Sport rear view.jpg](https://commons.wikimedia.org/wiki/File:2024_Toyota_Tacoma_TRD_Sport_rear_view.jpg) — Deathpallie325, CC BY-SA 4.0 (rear three-quarter)
 - [Toyota Tacoma TRD Off Road (N400) IMG 9735.jpg](https://commons.wikimedia.org/wiki/File:Toyota_Tacoma_TRD_Off_Road_(N400)_IMG_9735.jpg) — Alexander-93, CC BY-SA 4.0 (side and rear three-quarter)
 - [2024 Toyota Tacoma TRD Sport interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Toyota_Tacoma_TRD_Sport_interior.jpg) — Deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/toyota-tacoma-2025.mjs`: a raised hood middle, wedge-shaped lamps with a slatted duct under each, an eight-sided grille with broad blades, blistered body-colour arches and tail lamps set high in the corners. No side-on photo was at hand, so the side creases and window line are estimated from the three-quarter photos. The blue dash panel follows the cited dashboard photo, which shows a TRD Sport rather than an SR5; the seat colours are estimated.

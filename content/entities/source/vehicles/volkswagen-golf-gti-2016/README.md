@@ -19,3 +19,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2013 Volkswagen Golf GTI Mk7 (9709791383)](https://commons.wikimedia.org/wiki/File:2013_Volkswagen_Golf_GTI_Mk7_(9709791383).jpg) — David Villarreal Fernández, CC BY-SA 2.0 (front three-quarter, white)
 - [VW Golf R Seite](https://commons.wikimedia.org/wiki/File:VW_Golf_R_Seite.JPG) — KarleHorn, CC BY 3.0 (side profile, same Mk7 five-door body)
 - [Volkswagen Golf GTI (ABA-AUCHH) interior](https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_GTI_(ABA-AUCHH)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/volkswagen-golf-gti-2016.mjs`: one ruled shoulder line from lamp to lamp, a very broad rear pillar, a shallow grille with a red line under it, three slats in each front corner and a pipe at each side of the tail. The badge is a blank ring and there is no model lettering. The seats have red centres in place of the tartan cloth, since the model uses no textures. The insides of the lamps are simplified to plain shapes.

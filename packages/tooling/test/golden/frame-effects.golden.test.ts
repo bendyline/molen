@@ -150,6 +150,23 @@ it('leaves no dark outline round the leaves of a crown', async () => {
   expect(darker).toBeLessThan(20);
 }, 60_000);
 
+it('shows the wall and its lamp in a polished floor, and changes nothing else', async () => {
+  const plain = await draw('mirror', { mirror: true });
+  const seen = await draw('mirror-seen', { mirror: true, reflections: {} });
+  // The lamp hangs at 311, 150 over a wall whose foot is at 194: its image is as far below that.
+  let brightest = 0;
+  for (let y = 225; y < 255; y++)
+    for (let x = 300; x < 335; x++) brightest = Math.max(brightest, seen.at(x, y) - plain.at(x, y));
+  expect(brightest).toBeGreaterThan(40);
+  // The wall itself, at the floor's shallow angles.
+  expect(seen.at(300, 200)).toBeGreaterThan(plain.at(300, 200) + 10);
+  // What does not reflect is as it was, but for the rounding of an edge in the renderer's own target.
+  let most = 0;
+  for (let y = 0; y < 185; y++)
+    for (let x = 0; x < WIDTH; x++) most = Math.max(most, Math.abs(seen.at(x, y) - plain.at(x, y)));
+  expect(most).toBeLessThanOrEqual(1);
+}, 60_000);
+
 it('grades the finished frame a little, and only once', async () => {
   const plain = await draw('plain');
   const graded = await draw('graded', { grade: {} });

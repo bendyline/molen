@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { joinedPath } from '../../worldgen/scripts/joined-path.mjs';
 import { LIGHT_VEHICLES } from './light-vehicles.mjs';
 import { PLATE_BOX_NAMES, plateMountFromBox } from './plate-mounts.mjs';
+import { sheet } from './snow-vehicles.mjs';
 import { prepareSurface, smoothSurface } from './surface-normals.mjs';
 import { addBoatDetail, addCarDetail, addCycleDetail } from './vehicle-detail.mjs';
 
@@ -905,19 +906,20 @@ export function fleetModel(s) {
       }
       return g;
     };
+    // A bullet lamp: the shell widens forward to its bezel, and the domed lens is seated in it.
     const lamp = (g, centre, radius, depth, shellMaterial) => {
       cylinderZ(
         g,
         [centre[0], centre[1], centre[2] - depth / 2],
-        radius,
+        radius * 0.72,
         depth,
         shellMaterial,
         18,
-        radius * 0.72,
+        radius,
       );
       const lens = mesh(
         g,
-        new T.SphereGeometry(radius * 0.94, 16, 6, 0, Math.PI * 2, 0, Math.PI * 0.32).rotateX(
+        new T.SphereGeometry(radius * 1.02, 16, 6, 0, Math.PI * 2, 0, Math.PI * 0.32).rotateX(
           Math.PI / 2,
         ),
         light,
@@ -926,7 +928,7 @@ export function fleetModel(s) {
       lens.position.set(
         centre[0],
         centre[1],
-        centre[2] - radius * 0.94 * Math.cos(Math.PI * 0.32) + 0.004,
+        centre[2] - radius * 1.02 * Math.cos(Math.PI * 0.32) - 0.002,
       );
       return lens;
     };
@@ -1240,6 +1242,15 @@ export function fleetModel(s) {
           metal,
           6,
         );
+        // The pedal's spindle, screwed into the crank's end.
+        cylinderX(
+          pedals,
+          [side * (0.0425 + pedalX / 2), side * crank, 0],
+          0.006,
+          pedalX - 0.075,
+          metal,
+          6,
+        );
         const pedal = new T.Group();
         pedal.name = side > 0 ? 'pedal-left' : 'pedal-right';
         pedal.position.set(side * pedalX, side * crank, 0);
@@ -1264,7 +1275,15 @@ export function fleetModel(s) {
           body,
           [
             [-0.045, bb[1] + dir * chainring, bb[2]],
-            [-0.04, R[1] + dir * cog, R[2]],
+            // A derailleur's lower run returns round its two jockey wheels to the sprocket.
+            ...(road && dir < 0
+              ? [
+                  [-0.066, R[1] - 0.124, R[2] - 0.006],
+                  [-0.066, R[1] - 0.112, R[2] - 0.022],
+                  [-0.066, R[1] - 0.06, R[2] + 0.008],
+                  [-0.05, R[1] - 0.02, R[2] + cog * 0.9],
+                ]
+              : [[-0.04, R[1] + dir * cog, R[2]]]),
           ],
           0.004,
           dark,
@@ -1312,6 +1331,19 @@ export function fleetModel(s) {
         };
         caliper(body, [G.seatAt(R[1] + 0.32)[1], R[2] + 0.18], 0.06);
         caliper(fork, [crown[1] - 0.012, crown[2] + 0.03], 0.045);
+        // The front brake's cable: out from under the bar tape and down ahead of the head tube.
+        tube(
+          bars,
+          [
+            [-0.07, cy - 0.01, cz + 0.008],
+            [-0.05, cy - 0.03, cz + 0.05],
+            [-0.022, cy - 0.11, cz + 0.035],
+            [-0.012, crown[1] + 0.01, crown[2] + 0.034],
+          ],
+          0.003,
+          dark,
+          4,
+        );
         // A bottle cage on the down tube.
         const cageA = [0, 0, 0].map((_, i) => bb[i] + (headAxis(head.bottom)[i] - bb[i]) * 0.35);
         const cageB = [0, 0, 0].map((_, i) => bb[i] + (headAxis(head.bottom)[i] - bb[i]) * 0.62);
@@ -1324,7 +1356,10 @@ export function fleetModel(s) {
           0.033,
           metal,
           10,
+          'bottle',
         );
+        const cap = [0, 0.032, 0.0137].map((v, i) => cageB[i] + v * 1.1);
+        tube(body, [[0, cageB[1] + 0.035, cageB[2] - 0.01], cap], 0.022, dark, 8);
       } else {
         // Utility kit: full fenders, enclosed chain case, rear rack and lamps.
         const fenderRadius = (r) => r + 0.022;
@@ -1435,14 +1470,14 @@ export function fleetModel(s) {
           rod(body, [-0.075, rackY, z], [0.075, rackY, z], 0.0045, metal, 5);
         }
         // Tail lamp with its reflector on the rack's rear plate.
-        box(body, [0.16, 0.012, 0.03], [0, rackY - 0.02, rackBack - 0.005], metal);
-        box(body, [0.09, 0.045, 0.035], [0, rackY - 0.035, rackBack - 0.012], red, 'tail-lamp');
+        box(body, [0.16, 0.012, 0.03], [0, rackY - 0.01, rackBack - 0.005], metal);
+        box(body, [0.09, 0.045, 0.035], [0, rackY - 0.032, rackBack - 0.012], red, 'tail-lamp');
         // Side stand folded along the left chain stay.
         tube(
           body,
           [
-            [0.07, bb[1] + 0.01, bb[2] - 0.06],
-            [0.085, bb[1] + 0.03, bb[2] - 0.36],
+            [0.05, bb[1] - 0.012, bb[2] - 0.05],
+            [0.078, bb[1] + 0.024, bb[2] - 0.36],
           ],
           0.009,
           dark,
@@ -1474,7 +1509,18 @@ export function fleetModel(s) {
               R[1],
               R[2],
             );
-          const lockAt = G.rr + 0.035;
+          // Two stays a side run out from the axle under the bands and hold them.
+          for (const side of [-1, 1])
+            for (const a of [stayAngle + 0.3, Math.PI - 0.62])
+              rod(
+                body,
+                [side * 0.064, R[1] + 0.03 * Math.sin(a), R[2] + 0.03 * Math.cos(a)],
+                [side * 0.079, R[1] + 0.285 * Math.sin(a), R[2] + 0.285 * Math.cos(a)],
+                0.003,
+                metal,
+                4,
+              );
+          const lockAt = G.rr + 0.03;
           const lock = box(
             body,
             [0.115, 0.05, 0.075],
@@ -1484,47 +1530,81 @@ export function fleetModel(s) {
           );
           lock.rotation.x = Math.PI / 2 - stayAngle;
           box(body, [0.012, 0.016, 0.016], [-0.062, lock.position.y, lock.position.z], dark);
-          // Fork-mounted front carrier with a crate; the lamp sits on the carrier's nose.
+          // Fork-mounted front carrier: a tubular platform on two pairs of stays to the axle and a
+          // pair to the crown, its nose turned up ahead of the load. A slatted crate stands on it;
+          // the lamp hangs under the nose.
           const basketY = G.basket[0],
             basketZ = G.basket[1];
-          box(fork, [0.28, 0.018, 0.24], [0, basketY, basketZ], deck, 'basket-floor');
+          const deckY = basketY - 0.013;
+          const [zBack, zNose] = [basketZ - 0.135, basketZ + 0.135];
+          tube(
+            fork,
+            [
+              [0.125, deckY + 0.05, zNose + 0.012],
+              [0.125, deckY, zNose],
+              [0.125, deckY, zBack],
+              [-0.125, deckY, zBack],
+              [-0.125, deckY, zNose],
+              [-0.125, deckY + 0.05, zNose + 0.012],
+              [0.125, deckY + 0.05, zNose + 0.012],
+            ],
+            0.0065,
+            metal,
+            6,
+            'front-carrier',
+          );
+          for (const x of [-0.062, 0, 0.062])
+            rod(fork, [x, deckY, zBack], [x, deckY, zNose], 0.0045, metal, 5);
+          rod(fork, [-0.125, deckY, zNose], [0.125, deckY, zNose], 0.0055, metal, 5);
           for (const side of [-1, 1]) {
-            box(
-              fork,
-              [0.018, 0.18, 0.24],
-              [side * 0.141, basketY + 0.09, basketZ],
-              deck,
-              'basket-side',
-            );
-            box(
-              fork,
-              [0.28, 0.18, 0.018],
-              [0, basketY + 0.09, basketZ + side * 0.111],
-              deck,
-              'basket-end',
-            );
+            for (const z of [zNose - 0.02, basketZ - 0.05])
+              rod(
+                fork,
+                [side * 0.125, deckY, z],
+                [side * 0.054, F[1] + 0.012, F[2]],
+                0.0055,
+                metal,
+                5,
+              );
             rod(
               fork,
-              [side * 0.12, basketY - 0.01, basketZ + 0.08],
-              [side * 0.05, F[1] + 0.02, F[2]],
-              0.005,
-              metal,
-              5,
-            );
-            rod(
-              fork,
-              [side * 0.12, basketY - 0.01, basketZ - 0.1],
-              [side * 0.03, crown[1] + 0.005, crown[2] + 0.01],
-              0.005,
+              [side * 0.062, deckY, zBack + 0.01],
+              [side * 0.045, crown[1], crown[2] + 0.012],
+              0.0055,
               metal,
               5,
             );
           }
-          for (let i = 1; i < 4; i++) {
-            const y = basketY + i * 0.045;
-            box(fork, [0.288, 0.008, 0.248], [0, y, basketZ], dark);
+          box(fork, [0.27, 0.01, 0.23], [0, basketY - 0.002, basketZ], deck, 'basket-floor');
+          for (const side of [-1, 1]) {
+            for (let i = 0; i < 3; i++) {
+              const y = basketY + 0.028 + i * 0.062;
+              box(fork, [0.012, 0.048, 0.24], [side * 0.144, y, basketZ], deck, 'basket-side');
+              box(fork, [0.276, 0.048, 0.012], [0, y, basketZ + side * 0.114], deck, 'basket-end');
+            }
+            for (const end of [-1, 1])
+              box(
+                fork,
+                [0.022, 0.18, 0.022],
+                [side * 0.128, basketY + 0.09, basketZ + end * 0.098],
+                deck,
+              );
           }
-          lamp(fork, [0, basketY - 0.035, basketZ + 0.135], 0.042, 0.055, metal);
+          // Brake cable from the right lever, down behind the crate to the fork.
+          tube(
+            bars,
+            [
+              [-(gx - 0.02), gy + 0.004, gz + 0.09],
+              [-(gx - 0.12), cy + 0.03, cz + 0.05],
+              [-0.03, cy - 0.12, cz - 0.005],
+              [-0.03, crown[1] + 0.01, crown[2] + 0.02],
+            ],
+            0.003,
+            dark,
+            4,
+          );
+          rod(fork, [0, deckY, zNose], [0, basketY - 0.035, zNose - 0.02], 0.006, metal, 5);
+          lamp(fork, [0, basketY - 0.052, zNose + 0.012], 0.042, 0.055, metal);
         }
       }
       if (kind === 'cargo-bicycle') {
@@ -1618,7 +1698,7 @@ export function fleetModel(s) {
         box(
           body,
           [half * 2 - 0.08, 0.2, 0.03],
-          [0, box0.floor + 0.37, box0.rear[0] + 0.035],
+          [0, box0.floor + 0.37, box0.rear[0] + 0.021],
           dark,
           'box-backrest',
         );
@@ -1670,7 +1750,20 @@ export function fleetModel(s) {
           dark,
           6,
         );
-        lamp(body, [0, box0.top - 0.07, box0.front[1] + 0.03], 0.046, 0.06, dark);
+        lamp(body, [0, box0.top - 0.07, box0.front[1] + 0.045], 0.046, 0.05, dark);
+        // Brake cable from the right lever into the rider's head tube.
+        tube(
+          bars,
+          [
+            [-(gx - 0.02), gy + 0.004, gz + 0.09],
+            [-(gx - 0.13), cy + 0.03, cz + 0.06],
+            [-0.03, cy - 0.08, headAxis(cy - 0.08)[2] + 0.03],
+            [-0.012, head.top - 0.03, headAxis(head.top - 0.03)[2] + 0.018],
+          ],
+          0.003,
+          dark,
+          4,
+        );
       } else if (kind === 'road-bicycle') {
         const post = G.seatAt(G.saddle[1] - 0.13);
         box(body, [0.025, 0.036, 0.016], [0, post[1], post[2] - 0.022], red, 'tail-lamp');
@@ -1756,6 +1849,55 @@ export function fleetModel(s) {
               dark,
             );
         }
+        // Toe board: the floor turns up into the leg shield ahead of the rider's feet, following
+        // the shield's inner face, its runners carried on up it.
+        const shieldInner = (x, y) => {
+          const i = Math.max(
+            1,
+            rows.findIndex((row) => row[0] >= y),
+          );
+          const t = (y - rows[i - 1][0]) / (rows[i][0] - rows[i - 1][0]);
+          const [, front, back, hw] = rows[i - 1].map((v, j) => v + (rows[i][j] - v) * t);
+          // Straight between the same seven points across the shield that its rings are drawn on.
+          const u = Math.min(1, Math.abs(x) / hw) * 3;
+          const at = (j) => Math.sqrt(Math.max(0, 1 - (j / 3) * (j / 3)));
+          const j = Math.min(2, Math.floor(u));
+          const bulge = at(j) + (at(j + 1) - at(j)) * (u - j);
+          return Math.max(back, back - 0.005 + (front - back - 0.03) * bulge);
+        };
+        const toe = (x, y) => Math.min(0.355 + (y - floorTop) * 1.1, shieldInner(x, y) + 0.008);
+        sheet(
+          { mesh },
+          body,
+          [floorTop - 0.012, 0.33, 0.42, 0.5].map((y) =>
+            [-0.197, -0.16, -0.09, 0, 0.09, 0.16, 0.197].map((x) => [x, y, toe(x, y)]),
+          ),
+          paint,
+          'toe-board',
+          { thickness: 0.008, inside: [0, 0.3, 0.7], crease: 30 },
+        );
+        for (let i = -1; i <= 1; i++)
+          tube(
+            body,
+            [0.262, 0.33, 0.4].map((y) => [i * 0.06, y, toe(i * 0.06, y) - 0.002]),
+            0.007,
+            dark,
+            4,
+          );
+        // Glove box behind the shield, over the steering column: a lidded bin with its lock.
+        shell(
+          body,
+          [
+            [0.332, 0.115, 0.645, 0.795],
+            [0.345, 0.132, 0.63, 0.81],
+            [0.46, 0.132, 0.63, 0.81],
+          ],
+          paint,
+          'glove-box',
+          { e: 5, n: 12 },
+        );
+        box(body, [0.2, 0.006, 0.006], [0, 0.752, 0.331], dark);
+        cylinderZ(body, [0, 0.772, 0.332], 0.011, 0.01, metal, 10);
         // The rear body sweeps up from the back of the floor in a concave curve (a Vespa's
         // tunnel face), bulges out over the engine with its lower edge near hub height (the rear
         // wheel rises into it), then tapers in plan and profile to a narrow tail.
@@ -1789,7 +1931,7 @@ export function fleetModel(s) {
             box(
               body,
               [0.006, 0.011, 0.07 - i * 0.012],
-              [side * (0.243 + i * 0.003), 0.44 + i * 0.025, -0.42],
+              [side * (0.236 + i * 0.003), 0.44 + i * 0.025, -0.42],
               dark,
             );
         // Dual seat: a rounded nose, the rider's dip, a step up to the crowned pillion.
@@ -1965,7 +2107,7 @@ export function fleetModel(s) {
             body,
             [
               [x, 0.755, -0.78],
-              [x * 0.85, 0.69, -0.8],
+              [x * 0.85, 0.675, -0.8],
             ],
             0.008,
             metal,
@@ -2085,10 +2227,13 @@ export function fleetModel(s) {
               8,
             );
           } else {
-            const shockLow = [side * 0.135, R[1] + 0.04, R[2] + 0.09];
+            const shockLow = [side * 0.135, R[1] + 0.026, R[2] + 0.092];
             const shockTop = [side * 0.13, G.shockTop[0], G.shockTop[1]];
             tube(body, [shockLow, shockTop], 0.014, metal, 8);
             const [lx, ly, lz] = shockLow;
+            // Pressed cups on the damper hold the spring at both ends.
+            const along = (t) => shockLow.map((v, i) => v + (shockTop[i] - v) * t);
+            for (const t of [0.17, 0.75]) tube(body, [along(t), along(t + 0.035)], 0.035, metal, 8);
             for (let i = 0; i < 6; i++) {
               const t = 0.2 + i * 0.11;
               const c = [
@@ -2240,6 +2385,8 @@ export function fleetModel(s) {
             ),
           ];
           for (const o of cover) o.scale.z = stretch;
+          // The intake runs from the air cleaner in between the cylinders.
+          cylinderX(body, [x / 2, y - 0.03, z], radius * 0.36, Math.abs(x), dark, 10);
         }
         // Exhaust headers and silencers.
         for (const { path, silencer, radius } of G.exhaust) {
@@ -2447,6 +2594,8 @@ export function fleetModel(s) {
                 [side * (gx - 0.06), gy, gz + 0.03],
                 [side * (gx + 0.07), gy, gz - 0.015],
               ];
+        // The switch cables run along the bar (addCycleDetail).
+        G.barLine = bend;
         tube(
           bars,
           [...bend(-1).reverse(), [0, clampAt[1], clampAt[2]], ...bend(1)],
@@ -2544,6 +2693,11 @@ export function fleetModel(s) {
         // Tail lamp: a lens in a polished housing on the fender, the plate below it.
         const [tz, ty] = G.tail;
         const lens = cruiser ? [0.075, 0.04] : [0.06, 0.032];
+        if (!cruiser) {
+          // The lamp's bracket on the fender, and the bar through it that carries the indicators.
+          box(body, [0.07, 0.045, 0.05], [0, ty - 0.004, tz + 0.055], dark);
+          cylinderX(body, [0, 0.67, -0.93], 0.008, 0.236, dark, 6);
+        }
         barrel(
           body,
           [0, ty, tz + 0.045],
@@ -2631,28 +2785,33 @@ export function fleetModel(s) {
     glass.opacity = 0.42;
     // Hull form per type. transom: stern width / beam; entry: where the bow starts to narrow
     // (fraction of length from the stern); fullness: plan exponent of the bow (higher is fuller);
+    // round: below 1 blunts the deck line at the stem, as a tug's or a ferry's rounded end;
+    // concave: the topsides' flare gathers toward the gunwale (its exponent) instead of straight;
     // rake: how far the stem leans forward of the forefoot (fraction of length); chine: a planing
     // hull's spray strake [height at the stern m, rise toward the bow m, width m] with flared
     // topsides and a white bottom moulding below it; cap: depth of the white deck moulding band
     // (m); flare: topside widening above the waterline at the bow (flareMid: the fraction of it
     // kept amidships, default 0.3; 0 leaves a ship wall-sided); deadrise: bottom V angle (rad);
     // bilge: depth of the bilge turn (fraction of draft); bowRise/sternRise: sheer above the bulwark (m); bulwark:
-    // solid rail above the deck (m); canoe: hull-body draft when a fin keel carries the rest
+    // solid rail above the deck (m); walkThrough: half-width of the opening in a yacht's transom (m);
+    // canoe: hull-body draft when a fin keel carries the rest
     // (fraction of draft); forefoot: how far the keel rises at the stem (fraction of draft);
     // bulb: bulbous bow [radius / draft, half-length / length], the stem then raked above the
     // waterline only; run: stern fraction over which the bottom sweeps up to a transom whose
     // underside sits transomY m above the waterline (negative: immersed), the keel holding on as
     // a skeg ahead of the propeller; forecastle: [break as a fraction from the stern, raised deck
-    // height m]; stemCurve: below 1 rounds the stem; stations: hull station count (default from
-    // length); deckColor: deck paint.
+    // height m], the bulwark sweeping up to it over sweep (fraction of length); stemCurve: below 1
+    // rounds the stem; stations: hull station count (default from length); deckColor: deck paint.
     const HULLS = {
       'bulk-carrier': {
         transom: 0.78,
-        entry: 0.8,
-        fullness: 2.3,
+        entry: 0.82,
+        fullness: 2.5,
+        round: 0.72,
+        concave: 1.7,
         rake: 0.04,
         stemCurve: 0.6,
-        flare: 0.2,
+        flare: 0.55,
         flareMid: 0,
         deadrise: 0,
         bilge: 0.9,
@@ -2664,15 +2823,18 @@ export function fleetModel(s) {
         run: 0.16,
         transomY: 0.9,
         forecastle: [0.925, 2.6],
+        sweep: 0.03,
         deckColor: '#8a3f32',
       },
       'container-ship': {
         transom: 0.82,
         entry: 0.68,
-        fullness: 2,
-        rake: 0.04,
+        fullness: 2.1,
+        round: 0.85,
+        concave: 1.8,
+        rake: 0.045,
         stemCurve: 0.6,
-        flare: 0.3,
+        flare: 1.15,
         flareMid: 0,
         deadrise: 0.02,
         bilge: 0.85,
@@ -2684,12 +2846,14 @@ export function fleetModel(s) {
         run: 0.22,
         transomY: 1.3,
         forecastle: [0.915, 3.6],
+        sweep: 0.055,
         deckColor: '#6f7d74',
       },
       'car-ferry': {
         transom: 0.6,
-        entry: 0.86,
-        fullness: 3.2,
+        entry: 0.84,
+        fullness: 3.4,
+        round: 0.6,
         rake: 0.03,
         flare: 0.14,
         deadrise: 0.06,
@@ -2703,9 +2867,13 @@ export function fleetModel(s) {
       'passenger-ferry': {
         transom: 0.6,
         entry: 0.66,
-        fullness: 1.9,
+        fullness: 1.95,
+        round: 0.86,
+        concave: 1.6,
         rake: 0.08,
-        flare: 0.08,
+        stemCurve: 0.85,
+        flare: 0.3,
+        flareMid: 0.08,
         deadrise: 0.14,
         bilge: 0.6,
         bowRise: 0.8,
@@ -2718,9 +2886,13 @@ export function fleetModel(s) {
       'fishing-boat': {
         transom: 0.72,
         entry: 0.58,
-        fullness: 1.7,
+        fullness: 1.75,
+        round: 0.84,
+        concave: 1.6,
         rake: 0.1,
-        flare: 0.24,
+        stemCurve: 0.8,
+        flare: 0.5,
+        flareMid: 0.14,
         deadrise: 0.26,
         bilge: 0.45,
         bowRise: 0.75,
@@ -2733,9 +2905,12 @@ export function fleetModel(s) {
       tugboat: {
         transom: 0.8,
         entry: 0.6,
-        fullness: 1.8,
+        fullness: 1.9,
+        round: 0.62,
+        concave: 1.5,
         rake: 0.07,
-        flare: 0.2,
+        flare: 0.34,
+        flareMid: 0.15,
         deadrise: 0.16,
         bilge: 0.55,
         bowRise: 0.45,
@@ -2744,6 +2919,7 @@ export function fleetModel(s) {
         run: 0.3,
         transomY: 0.1,
         forecastle: [0.58, 0.6],
+        sweep: 0.05,
         deckColor: '#81878a',
       },
       speedboat: {
@@ -2761,7 +2937,7 @@ export function fleetModel(s) {
         bulwark: 0.51,
         chine: [0.12, 0.32, 0.035],
         cap: 0.27,
-        deckColor: '#ae8963',
+        deckColor: '#a08a70',
       },
       // A Dutch canal launch (sloep): a beamy round-bilge hull with a full, round-stemmed bow, a
       // broad stern and low sides, a skeg and a small propeller and rudder under its stern.
@@ -2783,15 +2959,17 @@ export function fleetModel(s) {
         deckColor: '#9a7049',
       },
       sailboat: {
-        transom: 0.77,
-        entry: 0.52,
-        fullness: 1.6,
-        rake: 0.015,
-        flare: 0.05,
+        transom: 0.8,
+        walkThrough: 0.34,
+        entry: 0.5,
+        fullness: 1.65,
+        round: 0.94,
+        rake: 0.03,
+        flare: 0.14,
         deadrise: 0.25,
         bilge: 0.45,
-        bowRise: 0.2,
-        sternRise: 0,
+        bowRise: 0.3,
+        sternRise: 0.04,
         bulwark: 0.5,
         canoe: 0.35,
         run: 0.35,
@@ -2830,7 +3008,8 @@ export function fleetModel(s) {
     const deckHalf = (z) => {
       const u = (z + L / 2) / L;
       const stern = P.doubleEnded ? 1 : P.transom + (1 - P.transom) * smooth(Math.min(1, u / 0.2));
-      return (W / 2) * stern * Math.max(0, 1 - Math.pow(bowness(z), P.fullness));
+      const bow = Math.max(0, 1 - Math.pow(bowness(z), P.fullness));
+      return (W / 2) * stern * Math.pow(bow, P.round ?? 1);
     };
     const flareAt = (z) => P.flare * ((P.flareMid ?? 0.3) + (1 - (P.flareMid ?? 0.3)) * bowness(z));
     // A raised forecastle steps the deck up at its break over a short ramp.
@@ -2838,10 +3017,13 @@ export function fleetModel(s) {
     const fcRamp = Math.min(0.4, L * 0.004);
     const deckYAt = (z) =>
       deckY + (P.forecastle ? P.forecastle[1] * unit((z - fcZ) / fcRamp + 1) : 0);
+    // The side plating climbs to the forecastle in a long sweep aft of the break.
+    const sweep = L * (P.sweep ?? 0.03);
     const sheerAt = (z) => {
       const u = (z + L / 2) / L;
       return (
-        deckYAt(z) +
+        deckY +
+        (P.forecastle ? P.forecastle[1] * smooth(unit((z - fcZ) / sweep + 1)) : 0) +
         P.bulwark +
         P.bowRise * Math.pow(bowness(z), 1.5) +
         P.sternRise * Math.max(0, 1 - u / 0.15)
@@ -2849,9 +3031,10 @@ export function fleetModel(s) {
     };
     // The stem rakes forward: lower points of each bow station sit aft of its gunwale. Behind a
     // bulbous bow the stem stays plumb below the waterline. A stemCurve below 1 rounds the stem:
-    // raked well forward near the head, steepening into the forefoot.
+    // raked well forward near the head, steepening into the forefoot. A double-ended hull rakes
+    // alike at both ends.
     const rakeShift = (z, y) =>
-      -P.rake *
+      (P.doubleEnded && z < 0 ? P.rake : -P.rake) *
       L *
       smooth(bowness(z)) *
       Math.pow(
@@ -2860,8 +3043,13 @@ export function fleetModel(s) {
       );
     const stationCount = P.stations ?? Math.max(16, Math.min(28, Math.round(L / 2)));
     const zs = Array.from({ length: stationCount + 1 }, (_, i) => -L / 2 + (L * i) / stationCount);
-    // Extra stations resolve the stern run and square the forecastle break.
+    // Extra stations resolve the stern run, a rounded bow, the bulwark's sweep and the forecastle
+    // break.
     const extra = [];
+    if (P.round)
+      for (const f of [0.496, 0.486, 0.472])
+        for (const end of P.doubleEnded ? [-1, 1] : [1]) extra.push(end * L * f);
+    if (P.forecastle) extra.push(fcZ - sweep, fcZ - sweep * 0.6, fcZ - sweep * 0.3);
     if (P.run) for (const f of [0.12, 0.25, 0.4, 0.6, 0.8]) extra.push(-L / 2 + L * P.run * f);
     if (P.forecastle) extra.push(fcZ - fcRamp, fcZ);
     for (const z of extra)
@@ -2871,12 +3059,13 @@ export function fleetModel(s) {
     // Half section from keel to gunwale: keel, bottom, bilge, waterline, boot-top, topside, gunwale.
     const bootTop = Math.min(0.6, Math.max(0.06, deckY * 0.08));
     const transomY = P.transomY ?? 0;
-    // Half-width of the topsides at height y: a planing hull's flare narrows them toward the chine.
+    // Half-width of the topsides at height y: the flare of a planing or concave hull narrows them
+    // toward the waterline.
     const topsideHalf = (z, y) => {
       const g = deckHalf(z);
-      if (!P.chine) return g;
+      if (!P.chine && !P.concave) return g;
       const b = g / (1 + flareAt(z));
-      return b + (g - b) * Math.pow(unit(y / sheerAt(z)), 1.4);
+      return b + (g - b) * Math.pow(unit(y / sheerAt(z)), P.concave ?? 1.4);
     };
     const section = (z) => {
       const u = (z + L / 2) / L;
@@ -2890,6 +3079,8 @@ export function fleetModel(s) {
       const keel = P.run ? d + (full - d) * smooth(unit((t - 0.25) / 0.12)) : full;
       const bottomY = Math.min(-d * P.bilge, -d + 0.5 * b * Math.tan(P.deadrise));
       const topside = [(b + g) / 2 + (g - b) * 0.1, deckY * 0.55];
+      // A concave flare stays near the waterline's breadth and gathers toward the gunwale.
+      const flared = (t) => [b + (g - b) * Math.pow(t, P.concave), sheerAt(z) * t];
       const points = [
         // Both halves share the keel; a nonzero half-width leaves the entire bottom open.
         [0, -keel],
@@ -2897,7 +3088,7 @@ export function fleetModel(s) {
         [0.93 * b, -d * P.bilge],
         [b, 0],
         [b + ((topside[0] - b) * bootTop) / topside[1], bootTop],
-        topside,
+        ...(P.concave ? [flared(0.42), flared(0.76)] : [topside]),
         [g, sheerAt(z)],
       ];
       if (P.chine) {
@@ -2947,47 +3138,58 @@ export function fleetModel(s) {
       geometry.computeVertexNormals();
       return mesh(body, geometry, material, name);
     };
-    const antifouling = material('antifouling', big ? '#7c3b31' : '#3a3f42', 0, 0.85);
-    surface('underwater-hull', antifouling, [0, 1, 2]);
-    // Boot-top: a dark band at the waterline, as painted on working hulls.
-    surface('boot-top', dark, [3]);
-    if (P.chine) {
-      // Bottom moulding and strake underside, topsides, deck moulding.
-      surface('hull-bottom', cream, [4, 5, 9]);
-      surface('hull', paint, [6, 7, 8]);
-    } else surface('hull', paint, [4, 5]);
-    if (P.chine) {
-      // A planing hull's transom carries the side bands round it.
+    // Ships carry red antifouling; small craft the trim's black.
+    const antifouling = big ? material('antifouling', '#7c3b31', 0, 0.85) : dark;
+    // Shell bands by section edge: the bottom, a dark boot-top at the waterline, the topsides (a
+    // planing hull's bottom moulding with its strake's underside, and its deck moulding, in white).
+    const bands = [
+      [antifouling, [0, 1, 2], 'underwater-hull'],
+      [dark, [3], 'boot-top'],
+      ...(P.chine
+        ? [
+            [cream, [4, 5, 9], 'hull-bottom'],
+            [paint, [6, 7, 8], 'hull'],
+          ]
+        : [[paint, P.concave ? [4, 5, 6] : [4, 5], 'hull']]),
+    ];
+    for (const [m, edges, name] of bands) surface(name, m, edges);
+    if (!P.doubleEnded) {
+      // The transom carries the side bands round it.
       const stern = sections[0];
-      for (const [m, edges, name] of [
-        [antifouling, [0, 1, 2], 'transom'],
-        [dark, [3], 'transom'],
-        [cream, [4, 5, 9], 'transom-bands'],
-        [paint, [6, 7, 8], 'transom'],
-      ])
+      for (const [m, edges] of bands)
         quads(
-          edges.map((k) => {
+          edges.flatMap((k) => {
             const [[x0, y0, z0], [x1, y1, z1]] = [stern[k], stern[k + 1]];
+            const across = (a, ya, b, yb) => [
+              [a, ya, z0],
+              [-a, ya, z0],
+              [-b, yb, z1],
+              [b, yb, z1],
+            ];
+            if (!P.walkThrough || k < stern.length - 2) return [across(x0, y0, x1, y1)];
+            // A yacht's transom stands open from the cockpit sole up, between the quarters.
+            const xs = x0 + ((x1 - x0) * (deckY - y0)) / (y1 - y0),
+              gap = P.walkThrough;
             return [
-              [x0, y0, z0],
-              [-x0, y0, z0],
-              [-x1, y1, z1],
-              [x1, y1, z1],
+              across(x0, y0, xs, deckY),
+              [
+                [xs, deckY, z0],
+                [gap, deckY, z0],
+                [gap, y1, z0],
+                [x1, y1, z0],
+              ],
+              [
+                [-gap, deckY, z0],
+                [-xs, deckY, z0],
+                [-x1, y1, z0],
+                [-gap, y1, z0],
+              ],
             ];
           }),
           m,
-          name,
+          'transom',
+          P.walkThrough !== undefined,
         );
-    } else if (!P.doubleEnded) {
-      const stern = sections[0];
-      const outline = [...stern.map(([x, y, z]) => [-x, y, z]).reverse(), ...stern];
-      const positions = [];
-      for (let k = 1; k < outline.length - 1; k++)
-        positions.push(...outline[0], ...outline[k + 1], ...outline[k]);
-      const geometry = new T.BufferGeometry();
-      geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-      geometry.computeVertexNormals();
-      mesh(body, geometry, paint, 'transom');
     }
     // Ships carry a bulbous bow ahead of a plumb forefoot.
     if (P.bulb) {
@@ -3036,7 +3238,7 @@ export function fleetModel(s) {
         'rudder',
       );
     }
-    // Deck plating inside the bulwarks, the bulwarks' inner faces and a cap rail along the sheer.
+    // Deck plating inside the bulwarks and the bulwarks' inner faces.
     const deckMaterial = material('deck', P.deckColor, 0, 0.8);
     const inset = Math.min(0.25, W * 0.012 + 0.03);
     const deckPositions = [],
@@ -3079,8 +3281,8 @@ export function fleetModel(s) {
     }
     for (const [positions, mat, name] of [
       [deckPositions, deckMaterial, 'deck'],
-      [bulwarkPositions, cream, 'bulwark-lining'],
-      [breakPositions, cream, 'forecastle-break'],
+      [bulwarkPositions, P.bulb ? deckMaterial : cream, 'bulwark-lining'],
+      [breakPositions, P.bulb ? deckMaterial : cream, 'forecastle-break'],
     ]) {
       if (!positions.length) continue;
       // Follow the raked stem, so a deep bulwark's lining stays inside the bow.
@@ -3090,14 +3292,6 @@ export function fleetModel(s) {
       geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
       geometry.computeVertexNormals();
       mesh(body, geometry, mat, name);
-    }
-    const capRadius = Math.min(0.18, Math.max(0.025, W * 0.008));
-    // A canal launch's varnished cap and rope fender take the cap rail's place (below).
-    for (const m of s.shape === 'canal-launch' ? [] : [-1, 1]) {
-      const rail = zs
-        .filter((z) => deckHalf(z) > capRadius)
-        .map((z) => [m * (deckHalf(z) - capRadius * 0.6), sheerAt(z) + capRadius * 0.4, z]);
-      for (let j = 1; j < rail.length; j++) rod(body, rail[j - 1], rail[j], capRadius, cream, 6);
     }
     if (s.shape === 'sailboat') {
       // Fin keel and spade rudder carry the declared draft below a shallow canoe body.
@@ -3122,6 +3316,8 @@ export function fleetModel(s) {
     // Hull queries for the close-view fittings (cleats, lights, lettering).
     hull = {
       deckAt: (z) => deckHalf(z) - inset,
+      // The deck's own edge, where a flared bow is narrower than its gunwale.
+      soleAt: (z) => topsideHalf(z, deckYAt(z)) - inset,
       deckYAt,
       sheerAt,
       rake: rakeShift,
@@ -3138,21 +3334,45 @@ export function fleetModel(s) {
         return { x: points.at(-1)[0], tilt: 0 };
       },
     };
-    // A ship's anchors lie stowed in slanted hawse pockets on the bow flare below the deck edge.
-    if (P.bulb)
+    // A point on the topsides at height y, set out d along the plan's normal: fenders, strakes and
+    // marks follow the bow round.
+    const alongside = (m, z, y, d = 0) => {
+      const slope = (hull.sideAt(z + 0.05, y).x - hull.sideAt(z - 0.05, y).x) / 0.1;
+      const n = Math.hypot(1, slope);
+      return [m * (hull.sideAt(z, y).x + d / n), y, z + rakeShift(z, y) - (d * slope) / n];
+    };
+    if (P.bulb) {
+      const marks = [];
       for (const m of [-1, 1]) {
-        const z = L / 2 - L * 0.05,
-          y = deckYAt(z) - 0.5;
+        // The anchor lies stowed in a hawse pocket low on the bow flare: shank and flukes.
+        const z = L / 2 - L * 0.055,
+          y = deckYAt(z) * 0.56;
         const side = hull.sideAt(z, y);
-        const slope = (deckHalf(z + 1) - deckHalf(z - 1)) / 2;
-        for (const [size, out, part, name] of [
-          [[0.12, 0.9, 1.5], 0.03, dark, 'hawse-pocket'],
-          [[0.16, 0.5, 1.1], 0.07, metal, 'anchor'],
+        const slope = (hull.sideAt(z + 1, y).x - hull.sideAt(z - 1, y).x) / 2;
+        for (const [size, drop, out, part, name] of [
+          [[0.14, 1.7, 2.1], 0, 0.02, dark, 'hawse-pocket'],
+          [[0.2, 1.3, 0.3], -0.1, 0.1, metal, 'anchor'],
+          [[0.26, 0.34, 1.5], -0.62, 0.1, metal, 'anchor'],
         ]) {
-          const o = box(body, size, [m * (side.x + out), y, z + rakeShift(z, y)], part, name);
-          o.rotation.set(0.5, Math.atan(m * slope), -m * side.tilt, 'YZX');
+          const o = box(
+            body,
+            size,
+            [m * (side.x + out + drop * Math.tan(side.tilt)), y + drop, z + rakeShift(z, y)],
+            part,
+            name,
+          );
+          o.rotation.set(0, Math.atan(m * slope), -m * side.tilt, 'YZX');
         }
+        // Draught marks forward, amidships and aft, a stroke each metre.
+        for (const markZ of [L * 0.455, -L * 0.1, -L * 0.47])
+          for (let level = -1; level < deckY - 1; level++) {
+            const [half, h] = [0.24, 0.09];
+            const at = (dz, dy) => alongside(m, markZ + dz * m, level + 0.5 + dy, 0.03);
+            marks.push([at(half, -h), at(-half, -h), at(-half, h), at(half, h)]);
+          }
       }
+      quads(marks, cream, 'draught-marks');
+    }
     // A box-section member between two points: window posts, frames and davits. size is the side,
     // or [x, z] for a flat post standing near upright.
     const strut = (a, b, size, m, name) => {
@@ -3163,6 +3383,48 @@ export function fleetModel(s) {
       o.position.copy(start.addScaledVector(d, 0.5));
       o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
       return o;
+    };
+    // Cap rail along the sheer, closed round the stem, in a merchant hull's own colour. A canal
+    // launch's varnished cap and rope fender take its place (below).
+    const capRadius = Math.min(0.18, Math.max(0.025, W * 0.008));
+    for (const m of s.shape === 'canal-launch' ? [] : [-1, 1]) {
+      const rail = zs
+        .filter((z) => deckHalf(z) > capRadius)
+        .map((z) => [m * (deckHalf(z) - capRadius * 0.6), sheerAt(z) + capRadius * 0.4, z]);
+      const tip = [0, sheerAt(L / 2) + capRadius * 0.4, L / 2 - capRadius * 0.6];
+      if (P.round) rail.push(tip);
+      if (P.doubleEnded) rail.unshift([0, tip[1], -tip[2]]);
+      for (let j = 1; j < rail.length; j++)
+        if (big) strut(rail[j - 1], rail[j], capRadius * 1.8, P.bulb ? paint : cream);
+        else rod(body, rail[j - 1], rail[j], capRadius, cream, 6);
+    }
+    // Deck gear. Mooring bitts: twin posts on a bed, h their height.
+    const bitts = (x, y, z, h = 0.8) => {
+      box(body, [h * 0.6, h * 0.12, h * 1.9], [x, y + h * 0.06, z], dark, 'bitts');
+      for (const dz of [-0.55, 0.55])
+        rod(body, [x, y, z + dz * h], [x, y + h, z + dz * h], h * 0.24, dark, 6);
+    };
+    // A mooring winch or windlass across the deck: two drums either side of the gear case.
+    const winch = (x, y, z, width, r = 0.5) => {
+      box(body, [width, r * 0.4, r * 2.2], [x, y + r * 0.2, z], dark, 'winch-bed');
+      box(body, [width * 0.16, r * 2.1, r * 1.8], [x, y + r * 1.05, z], deckMaterial, 'winch');
+      rod(
+        body,
+        [x - width * 0.46, y + r * 1.25, z],
+        [x + width * 0.46, y + r * 1.25, z],
+        r * 0.85,
+        metal,
+        10,
+      );
+      for (const f of [-0.5, -0.12, 0.12, 0.5])
+        rod(
+          body,
+          [x + width * (f - 0.015), y + r * 1.25, z],
+          [x + width * (f + 0.015), y + r * 1.25, z],
+          r * 1.15,
+          dark,
+          8,
+        );
     };
     // A guard rail on a deck at height y along [x, z] points: a top rail on posts about 2 m apart.
     const railing = (points, y, height = 1, size = 0.05) => {
@@ -3206,25 +3468,38 @@ export function fleetModel(s) {
         windowHeight = Math.min(height - sill, opts.operatorWindow ?? height);
         if (floorY - 0.06 > y)
           box(body, [width, floorY - 0.06 - y, len], [0, (floorY - 0.06 + y) / 2, z], cream);
-        const wallHeight = Math.max(0.06, y + sill - floorY);
-        box(body, [width, 0.06, len], [0, floorY - 0.03, z], dark, 'bridge-floor');
+        // The walls run down past the floor's edge, so no line of it shows outside.
+        const wallHeight = Math.max(0.06, y + sill - floorY) + 0.06;
+        const wallY = floorY - 0.06 + wallHeight / 2;
+        box(
+          body,
+          [width - 0.15, 0.06, len - 0.15],
+          [0, floorY - 0.03, z],
+          s.shape === 'bulk-carrier' ? dark : deckMaterial,
+          'bridge-floor',
+        );
         for (const side of [-1, 1]) {
           box(
             body,
             [0.075, wallHeight, len],
-            [side * (width / 2 - 0.0375), floorY + wallHeight / 2, z],
+            [side * (width / 2 - 0.0375), wallY, z],
             cream,
             'bridge-side-lining',
           );
           box(
             body,
             [width, wallHeight, 0.075],
-            [0, floorY + wallHeight / 2, z + side * (len / 2 - 0.0375)],
+            [0, wallY, z + side * (len / 2 - 0.0375)],
             cream,
             'bridge-end-lining',
           );
         }
-        s = { ...s, helmFloor: floorY };
+        // The room round the helm, for its furniture (vehicle-interiors.mjs).
+        s = {
+          ...s,
+          helmFloor: floorY,
+          helmRoom: { half: width / 2, aft: z - len / 2, sill: y + sill },
+        };
       } else box(body, [width, sill, len], [0, y + sill / 2, z], cream);
       const fascia = height - sill - windowHeight;
       const rake = opts.rake ?? 0,
@@ -3318,7 +3593,8 @@ export function fleetModel(s) {
         g.scale(width, y1 - y0, len);
         g.translate(0, (y1 - y0) / 2, 0);
         g.applyMatrix4(new T.Matrix4().makeShear(0, 0, 0, -rake, 0, 0));
-        g.translate(0, y0, z);
+        // The top band carries on from the casing's lean.
+        g.translate(0, y0, z - rake * (y0 - base));
         g.computeVertexNormals();
         mesh(body, g, m, 'funnel');
       };
@@ -3327,8 +3603,9 @@ export function fleetModel(s) {
       make(top - band, top, dark);
     };
     // A merchant funnel casing: a chamfered box whose aft face rakes aft and whose top slopes down
-    // aft, in the ship's colour under a dark top band, with exhaust pipes standing out of it.
-    const casing = (z, len, width, base, top) => {
+    // aft, in the ship's colour under a dark top band, with exhaust pipes standing out of it and
+    // louvres in its sides. stripe adds a white band below the top.
+    const casing = (z, len, width, base, top, stripe = false) => {
       const rake = (top - base) * 0.07,
         drop = len * 0.15,
         band = Math.min(1.5, (top - base) * 0.12);
@@ -3348,12 +3625,11 @@ export function fleetModel(s) {
           [-w + c, fore],
         ].map(([x, pz]) => [x, y - (sloped ? (drop * (fore - pz)) / (fore - aftZ) : 0), pz]);
       };
-      const rings = [ring(base, 0, false), ring(top - band, 1 - band / (top - base), true)];
-      rings.push(ring(top, 1, true));
-      for (const [k, m] of [
-        [0, paint],
-        [1, dark],
-      ])
+      const level = (y) => ring(y, (y - base) / (top - base), true);
+      const steps = stripe ? [band * 2.4, band * 1.7, band] : [band];
+      const rings = [ring(base, 0, false), ...steps.map((d) => level(top - d)), level(top)];
+      const coats = stripe ? [paint, cream, paint, dark] : [paint, dark];
+      for (const [k, m] of coats.entries())
         quads(
           rings[k].map((p, i) => {
             const j = (i + 1) % 8;
@@ -3362,7 +3638,15 @@ export function fleetModel(s) {
           m,
           'funnel',
         );
-      const cap = rings[2];
+      for (const side of [-1, 1])
+        box(
+          body,
+          [0.1, (top - base) * 0.14, len * 0.42],
+          [side * w, base + (top - base) * 0.62, z],
+          dark,
+          'funnel-louvre',
+        );
+      const cap = rings.at(-1);
       const middle = cap.reduce((a, p) => a.map((v, i) => v + p[i] / 8), [0, 0, 0]);
       quads(
         cap.map((p, i) => [middle, p, cap[(i + 1) % 8]]),
@@ -3378,12 +3662,31 @@ export function fleetModel(s) {
           dark,
         );
     };
+    const lamp = big ? cream : light;
     const mast = (z, base, top, yard) => {
-      rod(body, [0, base, z], [0, top, z], Math.max(0.035, (top - base) * 0.012), metal);
-      if (yard) rod(body, [-yard, top - 0.7, z], [yard, top - 0.7, z], 0.035, metal);
+      const h = top - base,
+        r = Math.max(0.04, h * 0.017);
+      const pole = mesh(body, new T.CylinderGeometry(r * 0.45, r, h, 8), metal, 'mast');
+      pole.position.set(0, (base + top) / 2, z);
+      if (yard) rod(body, [-yard, top - 0.7, z], [yard, top - 0.7, z], 0.035, metal, 6);
+      box(body, [r * 2.4, r * 2.4, r * 2.4], [0, top - 0.25, z], lamp, 'masthead-light');
+    };
+    // A radar scanner: a bar turning on a pedestal.
+    const radar = (x, y, z, width) => {
+      box(body, [width * 0.16, width * 0.2, width * 0.18], [x, y + width * 0.1, z], cream);
+      box(body, [width, width * 0.075, width * 0.11], [x, y + width * 0.24, z], cream, 'radar');
+    };
+    // A ship's stout tapered signal mast: a white post with a platform, a crosstree and a light.
+    const foremast = (z, y, h) => {
+      const post = mesh(body, new T.CylinderGeometry(0.2, 0.42, h, 8), cream, 'foremast');
+      post.position.set(0, y + h / 2, z);
+      box(body, [1.8, 0.12, 1.3], [0, y + h * 0.62, z], cream);
+      box(body, [3, 0.12, 0.14], [0, y + h * 0.84, z], cream);
+      box(body, [0.35, 0.35, 0.35], [0, y + h + 0.1, z], lamp);
     };
     // Merchant accommodation aft: decks of cabins under a full-width bridge with wings, the funnel
     // casing behind the wheelhouse and a radar mast on its roof.
+    const cargoBays = s.shape === 'container-ship';
     const accommodation = (aft, front, width, funnelTop, mastTop) => {
       const eye = s.driverEye;
       const floor = eye[1] - 1.15;
@@ -3409,6 +3712,28 @@ export function fleetModel(s) {
         cream,
         'accommodation',
       );
+      // Each deck's edge stands out round the house.
+      for (let k = 1; k < decks; k++) {
+        const from = k <= 2 ? aft : aft + step;
+        box(
+          body,
+          [width + 0.36, 0.14, front - from + 0.36],
+          [0, deckY + tier * k, (front + from) / 2],
+          cream,
+          'deck-edge',
+        );
+      }
+      // Outside stairs climb the house's after side to port, a flight to each deck.
+      const stairZ = aft + step - 0.6,
+        [near, far] = [width * 0.24, width * 0.44];
+      for (let k = 2; k < decks; k++) {
+        const [y0, y1] = [deckY + tier * k, deckY + tier * (k + 1)];
+        const [x0, x1] = k % 2 ? [far, near] : [near, far];
+        strut([x0, y0, stairZ], [x1, y1, stairZ], [0.1, 0.75], metal, 'stairs');
+        strut([x0, y0 + 1, stairZ - 0.36], [x1, y1 + 1, stairZ - 0.36], 0.06, cream);
+        box(body, [1.3, 0.1, 1.1], [x1 + (k % 2 ? -0.5 : 0.5), y1 - 0.05, stairZ], metal);
+        strut([x1, y1, stairZ - 0.36], [x1, y1 + 1, stairZ - 0.36], 0.06, cream);
+      }
       // Wheelhouse across the house front: raked front windows, glazed forward sides, plated aft.
       const whLen = Math.min(front - aft - step, Math.max(6, (front - aft) * 0.45));
       cabin(front - whLen / 2, whLen, width, floor, roof - floor, {
@@ -3447,7 +3772,7 @@ export function fleetModel(s) {
                 [0, 0, -face * 0.5],
                 [0, 0.375, 0],
               );
-        for (const x of [-1, 1])
+        for (const x of k < 2 ? [-1, 1] : [-1])
           pane([x * width * 0.37, level, from - 0.02], [-0.5, 0, 0], [0, 0.375, 0]);
       }
       const windows = new T.BufferGeometry();
@@ -3459,7 +3784,8 @@ export function fleetModel(s) {
       for (const side of [-1, 1]) {
         const x = side * (width / 2 + wingWidth / 2);
         box(body, [wingWidth, 0.3, 3.2], [x, floor - 0.15, front - 1.6], cream, 'bridge-wing');
-        box(body, [wingWidth, 1.1, 0.08], [x, floor + 0.55, front - 0.04], cream);
+        for (const z of [front - 0.04, front - 3.16])
+          box(body, [wingWidth, 1.1, 0.08], [x, floor + 0.55, z], cream);
         box(body, [0.08, 1.1, 3.2], [side * (W * 0.48 - 0.04), floor + 0.55, front - 1.6], cream);
         const inner = (side * width) / 2,
           outer = side * W * 0.48;
@@ -3491,7 +3817,7 @@ export function fleetModel(s) {
       }
       // The funnel casing stands on the funnel deck against the house and clears the bridge roof;
       // a guard rail runs round the deck's open edges.
-      casing(aft + 0.8 + step / 2, step, width * 0.5, lowTop, funnelTop);
+      casing(aft + 0.8 + step / 2, step * 0.94, width * 0.36, lowTop, funnelTop, !cargoBays);
       railing(
         [
           [width / 2 - 0.1, aft + step],
@@ -3515,9 +3841,41 @@ export function fleetModel(s) {
         1.1,
         0.06,
       );
-      const mastZ = front - whLen * 0.55;
-      mast(mastZ, roof + 0.1, mastTop, width * 0.18);
-      box(body, [2.4, 0.12, 0.25], [0, roof + (mastTop - roof) * 0.55, mastZ + 0.2], dark);
+      // Radar mast on the wheelhouse roof: a tapered post, platforms with two scanners, a yard and
+      // whip aerials; a satellite dome stands beside it.
+      const mastZ = front - whLen * 0.55,
+        mastH = mastTop - roof - 0.1;
+      const post = mesh(body, new T.CylinderGeometry(0.14, 0.34, mastH, 8), cream, 'radar-mast');
+      post.position.set(0, mastTop - mastH / 2, mastZ);
+      for (const [f, reach] of [
+        [0.34, 1.5],
+        [0.6, 1.1],
+      ]) {
+        const y = roof + 0.1 + mastH * f;
+        box(body, [1.5, 0.1, reach], [0, y, mastZ + reach * 0.4], cream);
+        radar(0, y + 0.05, mastZ + reach * 0.62, reach * 1.8);
+      }
+      box(body, [width * 0.3, 0.1, 0.1], [0, mastTop - mastH * 0.2, mastZ], cream);
+      for (const x of [-0.13, 0.13])
+        rod(
+          body,
+          [x * width, mastTop - mastH * 0.2, mastZ],
+          [x * width, mastTop, mastZ],
+          0.03,
+          dark,
+          4,
+        );
+      const dome = mesh(body, new T.SphereGeometry(0.75, 8, 6), cream, 'satellite-dome');
+      dome.position.set(-width * 0.3, roof + 1.5, mastZ - 0.6);
+      rod(
+        body,
+        [-width * 0.3, roof, mastZ - 0.6],
+        [-width * 0.3, roof + 1, mastZ - 0.6],
+        0.2,
+        cream,
+        6,
+      );
+      hull.sidelights = [W * 0.48, floor + 0.7, front - 0.6];
       // Free-fall lifeboat on its launching ramp over the stern, under a recovery davit.
       const orange = material('lifeboat', '#e0662e', 0.05, 0.5);
       const slope = 0.55,
@@ -3549,7 +3907,17 @@ export function fleetModel(s) {
       const davit = [lowTop + 4.6, aft - 3.4];
       for (const x of [-1.9, 1.9]) strut([x, lowTop, aft - 0.3], [x * 0.7, ...davit], 0.26, cream);
       strut([-1.33, ...davit], [1.33, ...davit], 0.26, cream);
-      return { floor, roof };
+      // Mooring decks: winches and bitts either side of the lifeboat ramp aft and on the forecastle.
+      const aftZ = (aft - L / 2) / 2,
+        foreY = deckYAt(L / 2),
+        foreZ = fcZ + (L / 2 - fcZ) * 0.42;
+      for (const m of [-1, 1]) {
+        winch(m * W * 0.26, deckY, aftZ, 3.2, 0.55);
+        bitts(m * (hull.soleAt(aftZ - 2.5) - 1.1), deckY, aftZ - 2.5);
+        bitts(m * (hull.soleAt(aftZ + 3) - 0.9), deckY, aftZ + 3);
+        winch(m * hull.soleAt(foreZ) * 0.42, foreY, foreZ, hull.soleAt(foreZ) * 0.62, 0.6);
+        bitts(m * (hull.soleAt(foreZ + 2.6) - 0.8), foreY, foreZ + 2.6);
+      }
     };
     if (s.shape === 'container-ship') {
       const front = s.driverEye[2] + 1.15;
@@ -3560,14 +3928,18 @@ export function fleetModel(s) {
       cargo.vertexColors = true;
       cargo.side = T.DoubleSide;
       const colors = [
-        '#9b3b30',
-        '#2f5f8f',
-        '#c9c5bb',
-        '#7a7f84',
-        '#3d7f6a',
-        '#b8502d',
-        '#1f6f8b',
+        '#8e4336',
+        '#2f4f74',
+        '#d2cfc6',
+        '#7d8388',
+        '#47705f',
+        '#b05c37',
+        '#d9d6ce',
+        '#3b6d80',
+        '#693532',
+        '#5c6469',
       ].map((c) => new T.Color(c).toArray());
+      const rodColor = new T.Color('#4a4f53').toArray();
       const positions = [],
         vertexColors = [];
       const quad = (a, b, c, d, color) => {
@@ -3586,9 +3958,10 @@ export function fleetModel(s) {
       for (let bay = 0; bay < bays; bay++) {
         const z0 = start + bay * pitch + (pitch - cl) / 2,
           z1 = z0 + cl;
-        const half = Math.min(deckHalf(z0), deckHalf(z1)) - 0.6;
+        const half = Math.min(topsideHalf(z0, deckY), topsideHalf(z1, deckY)) - 0.5;
         const rows = Math.min(9, Math.floor((2 * half) / cw));
-        const tiers = bay >= bays - 1 ? 2 : bay >= bays - 3 ? 3 : 4;
+        const tiersAt = (b) => (b >= bays - 1 ? 2 : b >= bays - 3 ? 3 : b < 4 ? 5 : 4);
+        const tiers = tiersAt(bay);
         box(
           body,
           [rows * cw + 0.4, 1.6, cl + 0.3],
@@ -3597,7 +3970,7 @@ export function fleetModel(s) {
           'hatch',
         );
         const pick = (r, t) =>
-          colors[(bay * 3 + r * 5 + t * 2 + ((bay * r + t * r + bay * t) % 3)) % colors.length];
+          colors[(bay * 3 + r * 7 + t * 4 + ((bay * r + t * r + bay * t) % 3)) % colors.length];
         // Stacks are not loaded level: some rows stand a box or two lower.
         const height = (r) =>
           r < 0 || r >= rows
@@ -3613,6 +3986,18 @@ export function fleetModel(s) {
               y1 = y0 + ch - 2 * gap;
             const color = pick(r, t);
             quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], color);
+            // Door bars on the ends that stand clear of the next bay.
+            if (bay === bays - 1 || t >= tiersAt(bay + 1))
+              for (const f of [0.3, 0.7]) {
+                const x = x0 + (x1 - x0) * f;
+                quad(
+                  [x - 0.05, y0 + 0.15, z1 + 0.02],
+                  [x + 0.05, y0 + 0.15, z1 + 0.02],
+                  [x + 0.05, y1 - 0.15, z1 + 0.02],
+                  [x - 0.05, y1 - 0.15, z1 + 0.02],
+                  rodColor,
+                );
+              }
             quad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], color);
             if (height(r - 1) <= t)
               quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], color);
@@ -3639,9 +4024,9 @@ export function fleetModel(s) {
       mesh(body, geometry, cargo, 'containers');
       // Breakwater on the forecastle and a foremast.
       // A V-shaped breakwater pointing forward on the forecastle, braced behind.
-      const hw = W * 0.36,
-        apex = fcZ + 4.5,
-        foot = fcZ + 2.5,
+      const apex = fcZ + 4.5,
+        foot = fcZ + 1.5,
+        hw = hull.soleAt(foot) - 0.6,
         span = Math.hypot(hw, apex - foot);
       for (const m of [-1, 1]) {
         const plate = box(
@@ -3660,11 +4045,20 @@ export function fleetModel(s) {
             cream,
           );
       }
-      mast(L / 2 - L * 0.05, deckYAt(L / 2) - 0.2, deckYAt(L / 2) + 9, 1.4);
+      foremast(L / 2 - L * 0.032, deckYAt(L / 2), 9);
+      hull.lettering = [
+        { z: L * 0.02, y: deckY * 0.52, height: 2.5 },
+        { z: L * 0.375, y: deckY * 1.1, height: 1 },
+        { stern: true, y: deckY * 0.72, height: 0.9 },
+      ];
     } else if (s.shape === 'bulk-carrier') {
       const hatchCover = material('hatch-covers', '#5d6a63', 0.2, 0.6);
       const front = s.driverEye[2] + 1.15;
       accommodation(-L / 2 + L * 0.075, front, W * 0.8, deckY + 17.4, mastTop);
+      hull.lettering = [
+        { z: L * 0.385, y: deckY * 0.95, height: 1 },
+        { stern: true, y: deckY * 0.72, height: 0.9 },
+      ];
       // Five holds under raised coamings and lift-away covers, four deck cranes between them.
       const start = front + 2,
         end = fcZ - 1.5;
@@ -3680,13 +4074,31 @@ export function fleetModel(s) {
         );
         box(body, [W * 0.54, 0.75, pitch * 0.7], [0, deckY + 2.15, z], hatchCover, 'hatch');
         box(body, [W * 0.46, 0.35, pitch * 0.66], [0, deckY + 2.68, z], hatchCover);
-        // Side-rolling cover panels meet on the centreline.
+        // Side-rolling cover panels meet on the centreline, stiffened across.
         box(body, [0.18, 0.06, pitch * 0.66], [0, deckY + 2.87, z], dark, 'hatch-joint');
+        for (const f of [-0.24, -0.08, 0.08, 0.24])
+          box(
+            body,
+            [W * 0.46, 0.12, 0.3],
+            [0, deckY + 2.9, z + pitch * f],
+            hatchCover,
+            'hatch-rib',
+          );
       }
+      // Pipes run the length of the deck either side of the hatches.
+      for (const x of [-0.31, 0.31])
+        strut([x * W, deckY + 0.5, start], [x * W, deckY + 0.5, end], 0.28, metal, 'deck-pipe');
       for (let j = 1; j < 5; j++) {
         const z = start + pitch * j;
         const pedestalTop = deckY + 8.5;
         rod(body, [0, deckY, z], [0, pedestalTop, z], 1.35, cream, 12);
+        // The post stands in a mast house with a door each side and hold ventilators on its top.
+        box(body, [W * 0.36, 2.5, pitch * 0.22], [0, deckY + 1.25, z], cream, 'mast-house');
+        for (const x of [-1, 1]) {
+          box(body, [0.06, 1.8, 0.8], [x * W * 0.181, deckY + 1.1, z], dark, 'door');
+          rod(body, [x * W * 0.13, deckY + 2.5, z], [x * W * 0.13, deckY + 3.5, z], 0.3, cream, 6);
+          box(body, [1, 0.3, 1], [x * W * 0.13, deckY + 3.6, z], cream, 'ventilator');
+        }
         // Round slewing house on the post, the operator's cab on its side glazed toward the jib,
         // an A-frame on top for the luffing wires.
         const house = mesh(body, new T.CylinderGeometry(2.1, 2.1, 3.2, 12), cream, 'crane-house');
@@ -3707,34 +4119,79 @@ export function fleetModel(s) {
         beam.rotateY(Math.PI / 4);
         rod(body, [0, pedestalTop + 4.4, z - 1.3], tip, 0.05, dark, 4);
         rod(body, tip, [0, tip[1] - 3, tip[2]], 0.04, dark, 4);
+        box(body, [0.35, 0.9, 0.5], [0, tip[1] - 3.3, tip[2]], dark, 'hook-block');
       }
-      mast(L / 2 - L * 0.04, deckYAt(L / 2) - 0.2, deckYAt(L / 2) + 8, 1.2);
+      foremast(L / 2 - L * 0.03, deckYAt(L / 2), 8);
     } else if (ferry) {
       const car = s.shape === 'car-ferry';
       const eye = s.driverEye;
       if (car) {
         // Double-ended car ferry: car-deck casings along both sides, a full-width passenger deck
-        // over the cars with a row of windows across each end above the car-deck portal and a
-        // raked bulwark over the portal, the sun deck on its roof railed round, a wide pilothouse
-        // with bridge wings near each end of the sun deck, and a pair of stacks amidships.
+        // over the cars with a row of windows across each end and an open promenade over the
+        // car-deck portal, the sun deck on its roof railed round, a wide pilothouse with bridge
+        // wings near each end of the sun deck, and one broad funnel amidships.
         const casingTop = deckY + 4.6,
           passengerTop = casingTop + 3.4;
         const casing = W * 0.11;
-        const rescueZ = -L * 0.32;
+        const rescueZ = -L * 0.3;
+        // The casings stand inside the hull's edge: straight amidships, drawn in toward the ends.
+        const [straight, casingEnd] = [L * 0.37, L * 0.435];
+        const casingHalf = (z) => Math.min(W * 0.47, hull.deckAt(z) - 0.22);
+        // Uptake and stair casing down the middle of the car deck, lanes marked either side of it.
+        box(
+          body,
+          [W * 0.13, casingTop - deckY, L * 0.4],
+          [0, (casingTop + deckY) / 2, 0],
+          cream,
+          'center-casing',
+        );
+        for (const x of [-0.31, -0.19, 0.19, 0.31])
+          box(body, [0.14, 0.02, L * 0.8], [x * W, deckY + 0.02, 0], cream, 'lane-line');
         for (const side of [-1, 1]) {
           const x = side * (W * 0.47 - casing / 2);
-          box(body, [casing, casingTop - deckY, L * 0.88], [x, (casingTop + deckY) / 2, 0], cream);
+          box(
+            body,
+            [casing, casingTop - deckY, straight * 2],
+            [x, (casingTop + deckY) / 2, 0],
+            cream,
+          );
+          for (const end of [-1, 1]) {
+            const ring = (z) => {
+              const out = casingHalf(z);
+              return [
+                [side * out, end * z],
+                [side * (out - casing), end * z],
+              ];
+            };
+            const [[a, b], [c, d]] = [ring(straight), ring(casingEnd)];
+            quads(
+              [
+                [a, c],
+                [c, d],
+                [d, b],
+              ].map(([p, q]) => [
+                [p[0], deckY, p[1]],
+                [q[0], deckY, q[1]],
+                [q[0], casingTop, q[1]],
+                [p[0], casingTop, p[1]],
+              ]),
+              cream,
+              'casing-end',
+              true,
+            );
+          }
           // Tween-deck windows along the casing, two car-deck openings at each end.
           for (let i = 0; i < 17; i++) {
             const z = -L * 0.32 + i * L * 0.04;
             box(body, [0.06, 0.9, 1.8], [side * (W * 0.47 + 0.02), casingTop - 1.2, z], dark);
           }
-          for (const z of [-L * 0.39, -L * 0.35, L * 0.35, L * 0.39]) {
-            if (side > 0 && Math.abs(z - rescueZ) < 1) continue;
-            box(body, [0.06, 1.4, 1.8], [side * (W * 0.47 + 0.02), deckY + 1.6, z], dark);
+          for (let i = 0; i < 11; i++) {
+            const z = (i / 5 - 1) * L * 0.335;
+            if (side > 0 && Math.abs(z - rescueZ) < 4.2) continue;
+            box(body, [0.06, 1.5, 2.6], [side * (W * 0.47 + 0.02), deckY + 1.75, z], dark);
           }
         }
-        // Rescue boat in a recess in the starboard casing.
+        // Rescue boat in a recess in the port casing.
         box(body, [0.06, 2.2, 5.6], [W * 0.47 + 0.02, deckY + 1.6, rescueZ], dark);
         const rescue = loft(
           body,
@@ -3761,16 +4218,62 @@ export function fleetModel(s) {
           panes: 9,
           core: true,
         });
+        // The sun deck's edge carries the hull colour round the house.
+        box(
+          body,
+          [W * 0.98, 0.2, endZ * 2 + 0.7],
+          [0, passengerTop - 0.16, 0],
+          paint,
+          'sun-deck-edge',
+        );
         for (const end of [-1, 1]) {
-          // Raked bulwark over the car-deck portal under the passenger deck's end windows.
-          const visor = box(
-            body,
-            [W * 0.86, 0.16, 1.9],
-            [0, casingTop - 0.6, end * (endZ + 0.75)],
+          // An open promenade over the car-deck portal, ahead of the passenger deck's end windows,
+          // on a deep header beam; a chain gate closes the car deck below it.
+          const [deckEnd, wide, tip] = [endZ + 2.5, W * 0.43, W * 0.34];
+          const outline = [
+            [wide, end * endZ],
+            [wide, end * (endZ + 1.1)],
+            [tip, end * deckEnd],
+            [-tip, end * deckEnd],
+            [-wide, end * (endZ + 1.1)],
+            [-wide, end * endZ],
+          ];
+          const [under, top] = [casingTop - 0.55, casingTop];
+          quads(
+            [
+              ...outline.slice(1).map((p, i) => [
+                [outline[i][0], under, outline[i][1]],
+                [p[0], under, p[1]],
+                [p[0], top, p[1]],
+                [outline[i][0], top, outline[i][1]],
+              ]),
+              ...[under, top].flatMap((y) =>
+                [
+                  [0, 1, 4, 5],
+                  [1, 2, 3, 4],
+                ].map((face) => face.map((i) => [outline[i][0], y, outline[i][1]])),
+              ),
+            ],
             cream,
-            'portal-bulwark',
+            'promenade',
+            true,
           );
-          visor.rotation.x = end * 0.55;
+          railing(
+            outline.map(([x, z]) => [x * 0.985, z - end * 0.08]),
+            top,
+          );
+          const gateZ = end * (casingEnd + 0.4),
+            gateHalf = casingHalf(casingEnd) - casing;
+          for (const y of [0.55, 1])
+            strut(
+              [-gateHalf, deckY + y, gateZ],
+              [gateHalf, deckY + y, gateZ],
+              0.06,
+              metal,
+              'car-deck-gate',
+            );
+          for (const f of [-1, -0.5, 0, 0.5, 1])
+            strut([f * gateHalf, deckY, gateZ], [f * gateHalf, deckY + 1.05, gateZ], 0.08, metal);
           // Pilothouse windows lean out over the sun deck under a green visor; the sides flare.
           cabin(end * (front - len / 2), len, houseHalf * 2, floor, eye[1] + 1.75 - floor, {
             sill: 1.3,
@@ -3786,6 +4289,7 @@ export function fleetModel(s) {
             facing: end,
           });
           mast(end * (front - len * 0.6), eye[1] + 1.85, mastTop, 1.1);
+          radar(0, eye[1] + 1.85 + 1.1, end * (front - len * 0.6 + 0.35), 2);
           // Railed bridge wings either side of the pilothouse at its window sill.
           const wingY = eye[1] - 0.4,
             [z0, z1] = [end * (front - len + 0.2), end * (front - 0.2)];
@@ -3820,16 +4324,40 @@ export function fleetModel(s) {
           ],
           passengerTop + 0.1,
         );
-        // Sun-deck house amidships with the twin stacks rising through it.
-        box(body, [W * 0.42, 2.7, L * 0.16], [0, passengerTop + 1.45, 0], cream, 'sun-deck-house');
-        for (const x of [-1.2, 1.2]) {
-          const stack = mesh(body, new T.CylinderGeometry(0.62, 0.7, 4.4, 12), dark, 'funnel');
-          stack.position.set(x, passengerTop + 2.1, -0.6);
-          stack.scale.z = 1.3;
-        }
-        // Aprons at the car-deck ends, within the hull.
-        for (const z of [-endZ, endZ])
-          box(body, [W * 0.4, 0.12, L * 0.08], [0, deckY + 0.08, z], metal, 'loading-ramp');
+        // Sun-deck house amidships under a broad funnel, its ends sloped alike, a band of the hull
+        // colour round it and the exhaust pipes standing out of its dark top.
+        const sun = passengerTop + 0.1;
+        box(body, [W * 0.42, 2.3, L * 0.2], [0, sun + 1.15, 0], cream, 'sun-deck-house');
+        const stack = (half, bottom, top, m) =>
+          loft(
+            body,
+            [
+              [-half, W * 0.12, bottom, bottom + 0.02],
+              [-half + (top - bottom) * 0.35, W * 0.12, bottom, top],
+              [half - (top - bottom) * 0.35, W * 0.12, bottom, top],
+              [half, W * 0.12, bottom, bottom + 0.02],
+            ],
+            m,
+            'funnel',
+          );
+        stack(4.6, sun + 2.3, sun + 5, cream);
+        box(body, [W * 0.24 + 0.08, 0.7, 6.6], [0, sun + 3.7, 0], paint, 'funnel-band');
+        box(body, [W * 0.24 + 0.2, 0.3, 7.5], [0, sun + 5, 0], dark, 'funnel-top');
+        for (const z of [-2.4, -0.8, 0.8, 2.4])
+          rod(body, [0, sun + 5, z], [0, sun + 5.8, z], 0.3, dark, 8);
+        // Liferaft canisters in cradles along the sun deck, ventilators by the funnel house.
+        for (const m of [-1, 1])
+          for (const z of [-0.23, -0.19, 0.19, 0.23]) {
+            rod(
+              body,
+              [m * W * 0.37, sun + 0.5, z * L - 0.7],
+              [m * W * 0.37, sun + 0.5, z * L + 0.7],
+              0.34,
+              cream,
+              8,
+            );
+            box(body, [0.5, 0.3, 0.8], [m * W * 0.37, sun + 0.15, z * L], metal);
+          }
       } else {
         // Single-ended harbour ferry (Mersey style): two passenger decks in one house, small
         // main-deck windows under the big upper-saloon windows, the bridge house forward on its
@@ -3910,7 +4438,7 @@ export function fleetModel(s) {
           );
         }
         quads(ports, dark, 'saloon-windows');
-        const aftEnd = -L * 0.44,
+        const aftEnd = -L * 0.4,
           aftFront = saloonZ - saloonLen / 2;
         cabin((aftEnd + aftFront) / 2, aftFront - aftEnd, W * 0.74, deckY, upper - deckY, {
           sill: 0.62,
@@ -3928,32 +4456,35 @@ export function fleetModel(s) {
           ],
           upper + 0.06,
         );
-        for (const x of [-0.32, 0.32])
-          box(body, [0.5, 0.45, 3.6], [x, upper + 0.29, (aftEnd + aftFront) / 2], deck, 'bench');
-        hull.rings = [-1, 1].map((m) => [m * W * 0.37, upper + 0.7, -L * 0.3]);
-        // A heavy rubbing strake round the hull at deck level.
-        const strake = zs
-          .filter((z) => hull.deckAt(z) > 0.2)
-          .map((z) => [z, hull.sideAt(z, deckY).x + 0.08]);
-        for (const m of [-1, 1])
-          for (let k = 1; k < strake.length; k++) {
-            const [[z0, x0], [z1, x1]] = [strake[k - 1], strake[k]];
-            strut(
-              [m * x0, deckY, z0 + rakeShift(z0, deckY)],
-              [m * x1, deckY, z1 + rakeShift(z1, deckY)],
-              0.24,
-              dark,
-              'rubbing-strake',
-            );
+        // Slatted benches in back-to-back rows across the open upper deck.
+        for (let i = 0; i < 4; i++) {
+          const z = aftEnd + 1.1 + i * ((aftFront - aftEnd - 2.1) / 3);
+          for (const m of [-1, 1]) {
+            const x = m * W * 0.17;
+            box(body, [W * 0.24, 0.07, 0.86], [x, upper + 0.5, z], deck, 'bench');
+            box(body, [W * 0.24, 0.42, 0.06], [x, upper + 0.76, z], deck, 'bench');
+            for (const end of [-1, 1])
+              box(body, [0.06, 0.44, 0.7], [x + end * W * 0.1, upper + 0.27, z], metal);
           }
-        const sternX = strake[0][1];
+        }
+        hull.rings = [-1, 1].map((m) => [m * W * 0.37, upper + 0.7, -L * 0.3]);
+        // A heavy rubbing strake round the hull at deck level, closed at the stem.
+        const strakeZ = zs.filter((z) => hull.deckAt(z) > 0.2);
+        for (const m of [-1, 1]) {
+          const strake = strakeZ.map((z) => alongside(m, z, deckY, 0.08));
+          strake.push([0, deckY, L / 2 + rakeShift(L / 2, deckY) + 0.1]);
+          for (let k = 1; k < strake.length; k++)
+            strut(strake[k - 1], strake[k], 0.24, dark, 'rubbing-strake');
+        }
+        const sternX = hull.sideAt(-L / 2, deckY).x + 0.08;
         strut([-sternX, deckY, -L / 2 - 0.06], [sternX, deckY, -L / 2 - 0.06], 0.24, dark);
+        // Rails round the saloon's roof abaft the bridge wings.
         railing(
           [
+            [saloonW / 2 - 0.05, eye[2] - 1.65],
             [saloonW / 2 - 0.05, aftFront + 0.1],
-            [saloonW / 2 - 0.05, saloonZ + saloonLen / 2 - 0.1],
-            [-saloonW / 2 + 0.05, saloonZ + saloonLen / 2 - 0.1],
             [-saloonW / 2 + 0.05, aftFront + 0.1],
+            [-saloonW / 2 + 0.05, eye[2] - 1.65],
           ],
           saloonTop + 0.1,
         );
@@ -3973,27 +4504,74 @@ export function fleetModel(s) {
             metal,
           );
         }
+        // Wheelhouse: a row of separate windows round its forward half, plated abaft them with a
+        // door each side, an open wing with a solid dodger beside it reaching out to the ship's side.
         const front = eye[2] + 1.15,
-          len = L * 0.26;
-        cabin(front - len / 2, len, W * 0.66, saloonTop + 0.06, 2.35, {
+          len = L * 0.22;
+        const bridge = saloonTop + 0.06;
+        cabin(front - len / 2, len, W * 0.66, bridge, 2.35, {
           visor: 0.3,
           eave: 0.1,
           rake: 0.2,
           operatorWindow: 1.15,
-          corner: 0.12,
-          panes: 4,
+          corner: 0.16,
+          panes: 5,
           spacing: 1,
           post: 0.3,
+          aftSolid: 0.5,
         });
-        funnel(-L * 0.06, L * 0.075, W * 0.18, saloonTop, saloonTop + 3.6);
-        mast(front - len * 0.35, saloonTop + 2.5, mastTop, 0.8);
+        for (const m of [-1, 1]) {
+          const [inner, outer] = [W * 0.335, W * 0.485];
+          box(body, [0.05, 1.85, 0.72], [m * inner, bridge + 1, front - len * 0.62], dark, 'door');
+          box(
+            body,
+            [outer - inner, 0.12, 2.6],
+            [(m * (inner + outer)) / 2, bridge - 0.02, front - 1.5],
+            cream,
+            'bridge-wing',
+          );
+          box(body, [0.07, 1.05, 2.6], [m * outer, bridge + 0.5, front - 1.5], cream, 'dodger');
+          box(
+            body,
+            [outer - inner, 1.05, 0.07],
+            [(m * (inner + outer)) / 2, bridge + 0.5, front - 0.2],
+            cream,
+            'dodger',
+          );
+          box(body, [0.09, 0.16, 2.6], [m * outer, bridge + 1.06, front - 1.5], deck);
+        }
+        funnel(-L * 0.045, L * 0.085, W * 0.2, saloonTop, saloonTop + 3.6);
+        for (const dz of [-0.45, 0.45])
+          rod(
+            body,
+            [0, saloonTop + 3.4, -L * 0.045 - 0.62 + dz],
+            [0, saloonTop + 3.95, -L * 0.045 - 0.7 + dz],
+            0.16,
+            dark,
+          );
+        const mastZ = front - len * 0.35;
+        mast(mastZ, bridge + 2.4, mastTop, 0.8);
+        box(body, [0.5, 0.06, 0.9], [0, bridge + 3.3, mastZ + 0.35], metal);
+        radar(0, bridge + 3.33, mastZ + 0.5, 1.4);
+        // Foredeck: a windlass, bitts and a jackstaff at the stem.
+        winch(0, deckY, L * 0.4, 1.5, 0.26);
+        for (const m of [-1, 1]) bitts(m * 0.95, deckY, L * 0.425, 0.5);
+        rod(
+          body,
+          [0, sheerAt(L / 2), L / 2 - 0.35],
+          [0, sheerAt(L / 2) + 1.7, L / 2 - 0.3],
+          0.03,
+          metal,
+          6,
+        );
       }
     } else if (s.shape === 'sailboat') {
       // Modern cruising sloop: side decks and foredeck at the sheer around a low coachroof, the
       // cockpit well aft at deck level, a deck-stepped fractional rig with boom and two sails.
       const cockpitZ = -L * 0.12,
-        houseFront = L * 0.18,
-        side = 0.34;
+        houseFront = L * 0.25,
+        side = 0.6;
+      const canvas = material('canvas', '#4b5c6e', 0, 0.85);
       const yacht = [],
         walls = [];
       const yz = [...zs.filter((z) => Math.abs(z - cockpitZ) > 0.05), cockpitZ].sort(
@@ -4039,24 +4617,114 @@ export function fleetModel(s) {
         geometry.computeVertexNormals();
         mesh(body, geometry, mat, 'yacht-deck');
       }
-      // Coachroof: a lofted trunk with long dark side windows and a raked front windscreen.
+      // Inside of the well at a station, and the coaming raised along its edge to the helm seats.
+      const well = (z) => Math.max(0, hull.deckAt(z) - side);
+      const seatTop = deckY + 0.34,
+        aftZ = -L / 2 + 0.03;
+      const run = (from, to) =>
+        [0, 1, 2, 3, 4].map((k) => from + ((to - from) * k) / 4).map((z) => [well(z), z]);
+      for (const m of [-1, 1]) {
+        const lip = run(-L * 0.4, cockpitZ).map(([x, z]) => [m * (x + 0.05), sheerAt(z) + 0.05, z]);
+        for (let k = 1; k < lip.length; k++) strut(lip[k - 1], lip[k], 0.16, cream, 'coaming');
+        // Benches either side of the well and a helm seat aft of each wheel, cushioned, with back
+        // cushions on the coaming; the seats run out to the transom beside the walk-through.
+        for (const [from, to, inner, backed] of [
+          [-L * 0.267, cockpitZ - 0.02, 0.62, true],
+          [aftZ, -L * 0.311, P.walkThrough, false],
+        ]) {
+          const edge = run(from, to);
+          const seat = [],
+            pads = [];
+          for (let k = 1; k < edge.length; k++) {
+            const [[x0, z0], [x1, z1]] = [edge[k - 1], edge[k]];
+            seat.push([
+              [m * inner, deckY, z0],
+              [m * inner, deckY, z1],
+              [m * inner, seatTop, z1],
+              [m * inner, seatTop, z0],
+            ]);
+            pads.push([
+              [m * inner, seatTop, z0],
+              [m * inner, seatTop, z1],
+              [m * x1, seatTop, z1],
+              [m * x0, seatTop, z0],
+            ]);
+            if (backed)
+              pads.push([
+                [m * (x0 - 0.12), seatTop, z0],
+                [m * (x1 - 0.12), seatTop, z1],
+                [m * (x1 - 0.02), sheerAt(z1) + 0.1, z1],
+                [m * (x0 - 0.02), sheerAt(z0) + 0.1, z0],
+              ]);
+          }
+          for (const [x, z] of [edge[0], edge.at(-1)])
+            seat.push([
+              [m * inner, deckY, z],
+              [m * x, deckY, z],
+              [m * x, seatTop, z],
+              [m * inner, seatTop, z],
+            ]);
+          quads(seat, cream, 'cockpit-seat', true);
+          quads(pads, canvas, 'cockpit-cushion', true);
+        }
+        // Sheet winches on the coaming and by the companionway.
+        for (const [x, y, z] of [
+          [well(-L * 0.24) + 0.06, sheerAt(0) + 0.13, -L * 0.24],
+          [W * 0.24, sheerAt(0) + 0.39, cockpitZ + 0.3],
+        ]) {
+          const winchDrum = mesh(
+            body,
+            new T.CylinderGeometry(0.055, 0.075, 0.15, 8),
+            metal,
+            'winch',
+          );
+          winchDrum.position.set(m * x, y + 0.075, z);
+        }
+      }
+      // A folding table in the middle of the well, and the companionway between the benches.
+      box(body, [0.1, 0.56, 0.62], [0, deckY + 0.28, -L * 0.19], cream);
+      box(body, [0.46, 0.04, 0.95], [0, deckY + 0.58, -L * 0.19], deckMaterial, 'cockpit-table');
+      // Coachroof: a lofted trunk with long dark side windows, its raked front running down to the
+      // foredeck.
       const base = sheerAt(0) - 0.05;
-      const front0 = houseFront - L * 0.06;
+      const front0 = L * 0.12;
+      box(
+        body,
+        [0.62, base + 0.4 - deckY - 0.24, 0.03],
+        [0, (base + 0.4 + deckY + 0.24) / 2, cockpitZ - 0.012],
+        dark,
+        'companionway',
+      );
       loft(
         body,
         [
           [cockpitZ, W * 0.3, base, base + 0.44],
           [cockpitZ + L * 0.12, W * 0.31, base, base + 0.44],
           [front0, W * 0.26, base, base + 0.38],
-          [houseFront, W * 0.17, base, base + 0.2],
+          [houseFront, W * 0.13, base, base + 0.12],
         ],
         cream,
         'coachroof',
       );
-      const screen = (t, x) => [x, base + 0.392 - 0.18 * t, front0 + (houseFront - front0) * t];
-      const [near, far] = [W * 0.2, W * 0.13];
+      // Sliding hatch, two skylights and a grab rail each side along its top.
+      box(body, [0.66, 0.05, 0.8], [0, base + 0.46, cockpitZ + 0.42], cream, 'sliding-hatch');
+      box(body, [0.52, 0.04, 0.52], [0, base + 0.445, L * 0.01], dark, 'skylight');
+      for (const m of [-1, 1]) {
+        const rail = [cockpitZ + 0.75, -L * 0.01, L * 0.1].map((z) => [
+          m * W * 0.235,
+          base + 0.5 - Math.max(0, z) * 0.05,
+          z,
+        ]);
+        for (let k = 0; k < rail.length; k++) {
+          const [x, y, z] = rail[k];
+          rod(body, [x, y - 0.1, z], [x, y, z], 0.014, metal, 4);
+          if (k) rod(body, rail[k - 1], rail[k], 0.014, metal, 4);
+        }
+      }
+      const screen = (t, x) => [x, base + 0.392 - 0.26 * t, front0 + (houseFront - front0) * t];
+      const [near, far] = [W * 0.21, W * 0.15];
       quads(
-        [[screen(0.15, near), screen(0.15, -near), screen(0.75, -far), screen(0.75, far)]],
+        [[screen(0.1, near), screen(0.1, -near), screen(0.6, -far), screen(0.6, far)]],
         dark,
         'coachroof-windscreen',
       );
@@ -4093,18 +4761,36 @@ export function fleetModel(s) {
           port.rotation.z = -m * side.tilt;
         }
       }
+      // A dark stripe along the topsides under the sheer, and an anchor in its roller at the stem.
+      const stripe = [];
+      const stripeZ = zs.filter((z) => z < L * 0.49);
+      for (const m of [-1, 1])
+        for (let k = 1; k < stripeZ.length; k++) {
+          const at = (z, drop) => alongside(m, z, sheerAt(z) - drop, 0.006);
+          const [z0, z1] = [stripeZ[k - 1], stripeZ[k]];
+          const q = [at(z0, 0.13), at(z1, 0.13), at(z1, 0.08), at(z0, 0.08)];
+          stripe.push(m > 0 ? q.reverse() : q);
+        }
+      quads(stripe, dark, 'sheer-stripe');
+      const bowY = sheerAt(L / 2);
+      box(body, [0.11, 0.06, 0.62], [0, bowY + 0.05, L / 2 - 0.12], metal, 'bow-roller');
+      strut([0, bowY + 0.12, L / 2 - 0.35], [0, bowY - 0.02, L / 2 + 0.26], 0.05, metal, 'anchor');
+      strut([-0.15, bowY - 0.06, L / 2 + 0.12], [0.15, bowY - 0.06, L / 2 + 0.12], 0.07, metal);
       const mastZ = L * 0.07,
         boomY = base + 1.55;
-      rod(body, [0, base + 0.3, mastZ], [0, mastTop, mastZ], 0.07, metal, 8);
-      for (const f of [0.42, 0.68])
-        rod(
-          body,
-          [-0.7, mastTop * f, mastZ - 0.15],
-          [0.7, mastTop * f, mastZ - 0.15],
-          0.025,
-          metal,
-          4,
-        );
+      // Deck-stepped mast, tapering toward its head, with two pairs of swept spreaders, a wind vane
+      // and an anchor light.
+      const mastBase = base + 0.3;
+      const spar = mesh(body, new T.CylinderGeometry(0.05, 0.082, mastTop - mastBase, 8), metal);
+      spar.position.set(0, (mastTop + mastBase) / 2, mastZ);
+      const spreaders = [
+        [0.92, mastTop * 0.42, mastZ - 0.24],
+        [0.66, mastTop * 0.65, mastZ - 0.18],
+      ];
+      for (const [x, y, z] of spreaders)
+        for (const m of [-1, 1]) rod(body, [0, y - 0.05, mastZ], [m * x, y, z], 0.024, metal, 4);
+      rod(body, [0, mastTop, mastZ], [0, mastTop + 0.12, mastZ + 0.35], 0.01, dark, 4);
+      box(body, [0.08, 0.09, 0.08], [0, mastTop + 0.04, mastZ], cream);
       const boomEnd = -L * 0.33;
       // The rig a client trims to the wind: `sail-main` (boom and mainsail) turns about the mast
       // from the gooseneck, `sail-jib` about its luff from the tack. Each group's origin is its
@@ -4125,27 +4811,53 @@ export function fleetModel(s) {
         metal,
         8,
       );
-      // White sailcloth passes light: its shaded side still glows.
+      // The mainsail's bag along the boom, lazy jacks from the mast to hold it, and the vang.
+      loft(
+        mainRig,
+        [
+          [boomEnd - mastZ + 0.2, 0.05, 0.02, 0.17],
+          [(boomEnd - mastZ) * 0.5, 0.11, 0.01, 0.3],
+          [-0.22, 0.15, 0, 0.42],
+        ],
+        canvas,
+        'sail-bag',
+      );
+      for (const m of [-1, 1])
+        for (const f of [0.35, 0.75])
+          rod(
+            mainRig,
+            [m * 0.06, mastTop * 0.42 - boomY, -0.08],
+            [m * 0.1, 0.22, (boomEnd - mastZ) * f],
+            0.006,
+            metal,
+            4,
+          );
+      rod(mainRig, [0, -0.85, -0.1], [0, -0.02, -1.15], 0.028, metal, 6);
+      // White sailcloth passes light: its shaded side still glows. Panels, batten pockets and a
+      // dark sun strip along the jib's leech are tints of the one cloth.
       const sailMat = material('sail-cloth', '#f2f0e8', 0, 0.75);
+      sailMat.vertexColors = true;
       sailMat.side = T.DoubleSide;
       sailMat.emissive.set('#6e6c66');
       const stemZ = L / 2 - 0.15,
         stemY = sheerAt(L / 2);
       // Sails set on one tack: each a cambered sheet from luff to leech, deepest forward of
       // the middle and flattening toward the head, so the cloth shades across its belly.
-      const sheet = (group, origin, tack, head, clew, depth, roach = 0) => {
+      const sheet = (group, origin, tack, head, clew, depth, roach = 0, strip = false) => {
         const positions = [],
-          indices = [];
+          indices = [],
+          tints = [];
         [tack, head, clew] = [tack, head, clew].map((point) => at(point, origin));
-        for (let r = 0; r <= 4; r++) {
-          const v = r / 4;
+        const up = [0, 0.2, 0.208, 0.4, 0.409, 0.6, 0.611, 0.8, 0.815, 1];
+        const back = [0, 0.3, 0.62, strip ? 0.9 : 0.85, 1];
+        const wide = back.length;
+        for (const v of up) {
           const luff = tack.map((t, i) => t + (head[i] - t) * v);
           // A roach curves the leech aft of the straight line from clew to head.
           const leech = clew.map((c, i) => c + (head[i] - c) * v);
           leech[2] -= roach * Math.sin(Math.PI * v);
           const chord = Math.hypot(leech[1] - luff[1], leech[2] - luff[2]);
-          for (let c = 0; c <= 3; c++) {
-            const u = c / 3;
+          for (const u of back) {
             const p = luff.map((l, i) => l + (leech[i] - l) * u);
             p[0] +=
               depth *
@@ -4158,26 +4870,31 @@ export function fleetModel(s) {
             positions.push(...p);
           }
         }
-        for (let r = 0; r < 4; r++)
-          for (let c = 0; c < 3; c++) {
-            const a = r * 4 + c;
-            indices.push(a, a + 1, a + 5, a, a + 5, a + 4);
+        for (let r = 0; r < up.length - 1; r++)
+          for (let c = 0; c < wide - 1; c++) {
+            const a = r * wide + c;
+            indices.push(a, a + 1, a + wide + 1, a, a + wide + 1, a + wide);
+            const tint =
+              strip && c === wide - 2 ? [0.16, 0.22, 0.32] : r % 2 ? [0.6, 0.61, 0.63] : [1, 1, 1];
+            for (let i = 0; i < 6; i++) tints.push(...tint);
           }
-        const sail = new T.BufferGeometry();
-        sail.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-        sail.setIndex(indices);
-        sail.computeVertexNormals();
+        const cloth = new T.BufferGeometry();
+        cloth.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+        cloth.setIndex(indices);
+        cloth.computeVertexNormals();
+        const sail = cloth.toNonIndexed();
+        sail.setAttribute('color', new T.Float32BufferAttribute(tints, 3));
         mesh(group, sail, sailMat, group.name);
       };
       // Mainsail: head near the masthead, tack at the gooseneck, clew at the boom end.
       sheet(
         mainRig,
         gooseneck,
-        [0.03, boomY + 0.1, mastZ - 0.08],
+        [0.03, boomY + 0.34, mastZ - 0.09],
         [0.03, mastTop * 0.95, mastZ - 0.08],
-        [0.03, boomY + 0.1, boomEnd + 0.3],
+        [0.03, boomY + 0.13, boomEnd + 0.3],
         0.1,
-        0.55,
+        0.7,
       );
       // Self-tacking jib: head on the forestay, tack at the stem, clew by the mast.
       const jibTack = [0, stemY + 0.5, stemZ - 0.25];
@@ -4192,9 +4909,24 @@ export function fleetModel(s) {
         [-0.03, mastTop * 0.8, mastZ + (stemZ - mastZ) * 0.06],
         [-0.03, stemY + 1.05, mastZ + 0.35],
         0.12,
+        0,
+        true,
       );
+      // The forestay runs on up the jib's luff to the mast and down to the stem.
+      const luffY = (z) => {
+        const [y0, z0] = [stemY + 0.5, stemZ - 0.25];
+        const [y1, z1] = [mastTop * 0.8, mastZ + (stemZ - mastZ) * 0.06];
+        return y0 + ((y1 - y0) * (z - z0)) / (z1 - z0);
+      };
+      const footZ = stemZ - 0.08;
+      hull.rig = {
+        mastZ,
+        top: mastTop,
+        hounds: luffY(mastZ),
+        spreaders,
+        stem: [0, luffY(footZ), footZ],
+      };
       // Sprayhood over the companionway: a canvas hood with a clear front, open aft.
-      const canvas = material('canvas', '#c2ae8a', 0, 0.85);
       const roofTop = base + 0.44,
         hoodZ = cockpitZ + 1.05,
         hood = [
@@ -4272,19 +5004,36 @@ export function fleetModel(s) {
         }
         rod(body, top.at(-1), [0, sheerAt(L / 2) + 0.62, L / 2 - 0.3], 0.014, metal, 4);
       }
-      rod(
-        body,
-        [-hull.deckAt(-L * 0.46) + 0.06, sheerAt(-L * 0.46) + 0.62, -L * 0.46],
-        [hull.deckAt(-L * 0.46) - 0.06, sheerAt(-L * 0.46) + 0.62, -L * 0.46],
-        0.014,
-        metal,
-        4,
-      );
+      // Pushpit: a rail across each quarter, open at the walk-through, where a boarding ladder folds.
+      const pushpit = sheerAt(-L * 0.46) + 0.62;
+      for (const m of [-1, 1]) {
+        const x = m * (P.walkThrough + 0.06);
+        rod(
+          body,
+          [m * (hull.deckAt(-L * 0.46) - 0.06), pushpit, -L * 0.46],
+          [x, pushpit, -L * 0.485],
+          0.014,
+          metal,
+          4,
+        );
+        rod(body, [x, pushpit, -L * 0.485], [x, pushpit - 0.62, -L * 0.485], 0.014, metal, 4);
+        rod(
+          body,
+          [m * 0.16, 0.34, -L / 2 - 0.06],
+          [m * 0.16, 0.92, -L / 2 - 0.02],
+          0.014,
+          metal,
+          4,
+        );
+      }
+      for (const y of [0.5, 0.72])
+        rod(body, [-0.16, y, -L / 2 - 0.05], [0.16, y, -L / 2 - 0.05], 0.014, metal, 4);
     } else if (s.shape === 'speedboat') {
       // Outboard bowrider: cushioned bow seating round the forward cockpit under a crowned
       // foredeck, the deck moulding's broad gunwales wrapping round it, a tinted windscreen sweeping
       // in one arc across the walk-through door back to the side decks on a black frame, twin
-      // consoles with helm seats, a stern bench under a sun pad and an outboard on the transom.
+      // consoles with bucket seats, a lounge bench ahead of the stern sun pad and an outboard on
+      // the transom.
       const eye = s.driverEye;
       s = { ...s, helmFloor: deckY + 0.025 };
       // A low screen, 0.55 m above the deck moulding and raked 60 degrees: the helm looks over it.
@@ -4331,16 +5080,40 @@ export function fleetModel(s) {
           'console',
         );
       }
-      // The helm's own seat comes with its dashboard; the passenger's mirrors it.
-      const [px, ez] = [-eye[0], eye[2]];
-      box(body, [0.54, 0.1, 0.48], [px, eye[1] - 0.66, ez - 0.05], cream, 'seat');
-      box(body, [0.54, 0.38, 0.08], [px, eye[1] - 0.43, ez - 0.27], cream, 'seat');
-      box(
-        body,
-        [0.16, eye[1] - 0.71 - deckY, 0.16],
-        [px, (eye[1] - 0.71 + deckY) / 2, ez - 0.05],
-        metal,
-      );
+      // Bucket seats for the helm and its companion: a white shell on a pedestal, a cushion with
+      // side bolsters and a wrapped back in tan upholstery.
+      const upholstery = material('upholstery', '#c3ab8b', 0, 0.8);
+      for (const px of [eye[0], -eye[0]]) {
+        const ez = eye[2],
+          top = eye[1] - 0.61;
+        box(body, [0.52, 0.1, 0.5], [px, top - 0.13, ez - 0.05], cream, 'seat');
+        box(body, [0.44, 0.09, 0.46], [px, top - 0.045, ez - 0.04], upholstery, 'seat');
+        const back = (y) => ez - 0.24 - (y - top) * 0.22;
+        for (const m of [-1, 1]) {
+          box(body, [0.07, 0.15, 0.44], [px + m * 0.245, top - 0.02, ez - 0.04], upholstery);
+          strut(
+            [px + m * 0.22, top, back(top) + 0.05],
+            [px + m * 0.2, top + 0.42, back(top + 0.42) + 0.05],
+            [0.08, 0.16],
+            upholstery,
+          );
+        }
+        strut(
+          [px, top - 0.02, back(top)],
+          [px, top + 0.5, back(top + 0.5)],
+          [0.4, 0.09],
+          upholstery,
+        );
+        strut(
+          [px, top - 0.12, back(top) - 0.06],
+          [px, top + 0.46, back(top + 0.46) - 0.06],
+          [0.5, 0.05],
+          cream,
+          'seat-shell',
+        );
+        rod(body, [px, deckY, ez - 0.05], [px, top - 0.18, ez - 0.05], 0.055, metal, 8);
+        rod(body, [px, deckY, ez - 0.05], [px, deckY + 0.02, ez - 0.05], 0.16, metal, 10);
+      }
       // Bow seating: cushions along both sides meeting in the bow, under a short foredeck. Bow
       // stations follow the raked stem like the hull.
       const raked = (list) => list.map((q) => q.map(([x, y, z]) => [x, y, z + rakeShift(z, y)]));
@@ -4352,7 +5125,8 @@ export function fleetModel(s) {
           const out = topsideHalf(z, seatTop) - inset - 0.04;
           return [m * out, m * Math.max(0, out - 0.42), z];
         });
-        const cushions = [];
+        const cushions = [],
+          fronts = [];
         for (let k = 1; k < edge.length; k++) {
           const [[o0, i0, z0], [o1, i1, z1]] = [edge[k - 1], edge[k]];
           const top = [
@@ -4367,7 +5141,8 @@ export function fleetModel(s) {
             [i0, seatTop, z0],
             [i1, seatTop, z1],
           ];
-          cushions.push(m > 0 ? top.reverse() : top, m > 0 ? face.reverse() : face);
+          cushions.push(m > 0 ? top.reverse() : top);
+          fronts.push(m > 0 ? face.reverse() : face);
         }
         const [o, i, z] = edge[0];
         const end = [
@@ -4376,8 +5151,9 @@ export function fleetModel(s) {
           [o, seatTop, z],
           [i, seatTop, z],
         ];
-        cushions.push(m > 0 ? end.reverse() : end);
-        quads(raked(cushions), cream, 'bow-seat');
+        fronts.push(m > 0 ? end.reverse() : end);
+        quads(raked(cushions), upholstery, 'bow-cushion');
+        quads(raked(fronts), cream, 'bow-seat');
       }
       // Crowned foredeck from the cushions to the stem, its edge rolling into the gunwales.
       const fore = [0.42, 0.45, 0.48].map((f) => L * f);
@@ -4407,12 +5183,47 @@ export function fleetModel(s) {
         [fw, crown(fz, 1), fz],
       ]);
       quads(raked(foredeck), cream, 'foredeck');
-      // Stern bench under a sun pad of three cushions flush with the gunwale.
+      // Lounge bench across the cockpit, its back the forward edge of a sun pad that runs aft over
+      // the lockers to the transom in three cushions.
       const stern = sheerAt(-L / 2);
-      box(body, [W * 0.76, 0.4, 0.5], [0, deckY + 0.2, -L * 0.37], cream, 'stern-bench');
-      box(body, [W * 0.8, stern - deckY, 0.55], [0, (stern + deckY) / 2, -L * 0.44], cream);
-      for (const x of [-1, 0, 1])
-        box(body, [W * 0.26, 0.1, 0.5], [x * W * 0.268, stern + 0.05, -L * 0.44], cream, 'sun-pad');
+      const [benchZ, benchTop, backZ] = [-L * 0.25, eye[1] - 0.56, -L * 0.305];
+      box(
+        body,
+        [W * 0.74, benchTop - 0.08 - deckY, 0.5],
+        [0, (benchTop - 0.08 + deckY) / 2, benchZ - 0.03],
+        cream,
+        'stern-bench',
+      );
+      box(
+        body,
+        [W * 0.72, stern + 0.02 - deckY, L / 2 + backZ - 0.04],
+        [0, (stern + 0.02 + deckY) / 2, (backZ - L / 2 + 0.04) / 2],
+        cream,
+        'stern-locker',
+      );
+      for (const x of [-1, 0, 1]) {
+        const px = x * W * 0.252;
+        box(
+          body,
+          [W * 0.245, 0.09, 0.5],
+          [px, benchTop - 0.04, benchZ - 0.01],
+          upholstery,
+          'bench',
+        );
+        strut(
+          [px, benchTop - 0.02, backZ + 0.03],
+          [px, benchTop + 0.27, backZ - 0.05],
+          [W * 0.245, 0.09],
+          upholstery,
+        );
+        box(
+          body,
+          [W * 0.245, 0.09, L / 2 + backZ - 0.2],
+          [px, stern + 0.065, (backZ - L / 2) / 2 - 0.02],
+          upholstery,
+          'sun-pad',
+        );
+      }
       // Short, low bow rails at the stem.
       for (const m of [-1, 1]) {
         const pts = [L * 0.36, L * 0.44].map((z) => [
@@ -4462,22 +5273,92 @@ export function fleetModel(s) {
       }
       // Outboard: cowl over the powerhead, midsection leg, cavitation plate, gearcase and skeg.
       const mount = -L / 2 - 0.18;
-      const top = sheerAt(-L / 2) + 0.05;
-      // Rounded cowl: an oval pill, deeper fore and aft than across, on a lower pan.
-      const cowl = mesh(body, new T.CapsuleGeometry(0.2, 0.22, 3, 10), dark, 'outboard');
-      cowl.scale.set(1.05, 1, 1.35);
-      cowl.position.set(0, top + 0.2, mount - 0.13);
-      box(body, [0.36, 0.14, 0.5], [0, top - 0.04, mount - 0.1], dark);
+      const top = sheerAt(-L / 2) - 0.12;
+      // Chamfered solids stacked from rings [y, half-width, front z, rear z], closed on top.
+      const stack = (rings, m, name) => {
+        const loops = rings.map(([y, w, z0, z1]) => {
+          const c = Math.min(w, (z0 - z1) / 2) * 0.42;
+          return [
+            [w - c, z0],
+            [w, z0 - c],
+            [w, z1 + c],
+            [w - c, z1],
+            [-w + c, z1],
+            [-w, z1 + c],
+            [-w, z0 - c],
+            [-w + c, z0],
+          ].map(([x, z]) => [x, y, z]);
+        });
+        const faces = [];
+        for (let k = 1; k < loops.length; k++)
+          for (let i = 0; i < 8; i++) {
+            const j = (i + 1) % 8;
+            faces.push([loops[k - 1][i], loops[k - 1][j], loops[k][j], loops[k][i]]);
+          }
+        const lid = loops.at(-1);
+        for (let i = 1; i < 7; i++) faces.push([lid[0], lid[i], lid[i + 1]]);
+        quads(faces, m, name);
+      };
+      // The cowl leans aft over a lower pan, a pale flash round it under the lid.
+      stack(
+        [
+          [top - 0.05, 0.13, mount + 0.12, mount - 0.3],
+          [top + 0.05, 0.19, mount + 0.17, mount - 0.42],
+          [top + 0.2, 0.205, mount + 0.16, mount - 0.46],
+        ],
+        dark,
+        'outboard',
+      );
+      stack(
+        [
+          [top + 0.2, 0.207, mount + 0.162, mount - 0.462],
+          [top + 0.225, 0.207, mount + 0.16, mount - 0.465],
+        ],
+        metal,
+        'outboard-flash',
+      );
+      stack(
+        [
+          [top + 0.225, 0.205, mount + 0.155, mount - 0.465],
+          [top + 0.37, 0.19, mount + 0.1, mount - 0.45],
+          [top + 0.45, 0.13, mount, mount - 0.38],
+        ],
+        dark,
+        'outboard',
+      );
+      // Swivel bracket on the transom, the leg tapering down to the anti-ventilation plate.
+      box(body, [0.24, 0.36, 0.13], [0, top - 0.18, -L / 2 - 0.06], metal, 'outboard-bracket');
       const plate = -hullDraft * 0.85;
-      box(body, [0.13, top - 0.1 - plate, 0.26], [0, (top - 0.1 + plate) / 2, mount - 0.06], dark);
-      box(body, [0.34, 0.025, 0.42], [0, plate, mount - 0.05], dark);
+      stack(
+        [
+          [plate, 0.045, mount + 0.03, mount - 0.17],
+          [0.1, 0.065, mount + 0.05, mount - 0.2],
+          [top - 0.04, 0.095, mount + 0.08, mount - 0.24],
+        ],
+        dark,
+        'outboard-leg',
+      );
+      box(body, [0.26, 0.02, 0.46], [0, plate, mount - 0.12], dark);
       const gear = mesh(
         body,
-        new T.CylinderGeometry(0.075, 0.075, 0.42, 8).rotateX(Math.PI / 2),
+        new T.CylinderGeometry(0.035, 0.065, 0.42, 8).rotateX(Math.PI / 2),
         dark,
       );
       gear.position.set(0, plate - 0.17, mount - 0.08);
-      box(body, [0.03, 0.2, 0.2], [0, plate - 0.3, mount - 0.04], dark);
+      box(body, [0.05, 0.18, 0.2], [0, plate - 0.08, mount - 0.06], dark);
+      quads(
+        [
+          [
+            [0, plate - 0.2, mount + 0.06],
+            [0, plate - 0.2, mount - 0.2],
+            [0, plate - 0.38, mount - 0.18],
+            [0, plate - 0.38, mount - 0.1],
+          ],
+        ],
+        dark,
+        'skeg',
+        true,
+      );
       for (let k = 0; k < 3; k++) {
         const blade = mesh(body, new T.BoxGeometry(0.1, 0.16, 0.015), metal);
         const a = (k * Math.PI * 2) / 3;
@@ -4853,6 +5734,39 @@ export function fleetModel(s) {
           );
       }
       box(body, [0.9, 1.7, 0.06], [W * 0.18, deckY + 0.95, houseAft - 0.02], dark);
+      // The deckhouse top stands out round its walls; doors open on the side decks, and a stair
+      // climbs its after end from the working deck.
+      box(
+        body,
+        [W * 0.66 + 0.24, 0.12, houseFront - houseAft + 0.24],
+        [0, houseTop - 0.02, (houseFront + houseAft) / 2],
+        cream,
+        'deck-edge',
+      );
+      for (const m of [-1, 1]) {
+        box(
+          body,
+          [0.06, 1.75, 0.75],
+          [m * (W * 0.33 + 0.01), deckY + 1.05, houseAft + 1.95],
+          dark,
+          'door',
+        );
+      }
+      const stairX = -W * 0.17;
+      strut(
+        [stairX, deckY, houseAft - 1.5],
+        [stairX, houseTop, houseAft - 0.1],
+        [0.8, 0.08],
+        metal,
+        'stairs',
+      );
+      for (const x of [-0.42, 0.42])
+        strut(
+          [stairX + x, deckY + 0.95, houseAft - 1.55],
+          [stairX + x, houseTop + 0.95, houseAft - 0.1],
+          0.05,
+          cream,
+        );
       // Wheelhouse glazed all round for towing astern, its windows leaning out at the top.
       cabin(front - whLen / 2, whLen, W * 0.68, floor, 2.5, {
         visor: 0.4,
@@ -4878,13 +5792,48 @@ export function fleetModel(s) {
         0.85,
         0.045,
       );
-      // Radar scanner on the mast; a railed walkway round the deckhouse top.
-      box(
-        body,
-        [1.7, 0.12, 0.28],
-        [0, roof + (mastTop - roof) * 0.42, front - whLen * 0.75 + 0.2],
-        dark,
-      );
+      // The mast stands on two after legs, a platform on it carrying the radar and a lower yard.
+      const mastZ = front - whLen * 0.75,
+        mastH = mastTop - roof;
+      for (const x of [-0.75, 0.75])
+        strut([x, roof, mastZ - 0.95], [0, roof + mastH * 0.62, mastZ - 0.05], 0.09, metal);
+      box(body, [0.9, 0.08, 1.1], [0, roof + mastH * 0.4, mastZ + 0.35], metal);
+      radar(0, roof + mastH * 0.4 + 0.04, mastZ + 0.55, 1.8);
+      box(body, [1.7, 0.08, 0.08], [0, roof + mastH * 0.62, mastZ], metal);
+      // Fire monitors and searchlights along the front of the wheelhouse roof.
+      for (const m of [-1, 1]) {
+        rod(
+          body,
+          [m * W * 0.24, roof, front - 0.35],
+          [m * W * 0.24, roof + 0.6, front - 0.35],
+          0.11,
+          paint,
+        );
+        rod(
+          body,
+          [m * W * 0.24, roof + 0.62, front - 0.65],
+          [m * W * 0.24, roof + 0.95, front + 0.45],
+          0.08,
+          paint,
+        );
+        box(
+          body,
+          [0.34, 0.34, 0.26],
+          [m * W * 0.11, roof + 0.4, front - 0.1],
+          light,
+          'searchlight',
+        );
+        box(body, [0.4, 0.4, 0.2], [m * W * 0.11, roof + 0.4, front - 0.32], dark);
+        // Liferaft canisters on the deckhouse top.
+        rod(
+          body,
+          [m * W * 0.29, houseTop + 0.42, houseAft + 0.7],
+          [m * W * 0.29, houseTop + 0.42, houseAft + 1.9],
+          0.3,
+          cream,
+        );
+      }
+      // A railed walkway round the deckhouse top.
       railing(
         [
           [W * 0.32, houseAft + 0.1],
@@ -4910,12 +5859,12 @@ export function fleetModel(s) {
       for (const m of [-1, 1]) {
         const bow = zs
           .filter((z) => z > L * 0.18 && hull.deckAt(z) > 0.05)
-          .map((z) => [m * (hull.deckAt(z) + 0.2), sheerAt(z) + 0.1, z]);
-        bow.push([0, sheerAt(L / 2) + 0.1, L / 2 + 0.3]);
+          .map((z) => alongside(m, z, sheerAt(z) + 0.1, -0.05));
+        bow.push([0, sheerAt(L / 2) + 0.1, L / 2 + 0.05]);
         for (let j = 1; j < bow.length; j++) rod(body, bow[j - 1], bow[j], 0.42, dark, 8);
         const belt = zs
           .filter((z) => hull.deckAt(z) > 0.3 && z <= L * 0.2)
-          .map((z) => [m * (hull.sideAt(z, deckY * 0.6).x + 0.1), deckY * 0.6, z]);
+          .map((z) => alongside(m, z, deckY * 0.6, 0.1));
         for (let j = 1; j < belt.length; j++) rod(body, belt[j - 1], belt[j], 0.16, dark, 6);
         // A row of tyres hung from the bulwark along the topsides, laid on the hull's flare.
         for (let k = 0; k < 11; k++) {
@@ -4966,14 +5915,15 @@ export function fleetModel(s) {
       rod(body, [-0.6, deckY, -L * 0.25], [-0.6, deckY + 1, -L * 0.25], 0.14, metal, 8);
       rod(body, [0.6, deckY, -L * 0.25], [0.6, deckY + 1, -L * 0.25], 0.14, metal, 8);
       rod(body, [-0.75, deckY + 0.85, -L * 0.25], [0.75, deckY + 0.85, -L * 0.25], 0.1, metal, 8);
+      // Escort winch on the foredeck, its line led through a staple at the stem; bitts beside it
+      // and a locker on the after deck.
       const fy = deckYAt(L * 0.35);
-      box(body, [1.6, 0.5, 0.7], [0, fy + 0.25, L * 0.32], dark, 'winch');
-      const drum = mesh(
-        body,
-        new T.CylinderGeometry(0.32, 0.32, 1.1, 10).rotateZ(Math.PI / 2),
-        metal,
-      );
-      drum.position.set(0, fy + 0.62, L * 0.32);
+      winch(0, fy, L * 0.315, 2.7, 0.5);
+      for (const x of [-1, 1])
+        rod(body, [x * 0.62, fy, L * 0.415], [x * 0.5, fy + 1.15, L * 0.425], 0.13, paint, 8);
+      rod(body, [-0.55, fy + 1.15, L * 0.425], [0.55, fy + 1.15, L * 0.425], 0.13, paint, 8);
+      for (const m of [-1, 1]) bitts(m * (hull.soleAt(L * 0.36) - 0.5), fy, L * 0.36, 0.7);
+      box(body, [0.62, 0.34, 0.9], [W * 0.25, deckY + 0.17, -L * 0.25], cream, 'deck-locker');
     } else {
       // Inshore fishing boat: wheelhouse amidships with a raked front, mast on its roof, net
       // drum and stern gantry over the working deck aft.
@@ -4992,6 +5942,8 @@ export function fleetModel(s) {
         panes: 3,
         operatorWindow: 0.95,
       });
+      // One warm accent for the net, the trawl doors and the fish boxes.
+      const rust = material('fishing-gear', '#b0683f', 0, 0.8);
       const roof = floor + 2.1;
       const back = front - len - 0.03;
       for (const x of [-W * 0.19, 0, W * 0.19])
@@ -4999,6 +5951,8 @@ export function fleetModel(s) {
       box(body, [0.03, 1.75, 0.62], [-W * 0.315 - 0.02, deckY + 0.95, back + 0.5], dark, 'door');
       const mastZ = front - len * 0.3;
       mast(mastZ, roof, mastTop, 0.8);
+      for (const x of [-W * 0.2, W * 0.2])
+        rod(body, [0, mastTop - 0.9, mastZ], [x, roof + 0.05, mastZ - 0.9], 0.014, dark, 4);
       // Light bar with work lamps and whip aerials on the wheelhouse roof.
       box(body, [W * 0.5, 0.08, 0.08], [0, roof + 0.55, front - len + 0.3], metal, 'light-bar');
       for (const x of [-W * 0.2, W * 0.2]) {
@@ -5041,6 +5995,43 @@ export function fleetModel(s) {
           'gantry',
         );
       strut([-0.75, roof + 0.3, gantryZ - 0.15], [0.75, roof + 0.3, gantryZ - 0.15], 0.24, metal);
+      strut([-1.05, roof - 1.1, gantryZ - 0.08], [1.05, roof - 1.1, gantryZ - 0.08], 0.12, metal);
+      // Towing blocks hang from the crosshead; the trawl doors ride on the gantry's legs.
+      for (const m of [-1, 1]) {
+        rod(
+          body,
+          [m * 0.5, roof + 0.2, gantryZ - 0.2],
+          [m * 0.5, roof - 0.15, gantryZ - 0.2],
+          0.03,
+          dark,
+          4,
+        );
+        const block = rod(
+          body,
+          [m * 0.5 - 0.05, roof - 0.25, gantryZ - 0.2],
+          [m * 0.5 + 0.05, roof - 0.25, gantryZ - 0.2],
+          0.14,
+          dark,
+          8,
+        );
+        block.name = 'towing-block';
+        const doorX = m * (hull.deckAt(gantryZ) - 0.02);
+        const board = box(
+          body,
+          [0.07, 0.78, 1.15],
+          [doorX, sheerAt(gantryZ) + 0.55, gantryZ + 0.1],
+          metal,
+          'trawl-door',
+        );
+        board.rotation.z = m * 0.2;
+        const shoe = box(
+          body,
+          [0.1, 0.1, 1.15],
+          [doorX + m * 0.08, sheerAt(gantryZ) + 0.17, gantryZ + 0.1],
+          dark,
+        );
+        shoe.rotation.z = m * 0.2;
+      }
       // A dark rubbing strake along the sheer.
       for (const m of [-1, 1]) {
         const band = zs
@@ -5049,33 +6040,65 @@ export function fleetModel(s) {
             const y = sheerAt(z) - 0.14;
             return [m * (hull.sideAt(z, y).x + 0.04), y, z + rakeShift(z, y)];
           });
+        band.push([
+          0,
+          sheerAt(L / 2) - 0.14,
+          L / 2 + rakeShift(L / 2, sheerAt(L / 2) - 0.14) + 0.04,
+        ]);
         for (let k = 1; k < band.length; k++)
           strut(band[k - 1], band[k], 0.1, dark, 'rubbing-strake');
       }
-      const drum = mesh(
+      // Net drum over the stern deck: the net wound on it between two flanges, on side frames.
+      const drumY = deckY + 0.72,
+        drumZ = -L * 0.33;
+      for (const [r, half] of [
+        [0.36, 0.84],
+        [0.44, 0.55],
+      ])
+        rod(body, [-half, drumY, drumZ], [half, drumY, drumZ], r, rust, 12);
+      for (const m of [-1, 1]) {
+        rod(body, [m * 0.86, drumY, drumZ], [m * 0.92, drumY, drumZ], 0.55, metal, 12);
+        box(body, [0.1, 0.8, 0.5], [m * 1.04, deckY + 0.4, drumZ], metal);
+      }
+      // Trawl winch behind the wheelhouse, a warp drum each side of its gear case.
+      winch(0, deckY, back - 0.75, 1.5, 0.24);
+      // Fish boxes stacked to starboard and a locker to port of the working deck.
+      for (const [x, y, z] of [
+        [-1.05, 0, -2.3],
+        [-1.05, 1, -2.3],
+        [-1.05, 2, -2.3],
+        [-1.05, 0, -1.5],
+        [-1.05, 1, -1.5],
+      ])
+        box(body, [0.5, 0.22, 0.72], [x, deckY + 0.12 + y * 0.24, z], rust, 'fish-box');
+      box(body, [0.52, 0.34, 0.8], [1.05, deckY + 0.17, -L * 0.25], cream, 'deck-locker');
+      // Fish hatch on the centreline, exhaust pipe up the wheelhouse's after end, a liferaft
+      // canister on its roof, and the windlass on the foredeck.
+      box(body, [0.85, 0.16, 0.85], [0, deckY + 0.08, -L * 0.17], metal, 'fish-hatch');
+      rod(body, [W * 0.28, deckY, back - 0.14], [W * 0.28, roof + 0.7, back - 0.14], 0.07, dark, 8);
+      rod(
         body,
-        new T.CylinderGeometry(0.42, 0.42, W * 0.5, 12).rotateZ(Math.PI / 2),
-        dark,
-        'net-drum',
+        [-W * 0.16, roof + 0.3, front - len * 0.45],
+        [-W * 0.16, roof + 0.3, front - len * 0.45 - 0.85],
+        0.22,
+        cream,
+        8,
       );
-      drum.position.set(0, deckY + 0.75, -L * 0.3);
-      for (const m of [-1, 1])
-        box(body, [0.1, 0.8, 0.5], [m * W * 0.27, deckY + 0.4, -L * 0.3], metal);
+      winch(0, deckY, L * 0.36, 0.8, 0.16);
     }
-    if (!['sailboat', 'speedboat', 'canal-launch'].includes(s.shape)) {
-      // Guard rails stand on the bulwark cap and follow the deck edge into the bow.
-      const railH = big ? 1.1 : 0.55;
+    if (['passenger-ferry', 'tugboat', 'fishing-boat'].includes(s.shape)) {
+      // Guard rails stand on the low bulwark's cap and follow the deck edge into the bow.
+      const railH = 0.55,
+        n = Math.max(8, Math.round((L * 0.735) / 1.9) + 1);
       for (const side of [-1, 1]) {
-        const stations = Array.from({ length: 8 }, (_, k) => -L * 0.4 + k * L * 0.105);
+        const stations = Array.from({ length: n }, (_, k) => L * (-0.4 + (0.735 * k) / (n - 1)));
         const top = stations.map((z) => [
           side * (hull.deckAt(z) - 0.02),
           hull.sheerAt(z) + railH,
           z,
         ]);
-        for (let k = 1; k < top.length; k++)
-          rod(body, top[k - 1], top[k], big ? 0.065 : 0.025, cream);
-        for (const [x, y, z] of top)
-          rod(body, [x, hull.sheerAt(z), z], [x, y, z], big ? 0.05 : 0.02, cream, 4);
+        for (let k = 1; k < top.length; k++) strut(top[k - 1], top[k], 0.045, cream);
+        for (const [x, y, z] of top) strut([x, hull.sheerAt(z), z], [x, y, z], 0.035, cream);
       }
     }
   }

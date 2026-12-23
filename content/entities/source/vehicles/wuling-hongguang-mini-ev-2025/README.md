@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Wuling Hongguang Mini EV (宏光MiniEV) II 5dr 002 China 2025-03-26](https://commons.wikimedia.org/wiki/File:Wuling_Hongguang_Mini_EV_(%E5%AE%8F%E5%85%89MiniEV)_II_5dr_002_China_2025-03-26.jpg) — Navigator84, CC BY-SA 4.0 (side profile)
 - [Wuling Hongguang Mini EV (宏光MiniEV) II 5dr 003 China 2025-03-26](https://commons.wikimedia.org/wiki/File:Wuling_Hongguang_Mini_EV_(%E5%AE%8F%E5%85%89MiniEV)_II_5dr_003_China_2025-03-26.jpg) — Navigator84, CC BY-SA 4.0 (rear three-quarter)
 - [Wuling Hongguang Mini EV II 005](https://commons.wikimedia.org/wiki/File:Wuling_Hongguang_Mini_EV_II_005.jpg) — JustAnotherCarDesigner, CC0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/wuling-hongguang-mini-ev-2025.mjs`: a soft egg shape with a short round nose, oval lamps tipped outward, one rounded side window in a white roof and body-colour rear quarters. The nose has no grille, only the charging lid and a dark lip. The badge is a blank ring and the light arc in the lamps a plain curve. The cabin is cream and tan with a central screen. The mint paint is an approximation.

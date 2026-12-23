@@ -10,7 +10,10 @@
  * fraction of the car's length from its middle (+ forward), y a fraction of its height from the
  * ground, half-widths a fraction of half its width. Lifts, setbacks and widths of parts are metres.
  *
- * A module exports `{ lines, dress }`; every entry is optional and the recipe's shape stands in:
+ * A module exports `{ lines, omit, dress, interior }`; every entry is optional and the recipe's
+ * shape stands in. `omit` lists standard parts the module draws itself (OMISSIONS), `dress(kit)`
+ * draws them (kit: the builder's dimensions, materials and helpers plus road/fittings.mjs) and
+ * `interior` overrides keys of the car's cabin profile.
  *   lines.belt         [[z, y], ...]  the window line, from the rear glass to the windshield
  *   lines.hood         [[z, y], ...]  the fender tops (the hood's outer edge), cowl to nose
  *   lines.hoodSections [{ at: z, lift: [[u, m], ...] }, ...]  the hood's height above that edge
@@ -37,11 +40,53 @@ import * as T from 'three';
 
 const require = createRequire(import.meta.url);
 
+/** Standard parts a module may leave out to draw its own. */
+// biome-ignore format: one list
+export const OMISSIONS = ['lamps', 'tail', 'grille', 'intake', 'valance', 'handles', 'mirrors', 'badges', 'rail', 'tonneau'];
+const ENTRIES = ['lines', 'omit', 'dress', 'interior'];
+
 /** The module drawing this car, or undefined where the recipe alone does. */
 export function carModule(id) {
   const slug = id.split('.').at(-1).replaceAll('_', '-');
   const path = fileURLToPath(new URL(`./cars/${slug}.mjs`, import.meta.url));
-  return existsSync(path) ? require(path).default : undefined;
+  if (!existsSync(path)) return undefined;
+  const car = require(path).default,
+    unknown = [
+      ...Object.keys(car).filter((key) => !ENTRIES.includes(key)),
+      ...(car.omit ?? []).filter((part) => !OMISSIONS.includes(part)),
+    ];
+  if (unknown.length) throw new Error(`${slug}: unknown module entry ${unknown.join(', ')}`);
+  return car;
+}
+
+/**
+ * A module's `lines` drawn in metres (z back from the front bumper, y up from the ground) as the
+ * fractions of a vehicle `length` long and `height` tall: one cab under bodies of any length.
+ */
+export function fromBumper(lines, length, height) {
+  const z = (v) => 0.5 - v / length,
+    zy = (points) => points.map(([a, b, ...rest]) => [z(a), b / height, ...rest]),
+    along = (points) => points.map(([a, b, ...rest]) => [z(a), b, ...rest]),
+    up = (points) => points.map(([a, b, ...rest]) => [a / height, b, ...rest]),
+    stations = (list) => list.map((s) => ({ ...s, at: z(s.at) }));
+  const out = {};
+  for (const [key, value] of Object.entries(lines))
+    out[key] = ['hood', 'belt', 'deck', 'roof'].includes(key)
+      ? zy(value)
+      : ['roofHalf', 'plan'].includes(key)
+        ? along(value)
+        : ['nose', 'tail'].includes(key)
+          ? up(value)
+          : ['hoodSections', 'deckSections', 'sections'].includes(key)
+            ? stations(value)
+            : key === 'windows'
+              ? {
+                  ...value,
+                  outline: zy(value.outline),
+                  posts: value.posts?.map(([a, b, ...rest]) => [z(a), z(b), ...rest]),
+                }
+              : value;
+  return out;
 }
 
 /** Monotone cubic through sorted points; a truthy third element makes that point a corner. */
@@ -115,49 +160,95 @@ export function between(knots, t) {
   return knots.at(-1)[1];
 }
 
+/**
+ * The shared facet stations: where a body's curves are sampled, so that between two of them
+ * every line runs straight and the shell reads as clean flat panels. (The builder needs many
+ * more stations, round the wheel arches for one; on a smooth curve each would be a sliver of a
+ * facet with its own shade.) Corners and the glass feet are always stations.
+ */
+function facetStations(marks, fixed, half) {
+  const kept = [...new Set([-half, half, ...fixed])];
+  for (const z of marks)
+    if (Math.abs(z) < half && kept.every((other) => Math.abs(other - z) > 0.11)) kept.push(z);
+  kept.sort((a, b) => a - b);
+  return kept.flatMap((z, i) => {
+    if (!i) return [z];
+    const gap = z - kept[i - 1],
+      n = Math.max(1, Math.round(gap / 0.24));
+    return Array.from({ length: n }, (_, k) => kept[i - 1] + (gap * (k + 1)) / n);
+  });
+}
+/** f sampled at the stations and straight between them. */
+function faceted(f, stations) {
+  const values = stations.map(f);
+  return (z) => {
+    if (z <= stations[0]) return values[0];
+    if (z >= stations.at(-1)) return values.at(-1);
+    let i = 1;
+    while (stations[i] < z) i++;
+    const t = (z - stations[i - 1]) / (stations[i] - stations[i - 1]);
+    return values[i - 1] + (values[i] - values[i - 1]) * t;
+  };
+}
+
 /** A car module's lines in metres, as functions of z or y in the car's own frame. */
-export function bodyLines(lines, { id, length: L, width: W, height: H }) {
+export function bodyLines(lines, { id, length: L, width: W, height: H, form }) {
   if (!lines) return {};
-  const known = new Set(
-    'belt hood hoodSections deck deckSections roof roofHalf plan sections nose tail windows'.split(
-      ' ',
-    ),
-  );
+  const swept = { hoodSections: 'lift', deckSections: 'lift', sections: 'knots' },
+    scales = { belt: H, hood: H, deck: H, plan: W / 2 },
+    known = new Set([
+      ...Object.keys(swept),
+      ...Object.keys(scales),
+      ...['roof', 'roofHalf', 'nose', 'tail', 'windows'],
+    ]);
   for (const key of Object.keys(lines))
     if (!known.has(key)) throw new Error(`${id}: unknown body line ${key}`);
-  const out = { stations: [] };
-  const inZ = (key, scale) => {
-    if (!lines[key]) return;
-    const f = curve(lines[key]);
-    out[key] = (z) => f(z / L) * scale;
-    out.stations.push(...lines[key].map(([z]) => z * L));
-  };
-  inZ('belt', H);
-  inZ('hood', H);
-  inZ('deck', H);
-  inZ('roof', H);
-  inZ('roofHalf', W);
-  inZ('plan', W / 2);
-  if (lines.roof) out.roofStations = lines.roof.map(([z]) => z * L);
-  for (const [key, inner] of [
-    ['hoodSections', 'lift'],
-    ['deckSections', 'lift'],
-    ['sections', 'knots'],
-  ])
-    if (lines[key]) {
-      const at = sweep(lines[key], inner, `${id} ${key}`);
-      out[key] = (z) => at(z / L);
-      out.stations.push(...lines[key].map((s) => s.at * L));
-    }
-  for (const key of ['nose', 'tail'])
+  const marks = [],
+    // Just ahead of the cowl and behind the rear glass the hood and deck take over from the belt.
+    feet = [form.windshieldBase, form.rearBase].flatMap((z) => [z * L - 1e-4, z * L + 1e-4]),
+    corners = [...feet];
+  for (const key of Object.keys(scales))
+    for (const [z, , corner] of lines[key] ?? []) (corner ? corners : marks).push(z * L);
+  for (const key of Object.keys(swept))
+    for (const s of lines[key] ?? []) (s.corner ? corners : marks).push(s.at * L);
+  const stations = facetStations(marks, corners, L / 2),
+    out = { stations };
+  for (const [key, scale] of Object.entries(scales))
     if (lines[key]) {
       const f = curve(lines[key]);
-      out[key] = (y) => f(y / H);
-      // Rows of the face: its own corners, and one between far-apart points of a sweep.
-      const ys = lines[key].map(([y]) => y * H).sort((a, b) => a - b);
-      out[`${key}Rows`] = ys.flatMap((y, i) =>
-        i && y - ys[i - 1] > 0.09 ? [(y + ys[i - 1]) / 2, y] : [y],
-      );
+      out[key] = faceted((z) => f(z / L) * scale, stations);
+    }
+  for (const [key, inner] of Object.entries(swept))
+    if (lines[key]) {
+      const at = sweep(lines[key], inner, `${id} ${key}`),
+        knots = stations.map((z) => at(z / L));
+      out[key] = (z) => {
+        let i = 1;
+        while (i < stations.length - 1 && stations[i] < z) i++;
+        const t = Math.max(0, Math.min(1, (z - stations[i - 1]) / (stations[i] - stations[i - 1])));
+        return knots[i].map(([a, b], n) => {
+          const [a0, b0] = knots[i - 1][n];
+          return [a0 + (a - a0) * t, b0 + (b - b0) * t];
+        });
+      };
+    }
+  if (lines.roof) {
+    const f = curve(lines.roof);
+    out.roof = (z) => f(z / L) * H;
+    out.roofStations = lines.roof.map(([z]) => z * L);
+  }
+  if (lines.roofHalf) {
+    const f = curve(lines.roofHalf);
+    out.roofHalf = (z) => f(z / L) * W;
+  }
+  for (const key of ['nose', 'tail'])
+    if (lines[key]) {
+      // The face's own corners, and one row between far-apart points of a sweep.
+      const f = curve(lines[key]),
+        ys = lines[key].map(([y]) => y * H).sort((a, b) => a - b),
+        rows = ys.flatMap((y, i) => (i && y - ys[i - 1] > 0.12 ? [(y + ys[i - 1]) / 2, y] : [y]));
+      out[key] = faceted((y) => f(y / H), rows);
+      out[`${key}Rows`] = rows;
     }
   if (lines.windows) out.windows = lines.windows;
   return out;
@@ -228,6 +319,57 @@ function clipped(poly, a, b, sign) {
   }
   return out;
 }
+/**
+ * The part of an outline above the curve low(z), its cut edge following that curve: a slanted end
+ * that runs on below the belt stops where it crosses it. A corner cut off below leaves its radius
+ * to the corner made at the crossing.
+ */
+function atFoot(poly, low) {
+  const under = (p) => p[1] < low(p[0]) - 1e-6;
+  if (!poly.some(under) || poly.every(under)) return poly;
+  const n = poly.length,
+    start = poly.findIndex((p, i) => under(p) && !under(poly[(i + n - 1) % n])),
+    out = [];
+  const crossing = (a, b, r) => {
+    let [t0, t1] = [0, 1];
+    for (let k = 0; k < 24; k++) {
+      const t = (t0 + t1) / 2,
+        p = [0, 1].map((j) => a[j] + (b[j] - a[j]) * t);
+      if (under(p) === under(a)) t0 = t;
+      else t1 = t;
+    }
+    const z = a[0] + (b[0] - a[0]) * t1;
+    return r === undefined ? [z, low(z)] : [z, low(z), r];
+  };
+  let left; // The crossing where the outline last went under.
+  const radii = [];
+  for (let i = 0; i <= n; i++) {
+    const p = poly[(start + i) % n],
+      before = poly[(start + i + n - 1) % n];
+    if (under(p)) {
+      if (i === n) break;
+      if (!under(before)) {
+        radii.length = 0;
+        left = [before, p];
+      }
+      if (p[2] !== undefined) radii.push(p[2]);
+      continue;
+    }
+    if (i < n && under(before)) {
+      const a = crossing(left[0], left[1], radii[0]),
+        b = crossing(p, before, radii.at(-1)),
+        steps = Math.max(1, Math.ceil(Math.abs(b[0] - a[0]) / 0.11));
+      out.push(a);
+      for (let k = 1; k < steps; k++) {
+        const z = a[0] + ((b[0] - a[0]) * k) / steps;
+        out.push([z, low(z)]);
+      }
+      out.push(b);
+    }
+    if (i < n) out.push(p);
+  }
+  return out;
+}
 const tidy = (poly) => {
   const kept = poly.filter((p, i) => {
     const q = poly[(i + poly.length - 1) % poly.length];
@@ -270,14 +412,27 @@ export function windowPanels(windows, { L, H, border, foot, top, zMin, zMax }) {
       ),
     ];
   });
-  const kept = dense.map(([z, y, r]) => {
-    const zc = Math.max(zMin + margin, Math.min(zMax - margin, z)),
-      low = foot(zc) + (windows.lift ?? 0.004),
-      point = [zc, Math.max(low, Math.min(Math.max(low, top(zc) - margin), y))];
-    return r === undefined ? point : [...point, r];
-  });
-  const outline = tidy(rounded(tidy(kept), windows.radius ?? 0.025));
-  const opening = tidy(inset(outline, windows.frame ?? 0.018));
+  const lift = windows.lift ?? 0.004,
+    kept = atFoot(dense, (z) => foot(z) + lift).map(([z, y, r]) => {
+      const zc = Math.max(zMin + margin, Math.min(zMax - margin, z)),
+        low = foot(zc) + lift,
+        point = [zc, Math.max(low, Math.min(Math.max(low, top(zc) - margin), y))];
+      return r === undefined ? point : [...point, r];
+    });
+  // Drawn in before its corners are rounded: a rounded acute corner would fold over itself.
+  const sharp = tidy(kept),
+    radius = windows.radius ?? 0.025,
+    frame = windows.frame ?? 0.018;
+  const outline = tidy(rounded(sharp, radius));
+  const opening = tidy(
+    rounded(
+      inset(sharp, frame).map((p, i) => [
+        ...p,
+        (sharp[i][2] ?? radius) > 0 ? Math.max(0.006, (sharp[i][2] ?? radius) - frame * 0.6) : 0,
+      ]),
+      0,
+    ),
+  );
   let panes = [opening];
   const painted = [];
   const yLow = Math.min(...outline.map((p) => p[1])),
@@ -303,7 +458,10 @@ export function windowPanels(windows, { L, H, border, foot, top, zMin, zMax }) {
         lower = q[0] - p[0] > Math.abs(q[1] - p[1]) * 0.8;
       if (edge === 'all' || (edge === 'lower') === lower) trim.push([p, q]);
     }
-  return { border: tidy(border), outline, panes, painted, trim };
+  // The glass runs on under its frame: it lies a little deeper, and one ending at the frame's
+  // edge shows a slit of sky from the side.
+  const glass = panes.map((pane) => inset(pane, -0.01));
+  return { border: tidy(border), outline, panes, glass, painted, trim };
 }
 
 /** Triangles of a polygon with holes in [z, y], every one counterclockwise. */

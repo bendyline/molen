@@ -23,3 +23,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2020-2024 Toyota Yaris Z rear](https://commons.wikimedia.org/wiki/File:2020-2024_Toyota_Yaris_Z_rear.jpg) — TTTNIS, CC0 (rear three-quarter, red with black roof)
 - [Toyota YARiS HYBRID G (XP210 prototype) left](https://commons.wikimedia.org/wiki/File:Toyota_YARiS_HYBRID_G_(XP210_prototype)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile)
 - [The interior of Toyota YARIS HYBRID G 2WD (6AA-MXPH10-AHXGB)](https://commons.wikimedia.org/wiki/File:The_interior_of_Toyota_YARIS_HYBRID_G_2WD_(6AA-MXPH10-AHXGB).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/toyota-yaris-2024.mjs`: a cabin set back over wide rear haunches, a rounded nose over one deep mouth, and a black band joining the tail lamps under the rear glass. The mouth is a plain opening with level bars, not the maker's outline, and the badge is a blank ring. Paint is red with a black roof, as on the car in the rear photo. The roof's black edge behind the rear doors is cut in straight facets and is coarser than on the car.

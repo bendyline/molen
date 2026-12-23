@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2025 GMC Sierra 1500 Denali Ultimate in Thunderstorm Gray](https://commons.wikimedia.org/wiki/File:2025_GMC_Sierra_1500_Denali_Ultimate_in_Thunderstorm_Gray.jpg) — ShortlineBuickGMC, CC BY-SA 4.0 (front three-quarter, paint)
 - [GMC Sierra GMTT1XX Lavoie-Leblanc](https://commons.wikimedia.org/wiki/File:GMC_Sierra_GMTT1XX_Lavoie-Leblanc.jpg) — Bull-Doser, public domain (side profile, pre-facelift sheet metal)
 - [2022 GMC Sierra facelift interior](https://commons.wikimedia.org/wiki/File:2022_GMC_Sierra_facelift_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/gmc-sierra-1500-2025.mjs`: a wide squared hood, a tall dark grille in a satin frame with cut lower corners, lamps with plain square lenses, squared arches and a creased tailgate. The lamps leave out the maker's bracket-shaped running light. The cabin has an upright black dash with a satin strip and light stitching on charcoal seats; the seat colours are estimated.

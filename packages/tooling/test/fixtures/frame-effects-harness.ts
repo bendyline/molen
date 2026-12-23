@@ -3,8 +3,10 @@ import {
   type BloomSettings,
   type ContactShadowSettings,
   createViewer,
+  enableScreenReflections,
   type GradeSettings,
   type LensSettings,
+  type ScreenReflectionSettings,
   type Viewer,
 } from '@bendyline/molen-client';
 import * as THREE from 'three';
@@ -34,6 +36,9 @@ export interface FrameEffectsOptions {
   pin?: boolean;
   /** Two sheets of leaves, one close behind the other, in front of the back wall. */
   leaves?: boolean;
+  /** The ground a dark mirror with no block on it, and a map of the sky that is dull blue. */
+  mirror?: boolean;
+  reflections?: ScreenReflectionSettings;
   /** The camera lens as well, which draws the effects back into the frame rather than out. */
   lens?: LensSettings;
   /** The renderer's own target from the start, on a canvas without samples. */
@@ -102,6 +107,8 @@ window.frameEffectsQA = async ({
   sun = 0,
   pin = false,
   leaves = false,
+  mirror = false,
+  reflections,
   lens,
   offscreenFrame = false,
 }) => {
@@ -129,13 +136,25 @@ window.frameEffectsQA = async ({
   const lamp = block('#000000', [5, 3, -11.4], [0.5, 0.5, 0.2]);
   lamp.material.emissive.set('#ffd9a0');
   lamp.material.emissiveIntensity = 30;
+  const ground = block('#9a9a9a', [0, -1, 0], [60, 1, 60]);
+  if (mirror) {
+    ground.material.color.set('#101010');
+    ground.material.roughness = 0.05;
+    ground.material.metalness = 0;
+    enableScreenReflections(ground.material);
+    const around = new THREE.Scene();
+    around.background = new THREE.Color('#203050');
+    const maps = new THREE.PMREMGenerator(renderer.three);
+    ground.material.envMap = maps.fromScene(around).texture;
+    maps.dispose();
+  }
   renderer.worldRoot.add(
-    block('#9a9a9a', [0, -1, 0], [60, 1, 60]),
+    ground,
     block('#9a9a9a', [0, 0, -12], [24, 9, 1]),
     block('#9a9a9a', [-8, 0, -2], [1, 9, 20]),
-    block('#9a9a9a', [1.2, 0, 1], [1.2, 0.4, 0.4]),
     lamp,
   );
+  if (!mirror) renderer.worldRoot.add(block('#9a9a9a', [1.2, 0, 1], [1.2, 0.4, 0.4]));
   if (leaves) renderer.worldRoot.add(sheet(-4, 0), sheet(-4.3, 0.4));
   if (pin) {
     const marker = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#ffffff', fog: false }));
@@ -149,6 +168,7 @@ window.frameEffectsQA = async ({
   renderer.setBloom(bloom);
   renderer.setContactShadows(contact);
   renderer.setColorGrade(grade);
+  renderer.setScreenReflections(reflections);
   renderer.night.molenNight.value.x = night;
   renderer.setLens(lens);
   renderer.setLensFocus(20, 1);

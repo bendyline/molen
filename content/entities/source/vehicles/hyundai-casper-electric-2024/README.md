@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Hyundai Casper Electric Inspiration AX1 EV (1)](https://commons.wikimedia.org/wiki/File:Hyundai_Casper_Electric_Inspiration_AX1_EV_(1).jpg) — Damian B Oh, CC BY-SA 4.0 (side three-quarter, Korean market)
 - [Hyundai Casper Inspiration AX1 PE Tomboy Khaki (2)](https://commons.wikimedia.org/wiki/File:Hyundai_Casper_Inspiration_AX1_PE_Tomboy_Khaki_(2).jpg) — Damian B Oh, CC BY-SA 4.0 (front; colour reference)
 - [2024 Hyundai Casper Electric interior](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Casper_Electric_interior.png) — jasonryudotnet, CC BY 3.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/hyundai-casper-electric-2024.mjs`: a stubby upright crossover on squared black arches, a wide painted post between two separate side windows, and the rear door handles set in the window corners. The maker's light pattern of small squares is left out: three plain dashes stand at each end of the front band and one plain bar at each end of the rear one. The badge is a blank ring. Paint is khaki with a body-colour roof, an approximation.

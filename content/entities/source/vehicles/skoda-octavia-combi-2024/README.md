@@ -8,7 +8,7 @@ Configuration: left-hand drive regional configuration. Authoring body target 4.6
 
 Reference: [manufacturer material](https://www.skoda-storyboard.com/en/press-kits/skoda-octavia-media-launch-press-kit/exterior-visual-fine-tuning-as-well-as-advanced-headlight-design-and-technology/). Sources inform shape and identity; model-year trim, upholstery, fittings and handling are simplified. Original geometry, no manufacturer CAD, downloaded meshes or bitmap textures. Display graphics are illustrative.
 
-Geometry: hollow cabin, transparent glazing, individual seats, door cards, belts, vents, controls, pedal boxes, wipers, mirror faces, tire sidewalls, wheel spokes, fixed brakes, grille and lamp optics. Named wheel and steering pivots support gameplay. Doors remain static. Budget: 32,000 triangles and 2 MiB per imported GLB.
+Geometry: hollow cabin, transparent glazing, individual seats, door cards, belts, vents, controls, pedal boxes, wipers, mirror faces, tire sidewalls, wheel spokes, fixed brakes, grille and lamp optics. Named wheel and steering pivots support gameplay. The four doors open. Budget: 32,000 triangles and 2 MiB per imported GLB.
 
 Build: node packages/entities/scripts/generate-fleet.mjs --ids=skoda-octavia-combi-2024
 Import: molen asset import source/vehicles/skoda-octavia-combi-2024/models/source.glb --id molen.entities.vehicle.skoda_octavia_combi_2024 --project content/entities/project.json
@@ -25,3 +25,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Škoda Octavia IV Combi Facelift IMG 9434](https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_IV_Combi_Facelift_IMG_9434.jpg) — Alexander-93, CC BY-SA 4.0 (front three-quarter, Race Blue)
 - [Les 4 Jours de Dunkerque 2025 - Véhicule Uno-X Mobility](https://commons.wikimedia.org/wiki/File:Les_4_Jours_de_Dunkerque_2025_-_V%C3%A9hicule_Uno-X_Mobility.jpg) — Renhour48, CC0 (shallow side three-quarter; no true profile exists on Commons)
 - [Skoda Octavia IV interior](https://commons.wikimedia.org/wiki/File:Skoda_Octavia_IV_interior.jpg) — Mike-fiesta, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/skoda-octavia-combi-2024.mjs`: sharp level creases, angular lamps, side windows tapering into the tail under a long straight roof, and a dark lower bumper that stands up at each corner. The grille is a plain slatted octagon in a bright frame, wider and simpler than the maker's outline. No true profile photo was available, so positions along the side are estimates from three-quarter views.

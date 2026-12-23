@@ -1,4 +1,9 @@
-import type { BloomSettings, ContactShadowSettings, GradeSettings } from '@bendyline/molen-client';
+import type {
+  BloomSettings,
+  ContactShadowSettings,
+  GradeSettings,
+  ScreenReflectionSettings,
+} from '@bendyline/molen-client';
 import { WaterWakeField } from '@bendyline/molen-terrain/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthPerformanceTier } from '../src/client/performance';
@@ -18,6 +23,7 @@ const rendererWithLamps = (backend: 'webgl' | 'webgpu' = 'webgl') => {
       setBloom: vi.fn<(settings: BloomSettings | undefined) => void>(),
       setContactShadows: vi.fn<(settings: ContactShadowSettings | undefined) => void>(),
       setColorGrade: vi.fn<(settings: GradeSettings | undefined) => void>(),
+      setScreenReflections: vi.fn<(settings: ScreenReflectionSettings | undefined) => void>(),
       setShadowSoftness: vi.fn<(amount: number) => void>(),
     },
   };
@@ -102,6 +108,19 @@ describe('EarthViewEffects', () => {
     expect(earthDrawsOffscreen(5, false, { ...occlusionOnly, occlusion: false })).toBe(false);
     // One of them is enough.
     expect(earthDrawsOffscreen(5, false, { occlusion: false, bloom: false })).toBe(true);
+  });
+
+  it('reflects the frame only where a host asks for it, at the levels with effects', () => {
+    for (const [reflections, level, wanted] of [
+      [undefined, 5, false],
+      [true, 5, true],
+      [true, 4, true],
+      [true, 3, false],
+    ] as const) {
+      const { renderer } = rendererWithLamps();
+      new EarthViewEffects({ renderer, lowMemory: false, level, screenEffects: { reflections } });
+      expect(renderer.setScreenReflections).toHaveBeenLastCalledWith(wanted ? {} : undefined);
+    }
   });
 
   it('lets the bloom follow the night, and only while there is any', () => {

@@ -23,3 +23,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [VW Polo MOVE (VI, Facelift) – h 18042025](https://commons.wikimedia.org/wiki/File:VW_Polo_MOVE_(VI,_Facelift)_%E2%80%93_h_18042025.jpg) — M 93, CC BY-SA 3.0 de (rear three-quarter)
 - [2019 Volkswagen Polo SEL TSI, Side](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Polo_SEL_TSI_-_999cc_1.0_(115PS)_Petrol_-_Flash_Red_-_03-2024,_Side.jpg) — Harvey Bold, CC BY 4.0 (side profile, same AW body)
 - [2018 Volkswagen Polo SE TSi BlueMotion 1.0 Interior](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_TSi_BlueMotion_1.0_Interior.jpg) — Vauxford, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/volkswagen-polo-2024.mjs`: two stacked creases under the windows, a side window drawn back to a raised point, a slim grille with one thin line of light, and wide dark tail lamps reaching onto the hatch. The badge is a blank ring and the lamp graphics are plain shapes. The photos show the European car; bumper and trim differences of the car sold in South America were not checked.

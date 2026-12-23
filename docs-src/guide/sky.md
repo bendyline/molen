@@ -310,6 +310,27 @@ They come from the same passes as [ambient occlusion](#on-webgl), so with occlus
 pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [bloom](#bloom) needs, and
 `suspendAmbientOcclusion` suspends them too.
 
+## Screen reflections
+
+`renderer.setScreenReflections({ strength, reach, roughness })` has water, wet streets and glass
+reflect the buildings and lights in the picture (WebGL), where they otherwise reflect the sky alone.
+It is a prototype, and off until a host sets it. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `strength` | 1 | Share of the picture's reflection that replaces the sky's, 0 to 1 |
+| `reach` | 6,000 m | How far a reflection is followed |
+| `roughness` | 0.6 | Surfaces this rough show none; they fade out from two thirds of it |
+
+The water, pavement and window materials of the terrain and worldgen packages take part. Mark a
+lit material of your own with `enableScreenReflections(material)` before it is first drawn. Its shader
+needs two free texture slots.
+
+Each reflecting pixel looks through the last frame, so there is no extra pass, and the memory is a
+third of one frame's color (5 MB at 2560 × 1440). Only what the picture shows is reflected:
+something outside the frame, or hidden behind something nearer, is not, and what moves is a frame
+late. They need what [bloom](#bloom) needs, and `suspendAmbientOcclusion` suspends them too.
+
 ## Color grade
 
 `renderer.setColorGrade({ saturation, vibrance, contrast, splitTone })` grades the finished frame

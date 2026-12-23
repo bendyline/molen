@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.rail.mpi_mp36ph_3c": {
-      "doc": "MPI MP36PH-3C: cab-forward commuter passenger locomotive with a full-width cowl carbody, raked windscreen, head-end-power compartment behind the cab, Blomberg B trucks with 40 in wheels, in a generic commuter livery (rail-livery-stripe band, rail-livery-accent pinstripe). Full cab interior (desktop console, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
+      "doc": "MPI MP36PH-3C: cab-forward commuter passenger locomotive with a full-width cowl carbody, a rounded nose with a swept-back windscreen, head-end-power compartment behind the cab, Blomberg B trucks with 40 in wheels, in a generic commuter livery (rail-livery-stripe band, rail-livery-accent pinstripe). Full cab interior (full-width desk, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
       "components": {
         "transform": {
           "pos": [
@@ -53,9 +53,9 @@
             "maxSteer": 0,
             "grip": 3,
             "driverEye": [
-              -0.72,
-              3.25,
-              8.05
+              -0.75,
+              3.3,
+              7.4
             ],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
@@ -74,7 +74,19 @@
               "power": 2200000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [
+              [
+                1.26,
+                1.662,
+                9.383
+              ],
+              [
+                -1.26,
+                1.662,
+                9.383
+              ]
+            ]
           },
           "visual": {
             "wheelNodes": [
@@ -138,18 +150,18 @@
               "id": "driver",
               "role": "driver",
               "position": [
-                -0.72,
-                3.25,
-                8.05
+                -0.75,
+                3.3,
+                7.4
               ]
             },
             {
               "id": "conductor",
               "role": "passenger",
               "position": [
-                0.72,
-                3.25,
-                8.05
+                0.75,
+                3.3,
+                7.4
               ]
             }
           ],
@@ -157,24 +169,24 @@
             [
               1.8,
               0.45,
-              7.35
+              5.075
             ],
             [
               -1.8,
               0.45,
-              7.35
+              5.075
             ]
           ],
           "exits": [
             [
               2.5,
               0,
-              7.35
+              5.075
             ],
             [
               -2.5,
               0,
-              7.35
+              5.075
             ]
           ],
           "reach": 3

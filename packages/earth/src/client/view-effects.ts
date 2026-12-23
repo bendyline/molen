@@ -6,7 +6,12 @@
  * camera. Kept here so the two hosts cannot drift apart; terrain fades are shared the same way by
  * `earthTerrainFades`.
  */
-import type { BloomSettings, ContactShadowSettings, GradeSettings } from '@bendyline/molen-client';
+import type {
+  BloomSettings,
+  ContactShadowSettings,
+  GradeSettings,
+  ScreenReflectionSettings,
+} from '@bendyline/molen-client';
 import {
   type TerrainPyramidStream,
   updateTerrainTunnelFittings,
@@ -27,7 +32,10 @@ const LOW_MEMORY_HIGHLIGHTS = 1;
 const SWIM_WAKE = 0.24;
 const FALL_WAKE = 0.14;
 
-/** The screen effects a host may leave out, for comparison or its own look: all by default. */
+/**
+ * The screen effects of a view. A host may leave any out, for comparison or its own look, and may
+ * ask for `reflections`: all the others are on by default.
+ */
 export interface EarthScreenEffects {
   /** Ambient occlusion: corners, ledges and the feet of walls lose the sky's light. */
   occlusion?: boolean;
@@ -37,6 +45,11 @@ export interface EarthScreenEffects {
   bloom?: boolean;
   /** A gentle grade: a little depth, warm light, cool shade. A camera lens brings its own. */
   grade?: boolean;
+  /**
+   * Water, wet streets and near windows reflect the buildings and lights in view. Default false:
+   * a prototype.
+   */
+  reflections?: boolean;
 }
 
 const NO_EFFECTS: Required<EarthScreenEffects> = {
@@ -44,9 +57,10 @@ const NO_EFFECTS: Required<EarthScreenEffects> = {
   contactShadows: false,
   bloom: false,
   grade: false,
+  reflections: false,
 };
 
-/** What a host asked for, with everything it did not mention on. */
+/** What a host asked for, with everything it did not mention at its default. */
 function wantedEffects(
   effects: EarthScreenEffects | false | undefined,
 ): Required<EarthScreenEffects> {
@@ -56,6 +70,7 @@ function wantedEffects(
     contactShadows: effects?.contactShadows !== false,
     bloom: effects?.bloom !== false,
     grade: effects?.grade !== false,
+    reflections: effects?.reflections === true,
   };
 }
 
@@ -119,6 +134,7 @@ export interface EarthEffectsRenderer {
   setContactShadows(settings: ContactShadowSettings | undefined): void;
   setColorGrade(settings: GradeSettings | undefined): void;
   setBloom(settings: BloomSettings | undefined): void;
+  setScreenReflections(settings: ScreenReflectionSettings | undefined): void;
   setShadowSoftness(amount: number): void;
 }
 
@@ -156,6 +172,7 @@ export class EarthViewEffects {
     this.renderer.setAmbientOcclusion(drawn && this.wanted.occlusion);
     this.renderer.setContactShadows(drawn && this.wanted.contactShadows ? {} : undefined);
     this.renderer.setColorGrade(drawn && this.wanted.grade ? {} : undefined);
+    this.renderer.setScreenReflections(drawn && this.wanted.reflections ? {} : undefined);
     const bloom = drawn && this.wanted.bloom;
     this.bloomNight = bloom ? this.renderer.night.molenNight.value.x : undefined;
     this.renderer.setBloom(this.bloomNight === undefined ? undefined : earthBloom(this.bloomNight));

@@ -17,3 +17,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2008 Volvo V70 rear](https://commons.wikimedia.org/wiki/File:2008_Volvo_V70_rear.jpg) — IFCAR, Public domain (rear three-quarter)
 - [Groningen Kraneweg 9](https://commons.wikimedia.org/wiki/File:Groningen_Kraneweg_9.JPG) — CWKramer, CC BY-SA 3.0 nl (side profile)
 - [Volvo V70 T4 SE interior](https://commons.wikimedia.org/wiki/File:Volvo_V70_T4_SE_interior.jpg) — TTTNIS, Public domain (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/volvo-v70-2008.mjs`: broad level shoulders under the glass, a V-shaped hood, a long square-ended window line and red lamps climbing the rear pillars. The grille has plain level bars and a blank ring; the maker's diagonal bar is left out on purpose. The cabin has an arched dash, a slim raised console and a wood band; its center controls are simplified.

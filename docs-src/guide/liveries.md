@@ -49,10 +49,10 @@ Earth hosts can use the same choices:
 const id = view.vehicles.spawn({
   type: 'molen.entities.vehicle.winnebago_view_2022',
   latitude: 47.61, longitude: -122.33, heading: 0,
-  livery: 'bay-mist-ii-study',
+  livery: 'white-and-taupe',
 });
 const choices = view.vehicles.liveries(id);
-view.vehicles.setLivery(id, 'silver-and-charcoal-study');
+view.vehicles.setLivery(id, 'pale-grey-and-charcoal');
 ```
 
 Earth preserves the selection across model unloading and terrain frame changes. Its lower-level

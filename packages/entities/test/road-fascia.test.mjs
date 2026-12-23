@@ -457,10 +457,20 @@ const variants = [
   // Big-rig pickup faces (Ram refits): dropped fenders, crossbar grilles, bright surrounds,
   // tall-sidewall rims, bumper pads, full-length lower two-tone, twin-bowl lamps.
   [{ fenderDrop: 0.15 }, {}, 'pickup'],
-  [{ grilleCross: [0.08, 0.035] }, {}, 'pickup'],
-  [{ grilleCross: [0.1, 0.04, 0.6] }, {}, 'pickup', { form: { grilleFill: 'bars' } }],
+  [{ grilleCross: [0.08, 0.035] }, {}, 'pickup', { grille: 'mesh' }],
+  [
+    { grilleCross: [0.1, 0.04, 0.6] },
+    {},
+    'pickup',
+    { grille: 'mesh', form: { grilleFill: 'bars' } },
+  ],
   [{ grilleTrim: 'bright' }],
-  [{ grilleTrim: 'bright' }, {}, 'pickup', { form: { grilleCross: [0.08, 0.035] } }],
+  [
+    { grilleTrim: 'bright' },
+    {},
+    'pickup',
+    { grille: 'mesh', form: { grilleCross: [0.08, 0.035] } },
+  ],
   [{ rimRatio: 0.54 }],
   [{ rimRatio: 0.53 }, {}, 'pickup', { form: { wheelStyle: 'steel' } }],
   [{ bumperPad: 0.06 }, {}, 'pickup', { form: { bumperFinish: 'chrome' } }],
@@ -481,10 +491,41 @@ const variants = [
   given,
 }));
 
+// What the options are compared with, whatever the generic cars themselves wear: a plain round
+// wheel, painted fittings, a black pillar and a visible exhaust.
+const NEUTRAL = {
+  compact: {
+    bumperTrim: [0.08, 0.12],
+    noseRound: undefined,
+    noseCorner: undefined,
+    tailCorner: undefined,
+    exhaust: 'single',
+    blackPillar: true,
+    handleFinish: undefined,
+    handleStyle: undefined,
+    mirrorShape: undefined,
+    mirrorFinish: undefined,
+    mirrorFoot: undefined,
+    rearPlateY: undefined,
+    wheelStyle: undefined,
+    spokes: undefined,
+    wheelFinish: undefined,
+    spoiler: undefined,
+  },
+  pickup: {},
+};
+
 describe('road vehicle fascia, wheel, trim and accessory options', () => {
   it.each(variants)('$name changes the build', ({ slug, form, recipe, given }) => {
-    const base = structuredClone(generic[slug].recipe),
-      context = { ...base, ...given, form: { ...base.form, ...given.form } },
+    const base = structuredClone(generic[slug].recipe);
+    Object.assign(base.form, NEUTRAL[slug]);
+    // The recipe's own options, without the vehicle's coachwork module drawing over them.
+    const context = {
+        ...base,
+        ...given,
+        coachwork: false,
+        form: { ...base.form, ...given.form },
+      },
       reference = signature(context),
       result = signature({ ...context, ...recipe, form: { ...context.form, ...form } });
     expect(Number.isFinite(result.sum)).toBe(true);

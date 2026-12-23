@@ -5,6 +5,7 @@
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
+import { carSeat, rearBench, rearSeatsFor, seatArm, seatsFor } from './road/cabin.mjs';
 import {
   between,
   bodyLines,
@@ -14,8 +15,9 @@ import {
   mirrorHead,
   windowPanels,
 } from './road/coachwork.mjs';
+import { ellipse, fittings } from './road/fittings.mjs';
 import { articulateRoadVehicle } from './road-articulation.mjs';
-import { detailKit } from './vehicle-detail.mjs';
+import { detailKit, rigidRuns } from './vehicle-detail.mjs';
 import {
   addCabinLiner,
   addRoadDashboard,
@@ -157,6 +159,7 @@ export const ROAD_FASCIA_STYLES = {
     mirrorShape: MIRROR_STYLES,
     mirrorFoot: ['sail', 'door'],
     handleFinish: ['body', 'black', 'chrome'],
+    handleStyle: ['pull', 'flap', 'flush', 'touch'],
     cPillar: ['black', 'body', 'roof'],
     dPillar: ['black', 'body', 'roof'],
     spoilerFinish: ['body', 'black', 'roof'],
@@ -233,17 +236,26 @@ export const PAINT_FINISHES = {
   matte: { metalness: 0.15, roughness: 0.7, clearcoat: 0, clearcoatRoughness: 0 },
 };
 
-export function roadVehicleModel(s) {
+export function roadVehicleModel(recipe) {
   const root = new T.Group();
-  root.name = s.id;
-  const { length: L, width: W, height: H, wheelRadius: R, wheelbase: WB } = s;
+  root.name = recipe.id;
+  const { length: L, width: W, height: H, wheelRadius: R, wheelbase: WB } = recipe;
   // The car's own module (road/cars/<slug>.mjs): its body lines replace the curves derived from
   // the recipe below wherever it gives them, `omit` leaves out standard parts it draws itself
   // and `dress` adds those. `coachwork: false` in a recipe builds the plain recipe shell.
-  const car = s.coachwork === false ? undefined : carModule(s.id),
-    lines = bodyLines(car?.lines, s),
+  const car = recipe.coachwork === false ? undefined : carModule(recipe.id),
+    lines = bodyLines(car?.lines, recipe),
     omit = new Set(car?.omit);
-  const f = lines.hood ? { ...s.form, nose: lines.hood(L / 2) / H } : s.form;
+  const s = {
+    ...recipe,
+    ...(omit.has('grille') ? { grille: 'closed' } : {}),
+    ...(omit.has('intake') ? { intake: 'none' } : {}),
+  };
+  const f = {
+    ...s.form,
+    ...(lines.hood ? { nose: lines.hood(L / 2) / H } : {}),
+    ...(omit.has('intake') ? { fogLamps: 'none', cornerVent: 'none' } : {}),
+  };
   const pickup = s.bodyStyle === 'pickup',
     rugged = s.bodyStyle === 'offroad',
     tall = s.bodyStyle === 'suv' || s.bodyStyle === 'crossover';
@@ -426,6 +438,26 @@ export function roadVehicleModel(s) {
   const path = (d, points, radius, material) => {
     d.path(points, radius, material);
   };
+  // A panel gap on the body side: a flat dark ribbon along skin points, not a round cord.
+  function groove(side, points, width = 0.007) {
+    const edges = points.map(([x, y, z], i) => {
+      const [, y0, z0] = points[Math.max(0, i - 1)],
+        [, y1, z1] = points[Math.min(points.length - 1, i + 1)],
+        run = Math.hypot(y1 - y0, z1 - z0) || 1,
+        dy = ((z1 - z0) / run) * (width / 2),
+        dz = (-(y1 - y0) / run) * (width / 2);
+      return [
+        [x - side * 0.002, y + dy, z + dz],
+        [x - side * 0.002, y - dy, z - dz],
+      ];
+    });
+    quadMesh(
+      details,
+      edges.slice(1).map((e, i) => [edges[i][0], e[0], e[1], edges[i][1]]),
+      black,
+      [side, 0, 0],
+    );
+  }
   // Sill height carries the body type as much as the roof does: a pickup's cab and bed stand on
   // a frame at about axle height, SUVs ride a hand higher than cars. Override with form.clearance.
   const belt = H * f.belt,
@@ -509,6 +541,18 @@ export function roadVehicleModel(s) {
       ),
     track = W * 0.86,
     tireW = f.tireWidth ?? (pickup || rugged ? 0.26 : 0.225);
+  // Under a module's facets the recipe's own plan runs straight between the same stations.
+  const facetWidths = new Map();
+  const facetWidth = (z) => {
+    const at = (station) => {
+      if (!facetWidths.has(station)) facetWidths.set(station, recipeWidth(station));
+      return facetWidths.get(station);
+    };
+    let i = 1;
+    while (i < lines.stations.length - 1 && lines.stations[i] < z) i++;
+    const [a, b] = [lines.stations[i - 1], lines.stations[i]];
+    return at(a) + ((at(b) - at(a)) * (z - a)) / (b - a);
+  };
   const capWidthAt = (z) => {
     const round = z > 0 ? noseRound : tailRound;
     if (Math.abs(z) > L / 2 - round) {
@@ -524,6 +568,10 @@ export function roadVehicleModel(s) {
       );
     }
     if (lines.plan) return lines.plan(z);
+    if (lines.stations) return facetWidth(z);
+    return recipeWidth(z);
+  };
+  const recipeWidth = (z) => {
     const t = Math.max(0, (Math.abs(z) / L - 0.32) / 0.18);
     const waist = f.waist ?? 0;
     const swell = Math.max(
@@ -1033,20 +1081,36 @@ export function roadVehicleModel(s) {
       stations.add(pontoonFoot + (pontoonFront - pontoonFoot) * k);
       stations.add(pontoonRearFoot - (pontoonRearFoot - pontoonRearTop) * k * k);
     }
-  if (lines.stations) {
-    // A module's own stations, and none further apart than its curves bend.
-    stations.add(cowl + 0.0001);
-    if (lines.deck) stations.add(rb - 0.0001);
-    const near = (z) => [...stations].some((other) => Math.abs(other - z) < 0.012);
-    for (const z of lines.stations) if (Math.abs(z) < L / 2 && !near(z)) stations.add(z);
-    const sorted = [...stations].filter((z) => Math.abs(z) <= L / 2).sort((a, b) => a - b);
-    for (let i = 1; i < sorted.length; i++) {
-      const gap = sorted[i] - sorted[i - 1],
-        count = Math.ceil(gap / 0.24 - 1e-9);
-      for (let k = 1; k < count; k++) stations.add(sorted[i - 1] + (gap * k) / count);
-    }
-  }
+  // A module's facet stations: its curves run straight between them.
+  if (lines.stations) for (const z of lines.stations) stations.add(z);
   const zs = [...stations].filter((z) => z >= -L / 2 && z <= L / 2).sort((a, b) => a - b);
+  // Where a module draws every line of the side, the body between the end corners is flat facets:
+  // panels clear of the wheel openings need only the facets' own stations, not every arch step.
+  const flatSided =
+      lines.hood && lines.belt && lines.sections && (lines.deck || bedRail !== undefined)
+        ? !(beltDip > 0 || beltStep > 0 || cowlStep > 0 || f.fenderCrown || pontoon > 0)
+        : false,
+    flatFrom = Math.max(tailStart, -L / 2 + (endProfiles[0]?.depth ?? tailRound)),
+    flatTo = Math.min(noseStart, L / 2 - (endProfiles[1]?.depth ?? noseRound)),
+    flatCuts = flatSided
+      ? zs.filter(
+          (z, i) =>
+            z >= flatFrom &&
+            z <= flatTo &&
+            (lines.stations.includes(z) || !(zs[i - 1] >= flatFrom) || !(zs[i + 1] <= flatTo)),
+        )
+      : [],
+    flatSpan = (a, b) => {
+      const k = flatCuts.findIndex((z) => z > a + 1e-9);
+      return k > 0 && b <= flatCuts[k] + 1e-9 ? [flatCuts[k - 1], flatCuts[k]] : undefined;
+    },
+    // The stations a panel over the arches needs.
+    panelCuts = (stationList) =>
+      flatCuts.length
+        ? stationList.filter(
+            (z) => z <= flatCuts[0] || z >= flatCuts.at(-1) || flatCuts.includes(z),
+          )
+        : stationList;
   // A pickup bed is about 0.55 m deep below its rails, not a well down to the sills.
   const bedFloor = Math.max(clearance + 0.3, belt - 0.56);
   // Side panel rows: the section knots, at the same heights along the whole side (rows below an
@@ -1093,6 +1157,8 @@ export function roadVehicleModel(s) {
       ]),
     ].sort((a, b) => a - b);
   };
+  const overArch = ([a, b]) =>
+    [axleFront, axleRear].some((axle) => a < axle + arch && b > axle - arch);
   const sidePoint = (side, z, row) => {
     const y = Math.max(bottomAt(z), clearance + (beltAt(z) - clearance) * row);
     return [side * sideX(z, y), y, z];
@@ -1302,8 +1368,10 @@ export function roadVehicleModel(s) {
       corner = i === 0 ? noseRound + 1.3 * (f.noseCorner ?? 0) : tailRound + 1.3 * tailCorner,
       from = wrap !== undefined && i === 0 ? Math.max(start, L / 2 - corner - wrap) : start,
       to = wrap !== undefined && i === 1 ? Math.min(stop, -L / 2 + corner + wrap) : stop;
-    const intake = bumperFinish[i] === 'black' ? 0 : Math.min(bumperIntake[i], bumperTrim[i]);
-    if (intake > 0) skin(side, from, to, intake);
+    const intake = bumperFinish[i] === 'black' ? 0 : Math.min(bumperIntake[i], bumperTrim[i]),
+      // On a drawn nose or tail the bumper turns where the body does.
+      onBody = { follow: Boolean(i === 0 ? lines.nose : lines.tail) };
+    if (intake > 0) skin(side, from, to, intake, black, 0, 0, onBody);
     // bumperRise (m, or [front, rear]) lifts the bumper's top edge toward the plan corners,
     // eased in from bumperRiseFrom (fraction of the end's half-width; default 0.6) to that much
     // extra height at the corner and along the side to the arch, so the cladding climbs round
@@ -1329,6 +1397,7 @@ export function roadVehicleModel(s) {
         bumperMaterial(i),
         intake,
         bumperFinish[i] === 'chrome' ? 0.03 : 0,
+        onBody,
       );
     // bumperPad (m, or [front, rear]): a black rubber strip that tall along the top of a chrome
     // or body-colour bumper, standing a little proud of its face (trucks of the 1990s-2000s).
@@ -1354,31 +1423,62 @@ export function roadVehicleModel(s) {
         rowsA = b <= tailStart + 1e-6 || a >= noseStart - 1e-6 ? rowsAt(a) : sideRows(a),
         rowsB = b <= tailStart + 1e-6 || a >= noseStart - 1e-6 ? rowsAt(b) : sideRows(b);
       for (let j = 1; j < rowsB.length; j++) {
+        let [za, zb, ra, rb2] = [a, b, rowsA, rowsB];
+        const span = flatSpan(a, b);
+        if (span) {
+          const wide = span.map((z) => sideRows(z)),
+            clear = span.every(
+              (z, k) =>
+                clearance + (beltAt(z) - clearance) * wide[k][j - 1] > R + arch * 1.001 ||
+                span.every((s) => bottomAt(s) === clearance && !overArch(span)),
+            );
+          if (clear) {
+            if (a !== span[0]) continue;
+            [za, zb] = span;
+            [ra, rb2] = wide;
+          }
+        }
         const quad = [
-          sidePoint(side, a, rowsA[j - 1]),
-          sidePoint(side, b, rowsB[j - 1]),
-          sidePoint(side, b, rowsB[j]),
-          sidePoint(side, a, rowsA[j]),
+          sidePoint(side, za, ra[j - 1]),
+          sidePoint(side, zb, rb2[j - 1]),
+          sidePoint(side, zb, rb2[j]),
+          sidePoint(side, za, ra[j]),
         ];
         face(shell, quad, inRearPanel(quad) ? black : paint, [side, 0, 0]);
       }
     }
     // Arch lips follow a real opening; there is no painted side panel behind the tires.
     for (const a of [axleFront, axleRear]) {
-      const arc = [];
+      const arc = [],
+        archZ = (angle) => {
+          const c = Math.cos(angle);
+          return Math.sign(c) * Math.pow(Math.abs(c), 2 / archPower) * arch;
+        };
+      // An off-roader's sill rides above its hubs: its arches start where they leave the sill,
+      // or their feet would hang under the body like mud flaps.
+      let foot = 0;
+      if (R < clearance) {
+        let high = Math.PI / 2;
+        for (let i = 0; i < 24; i++) {
+          const middle = (foot + high) / 2;
+          if (R + archRise(archZ(middle)) < clearance + 0.012) foot = middle;
+          else high = middle;
+        }
+      }
+      const angleAt = (i) => foot + (i * (Math.PI - 2 * foot)) / 24;
       for (let i = 0; i <= 24; i++) {
-        const angle = (i * Math.PI) / 24,
-          c = Math.cos(angle),
-          z = a + Math.sign(c) * Math.pow(Math.abs(c), 2 / archPower) * arch;
+        const z = a + archZ(angleAt(i));
         const y = R + archRise(z - a);
         const p = [side * (sideX(z, y) + 0.006), y, z];
         arc.push(p);
+        // The black well starts at a flare's lip, but behind the painted return of a rolled edge.
+        const within = ([x, ...at]) => [flare > 0 ? x : x - side * 0.036, ...at];
         if (i)
           face(
             shell,
             [
-              arc[i - 1],
-              p,
+              within(arc[i - 1]),
+              within(p),
               [side * (track / 2 - tireW * 0.6), p[1], p[2]],
               [side * (track / 2 - tireW * 0.6), arc[i - 1][1], arc[i - 1][2]],
             ],
@@ -1426,9 +1526,9 @@ export function roadVehicleModel(s) {
               })()
             : undefined;
         const outer = arc.map((_, i) => {
-          const c = Math.cos((i * Math.PI) / 24);
+          const c = Math.cos(angleAt(i));
           if (trapezoidFlare) {
-            const [dz, dy] = trapezoidFlare((i * Math.PI) / 24),
+            const [dz, dy] = trapezoidFlare(angleAt(i)),
               z = a + dz,
               y = R + dy;
             return [side * (sideX(z, y) + 0.004), y, z];
@@ -1453,7 +1553,41 @@ export function roadVehicleModel(s) {
           face(details, [rim[i - 1], rim[i], edge[i], edge[i - 1]], flareMaterial, [side, 0, 0]);
           face(details, [lip[i - 1], lip[i], rim[i], rim[i - 1]], flareMaterial, [side, -1, 0]);
         }
-      } else path(details, arc, f.cladding ? 0.035 : 0.016, f.cladding ? black : paint);
+      } else {
+        // The rolled edge of the opening: a bevel from the panel out to its lip, and its return.
+        const lip = f.cladding ? 0.03 : 0.012,
+          reach = f.cladding ? 0.05 : 0.022,
+          // Below the hub the edge runs straight down to the sill.
+          legs = foot === 0 && R > clearance + 0.05 ? [(R + clearance) / 2, clearance + 0.008] : [],
+          rows = [
+            ...legs.map((y) => [0, y, a + arch]).reverse(),
+            ...arc,
+            ...legs.map((y) => [0, y, a - arch]),
+          ].map(([, y, z]) => {
+            const dy = Math.max(0, y - R),
+              dz = z - a,
+              run = Math.hypot(dy, dz) || 1,
+              oy = Math.min(y + (dy / run) * reach, beltAt(z) - 0.01),
+              oz = z + (dz / run) * reach;
+            return [
+              [side * (sideX(oz, oy) + 0.002), oy, oz],
+              [side * (sideX(z, y) + lip), y, z],
+              [side * (sideX(z, y) - 0.03), y, z],
+            ];
+          }),
+          m = f.cladding ? black : paint;
+        const hub = [side * (track / 2), R, a];
+        for (const [k, toward] of [
+          [0, [side, 0, 0]],
+          [1, undefined],
+        ])
+          quadMesh(
+            details,
+            rows.slice(1).map((row, i) => [rows[i][k], row[k], row[k + 1], rows[i][k + 1]]),
+            m,
+            toward ?? ((q) => hub.map((v, n) => (n ? v - (q[0][n] + q[2][n]) / 2 : 0))),
+          );
+      }
     }
     // Lower-door cladding (rocker, in rockerFinish: black, grey, chrome or body) and lower
     // bumpers: a skin just proud of the body that follows its section and plan outline around
@@ -1561,7 +1695,7 @@ export function roadVehicleModel(s) {
           : roofPaint
         : undefined;
   function deck(a, b, isBed = false) {
-    const cuts = [...new Set([a, ...zs.filter((z) => z > a && z < b), b])],
+    const cuts = [...new Set([a, ...panelCuts(zs).filter((z) => z > a && z < b), b])],
       own = isBed ? undefined : a >= cowl ? lines.hoodSections : lines.deckSections,
       fixed = a >= cowl ? deckFractions : rearDeckFractions,
       // A module's own panel lines run along the hood, so its columns move with z.
@@ -1581,7 +1715,8 @@ export function roadVehicleModel(s) {
         fractions = fractionsAt(cuts[j]);
       for (let k = 1; k < fractions.length; k++) {
         const point = (z, x) => [
-          x * topX(z),
+          // Between pontoon fenders the side steps in: the bed's floor keeps inside it.
+          x * (isBed ? Math.min(topX(z), sideX(z, bedFloor - 0.02) - 0.02) : topX(z)),
           isBed ? bedFloor - 0.02 : deckBase(z) + deckLift(z, x),
           z,
         ];
@@ -1612,7 +1747,46 @@ export function roadVehicleModel(s) {
     deck(cabBack, rb);
     deck(-L / 2, cabBack, true);
   } else deck(-L / 2, rb, pickup);
-  cabin.box([W * 0.87, 0.035, cowl - rb], [0, clearance + 0.02, (cowl + rb) / 2], black);
+  // The floor is square to the rear axle, then runs between the wheels and on inside the
+  // tapered, undercut tail, so no daylight falls through behind the seats.
+  const floorAft = Math.max(rb, Math.min(axleRear, cowl - 0.4));
+  cabin.box(
+    [W * 0.87, 0.035, cowl - floorAft],
+    [0, clearance + 0.02, (cowl + floorAft) / 2],
+    black,
+  );
+  const wellFront = axleRear + arch + 0.04,
+    wellRear = axleRear - arch - 0.04,
+    floorEnd = -L / 2 + 0.02,
+    floorHalf = (z) =>
+      z < wellFront && z > wellRear
+        ? W * 0.36
+        : Math.min(W * 0.435, sideX(z, clearance + 0.04) - 0.025),
+    floorStops = [
+      floorAft,
+      wellRear,
+      wellRear - 0.001,
+      (wellRear + floorEnd) / 2,
+      floorEnd + 0.12,
+      floorEnd,
+    ].filter((z, i) => i === 0 || (z < floorAft && z >= floorEnd));
+  for (let i = 1; i < floorStops.length; i++) {
+    const [a, b] = [floorStops[i - 1], floorStops[i]];
+    for (const up of [1, -1]) {
+      const y = clearance + 0.02 + up * 0.0175;
+      face(
+        cabin,
+        [
+          [-floorHalf(a), y, a],
+          [floorHalf(a), y, a],
+          [floorHalf(b), y, b],
+          [-floorHalf(b), y, b],
+        ],
+        black,
+        [0, up, 0],
+      );
+    }
+  }
   // The low valance strip (clearance + 0.06 to 0.16 m) across each end takes a chrome, grey or
   // body-colour bumper's finish; a black bumper or a black intake band that covers it is black.
   const lowStripMaterial = (b) =>
@@ -1627,13 +1801,12 @@ export function roadVehicleModel(s) {
     // crossmembers and the live rear axle with its differential, instead of sky under the sills.
     cabin.box([W * 0.58, 0.03, L * 0.86], [0, clearance + 0.005, 0], black);
     if (pickup || rugged) {
+      const middle = (axleFront + axleRear) / 2 - L * 0.02;
       for (const side of [-1, 1])
-        details.box(
-          [0.075, 0.17, L * 0.84],
-          [side * W * 0.26, clearance - 0.07, (axleFront + axleRear) / 2 - L * 0.02],
-          black,
-        );
-      for (const z of [axleFront - 0.45, axleRear + 0.55, -L / 2 + 0.35])
+        details.box([0.075, 0.17, L * 0.84], [side * W * 0.26, clearance - 0.07, middle], black);
+      // The last crossmember joins the rails' ends.
+      const last = Math.max(-L / 2 + 0.35, middle - L * 0.42 + 0.05);
+      for (const z of [axleFront - 0.45, axleRear + 0.55, last])
         details.box([W * 0.52, 0.08, 0.08], [0, clearance - 0.08, z], black);
       const hub = track / 2 - tireW * 0.55;
       details.rod([-hub, R, axleRear], [hub, R, axleRear], 0.045, black);
@@ -1808,7 +1981,7 @@ export function roadVehicleModel(s) {
     path(
       details,
       across.map((u) => roofPoint(z, u)),
-      0.024,
+      lines.windows ? 0.009 : 0.024,
       f.blackRoof ? black : roofPaint,
     );
   // roofFrame (m): over a glass roof, a rail that wide along each roof edge from header to
@@ -1917,7 +2090,7 @@ export function roadVehicleModel(s) {
     path(
       details,
       across.map((u) => point(0, u)),
-      0.024,
+      lines.windows ? 0.011 : 0.024,
       black,
     );
   }
@@ -2017,8 +2190,10 @@ export function roadVehicleModel(s) {
   if (f.openTop) {
     // An actual open passenger cell: folded fabric, rear bulkhead and two roll hoops.
     const deckY = beltLine(rb);
-    cabin.box([W * 0.84, 0.24, 0.05], [0, deckY - 0.1, rb + 0.04], black);
-    if (!deckFairings) details.box([W * 0.7, 0.065, 0.2], [0, deckY + 0.035, rb - 0.12], black);
+    const bulkhead = deckY + 0.02 - clearance;
+    cabin.box([W * 0.84, bulkhead, 0.05], [0, clearance + bulkhead / 2, rb + 0.04], black);
+    if (!deckFairings && !omit.has('tonneau'))
+      details.box([W * 0.7, 0.065, 0.2], [0, deckY + 0.035, rb - 0.12], black);
     for (const x of deckFairings ? [] : [-W * 0.23, W * 0.23])
       path(
         details,
@@ -2083,8 +2258,13 @@ export function roadVehicleModel(s) {
     dPillarMaterial = pillarFinishes[f.dPillar] ?? (f.blackPillar ? black : paint);
   // A module's own daylight opening: painted panels round the outline it draws, a black band
   // inside that, and the panes between its posts, all on the one surface from belt to roof edge.
-  const ownWindows = f.openTop ? undefined : lines.windows;
+  const ownWindows = f.openTop ? undefined : lines.windows,
+    pillarTrim = [];
+  // The side glass surface by side, for a module's own lines and patches on the greenhouse.
+  const glassOn = {};
   function drawWindows(side, upper) {
+    // `left` and `right` entries differ from the shared ones (asymmetric doors); left is +X.
+    const own = { ...ownWindows, ...ownWindows[side > 0 ? 'left' : 'right'] };
     const edge = upper.map((p) => [Math.abs(p[0]), p[1], p[2]]).sort((a, b) => a[2] - b[2]);
     const along = (z, k) => {
       let i = 1;
@@ -2096,13 +2276,20 @@ export function roadVehicleModel(s) {
     const top = (z) => along(z, 1),
       zMin = edge[0][2],
       zMax = edge.at(-1)[2];
+    // Behind the glass the quarter runs down into the body side: no ledge under it to shade.
+    const windowEnd = Math.min(...own.outline.map(([z]) => z)) * L;
+    const footX = (z) => {
+      const k = Math.max(0, Math.min(1, (windowEnd - z) / 0.1));
+      return glassX(z) + (Math.max(glassX(z), sideX(z, beltLine(z) - 0.002)) - glassX(z)) * k;
+    };
     const on = ([z, y], lift = 0) => {
       const low = beltLine(z),
         t = Math.max(0, Math.min(1, (y - low) / Math.max(0.02, top(z) - low)));
-      return [side * (glassX(z) + (along(z, 0) - glassX(z)) * t + lift), y, z];
+      return [side * (footX(z) + (along(z, 0) - footX(z)) * t + lift), y, z];
     };
+    glassOn[side] = on;
     const feet = zs.filter((z) => z > zMin + 0.01 && z < zMax - 0.01);
-    const panels = windowPanels(ownWindows, {
+    const panels = windowPanels(own, {
       L,
       H,
       foot: beltLine,
@@ -2141,17 +2328,43 @@ export function roadVehicleModel(s) {
     fill(shell, panels.border, [panels.outline], (tri) => {
       const z = (tri[0][0] + tri[1][0] + tri[2][0]) / 3,
         y = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
-      if (z < back + 0.03) return finishes[ownWindows.quarter] ?? dPillarMaterial;
-      if (y > high - 0.06) return finishes[ownWindows.header] ?? finishes.roof;
+      if (z < back + 0.03) return finishes[own.quarter] ?? dPillarMaterial;
+      if (y > high - 0.06) return finishes[own.header] ?? finishes.roof;
       return finishes[f.aPillar ?? (f.blackPillar || f.blackRoof ? 'black' : 'body')];
     });
     fill(details, panels.outline, panels.panes, black, 0.001);
     for (const { finish, poly } of panels.painted)
       if (poly.length > 2) fill(details, poly, [], finishes[finish] ?? paint, 0.004);
-    for (const pane of panels.panes) fill(windows, pane, [], glass, -0.002);
+    for (const pane of panels.glass) fill(windows, pane, [], glass, -0.002);
+    // Inside, one trim panel covers the A pillar from the windshield's edge round to the first
+    // window, so no body colour shows between the pieces of the roof's lining.
+    const frontEdge = (y) => {
+        let z = -Infinity;
+        for (const pane of panels.panes) {
+          const ys = pane.map((p) => p[1]),
+            at = Math.max(Math.min(...ys) + 0.001, Math.min(Math.max(...ys) - 0.001, y));
+          for (const [i, p] of pane.entries()) {
+            const q = pane[(i + 1) % pane.length];
+            if (p[1] > at !== q[1] > at)
+              z = Math.max(z, p[0] + ((q[0] - p[0]) * (at - p[1])) / (q[1] - p[1]));
+          }
+        }
+        return z;
+      },
+      trim = [0, 0.2, 0.4, 0.6, 0.8, 0.94].map((t) => {
+        const [, y] = screenPoint(screens.front, t, side),
+          fore = screenPoint(screens.front, t, side * 0.955),
+          aft = on([Math.min(frontEdge(y), fore[2] - 0.03), y], -0.012),
+          a = [fore[0], fore[1] - 0.008, fore[2] - 0.012];
+        // Rounded toward the driver.
+        return [a, a.map((v, k) => (v + aft[k]) / 2 - [side * 0.03, 0, 0.012][k]), aft];
+      });
+    for (let i = 1; i < trim.length; i++)
+      for (const k of [1, 2])
+        pillarTrim.push([trim[i - 1][k - 1], trim[i][k - 1], trim[i][k], trim[i - 1][k]]);
     if (panels.trim.length) {
-      const w = ownWindows.trimWidth ?? 0.012,
-        m = { chrome: polished, body: paint }[ownWindows.trim] ?? black;
+      const w = own.trimWidth ?? 0.012,
+        m = { chrome: polished, body: paint }[own.trim] ?? black;
       quadMesh(
         details,
         panels.trim.flatMap(([p, q]) => {
@@ -2180,11 +2393,11 @@ export function roadVehicleModel(s) {
     ];
     // Side glass stops dloDrop below the roof edge on bodies with a painted band or drip rail
     // above the windows (vans, off-roaders); the pillars above that line are painted.
-    const dloDrop = f.dloDrop ?? 0;
+    const dloDrop = ownWindows ? 0 : (f.dloDrop ?? 0);
     // dloFall (m) lowers the glass top line further toward the rear, from the B pillar to the
     // rear header, so the side glass narrows into a pointed quarter (Prius, Supra, Saab); the
     // band above it is painted like dloDrop's.
-    const dloFall = f.dloFall ?? 0,
+    const dloFall = ownWindows ? 0 : (f.dloFall ?? 0),
       dropAt = (z) =>
         dloDrop + dloFall * Math.pow(Math.max(0, Math.min(1, (bz - z) / (bz - rr))), 1.5),
       dropped = dloDrop > 0 || dloFall > 0;
@@ -2611,7 +2824,9 @@ export function roadVehicleModel(s) {
         [0, 0, -1],
       );
     // Follow the waist at every body station, including the narrow centre of a sports car.
-    const cabinStations = zs.filter((z) => z >= rb && z <= cowl);
+    const cabinStations = [
+      ...new Set([rb, ...panelCuts(zs).filter((z) => z > rb && z < cowl), cowl]),
+    ];
     for (let i = 1; i < cabinStations.length; i++) {
       const a = cabinStations[i - 1],
         b = cabinStations[i];
@@ -2636,17 +2851,28 @@ export function roadVehicleModel(s) {
             sideX(z, clearance + 0.035) - 0.01,
             glassX(z) - 0.005,
           );
-      face(
-        cabin,
-        [
-          [side * trimX(a), clearance + 0.035, a],
-          [side * trimX(b), clearance + 0.035, b],
-          [side * trimX(b), trimTop(b), b],
-          [side * trimX(a), trimTop(a), a],
-        ],
-        black,
-        [-side, 0, 0],
-      );
+      // Over a drawn tail the panel turns at the tail's own rows, or its foot, set back less than
+      // the tailgate above it, would carry the whole panel out through the lid.
+      const trimFoot = clearance + 0.035,
+        trimRows = [
+          trimFoot,
+          ...(a < axleRear - arch ? (lines.tailRows ?? []) : []).filter(
+            (y) => y > trimFoot + 0.01 && y < Math.min(trimTop(a), trimTop(b)) - 0.01,
+          ),
+          undefined,
+        ];
+      for (let j = 1; j < trimRows.length; j++)
+        face(
+          cabin,
+          [
+            [side * trimX(a), trimRows[j - 1], a],
+            [side * trimX(b), trimRows[j - 1], b],
+            [side * trimX(b), trimRows[j] ?? trimTop(b), b],
+            [side * trimX(a), trimRows[j] ?? trimTop(a), a],
+          ],
+          black,
+          [-side, 0, 0],
+        );
       // The trim turns in to the glass at the top, so no painted ledge shows from the seats.
       face(
         cabin,
@@ -2776,12 +3002,22 @@ export function roadVehicleModel(s) {
         : [];
       // A coach door's trailing shut slants forward down from the belt (coachDoorSlant, m).
       const slant = f.coachDoors && !twoDoor && z === rearShut ? (f.coachDoorSlant ?? 0.16) : 0;
-      const shut = rows.map((row) => {
-        const y = low + (top - low) * row,
+      // A point at every line of the side it crosses, so the gap never dips under the skin.
+      const heights = lines.sections
+        ? [
+            low,
+            ...knotsAt(z)
+              .map(([t]) => clearance + (beltAt(z) - clearance) * t)
+              .filter((y) => y > low + 0.01 && y < top - 0.01),
+            top,
+          ]
+        : rows.map((row) => low + (top - low) * row);
+      const shut = heights.map((y) => {
+        const row = (y - low) / (top - low),
           sz = z + slant * (1 - row);
         return [side * (sideX(sz, y) + 0.004), y, sz];
       });
-      path(details, swept ? [...shut.reverse(), ...corner] : shut, 0.0035, black);
+      groove(side, swept ? [...shut.reverse(), ...corner] : shut);
     }
     // rubStrip [y0, y1] (m above the sill): a protection band along the doors between the
     // arches, body colour below it, in rubStripFinish ('black' by default, 'grey', 'chrome' or
@@ -2828,23 +3064,81 @@ export function roadVehicleModel(s) {
           );
       }
     }
-    for (const z of twoDoor
-      ? [coupeShut + 0.12]
-      : f.cargoVan || f.coachDoors
-        ? [bz + 0.13]
-        : [bz + 0.13, rearShut + 0.15]) {
+    for (const z of omit.has('handles')
+      ? []
+      : twoDoor
+        ? [coupeShut + 0.12]
+        : f.cargoVan || f.coachDoors
+          ? [bz + 0.13]
+          : [bz + 0.13, rearShut + 0.15]) {
       const y = beltAt(z) - 0.105,
         x = side * (sideX(z, y) + 0.006);
       // handleFinish ('body', 'black', 'chrome') finishes the door handles apart from the paint.
-      details.box(
-        [0.025, 0.028, 0.135],
-        [x, y, z],
-        f.flushHandles
-          ? black
-          : ({ black, chrome: polished, body: paint }[f.handleFinish] ?? paint),
-      );
-      if (!f.flushHandles && f.handleFinish !== 'chrome')
-        details.box([0.008, 0.012, 0.08], [x + side * 0.017, y, z], chrome);
+      // handleStyle: 'pull' (default) a grab bar over a dark finger well, 'flap' a hinged plate
+      // over a scooped cup (most cars until the 1990s and many after), 'flush' a plate level with
+      // the skin (as flushHandles), 'touch' a small pad at the window's foot.
+      const handleStyle = f.handleStyle ?? (f.flushHandles ? 'flush' : 'pull'),
+        grip = { black, chrome: polished, body: paint }[f.handleFinish] ?? paint,
+        well = (cy, rz, ry, m, lift) => {
+          const at = (a) => {
+              const pz = z + Math.cos(a) * rz,
+                py = cy + Math.sin(a) * ry;
+              return [side * (sideX(pz, py) + lift), py, pz];
+            },
+            ring = Array.from({ length: 10 }, (_, k) => at((k * Math.PI) / 5));
+          face(details, ring, m, [side, 0, 0]);
+        };
+      if (handleStyle === 'flush') {
+        const at = (dz, dy, lift) => [side * (sideX(z + dz, y + dy) + lift), y + dy, z + dz];
+        for (const [a, b, m, lift] of [
+          [0.098, 0.016, black, 0.0025],
+          [0.093, 0.011, f.flushHandles ? black : grip, 0.004],
+        ])
+          face(details, [at(-a, -b, lift), at(a, -b, lift), at(a, b, lift), at(-a, b, lift)], m, [
+            side,
+            0,
+            0,
+          ]);
+      } else if (handleStyle === 'touch')
+        details.box([0.012, 0.018, 0.07], [x, beltAt(z) - 0.03, z], black);
+      else if (handleStyle === 'flap') {
+        well(y - 0.012, 0.075, 0.03, black, 0.003);
+        details.box([0.016, 0.024, 0.15], [x, y + 0.006, z], grip).rotation.z = side * 0.18;
+      } else {
+        well(y, 0.062, 0.024, black, 0.003);
+        const foot = (dz) => [side * (sideX(z + dz, y) - 0.002), y, z + dz],
+          out = (dz) => [side * (sideX(z + dz, y) + 0.03), y + 0.002, z + dz],
+          tall = [0, 0.013, 0],
+          bar = [foot(-0.1), out(-0.078), out(0.07), foot(0.088)];
+        const up = bar.map((p) => p.map((v, k) => v + tall[k])),
+          low = bar.map((p) => p.map((v, k) => v - tall[k]));
+        const back = [foot(-0.086), out(-0.07), out(0.06), foot(0.074)].map((p, k) => [
+          k === 1 || k === 2 ? p[0] - side * 0.014 : p[0],
+          p[1],
+          p[2],
+        ]);
+        quadMesh(
+          details,
+          [0, 1, 2].map((k) => [low[k], low[k + 1], up[k + 1], up[k]]),
+          grip,
+          [side, 0, 0],
+        );
+        for (const [edge, dir] of [
+          [up, 1],
+          [low, -1],
+        ])
+          quadMesh(
+            details,
+            [0, 1, 2].map((k) => [
+              edge[k],
+              edge[k + 1],
+              back[k + 1].map((v, n) => v + tall[n] * dir * 0.8),
+              back[k].map((v, n) => v + tall[n] * dir * 0.8),
+            ]),
+            grip,
+            [0, dir, 0],
+          );
+      }
     }
     // Door mirror on a short arm from the door's front upper corner, glass to the rear and a
     // repeater on its leading face. mirrorShape picks the head (road/coachwork.mjs): 'pod' a
@@ -2999,7 +3293,7 @@ export function roadVehicleModel(s) {
           black,
         );
     }
-    if (f.slidingDoors) {
+    if (f.slidingDoors && !omit.has('rail')) {
       const a = f.cargoVan ? rb : rearShut - 0.05,
         b = f.cargoVan ? bz - 0.2 : rb + 0.1;
       details.rod(
@@ -3315,6 +3609,14 @@ export function roadVehicleModel(s) {
       details,
       [
         [0, clearance + 0.15, -L / 2 - 0.025],
+        // It turns where the drawn tail does, so it stays on the doors above a bumper shelf.
+        ...(lines.tailRows ?? [])
+          .filter((y) => y > clearance + 0.17 && y < belt - 0.02)
+          .sort((a, b) => a - b)
+          .map((y) => {
+            const t = (y - clearance - 0.15) / (belt - clearance - 0.15);
+            return [0, y, (-L / 2 - 0.025) * (1 - t) + (rb - 0.01) * t];
+          }),
         [0, belt, rb - 0.01],
         [0, rearY, rr - 0.01],
       ],
@@ -3334,9 +3636,12 @@ export function roadVehicleModel(s) {
       (v) => v === undefined,
     )
   ) {
-    const z = axleRear - 0.3,
-      y = beltAt(z) - 0.22;
-    details.box([0.012, 0.13, 0.16], [sideX(z, y) + 0.002, y, z], paint);
+    // A car with its own module draws the flap as a shut line on the skin, further down.
+    if (!car) {
+      const z = axleRear - 0.3,
+        y = beltAt(z) - 0.22;
+      details.box([0.012, 0.13, 0.16], [sideX(z, y) + 0.002, y, z], paint);
+    }
   } else if (f.fuelDoor !== 'none') {
     const z = f.fuelDoorZ !== undefined ? L * f.fuelDoorZ : axleRear - 0.3,
       y = beltAt(z) - (f.fuelDoorDrop ?? 0.22),
@@ -3359,8 +3664,10 @@ export function roadVehicleModel(s) {
         seam.rotation.z = cap.rotation.z;
       }
     } else {
-      const flap = details.add(new T.BoxGeometry(0.012, 0.13, 0.16), fuelMaterial, at);
-      flap.rotation.z = -fuelSide * lean;
+      if (!car || fuelMaterial !== paint) {
+        const flap = details.add(new T.BoxGeometry(0.012, 0.13, 0.16), fuelMaterial, at);
+        flap.rotation.z = -fuelSide * lean;
+      }
     }
   }
   // Windscreen wipers are attached to the sloping pane.
@@ -3710,7 +4017,7 @@ export function roadVehicleModel(s) {
   // The low valance strip across each end: one band 2 cm proud of the tucked lower skin from
   // the centre line to 0.825 of the end's half-width, closed along its top, foot and outer ends,
   // so no seams show across a body-colour or chrome bumper.
-  for (const end of [-1, 1]) {
+  for (const end of omit.has('valance') ? [] : [-1, 1]) {
     const d = end > 0 ? front : rear,
       material = lowStripMaterial(end > 0 ? 0 : 1),
       y0 = clearance + 0.06,
@@ -4573,7 +4880,7 @@ export function roadVehicleModel(s) {
             black,
           );
     }
-  } else if ((s.intake ?? 'none') === 'none')
+  } else if ((s.intake ?? 'none') === 'none' && !omit.has('grille') && !omit.has('intake'))
     front.box([W * 0.58, 0.07, 0.018], [0, clearance + 0.18, zf], black);
   // A fascia polyline ([x, y] points) for front.path, split about every `step` m and set `lift`
   // m proud of the skin at each point's own height, so a trim line follows the rounded nose.
@@ -5680,6 +5987,7 @@ export function roadVehicleModel(s) {
     // far along the quarter panel; tailCount repeats round lamps inboard; tailBar (m) is the
     // height of a full-width bar. Each lens sits in a dark bezel tailBezel (m) wide, so it
     // reads on red, black and white paint alike.
+    if (omit.has('tail')) continue;
     const tail = s.tail,
       tall = ['vertical', 'c', 'square', 'high-l', 'band-l'].includes(tail),
       ty = f.tailY !== undefined ? H * f.tailY : Math.min(belt * 0.83 + beltRise, deckEnd - 0.12),
@@ -6412,25 +6720,38 @@ export function roadVehicleModel(s) {
       }
       return points;
     };
+    // A pipe stays round and level where the valance around it is drawn under.
+    const rigid = (mesh, at) => {
+      if (mesh) mesh.userData.leanAt = at;
+    };
     const outletLift =
       (f.diffuser ? 0.036 : 0.024) + (bumperFinish[1] === 'chrome' && bumperTrim[1] > 0 ? 0.03 : 0);
     for (const tip of tips ?? [])
       if (exhaustShape === 'round')
-        details.ring(r, r * 0.24, [tip, y, -L / 2 + endOffset(tip, -1, y) - 0.03], chrome);
+        rigid(details.ring(r, r * 0.24, [tip, y, -L / 2 + endOffset(tip, -1, y) - 0.03], chrome), [
+          tip,
+          y,
+        ]);
       else if (exhaustShape === 'pipe') {
         // A plain tailpipe (a tenth of a ring's triangles): an open ten-sided tube standing 3 cm
         // proud of the panel with a dark mouth inside it.
         const zs0 = -L / 2 + endOffset(tip, -1, y);
-        details.add(new T.CylinderGeometry(r, r, 0.06, 10, 1, true).rotateX(Math.PI / 2), chrome, [
-          tip,
-          y,
-          zs0,
-        ]);
-        details.add(new T.CircleGeometry(r * 0.9, 10).rotateY(Math.PI), black, [
-          tip,
-          y,
-          zs0 - 0.018,
-        ]);
+        rigid(
+          details.add(
+            new T.CylinderGeometry(r, r, 0.06, 10, 1, true).rotateX(Math.PI / 2),
+            chrome,
+            [tip, y, zs0],
+          ),
+          [tip, y],
+        );
+        rigid(
+          details.add(new T.CircleGeometry(r * 0.9, 10).rotateY(Math.PI), black, [
+            tip,
+            y,
+            zs0 - 0.018,
+          ]),
+          [tip, y],
+        );
       } else {
         const foot = exhaustShape === 'trapezoid' ? 0.78 : 1,
           rc = Math.min(eh * 0.3, 0.02);
@@ -6858,19 +7179,21 @@ export function roadVehicleModel(s) {
             );
           }
     };
-    // Hood and nose: the hood skin's own crown, carried on to the nose.
-    lay(
-      (x, z) => [
-        x,
-        beltAt(z) +
-          (1 - (x / (widthAt(z) * 0.96)) ** 2) * ((f.hoodSculpt ?? 0.045) - fenderRise(z)) +
-          0.004,
-        z,
-      ],
-      cowl,
-      L / 2 - noseRound * 0.4,
-      16,
-    );
+    // Hood and nose: the hood skin's own crown, carried on to the nose. A car that draws its
+    // hood (lines.hood) lays its own, in its module.
+    if (!lines.hood)
+      lay(
+        (x, z) => [
+          x,
+          beltAt(z) +
+            (1 - (x / (widthAt(z) * 0.96)) ** 2) * ((f.hoodSculpt ?? 0.045) - fenderRise(z)) +
+            0.004,
+          z,
+        ],
+        cowl,
+        L / 2 - noseRound * 0.4,
+        16,
+      );
     if (!f.openTop) {
       lay(
         (x, z) => [x, roofEdge(z) + roofCrown * (1 - (x / roofWAt(z)) ** 2) + 0.004, z],
@@ -6974,15 +7297,19 @@ export function roadVehicleModel(s) {
   // model lettering in its geometry; the make, model and year identify it in recipe.json, the
   // entity doc and the README instead (see content/entities/NOTICE.md). The same plain chrome
   // ring and disc front and rear keep the badge positions without reproducing any mark.
-  {
+  if (!omit.has('badges')) {
+    // Under a drawn nose or tail the end is a plain skin where the badge sits, so it lies on it.
+    const badgeFront =
+        lines.nose && (s.grille === 'closed' || f.badgeY !== undefined) ? 0.012 : 0.04,
+      badgeBack = lines.tail ? 0.012 : 0.043;
     // badgeY (/H) moves the front badge (onto the nose above the grille, say); a split grille
     // carries it on the bar between its ports.
     const y =
       f.badgeY !== undefined
         ? H * f.badgeY
         : (grilleSplitBadgeY ?? (s.grille === 'closed' ? H * f.nose + 0.016 : gy));
-    front.ring(0.042, 0.006, [0, y, zf + 0.04], chrome);
-    front.add(new T.CircleGeometry(0.024, 20), chrome, [0, y, zf + 0.042]);
+    front.ring(0.042, 0.006, [0, y, zf + badgeFront], chrome);
+    front.add(new T.CircleGeometry(0.024, 20), chrome, [0, y, zf + badgeFront + 0.002]);
     // A rear plate set up on the lid or tailgate (rearPlateY) moves the rear badge (and the
     // house wordmark) to just above its recess.
     const plateRear = f.rearPlateY,
@@ -6995,7 +7322,7 @@ export function roadVehicleModel(s) {
     rear.ring(
       0.03,
       0.005,
-      [0, badgeLifted ? clearance + plateRear + plateHalf + 0.045 : badgeRear, -L / 2 - 0.043],
+      [0, badgeLifted ? clearance + plateRear + plateHalf + 0.045 : badgeRear, -L / 2 - badgeBack],
       chrome,
     );
     // The house brand is the one wordmark geometry may carry (medium-fi "Bendy house brand").
@@ -7599,30 +7926,33 @@ export function roadVehicleModel(s) {
   if (f.spare) {
     // Carried on the tailgate by a short bracket, not hovering behind it.
     const d = detailKit(root, 'rear-spare');
-    const z = -L / 2 - R * 0.21 - 0.045;
-    // spareCover: 'body', 'silver' or 'black' a full cover with a dark centre; 'ring' a black
+    const z = -L / 2 - R * 0.21 - 0.045,
+      x = f.spareX ?? 0,
+      y = f.spareY !== undefined ? H * f.spareY : belt * 0.85;
+    // spareY (/H) and spareX (m, + toward the left) place its hub. spareCover: 'body', 'silver' or 'black' a full cover with a dark centre; 'ring' a black
     // cover over the tire only, leaving the alloy face with its openings.
     const cover = f.spareCover;
     if (['body', 'silver', 'black'].includes(cover)) {
       d.add(
         new T.CylinderGeometry(R * 1.01, R * 1.01, R * 0.44, 24).rotateX(Math.PI / 2),
         { body: paint, silver: chrome, black }[cover],
-        [0, belt * 0.85, z],
+        [x, y, z],
       );
       d.add(
         new T.CircleGeometry(R * 0.36, 16).rotateY(Math.PI),
         cover === 'black' ? chrome : black,
-        [0, belt * 0.85, z - R * 0.22 - 0.015],
+        [x, y, z - R * 0.22 - 0.015],
       );
     } else
       d.add(
         new T.TorusGeometry(R * 0.79, R * (cover === 'ring' ? 0.23 : 0.21), 8, 24),
         cover === 'ring' ? black : rubber,
-        [0, belt * 0.85, z],
+        [x, y, z],
       );
-    d.add(new T.CylinderGeometry(R * 0.53, R * 0.53, 0.13, 16).rotateX(Math.PI / 2), chrome, [
-      0,
-      belt * 0.85,
+    // The alloy fills the tire's opening.
+    d.add(new T.CylinderGeometry(R * 0.6, R * 0.6, 0.13, 20).rotateX(Math.PI / 2), chrome, [
+      x,
+      y,
       z,
     ]);
     if (cover === 'ring')
@@ -7634,10 +7964,14 @@ export function roadVehicleModel(s) {
             .rotateY(Math.PI)
             .rotateZ(-a),
           black,
-          [Math.sin(a) * R * 0.33, belt * 0.85 + Math.cos(a) * R * 0.33, z - 0.068],
+          [x + Math.sin(a) * R * 0.33, y + Math.cos(a) * R * 0.33, z - 0.068],
         );
       }
-    d.box([0.16, 0.16, -z - L / 2 + 0.02], [0, belt * 0.85, (z - L / 2) / 2], black);
+    d.box([0.16, 0.16, -z - L / 2 + 0.02], [x, y, (z - L / 2) / 2], black);
+    // It hangs from one bracket: the whole wheel follows the panel's setback at its hub.
+    d.root.traverse((mesh) => {
+      if (mesh.isMesh) mesh.userData.leanAt = [x, y];
+    });
     d.finish();
   }
   // The eye and controls are authored together so the driver can actually see out.
@@ -7676,83 +8010,53 @@ export function roadVehicleModel(s) {
   const seatStitch = seatProfile.seatStitch
     ? mat('upholstery-stitch', seatProfile.seatStitch, 0, 0.8)
     : undefined;
-  for (let row = 0; row < (f.rows ?? 2); row++)
-    for (const x of [-W * 0.23, W * 0.23]) {
-      const z = eye[2] - 0.14 - row * 0.77;
-      if (z < rb + 0.17) continue;
+  // The seats' family (`seats`, `rearSeats`; road/cabin.mjs): a shared bench behind, or a pair.
+  const seatStyle = seatsFor(seatProfile, s),
+    rearStyle = rearSeatsFor(seatProfile, s);
+  for (let row = 0; row < (f.rows ?? 2); row++) {
+    const z = eye[2] - 0.14 - row * 0.77;
+    if (z < rb + 0.17) continue;
+    const bench = row > 0 && (rearStyle === 'bench' || (rearStyle === 'captain' && row > 1)),
+      places = bench ? [0] : [-W * 0.23, W * 0.23];
+    for (const x of places) {
       const seatRoot = new T.Group();
-      seatRoot.name = `seat-${row}-${x > 0 ? 'left' : 'right'}`;
+      seatRoot.name = bench ? `seat-${row}` : `seat-${row}-${x > 0 ? 'left' : 'right'}`;
       root.add(seatRoot);
       const upholstery = detailKit(seatRoot, 'upholstery');
-      const rearBench = row > 0 && f.rows >= 5;
+      const reach = bench ? W * 0.23 + 0.2 : 0.215;
       const ceiling =
         Math.min(
-          ...[-0.215, 0.215].flatMap((dx) =>
+          ...[-reach, reach].flatMap((dx) =>
             [-0.29, 0.225].map((dz) => headroomAt(x + dx, z + dz)),
           ),
         ) - 0.055;
       // Rear seats in a fastback have less headroom than the front row. Fit the complete seat,
       // including its headrest and belt, beneath the actual roof/rear-glass profile.
       seatRoot.position.y = seatY;
-      seatRoot.scale.y = Math.min(1, Math.max(0.4, (ceiling - seatY) / 0.67));
-      upholstery.box([0.43, 0.1, 0.45], [x, 0, z], seat);
-      const back = upholstery.box([0.43, 0.48, 0.08], [x, 0.25, z - 0.2], seat);
-      back.rotation.x = -0.13;
-      for (const dx of [-0.17, 0.17]) {
-        // A tapered shoulder bolster follows the back rake. The lower rolls
-        // stop short of the cushion edge, leaving a clear seam around the pad.
-        const roll = upholstery.add(
-          new T.CylinderGeometry(0.032, 0.041, 0.397, rearBench ? 6 : 8),
-          seatAccent ?? seat,
-          [x + dx, 0.257, z - 0.16],
-        );
-        roll.scale.z = 1.31;
-        roll.rotation.x = -0.13;
-        upholstery.box(
-          [0.054, 0.037, 0.383],
-          [x + dx, 0.051, z + 0.005],
-          seatAccent ?? seat,
-        ).rotation.z = Math.sign(dx) * 0.19;
-      }
-      // The backrest's panels lie on its reclined face: centre 4.2 cm ahead of its middle.
-      const onBack = (size, dx, dy, m) => {
-        const panel = upholstery.box(
-          size,
-          [
-            x + dx,
-            0.25 + dy * Math.cos(0.13) + 0.0425 * Math.sin(0.13),
-            z - 0.2 + 0.0425 * Math.cos(0.13) - dy * Math.sin(0.13),
-          ],
-          m,
-        );
-        panel.rotation.x = -0.13;
+      seatRoot.scale.y = Math.min(1, Math.max(0.4, (ceiling - seatY) / 0.7));
+      const cloth = {
+        black,
+        metal: chrome,
+        buckle: release,
+        seat,
+        insert: seatInsert,
+        accent: seatAccent,
+        stitch: seatStitch,
       };
-      if (seatInsert) {
-        upholstery.box([0.25, 0.004, 0.34], [x, 0.051, z + 0.01], seatInsert);
-        onBack([0.25, 0.34, 0.004], 0, -0.01, seatInsert);
+      if (bench)
+        rearBench(upholstery, {
+          half: Math.min(cabinWidth * 0.405, W * 0.23 + 0.26),
+          y: 0,
+          z,
+          places: [-W * 0.23, 0, W * 0.23],
+          ...cloth,
+        });
+      else {
+        const style = row > 0 && rearStyle === 'captain' ? 'lounge' : seatStyle;
+        carSeat(upholstery, style, { x, y: 0, z, side: Math.sign(x), ...cloth });
+        if (rearStyle === 'captain' && row < 2)
+          seatArm(upholstery, { x: x - Math.sign(x) * 0.29, y: 0, z, material: seat });
       }
-      if (seatStitch)
-        for (const dx of [-0.128, 0.128]) {
-          upholstery.box([0.004, 0.005, 0.34], [x + dx, 0.052, z + 0.01], seatStitch);
-          onBack([0.004, 0.34, 0.006], dx, -0.01, seatStitch);
-        }
-      upholstery.box([0.25, 0.16, 0.09], [x, 0.59, z - 0.22], seat);
-      for (const dx of [-0.075, 0.075])
-        upholstery.rod([x + dx, 0.42, z - 0.22], [x + dx, 0.55, z - 0.22], 0.008, chrome);
-      // Empty seat. Stow the webbing down the outer shoulder, with a sliding
-      // tongue. The recessed buckle is on the tunnel side, beside the hip.
-      const out = Math.sign(x);
-      const shoulder = x + out * 0.201;
-      upholstery.box([0.014, 0.413, 0.046], [shoulder, 0.26, z - 0.151], black).rotation.x = -0.13;
-      upholstery.box([0.025, 0.036, 0.061], [shoulder, 0.45, z - 0.176], black);
-      if (!rearBench) upholstery.box([0.021, 0.029, 0.048], [shoulder, 0.293, z - 0.15], chrome);
-      upholstery.box([0.032, 0.074, 0.049], [x - out * 0.192, 0.081, z - 0.062], black).rotation.x =
-        0.25;
-      upholstery.box(
-        [0.023, 0.009, 0.031],
-        [x - out * 0.192, 0.117, z - 0.053],
-        release,
-      ).rotation.x = 0.25;
       upholstery.finish();
       seatRoot.updateMatrixWorld(true);
       seatRoot.traverse((mesh) => {
@@ -7762,6 +8066,7 @@ export function roadVehicleModel(s) {
       });
       root.remove(seatRoot);
     }
+  }
   addRoadDashboard(
     root,
     s,
@@ -7780,14 +8085,41 @@ export function roadVehicleModel(s) {
       pixel,
       screen,
       red,
+      upholstery: seat,
     },
     detailKit,
   );
+  // The front door cards run up and out to the trim at the glass, with no slot between them.
+  for (const side of [-1, 1]) {
+    const cardX = cabinWidth * 0.425 - 0.0175,
+      cardTop = Math.min(seatY + 0.43, belt - 0.025),
+      ends = [eye[2] - 0.37, dashZ + 0.15],
+      sills = [ends[0], ...panelCuts(zs).filter((z) => z > ends[0] && z < ends[1]), ends[1]];
+    for (let i = 1; i < sills.length; i++) {
+      const upper = (z) => {
+        const y = beltLine(z) - 0.03,
+          x = Math.min(widthAt(z) * 0.91 - 0.025, sideX(z, y) - 0.02, glassX(z) - 0.005);
+        return [side * (x - 0.002), Math.max(y, cardTop), z];
+      };
+      face(
+        cabin,
+        [
+          [side * cardX, cardTop, sills[i - 1]],
+          [side * cardX, cardTop, sills[i]],
+          upper(sills[i]),
+          upper(sills[i - 1]),
+        ],
+        black,
+        [-side, 1, 0],
+      );
+    }
+  }
   // Match the bowed windshield base and the fascia with one continuous, tapered cowl.
   // A rotated rectangular box left open strips at its edges and around the lower A-pillars.
   const nearZ = dashZ - (f.fitCabin && belt - 0.055 < eye[1] - 0.36 ? 0.075 : 0);
   const nearY = dashY + 0.064;
-  const cowlPoint = (u) => [u * sill, belt + 0.004, cowl + 0.008];
+  const cowlY = (lines.belt ? beltLine(cowl) : belt) + 0.004;
+  const cowlPoint = (u) => [u * sill, cowlY, cowl + 0.008];
   for (let i = 1; i < across.length; i++) {
     const a = across[i - 1],
       b = across[i];
@@ -7816,7 +8148,7 @@ export function roadVehicleModel(s) {
       [-side, 0, 0],
     );
   }
-  car?.dress?.({
+  const dressing = {
     T,
     s,
     f,
@@ -7864,6 +8196,7 @@ export function roadVehicleModel(s) {
     beltLine,
     deckBase,
     deckLift,
+    glassOn,
     roofPoint,
     roofEdge,
     roofWAt,
@@ -7886,8 +8219,38 @@ export function roadVehicleModel(s) {
     lampX,
     lampY,
     zf,
-  });
-  // Each wheel well has an inner wall; an open rear arch otherwise exposes the far-side sky.
+    // Arc length from the centre line to the plan corner at height y.
+    cornerAt: (end, y) => endOutline(end, y).corner,
+    // Heights where a drawn nose or tail turns, so what is laid on it can turn there too.
+    endRows: (end) => (end > 0 ? lines.noseRows : lines.tailRows) ?? [],
+  };
+  if (car) {
+    const fit = fittings(dressing);
+    // A painted square filler flap: its shut line, rounded at the corners, on the skin.
+    if ((f.fuelDoor ?? 'rect') === 'rect' && ['body', undefined].includes(f.fuelDoorFinish)) {
+      const z = f.fuelDoorZ !== undefined ? L * f.fuelDoorZ : axleRear - 0.3,
+        y = beltAt(z) - (f.fuelDoorDrop ?? 0.22),
+        corner = 0.025,
+        loop = [];
+      for (const [sz, sy, turn] of [
+        [1, 1, 0],
+        [-1, 1, 1],
+        [-1, -1, 2],
+        [1, -1, 3],
+      ])
+        for (const k of [0, 0.5, 1]) {
+          const a = ((turn + k) * Math.PI) / 2;
+          loop.push([
+            (z + sz * (0.08 - corner) + Math.cos(a) * corner) / L,
+            (y + sy * (0.065 - corner) + Math.sin(a) * corner) / H,
+          ]);
+        }
+      fit.sideLine(f.fuelDoorSide === 'right' ? -1 : 1, [...loop, loop[0]], 0.005, black, 0.002);
+    }
+    car.dress?.({ ...dressing, ...fit, ellipse });
+  }
+  // Each wheel well has an inner wall down to the sill; an open arch otherwise exposes the
+  // far-side sky over and beside the tire.
   for (const axle of [axleFront, axleRear])
     for (const side of [-1, 1]) {
       const x = side * (track / 2 - tireW / 2 - 0.015);
@@ -7896,6 +8259,18 @@ export function roadVehicleModel(s) {
         return [x, R + archRise(z - axle), z];
       });
       face(cabin, [...rim, [x, R, axle + arch], [x, R, axle - arch]], black, [-side, 0, 0]);
+      const foot = Math.min(R, clearance + 0.015);
+      face(
+        cabin,
+        [
+          [x, R, axle + arch],
+          [x, foot, axle + arch],
+          [x, foot, axle - arch],
+          [x, R, axle - arch],
+        ],
+        black,
+        [-side, 0, 0],
+      );
     }
   // Interior mirror mounted inside the top of the windscreen.
   cabin.box([0.2, 0.06, 0.025], [0, frontGlassY - 0.11, rf + 0.12], black);
@@ -7907,10 +8282,13 @@ export function roadVehicleModel(s) {
     // A black roof is drawn in the shell's black trim: line it too, or the cabin ceiling is black.
     meshes: f.blackRoof ? ['body-shell-rubber-and-trim'] : [],
     color: interiorProfile(s.id).headliner ?? '#b3b0a8',
-    zFront: cowl + 0.05,
-    zRear: rb - 0.05,
+    // A drawn hood or lid starts at the glass foot and may stand above the belt: line nothing
+    // beyond it.
+    zFront: lines.hood ? cowl : cowl + 0.05,
+    zRear: lines.deck ? rb : rb - 0.05,
     beltAt,
     halfWidth: W * 0.5,
+    panels: pillarTrim,
   });
   // Engine bay under the opening hood (road-articulation.mjs): a dark tray that follows the
   // hood's fall and stays inset from the plan outline, section and nose, built before the end
@@ -7920,7 +8298,14 @@ export function roadVehicleModel(s) {
     // A hood that dips between raised wings (hoodSculpt below the fender rise) lowers the
     // tray with its centre, or the tray's top shows through as a black patch.
     const top = (z) =>
-        beltAt(z) + Math.min(0, (f.hoodSculpt ?? 0.045) - fenderRise(z) + cowlLift(z)) - 0.035,
+        beltAt(z) +
+        Math.min(
+          0,
+          ...(lines.hoodSections
+            ? lines.hoodSections(z).map(([, lift]) => lift)
+            : [(f.hoodSculpt ?? 0.045) - fenderRise(z) + cowlLift(z)]),
+        ) -
+        0.035,
       bottom = (z) => Math.max(clearance + 0.06, top(z) - 0.12),
       half = (z) => Math.max(0.05, Math.min(W * 0.325, widthAt(z) * sectionAt(z, top(z)) - 0.05));
     const z0 = cowl + 0.08;
@@ -7999,6 +8384,14 @@ export function roadVehicleModel(s) {
         rr,
         paint,
         black,
+        // The drawn tail's setback at height y, as leanEnds eases it in toward the axle.
+        tailSet: lines.tail
+          ? (y, z = -L / 2) => {
+              const start = axleRear - arch - 0.02;
+              return lines.tail(y) * Math.max(0, Math.min(1, (start - z) / (start + L / 2))) ** 1.5;
+            }
+          : undefined,
+        tailRows: lines.tailRows,
       });
 }
 
@@ -8060,10 +8453,30 @@ function leanEnds(root, { L, clearance, ends, plates = [] }) {
       geometry = mesh.geometry,
       position = geometry.getAttribute('position'),
       normal = geometry.getAttribute('normal');
-    const moved = [];
+    const moved = [],
+      rigid = rigidRuns.get(mesh) ?? [];
+    // Under a drawn profile (a bumper shelf, a lid's edge) a facet's corners turn by different
+    // amounts, so note which triangles were flat before the warp rather than after it.
+    const profiled = ends.some((end) => end.profile),
+      flat = [];
+    if (normal && !geometry.index && profiled)
+      for (let i = 0; i + 2 < position.count; i += 3)
+        flat.push(
+          [1, 2].every((k) =>
+            [normal.getX, normal.getY, normal.getZ].every(
+              (get) => Math.abs(get.call(normal, i) - get.call(normal, i + k)) < 1e-4,
+            ),
+          ),
+        );
     for (let i = 0; i < position.count; i++) {
       p.fromBufferAttribute(position, i).applyMatrix4(matrix);
       const q = warp(p.x, p.y, p.z);
+      // A round pipe or a spare wheel moves as one piece, by the setback at its own centre.
+      const run = rigid.find(({ start, count }) => i >= start && i < start + count);
+      if (run) {
+        moved.push([p.x, p.y, warp(run.at[0], run.at[1], p.z)[2]]);
+        continue;
+      }
       moved.push(q);
       if (normal) {
         // Normals transform by the inverse transpose of the warp's Jacobian.
@@ -8114,7 +8527,12 @@ function leanEnds(root, { L, clearance, ends, plates = [] }) {
         na.fromBufferAttribute(normal, i);
         nb.fromBufferAttribute(normal, i + 1);
         nc.fromBufferAttribute(normal, i + 2);
-        if (na.distanceToSquared(nb) > 1e-6 || na.distanceToSquared(nc) > 1e-6) continue;
+        if (
+          profiled
+            ? !flat[i / 3]
+            : na.distanceToSquared(nb) > 1e-6 || na.distanceToSquared(nc) > 1e-6
+        )
+          continue;
         a.fromBufferAttribute(position, i);
         b.fromBufferAttribute(position, i + 1);
         c.fromBufferAttribute(position, i + 2);

@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2021 Toyota Corolla LE, Rear Left, 10-19-2020.jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_LE,_Rear_Left,_10-19-2020.jpg) — SsmIntrigue, CC BY-SA 4.0 (rear three-quarter, side)
 - [File:2021 Toyota Corolla SE rear view (United States).jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_SE_rear_view_(United_States).jpg) — Gold Pony, CC BY-SA 4.0 (rear)
 - [File:2020 Toyota Corolla Altis 1.6 interior view in Brunei.jpg](https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_1.6_interior_view_in_Brunei.jpg) — AIMHO'S REBELLION 8490s, CC BY-SA 4.0 (dashboard (E210 Altis))
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/toyota-corolla-2025.mjs`: a short sloping hood between raised wings, wedge lamps joined by a thin slot, a wide grille down to the lip, and side windows that kick up to a point behind the rear door. Proportions along the side are read from three-quarter photos, so they are estimates. The grille's pattern is plain level bars and the badge a blank ring.

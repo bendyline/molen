@@ -4,10 +4,7 @@ import type { VehicleData } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import {
   MOLEN_CYCLE_ENTITY_IDS,
-  MOLEN_REGIONAL_VEHICLE_ENTITY_IDS,
   MOLEN_RV_ENTITY_IDS,
-  MOLEN_US_VEHICLE_ENTITY_IDS,
-  MOLEN_VARIETY_VEHICLE_ENTITY_IDS,
   MOLEN_VEHICLE_ENTITY_IDS,
   MOLEN_WATERCRAFT_ENTITY_IDS,
 } from '../src/index';
@@ -34,43 +31,17 @@ describe('fleet model contracts', () => {
     const folder = `${root}/assets/${id.replaceAll('.', '/')}`;
     const sidecar = JSON.parse(await readFile(`${folder}/asset.json`, 'utf8'));
     // These are player-view masters. Ambient rendering selects separate instanced proxies.
-    // Bendy generics share the cabin and running gear. Articulated doors/hatches and lamp
-    // lenses have a bounded 4k-triangle allowance above the former static-shell budgets.
-    const closeViewReference =
-      (MOLEN_US_VEHICLE_ENTITY_IDS as readonly string[]).includes(id) ||
-      (MOLEN_REGIONAL_VEHICLE_ENTITY_IDS as readonly string[]).includes(id) ||
-      [
-        'molen.entities.vehicle.box_truck',
-        'molen.entities.vehicle.compact',
-        'molen.entities.vehicle.electric_hatchback',
-        'molen.entities.vehicle.offroad',
-        'molen.entities.vehicle.pickup',
-        'molen.entities.vehicle.sedan',
-        'molen.entities.vehicle.sports_coupe',
-        'molen.entities.vehicle.station_wagon',
-        'molen.entities.vehicle.suv',
-        'molen.entities.vehicle.taxi',
-        'molen.entities.vehicle.van',
-      ].includes(id);
-    const varietyReference =
-      (MOLEN_VARIETY_VEHICLE_ENTITY_IDS as readonly string[]).includes(id) ||
-      [
-        'molen.entities.vehicle.mini_cooper_countryman_2012',
-        'molen.entities.vehicle.acura_mdx_2019',
-        'molen.entities.vehicle.mercedes_amg_slc_43_2020',
-        'molen.entities.vehicle.dodge_charger_2020',
-        'molen.entities.vehicle.dodge_ram_1500_1999',
-        'molen.entities.vehicle.dodge_ram_2500_2007',
-      ].includes(id);
-    expect(sidecar.stats.triangles).toBeLessThanOrEqual(
-      (MOLEN_RV_ENTITY_IDS as readonly string[]).includes(id)
-        ? 45000
-        : varietyReference
+    // One cap for every full-size car and truck, the authoring guide's (scripts/road/README.md);
+    // motorhomes carry a furnished coach. The bus and tram are 12 m and 27 m long with 65 and 40
+    // draws. Small vehicles, cycles and boats share the rest.
+    const cap = (MOLEN_RV_ENTITY_IDS as readonly string[]).includes(id)
+      ? 45000
+      : id.includes('.transit.')
+        ? 20000
+        : id.includes('.vehicle.') && !/\.(auto_rickshaw|snowmobile)$/.test(id)
           ? 30000
-          : closeViewReference
-            ? 26000
-            : 15000,
-    );
+          : 15000;
+    expect(sidecar.stats.triangles).toBeLessThanOrEqual(cap);
     const bytes = await readFile(`${folder}/model.glb`);
     const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString());
     expect(gltf.images ?? []).toHaveLength(0);

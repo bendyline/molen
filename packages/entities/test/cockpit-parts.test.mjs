@@ -32,6 +32,7 @@ import {
   carVent,
   steeringWheelGeometry,
   VENT_STYLES,
+  WHEEL_FORMS,
   WHEEL_STYLES,
 } from '../scripts/cabin-parts.mjs';
 
@@ -292,5 +293,22 @@ describe('car cabin parts', () => {
     const size = box.getSize(new Vector3());
     expect(size.x).toBeGreaterThan(0.3);
     expect(size.x).toBeLessThan(0.4);
+  });
+  it.each(
+    Object.entries(WHEEL_FORMS).flatMap(([key, values]) => values.map((v) => [key, v])),
+  )('a car wheel with %s %s fits its radius and faces the driver', (key, value) => {
+    const { box } = build((d) =>
+      steeringWheelGeometry(d, P, { style: { [key]: value }, radius: 0.16 }),
+    );
+    const size = box.getSize(new Vector3());
+    expect(size.x).toBeGreaterThan(0.3);
+    expect(size.x).toBeLessThan(0.4);
+    expect(size.y).toBeLessThan(0.36);
+    expect(box.min.z).toBeGreaterThan(-0.04);
+  });
+  it('rejects an unknown wheel form', () => {
+    expect(() =>
+      build((d) => steeringWheelGeometry(d, P, { style: { hub: 'star' }, radius: 0.16 })),
+    ).toThrow(/Unknown wheel hub/);
   });
 });

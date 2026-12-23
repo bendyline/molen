@@ -6,6 +6,78 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The ground, water and rail review of 2026-12-22
+
+All 167 vehicles that do not fly were reviewed against openly licensed photographs, outside and
+in: 129 road vehicles, 13 cycles and boards, 9 boats, 14 rail vehicles, the bus and the tram.
+The owner's complaint was that the cars still looked alike. They shared one body section, one roof
+arc, one window shape and one dashboard, and the recipes could only scale them.
+
+**Each road vehicle now draws its own body.** 127 of the 129 have a module of their own in
+`packages/entities/scripts/road/cars/`; the auto rickshaw and the snowmobile keep generators of
+their own. A module gives the curves that make the car recognisable (hood, belt, roof, plan,
+section, nose, tail and window outline), leaves out standard parts, and draws its own lamps,
+grille, intakes and creases on the finished skin. The shared builder still makes everything that
+must work the same way everywhere: glass, arches, opening panels, wheels, collision, plates and
+liveries. [The module guide](../../packages/entities/scripts/road/README.md) lists the curves and
+fittings. `coachwork.test.mjs` fails a road vehicle without a module and two vehicles with the same
+lines.
+
+**Cabins are chosen from families** (`CABIN_FORMS` in `road/cabin.mjs`, `WHEEL_FORMS` in
+`cabin-parts.mjs`): nine dashboard bodies, five instrument hoods, nine front seats, seven door
+cards, seven consoles, and steering wheels put together from rim, hub, spokes and trim. A module
+picks from them and sets its own colours, screen and vents. The same test keeps any one family from
+taking over.
+
+**The other families**
+
+| Family | What changed |
+| --- | --- |
+| Motorhomes, box truck | Cutaway cabs in three faces (`road/cutaway-cab.mjs`), own graphics and coach fronts |
+| Cycles, boards, skis | Auto rickshaw, snowmobile and electric moped redrawn; switch cables follow the handlebar |
+| Boats | All nine reworked, hulls, houses and helms |
+| Bus, tram | New fronts, seats and cabs; the bus's axles moved to their real 5.9 m spacing |
+| Rail | Cabs and noses of the four driving types, body framing of the freight cars, coach window and door rows, outline lettering ([RAIL.md](RAIL.md)) |
+
+**Faults found on the way**
+
+| Fault | Vehicles | Now |
+| --- | --- | --- |
+| Rear doors opened from the wrong edge | BMW i3, Honda Element, 1999 Ram | `coachDoors` hinges them at the rear |
+| Tailgate opened without the spare wheel on it, and took part of the bumper | Off-roaders, stepped tailgates | Cut from the bumper shelf up, spare included |
+| Cargo vans had a lifting tailgate | Transit, Sprinter | A pair of side-hinged doors |
+| Lamps in the wing tops rose with the hood and never lit | Corvette, 911, Ford GT, Solstice | `wingLamp`, and `form.hoodHalf` for a narrower hood |
+| Body-colour dash and door panels kept the default paint in every livery and traffic colour | 29 cars, the SSR, taxi and Fiat 500 among them | The panels carry the paint's material name |
+| A second pair of stripes hidden under the hood | Ford GT | The shared stripe stops where a module draws the hood |
+| A livery graphic that drew a motorhome maker's "W" mark | Bendy Class A compact | Overlay graphics are gone from all six motorhomes; their liveries recolor the coach's own stripes |
+| Wheel-arch edges torn or flickering | Cars without flares | The dark well starts behind the painted rim |
+| Daylight through the floor and beside the door glass | Most cars | Floor runs to the bumper inside the body; glass runs on under its frame |
+| Seats and eye points outside, or facing, the wrong thing | Container ship, passenger ferry, bus, tram, Polo | Moved, checked from the seat |
+
+**Sources.** 41 READMEs gained photographs from Wikimedia Commons, each with author and licence:
+public domain, CC0, CC BY or CC BY-SA. Three carry Commons' plain "Attribution" licence (one of the
+370Z, two of the Saab). Links to press photographs were removed from the MDX, Traverse, Explorer and
+Grand Cherokee: they are not openly licensed, and the new bodies were drawn without them, though
+some recipe measurements date from that earlier pass. No badge, wordmark, model lettering or maker's
+lamp signature is drawn ([NOTICE.md](NOTICE.md)).
+
+**Cost.** Imported triangles went from 3.06 to 3.13 million for the 129 road vehicles, with draws
+about level (13,021 to 13,116), and from 107 to 127 MB on disk. One cap now holds for every
+full-size car, 30,000 triangles; the US and regional cars had 26,000. The bus and tram grew from
+about 12,000 to 18,000 triangles while their draws fell from 141 to 105 together.
+
+**Known gaps**
+
+- No open side view was found for the Octavia Combi, Outback, Corolla, Colorado, Maverick, D-MAX,
+  Hilux and Tacoma; their profiles come from three-quarter photographs. The Ford GT and 370Z
+  profiles are estimates too, and the Saab's comes from the related 9-3X.
+- The i3's front photographs show the 2018 facelift.
+- Many pickup cabin colours, and the Accord's and Altima's seats, are plain estimates.
+- The IONIQ 5 has no console, and the Prius's rear door handles are not drawn.
+- The skateboards were judged good and left alone. The tank car was compared with an ordinary tank
+  car, not a DOT-117 in full side view.
+- The BiLevel's truck spacing (18.3 m) is unchecked.
+
 ## The cockpit rebuild of 2026-12-22
 
 A review of all 55 aircraft against licensed photographs found the cockpits to be the weakest part
@@ -1447,7 +1519,8 @@ front axle; a long-hooded profile with the base at 0.25 L or more reads as a 198
   sidecar's triangle count can hide a drawn-triangle saving or cost.
 - **Identity features are data.** Species and vehicle variants differ by named details
   (`palmate`, `straight-horns`, `mane`; `roofSign`, `spare`, `cargoVan`), not by a model-name
-  switch inside a generator.
+  switch inside a generator. What makes one car itself goes in its own module
+  (`scripts/road/cars/<slug>.mjs`), never in the shared builder.
 - **Stripes and liveries belong in the surface.** Build stripes into the mesh's own bands or
   vertex colors; never stack proud rings around a faceted body.
 - **No pure white or black on a large surface.** Use off-whites and let liveries color.
@@ -1511,17 +1584,8 @@ Worth adding next:
   such a body would be rejected for. Model sheets bake the bind pose under their own lighting,
   which makes the dog's and cat's necks look flatter than they do posed in a scene; judge necks
   in a scene render.
-- Cars do not yet reach 96 on look. The likeness pass of 2026-12-07 built plate recesses, shaped
-  grille outlines, fender-set lamps, pontoon fenders and roadster fairings. Still missing:
-  - a hood-to-grille edge and per-corner fascia lean, so noses stop reading as upright slabs
-    under a soft hood, including a shark-nose rake in `leanEnds`;
-  - a shoulder crease across tailgates, and rear haunches or hips in the body section;
-  - the cabin interior showing through the tinted glass;
-  - stepped roofs (Element, Defender);
-  - a roof-edge radius on boxy bodies;
-  - different body shells for crossovers whose faces now differ.
-
-  Then have fresh, independent graders grade the cars.
+- Cars: the per-car bodies of 2026-12-22 have not been graded by anyone independent. Have fresh
+  graders grade them. The gaps known so far are listed under that review.
 - Aircraft that still fail an independent grade: A400M nose (pointed drooping ogive, larger
   windscreen), H145 nose cap, C-17A windscreen, CH-47F aft pylon and nose length, MV-22B
   nacelles, R44 fin sweep; re-grade the AV-8B and Bell 412EP (fixed after grading) and grade the
@@ -1540,8 +1604,8 @@ Worth adding next:
 - Budgets: the look work kept plain road-vehicle builds within about +1.5k triangles each
   (most 20–27k source triangles), cycles at most 14k, boats at most 14.5k, aircraft at most
   about 90k. The articulation layer (`road-articulation.mjs`, `aircraft-articulation.mjs`)
-  adds 6–9k triangles to every road vehicle, which takes many past the 22k runtime caps in the
-  fleet tests; measure look changes with `articulate: false`.
+  adds 6–9k triangles to every road vehicle; a finished car may have 30,000 (45,000 for a
+  motorhome). Measure look changes with `articulate: false`.
 - The tracked Bendy `source.glb` masters (compact, sedan, SUV, pickup, van) are no longer read
   by any generator and can be deleted.
 - The smock windmill's skyline level shows dark, inverted-looking facets from automatic reduction.

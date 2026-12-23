@@ -18,6 +18,9 @@ for (const path of project.types) {
   for (const [id, type] of Object.entries((await read(path)).types)) {
     const c = type.components;
     if (!c?.aircraft && !c?.vehicle && !c?.boat) continue;
+    // Rolling stock and the sleigh wear their own finish and carry no liveries (liveries.test.mjs).
+    if (id.startsWith('molen.entities.rail.') || id === 'molen.entities.aircraft.santas_sleigh')
+      continue;
     vehicles.add(id);
     const data = liverySchema.parse(catalog.models[id]);
     // Aircraft carry three to eight operator schemes; other vehicles two to four.

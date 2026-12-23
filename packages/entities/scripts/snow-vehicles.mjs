@@ -7,8 +7,107 @@
  * name or emblem is copied.
  */
 import * as T from 'three';
+import { smoothSurface } from './surface-normals.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 import { panelTools } from './vehicle-interiors.mjs';
+
+/**
+ * A thin panel from a grid of points (rows of equal length): the outer skin, the inner skin
+ * `thickness` behind it, and an edge wherever the grid ends or `skip(row, column)` leaves a cell
+ * open. `inside` is a point on the panel's inner side; without a thickness only the outer skin is
+ * drawn. Folds sharper than `crease` degrees stay hard. `k` holds fleet-geometry's cycle tools.
+ */
+export function sheet(
+  k,
+  parent,
+  rows,
+  m,
+  name,
+  { thickness = 0, inside, crease = 25, skip = () => false } = {},
+) {
+  const columns = rows[0].length;
+  const points = rows.flat().map((p) => new T.Vector3(...p));
+  const same = (a, b) => points[a].distanceToSquared(points[b]) < 1e-10;
+  const faces = [];
+  for (let j = 0; j < rows.length - 1; j++)
+    for (let i = 0; i < columns - 1; i++) {
+      if (skip(j, i)) continue;
+      const a = j * columns + i;
+      for (const face of [
+        [a, a + 1, a + columns + 1],
+        [a, a + columns + 1, a + columns],
+      ])
+        if (!same(face[0], face[1]) && !same(face[1], face[2]) && !same(face[2], face[0]))
+          faces.push(face);
+    }
+  const ab = new T.Vector3(),
+    ac = new T.Vector3();
+  const across = ([a, b, c]) =>
+    ab.subVectors(points[b], points[a]).cross(ac.subVectors(points[c], points[a])).clone();
+  if (inside) {
+    const from = new T.Vector3(...inside);
+    let out = 0;
+    for (const face of faces) out += across(face).dot(ac.subVectors(points[face[0]], from));
+    if (out < 0) for (const face of faces) face.reverse();
+  }
+  const key = (i) =>
+    points[i]
+      .toArray()
+      .map((v) => Math.round(v * 1e5))
+      .join(',');
+  const normals = new Map();
+  for (const face of faces) {
+    const n = across(face);
+    for (const i of face) normals.set(key(i), (normals.get(key(i)) ?? new T.Vector3()).add(n));
+  }
+  const back = points.map((p, i) => {
+    const n = normals.get(key(i));
+    return n ? p.clone().addScaledVector(n.clone().normalize(), -thickness) : p;
+  });
+  const positions = [];
+  const triangle = (...corners) => {
+    for (const p of corners) positions.push(p.x, p.y, p.z);
+  };
+  const edges = new Set(faces.flatMap((f) => f.map((a, i) => `${key(a)}|${key(f[(i + 1) % 3])}`)));
+  for (const face of faces) {
+    const [a, b, c] = face;
+    triangle(points[a], points[b], points[c]);
+    if (!thickness) continue;
+    triangle(back[a], back[c], back[b]);
+    for (let i = 0; i < 3; i++) {
+      const from = face[i],
+        to = face[(i + 1) % 3];
+      if (edges.has(`${key(to)}|${key(from)}`)) continue;
+      triangle(points[from], back[from], points[to]);
+      triangle(points[to], back[from], back[to]);
+    }
+  }
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+  return k.mesh(parent, smoothSurface(geometry, crease), m, name);
+}
+
+/**
+ * A closed body symmetrical about the middle with hard folds: stations [z, ...half-points [x, y]]
+ * run from the lower edge up over the creases to the middle line or the top edge. Faces that meet
+ * at less than `crease` degrees shade as one surface.
+ */
+export function foldedShell(k, parent, stations, m, name, crease = 20) {
+  const shell = k.ringLoft(
+    parent,
+    stations.map(([z, ...half]) => [
+      ...half.map(([x, y]) => [x, y, z]),
+      ...half
+        .filter(([x]) => x > 0)
+        .reverse()
+        .map(([x, y]) => [-x, y, z]),
+    ]),
+    m,
+    name,
+  );
+  shell.geometry = smoothSurface(shell.geometry, crease);
+  return shell;
+}
 
 /**
  * Plank sections [z, half-width, bottom, top, x] for a ski or a board: a sidecut between the
@@ -91,7 +190,7 @@ function topAt(sections, z) {
  */
 function skiBinding(k, parent, x, z, top) {
   const { dark, metal, paint } = k.materials;
-  k.box(parent, [0.066, 0.012, 0.6], [x, top + 0.006, z], dark, 'binding-plate');
+  k.box(parent, [0.066, 0.014, 0.6], [x, top + 0.005, z], dark, 'binding-plate');
   const y = top + 0.012;
   // Toe piece: a housing on a turntable, wings that hold the boot's toe lug.
   k.box(parent, [0.07, 0.034, 0.075], [x, y + 0.017, z + 0.215], paint, 'toe-piece');
@@ -103,12 +202,12 @@ function skiBinding(k, parent, x, z, top) {
   k.box(parent, [0.062, 0.008, 0.2], [x, y + 0.004, z - 0.23], metal, 'heel-track');
   k.box(parent, [0.066, 0.05, 0.085], [x, y + 0.033, z - 0.25], paint, 'heel-piece');
   k.box(parent, [0.05, 0.03, 0.03], [x, y + 0.03, z - 0.195], dark);
-  const lever = k.box(parent, [0.04, 0.012, 0.085], [x, y + 0.072, z - 0.3], dark, 'heel-lever');
+  const lever = k.box(parent, [0.04, 0.012, 0.085], [x, y + 0.062, z - 0.297], dark, 'heel-lever');
   lever.rotation.x = -0.5;
   // Brake: the pedal under the heel and an arm down each side to a rubber tip.
   k.box(parent, [0.05, 0.006, 0.05], [x, y + 0.006, z - 0.15], metal);
   for (const side of [-1, 1]) {
-    const from = [x + side * 0.04, y + 0.006, z - 0.14];
+    const from = [x + side * 0.03, y + 0.006, z - 0.14];
     const to = [x + side * 0.062, top - 0.03, z - 0.33];
     k.rod(parent, from, to, 0.0035, metal, 5);
     k.box(parent, [0.012, 0.016, 0.03], to, dark);
@@ -379,13 +478,14 @@ function buildSnowmobile(k) {
   k.cylinderX(body, [0, 0.3, frontZ], driver - 0.016, 0.32, metal, 12);
   // Tunnel over the track, its running boards and the snow flap behind.
   const tunnelTop = 0.45;
+  const tunnelEnd = rearZ - 0.17;
   k.shell(
     body,
     [
-      [rearZ - 0.08, 0.215, 0.37, tunnelTop - 0.01],
+      [tunnelEnd, 0.215, 0.38, tunnelTop - 0.01],
       [rearZ + 0.1, 0.225, 0.36, tunnelTop],
       [frontZ - 0.05, 0.235, 0.36, tunnelTop],
-      [frontZ + 0.1, 0.26, 0.3, tunnelTop + 0.02],
+      [frontZ + 0.1, 0.24, 0.3, tunnelTop + 0.02],
     ],
     metal,
     'tunnel',
@@ -400,134 +500,262 @@ function buildSnowmobile(k) {
     k.box(body, [0.15, 0.11, 0.014], [side * 0.31, 0.31, trackZ + 1.05], dark, 'toe-hold');
     k.rod(
       body,
-      [side * 0.385, 0.26, trackZ - 0.25],
+      [side * 0.385, 0.26, trackZ - 0.2],
       [side * 0.228, 0.36, trackZ - 0.42],
       0.01,
       metal,
     );
   }
-  k.box(body, [0.4, 0.2, 0.012], [0, 0.2, rearZ - 0.16], dark, 'snow-flap').rotation.x = 0.18;
-  // Seat: a long saddle rising to a backrest hump, a storage trunk and the tail lamp behind it.
-  k.shell(
-    body,
-    [
-      [trackZ - 0.56, 0.15, tunnelTop, 0.62],
-      [trackZ - 0.45, 0.185, tunnelTop, 0.72],
-      [trackZ - 0.2, 0.2, tunnelTop, 0.705],
-      [trackZ + 0.25, 0.195, tunnelTop, 0.7],
-      [trackZ + 0.62, 0.17, tunnelTop, 0.72],
-      [trackZ + 0.74, 0.14, tunnelTop + 0.03, 0.76],
-    ],
-    seat,
-    'seat',
-    { e: 3.2, n: 14, top: 0.22 },
-  );
-  k.box(body, [0.2, 0.06, 0.03], [0, 0.56, rearZ - 0.09], red, 'tail-lamp');
-  // Rear grab bar and rack: a hoop off the tunnel's end.
+  // The flap hangs from the tunnel's end behind the track.
+  k.box(body, [0.42, 0.26, 0.012], [0, 0.29, tunnelEnd - 0.012], dark, 'snow-flap').rotation.x =
+    0.1;
+  // Seat: the rider's narrow saddle, a step up to the passenger's broader one, a light welt along
+  // each side, and the passenger's backrest on a hoop from the rack.
+  const seatLine = [
+    [trackZ - 0.42, 0.13, tunnelTop, 0.66],
+    [trackZ - 0.38, 0.18, tunnelTop, 0.725],
+    [trackZ - 0.1, 0.195, tunnelTop, 0.73],
+    [trackZ + 0.1, 0.19, tunnelTop, 0.745],
+    [trackZ + 0.17, 0.18, tunnelTop, 0.7],
+    [trackZ + 0.5, 0.16, tunnelTop, 0.7],
+    [trackZ + 0.68, 0.13, tunnelTop, 0.735],
+    [trackZ + 0.74, 0.1, tunnelTop + 0.05, 0.75],
+  ];
+  k.shell(body, seatLine, seat, 'seat', { e: 4, n: 14, top: 0.16 });
+  for (const side of [-1, 1])
+    k.tube(
+      body,
+      seatLine.slice(1, 7).map(([z, w, y0, y1]) => [side * (w + 0.001), y0 + (y1 - y0) * 0.45, z]),
+      0.007,
+      metal,
+      5,
+      'seat-welt',
+    );
+  const backrest = k.box(body, [0.3, 0.22, 0.06], [0, 0.94, trackZ - 0.47], seat, 'backrest');
+  backrest.rotation.x = -0.14;
   k.tube(
     body,
     [
-      [0.2, tunnelTop, rearZ + 0.25],
-      [0.22, 0.56, rearZ + 0.02],
-      [0.2, 0.6, rearZ - 0.14],
-      [-0.2, 0.6, rearZ - 0.14],
-      [-0.22, 0.56, rearZ + 0.02],
-      [-0.2, tunnelTop, rearZ + 0.25],
+      [0.13, tunnelTop - 0.01, trackZ - 0.5],
+      [0.13, 0.72, trackZ - 0.47],
+      [0.12, 1.0, trackZ - 0.505],
+      [-0.12, 1.0, trackZ - 0.505],
+      [-0.13, 0.72, trackZ - 0.47],
+      [-0.13, tunnelTop - 0.01, trackZ - 0.5],
+    ],
+    0.012,
+    dark,
+    6,
+    'backrest-hoop',
+  );
+  // Rear rack: a hoop off the tunnel's end with two slats, the tail lamp slung under its bar.
+  k.tube(
+    body,
+    [
+      [0.2, tunnelTop - 0.01, rearZ + 0.1],
+      [0.21, 0.55, rearZ + 0.02],
+      [0.19, 0.57, tunnelEnd - 0.02],
+      [-0.19, 0.57, tunnelEnd - 0.02],
+      [-0.21, 0.55, rearZ + 0.02],
+      [-0.2, tunnelTop - 0.01, rearZ + 0.1],
     ],
     0.013,
     metal,
     8,
     'grab-bar',
   );
-  // Cowl: the hood over the engine, wide at the rider's knees and drawn down to the nose.
-  const nose = skiZ + 0.3;
+  for (const x of [-0.07, 0.07])
+    k.rod(body, [x, tunnelTop, rearZ + 0.12], [x, 0.568, tunnelEnd - 0.02], 0.009, metal, 6);
+  k.box(body, [0.22, 0.05, 0.03], [0, 0.545, tunnelEnd - 0.022], red, 'tail-lamp');
+  // Hood: a folded wedge over the engine. Each station [z, then half-points (x, y) from the lower
+  // edge over the side crease, the shoulder and the ridge to the middle] keeps its creases hard.
+  // Behind the bars it narrows to a waist, so the rider's knees fall beside it.
+  const hood = [
+    [1.05, [0.13, 0.405], [0.165, 0.425], [0.15, 0.52], [0.06, 0.54], [0, 0.535]],
+    [0.94, [0.2, 0.42], [0.245, 0.47], [0.2, 0.585], [0.085, 0.62], [0, 0.61]],
+    [0.72, [0.26, 0.48], [0.32, 0.545], [0.25, 0.69], [0.125, 0.745], [0, 0.73]],
+    [0.5, [0.3, 0.5], [0.355, 0.575], [0.26, 0.775], [0.15, 0.835], [0, 0.82]],
+    [0.3, [0.26, 0.5], [0.305, 0.6], [0.225, 0.8], [0.13, 0.855], [0, 0.845]],
+    [0.08, [0.18, 0.48], [0.205, 0.6], [0.17, 0.76], [0.11, 0.8], [0, 0.795]],
+    [-0.08, [0.13, 0.46], [0.15, 0.58], [0.13, 0.715], [0.08, 0.745], [0, 0.74]],
+  ];
+  foldedShell(k, body, hood, paint, 'hood', 12);
+  // The hood's surface at (x, z), for what stands on it.
+  const hoodY = (x, z) => {
+    const j = Math.max(
+      1,
+      hood.findIndex((station) => station[0] <= z),
+    );
+    const at = (station) => {
+      const line = station.slice(2).reverse();
+      const i = Math.max(
+        1,
+        line.findIndex((p) => p[0] >= Math.abs(x)),
+      );
+      const [a, b] = [line[i - 1], line[i]];
+      return a[1] + ((b[1] - a[1]) * (Math.abs(x) - a[0])) / (b[0] - a[0]);
+    };
+    const t = (hood[j - 1][0] - z) / (hood[j - 1][0] - hood[j][0]);
+    return at(hood[j - 1]) + (at(hood[j]) - at(hood[j - 1])) * t;
+  };
+  // Chassis: the dark bulkhead the front suspension bolts to, open to view ahead of the side
+  // panels, and the belly pan sweeping up to the nose.
   k.shell(
     body,
     [
-      [frontZ - 0.12, 0.22, 0.46, 0.74],
-      [frontZ + 0.08, 0.28, 0.5, 0.84],
-      [frontZ + 0.38, 0.33, 0.42, 0.82],
-      [frontZ + 0.55, 0.36, 0.27, 0.78],
-      [skiZ - 0.02, 0.35, 0.25, 0.7],
-      [nose - 0.16, 0.29, 0.25, 0.58],
-      [nose, 0.19, 0.29, 0.46],
-    ],
-    paint,
-    'hood',
-    { e: 2.7, n: 16, top: 0.3 },
-  );
-  k.shell(
-    body,
-    [
-      [frontZ + 0.02, 0.2, 0.2, 0.47],
-      [frontZ + 0.4, 0.23, 0.17, 0.44],
-      [frontZ + 0.56, 0.33, 0.15, 0.3],
-      [skiZ - 0.1, 0.33, 0.15, 0.28],
-      [nose - 0.1, 0.25, 0.18, 0.28],
-      [nose + 0.02, 0.16, 0.22, 0.3],
+      [1.04, 0.13, 0.31, 0.42],
+      [0.94, 0.17, 0.24, 0.46],
+      [0.66, 0.2, 0.18, 0.56],
+      [0.4, 0.27, 0.17, 0.62],
+      [0.2, 0.235, 0.2, 0.62],
+      [0.02, 0.19, 0.3, 0.6],
+      [-0.08, 0.14, 0.4, 0.6],
     ],
     dark,
-    'belly-pan',
-    { e: 3.5, n: 12 },
+    'bulkhead',
+    { e: 6, n: 12 },
   );
-  // Side vents and the knee pads at the back of the cowl.
+  // Side panels: a painted upper facet meeting a dark, slotted lower one along a sharp crease.
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 4; i++)
-      k.box(body, [0.012, 0.022, 0.12], [side * 0.35, 0.5 + i * 0.045, frontZ + 0.62], dark);
-    k.box(body, [0.05, 0.18, 0.16], [side * 0.235, 0.62, frontZ - 0.04], seat, 'knee-pad');
+    const rows = [
+      [
+        [0.3, 0.63, 0.6],
+        [0.325, 0.645, 0.4],
+        [0.235, 0.64, 0.2],
+      ],
+      [
+        [0.345, 0.5, 0.64],
+        [0.37, 0.505, 0.42],
+        [0.28, 0.51, 0.22],
+      ],
+      [
+        [0.32, 0.36, 0.58],
+        [0.35, 0.36, 0.43],
+        [0.3, 0.37, 0.315],
+      ],
+      [
+        [0.25, 0.23, 0.52],
+        [0.285, 0.23, 0.43],
+        [0.26, 0.24, 0.335],
+      ],
+    ].map((row) => row.map(([x, y, z]) => [side * x, y, z]));
+    const skin = { thickness: 0.014, inside: [0, 0.45, 0.4], crease: 8 };
+    sheet(k, body, rows.slice(0, 2), paint, 'side-panel', skin);
+    sheet(k, body, rows.slice(1), dark, 'side-panel-lower', skin);
+    for (let i = 0; i < 3; i++) {
+      const u = 0.25 + i * 0.25;
+      const slot = [0, 1, 2].map((a) => rows[1][0][a] + (rows[2][1][a] - rows[1][0][a]) * u);
+      k.box(body, [0.012, 0.014, 0.13], [slot[0] + side * 0.012, slot[1], 0.51], metal);
+    }
+    // Louvres let into the hood's flank above the crease.
+    for (let i = 0; i < 3; i++) {
+      const z = 0.44 - i * 0.07;
+      const slot = k.box(body, [0.012, 0.075, 0.03], [0, 0, 0], dark, 'hood-louvre');
+      const x = 0.285 - i * 0.016;
+      slot.position.set(side * x, hoodY(x, z) + 0.002, z);
+      slot.rotation.set(0.25, 0, side * 0.42);
+    }
   }
-  k.lamp(body, G.lamps[0], 0.075, 0.07, dark);
-  // The lit lamp: an emissive lens over the headlamp, shown by the `headlights` actuator.
+  // Headlamp: a wide lens across the blunt nose in a dark surround, split by the hood's keel.
+  // The lit lamp is an emissive copy just ahead, shown by the `headlights` actuator.
+  const [, lampY, lampZ] = G.lamps[0];
+  const lens = (grow, depth) =>
+    [-1, 1].map((side) =>
+      new T.ExtrudeGeometry(
+        new T.Shape(
+          [
+            [0.012 - grow, 0.036 + grow],
+            [0.118 + grow, 0.028 + grow],
+            [0.132 + grow, -0.012],
+            [0.1 + grow, -0.03 - grow],
+            [0.012 - grow, -0.03 - grow],
+          ].map(([x, y]) => new T.Vector2(side * x, y)),
+        ),
+        { depth, bevelEnabled: false },
+      ).translate(0, lampY + 0.028, lampZ + 0.012),
+    );
+  for (const half of lens(0.009, 0.012)) k.mesh(body, half, dark, 'headlamp-surround');
+  for (const half of lens(0, 0.02)) k.mesh(body, half, k.materials.light, 'headlamp');
   const lit = new T.Group();
   lit.name = 'headlights-lit';
   root.add(lit);
   const glow = material('headlight-emission', '#f2d999', 0, 0.4);
   glow.emissive.set('#fff1cf');
   glow.emissiveIntensity = 2;
-  k.mesh(
-    lit,
-    new T.SphereGeometry(0.072, 16, 6, 0, Math.PI * 2, 0, Math.PI * 0.32).rotateX(Math.PI / 2),
-    glow,
-    'headlight-glow',
-  ).position.set(
-    G.lamps[0][0],
-    G.lamps[0][1],
-    G.lamps[0][2] - 0.072 * Math.cos(Math.PI * 0.32) + 0.008,
-  );
-  // Front bumper: a hoop round the nose.
+  for (const half of lens(-0.002, 0.022)) k.mesh(lit, half, glow, 'headlight-glow');
+  // Front bumper: a hoop round the nose on two struts.
   k.tube(
     body,
     [
-      [0.3, 0.3, skiZ + 0.02],
-      [0.26, 0.31, nose - 0.04],
-      [0.14, 0.33, nose + 0.06],
-      [-0.14, 0.33, nose + 0.06],
-      [-0.26, 0.31, nose - 0.04],
-      [-0.3, 0.3, skiZ + 0.02],
+      [0.17, 0.33, 0.84],
+      [0.21, 0.345, 0.98],
+      [0.13, 0.36, 1.11],
+      [-0.13, 0.36, 1.11],
+      [-0.21, 0.345, 0.98],
+      [-0.17, 0.33, 0.84],
     ],
     0.014,
     dark,
     8,
     'front-bumper',
   );
-  // Windscreen: a raked panel on the cowl ahead of the bars, and the gauge pod beneath it.
-  const screen = k.box(body, [0.46, 0.32, 0.008], [0, 0.9, frontZ + 0.5], glass, 'windscreen');
-  screen.rotation.x = -0.62;
-  k.box(body, [0.48, 0.03, 0.05], [0, 0.775, frontZ + 0.59], dark, 'windscreen-base').rotation.x =
-    -0.62;
-  k.box(body, [0.22, 0.07, 0.1], [0, 0.87, frontZ + 0.44], dark, 'gauge-pod').rotation.x = -0.5;
-  // A trail sled's analog pair on the pod's top face, read past the bar pad: speedometer on the
+  for (const x of [-0.09, 0.09]) k.rod(body, [x, 0.36, 1.0], [x, 0.36, 1.11], 0.011, dark, 6);
+  // Windshield: a tinted sheet curved round the bars, swept back and narrowing to its top, with
+  // an opaque band and a rubber gasket where it stands on the hood.
+  glass.transparent = true;
+  glass.opacity = 0.42;
+  glass.depthWrite = false;
+  glass.side = T.DoubleSide;
+  const across = [-1, -0.62, -0.25, 0.25, 0.62, 1];
+  const screenRow = (v) =>
+    across.map((u) => {
+      const bend = 1 - Math.sqrt(1 - 0.75 * u * u);
+      const foot = [u * 0.235, 0, 0.66 - 0.3 * bend];
+      foot[1] = hoodY(foot[0], foot[2]) - 0.006;
+      const head = [u * 0.165, 1.1 - 0.13 * u * u, 0.44 - 0.2 * bend];
+      // A little belly: the sheet stands steeper at its foot than at its top.
+      const t = v + 0.1 * Math.sin(Math.PI * v);
+      return [
+        foot[0] + (head[0] - foot[0]) * v,
+        foot[1] + (head[1] - foot[1]) * t,
+        foot[2] + (head[2] - foot[2]) * v,
+      ];
+    });
+  sheet(k, body, [0, 0.2].map(screenRow), dark, 'windscreen-base', {
+    thickness: 0.006,
+    inside: [0, 0.8, 0.3],
+  });
+  sheet(k, body, [0.2, 0.6, 1].map(screenRow), glass, 'windscreen', {
+    inside: [0, 0.9, 0.3],
+    crease: 40,
+  });
+  k.tube(body, screenRow(0), 0.009, dark, 5, 'windscreen-gasket');
+  k.tube(body, screenRow(1), 0.005, dark, 5, 'windscreen-edge');
+  // Console behind it: a dark pod rising from the hood, its face tilted up to the rider.
+  const podTilt = 0.42;
+  k.shell(
+    body,
+    [
+      [0.56, 0.1, 0.78, 0.845],
+      [0.53, 0.13, 0.79, 0.925],
+      [0.41, 0.125, 0.8, 0.875],
+      [0.385, 0.1, 0.8, 0.85],
+    ],
+    dark,
+    'gauge-pod',
+    { e: 5, n: 12 },
+  );
+  // A trail sled's analog pair on the pod's face, read past the bar pad: speedometer on the
   // rider's left, tachometer on the right, each with its small LCD window.
   const gauges = new T.Group();
   gauges.name = 'gauge-faces';
-  const podTop = [0, 0.87 + 0.035 * Math.cos(0.5) + 0.004, frontZ + 0.44 - 0.035 * Math.sin(0.5)];
-  gauges.position.set(...podTop);
-  gauges.rotation.x = Math.PI / 2 - 0.5;
+  gauges.position.set(0, 0.9095, 0.47);
+  gauges.rotation.x = Math.PI / 2 - podTilt;
   body.add(gauges);
   const faces = detailKit(gauges, 'instrument-face');
   const dials = panelTools(faces);
-  dials.gauge(0.052, 0, 0, 0.04);
-  dials.gauge(-0.052, 0, 0, 0.04);
+  dials.gauge(0.053, 0, 0, 0.04);
+  dials.gauge(-0.053, 0, 0, 0.04);
   faces.finish();
   // Handlebars: a raked column, a riser block, bars with a brace and hooked ends.
   const handlebar = new T.Group();
@@ -593,6 +821,14 @@ function buildSnowmobile(k) {
       dark,
       'hand-guard',
     );
+    k.rod(
+      bars,
+      [side * (gx - 0.12), gy + 0.006, gz + 0.01],
+      [side * (gx - 0.075), gy + 0.01, gz + 0.085],
+      0.007,
+      dark,
+      5,
+    );
     k.box(bars, [0.035, 0.03, 0.04], [side * (gx - 0.12), gy + 0.004, gz + 0.004], dark);
   }
   // Skis on spindles that turn with the bars; wishbones and a coil-over shock to each.
@@ -627,10 +863,10 @@ function buildSnowmobile(k) {
     k.tube(
       ski,
       [
-        [0, 0.03, 0.34],
+        [0, 0.02, 0.34],
         [0, 0.15, 0.4],
-        [0, 0.21, 0.56],
-        [0, 0.17, 0.62],
+        [0, 0.21, 0.55],
+        [0, 0.15, 0.61],
       ],
       0.011,
       dark,
@@ -648,12 +884,12 @@ function buildSnowmobile(k) {
       k.rod(
         body,
         [side * 0.22, y + 0.04, skiZ + z],
-        [hub[0] - side * 0.03, y - 0.01, hub[2]],
+        [hub[0] - side * 0.008, y - 0.01, hub[2]],
         0.011,
         metal,
         6,
       );
-    const top = [side * 0.24, 0.62, skiZ - 0.04];
+    const top = [side * 0.21, 0.6, skiZ - 0.02];
     const foot = [side * (half - 0.08), 0.24, skiZ - 0.02];
     k.rod(body, top, foot, 0.013, metal, 6);
     const mid = [0, 1, 2].map((i) => top[i] + (foot[i] - top[i]) * 0.48);
@@ -663,15 +899,33 @@ function buildSnowmobile(k) {
   }
 }
 
-/** Marks on the snowmobile: the house name along the cowl and the tunnel, a number on the nose. */
+/**
+ * Marks on the snowmobile: the house name on the painted facet of each side panel, laid along its
+ * lean and sweep, and a model number on the tunnel.
+ */
 function snowmobileDetail(root, s) {
   const d = detailKit(root, 'sled-marks');
-  const frontZ = -s.wheelbase / 2 + 0.72;
   for (const side of [-1, 1]) {
-    d.text('BENDY', [side * 0.362, 0.66, frontZ + 0.6], 0.06, (side * Math.PI) / 2, d.ivory);
+    // Corners of the facet: along its lower edge from the front, and its upper front corner.
+    const [front, rear, above] = [
+      [0.345, 0.5, 0.64],
+      [0.37, 0.505, 0.42],
+      [0.3, 0.63, 0.6],
+    ].map(([x, y, z]) => new T.Vector3(side * x, y, z));
+    const along = (side > 0 ? rear.clone().sub(front) : front.clone().sub(rear)).normalize();
+    const normal = along.clone().cross(above.clone().sub(front)).normalize();
+    const at = front
+      .clone()
+      .lerp(rear, 0.5)
+      .addScaledVector(above.clone().sub(front), 0.13)
+      .addScaledVector(normal, 0.004);
+    const name = d.text('BENDY', at.toArray(), 0.048, 0, d.ivory);
+    name.quaternion.setFromRotationMatrix(
+      new T.Matrix4().makeBasis(along, normal.clone().cross(along), normal),
+    );
     d.text(
       'MLN 600',
-      [side * 0.236, 0.31, -s.wheelbase / 2 - 0.1],
+      [side * 0.2355, 0.31, -s.wheelbase / 2 - 0.1],
       0.04,
       (side * Math.PI) / 2,
       d.dark,
@@ -683,7 +937,7 @@ function snowmobileDetail(root, s) {
 /** Marks on the board: the house name across the nose, read from above. */
 function snowboardDetail(root, s) {
   const d = detailKit(root, 'board-marks');
-  const g = d.text('BENDY', [0, 0.0118, s.length / 2 - 0.3], 0.06, 0, d.ivory);
+  const g = d.text('BENDY', [0, 0.0096, s.length / 2 - 0.3], 0.06, 0, d.ivory);
   g.rotation.set(-Math.PI / 2, 0, 0);
   d.finish();
 }

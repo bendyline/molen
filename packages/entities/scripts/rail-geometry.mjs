@@ -11,6 +11,7 @@ import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { joinedPath } from '../../worldgen/scripts/joined-path.mjs';
+import { textShapes } from './lettering-outlines.mjs';
 
 /** Standard gauge between rail heads; wheel contact points sit 1.5 m apart. */
 export const GAUGE = 1.435;
@@ -396,83 +397,21 @@ export function roundedRect(u, v, w, h, r = 0.06, steps = 2) {
 
 // --- Lettering -----------------------------------------------------------------------------------
 
-// Compact 3 × 5 sans-serif, as the vehicle detail kit uses.
-const GLYPHS = {
-  A: '010101111101101',
-  B: '110101110101110',
-  C: '011100100100011',
-  D: '110101101101110',
-  E: '111100110100111',
-  F: '111100110100100',
-  G: '011100101101011',
-  H: '101101111101101',
-  I: '111010010010111',
-  J: '001001001101010',
-  K: '101101110101101',
-  L: '100100100100111',
-  M: '101111111101101',
-  N: '101111111111101',
-  O: '010101101101010',
-  P: '110101110100100',
-  R: '110101110101101',
-  S: '011100010001110',
-  T: '111010010010010',
-  U: '101101101101111',
-  V: '101101101101010',
-  W: '101101111111101',
-  X: '101101010101101',
-  Y: '101101010010010',
-  0: '111101101101111',
-  1: '010110010010111',
-  2: '110001010100111',
-  3: '110001010001110',
-  4: '101101111001001',
-  5: '111100110001110',
-  6: '011100111101111',
-  7: '111001010010010',
-  8: '111101111101111',
-  9: '111101111001110',
-  '-': '000000111000000',
-  '.': '000000000000010',
-  '/': '001001010100100',
-};
-
 /**
- * Flat lettering: each lit row run of a glyph is one quad. `at` is the text centre on the surface
- * (already standing off it), `right` the reading direction, `up` the glyph up; the quads face
- * right × up.
+ * Flat stencil lettering in the technical outline face. `at` is the text centre on the surface
+ * (already standing off it), `right` the reading direction, `up` the glyph up, `height` the cap
+ * height; the faces look along right × up. Returns the line's width.
  */
 export function letter(m, material, text, at, right, up, height) {
-  const px = height / 5;
-  const chars = [...text.toUpperCase()];
-  const width = (chars.length * 4 - 1) * px;
+  const { shapes, width } = textShapes(text.toUpperCase(), { height });
+  if (!shapes.length) return width;
   const R = new T.Vector3(...right).normalize(),
     U = new T.Vector3(...up).normalize();
-  const origin = new T.Vector3(...at);
-  const pt = (u, v) => origin.clone().addScaledVector(R, u).addScaledVector(U, v).toArray();
-  const tris = [];
-  chars.forEach((char, n) => {
-    const bits = GLYPHS[char];
-    if (!bits) return;
-    for (let row = 0; row < 5; row++) {
-      let col = 0;
-      while (col < 3) {
-        if (bits[row * 3 + col] !== '1') {
-          col++;
-          continue;
-        }
-        let end = col;
-        while (end + 1 < 3 && bits[row * 3 + end + 1] === '1') end++;
-        const u0 = -width / 2 + (n * 4 + col) * px,
-          u1 = -width / 2 + (n * 4 + end + 1) * px - px * 0.12;
-        const v1 = height / 2 - row * px,
-          v0 = v1 - px * 0.88;
-        tris.push([pt(u0, v0), pt(u1, v0), pt(u1, v1)], [pt(u0, v0), pt(u1, v1), pt(u0, v1)]);
-        col = end + 1;
-      }
-    }
-  });
-  if (tris.length) m.tris(material, tris);
+  const face = new T.Matrix4()
+    .makeBasis(R, U, R.clone().cross(U))
+    .setPosition(new T.Vector3(...at));
+  // Small data lines take straight-sided curves; the big marks a rounder outline.
+  m.geo(new T.ShapeGeometry(shapes, height > 0.25 ? 3 : height > 0.1 ? 2 : 1), material, face);
   return width;
 }
 
@@ -481,9 +420,9 @@ export function sideText(m, material, text, side, x, y, z, height) {
   return letter(m, material, text, [x, y, z], [0, 0, -side], [0, 1, 0], height);
 }
 
-/** Text on an end: dir +1 the front (+Z) face (reads toward -X), -1 the rear face. */
+/** Text on an end: dir +1 the front (+Z) face (reads toward +X), -1 the rear face. */
 export function endText(m, material, text, dir, x, y, z, height) {
-  return letter(m, material, text, [x, y, z], [-dir, 0, 0], [0, 1, 0], height);
+  return letter(m, material, text, [x, y, z], [dir, 0, 0], [0, 1, 0], height);
 }
 
 /** Small capacity / data stencil: a block of short bars standing in for unreadable data. */
@@ -649,6 +588,15 @@ export function freightTruck(
   return truck;
 }
 
+/** Coil spring standing on `at`: a sawtooth of turns, `height` tall. */
+function coil(m, material, radius, at, height, turns = 4) {
+  const profile = [];
+  // From the top down, so the bands face outward.
+  for (let i = turns * 2; i >= 0; i--)
+    profile.push([radius * (i % 2 ? 1 : 0.8), (height * i) / (turns * 2)]);
+  m.lathe(material, profile, 8, 'y', at);
+}
+
 /**
  * Locomotive truck: fabricated side frames outside the wheels with journal boxes and coil
  * springs, brake cylinders, traction motors between the axles and sand pipes. `axleZ` lists the
@@ -692,26 +640,14 @@ export function locoTruck(
     for (const dz of zs) {
       m.box(M.frame, [0.26, 0.3, 0.34], [s * (fx - 0.02), r, dz]);
       m.cyl(M.steel, 0.11, 0.11, 0.05, [s * (fx + 0.12), r, dz], 'x', 12);
-      for (const dzz of [-0.1, 0.1]) {
-        m.cyl(
-          M.steel,
-          0.07,
-          0.07,
-          top - 0.2 - (r + 0.15),
-          [s * (fx + 0.02), (r + 0.15 + top - 0.2) / 2, dz + dzz],
-          'y',
-          8,
-        );
-        for (let k = 0; k < 4; k++)
-          m.cyl(
-            M.dark,
-            0.075,
-            0.075,
-            0.015,
-            [s * (fx + 0.02), r + 0.18 + k * ((top - 0.2 - r - 0.2) / 3), dz + dzz],
-            'y',
-            8,
-          );
+      if (style === 'blomberg') {
+        for (const dzz of [-0.1, 0.1])
+          coil(m, M.steel, 0.075, [s * (fx + 0.02), r + 0.15, dz + dzz], top - 0.35 - r);
+      } else {
+        // GE Hi-Ad: a wide shelf under the box carries a coil spring at either side of it.
+        m.box(M.frame, [0.24, 0.07, 0.86], [s * (fx + 0.03), r - 0.2, dz]);
+        for (const dzz of [-0.32, 0.32])
+          coil(m, M.steel, 0.1, [s * (fx + 0.04), r - 0.165, dz + dzz], 0.36);
       }
     }
     // Brake cylinders on the frame face between the axles, with levers to the shoes.
@@ -747,8 +683,12 @@ export function locoTruck(
       // Blomberg: equalizer under the journal boxes, swing-hanger bolster springs mid-frame,
       // and a diagonal shock absorber.
       m.box(M.frame, [0.1, 0.1, front - rear + 0.5], [s * (fx + 0.02), r - 0.2, 0]);
-      for (const dz of [-0.15, 0.15])
-        m.cyl(M.steel, 0.09, 0.09, 0.26, [s * (fx + 0.02), r + 0.13, dz], 'y', 10);
+      for (const dz of [-0.15, 0.15]) coil(m, M.steel, 0.095, [s * (fx + 0.02), r, dz], 0.28, 3);
+      // Swing hangers: the stirrup outside the frame that carries the bolster springs' plank.
+      for (const dz of [-0.33, 0.33])
+        m.box(M.frame, [0.06, 0.62, 0.07], [s * (fx + 0.13), r + 0.12, dz]);
+      m.box(M.frame, [0.12, 0.07, 0.76], [s * (fx + 0.11), r - 0.2, 0]);
+      m.box(M.frame, [0.1, 0.1, 0.76], [s * (fx + 0.11), top - 0.1, 0]);
       m.rod(
         M.steel,
         [s * (fx + 0.11), r + 0.02, front - 0.35],

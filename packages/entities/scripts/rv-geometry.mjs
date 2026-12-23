@@ -5,11 +5,140 @@ import { articulateMotorhome } from './road-articulation.mjs';
 import { PAINT_FINISHES, roadVehicleModel } from './road-vehicle-geometry.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 
+/**
+ * Coach side graphics (recipe `graphics`), each [t, low, high] in metres along the wall, t = 0 at
+ * the rear and 1 at the front: `main` in the stripe colour, `accent` over it. `ease` rounds the
+ * runs into swooshes; without it they are straight, with crisp corners.
+ */
+export const RV_GRAPHICS = {
+  swoosh: {
+    ease: true,
+    main: [
+      [0, 1.36, 1.78],
+      [0.28, 1.11, 1.6],
+      [0.62, 1.05, 1.3],
+      [1, 1.05, 1.1],
+    ],
+    accent: [
+      [0, 1.83, 1.84],
+      [0.33, 1.61, 1.8],
+      [0.72, 1.28, 1.42],
+      [1, 1.15, 1.2],
+    ],
+  },
+  // A tall dark quarter behind the rear axle breaking forward into two thin blades.
+  shard: {
+    main: [
+      [0, 1.08, 1.8],
+      [0.17, 1.06, 1.68],
+      [0.3, 1.06, 1.22],
+      [0.78, 1.06, 1.08],
+      [1, 1.06, 1.06],
+    ],
+    accent: [
+      [0.17, 1.74, 1.74],
+      [0.34, 1.3, 1.44],
+      [0.86, 1.13, 1.16],
+      [1, 1.12, 1.12],
+    ],
+  },
+  // Level stripes that step up together over the rear axle.
+  bands: {
+    main: [
+      [0, 1.42, 1.68],
+      [0.12, 1.42, 1.68],
+      [0.19, 1.1, 1.36],
+      [1, 1.1, 1.36],
+    ],
+    accent: [
+      [0, 1.74, 1.8],
+      [0.12, 1.74, 1.8],
+      [0.19, 1.42, 1.48],
+      [1, 1.42, 1.48],
+    ],
+  },
+  // Two ribbons that cross amidships.
+  ribbon: {
+    ease: true,
+    main: [
+      [0, 1.52, 1.92],
+      [0.18, 1.34, 1.76],
+      [0.46, 1.06, 1.26],
+      [0.72, 1.08, 1.34],
+      [1, 1.16, 1.52],
+    ],
+    accent: [
+      [0, 1.16, 1.3],
+      [0.2, 1.1, 1.18],
+      [0.46, 1.32, 1.44],
+      [0.72, 1.46, 1.54],
+      [1, 1.6, 1.64],
+    ],
+  },
+  // A deep band of the second colour all along the coach, filling the whole rear quarter.
+  quarter: {
+    ease: true,
+    main: [
+      [0, 1.06, 1.92],
+      [0.14, 1.06, 1.9],
+      [0.36, 1.06, 1.46],
+      [1, 1.06, 1.32],
+    ],
+    accent: [
+      [0, 1.95, 1.99],
+      [0.14, 1.93, 1.97],
+      [0.36, 1.5, 1.55],
+      [1, 1.36, 1.41],
+    ],
+  },
+};
+/**
+ * Class A front faces (recipe `face`). `pod` [low, high] of the headlamp housing at the grille
+ * end and at the side, m; `lenses` along it and their radius; `led` a lit brow line; `grille`
+ * its inset from the coach's side, rows, bars and direction.
+ */
+const COACH_FACES = {
+  // Tall swept pods with three projectors beside a wide barred grille.
+  sweep: {
+    pod: [
+      [0.82, 1.4],
+      [1.04, 1.56],
+    ],
+    lenses: [0.42, 0.64, 0.86],
+    radius: 0.07,
+    led: true,
+    grille: { inset: 0.7, rows: [0.7, 0.95, 1.28], bars: 5, way: 'h', bar: 0.02 },
+  },
+  // Plain level housings with twin round lamps over a low slatted intake.
+  plain: {
+    pod: [
+      [0.88, 1.16],
+      [0.9, 1.16],
+    ],
+    lenses: [0.5, 0.8],
+    radius: 0.095,
+    grille: { inset: 0.82, rows: [0.68, 0.95, 1.1], bars: 3, way: 'h', bar: 0.016 },
+  },
+  // Slim high lamps either side of a tall upright grille.
+  tall: {
+    pod: [
+      [1.12, 1.34],
+      [1.2, 1.44],
+    ],
+    lenses: [0.5, 0.68, 0.86],
+    radius: 0.052,
+    led: true,
+    grille: { inset: 0.82, rows: [0.68, 0.95, 1.4], bars: 11, way: 'v', bar: 0.014 },
+  },
+};
+
 export function recreationalVehicleModel(s) {
   const { length: L, width: W, wheelRadius: R, roofHeight: roof, floor, driverEye: eye } = s;
   const A = s.rvClass === 'A',
     B = s.rvClass === 'B',
     C = s.rvClass === 'C';
+  const graphics = RV_GRAPHICS[s.graphics ?? 'swoosh'];
+  if (!graphics) throw new Error(`${s.id}: unknown graphics ${s.graphics}`);
   const cabH = s.cabHeight,
     cabW = s.cabWidth,
     front = L / 2,
@@ -305,8 +434,8 @@ export function recreationalVehicleModel(s) {
         for (let i = 0; i < n; i++)
           for (let j = 0; j < 2; j++)
             for (const [kit, mat, lift] of [
-              [fittings, dark, 0.006],
-              [windows, glass, 0.01],
+              [fittings, dark, 0.018],
+              [windows, glass, 0.022],
             ])
               poly(
                 kit,
@@ -318,7 +447,7 @@ export function recreationalVehicleModel(s) {
                 ],
                 mat,
               );
-        const frame = rect(z, y, w, h).map(([zz, yy]) => onSkin(zz, yy, 0.014));
+        const frame = rect(z, y, w, h).map(([zz, yy]) => onSkin(zz, yy, 0.018));
         line(fittings, [...frame, frame[0]], 0.023, dark);
       }
       const zs = Array.from({ length: 13 }, (_, i) => back + 0.15 + (i * (cabRear - back)) / 12);
@@ -452,73 +581,26 @@ export function recreationalVehicleModel(s) {
       }
       line(fittings, p, 0.025, dark);
     }
-    // Coach graphics: swooshes that run in from the front, swell along the coach and sweep up
-    // toward the rear cap, continuing across slide-out faces. On a Class A they also run along
-    // the flat flank of the front cap and flare into the headlamp pod; on a Class C they start
-    // at the cab bulkhead and stay under the window band.
+    // Coach graphics (RV_GRAPHICS) run the length of the wall under the window band, across
+    // slide-out faces: on a Class A along the flat flank of the front cap too, on a Class C from
+    // the cab bulkhead.
     {
       const zr = sideBack + 0.04,
         zf = A ? front - 0.49 : coachFront - 0.04;
-      // Cosine-eased curve through [t, y] knots, t = 0 at the rear end and 1 at the front.
-      const curve = (knots) => (t) => {
+      // A run's low (k 1) or high (k 2) edge at t.
+      const edge = (knots, k) => (t) => {
+        if (t <= knots[0][0]) return t < knots[0][0] - 1e-9 ? 0 : knots[0][k];
         let i = 0;
         while (i < knots.length - 2 && t > knots[i + 1][0]) i++;
-        const [ta, ya] = knots[i],
-          [tb, yb] = knots[i + 1],
-          u = Math.min(1, Math.max(0, (t - ta) / (tb - ta)));
-        return ya + ((yb - ya) * (1 - Math.cos(Math.PI * u))) / 2;
+        const [ta, tb] = [knots[i][0], knots[i + 1][0]],
+          u = Math.min(1, Math.max(0, (t - ta) / (tb - ta))),
+          [ya, yb] = [knots[i][k], knots[i + 1][k]];
+        return ya + (yb - ya) * (graphics.ease ? (1 - Math.cos(Math.PI * u)) / 2 : u);
       };
-      const mainLow = curve(
-          A
-            ? [
-                [0, 1.6],
-                [0.07, 1.16],
-                [0.3, 1.06],
-                [0.88, 1.06],
-                [1, 1.15],
-              ]
-            : [
-                [0, 1.36],
-                [0.25, 1.12],
-                [0.6, 1.05],
-                [1, 1.05],
-              ],
-        ),
-        mainHigh = curve(
-          A
-            ? [
-                [0, 1.92],
-                [0.09, 1.74],
-                [0.36, 1.48],
-                [0.72, 1.2],
-                [0.87, 1.13],
-                [1, 1.42],
-              ]
-            : [
-                [0, 1.78],
-                [0.3, 1.58],
-                [0.7, 1.24],
-                [1, 1.1],
-              ],
-        ),
-        accentHigh = curve(
-          A
-            ? [
-                [0, 1.95],
-                [0.11, 1.9],
-                [0.42, 1.64],
-                [0.8, 1.3],
-                [1, 1.2],
-              ]
-            : [
-                [0, 1.84],
-                [0.35, 1.8],
-                [0.75, 1.4],
-                [1, 1.2],
-              ],
-        );
       const zs = Array.from({ length: 37 }, (_, i) => zr + ((zf - zr) * i) / 36);
       for (const p of slides[side]) zs.push(p.z0, p.z1);
+      if (!graphics.ease)
+        for (const [t] of [...graphics.main, ...graphics.accent]) zs.push(zr + (zf - zr) * t);
       zs.sort((a, b) => a - b);
       const at = (z) => (z - zr) / (zf - zr);
       const sweep = (low, high, lift, mat) => {
@@ -543,8 +625,8 @@ export function recreationalVehicleModel(s) {
           );
         }
       };
-      sweep(mainLow, mainHigh, 0.011, stripe);
-      sweep((t) => mainHigh(t) + 0.05, accentHigh, 0.014, accent);
+      sweep(edge(graphics.main, 1), edge(graphics.main, 2), 0.011, stripe);
+      sweep(edge(graphics.accent, 1), edge(graphics.accent, 2), 0.014, accent);
     }
     // Storage hatches sit between axles or behind them, never across tires.
     for (let z = sideBack + (A ? 0.55 : 0.65); z < sideFront - 0.7; z += 1.1) {
@@ -616,7 +698,7 @@ export function recreationalVehicleModel(s) {
     poly(shell, rings[rings.length - 1], paint);
     // The side swoosh wraps round the rear corners and tapers across the cap (lo, hi: its band
     // where it leaves the side wall).
-    const [lo, hi] = A ? [1.6, 1.92] : [1.36, 1.78];
+    const [, lo, hi] = graphics.main[0];
     for (const side of [-1, 1]) {
       const r = 0.18 + (0.02 * (hi - 0.17 - 0.62)) / (roof - 1.02),
         hw = W / 2,
@@ -726,7 +808,8 @@ export function recreationalVehicleModel(s) {
   }
   // Coach and cab names stay out of the View's geometry; the house wordmark is for Bendy designs.
   if (!B) {
-    if (!s.view) fittings.text('BENDY', [0, roof - 0.4, back - 0.012], 0.14, Math.PI, dark);
+    // Beside the ladder, not behind its rungs.
+    if (!s.view) fittings.text('BENDY', [0.3, roof - 0.4, back - 0.012], 0.14, Math.PI, dark);
     // A blank plate holder; a host draws the plate (plate-mounts.mjs).
     const plateY = 0.51,
       plateZ = back - 0.12;
@@ -817,11 +900,8 @@ export function recreationalVehicleModel(s) {
         stripe,
       );
     }
-    if (s.view) {
-      // Neutral cab badge: a plain ring and disc, not the cab maker's emblem or the coach name.
-      fittings.ring(0.095, 0.012, [0, 0.83, front + 0.07], alloy);
-      fittings.add(new T.CircleGeometry(0.05, 20), alloy, [0, 0.83, front + 0.072]);
-    } else {
+    // The View's cab carries the road builder's plain ring, not a maker's emblem or a coach name.
+    if (!s.view) {
       const label = fittings.text(
         'BENDY',
         [0, tipY + 0.17, noseAt(tipY + 0.17) + 0.012],
@@ -835,15 +915,16 @@ export function recreationalVehicleModel(s) {
     const lampY = roof - 0.09;
     for (let i = -2; i <= 2; i++)
       fittings.box([0.07, 0.035, 0.03], [i * 0.24, lampY, noseAt(lampY) + 0.008], amber);
-    const bunk = Math.min(1.52, tip - 0.3 - coachFront);
-    interior.box([W - 0.3, 0.12, bunk], [0, cabH + 0.08, coachFront + 0.05 + bunk / 2], fabric);
-    // Exposed transition from narrow cab to the wider coach below its sleeper, closed over the
-    // cab's roof shoulders too.
+    // The bed lies above the cap's raked underside and inside its rounded nose.
+    const bunk = Math.min(1.52, tip - 0.5 - coachFront);
+    interior.box([W - 0.5, 0.12, bunk], [0, cabH + 0.25, coachFront + 0.05 + bunk / 2], fabric);
+    // Exposed transition from narrow cab to the wider coach below its sleeper, closed
+    // behind the cab's leaning sides and roof shoulders too.
     for (const side of [-1, 1]) {
       shell.box([(W - cabW) / 2, 1.92, 0.1], [(side * (W + cabW)) / 4, 1.39, coachFront], paint);
       shell.box(
-        [cabW / 2 - 0.72, cabH - 1.9, 0.04],
-        [(side * (cabW / 2 + 0.72)) / 2, (cabH + 1.9) / 2, coachFront - 0.02],
+        [cabW / 2 - 0.72, cabH - 1.35, 0.04],
+        [(side * (cabW / 2 + 0.72)) / 2, (cabH + 1.35) / 2, coachFront - 0.02],
         paint,
       );
     }
@@ -931,10 +1012,13 @@ export function recreationalVehicleModel(s) {
     // Swept headlamp pods wrap each plan corner of the fascia, rising toward the sides, with a
     // chrome bezel, an LED signature along the brow, three projector lenses and an amber side
     // marker; a wide chrome-barred grille fills the face between them.
+    const look = COACH_FACES[s.face ?? 'sweep'];
+    if (!look) throw new Error(`${s.id}: unknown face ${s.face}`);
+    const [podInner, podOuter] = look.pod;
     const podFrom = 0.2,
       podTo = Math.PI / 2 + 0.16 / level(1.1)[1],
-      podLow = (u) => 0.82 + 0.22 * (1 - u) * (1 - u),
-      podHigh = (u) => 1.4 + 0.16 * (1 - u);
+      podLow = (u) => podInner[0] + (podOuter[0] - podInner[0]) * (1 - u) * (1 - u),
+      podHigh = (u) => podInner[1] + (podOuter[1] - podInner[1]) * (1 - u);
     for (const side of [-1, 1]) {
       const n = 8,
         edge = (v, out) =>
@@ -962,15 +1046,16 @@ export function recreationalVehicleModel(s) {
           );
         if (i < 2)
           poly(fittings, [markLow[i], markLow[i + 1], markHigh[i + 1], markHigh[i]], amber);
-        else poly(fittings, [ledLow[i], ledLow[i + 1], ledHigh[i + 1], ledHigh[i]], white);
+        else if (look.led)
+          poly(fittings, [ledLow[i], ledLow[i + 1], ledHigh[i + 1], ledHigh[i]], white);
       }
       line(fittings, edge(1, 0.02), 0.013, alloy);
-      for (const u of [0.42, 0.64, 0.86]) {
+      for (const u of look.lenses) {
         const a = podFrom + (podTo - podFrom) * u,
-          y = podLow(u) + (podHigh(u) - podLow(u)) * 0.42,
+          y = podLow(u) + (podHigh(u) - podLow(u)) * (look.led ? 0.42 : 0.5),
           facing = Math.min(a, Math.PI / 2);
         fittings.add(
-          new T.CylinderGeometry(0.07, 0.07, 0.03, 16)
+          new T.CylinderGeometry(look.radius, look.radius, 0.03, 16)
             .rotateX(Math.PI / 2)
             .rotateY(side * (Math.PI / 2 - facing)),
           white,
@@ -984,8 +1069,8 @@ export function recreationalVehicleModel(s) {
         capZ(0.53) + 0.015,
       ]);
     }
-    const gw = W / 2 - 0.7,
-      grilleRows = [0.7, 0.95, 1.28];
+    const { inset, rows: grilleRows, bars, way, bar } = look.grille,
+      gw = W / 2 - inset;
     for (let k = 0; k < 2; k++) {
       const [ya, yb] = [grilleRows[k], grilleRows[k + 1]];
       poly(
@@ -1002,19 +1087,29 @@ export function recreationalVehicleModel(s) {
     line(
       fittings,
       [
-        [-gw, 0.7, capZ(0.7) + 0.02],
-        [gw, 0.7, capZ(0.7) + 0.02],
-        [gw, 0.95, capZ(0.95) + 0.02],
-        [gw, 1.28, capZ(1.28) + 0.02],
-        [-gw, 1.28, capZ(1.28) + 0.02],
-        [-gw, 0.95, capZ(0.95) + 0.02],
-        [-gw, 0.7, capZ(0.7) + 0.02],
+        ...grilleRows.map((y) => [-gw, y, capZ(y) + 0.02]),
+        ...[...grilleRows].reverse().map((y) => [gw, y, capZ(y) + 0.02]),
+        [-gw, grilleRows[0], capZ(grilleRows[0]) + 0.02],
       ],
       0.024,
       alloy,
     );
-    for (const y of [0.79, 0.89, 0.99, 1.09, 1.19])
-      fittings.rod([-gw + 0.03, y, capZ(y) + 0.03], [gw - 0.03, y, capZ(y) + 0.03], 0.02, alloy);
+    const [grilleLow, , grilleHigh] = grilleRows;
+    for (let i = 1; i <= bars; i++) {
+      const u = i / (bars + 1);
+      if (way === 'h') {
+        const y = grilleLow + (grilleHigh - grilleLow) * u;
+        fittings.rod([-gw + 0.03, y, capZ(y) + 0.03], [gw - 0.03, y, capZ(y) + 0.03], bar, alloy);
+      } else {
+        const x = -gw + 2 * gw * u;
+        line(
+          fittings,
+          grilleRows.map((y) => [x, y, capZ(y) + 0.028]),
+          bar,
+          alloy,
+        );
+      }
+    }
     for (const side of [-1, 1]) {
       const mount = new T.Group();
       mount.name = `wiper-mount-${side}`;
@@ -1028,20 +1123,6 @@ export function recreationalVehicleModel(s) {
       wk.rod([0, 0, 0], [0.5, 0.05, 0], 0.014, dark);
       wk.rod([0.25, 0.05, 0], [0.78, 0.05, 0], 0.017, dark);
       wk.finish();
-      /* Replaced by the parked movable arms above.
-      fittings.rod(
-        [side * 0.26, glassBase + 0.03, z0 - 0.02],
-        [side * 0.66, glassBase + 0.1, capZ(glassBase + 0.1) - 0.01],
-        0.014,
-        dark,
-      );
-      fittings.rod(
-        [side * 0.42, glassBase + 0.09, capZ(glassBase + 0.09) - 0.005],
-        [side * 0.98, glassBase + 0.19, capZ(glassBase + 0.19) - 0.03],
-        0.017,
-        dark,
-      );
-      */
       // Bus-style mirrors: arms from the cap beside the top of the screen curve forward and
       // hang tall heads ahead of the A pillars, with separate upper and convex lower lenses.
       const mx = side * (W / 2 + 0.15),

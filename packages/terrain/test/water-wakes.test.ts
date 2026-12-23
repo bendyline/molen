@@ -9,7 +9,7 @@ it('keeps a separate shader program only for water with the extra sampler', () =
   const plain = createTerrainWaterMaterial(),
     active = createTerrainWaterMaterial({ wakes: field });
   expect(active.customProgramCacheKey()).not.toBe(plain.customProgramCacheKey());
-  expect(plain.customProgramCacheKey()).toBe('terrain-water@7:[]');
+  expect(plain.customProgramCacheKey()).toBe('terrain-water@8:[]');
   field.dispose();
   plain.dispose();
   active.dispose();

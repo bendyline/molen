@@ -315,8 +315,13 @@ export function createLayeredMaterialSet(
     options.decorate?.(material, slot);
     return enableSnowCover(material);
   };
-  const glazed = (row: number): THREE.MeshPhysicalMaterial =>
-    layered(new THREE.MeshPhysicalMaterial({ vertexColors: true, ior: GLASS_IOR }), row);
+  const glazed = (row: number): THREE.MeshPhysicalMaterial => {
+    const material = new THREE.MeshPhysicalMaterial({ vertexColors: true, ior: GLASS_IOR });
+    // Panes reflect the street in view, where the renderer has that on (molen-client's
+    // screen-reflections.ts).
+    material.userData.molenScreenReflections = { clear: 0.3, within: 80 };
+    return layered(material, row);
+  };
 
   let sharedOpaque: THREE.MeshStandardMaterial | undefined;
   let sharedGlass: THREE.MeshPhysicalMaterial | undefined;

@@ -251,7 +251,159 @@ export function carVent(d, P, at, { style = 'slat', width = 0.12, height, aim = 
 // four-spoke, retro (thin rim, round metal spokes), bus (large and thin).
 
 export const WHEEL_STYLES = ['modern', 'two-spoke', 'sport', 'four-spoke', 'retro', 'bus'];
+/**
+ * A car's own wheel, chosen part by part (a profile's `wheel` as an object): the rim's outline,
+ * the airbag cover, how the spokes run and their trim. The hub keeps a plain disc, never a mark.
+ */
+export const WHEEL_FORMS = {
+  // 'flat' cut off at the foot, 'square' flattened top and foot, 'slim' a thin classic rim.
+  rim: ['round', 'flat', 'square', 'slim'],
+  hub: ['round', 'block', 'shield', 'wide', 'small'],
+  // 'three' a broad foot spoke, 'split' a divided one, 'two' none, 'four', 'wing' low side spokes.
+  spokes: ['three', 'split', 'two', 'four', 'wing'],
+  trim: ['none', 'metal', 'gloss', 'accent'],
+};
+const HUB_OUTLINES = {
+  round: Array.from({ length: 14 }, (_, i) => {
+    const a = (i * Math.PI) / 7;
+    return [Math.cos(a) * 0.05, Math.sin(a) * 0.05];
+  }),
+  small: Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    return [Math.cos(a) * 0.038, Math.sin(a) * 0.038];
+  }),
+  block: [
+    [-0.058, 0.03],
+    [-0.046, 0.042],
+    [0.046, 0.042],
+    [0.058, 0.03],
+    [0.058, -0.034],
+    [0.044, -0.048],
+    [-0.044, -0.048],
+    [-0.058, -0.034],
+  ],
+  shield: [
+    [-0.06, 0.026],
+    [-0.04, 0.04],
+    [0.04, 0.04],
+    [0.06, 0.026],
+    [0.05, -0.022],
+    [0.026, -0.058],
+    [-0.026, -0.058],
+    [-0.05, -0.022],
+  ],
+  wide: [
+    [-0.078, 0.018],
+    [-0.056, 0.036],
+    [0.056, 0.036],
+    [0.078, 0.018],
+    [0.07, -0.02],
+    [0.034, -0.044],
+    [-0.034, -0.044],
+    [-0.07, -0.02],
+  ],
+};
+function formedWheel(kit, P, form, radius, accent) {
+  const pick = (key, fallback) => {
+    const value = form[key] ?? fallback;
+    if (!WHEEL_FORMS[key].includes(value)) throw new Error(`Unknown wheel ${key} ${value}`);
+    return value;
+  };
+  const rim = pick('rim', 'round'),
+    hub = pick('hub', 'block'),
+    spokes = pick('spokes', 'three'),
+    trim = pick('trim', 'none');
+  const b = batch(),
+    dark = P.dark,
+    thick = rim === 'slim' ? 0.0105 : 0.015,
+    low = { flat: 0.84, square: 0.86 }[rim] ?? 1,
+    high = rim === 'square' ? 0.9 : 1,
+    bright = { metal: P.metal, gloss: P.black ?? dark, accent: accent ?? P.red ?? P.metal }[trim];
+  if (low === 1) b.add(P.rim ?? dark, new T.TorusGeometry(radius, thick, 8, 36));
+  else
+    b.add(
+      P.rim ?? dark,
+      tube(
+        Array.from({ length: 36 }, (_, i) => {
+          const a = (i / 36) * Math.PI * 2;
+          return [
+            Math.cos(a) * radius,
+            Math.max(-radius * low, Math.min(radius * high, Math.sin(a) * radius)),
+            0,
+          ];
+        }),
+        thick,
+        8,
+        true,
+      ),
+    );
+  // A tapering flat spoke from the hub to the rim, a bevelled plate rather than a stick.
+  const plate = (points, depth, material, z = 0) => {
+    const shape = new T.Shape(points.map(([x, y]) => new T.Vector2(x, y)));
+    b.add(
+      material,
+      place(
+        new T.ExtrudeGeometry(shape, {
+          depth,
+          bevelEnabled: true,
+          bevelThickness: 0.004,
+          bevelSize: 0.004,
+          bevelSegments: 1,
+        }),
+        [0, 0, z],
+      ),
+    );
+  };
+  const spoke = (from, to, w0, w1, material = dark, depth = 0.008, z = -0.004) => {
+    const dx = to[0] - from[0],
+      dy = to[1] - from[1],
+      l = Math.hypot(dx, dy),
+      n = [-dy / l, dx / l],
+      at = (p, w) => [p[0] + n[0] * w, p[1] + n[1] * w];
+    plate(
+      [at(from, -w0 / 2), at(to, -w1 / 2), at(to, w1 / 2), at(from, w0 / 2)],
+      depth,
+      material,
+      z,
+    );
+  };
+  // The cover stands toward the driver (-Z) with a second, smaller step.
+  const cover = HUB_OUTLINES[hub];
+  plate(cover, 0.03, dark, -0.022);
+  b.add(P.metal, disc(0.01, 0.004, [0, 0.002, -0.028], [Math.PI / 2, 0, 0], 14));
+  const reach = radius - thick * 0.4,
+    foot = -radius * low + thick * 0.4,
+    sideY = { wing: -0.05, two: -0.012, four: 0.03 }[spokes] ?? -0.004;
+  for (const s of [-1, 1]) {
+    spoke(
+      [s * 0.036, sideY * 0.4],
+      [s * Math.sqrt(reach ** 2 - sideY ** 2), sideY],
+      spokes === 'two' ? 0.06 : 0.05,
+      spokes === 'four' ? 0.022 : 0.034,
+    );
+    if (spokes === 'four')
+      spoke([s * 0.03, -0.03], [s * reach * 0.72, Math.max(foot, -reach * 0.69)], 0.036, 0.022);
+    if (spokes === 'split') spoke([s * 0.016, -0.036], [s * 0.034, foot], 0.018, 0.014);
+    // Switches in the spoke, in a gloss or metal surround.
+    const x = s * 0.092,
+      y = sideY * 0.7;
+    if (bright)
+      b.add(bright, place(roundedBox([0.052, 0.038, 0.006], 0.006, 1, 1), [x, y, -0.0085]));
+    b.add(P.black ?? dark, place(roundedBox([0.04, 0.028, 0.006], 0.004, 1, 1), [x, y, -0.011]));
+    for (const k of [-1, 0, 1])
+      b.add(P.ink, disc(0.0038, 0.003, [x + k * 0.012, y, -0.0148], [Math.PI / 2, 0, 0], 6));
+  }
+  if (spokes === 'three') spoke([0, -0.036], [0, foot], 0.044, 0.03);
+  if (spokes === 'three' && bright)
+    spoke([0, -0.062], [0, foot + 0.02], 0.014, 0.01, bright, 0.002, -0.009);
+  emit(kit, b.map);
+}
+/** `style`: one of WHEEL_STYLES, or an object of WHEEL_FORMS choices. */
 export function steeringWheelGeometry(kit, P, { style = 'modern', radius = 0.16, accent } = {}) {
+  if (typeof style === 'object') {
+    formedWheel(kit, P, style, radius, accent);
+    return;
+  }
   const b = batch();
   const rim = { sport: 0.0165, retro: 0.0095, bus: 0.0125, 'four-spoke': 0.012 }[style] ?? 0.0145;
   if (style === 'sport') {

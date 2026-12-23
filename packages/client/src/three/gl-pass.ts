@@ -45,7 +45,7 @@ export function screenProgram(
   }
 }
 
-/** Give `texture` one level of storage, clamped at its edges. Leaves it bound to the active unit. */
+/** Give `texture` storage of `levels` levels (one), clamped at its edges. Leaves it bound to the active unit. */
 export function screenTexture(
   renderer: THREE.WebGLRenderer,
   texture: WebGLTexture,
@@ -53,11 +53,16 @@ export function screenTexture(
   width: number,
   height: number,
   filter: number,
+  levels = 1,
 ): void {
   const gl = renderer.getContext() as WebGL2RenderingContext;
   renderer.state.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texStorage2D(gl.TEXTURE_2D, 1, format, width, height);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+  gl.texStorage2D(gl.TEXTURE_2D, levels, format, width, height);
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    levels > 1 ? gl.LINEAR_MIPMAP_LINEAR : filter,
+  );
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

@@ -85,6 +85,15 @@ for (const category of ['vehicles', 'cycles', 'watercraft']) {
         driverEye,
       });
     }
+    // A repainted recipe repaints the vehicle, and its share of the traffic: a palette's repeated
+    // entries are weights, so each stays where it is.
+    if (components.vehicle?.color !== undefined && recipe.color !== undefined) {
+      const before = components.vehicle.color,
+        role = components.ambientRole;
+      components.vehicle.color = recipe.color;
+      if (role?.colors)
+        role.colors = role.colors.map((color) => (color === before ? recipe.color : color));
+    }
     if (components.vehicle)
       model.traverse((node) => {
         if (!node.userData.molenActuators) return;

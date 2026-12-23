@@ -99,6 +99,19 @@ const UNDO: Partial<Record<THREE.ToneMapping, { name: string; glsl: string }>> =
 };
 
 /**
+ * GLSL for `vec3 name(vec3 shown)`, the light a pixel of the frame stands for, inside a shader of
+ * three's own that shows its color through the same curve (and so has its functions and exposure).
+ */
+export function lightOfDisplay(toneMapping: THREE.ToneMapping, name: string): string | undefined {
+  const undo = UNDO[toneMapping];
+  if (undo === undefined) return undefined;
+  return `${undo.glsl.replace('vec3 undoCurve(', 'vec3 molenUndoCurve(')}
+vec3 ${name}(vec3 shown) {
+  return molenUndoCurve(sRGBTransferEOTF(vec4(clamp(shown, 0.0, 1.0), 1.0)).rgb) / toneMappingExposure;
+}`;
+}
+
+/**
  * GLSL for `vec3 lightOf(vec3 shown)`, the light a pixel of the frame stands for, and
  * `vec3 shownFrom(vec3 light)`, the pixel that shows some light: each the other's inverse for
  * every color a display shows. They read a uniform, `toneMappingExposure`. Undefined for a curve

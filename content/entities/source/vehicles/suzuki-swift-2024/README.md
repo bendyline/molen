@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Suzuki Swift (2024) hybrid DSC 7924](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_7924.jpg) — Alexander Migl, CC BY-SA 4.0 (rear three-quarter)
 - [Suzuki SWIFT HYBRID RS 2WD (DAA-ZC53S) left](https://commons.wikimedia.org/wiki/File:Suzuki_SWIFT_HYBRID_RS_2WD_(DAA-ZC53S)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile, previous generation)
 - [Suzuki Swift HYBRID MX 5MT 2023 JAPAN Interior](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_HYBRID_MX_5MT_2023_JAPAN_Interior.jpg) — Suzuki-Ham, CC0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/suzuki-swift-2024.mjs`: a hood that sits over the wings like a lid, black pillars that float the roof, rounded haunches and a full tail. The grille's lattice is five rows of plain zigzag bars and the badge a blank ring. Paint is a pale yellow-green with a body-colour roof, an approximation. The side photo below shows the previous generation, so the side was drawn from the three-quarter views and its proportions are estimated.

@@ -19,7 +19,8 @@ function flag(params: URLSearchParams, name: string): boolean | undefined {
 
 /**
  * On WebGL, `?ao=0`, `?contact=0`, `?bloom=0` and `?grade=0` leave out ambient occlusion, contact
- * shadows, bloom and the color grade, for comparison.
+ * shadows, bloom and the color grade, for comparison. `?reflect=1` has water, wet streets and near
+ * windows reflect what the picture shows, which is off without it.
  */
 export function selectedScreenEffects(params: URLSearchParams): Required<EarthScreenEffects> {
   return {
@@ -27,6 +28,7 @@ export function selectedScreenEffects(params: URLSearchParams): Required<EarthSc
     contactShadows: flag(params, 'contact') !== false,
     bloom: flag(params, 'bloom') !== false,
     grade: flag(params, 'grade') !== false,
+    reflections: flag(params, 'reflect') === true,
   };
 }
 

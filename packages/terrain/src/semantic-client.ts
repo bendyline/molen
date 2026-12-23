@@ -233,6 +233,39 @@ function terrainWaterParameters(
 }
 
 /**
+ * The shore, the boats and the sky in the water, as the last frame shows them. Water is given a
+ * broad gloss, so that the sun glitters over much of it; what stands beside it is seen in the
+ * water itself, which between its ripples is all but smooth.
+ */
+const WATER_MIRROR_GLSL = /* glsl */ `
+  #ifdef MOLEN_SEEN
+  if (molenSeenLimits.x > 0.0) {
+    vec3 level = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+    // Ripples bend the picture by less than their slopes would: it is their mean that is seen.
+    vec3 surface = normalize(mix(level, normal, 0.35));
+    vec3 way = reflect(-geometryViewDir, surface);
+    // Never down into the water: a face that tips so far is hidden behind the wave before it.
+    float rise = dot(way, level);
+    way = normalize(way + level * (sqrt(rise * rise + 0.0004) - rise));
+    float gloss = terrainWaterRoughness(0.12, terrainWaterVariance * 0.25);
+    vec4 seen = molenSeenAlong(way, level, gloss, 0.3, true);
+    vec3 toward = inverseTransformDirection(way, viewMatrix);
+    vec3 sky = textureCubeUV(envMap, envMapRotation * toward, gloss).rgb * envMapIntensity;
+    vec3 light = mix(molenSeenSky(toward, sky), seen.rgb, seen.a);
+    // From far along the water its waves' faces turn to the eye, and it is no full mirror.
+    float share = 0.02 + 0.98 * pow(1.0 - min(1.0, saturate(dot(surface, geometryViewDir)) + 0.08), 5.0);
+    share *= 1.0 - terrainWaterShoreSurf.x;
+    reflectedLight.directDiffuse *= 1.0 - share;
+    reflectedLight.indirectDiffuse *= 1.0 - share;
+    reflectedLight.indirectSpecular = light * share;
+    #ifdef USE_CLEARCOAT
+      clearcoatSpecularIndirect = vec3(0.0);
+    #endif
+  }
+  #endif
+`;
+
+/**
  * Create opaque physical water with irregular, animated ripple normals and sky reflections.
  *
  * Opaque water is intentional: tiled/LOD water polygons can overlap while coverage refines, and
@@ -261,6 +294,9 @@ export function createTerrainWaterMaterial(
   const material = new THREE.MeshPhysicalMaterial(terrainWaterParameters(options));
   material.name = 'terrain-water';
   material.userData.terrainWaterMaterial = true;
+  // Where the renderer has them on, the frame's own reflections (molen-client's
+  // screen-reflections.ts) in place of the sky's: WATER_MIRROR_GLSL puts them to use.
+  material.userData.molenScreenReflections = { own: true };
   material.onBeforeCompile = (shader, renderer): void => {
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
@@ -355,6 +391,10 @@ export function createTerrainWaterMaterial(
          #endif`,
       )
       .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>${WATER_MIRROR_GLSL}`,
+      )
+      .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
          vec4 terrainWaterSurface = terrainWaterDetail(vTerrainWaterPosition);
@@ -375,7 +415,7 @@ export function createTerrainWaterMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-water@7:${options.wakes ? 'wakes:' : ''}${JSON.stringify(swells)}`;
+    `terrain-water@8:${options.wakes ? 'wakes:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }

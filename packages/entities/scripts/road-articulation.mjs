@@ -10,7 +10,10 @@ import {
 /** Road body panels use the same measured shut lines as the shell builder. */
 export function articulateRoadVehicle(root, s, frame) {
   const { length: L, width: W, height: H, form: f } = s;
-  const { cowl, bz, rearShut, coupeShut, clearance, belt, roofY, rb, rr, black } = frame;
+  const { cowl, bz, rearShut, coupeShut, clearance, belt, roofY, black } = frame;
+  const { tailSet = () => 0, tailRows = [] } = frame;
+  // The rear glass's foot and top as they stand on the finished, leaned body.
+  const [rb, rr] = [frame.rb, frame.rr].map((z) => z + tailSet(belt, z));
   const specs = {
     hood: { seconds: 1.8 },
     trunk: { seconds: 1.8 },
@@ -18,15 +21,20 @@ export function articulateRoadVehicle(root, s, frame) {
     wipers: { seconds: 1.4, mode: 'cycle' },
   };
   const bindings = [];
+  // Bodywork: what a door, hood or tailgate takes with it, a spare carried on the tailgate too.
   const shell = (mesh) =>
-    !/wheel|tire|brake|steering|pointer|needle/i.test(mesh.name) && !mesh.name.startsWith('wiper');
+    mesh.name.startsWith('rear-spare') ||
+    (!/wheel|tire|brake|steering|pointer|needle/i.test(mesh.name) &&
+      !mesh.name.startsWith('wiper'));
   for (const side of [-1, 1]) {
     const two = f.twoDoor || (f.asymmetricDoors && side > 0);
     const doors = [['Front', two ? coupeShut : bz, cowl - 0.035]];
     if (!two && !f.cargoVan) doors.push(['Rear', rearShut, bz - 0.02]);
     for (const [label, aft, fore] of doors) {
       const name = `door${label}${side > 0 ? 'Left' : 'Right'}`;
-      const node = pivot(root, name, [side * W * 0.45, belt, fore]);
+      // A coach door hangs on its trailing edge and opens the other way.
+      const coach = label === 'Rear' && f.coachDoors;
+      const node = pivot(root, name, [side * W * 0.45, belt, coach ? aft : fore]);
       const min = [side > 0 ? W * 0.31 : -W, clearance + 0.08, aft + 0.012];
       const max = [side > 0 ? W : -W * 0.31, roofY - 0.055, fore];
       extractPanel(root, node, boxPlanes(min, max), shell);
@@ -45,14 +53,17 @@ export function articulateRoadVehicle(root, s, frame) {
             [1, side * 0.12],
           ],
         });
-      } else bindings.push(bind(node, name, 'rotation', 'y', -side * 1.15));
+      } else bindings.push(bind(node, name, 'rotation', 'y', (coach ? 1 : -1) * side * 1.15));
     }
   }
+  // The hood opens to this far either side of the centre (/W); hoodHalf narrows it between lamps
+  // that lie in the wing tops.
+  const hoodHalf = W * (f.hoodHalf ?? 0.38);
   const hood = pivot(root, 'hood', [0, belt, cowl + 0.025]);
   extractPanel(
     root,
     hood,
-    boxPlanes([-W * 0.38, H * 0.44, cowl + 0.025], [W * 0.38, H, L / 2 - 0.09]),
+    boxPlanes([-hoodHalf, H * 0.44, cowl + 0.025], [hoodHalf, H, L / 2 - 0.09]),
     (mesh) => shell(mesh) && /body-shell|exterior-fittings/.test(mesh.name),
   );
   bindings.push(bind(hood, 'hood', 'rotation', 'x', -1.05));
@@ -68,26 +79,58 @@ export function articulateRoadVehicle(root, s, frame) {
   }
   const pickup = s.bodyStyle === 'pickup';
   const deck = ['sedan', 'coupe', 'fastback', 'roadster'].includes(s.bodyStyle);
-  const hatch = pivot(root, 'trunk', [
-    0,
-    pickup ? clearance + 0.2 : deck ? belt : roofY - 0.04,
-    deck ? rb : pickup ? -L / 2 + 0.06 : rr,
-  ]);
-  const hatchPlanes = boxPlanes(
-    [-W * 0.43, pickup ? clearance + 0.2 : deck ? belt - 0.04 : clearance + 0.12, -L],
-    [W * 0.43, H + 0.1, deck ? rb - 0.02 : pickup ? -L / 2 + 0.14 : rr - 0.025],
-  );
-  if (!pickup && !deck)
-    hatchPlanes.push(
-      (p) =>
-        -L / 2 +
+  // A tailgate over a drawn bumper shelf (a step of 25 mm or more within a few centimetres of
+  // height) opens from the shelf up, and leaves the bumper on the car.
+  const shelf = tailRows.findLast(
+      (y, i) =>
+        i > 0 &&
+        y < belt - 0.15 &&
+        y - tailRows[i - 1] < 0.04 &&
+        tailSet(y) - tailSet(tailRows[i - 1]) >= 0.025,
+    ),
+    foot = Math.max(clearance + 0.12, shelf ?? 0);
+  // As far in as the panel stands back from the bumper at that height.
+  const upright = (p) =>
+    Math.max(
+      -L / 2 + 0.12 + tailSet(Math.min(p[1], belt)),
+      -L / 2 +
         0.12 +
         (rr + L / 2 - 0.12) *
-          Math.max(0, Math.min(1, (p[1] - clearance - 0.12) / (roofY - clearance - 0.12))) -
-        p[2],
+          Math.max(0, Math.min(1, (p[1] - clearance - 0.12) / (roofY - clearance - 0.12))),
+    ) - p[2];
+  const bodywork = (mesh) => shell(mesh) && !/cabin/.test(mesh.name);
+  if (f.cargoVan)
+    // A cargo van's pair of rear doors, up to the roof and hinged on the corners.
+    for (const side of [1, -1]) {
+      const node = pivot(root, side > 0 ? 'trunk' : 'trunk-right', [side * W * 0.43, belt, rb]);
+      extractPanel(
+        root,
+        node,
+        [
+          ...boxPlanes(
+            [side > 0 ? 0 : -W * 0.43, foot, -L],
+            [side > 0 ? W * 0.43 : 0, roofY - 0.07, rr + 0.08],
+          ),
+          (p) => upright(p) + 0.08,
+        ],
+        bodywork,
+      );
+      bindings.push(bind(node, 'trunk', 'rotation', 'y', -side * 1.75));
+    }
+  else {
+    const hatch = pivot(root, 'trunk', [
+      0,
+      pickup ? clearance + 0.2 : deck ? belt : roofY - 0.04,
+      deck ? rb : pickup ? -L / 2 + 0.06 : rr,
+    ]);
+    const planes = boxPlanes(
+      [-W * 0.43, pickup ? clearance + 0.2 : deck ? belt - 0.04 : foot, -L],
+      [W * 0.43, H + 0.1, deck ? rb - 0.02 : pickup ? -L / 2 + 0.14 : rr - 0.025],
     );
-  extractPanel(root, hatch, hatchPlanes, (mesh) => shell(mesh) && !/cabin/.test(mesh.name));
-  bindings.push(bind(hatch, 'trunk', 'rotation', 'x', pickup ? -1.55 : 1.05));
+    if (!pickup && !deck) planes.push(upright);
+    extractPanel(root, hatch, planes, bodywork);
+    bindings.push(bind(hatch, 'trunk', 'rotation', 'x', pickup ? -1.55 : 1.05));
+  }
   for (const side of [-1, 1])
     bindings.push({
       node: `wiper-${side}`,

@@ -91,6 +91,12 @@ import {
 } from './render-bounds';
 import { installRendererListenerRelease } from './renderer-listeners';
 import {
+  injectScreenReflections,
+  resolveScreenReflections,
+  type ScreenReflectionSettings,
+  ScreenReflections,
+} from './screen-reflections';
+import {
   focusDirectionalShadow,
   SHADOW_MAP_SIZE,
   type ShadowFocus,
@@ -651,6 +657,9 @@ export class Renderer {
   private readonly contactSun = new THREE.Vector3();
   private gradeSettings: Required<GradeSettings> | undefined;
   private frameEffects: FrameEffects | undefined;
+  /** What water, wet streets and glass reflect of the last frame (screen-reflections.ts). */
+  private readonly seen = new ScreenReflections();
+  private seenSettings: Required<ScreenReflectionSettings> | undefined;
   /** A float depth target made for the lens or effects where the canvas needs none for its depth. */
   private finishTarget: FloatDepthTarget | undefined;
   private finishTargetFailed = false;
@@ -1309,6 +1318,26 @@ export class Renderer {
   }
 
   /**
+   * Reflections of the frame itself (WebGL with reversed depth and `reflections`) in the materials
+   * marked with `enableScreenReflections`: water, wet streets and glass show the buildings and
+   * lights in view, where they had the sky's map alone (see three/screen-reflections.ts). `{}`
+   * takes `SCREEN_REFLECTION_DEFAULTS`; `undefined` turns them off. They read the last frame, which
+   * the effects keep; `suspendAmbientOcclusion` suspends them too.
+   */
+  setScreenReflections(settings: ScreenReflectionSettings | undefined): void {
+    this.seenSettings = resolveScreenReflections(settings);
+    if (this.seenSettings === undefined) {
+      this.seen.keep(undefined, this.camera, this.worldOrigin);
+      this.releaseFinish();
+    }
+  }
+
+  /** The reflections `setScreenReflections` set, with their defaults; undefined when off. */
+  get screenReflections(): Required<ScreenReflectionSettings> | undefined {
+    return this.seenSettings === undefined ? undefined : { ...this.seenSettings };
+  }
+
+  /**
    * Whether this renderer can draw screen effects on WebGL (bloom, and ambient occlusion there): it
    * needs reversed depth, float textures to draw into, sRGB output, and a tone mapping whose curve
    * can be undone (none, ACES, AgX or neutral).
@@ -1624,6 +1653,12 @@ export class Renderer {
           injectHaze(shader, this.hazeUniforms);
           injectLodFade(shader);
           injectAmbientShare(shader);
+          injectScreenReflections(
+            shader,
+            this.seen.uniforms,
+            material,
+            (this.three as THREE.WebGLRenderer).toneMapping,
+          );
         },
       );
     }
@@ -2715,6 +2750,10 @@ export class Renderer {
     const depthTarget = finished ? this.finishingTarget() : this.depthTarget;
     const offscreen = depthTarget?.begin() === true;
     const hidden = finished && offscreen ? this.hideAfterLens() : undefined;
+    const seen = effects?.keep === true ? this.seenSettings : undefined;
+    if (seen !== undefined)
+      this.seen.begin(seen, this.camera, this.worldOrigin, sky, this.scene.fog?.color);
+    else this.seen.keep(undefined, this.camera, this.worldOrigin);
     try {
       if (occlusion) {
         if (sky) {
@@ -2751,6 +2790,7 @@ export class Renderer {
         this.renderScene();
       }
       let shown = false;
+      this.seen.end();
       if (hidden !== undefined) {
         for (const [object, visible] of hidden) object.visible = visible;
         hidden.clear();
@@ -2766,6 +2806,7 @@ export class Renderer {
       this.lastRenderStats.triangles = info.triangles;
     } finally {
       this.scene.fog = baseFog;
+      this.seen.end();
       if (hidden !== undefined) for (const [object, visible] of hidden) object.visible = visible;
       // A frame that threw part way: nothing later may draw into its target by mistake.
       if (offscreen) depthTarget?.cancel();
@@ -2935,10 +2976,12 @@ export class Renderer {
       this.frameLens() !== undefined
         ? undefined
         : this.gradeSettings;
-    if ((bloom ?? options ?? contact ?? grade) === undefined || !this.frameEffectsAvailable)
+    const seen = this.occlusionSuspended ? undefined : this.seenSettings;
+    if ((bloom ?? options ?? contact ?? grade ?? seen) === undefined || !this.frameEffectsAvailable)
       return undefined;
     return {
       bloom,
+      keep: seen !== undefined,
       contact,
       grade,
       occlusion: options && {
@@ -2985,7 +3028,8 @@ export class Renderer {
   /** Give back what only effects and the lens needed, once neither is on. */
   private releaseFinish(): void {
     if (
-      (this.bloomSettings ?? this.contactSettings ?? this.gradeSettings) === undefined &&
+      (this.bloomSettings ?? this.contactSettings ?? this.gradeSettings ?? this.seenSettings) ===
+        undefined &&
       (this.occlusionOptions === undefined || this.backend !== 'webgl')
     ) {
       this.frameEffects?.dispose();
@@ -3023,7 +3067,9 @@ export class Renderer {
     if (effects !== undefined) {
       this.frameEffects ??= new FrameEffects(three);
       const last = lens === undefined && after.length === 0;
-      if (target.applyEffects(this.frameEffects, effects, this.camera, last) && last) return true;
+      const done = target.applyEffects(this.frameEffects, effects, this.camera, last);
+      this.seen.keep(done ? this.frameEffects.seen : undefined, this.camera, this.worldOrigin);
+      if (done && last) return true;
     }
     if (lens !== undefined) {
       this.lensPass ??= new LensPass(three);

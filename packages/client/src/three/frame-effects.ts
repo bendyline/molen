@@ -40,6 +40,7 @@ import * as THREE from 'three';
 import { displayCurve } from './display-curve';
 import { screenProgram, screenTexture } from './gl-pass';
 import { GRADE, type GradeSettings } from './grade';
+import type { SeenFrame } from './screen-reflections';
 
 /** Glow around what is brighter than its surroundings. Every field is optional. */
 export interface BloomSettings {
@@ -160,6 +161,8 @@ export interface FrameEffectSettings {
   contact?: FrameContactShadows | undefined;
   bloom: Required<BloomSettings> | undefined;
   grade?: Required<GradeSettings> | undefined;
+  /** Keep the frame for the next one's reflections (screen-reflections.ts): see `seen`. */
+  keep?: boolean;
 }
 
 /** The drawn frame: what three drew into, and its size in pixels. */
@@ -422,7 +425,7 @@ void main() {
   float total = 0.0;
   for (int i = 0; i < 9; i++) {
     vec2 at = vec2(float(i % 3), float(i / 3)) - 1.0;
-    vec3 shown = texture(frame, uv + at * 2.0 * texel).rgb;
+    vec3 shown = textureLod(frame, uv + at * 2.0 * texel, 0.0).rgb;
     float over = spreading(lightOf(shown)).x;
     vec3 hue = decoded(shown);
     // One tap that outshines its neighbors counts for less, or it would sparkle as it moves.
@@ -635,6 +638,8 @@ export class FrameEffects {
   /** Bloom's first level, and the two wider ones in one texture: where each lies in it. */
   private near: Layer | null = null;
   private wide: { layer: Layer; middle: Place; far: Place } | null = null;
+  /** Whether the frame's color has smaller levels, for reflections. */
+  private levels = false;
   private failed = false;
   private readonly onRestored = (): void => this.forget();
 
@@ -645,6 +650,13 @@ export class FrameEffects {
   /** False once a pass or a texture would not build: the renderer then draws without effects. */
   get available(): boolean {
     return !this.failed;
+  }
+
+  /** The last frame run with `keep`, as drawn before the effects; undefined without one. */
+  get seen(): SeenFrame | undefined {
+    if (!this.levels || this.frame === null || this.surfaces === null) return undefined;
+    const { width, height } = this;
+    return { color: this.frame.color, away: this.surfaces.away, width, height };
   }
 
   /** Whether `renderer` draws its frames through a curve the effects can undo. */
@@ -676,9 +688,12 @@ export class FrameEffects {
     const { bloom, grade } = settings;
     // How far away either is looked for: the surfaces are worked out for both together.
     const reach = Math.max(occlusion?.reach ?? 0, contact?.reach ?? 0);
-    const surfaced = occlusion !== undefined || contact !== undefined;
+    const keep = perspective && settings.keep === true;
+    const surfaced = occlusion !== undefined || contact !== undefined || keep;
     if (!this.build(gl, surfaced, bloom !== undefined)) return this.fail();
-    if (this.width !== source.width || this.height !== source.height) this.release(gl);
+    if (this.width !== source.width || this.height !== source.height || this.levels !== keep)
+      this.release(gl);
+    this.levels = keep;
     this.width = source.width;
     this.height = source.height;
     if (!this.allocate(gl, surfaced, bloom !== undefined)) return this.fail();
@@ -706,6 +721,10 @@ export class FrameEffects {
     state.setCullFace(THREE.CullFaceNone);
     state.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
     gl.bindVertexArray(this.vertexArray);
+    if (keep) {
+      state.bindTexture(gl.TEXTURE_2D, frame.color);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
 
     // Stored depth to distance: with P the projection, depth = (P22 z + P32) / -z.
     const p = camera.projectionMatrix.elements;
@@ -747,10 +766,12 @@ export class FrameEffects {
       );
       this.read(first, 'depthMap', 0, frame.depth);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      for (const [axis, from, to] of [
-        [0, open, other],
-        [1, other, open],
-      ] as const) {
+      for (const [axis, from, to] of reach > 0
+        ? ([
+            [0, open, other],
+            [1, other, open],
+          ] as const)
+        : []) {
         const smooth = this.use('smooth', to);
         gl.uniform4f(smooth.at('lens'), ...lens);
         gl.uniform2f(smooth.at('frameSize'), width, height);
@@ -901,7 +922,8 @@ export class FrameEffects {
     const halfHeight = Math.max(1, height >> 1);
     if (this.frame === null) {
       // The target's own formats: a blit resolves samples only between identical ones.
-      const color = this.texture(gl, gl.RGBA8, width, height, gl.LINEAR);
+      const levels = this.levels ? 1 + Math.floor(Math.log2(Math.max(width, height))) : 1;
+      const color = this.texture(gl, gl.RGBA8, width, height, gl.LINEAR, levels);
       const depth = this.texture(gl, gl.DEPTH_COMPONENT32F, width, height, gl.NEAREST);
       if (color === null || depth === null) return false;
       const framebuffer = this.framebuffer(gl, [color], depth);
@@ -948,11 +970,12 @@ export class FrameEffects {
     width: number,
     height: number,
     filter: number,
+    levels = 1,
   ): WebGLTexture | null {
     const texture = gl.createTexture();
     if (texture === null) return null;
     this.textures.push(texture);
-    screenTexture(this.renderer, texture, format, width, height, filter);
+    screenTexture(this.renderer, texture, format, width, height, filter, levels);
     this.renderer.state.unbindTexture();
     return texture;
   }

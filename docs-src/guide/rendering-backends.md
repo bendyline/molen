@@ -209,6 +209,7 @@ in scene space before tone mapping. Distant water and terrain can look brighter 
 | Shadows that blur with distance (`setShadowSoftness`) | The Earth view has them on at High and Ultra | None: the same edge everywhere |
 | Ambient occlusion | Over the drawn frame, sky light only; the Earth view has it on at High and Ultra | A pass of its own that also dims the sun; off by default |
 | Contact shadows, bloom and the grade (`setContactShadows`, `setBloom`, `setColorGrade`) | Over the drawn frame; the Earth view has them on at High and Ultra | None |
+| Reflections of the picture in water, wet streets and glass (`setScreenReflections`) | From the last frame, in the materials themselves; off by default | None: the sky alone |
 | Cloud deck haze | Mixed in after tone mapping | Mixed in before it, so distant clouds are brighter |
 | Earth view scene | Compact: half the plant scatter, and at High under half the building vertices | Compact on the low-memory profile, otherwise full |
 | Depth over a large view range (`reverseDepthBuffer`) | A reversed float buffer: the canvas's where it has one, else a frame target of the renderer's own ([terrain](terrain.md)) | A reversed float buffer |
@@ -238,7 +239,8 @@ to WebGL, as the embedded Earth view does: WebGPU currently builds node state fo
 instanced mesh, which can leave terrain preparation behind a fast aircraft despite low GPU draw
 times. Explicit `?backend=auto` still negotiates WebGPU with fallback; `?backend=webgpu` pins it.
 On WebGL the explorer draws the Earth view's [screen effects](earth-view.md#screen-effects) at High
-and Ultra, and `?ao=0`, `?contact=0`, `?bloom=0` or `?grade=0` leaves one out for comparison. On
+and Ultra, and `?ao=0`, `?contact=0`, `?bloom=0` or `?grade=0` leaves one out for comparison.
+`?reflect=1` adds the [reflections](sky.md#screen-reflections), which are off without it. On
 WebGPU ambient occlusion stays off unless `?ao=1` is added. The general client/viewer default remains `auto`.
 The performance HUD displays
 the backend that actually rendered and any automatic fallback reason; its
