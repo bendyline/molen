@@ -2560,7 +2560,7 @@ registerComponent(
       })
       .optional()
       .describe(
-        'Rail vehicles: thrown off the rails by a collision. It slides to rest and lies there until it is re-railed.',
+        'Rail vehicles: off the rails, thrown by a collision, a curve taken too fast or the end of its track. It slides to rest and lies there until it is re-railed.',
       ),
     uncoupledFrom: z
       .string()

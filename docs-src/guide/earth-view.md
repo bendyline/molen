@@ -713,7 +713,8 @@ every car.
 
 Trains [couple, push and derail](vehicles.md#coupling-collisions-and-derailments). Touch cars at up
 to 3 m/s (7 mph) to couple to them. Faster, they are knocked along the track, and from 8 m/s (18 mph)
-cars leave the rails. At the controls **C**, or `view.trains.uncouple()`, lets go of the cars the
+cars leave the rails. So do trains that take a curve too fast or run off the end of a line at 5 m/s
+(11 mph) or more; `status().hazard` warns the driver of either. At the controls **C**, or `view.trains.uncouple()`, lets go of the cars the
 locomotives push, or when there are none the cars behind them. **Backspace**, or `view.recover()`,
 puts derailed cars around the train back on the track once they lie still. `status().event` says
 what just happened, for a HUD, and `message` events explain a key that did nothing.

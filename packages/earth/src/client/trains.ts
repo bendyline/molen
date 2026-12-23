@@ -16,9 +16,12 @@ import {
   driveVehicle,
   Mountable,
   Mounted,
+  type RailHazard,
   railCarTurned,
   railConsist,
   railEnd,
+  railHazard,
+  railSpeedLimit,
   refreshRailHeights,
   settleRailConsist,
   type TrackPose,
@@ -30,9 +33,10 @@ import {
   Vehicle,
   type VehicleInputData,
   VehicleState,
+  type VehicleStateData,
 } from '@bendyline/molen-kernel/vehicles';
 import { type ComponentType, componentHandle, Transform } from '@bendyline/molen-kernel/world';
-import type { VehicleData, VehicleSpec } from '@bendyline/molen-schema';
+import { boostSpeedMultiplier, type VehicleData, type VehicleSpec } from '@bendyline/molen-schema';
 import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
 import { type EarthRailNetwork, isLightRailTrack, isMonorailTrack, isRunningTrack } from './rail';
 import type { EarthVehicles } from './vehicles';
@@ -92,6 +96,12 @@ export interface EarthTrainStatus {
   derailed: boolean;
   /** What happened to the train in the last few seconds. */
   event?: EarthTrainEvent;
+  /**
+   * The next curve or end of track the train the viewer drives would leave the rails at if it does
+   * not slow down: how far ahead it is, meters (0 in a curve), and the `speed` it has to be under
+   * there, m/s, as `speed` above counts it.
+   */
+  hazard?: RailHazard;
   /** Name of the line under the lead (OSM name, or ref). */
   line?: string;
   /** The viewer rides while an engineer drives. */
@@ -204,6 +214,11 @@ const MEET_SECONDS = 5;
 const LOOSE_LEAVE = 1500;
 /** Seconds a train's last event is told in its status. */
 const EVENT_SECONDS = 4;
+/** A driver is warned of what lies within a stop from this braking, m/s², and a few seconds more. */
+const WARN_BRAKING = 0.4;
+const WARN_SECONDS = 6;
+/** Share of the speed that would tip a train over that an engineer takes it round a curve at. */
+const CURVE_CARE = 0.7;
 /** What the kernel says of rail cars, by the event a viewer's train shows for it. */
 const RAIL_EVENTS: Readonly<Record<string, EarthTrainEvent | undefined>> = {
   'rail-coupled': 'coupled',
@@ -251,6 +266,8 @@ export class EarthTrains {
   /** Rail cars the kernel moved or parted since the trains were last read (see `reconcile`). */
   private readonly touched = new Set<string>();
   private event: { kind: EarthTrainEvent; at: number } | undefined;
+  /** What the viewer's train is too fast for, looked up a few times a second. */
+  private warned: { at: number; car: string; hazard: RailHazard | undefined } | undefined;
   /** Ambient trains whose real models are being built: the ids their cars will take. */
   private readonly preparing = new Map<string, string[]>();
   private nextMeet = 0;
@@ -1013,7 +1030,10 @@ export class EarthTrains {
       return;
     }
     for (const { id } of train.cars) this.world.destroy(id);
-    this.world.patch(lead, VehicleState, { speed: train.speed });
+    // Ambient trains take their curves as fast as their line allows.
+    const track = this.vehicles.environment.track;
+    const safe = track === undefined ? train.speed : railSpeedLimit(this.world, lead, track) * 0.9;
+    this.world.patch(lead, VehicleState, { speed: Math.min(train.speed, safe) });
     const tags = this.rail.network.tagsAt({ x: head.x, z: head.z, yaw: head.yaw });
     const id = `train-${++this.count}`;
     const taken: EarthTrain = {
@@ -1085,7 +1105,8 @@ export class EarthTrains {
     const lateral = passenger ? 1.0 : 0.8;
     // Look along the route: curves, the end of the track and the next stop limit the speed.
     const horizon = Math.max(250, (speed * speed) / (2 * braking) + 80);
-    let allowed = cruise;
+    // The cars still in a curve behind the head hold it to that curve's speed.
+    let allowed = Math.min(cruise, CURVE_CARE * railSpeedLimit(this.world, lead, track));
     let pose = from;
     let previousYaw = from.yaw;
     let walked = 0;
@@ -1105,7 +1126,8 @@ export class EarthTrains {
       if (!next || next.moved < 0.5) {
         // The end of the track: stand 12 m short of it (a monorail at its buffer).
         // Running forward, `from` is the lead's centre: its nose is half a car further on.
-        const margin = monorail ? MONORAIL_END + (way > 0 ? coupledLength(spec) / 2 : 0) : 12;
+        const nose = way > 0 ? coupledLength(spec) / 2 : 0;
+        const margin = monorail ? MONORAIL_END + nose : Math.max(12, nose + 2);
         allowed = Math.min(allowed, Math.sqrt(Math.max(0, 2 * braking * (walked - margin))));
         endAhead = walked < 40;
         endPose = pose;
@@ -1355,6 +1377,24 @@ export class EarthTrains {
     }
   }
 
+  /** What the viewer's train would leave the rails at, as far ahead as it needs to slow for it. */
+  private hazardAhead(lead: string, state: VehicleStateData): RailHazard | undefined {
+    const track = this.vehicles.environment.track;
+    if (track === undefined) return undefined;
+    const boost = boostSpeedMultiplier(state.boosted);
+    if (this.warned?.car !== lead || Math.abs(this.clock - this.warned.at) >= 0.2) {
+      const pace = Math.abs(trailSpeed(state)) / boost;
+      const reach = (pace * pace) / (2 * WARN_BRAKING) + WARN_SECONDS * pace;
+      this.warned = {
+        at: this.clock,
+        car: lead,
+        hazard: railHazard(this.world, lead, track, reach),
+      };
+    }
+    const { hazard } = this.warned;
+    return hazard && { ...hazard, speed: hazard.speed * boost };
+  }
+
   /** The train the viewer is aboard, for a HUD. */
   status(): EarthTrainStatus | undefined {
     const mounted = this.vehicles.mountedId;
@@ -1384,6 +1424,7 @@ export class EarthTrains {
       yaw: trailYaw(state),
     });
     const engineer = this.engineers.get(train.id);
+    const hazard = passenger ? undefined : this.hazardAhead(lead, state);
     const line = tags?.name || tags?.ref || undefined;
     return {
       train,
@@ -1397,6 +1438,7 @@ export class EarthTrains {
       ...(this.event !== undefined && this.clock - this.event.at < EVENT_SECONDS
         ? { event: this.event.kind }
         : {}),
+      ...(hazard !== undefined ? { hazard } : {}),
       ...(line !== undefined ? { line } : {}),
       passenger: train.engineer !== undefined && passenger,
       ...(engineer?.target

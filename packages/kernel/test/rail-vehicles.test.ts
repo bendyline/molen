@@ -298,8 +298,8 @@ describe('track-guided consists', () => {
     expect(w.get('loco', VehicleState)?.track?.prefer).toBe(0);
   });
 
-  it('stops against the end of the track', () => {
-    const network = new TrackNetwork();
+  it('stops with its nose at the end of the track a host has so far, however fast', () => {
+    const network = Object.assign(new TrackNetwork(), { endsAt: () => false });
     network.set('t', [{ points: line([0, -400], [0, -120]) }]);
     const { w } = train(network);
     let hit = 0;
@@ -310,7 +310,8 @@ describe('track-guided consists', () => {
       driveVehicle(w, 'engineer', { throttle: 1, steering: 0, brake: false });
       w.step();
     }
-    expect(along(w, 'loco')[2]).toBeCloseTo(-120, 3);
+    const nose = (LOCO.rail?.couplerLength ?? LOCO.length) / 2;
+    expect(along(w, 'loco')[2]).toBeCloseTo(-120 - nose, 3);
     expect(w.get('loco', VehicleState)?.track?.ended).toBe(true);
     expect(w.get('loco', VehicleState)?.speed).toBe(0);
     expect(hit).toBe(1);

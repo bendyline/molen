@@ -6,7 +6,9 @@
  * the other rail cars in the world, standing ones included. Touched gently ({@link
  * RAIL_COUPLING_SPEED}) the two couple into one consist; harder, they strike and share their
  * momentum; from {@link RAIL_DERAIL_SPEED} up, the cars at the collision leave the rails
- * (rail-derailment.ts) and what is left of both trains brakes in emergency. Couplers opened by
+ * (rail-derailment.ts) and what is left of both trains brakes in emergency. A car also leaves them
+ * on a curve taken faster than it can stand ({@link railCurveSpeed}) and past the end of the track
+ * from {@link RAIL_END_SPEED} up. Couplers opened by
  * {@link uncoupleRail} stay open until the cars have drawn apart, so cars can be pushed and let
  * go: a cut nobody drives rolls on until its hand brakes stop it.
  */
@@ -21,10 +23,12 @@ import {
   consistTrailLength,
   cutTrail,
   extendTrail,
+  RAIL_END_SPEED,
   type RailStepInput,
   railHeight,
   railTrackState,
   refreshTrailHeights,
+  runsOff,
   runTrail,
   stepRailVehicle,
   type TrackGuide,
@@ -58,6 +62,25 @@ const SIDE_DERAIL_SPEED = 5;
 const TORN = 2.5;
 /** Share of its closing speed a train loses with each car it leaves in a wreck. */
 const PILE_UP = 0.35;
+/** Share of its speed a train loses with each car that tips over in a curve. */
+const CURVE_LOSS = 0.12;
+/**
+ * How far the outer rail of a curve is taken to be raised, as the sideways acceleration it leaves
+ * a car to stand, m/s² (6 inches, the most main lines have).
+ */
+const CANT = 1;
+/**
+ * A curve is measured between points this far ahead of and behind a car, meters: mapped track is
+ * drawn in straight pieces, and over less the corners between them pass for tight curves.
+ */
+const CURVE_REACH = 35;
+/** A curve begins where a train could take it at no more than this many times its speed. */
+const BEND = 1.3;
+/**
+ * A track that turns tighter than this share of the distance between a car's trucks is a fault in
+ * the map (a line that doubles back on itself, a turntable's rim), not a curve the car goes round.
+ */
+const TIGHTEST = 0.75;
 /** Share of the closing speed a hard bump gives back. */
 const BUMP_RESTITUTION = 0.2;
 /** Another car's centreline within this of a train's coupler is in its way, meters. */
@@ -82,6 +105,7 @@ export type RailEnvironment = Pick<VehicleEnvironment, 'groundHeight' | 'boostMo
   adhesion?: number;
 };
 
+const G = 9.81;
 const HELD: RailStepInput = { throttle: 0, steering: 0, brake: true };
 
 /** A rail car in a consist, in trail order. */
@@ -368,6 +392,7 @@ function shift(world: World, units: readonly Unit[], distance: number, env: Rail
     { trail, prefer, yaw: trailYaw(state), ...(ref !== undefined ? { ref } : {}) },
     distance,
     needed,
+    couplerLength(lead.spec) / 2,
     env,
   );
   if (!run) return;
@@ -734,6 +759,242 @@ function wreck(
   }
 }
 
+// ---- curves and the end of the track ----
+
+/**
+ * Speed from which a rail car tips over on a curve of `radius` meters, m/s. The higher its centre of
+ * mass for its gauge, the sooner: an autorack goes before the locomotive that pulls it.
+ */
+export function railCurveSpeed(spec: VehicleSpec, radius: number): number {
+  const lean = (spec.rail?.gauge ?? 1.435) / 2 / m.max(0.3, spec.centerOfMass[1]);
+  return m.sqrt((G * lean + CANT) * radius);
+}
+
+/** Change of direction from a-b to b-c, radians, positive to the left. */
+function turnAt(
+  a: readonly [number, number],
+  b: readonly [number, number],
+  c: readonly [number, number],
+): number {
+  const ux = b[0] - a[0],
+    uz = b[1] - a[1],
+    vx = c[0] - b[0],
+    vz = c[1] - b[1];
+  // Facing +Z, +X is on the left.
+  return m.atan2(uz * vx - ux * vz, ux * vx + uz * vz);
+}
+
+/** Speed at which a car leaves a track that turns by `turn` over {@link CURVE_REACH}. */
+function speedRound(spec: VehicleSpec, turn: number): number {
+  const radius = CURVE_REACH / m.max(m.abs(turn), 1e-6);
+  return radius < TIGHTEST * (spec.rail?.truckCenters ?? spec.wheelbase)
+    ? Number.POSITIVE_INFINITY
+    : railCurveSpeed(spec, radius);
+}
+
+/** X/Z of points at distances back along a trail, for many of them. */
+function trailReader(trail: readonly number[]): (s: number) => [number, number] {
+  const n = trail.length / 3;
+  const cum = [0];
+  for (let i = 1; i < n; i++)
+    cum.push(
+      (cum[i - 1] as number) +
+        m.hypot(
+          (trail[i * 3] as number) - (trail[i * 3 - 3] as number),
+          (trail[i * 3 + 2] as number) - (trail[i * 3 - 1] as number),
+        ),
+    );
+  return (s) => {
+    let lo = 0,
+      hi = n - 2;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if ((cum[mid] as number) <= s) lo = mid;
+      else hi = mid - 1;
+    }
+    // Past the tail the last piece's line continues.
+    const span = (cum[lo + 1] as number) - (cum[lo] as number);
+    const f = span > 1e-9 ? (s - (cum[lo] as number)) / span : 0;
+    const x = trail[lo * 3] as number,
+      z = trail[lo * 3 + 2] as number;
+    return [
+      x + ((trail[lo * 3 + 3] as number) - x) * f,
+      z + ((trail[lo * 3 + 5] as number) - z) * f,
+    ];
+  };
+}
+
+/**
+ * The speed at which each car of a consist would tip over on the track it is on now, and which way
+ * that track turns toward the consist's head (radians, positive to the left).
+ */
+function* curveSpeeds(
+  state: Readonly<VehicleStateData>,
+  units: readonly Unit[],
+  track: TrackGuide,
+): Generator<{ unit: Unit; speed: number; turn: number }> {
+  const trail = state.track?.trail;
+  if (!trail || trail.length < 6) return;
+  const behind = trailReader(trail);
+  const at = (s: number): [number, number] => {
+    if (s >= 0) return behind(s);
+    const pose = aheadOf(state, -s, track);
+    return pose ? [pose.x, pose.z] : behind(s);
+  };
+  for (const unit of units) {
+    const turn = turnAt(
+      at(unit.offset + CURVE_REACH),
+      at(unit.offset),
+      at(unit.offset - CURVE_REACH),
+    );
+    yield { unit, speed: speedRound(unit.spec, turn), turn };
+  }
+}
+
+/**
+ * Speed from which the first car of the train `id` is in would tip over on the track the train is
+ * on now, m/s: infinite on the straight, and on track that holds its cars.
+ */
+export function railSpeedLimit(world: World, id: string, track: TrackGuide): number {
+  const { units } = consistWith(world, id);
+  const lead = units[0];
+  const state = lead && world.get(lead.id, VehicleState);
+  const at = lead && world.get(lead.id, Transform)?.pos;
+  let limit = Number.POSITIVE_INFINITY;
+  if (!state || !at || track.captive?.(at[0], at[2])) return limit;
+  for (const { speed } of curveSpeeds(state, units, track)) limit = m.min(limit, speed);
+  return limit;
+}
+
+/** Where a train leaves the rails if it runs on as fast as it does (see {@link railHazard}). */
+export interface RailHazard {
+  kind: 'curve' | 'end';
+  /**
+   * How far it is from the train's leading coupler (a curve, to where it begins), meters: 0 when
+   * some of the train is there already.
+   */
+  distance: number;
+  /**
+   * The speed from which it throws the train off (a curve, where it is tightest), m/s, before any
+   * travel boost.
+   */
+  speed: number;
+}
+
+/**
+ * The first curve or end of track that a moving train would leave the rails at, at the speed it
+ * has now, within `reach` meters of its leading coupler: a warning to its driver, in time to brake.
+ */
+export function railHazard(
+  world: World,
+  id: string,
+  track: TrackGuide,
+  reach: number,
+): RailHazard | undefined {
+  const { units } = consistWith(world, id);
+  const lead = units[0];
+  const state = lead && world.get(lead.id, VehicleState);
+  if (!state?.track || state.derailed !== undefined) return undefined;
+  const pace = m.abs(paceOf(state));
+  if (pace < RAIL_END_SPEED) return undefined;
+  const sense = trailSpeed(state) > 0 ? 1 : -1;
+  const from = endOf(world, units, sense, track);
+  if (!from || track.captive?.(from.x, from.z)) return undefined;
+  let under = Number.POSITIVE_INFINITY;
+  for (const { speed } of curveSpeeds(state, units, track)) under = m.min(under, speed);
+  if (under <= pace) return { kind: 'curve', distance: 0, speed: under };
+  // On from the leading coupler, half a measure at a time.
+  const step = CURVE_REACH / 2;
+  const { y: _y, ...start } = from;
+  const points: [number, number][] = [[from.x, from.z]];
+  let pose: TrackPose = start;
+  let prefer = state.track.prefer;
+  // The curve being walked round: where it began, and the speed it can be taken at.
+  let bend: { distance: number; speed: number } | undefined;
+  for (let walked = 0; walked < reach + CURVE_REACH; ) {
+    const next = track.advance(pose, step, prefer);
+    if (!next) break;
+    walked += next.moved;
+    pose = next.pose;
+    if (next.junction) prefer = 0;
+    if (next.moved < step - 1e-6 && bend !== undefined && bend.speed <= pace) break;
+    if (next.moved < step - 1e-6)
+      return walked <= reach && runsOff(track, pose)
+        ? { kind: 'end', distance: walked, speed: RAIL_END_SPEED }
+        : undefined;
+    points.push([pose.x, pose.z]);
+    const n = points.length;
+    if (n < 5) continue;
+    const turn = turnAt(
+      points[n - 5] as [number, number],
+      points[n - 3] as [number, number],
+      points[n - 1] as [number, number],
+    );
+    let speed = Number.POSITIVE_INFINITY;
+    for (const { spec } of units) speed = m.min(speed, speedRound(spec, turn));
+    if (speed < pace * BEND) {
+      bend ??= { distance: m.max(0, walked - CURVE_REACH), speed };
+      bend.speed = m.min(bend.speed, speed);
+    } else {
+      if (bend !== undefined && bend.speed <= pace) break;
+      bend = undefined;
+    }
+  }
+  return bend !== undefined && bend.speed <= pace ? { kind: 'curve', ...bend } : undefined;
+}
+
+/**
+ * Throw the leading car of a train off the end of its track, or the first of its cars that takes
+ * the curve it is in too fast to stand. One at a time: the rest, slowed by the loss, come to it on
+ * their own.
+ */
+function leaveRails(world: World, train: Consist, env: RailEnvironment): void {
+  const lead = train.units[0] as Unit;
+  const state = world.get(lead.id, VehicleState) as VehicleStateData;
+  const pace = m.abs(paceOf(state));
+  if (pace < RAIL_END_SPEED) return;
+  const sense = trailSpeed(state) > 0 ? 1 : -1;
+  if (state.track?.ended) {
+    // The step leaves a train its speed at the end of the track only when it runs off it.
+    const nose = train.units[sense > 0 ? 0 : train.units.length - 1] as Unit;
+    const end = endOf(world, train.units, sense, env.track);
+    if (!end) return;
+    emitHit(world, nose.id, pace);
+    setPace(world, train.units, sense * pace * (1 - PILE_UP));
+    dump(world, train.units);
+    const along = [m.sin(end.yaw), m.cos(end.yaw)] as const;
+    wreck(world, [nose.id], along, pace, pace - RAIL_END_SPEED, foldSide(nose.id, 'end'));
+    dumpRest(world, train.units, [nose.id]);
+    return;
+  }
+  const at = world.get(lead.id, Transform)?.pos;
+  if (!at || env.track.captive?.(at[0], at[2])) return;
+  let tipped: { unit: Unit; turn: number } | undefined;
+  for (const { unit, speed, turn } of curveSpeeds(state, train.units, env.track)) {
+    if (speed > pace) continue;
+    tipped = { unit, turn };
+    // The first to come to the curve goes first.
+    if (sense > 0) break;
+  }
+  if (!tipped) return;
+  const { unit, turn } = tipped;
+  const yaw = (world.get(unit.id, VehicleState) as VehicleStateData).yaw;
+  // The way it runs: along its own front, unless it is turned or the train backs.
+  const ahead = unit.turned === sense > 0 ? -1 : 1;
+  setPace(world, train.units, sense * pace * (1 - CURVE_LOSS));
+  dump(world, train.units);
+  // It goes over outward, onto its side unless it was slow. Backing, the turn runs the other way.
+  wreck(
+    world,
+    [unit.id],
+    [m.sin(yaw) * ahead, m.cos(yaw) * ahead],
+    pace,
+    0.3 * pace,
+    turn * sense > 0 ? -1 : 1,
+  );
+  dumpRest(world, train.units, [unit.id]);
+}
+
 /** A rail car in the way of a train's leading coupler. */
 interface Obstruction {
   id: string;
@@ -830,6 +1091,8 @@ function meet(
   // A boosted train covers more ground than its speed; its hits weigh what they would without.
   const ground = m.abs(trailSpeed(state));
   const pace = m.abs(paceOf(state));
+  // On a monorail's beam cars only ever bump.
+  const held = env.track.captive?.(end.x, end.z) === true;
 
   if (hit.derailed) {
     const struck = world.get(hit.id, VehicleState) as VehicleStateData;
@@ -881,7 +1144,7 @@ function meet(
 
   if (!onLine) {
     // Fouling the track from beside it (at a switch, or across it): it does not roll away.
-    if (pace >= SIDE_DERAIL_SPEED) {
+    if (pace >= SIDE_DERAIL_SPEED && !held) {
       const severity = pace - SIDE_DERAIL_SPEED;
       const side = foldSide(nose.id, struck.id);
       emitHit(world, nose.id, pace);
@@ -911,7 +1174,7 @@ function meet(
   const total = train.mass + other.mass;
   const shared = (train.mass * pace + other.mass * theirs) / total;
 
-  if (closing >= RAIL_DERAIL_SPEED) {
+  if (closing >= RAIL_DERAIL_SPEED && !held) {
     const severity = closing - RAIL_DERAIL_SPEED;
     const side = foldSide(nose.id, struck.id);
     // Cars of each train from the collision outward.
@@ -965,7 +1228,8 @@ function dumpRest(world: World, units: readonly Unit[], lost: readonly string[])
 
 /**
  * Work out what the rail cars `rails` (every rail vehicle in the world) did to each other this
- * tick, after their trains have run: couple, push, collide and derail, and slide the derailed.
+ * tick, after their trains have run: leave the rails in a curve or at the end of the track,
+ * couple, push, collide and derail, and slide the derailed.
  */
 export function stepRailContacts(
   world: World,
@@ -985,7 +1249,11 @@ export function stepRailContacts(
   }
   if (open) closeCouplers(world, rails);
   if (!rolling && !sliding) return;
-  if (rolling)
+  if (rolling) {
+    for (const [leader, train] of [...readConsists(world, rails)].sort(([a], [b]) =>
+      a < b ? -1 : 1,
+    ))
+      if (world.get(leader, VehicleState)?.track) leaveRails(world, train, env);
     for (let changes = 0; changes < MAX_CHANGES; changes++) {
       const consists = readConsists(world, rails);
       let changed = false;
@@ -1000,12 +1268,20 @@ export function stepRailContacts(
       }
       if (!changed) break;
     }
+  }
   stepDerailed(world, rails, dt, env.groundHeight.bind(env));
 }
 
 // ---- clearing up ----
 
-/** Whether a car of half length `half` fits on the track at `pose`, clear of every other. */
+/** Whether a car of half length `half` fits on the track at `pose`, all of it on the rails. */
+function onRails(pose: TrackPose, half: number, track: TrackGuide): boolean {
+  return [pose.yaw, pose.yaw + m.PI].every(
+    (yaw) => (track.advance({ ...pose, yaw }, half, 0)?.moved ?? 0) >= half - 0.1,
+  );
+}
+
+/** Whether a car of half length `half` stands on the track at `pose` clear of every other. */
 function roomAt(
   pose: TrackPose,
   half: number,
@@ -1077,6 +1353,7 @@ export function rerailVehicles(
     if (!start) continue;
     const half = couplerLength(spec) / 2;
     let found: TrackPose | undefined;
+    let over: TrackPose | undefined;
     for (let d = 0; d <= RERAIL_REACH && !found; d += 4)
       for (const back of [false, true]) {
         const from = back ? { ...start, yaw: start.yaw + m.PI } : start;
@@ -1084,9 +1361,14 @@ export function rerailVehicles(
         if (!at || at.moved < d - 0.5) continue;
         const pose = back ? { ...at.pose, yaw: at.pose.yaw + m.PI } : at.pose;
         if (!roomAt(pose, half, others, track)) continue;
-        found = pose;
-        break;
+        if (onRails(pose, half, track)) {
+          found = pose;
+          break;
+        }
+        // On a piece of track shorter than itself it hangs over the end.
+        over ??= pose;
       }
+    found ??= over;
     if (!found) continue;
     const { derailed: _off, uncoupledFrom: _open, track: _track, ...rest } = state;
     world.set(id, Transform, {

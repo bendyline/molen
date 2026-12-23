@@ -65,6 +65,18 @@ export interface TrackGuide {
    * route `prefer` at facing switches. Undefined when `pose` is not on a track.
    */
   advance(pose: TrackPose, distance: number, prefer: TrackRoute): TrackAdvance | undefined;
+  /**
+   * Whether the track really ends at `pose`, where {@link advance} ran out of it going that way,
+   * and does not just stop where the host has no more of it yet (a map tile still to stream in).
+   * A train that reaches a real end too fast ({@link RAIL_END_SPEED}) runs off it; at the other
+   * kind it stops dead. Optional; without it every end is real.
+   */
+  endsAt?(pose: TrackPose): boolean;
+  /**
+   * Whether the track at X/Z holds what runs on it, as a monorail's beam does the cars that
+   * straddle it: nothing leaves the rails there. Optional; without it no track does.
+   */
+  captive?(x: number, z: number): boolean;
 }
 
 /** `vehicleState.track`: the rails under a track-guided vehicle. */
@@ -92,6 +104,12 @@ export interface CoupledData extends JsonObject {
   turned?: boolean;
 }
 export const Coupled: ComponentType<CoupledData> = defineComponent<CoupledData>('coupled');
+
+/**
+ * Speed from which a train runs off the end of its track, m/s (about 11 mph); slower, the buffer
+ * stop holds it.
+ */
+export const RAIL_END_SPEED = 5;
 
 /** Steepest grade the train feels: a main line rarely passes 2.2%; map heights are noisier. */
 const MAX_GRADE = 0.03;
@@ -161,7 +179,10 @@ export interface RailStepEnv {
 export interface RailStepResult<S extends RailStepState> {
   transform: TransformData;
   state: S;
-  /** Speed of a stop against the end of the track, m/s (0 otherwise). */
+  /**
+   * Speed of a stop against the end of the track, m/s (0 otherwise). A train that runs off the end
+   * instead stands at it with its speed kept, for the rail contacts to throw its first car off.
+   */
   impact: number;
   /** Where each coupled car now stands; `turned` cars face the rear of the train. */
   cars: { id: string; transform: TransformData; yaw: number; pitch: number; turned?: boolean }[];
@@ -419,26 +440,36 @@ interface RailRun {
 
 /**
  * Run a consist `distance` meters along its track (negative backs it): the head lays trail as it
- * goes forward and retreats along it backing up, the tail extending down the track behind.
- * Undefined when the head is not on a track.
+ * goes forward and retreats along it backing up, the tail extending down the track behind. It goes
+ * no farther than its couplers reach the end of the track, the leading one `nose` meters ahead of
+ * the head. Undefined when the head is not on a track.
  */
 export function runTrail(
   run: RailRun,
   distance: number,
   needed: number,
+  nose: number,
   env: Pick<RailStepEnv, 'track' | 'groundHeight'>,
-): (RailRun & { moved: number; ended: boolean }) | undefined {
+): (RailRun & { moved: number; end?: TrackPose }) | undefined {
   const heightAt = railHeight(env);
   let { trail, yaw, ref, prefer } = run;
-  let ended = false;
+  /** Where the track ended, looking on past it. */
+  let end: TrackPose | undefined;
   let moved = 0;
   if (distance > 0) {
     // In pieces no longer than a trail step, so a fast step still lays the curve it ran.
     const head = trailAt(trail, 0);
     let pose: TrackPose = { x: head.x, z: head.z, yaw, ...(ref !== undefined ? { ref } : {}) };
     let y = head.y;
-    while (moved < distance - 1e-9) {
-      const piece = m.min(TRAIL_STEP, distance - moved);
+    const clear = env.track.advance(pose, distance + nose, prefer);
+    if (!clear) return undefined;
+    let reach = distance;
+    if (clear.moved < distance + nose - 1e-6) {
+      reach = m.max(0, clear.moved - nose);
+      end = clear.pose;
+    }
+    while (moved < reach - 1e-9) {
+      const piece = m.min(TRAIL_STEP, reach - moved);
       const step = env.track.advance(pose, piece, prefer);
       if (!step) {
         if (moved > 0) break;
@@ -456,7 +487,7 @@ export function runTrail(
           : trail;
       trail = [pose.x, y, pose.z, ...rest];
       if (step.moved < piece - 1e-6) {
-        ended = true;
+        end = pose;
         break;
       }
     }
@@ -472,20 +503,29 @@ export function runTrail(
     let retreat = back;
     if (!complete && room < back) {
       retreat = m.max(0, room);
-      ended = true;
+      const tail = trailAt(grown, trailLength(grown));
+      end = { x: tail.x, z: tail.z, yaw: tail.yaw + m.PI };
     }
     trail = trimTrail(cutTrail(grown, retreat), needed + TRAIL_STEP);
     moved = -retreat;
     yaw = trailAt(trail, 0).yaw;
   }
-  return { trail, yaw, prefer, moved, ended, ...(ref !== undefined ? { ref } : {}) };
+  return {
+    trail,
+    yaw,
+    prefer,
+    moved,
+    ...(end !== undefined ? { end } : {}),
+    ...(ref !== undefined ? { ref } : {}),
+  };
 }
 
 /**
  * One step of a track-guided vehicle and its consist. Throttle drives forward from a stop or
  * while rolling forward and brakes while rolling backward, and the reverse for negative
  * throttle, so S brakes a moving train to a stand and then backs it. Steering picks the route
- * at the next facing switch (held until the train passes one). The track's end stops the train.
+ * at the next facing switch (held until the train passes one). The track's end stops the train,
+ * unless it runs off it (see {@link RAIL_END_SPEED}).
  */
 export function stepRailVehicle<S extends RailStepState>(
   t: TransformData,
@@ -579,6 +619,7 @@ export function stepRailVehicle<S extends RailStepState>(
     },
     u * dt * travel,
     needed,
+    (spec.rail?.couplerLength ?? spec.length) / 2,
     env,
   );
   if (!run) {
@@ -589,10 +630,10 @@ export function stepRailVehicle<S extends RailStepState>(
       cars: [],
     };
   }
-  const { trail, yaw, ref, ended, moved } = run;
+  const { trail, yaw, ref, end, moved } = run;
   prefer = run.prefer;
   let impact = 0;
-  if (ended) {
+  if (end !== undefined && !(m.abs(u) >= RAIL_END_SPEED && runsOff(env.track, end))) {
     impact = m.abs(u) * travel;
     u = 0;
   }
@@ -626,7 +667,7 @@ export function stepRailVehicle<S extends RailStepState>(
     track: {
       trail,
       prefer,
-      ...(ended ? { ended: true } : {}),
+      ...(end !== undefined ? { ended: true } : {}),
       ...(ref !== undefined ? { ref } : {}),
       ...(track.turned ? { turned: true } : {}),
       ...(emergency && m.abs(u) > 0.05 ? { emergency: true } : {}),
@@ -655,6 +696,11 @@ export function stepRailVehicle<S extends RailStepState>(
       };
     }),
   };
+}
+
+/** Whether a train can run off the end of the track at `end`. */
+export function runsOff(track: TrackGuide, end: TrackPose): boolean {
+  return track.captive?.(end.x, end.z) !== true && track.endsAt?.(end) !== false;
 }
 
 /** Same rotation order as `vehicleRotation`, without roll. */

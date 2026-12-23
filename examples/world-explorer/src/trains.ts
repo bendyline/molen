@@ -11,6 +11,7 @@ import {
   EarthRailNetwork,
   type EarthTrainEvent,
   type EarthTrainKind,
+  type EarthTrainStatus,
   EarthTrains,
   type EarthVehicles,
   earthGuidewayStations,
@@ -53,6 +54,16 @@ const TRAIN_EVENTS: Readonly<Record<EarthTrainEvent, string>> = {
   bumped: 'Bumped the cars · touch them slower to couple',
   derailed: 'Cars derailed · Backspace to re-rail',
 };
+
+/** The HUD's warning of a curve or an end of track the train is too fast for. */
+function hazardText({ kind, distance, speed }: NonNullable<EarthTrainStatus['hazard']>): string {
+  const ahead = `${Math.max(10, Math.round(distance / 10) * 10)} m`;
+  if (kind === 'end') return `Track ends in ${ahead} · brake`;
+  // Under the speed it goes over at, with a little to spare.
+  const safe = speed * 0.9;
+  const slow = `slow to ${(safe * 3.6).toFixed(0)} km/h (${(safe * 2.23694).toFixed(0)} mph)`;
+  return `${distance > 0 ? `Curve in ${ahead}` : 'Too fast for this curve'} · ${slow}`;
+}
 
 /** Seconds a request keeps looking for track while tiles stream in. */
 const SEARCH_SECONDS = 60;
@@ -347,11 +358,13 @@ export class ExplorerTrains {
           ? 'Derailed · Backspace to re-rail'
           : status.event !== undefined
             ? TRAIN_EVENTS[status.event]
-            : this.refusal !== undefined
-              ? this.refusal.text
-              : status.ended
-                ? 'End of track · S to back up'
-                : `Next switch: ${status.route < 0 ? 'left' : status.route > 0 ? 'right' : 'straight'}`,
+            : status.hazard !== undefined
+              ? hazardText(status.hazard)
+              : this.refusal !== undefined
+                ? this.refusal.text
+                : status.ended
+                  ? 'End of track · S to back up'
+                  : `Next switch: ${status.route < 0 ? 'left' : status.route > 0 ? 'right' : 'straight'}`,
       );
     }
     return parts.join(' · ');

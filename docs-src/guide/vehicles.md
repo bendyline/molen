@@ -589,8 +589,8 @@ from the weather reduces adhesion.
 Controls are the vehicle input you already have. **W** (positive throttle) powers the train, and
 **S** (negative throttle) brakes it to a stand and then backs it. **Space** applies the full brake.
 **A** or **D** (steering) picks the left or right route at the next facing switch; the choice holds
-until the train passes one, then returns to straight on. The end of the track stops the train,
-and a hard stop raises `vehicle-impact`.
+until the train passes one, then returns to straight on. The end of the track stops a slow train
+and [derails a fast one](#curves-and-the-end-of-the-track).
 
 ### Consists
 
@@ -641,10 +641,32 @@ does a car that runs into a derailed one. What stays on the rails of a train tha
 into emergency braking. The limits are exported as `RAIL_COUPLING_SPEED` and `RAIL_DERAIL_SPEED`.
 A travel boost does not count toward them.
 
+#### Curves and the end of the track
+
+A car taken too fast round a curve tips over to the outside. `railCurveSpeed(spec, radius)` is the
+speed at which it goes, from its gauge and the height of its center of mass, with a well banked
+curve assumed. On a 200 m curve that is about 31 m/s (70 mph) for a road locomotive and 28 m/s
+(63 mph) for a loaded autorack, so a tall car in the middle of a train can go first and part it
+there. Curves are measured over 35 m either side of a car, so the corners of a mapped line do not
+count as sharp curves.
+
+A train that reaches the end of its track at 5 m/s (11 mph, `RAIL_END_SPEED`) or more runs off it,
+one car at a time, until the rest has slowed enough to stop. Slower, it stops with its coupler at
+the end. A hard stop raises `vehicle-impact`.
+
+`railHazard(world, id, track, reach)` gives the first curve or end of track within `reach` meters
+that the train would leave the rails at, at the speed it has: its `kind`, the `distance` to it and
+the `speed` to be under. Use it to warn a driver. `railSpeedLimit(world, id, track)` is the speed
+at which the first car would tip over on the track the train is on now.
+
+#### Derailed cars
+
 A derailed car is on its own: it slides, turns, leans and pushes other derailed cars aside, with
 `vehicleState.derailed` set. It does not take power and does not collide with buildings.
 `rerailVehicles(world, ids, env)` lifts cars that have come to rest back onto the nearest free track
 and returns the ids it placed.
+
+#### Uncoupling
 
 `uncoupleRail(world, id, 'front' | 'rear')` opens the coupler at one end of a car, standing or
 rolling, and returns the car that now leads the part behind the cut (undefined when nothing is
@@ -652,7 +674,9 @@ coupled there). The two parts do not couple again until they have drawn 1.5 m ap
 push cars, let them go and brake while they roll on. `railConsist(world, id)` lists the train a car
 is in, front to back.
 
-`installVehicles` emits an event for each of these:
+#### Rail events
+
+`installVehicles` emits an event when cars couple, part, hit each other or leave the rails:
 
 | Event | Payload |
 |---|---|
@@ -666,15 +690,22 @@ is in, front to back.
 
 ### Track guides
 
-A `TrackGuide` has two calls. `snap(pose, radius)` finds the nearest track point. `advance(pose,
+A `TrackGuide` needs two calls. `snap(pose, radius)` finds the nearest track point. `advance(pose,
 distance, route)` walks along the track and reports whether it passed a switch. `railTop` is the
 height of the rail heads above the surface `groundHeight` reports on the track. An optional
 `elevation(x, z)` gives the rail head's absolute height where the guide itself models what carries
 the track, such as a monorail's beam high over the street. It returns undefined on ordinary track,
 which lies on the ground, and NaN on such a structure whose height is not known yet, where the
 vehicle keeps the height it has. Rail cars' exits are judged at the door, so a monorail's
-passengers step out onto a platform at its floor, never down to the street. `TrackNetwork` is
-the stock guide over polylines. You hand it track centerlines in groups with `set(group, lines)`
+passengers step out onto a platform at its floor, never down to the street.
+
+Two more optional calls decide where trains can derail. `endsAt(pose)` says whether the track
+really ends where `advance` ran out of it. Return false where more of it may still load, such as
+the edge of the streamed map, and a train stops dead there at any speed instead of running off.
+Without the call every end is real. `captive(x, z)` returns true on track that holds its cars, such
+as a monorail's beam, where nothing derails.
+
+`TrackNetwork` is the stock guide over polylines. You hand it track centerlines in groups with `set(group, lines)`
 and remove them with `delete(group)`, one group per streamed map tile for example. It continues
 across the pieces map data splits a railway into. It treats near-identical copies (tile buffers,
 coarser tiles under finer ones) as one track and follows the copy with the highest `rank`. It offers
@@ -726,7 +757,14 @@ A train you drive couples to, pushes or derails what it runs into, as described 
 standing in the shown yards (`EarthVehicles.parkedRailCars()`, see
 [rolling stock in yards](surface-rendering.md#railways)) and
 [ambient trains](ambient-life.md): one that your train closes on becomes a real train, with an
-engineer, shortly before they meet. Trains that engineers drive stop short of whatever is ahead.
+engineer, shortly before they meet. Trains that engineers drive stop short of whatever is ahead, and
+hold a curve's speed until their last car is through it.
+
+Your train also derails in curves and at the end of the track. `status().hazard` warns of the next
+one it is too fast for, in time to brake: its `kind` (`curve` or `end`), the `distance` to it and
+the `speed` to be under there. `EarthRailNetwork` answers `endsAt` from the map, so a train runs off
+the end of a siding or a spur. It stops at the edge of the streamed tiles, at a tunnel with no bore
+yet and at a gap in the mapping. Monorails cannot leave their beam.
 
 `trains.uncouple()` lets go of the cars ahead of the locomotives, the way the viewer's cab faces, or
 when there are none the cars behind them. With only locomotives left it parts them behind the
@@ -779,7 +817,8 @@ trains keep off monorail beams.
 In World Explorer, **Drive freight**, **Drive commuter** and **Ride commuter** put you on a train
 on the nearest railway, and `?train=freight|commuter|ride|light-rail` does the same at startup.
 Driving, **C** uncouples: the cars ahead of the locomotives, or else those behind them. Touch cars
-slowly to couple to them again, and press **Backspace** to put derailed cars back on the track.
+slowly to couple to them again, and press **Backspace** to put derailed cars back on the track. The
+status line warns of a curve or an end of track you are coming to too fast.
 **Ride monorail** (`?train=monorail`) seats you on a monorail. Walking up to a monorail station is
 enough, though. A train waits along the platform of the beam nearest you, and **R** by its door
 boards it. It leaves a few seconds later, runs to the other station and waits there, and **R**

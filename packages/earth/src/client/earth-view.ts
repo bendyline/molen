@@ -499,9 +499,10 @@ export interface EarthTrainRequest {
  * keeping to line speed, slowing for curves, stopping at stations and turning back at the end of
  * the line; as the driver the viewer's throttle and brake work it. Cars couple when they meet
  * slowly, are pushed or thrown off the rails when they meet faster, and are let go with
- * `uncouple` (C in drive mode); {@link EarthView.recover} (Backspace) puts derailed cars around the
- * viewer's train back on the track. Trains are not kept through a re-anchor of the view to a far
- * place.
+ * `uncouple` (C in drive mode). A train also leaves the rails in a curve taken too fast or off the
+ * end of a line (`status().hazard` warns of both). {@link EarthView.recover} (Backspace) puts
+ * derailed cars around the viewer's train back on the track. Trains are not kept through a
+ * re-anchor of the view to a far place.
  */
 export interface EarthViewTrains {
   /** Put a train on the track: its id, or undefined with {@link message} saying why. */

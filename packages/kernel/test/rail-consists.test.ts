@@ -10,10 +10,15 @@ import {
   installVehicles,
   Mounted,
   RAIL_COUPLING_SPEED,
+  RAIL_END_SPEED,
   railCarTurned,
   railConsist,
+  railCurveSpeed,
+  railHazard,
+  railSpeedLimit,
   rerailVehicles,
   settleRailConsist,
+  type TrackGuide,
   uncoupleRail,
   unmountEntity,
   type VehicleEnvironment,
@@ -457,5 +462,209 @@ describe('re-railing', () => {
     const before = at('train-0')[2];
     run(10, -1);
     expect(Math.abs(at('train-0')[2] - before)).toBeGreaterThan(3);
+  });
+});
+
+/** Lay other track under a fresh world. */
+function lay(track: TrackGuide): void {
+  w = new World({ tickRate: 60 });
+  env = { groundHeight: () => 0, track };
+  installVehicles(w, env);
+  events = [];
+  for (const type of ['rail-derailed', 'vehicle-impact'])
+    w.on(type, (event) => {
+      events.push({ type, data: event.payload as Record<string, unknown> });
+    });
+}
+
+describe('the end of the track', () => {
+  const spur = (): TrackNetwork => {
+    const network = new TrackNetwork();
+    network.set('spur', [{ points: line([0, -900], [0, 0]) }]);
+    return network;
+  };
+
+  it('holds a train that comes up to it slowly, by either end', () => {
+    lay(spur());
+    stand([LOCO, CAR], -60, { name: 'train', speed: RAIL_END_SPEED - 1 });
+    man('train-0');
+    run(20);
+    expect(heard('rail-derailed')).toBe(0);
+    expect(at('train-0')[2]).toBeCloseTo(-LOCO_HALF, 2);
+    expect(speedOf('train-0')).toBe(0);
+
+    lay(spur());
+    const tail = LOCO_HALF + CAR_HALF * 2;
+    stand([LOCO, CAR], -900 + tail + 30, { name: 'train', speed: 1 - RAIL_END_SPEED });
+    man('train-0');
+    run(20);
+    expect(heard('rail-derailed')).toBe(0);
+    expect(at('train-0')[2]).toBeCloseTo(-900 + tail, 1);
+  });
+
+  it('lets a fast train run off it, a car at a time, until the rest can stop', () => {
+    lay(spur());
+    const ids = stand([LOCO, ...Array<VehicleSpec>(8).fill(CAR)], -200, {
+      name: 'train',
+      speed: 20,
+    });
+    man('train-0');
+    run(40);
+    const off = ids.filter(derailed);
+    expect(off[0]).toBe('train-0');
+    expect(off.length).toBeGreaterThan(1);
+    expect(off.length).toBeLessThan(ids.length);
+    // It lies past the end; what is still on the rails is a train of its own, standing.
+    expect(at('train-0')[2]).toBeGreaterThan(10);
+    const rest = ids.filter((id) => !derailed(id));
+    expect(railConsist(w, rest[0] as string)).toEqual(rest);
+    for (const id of ids) expect(speedOf(id)).toBe(0);
+    for (const id of rest) expect(at(id)[2]).toBeLessThanOrEqual(-CAR_HALF + 0.01);
+  });
+
+  it('runs off backwards too', () => {
+    lay(spur());
+    const ids = stand([LOCO, CAR, CAR], -780, { name: 'train', speed: -12 });
+    man('train-0');
+    run(30);
+    expect(derailed(ids[2] as string)).toBe(true);
+    expect(at(ids[2] as string)[2]).toBeLessThan(-900);
+  });
+
+  it('keeps a train on track that holds its cars', () => {
+    lay(Object.assign(spur(), { captive: () => true }));
+    stand([LOCO], -100, { name: 'train', speed: 20 });
+    man('train-0');
+    run(20);
+    expect(heard('rail-derailed')).toBe(0);
+    expect(at('train-0')[2]).toBeCloseTo(-LOCO_HALF, 2);
+  });
+
+  it('sets a car that ran off back with all of it on the rails', () => {
+    lay(spur());
+    stand([LOCO], -100, { name: 'train', speed: 14 });
+    man('train-0');
+    run(25);
+    expect(derailed('train-0')).toBe(true);
+    expect(rerailVehicles(w, ['train-0'], env)).toEqual(['train-0']);
+    expect(at('train-0')[2]).toBeLessThanOrEqual(-LOCO_HALF + 0.2);
+    expect(at('train-0')[0]).toBeCloseTo(0, 2);
+  });
+});
+
+describe('curves', () => {
+  const RADIUS = 150;
+  const TALL: VehicleSpec = { ...CAR, label: 'Test autorack', centerOfMass: [0, 2.5, 0] };
+  /** Straight up the Z axis to z = 0, a half circle to the left (+X), and back down. */
+  const bend = (radius: number, step = 8): TrackNetwork => {
+    const network = new TrackNetwork();
+    const n = Math.round((Math.PI * radius) / step);
+    const arc = Array.from({ length: n + 1 }, (_, i): [number, number] => {
+      const a = (Math.PI * i) / n;
+      return [radius - radius * Math.cos(a), radius * Math.sin(a)];
+    });
+    network.set('bend', [
+      {
+        points: [
+          ...line([0, -1500], [0, -20]),
+          ...arc,
+          ...line([2 * radius, -20], [2 * radius, -1500]),
+        ],
+      },
+    ]);
+    return network;
+  };
+  const limit = railCurveSpeed(LOCO, RADIUS);
+
+  it('holds a train under the speed the curve can be taken at', () => {
+    lay(bend(RADIUS));
+    const ids = stand([LOCO, CAR, CAR, CAR], -40, { name: 'train', speed: limit * 0.93 });
+    man('train-0');
+    let least = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < 60 * 8; i++) {
+      run(1 / 60);
+      least = Math.min(least, railSpeedLimit(w, 'train-0', env.track as TrackGuide));
+    }
+    expect(ids.some(derailed)).toBe(false);
+    // What the train is told it may do is what the curve's radius gives.
+    expect(least).toBeGreaterThan(limit * 0.96);
+    expect(least).toBeLessThan(limit * 1.03);
+  });
+
+  it('throws a train that takes it too fast off to the outside, onto its side', () => {
+    lay(bend(RADIUS));
+    const ids = stand([LOCO, CAR, CAR, CAR, CAR, CAR], -60, { name: 'train', speed: limit * 1.2 });
+    man('train-0');
+    run(80);
+    expect(derailed('train-0')).toBe(true);
+    // Outside the circle the curve runs on, its right side down after a turn to the left.
+    const [x, , z] = at('train-0');
+    expect(Math.hypot(x - RADIUS, z)).toBeGreaterThan(RADIUS + 4);
+    expect(w.get('train-0', VehicleState)?.roll).toBeGreaterThan(1);
+    for (const id of ids) expect(speedOf(id)).toBe(0);
+  });
+
+  it('tips the car that stands highest first, and parts the train there', () => {
+    lay(bend(RADIUS));
+    const between = (limit + railCurveSpeed(TALL, RADIUS)) / 2;
+    stand([LOCO, CAR, TALL, CAR], -40, { name: 'train', speed: between });
+    man('train-0');
+    for (let i = 0; i < 60 * 10 && heard('rail-derailed') === 0; i++) run(1 / 60);
+    expect(events.find((event) => event.type === 'rail-derailed')?.data.entity).toBe('train-2');
+    expect(railConsist(w, 'train-0')).toEqual(['train-0', 'train-1']);
+    expect(w.get('train-0', VehicleState)?.track?.emergency).toBe(true);
+  });
+
+  it('goes over the same way backing round it', () => {
+    lay(bend(RADIUS));
+    // Its rear to the curve: it backs up the Z axis and round to the left as it goes.
+    const back: VehicleSpec = { ...LOCO, reverseSpeed: 33 };
+    stand([back], -60, { name: 'train', yaw: Math.PI, speed: -limit * 1.2 });
+    man('train-0');
+    run(20);
+    const [x, , z] = at('train-0');
+    expect(derailed('train-0')).toBe(true);
+    expect(Math.hypot(x - RADIUS, z)).toBeGreaterThan(RADIUS + 4);
+    // It faces the way it came, so its left side is the one on the outside.
+    expect(w.get('train-0', VehicleState)?.roll).toBeLessThan(-1);
+  });
+
+  it('is not thrown by the corners and faults of mapped track', () => {
+    // A gentle curve drawn with a corner every 45 m, at full speed.
+    lay(bend(350, 45));
+    const ids = stand([LOCO, CAR, CAR, CAR], -40, { name: 'train', speed: 33 });
+    man('train-0');
+    run(20);
+    expect(ids.some(derailed)).toBe(false);
+    // A line that doubles back on itself and runs on, as a few in the map do.
+    const network = new TrackNetwork();
+    network.set('fold', [
+      { points: [...line([0, -600], [0, 0]), [0.6, -5], [1.2, 0], ...line([1.2, 20], [1.2, 600])] },
+    ]);
+    lay(network);
+    stand([LOCO], -60, { name: 'train', speed: 20 });
+    man('train-0');
+    run(8);
+    expect(derailed('train-0')).toBe(false);
+  });
+
+  it('warns of a curve or an end of track the train is too fast for', () => {
+    lay(bend(RADIUS));
+    const track = env.track as TrackGuide;
+    stand([LOCO, CAR], -400, { name: 'train', speed: limit * 1.1 });
+    const curve = railHazard(w, 'train-0', track, 1000);
+    expect(curve?.kind).toBe('curve');
+    expect(curve?.speed).toBeLessThan(limit * 1.1);
+    expect(curve?.distance).toBeGreaterThan(400 - LOCO_HALF - 15);
+    expect(curve?.distance).toBeLessThan(400 - LOCO_HALF + 40);
+    expect(railHazard(w, 'train-0', track, 200)).toBeUndefined();
+    w.patch('train-0', VehicleState, { speed: limit * 0.9 });
+    expect(railHazard(w, 'train-0', track, 1000)).toBeUndefined();
+    // Backing, the line ends 1100 m behind it.
+    w.patch('train-0', VehicleState, { speed: -10 });
+    const end = railHazard(w, 'train-0', track, 2000);
+    expect(end?.kind).toBe('end');
+    expect(end?.distance).toBeCloseTo(1100 - LOCO_HALF - CAR_HALF * 2, 0);
+    expect(end?.speed).toBe(RAIL_END_SPEED);
   });
 });
