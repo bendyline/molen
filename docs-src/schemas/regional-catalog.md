@@ -182,6 +182,16 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "river": {
+                "description": "Still water's color where this rule set applies (rivers, canals, docks and basins), where it is not `water`'s: a river carries its silt and its algae past clear lakes and a blue sea. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "pond": {
+                "description": "A pond's color where this rule set applies (standing water a few hundred meters across at most), where it is neither `water`'s nor `river`'s: a village tank is dark green beside a brown river. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "fixed": {
                 "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
                 "type": "array",
@@ -277,7 +287,7 @@ Composable ecological and architectural channels with explicit dependency versio
                   "default": 2,
                   "type": "number",
                   "minimum": 0,
-                  "description": "Minimum spacing hint in meters."
+                  "description": "Minimum spacing hint in meters. Plants stand one to a jittered cell 1/0.3 of it across, so it also caps the stand: at most 900 / minSpacing² plants a hectare."
                 },
                 "rows": {
                   "type": "object",
@@ -416,6 +426,74 @@ Composable ecological and architectural channels with explicit dependency versio
                   ],
                   "additionalProperties": false,
                   "description": "Noise-modulated density for natural clumps and clearings."
+                },
+                "canopy": {
+                  "type": "object",
+                  "properties": {
+                    "full": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 0.95,
+                      "description": "Observed share of the ground under trees at which densityPerHectare stands."
+                    },
+                    "unknown": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of densityPerHectare planted where the host observes no canopy data."
+                    }
+                  },
+                  "required": [
+                    "full"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Plant to the tree cover observed from above, where the host has it (ScatterSampleInput.canopyAt): none on ground seen treeless, densityPerHectare on ground with `full` of it under trees, and between them the density whose crowns cover the observed share."
+                },
+                "standHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100,
+                  "description": "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size."
+                },
+                "edges": {
+                  "type": "object",
+                  "properties": {
+                    "within": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 60,
+                      "description": "Distance from the mapped edge of the ground that counts as its edge, meters."
+                    },
+                    "gain": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20,
+                      "description": "Cover planted at the edge, times the rule."
+                    },
+                    "inside": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Cover planted away from the edge, times the rule."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Labels this holds for; elsewhere the rule plants evenly. Omitted, all of its own."
+                    }
+                  },
+                  "required": [
+                    "within",
+                    "gain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field and not in it. Multiplies the observed cover of a rule with canopy, else its density."
                 },
                 "layer": {
                   "default": "canopy",
@@ -913,6 +991,11 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "pasture": {
+                "description": "The color of the region's grazed and mown fields, in place of the crop's own.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "plots": {
                 "description": "Smallholdings: on the finest tiles each field is divided into plots about this size, laid along the field's edges, each with its own crop from the mixture. A visual prior, not surveyed parcels.",
                 "type": "object",
@@ -1032,6 +1115,16 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "river": {
+                "description": "Still water's color where this rule set applies (rivers, canals, docks and basins), where it is not `water`'s: a river carries its silt and its algae past clear lakes and a blue sea. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "pond": {
+                "description": "A pond's color where this rule set applies (standing water a few hundred meters across at most), where it is neither `water`'s nor `river`'s: a village tank is dark green beside a brown river. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "fixed": {
                 "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
                 "type": "array",
@@ -1098,7 +1191,7 @@ Composable ecological and architectural channels with explicit dependency versio
                   "roads": {
                     "type": "number",
                     "minimum": 0,
-                    "description": "Clearance from road edges, meters."
+                    "description": "Clearance from road edges, meters; from footpaths at most 1.5 of it."
                   },
                   "buildings": {
                     "type": "number",
@@ -1203,7 +1296,7 @@ Composable ecological and architectural channels with explicit dependency versio
                   "default": 2,
                   "type": "number",
                   "minimum": 0,
-                  "description": "Minimum spacing hint in meters."
+                  "description": "Minimum spacing hint in meters. Plants stand one to a jittered cell 1/0.3 of it across, so it also caps the stand: at most 900 / minSpacing² plants a hectare."
                 },
                 "rows": {
                   "type": "object",
@@ -1342,6 +1435,74 @@ Composable ecological and architectural channels with explicit dependency versio
                   ],
                   "additionalProperties": false,
                   "description": "Noise-modulated density for natural clumps and clearings."
+                },
+                "canopy": {
+                  "type": "object",
+                  "properties": {
+                    "full": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 0.95,
+                      "description": "Observed share of the ground under trees at which densityPerHectare stands."
+                    },
+                    "unknown": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of densityPerHectare planted where the host observes no canopy data."
+                    }
+                  },
+                  "required": [
+                    "full"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Plant to the tree cover observed from above, where the host has it (ScatterSampleInput.canopyAt): none on ground seen treeless, densityPerHectare on ground with `full` of it under trees, and between them the density whose crowns cover the observed share."
+                },
+                "standHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100,
+                  "description": "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size."
+                },
+                "edges": {
+                  "type": "object",
+                  "properties": {
+                    "within": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 60,
+                      "description": "Distance from the mapped edge of the ground that counts as its edge, meters."
+                    },
+                    "gain": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20,
+                      "description": "Cover planted at the edge, times the rule."
+                    },
+                    "inside": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Cover planted away from the edge, times the rule."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Labels this holds for; elsewhere the rule plants evenly. Omitted, all of its own."
+                    }
+                  },
+                  "required": [
+                    "within",
+                    "gain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field and not in it. Multiplies the observed cover of a rule with canopy, else its density."
                 },
                 "layer": {
                   "default": "canopy",
@@ -1910,6 +2071,69 @@ Composable ecological and architectural channels with explicit dependency versio
           "ripe",
           "sowingMonth",
           "growingMonths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "waters": {
+      "description": "Named waters whose color is not their habitat's: a silty river, a clear lake. The nearest path within its own reach answers.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                {
+                  "type": "number",
+                  "minimum": -85,
+                  "maximum": 85
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "The water's course as coarse [longitude, latitude] points."
+          },
+          "reach": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200000,
+            "description": "Metres to either side of the path within which water is this one."
+          },
+          "water": {
+            "description": "Open water's color there, over the habitat's `surface.water`.",
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "river": {
+            "description": "Still water's color there, over the habitat's `surface.river`.",
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "path",
+          "reach"
         ],
         "additionalProperties": false
       }
