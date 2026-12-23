@@ -61,7 +61,7 @@ describe('terrain water rendering backends', () => {
   it('gives still water a color of its own, read live by both backends', async () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const material = createTerrainWaterMaterial({ stillColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@10:still:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@11:still:[]');
     const uniform = shaderUniforms(material).get('terrainWaterStillColor');
     // The host's own object: a change to it is the next frame's color.
     expect(uniform?.value).toBe(stillColor);
@@ -79,7 +79,7 @@ describe('terrain water rendering backends', () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const pondColor = new THREE.Color('#354732');
     const material = createTerrainWaterMaterial({ stillColor, pondColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@10:still:pond:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@11:still:pond:[]');
     expect(shaderUniforms(material).get('terrainWaterPondColor')?.value).toBe(pondColor);
     const node = await createTerrainWaterMaterialAsync({ stillColor, pondColor }, 'webgpu');
     if (!('isMeshPhysicalNodeMaterial' in node)) throw new Error('Expected node water');
@@ -93,7 +93,7 @@ describe('terrain water rendering backends', () => {
   it('shows the sky it is given at a slant, read live by both backends', async () => {
     const sky = { horizon: new THREE.Color(0.4, 0.5, 0.7), zenith: new THREE.Color(0.1, 0.2, 0.5) };
     const material = createTerrainWaterMaterial({ sky });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@10:sky:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@11:sky:[]');
     const uniforms = shaderUniforms(material);
     expect(uniforms.get('terrainWaterSkyHorizon')?.value).toBe(sky.horizon);
     expect(uniforms.get('terrainWaterSkyZenith')?.value).toBe(sky.zenith);
@@ -119,10 +119,32 @@ describe('terrain water rendering backends', () => {
     for (const each of [material, node, plain]) each.dispose();
   });
 
+  it('leaves the sky to the frame reflections while they are on, so it is not shown twice', () => {
+    const sky = { horizon: new THREE.Color(0.4, 0.5, 0.7), zenith: new THREE.Color(0.1, 0.2, 0.5) };
+    const material = createTerrainWaterMaterial({ sky });
+    const shader = {
+      uniforms: {},
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader,
+    } as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    const { fragmentShader } = shader;
+    // With them on, the mirror takes the place of all reflected light, the sky's included...
+    expect(fragmentShader).toMatch(
+      /if \(molenSeenLimits\.x > 0\.0\) \{[\s\S]*reflectedLight\.indirectSpecular = light \* share;/,
+    );
+    // ...so the sky given as glow is added only on the other side of the same test.
+    expect(fragmentShader).toMatch(
+      /#ifdef MOLEN_SEEN\s+if \(molenSeenLimits\.x <= 0\.0\)\s+#endif\s+\{[^{}]*totalEmissiveRadiance \+=/,
+    );
+    expect(fragmentShader.match(/totalEmissiveRadiance \+=/g)).toHaveLength(1);
+    material.dispose();
+  });
+
   it('keeps the asynchronous default on the original WebGL material', async () => {
     const material = await createTerrainWaterMaterialAsync();
     expect(material).toBeInstanceOf(THREE.MeshPhysicalMaterial);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@10:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@11:[]');
     material.dispose();
   });
 

@@ -177,7 +177,8 @@ export interface TerrainWaterMaterialOptions {
    * coasts in sun: a median L* of 38 and b* of -15, where near-black lakes were drawn at 13 and
    * -1). An environment map made to light surfaces does not carry that: its blue is held back so
    * that shade is not navy, and a tone curve presses the little it adds down again. Weighted by
-   * the water's own Fresnel reflectance and nothing seen from above.
+   * the water's own Fresnel reflectance and nothing seen from above. While a WebGL renderer's screen
+   * reflections are on, the water reflects the sky as the frame draws it and this is not added.
    */
   sky?: { readonly horizon: THREE.Color; readonly zenith: THREE.Color };
   roughness?: number;
@@ -438,7 +439,11 @@ export function createTerrainWaterMaterial(
         `#include <emissivemap_fragment>
          ${
            options.sky
-             ? `{
+             ? `// Where the frame's reflections are on, WATER_MIRROR_GLSL shows the sky in full itself.
+           #ifdef MOLEN_SEEN
+           if (molenSeenLimits.x <= 0.0)
+           #endif
+           {
            vec3 terrainWaterToView = normalize(vViewPosition);
            float terrainWaterFacing = clamp(dot(normal, terrainWaterToView), 0.0, 1.0);
            float terrainWaterFresnel = ${literal(WATER_SKY.headOn)} +
@@ -500,7 +505,7 @@ export function createTerrainWaterMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-water@10:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
+    `terrain-water@11:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
