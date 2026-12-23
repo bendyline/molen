@@ -215,7 +215,7 @@ const DASH = {
     foot: 0.03,
   },
   wave: {
-    lift: (u) => 0.03 * Math.abs(u) ** 3,
+    lift: (u) => 0.03 * Math.pow(Math.abs(u), 3),
     brow: (u) => 0.036 - 0.026 * Math.abs(u) ** 2,
     lip: 0.028,
     foot: 0.035,
@@ -301,7 +301,7 @@ export function clusterHood(d, form, { x, y, z, w, h, material, reach = 0.034 })
         : Array.from({ length: n + 1 }, (_, i) => {
             const u = -1 + (2 * i) / n,
               e = form === 'round' ? 2 : 3.4,
-              arch = Math.pow(Math.max(0, 1 - Math.abs(u) ** e), 1 / e);
+              arch = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), e)), 1 / e);
             return [
               u,
               form === 'twin' ? 0.72 * arch + 0.28 * arch * swell(Math.abs(u), 0.5, 0.5) : arch,

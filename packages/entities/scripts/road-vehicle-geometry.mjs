@@ -8388,7 +8388,10 @@ export function roadVehicleModel(recipe) {
         tailSet: lines.tail
           ? (y, z = -L / 2) => {
               const start = axleRear - arch - 0.02;
-              return lines.tail(y) * Math.max(0, Math.min(1, (start - z) / (start + L / 2))) ** 1.5;
+              return (
+                lines.tail(y) *
+                Math.pow(Math.max(0, Math.min(1, (start - z) / (start + L / 2))), 1.5)
+              );
             }
           : undefined,
         tailRows: lines.tailRows,

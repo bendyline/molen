@@ -326,7 +326,7 @@ export function clubSeat(d, { at, turned = false, width = 0.46, leather, trim })
       d.add(geometry.applyMatrix4(m), material);
     };
   const soft = { across: 4, along: 4 },
-    bolstered = (u) => 0.018 * Math.abs(u) ** 3;
+    bolstered = (u) => 0.018 * Math.pow(Math.abs(u), 3);
   put(
     cushion([width, 0.14, 0.52], { ...soft, radius: 0.045, shape: bolstered }),
     [0, 0.4, 0.02],

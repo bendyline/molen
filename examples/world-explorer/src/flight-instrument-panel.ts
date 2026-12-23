@@ -26,18 +26,24 @@ export function createFlightInstrumentPanel(enabled = true): {
   const display = createAircraftInstrumentDisplay(canvas);
   let model: THREE.Object3D | undefined;
   let views: AircraftInstrumentView[] = [];
+  /** A glass cockpit's scales own a canvas and texture each; cropped dials own nothing. */
+  const release = (): void => {
+    for (const view of views) view.dispose?.();
+    views = [];
+  };
   return {
     update(source, external, nowMs) {
       if (!enabled || !external || source === undefined) {
         panel.hidden = true;
         if (!source && model) {
           model = undefined;
-          views = [];
+          release();
         }
         return;
       }
       if (model !== source.model) {
         model = source.model;
+        release();
         views = createAircraftInstrumentViews(source);
         panel.style.setProperty('--instrument-count', String(views.length));
         title.textContent = source.spec.label;
@@ -58,7 +64,7 @@ export function createFlightInstrumentPanel(enabled = true): {
       );
     },
     dispose() {
-      views = [];
+      release();
       model = undefined;
       display.dispose();
       panel.remove();

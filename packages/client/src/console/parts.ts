@@ -28,7 +28,7 @@ export interface ConsolePart {
   dispose(): void;
 }
 
-/** Values that change when any of `nodes` moves, shows or hides, or changes material. */
+/** Values that change when any of `nodes` moves, shows, hides, changes material or is repainted. */
 function readPose(nodes: readonly THREE.Object3D[], out: unknown[]): void {
   out.length = 0;
   for (const node of nodes) {
@@ -43,7 +43,11 @@ function readPose(nodes: readonly THREE.Object3D[], out: unknown[]): void {
         node.rotation.y,
         node.rotation.z,
       );
-    out.push(node.visible, (node as THREE.Mesh).material);
+    const material = (node as THREE.Mesh).material as THREE.Material & {
+      map?: THREE.Texture | null;
+    };
+    // A glass cockpit's scale (`AircraftDisplays.tapeView`) never moves: its picture changes.
+    out.push(node.visible, material, material?.map?.version);
   }
 }
 
@@ -125,9 +129,9 @@ export function createControlPart(options: {
 
 /**
  * A dial: one cropped from the cockpit (`createAircraftInstrumentViews`), whose copies follow the
- * live needles, so it needs the model's world matrices current before `pose`, or one of the kit
- * (`createSpeedometerView`), which reads its own source. Disposing the part disposes a view that
- * owns its resources.
+ * live needles, so it needs the model's world matrices current before `pose`, a glass cockpit's
+ * scale, which repaints itself, or one of the kit (`createSpeedometerView`), which reads its own
+ * source. Disposing the part disposes a view that owns its resources.
  */
 export function createGaugePart(id: string, view: AircraftInstrumentView): ConsolePart {
   view.scene.background = null;

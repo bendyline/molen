@@ -470,7 +470,7 @@ describe('surface styles', () => {
     });
     const cars = object.userData.vehicles as unknown[];
     const digest = createHash('sha256').update(JSON.stringify(cars)).digest('hex').slice(0, 16);
-    expect({ count: cars.length, digest }).toEqual({ count: 30, digest: '896ea3cea8b7f8e7' });
+    expect({ count: cars.length, digest }).toEqual({ count: 30, digest: '81c7dbd8dbcbf298' });
   });
 
   it('draws parked cars from an injected vehicle list', () => {
@@ -483,7 +483,7 @@ describe('surface styles', () => {
     };
     const same = place(fromLibrary).cars;
     const digest = createHash('sha256').update(JSON.stringify(same)).digest('hex').slice(0, 16);
-    expect(digest).toBe('896ea3cea8b7f8e7');
+    expect(digest).toBe('81c7dbd8dbcbf298');
     const van = fromLibrary.find((vehicle) => vehicle.id === 'molen.entities.vehicle.van');
     expect(van).toBeDefined();
     const vans = place([van as TerrainParkedVehicle]).cars;

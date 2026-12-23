@@ -870,7 +870,7 @@ export function flightDeck(ctx, style) {
           y = ctx.sill(z) - drop,
           x = room(z, y, 0.035),
           // Runs out at both ends.
-          k = wide * Math.sin(PI * clamp01(0.08 + (0.84 * i) / 8)) ** (2 ** 0.5);
+          k = wide * Math.pow(Math.sin(PI * clamp01(0.08 + (0.84 * i) / 8)), 2 ** 0.5);
         return [
           [side * x, y + 0.012, z],
           [side * (x - k * 0.8), y + 0.01, z],

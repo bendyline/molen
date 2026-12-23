@@ -131,10 +131,10 @@ export function curve(points) {
       a = knots[i][1],
       b = knots[i + 1][1];
     return (
-      a * (2 * t ** 3 - 3 * t ** 2 + 1) +
-      m[i] * h[i] * (t ** 3 - 2 * t ** 2 + t) +
-      b * (3 * t ** 2 - 2 * t ** 3) +
-      m[i + 1] * h[i] * (t ** 3 - t ** 2)
+      a * (2 * Math.pow(t, 3) - 3 * t ** 2 + 1) +
+      m[i] * h[i] * (Math.pow(t, 3) - 2 * t ** 2 + t) +
+      b * (3 * t ** 2 - 2 * Math.pow(t, 3)) +
+      m[i + 1] * h[i] * (Math.pow(t, 3) - t ** 2)
     );
   };
 }
