@@ -17,6 +17,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A newer push to a pull request cancels this job, and each job below that reads GLBs, in the
+    # runs before it. `assets` has no such group: the next push starts from the bundle it builds.
+    # A push to main and a release each have a group of their own, so nothing cancels their checks.
+    concurrency:
+      group: ci-check-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     outputs:
       lods-key: ${{ steps.lods.outputs.key }}
       lods-passed: ${{ steps.lods-passed.outputs.cache-hit }}
@@ -56,6 +62,32 @@ jobs:
     permissions:
       contents: write
 
+  # Whether this run still has the pull request's newest commit. A run can wait hours for its bundle,
+  # and by then its jobs would cancel a newer run's: a group cancels whichever job is running, not
+  # the older one. When GitHub does not answer, the jobs run.
+  newest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [check, assets]
+    outputs:
+      newest: ${{ steps.head.outputs.newest }}
+    steps:
+      - id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          newest=true
+          if [ -n "$PR" ]; then
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$PR/head" --jq .object.sha) || head=$HEAD
+            if [ "$head" != "$HEAD" ]; then
+              newest=false
+              echo "::notice::$HEAD is no longer the newest commit of #$PR ($head is). Its remaining checks are skipped."
+            fi
+          fi
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
+
   # The jobs below read repository GLBs. They wait for `assets`, which has published this commit's
   # bundle, and for `check`, so a failed fast check spends no runners on them. None of them builds
   # GLBs. `assets` itself keeps building when `check` fails, so the next push can start from it.
@@ -63,7 +95,11 @@ jobs:
     # The GLBs, sidecars and source bundles of this checkout agree with each other.
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    needs: [check, assets]
+    needs: [check, assets, newest]
+    if: needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-content-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -84,7 +120,11 @@ jobs:
     # generators still run and that no page carries a dead link or unescaped markup.
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    needs: [check, assets]
+    needs: [check, assets, newest]
+    if: needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-docs-site-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -102,7 +142,11 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    needs: [check, assets]
+    needs: [check, assets, newest]
+    if: needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-unit-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -122,8 +166,11 @@ jobs:
     # when those changed (scripts/lod-test-inputs.mjs) and not for every commit.
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    needs: [check, assets]
-    if: needs.check.outputs.lods-passed != 'true'
+    needs: [check, assets, newest]
+    if: needs.check.outputs.lods-passed != 'true' && needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-lods-${{ matrix.shard }}-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -159,7 +206,11 @@ jobs:
     # content packs with the packages. See scripts/smoke-packed.mjs.
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    needs: [check, assets]
+    needs: [check, assets, newest]
+    if: needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-packed-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -176,7 +227,11 @@ jobs:
   golden:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    needs: [check, assets]
+    needs: [check, assets, newest]
+    if: needs.newest.outputs.newest == 'true'
+    concurrency:
+      group: ci-golden-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
