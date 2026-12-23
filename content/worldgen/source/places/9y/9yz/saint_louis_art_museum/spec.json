@@ -9,21 +9,21 @@
     "longitude": -90.29455713993404,
     "latitude": 38.63931426943654
   },
-  "visualBrief": "The Cass Gilbert limestone Main Building has a raised central vaulted hall and large arched light. A pale colonnade and stone stair face Art Hill, while matching lower wings carry arched openings and small projecting pedimented bays.",
+  "visualBrief": "The Cass Gilbert limestone Main Building has a raised central vaulted hall with a tall three-part arched light. Pale colonnades face the broad Art Hill stair and a smaller south terrace. Arcaded clerestories and shallow patterned reliefs articulate the lower galleries.",
   "size": [
     108.17630004882812,
-    29.8212673664093,
-    72.6057014465332
+    29.88651204109192,
+    72.58856201171875
   ],
   "actualBounds": {
     "min": [
       -53.62419891357422,
       -2.700000047683716,
-      -31.31570053100586
+      -31.298561096191406
     ],
     "max": [
       54.552101135253906,
-      27.121267318725586,
+      27.186511993408203,
       41.290000915527344
     ]
   },
@@ -35,7 +35,8 @@
   "sourceFacts": [
     "The original Main Building opened in 1904 as the permanent Palace of Fine Arts.",
     "The measured portico faces Art Hill and the Fine Arts Drive forecourt.",
-    "The museum reports a 78-foot Sculpture Hall vault and arched clerestories."
+    "The museum reports a 78-foot Sculpture Hall vault and arched clerestories.",
+    "The original south portico faces its own terrace beside the newer East Building."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -71,14 +72,20 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Saint_Louis_Art_Museum_(SLAM).jpg",
+    "https://commons.wikimedia.org/wiki/File:Saint_Louis_Art_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Louis_Art_Museum.JPG",
+    "https://commons.wikimedia.org/wiki/File:St_louis_Art_Museum.jpg",
+    "https://www.slam.org/collection/objects/70467/",
     "https://www.slam.org/architecture/",
-    "https://www.slam.org/wp-content/uploads/2025/02/SLAM-Social-Narrative.pdf#page=3",
-    "https://www.slam.org/audio/abstraction-in-art-of-the-indigenous-americas/?stop=1",
-    "https://cassgilbertsociety.org/works/stl-art-museum/",
     "https://www.linkedin.com/posts/saint-louis-art-museum_art-in-the-architecture-sculpture-hall-inspired-activity-7260742882444095490-gfA1",
-    "https://www.usmodernist.org/AR/AR-1978-10.pdf#page=21",
     "https://www.slam.org/blog/art-in-the-architecture-more-than-20-medallions-of-influential-artists-adorn-museum-facade/",
-    "https://www.openstreetmap.org/way/40690459"
+    "https://www.openstreetmap.org/relation/20743888/history/1",
+    "https://www.openstreetmap.org/way/483555579/history",
+    "https://www.openstreetmap.org/relation/20743890/history",
+    "https://www.openstreetmap.org/way/590589637/history",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://epqs.nationalmap.gov/v1/json?x=-90.2941559&y=38.6395418&units=Meters&wkid=4326&includeDate=true"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -88,19 +95,22 @@
     ],
     "heading": 2.4905159321223955,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/40690459",
+    "source": "https://www.openstreetmap.org/relation/20743888/history/1",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bc4c0bbd9d27c6221a771fbb372e0e0bea0fece073bde2febb93fd1282281e7d",
     "orientationPolicy": "approximate-visualization",
-    "note": "The limestone central portico and low gallery wings occupy the retained W40690459 envelope, with the shallow north stair aligned to Art Hill. The independently mapped East Building, rear annex and public routes remain. The stair toe is fitted to the drawn sidewalk."
+    "note": "The Main Building occupies the retained historic envelope and faces Art Hill. The cutout combines current relation 20743888 v1 with the previously mapped Main Building extent, clipped away from the East Building and rear annex. The north stair tread meets modeled sidewalk grade within normal public DEM precision."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
     "Sculptural details, precise roof levels and the stair dimensions are medium-fi estimates.",
-    "The East Building, rear annex, independent equestrian monument and lines of Fine Arts Drive remain outside the model."
+    "The East Building, rear annex, independent equestrian monument and lines of Fine Arts Drive remain outside the model.",
+    "The rear colonnade and its detailing are an approximate exterior interpretation of the surviving portico inside its mapped projection."
   ],
   "qaCameras": [
     {
-      "name": "Art Hill entrance",
+      "name": "art-hill-entrance",
       "position": [
         -58,
         27,
@@ -114,7 +124,7 @@
       "fov": 42
     },
     {
-      "name": "Raised Sculpture Hall",
+      "name": "raised-sculpture-hall",
       "position": [
         92,
         52,
@@ -126,8 +136,46 @@
         -11
       ],
       "fov": 45
+    },
+    {
+      "name": "north-landing",
+      "position": [
+        -13,
+        4.4,
+        51
+      ],
+      "lookAt": [
+        0,
+        4.2,
+        32
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-portico",
+      "position": [
+        -9,
+        9,
+        -69
+      ],
+      "lookAt": [
+        1.8,
+        9.8,
+        -26
+      ],
+      "fov": 48
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.385,
+    "focus": {
+      "center": [
+        0,
+        8,
+        3
+      ]
+    }
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/9y/9yz/saint_louis_art_museum/models/geometry.mjs",
@@ -244,10 +292,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7938,
-    "vertices": 15710,
+    "triangles": 7134,
+    "vertices": 13786,
     "materials": 6,
-    "bytes": 664668,
-    "sha256": "sha256:2161165b7e68dde0d73d372940dc455338ab535e6b5715faafcf0fb1c4b1f29b"
+    "bytes": 585752,
+    "sha256": "sha256:5588c09733bb8d9699e305fd000c9a73e0816c2fc78d64cdcfc777d903cb0049"
   }
 }

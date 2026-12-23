@@ -12,10 +12,12 @@ import './install-deterministic-math.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildMaster as goldenGate } from '../../../content/worldgen/source/places/9q/9q8/golden-gate-bridge/models/runtime-lods.mjs';
 import { encodeGlb, MeshBufferBuilder } from '../dist/kernel.mjs';
 import { structureAssetSidecarPath } from './structure-asset-paths.mjs';
+import { readOptionalJson } from './structure-model-files.mjs';
 import { structureSourceDirectory } from './structure-source-paths.mjs';
 
 const check = process.argv.includes('--check');
@@ -25,10 +27,8 @@ const biome = resolve(
 );
 const names = ['golden-gate-bridge', 'sr-520-floating-bridge'];
 const white = [0.88, 0.9, 0.88];
-const steel = [0.78, 0.25, 0.11];
 const concrete = [0.58, 0.6, 0.58];
 const road = [0.16, 0.18, 0.19];
-const line = [0.93, 0.85, 0.56];
 const uv = [
   [0, 0],
   [1, 0],
@@ -160,54 +160,6 @@ function tube(out, slot, a, b, radius, color, sides = 8) {
   );
 }
 
-function goldenGate(out, spec) {
-  const main = spec.mainSpanMeters;
-  const side = spec.sideSpanMeters;
-  const towerX = main / 2;
-  const end = towerX + side;
-  const towerY = spec.towerHeightMeters;
-  const deckY = spec.deckHeightMeters;
-  const halfWidth = spec.widthMeters / 2;
-  // Span, asphalt, red supporting trusses, walkways and median stripes.
-  box(out, 'foundation', [-end, deckY - 5.5, -halfWidth], [end, deckY - 1.2, halfWidth], steel);
-  box(out, 'roof', [-end, deckY - 1.2, -halfWidth + 2], [end, deckY, halfWidth - 2], road);
-  for (const z of [-halfWidth + 0.8, halfWidth - 0.8]) {
-    box(out, 'trim', [-end, deckY, z - 0.35], [end, deckY + 2, z + 0.35], steel);
-    box(out, 'trim', [-end, deckY - 9, z - 0.65], [end, deckY - 5.5, z + 0.65], steel);
-  }
-  for (let x = -end + 18; x < end; x += 36) {
-    box(out, 'trim', [x, deckY + 0.03, -0.12], [Math.min(end, x + 12), deckY + 0.08, 0.12], line);
-  }
-  for (const x of [-towerX, towerX]) {
-    for (const z of [-halfWidth + 1.4, halfWidth - 1.4]) {
-      box(out, 'foundation', [x - 7, 0, z - 5.5], [x + 7, 6, z + 5.5], concrete);
-      box(out, 'wall', [x - 4.5, 5, z - 3.2], [x + 4.5, towerY, z + 3.2], steel);
-      for (const y of [95, 145, 194])
-        box(out, 'trim', [x - 5, y, z - 3.8], [x + 5, y + 2.2, z + 3.8], steel);
-    }
-    for (const y of [112, 178, 219])
-      box(out, 'trim', [x - 4.5, y, -halfWidth + 1], [x + 4.5, y + 4, halfWidth - 1], steel);
-  }
-  const cableY = (x) => {
-    const a = Math.abs(x);
-    if (a <= towerX) return deckY + 25 + (towerY - deckY - 25) * (a / towerX) ** 2;
-    return towerY + (deckY + 12 - towerY) * ((a - towerX) / side);
-  };
-  for (const z of [-halfWidth + 1.4, halfWidth - 1.4]) {
-    for (let x = -end; x < end; x += 16) {
-      const next = Math.min(end, x + 16);
-      tube(out, 'wall', [x, cableY(x), z], [next, cableY(next), z], 0.9, steel, 6);
-    }
-    for (let x = -end + 24; x < end; x += 24) {
-      const top = cableY(x);
-      if (top > deckY + 6) tube(out, 'trim', [x, deckY + 2, z], [x, top, z], 0.17, steel, 5);
-    }
-  }
-  for (let x = -end + 18; x < end; x += 36)
-    for (const z of [-halfWidth + 0.8, halfWidth - 0.8])
-      tube(out, 'trim', [x, deckY - 9, z], [Math.min(end, x + 18), deckY - 5.5, z], 0.25, steel, 4);
-}
-
 function sr520(out, spec) {
   const length = spec.lengthMeters;
   const end = length / 2;
@@ -299,7 +251,11 @@ function previewScene(name, spec) {
         id: 'structure',
         components: {
           transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
-          renderable: { kind: 'gltf', ref: spec.id, shadows: { cast: true, receive: true } },
+          renderable: {
+            kind: 'gltf',
+            ref: spec.assetId ?? spec.id,
+            shadows: { cast: true, receive: true },
+          },
         },
       },
       {
@@ -349,7 +305,11 @@ async function emit(path, bytes, textFile = false) {
   if (check) {
     if (path.endsWith('.glb')) return;
     const previous = await readFile(path);
-    const same = previous.equals(bytes) || (textFile && unpinned(previous) === unpinned(bytes));
+    const normalize = (value) => {
+      const text = unpinned(value);
+      return basename(path) === 'source.json' ? JSON.stringify(JSON.parse(text)) : text;
+    };
+    const same = previous.equals(bytes) || (textFile && normalize(previous) === normalize(bytes));
     if (!same) throw new Error(`${path}: generated source is stale`);
   } else {
     await mkdir(resolve(path, '..'), { recursive: true });
@@ -368,18 +328,28 @@ function formattedJson(value, path) {
 
 for (const name of names) {
   const dir = structureSourceDirectory(name);
+  const manifestPath = resolve(dir, 'source.json');
+  const registeredFiles = (await readOptionalJson(manifestPath))?.files;
+  const registeredDocuments = registeredFiles?.documents ?? [];
   const spec = JSON.parse(await readFile(resolve(dir, 'spec.json'), 'utf8'));
-  if (spec.generator !== name || typeof spec.id !== 'string')
+  const assetId = spec.assetId ?? spec.id;
+  if (spec.generator !== name || typeof assetId !== 'string')
     throw new Error(`${name}: invalid spec`);
   const out = new MeshBufferBuilder();
   builders[name](out, spec);
   const buffers = out.finalize();
-  const materials = buffers.groups.map((group) => material[group.slot] ?? { name: group.slot });
+  const materials = buffers.groups.map(({ slot }) => {
+    const surface =
+      name === 'golden-gate-bridge' ? spec.runtimeLodOverlay.surfaces[slot] : undefined;
+    return surface
+      ? { name: surface.name, roughness: surface.roughness, metallic: surface.metallic }
+      : (material[slot] ?? { name: slot });
+  });
   const glb = Buffer.from(encodeGlb(buffers, materials, 'molen site structures'));
   const hash = `sha256:${createHash('sha256').update(glb).digest('hex')}`;
   const source = {
     format: 'molen/source-bundle@1',
-    id: spec.id,
+    id: assetId,
     kind: 'static-structure',
     title: spec.title,
     files: {
@@ -387,25 +357,50 @@ for (const name of names) {
       models: [
         {
           path: 'models/source.glb',
-          assetId: spec.id,
-          output: structureAssetSidecarPath(spec.id),
+          assetId,
+          output: structureAssetSidecarPath(assetId),
           pipeline: 'import',
           sha256: hash,
         },
       ],
+      ...(registeredFiles?.generators === undefined
+        ? {}
+        : { generators: registeredFiles.generators }),
       scripts: [],
       textures: [],
       sounds: [],
-      documents: ['README.md', 'preview.png'],
+      documents: [...new Set([...registeredDocuments, 'README.md', 'preview.png'])],
     },
   };
+  if (name === 'golden-gate-bridge') {
+    const actualBounds = {
+      min: [Infinity, Infinity, Infinity],
+      max: [-Infinity, -Infinity, -Infinity],
+    };
+    buffers.positions.forEach((value, index) => {
+      const axis = index % 3;
+      actualBounds.min[axis] = Math.min(actualBounds.min[axis], value);
+      actualBounds.max[axis] = Math.max(actualBounds.max[axis], value);
+    });
+    const mesh = {
+      triangles: buffers.triangleCount,
+      vertices: buffers.vertexCount,
+      materials: materials.length,
+      bytes: glb.byteLength,
+      sha256: hash,
+    };
+    await emit(
+      resolve(dir, 'spec.json'),
+      formattedJson({ ...spec, actualBounds, mesh }, `${name}/spec.json`),
+    );
+  }
   await emit(resolve(dir, 'models/source.glb'), glb);
   await emit(
     resolve(dir, 'scene.json'),
     formattedJson(previewScene(name, spec), `${name}/scene.json`),
     true,
   );
-  await emit(resolve(dir, 'source.json'), formattedJson(source, `${name}/source.json`), true);
+  await emit(manifestPath, formattedJson(source, `${name}/source.json`), true);
   console.log(
     `${name}: ${buffers.triangleCount} triangles, ${buffers.vertexCount} vertices, ${glb.byteLength} bytes`,
   );

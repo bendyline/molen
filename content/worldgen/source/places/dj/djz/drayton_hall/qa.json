@@ -71,8 +71,11 @@
   "captureReportHash": "sha256:f312d972e5350a6da11b3cc7780ea649d98550e232550dae228d2525001c79b8",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:d6290e538122290eaf2d2f5f56c590d1d3ba05385641896092ce270321be4273",
-    "mapGeometryHash": "sha256:72113b65685f955565364681ce1153fc1845b48eaa04a2adbba3707cc074b0ae",
+    "placementHash": "sha256:4f3a6fda6c77dc1c634c55b64533abd318a6d7db65c85adbcca2042e0d73c1af",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "reviewedOn": "2026-12-22",
+    "captureReportHash": "sha256:f1e14aee01af21531fb354f6ad2589494a55e72d06c0afa5e1038962df6474c6",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:11f96eda6cdb2e4165b26696cbfdf68c52d7ac6fa6f9270881477e062821cbf5",
@@ -92,9 +95,34 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "The named mapped building provides position and orientation. Survey dimensions control the masonry rectangle and approach projections. In the original unmasked site terrain, both pairs of steps meet the surrounding grade."
+    "notes": "OSM way 195419323 v2 reproduces the model frame. Its fine proxy is captured at 99.93%. An additional outline matches only the isolated whole-hall component of the coarse map tile and preserves the other components. In the matched coarse view it removes the procedural wall across the land-side portico. Both pairs of stairs remain seated in the fine Earth views, consistent with the public-domain photograph and HABS plan. The 1 m USGS approach reading is 4.1647 m and the settled Terrarium provider reads 2.5940 m. This is an approximate relative fit, with the existing terrain-referenced elevation intact.",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:d6290e538122290eaf2d2f5f56c590d1d3ba05385641896092ce270321be4273",
+      "mapGeometryHash": "sha256:72113b65685f955565364681ce1153fc1845b48eaa04a2adbba3707cc074b0ae",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:11f96eda6cdb2e4165b26696cbfdf68c52d7ac6fa6f9270881477e062821cbf5",
+        "descriptorHash": "sha256:90da78cd48b2d8fb1ae8ae565117f4a10e655efca75c0f9d1e728084373006ec",
+        "heightfieldHash": "sha256:a609f72581d6dbec7a42346511a2ac2ddaf6dfa4b4ed8325303ce63aaa912c40",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 2.58,
+        "absoluteHeightRangeMeters": [
+          0.9075,
+          3.6849
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The named mapped building provides position and orientation. Survey dimensions control the masonry rectangle and approach projections. In the original unmasked site terrain, both pairs of steps meet the surrounding grade."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

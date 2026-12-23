@@ -18,4 +18,4 @@ Original256m129x129field/16641heights/1rawtile/datum1.9318m fixedbeforefloors/se
 
 AllfourLODs retainwholemappedbody/fullroof/ridge/gableends/pilasters/frontentry/raisedgablepanel. Districtandhigherrestoreplainroundgablecartouche/doorandwindowframes; streetaddsdrains, closeuproofcorrugation/doorflutes. Cartoucheis a plainarchitecturaldisk, notcopiedsymbol/artwork. ParentPier2ensemble remainsunfinished.
 
-Build: `node content/worldgen/source/places/ws/wsj/dayi_c7_north_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3936 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/dayi_c7_north_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3952 triangles; 5 materials; no embedded photographs.

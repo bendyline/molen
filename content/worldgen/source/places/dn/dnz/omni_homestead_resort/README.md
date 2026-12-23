@@ -14,4 +14,4 @@ The landmark designation and photos constrain the major sections, color and fron
 
 An unmodified elevation field establishes the valley grade. The exact building floor datum and historical grade are not surveyed.
 
-Build: `node content/worldgen/source/places/dn/dnz/omni_homestead_resort/models/generate-omni-homestead-resort.mjs`. Add `--check` to verify exact regeneration. 16246 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnz/omni_homestead_resort/models/generate-omni-homestead-resort.mjs`. Add `--check` to verify exact regeneration. 16252 triangles; 6 materials; no embedded photographs.

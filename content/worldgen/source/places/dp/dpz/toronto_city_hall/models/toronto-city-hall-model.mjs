@@ -222,7 +222,7 @@ function podiumAndRamp(out, lod) {
       'glass',
       lerp(a, center, 0.015),
       lerp(b, center, 0.015),
-      -1.1,
+      s.podiumFoundationY,
       s.podiumRoof,
       order,
       tone.podiumGlass,
@@ -244,7 +244,7 @@ function podiumAndRamp(out, lod) {
         box(
           out,
           'concrete',
-          [x - 0.23, -1.3, z - 0.23],
+          [x - 0.23, s.podiumFoundationY, z - 0.23],
           [x + 0.23, s.podiumRoof - 0.95, z + 0.23],
           tone.stone,
         );
@@ -268,27 +268,25 @@ function podiumAndRamp(out, lod) {
       );
     }
   }
-  const path = [
-    [42, 49, 7.99],
-    [50, 49, 7.62],
-    [59, 52, 6.64],
-    [67, 58, 5.35],
-    [73, 65, 3.9],
-    [77, 72, 2.54],
-    [81, 81, 0.88],
-    [82, 86, 0.06],
+  const { width, roofAttachment, stations, landingEdges } = plan.ceremonialRamp;
+  const path = stations.map(({ xz: [x, z], deckY }) => [x, z, deckY]);
+  const attachment = [
+    (roofAttachment[0][0] + roofAttachment[1][0]) * 0.5,
+    (roofAttachment[0][1] + roofAttachment[1][1]) * 0.5,
   ];
   const rails = path.map(([x, z, h], i) => {
-    const a = path[Math.max(0, i - 1)],
-      b = path[Math.min(path.length - 1, i + 1)];
-    const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      dx = (2.1 * (b[1] - a[1])) / d,
-      dz = (-2.1 * (b[0] - a[0])) / d;
+    if (i === path.length - 1) return landingEdges.toReversed().map(({ xz: [lx, lz] }) => [lx, h, lz]);
+    const a = i === 0 ? attachment : path[i - 1];
+    const b = path[i + 1];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const dx = (width * 0.5 * (b[1] - a[1])) / d;
+    const dz = (-width * 0.5 * (b[0] - a[0])) / d;
     return [
       [x + dx, h, z + dz],
       [x - dx, h, z - dz],
     ];
   });
+  rails.unshift(roofAttachment.toReversed().map(([x, z]) => [x, s.podiumRoof, z]));
   for (let i = 1; i < rails.length; i++) {
     const [a, b] = rails[i - 1],
       [d, c] = rails[i];
@@ -305,9 +303,9 @@ function podiumAndRamp(out, lod) {
       face(out, 'concrete', [l, r, railsAt(r, -0.42), railsAt(l, -0.42)], tone.stone);
       if (lod) face(out, 'concrete', [l, railsAt(l, 0.62), railsAt(r, 0.62), r], tone.stone);
     }
-    if (lod > 1 && i % 2 === 1 && a[1] > 1.2) {
-      const [x, z, h] = path[i - 1];
-      box(out, 'concrete', [x - 0.31, -1.3, z - 0.31], [x + 0.31, h - 0.32, z + 0.31], tone.stone);
+    if (lod > 1 && i % 2 === 0 && a[1] > 1.2) {
+      const [x, z, h] = path[i - 2];
+      box(out, 'concrete', [x - 0.31, s.podiumFoundationY, z - 0.31], [x + 0.31, h - 0.32, z + 0.31], tone.stone);
     }
   }
 }

@@ -398,9 +398,10 @@ function pediment(o, f, x, y, w, d, segment, depth) {
 }
 function longFacade(o, f, d) {
   const bay = f.len / 7;
+  const projection = 0.26;
   for (let j = 0; j < 7; j++) {
     const x = (j + 0.5) * bay,
-      z = j >= 2 && j <= 4 ? 0.26 : 0,
+      z = j >= 2 && j <= 4 ? projection : 0,
       win = [];
     for (const [y, h, w] of [
       [0.65, 1.42, 1.32],
@@ -442,9 +443,23 @@ function longFacade(o, f, d) {
       box(o, 'trim', m[0], m[1] - 0.16, m[2], 0.28, 0.31, 0.22);
     }
   }
+  const origin = f.P(0, 0);
+  const along = f.P(1, 0).map((coordinate, index) => coordinate - origin[index]);
+  for (const [edge, sign] of [
+    [2, -1],
+    [5, 1],
+  ]) {
+    const x = edge * bay;
+    Q(
+      o,
+      'wall',
+      [f.P(x, 3.2), f.P(x, 3.2, projection), f.P(x, 21.8, projection), f.P(x, 21.8)],
+      along.map((component) => component * sign),
+    );
+  }
   for (let j = 0; j <= 7; j++) {
     const x = j * bay,
-      z = j >= 2 && j <= 5 ? 0.26 : 0;
+      z = j >= 2 && j <= 5 ? projection : 0;
     for (const [lo, hi, up] of [
       [3.45, 11.1, false],
       [11.9, 20.1, true],
@@ -494,26 +509,35 @@ function parapet(o, r, y, d) {
   for (let i = 0; i < r.length; i++) {
     const f = face(r, i),
       n = Math.max(1, Math.round(f.len / 1.2));
-    block(o, 'trim', f, 0, y, f.len, y + 0.18, -0.14, 0.28, d);
-    block(o, 'trim', f, 0, y + 1.0, f.len, y + 1.2, -0.14, 0.32, d);
+    // The parapet is visible from above the roof as well as from the street.
+    block(o, 'trim', f, 0, y, f.len, y + 0.18, -0.14, 0.28, 2);
+    block(o, 'trim', f, 0, y + 1.0, f.len, y + 1.2, -0.14, 0.32, 2);
     if (d === 0) {
-      rect(o, 'wall', f, 0, y + 0.18, f.len, y + 1, 0.02);
+      block(o, 'wall', f, 0, y + 0.18, f.len, y + 1, -0.14, 0.02, 2);
       continue;
     }
     for (let j = 0; j <= n; j++) {
       const x = (f.len * j) / n;
-      rod(
-        o,
-        'trim',
-        f.P(x, y + 0.18, 0.02),
-        f.P(x, y + 1, 0.02),
-        d > 1 ? 0.16 : 0.13,
-        d > 1 ? 1 : 0,
-      );
+      if (d > 1) rod(o, 'trim', f.P(x, y + 0.18, 0.02), f.P(x, y + 1, 0.02), 0.16, 1);
+      else {
+        const points = [
+          f.P(x - 0.065, y + 0.18, 0.02),
+          f.P(x + 0.065, y + 0.18, 0.02),
+          f.P(x + 0.065, y + 1, 0.02),
+          f.P(x - 0.065, y + 1, 0.02),
+        ];
+        Q(o, 'trim', points, f.n);
+        Q(
+          o,
+          'trim',
+          points,
+          f.n.map((v) => -v),
+        );
+      }
     }
     for (let j = 0; j <= Math.round(f.len / 5.2); j++) {
       const x = (f.len * j) / Math.max(1, Math.round(f.len / 5.2));
-      block(o, 'trim', f, x - 0.3, y, x + 0.3, y + 1.12, -0.14, 0.32, d);
+      block(o, 'trim', f, x - 0.3, y, x + 0.3, y + 1.12, -0.14, 0.32, 2);
     }
   }
 }
@@ -622,7 +646,7 @@ function annex(o, d) {
       [17.85, 0.35],
     ])
       block(o, 'trim', f, 0, y, f.len, y + h, -0.05, 0.28, d);
-    block(o, 'trim', f, 0, 18.2, f.len, 19.2, -0.1, 0.15, d);
+    block(o, 'trim', f, 0, 18.2, f.len, 19.2, -0.1, 0.15, 2);
   }
   cap(o, 'roof', ANNEX, 18.35);
 }

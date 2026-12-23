@@ -345,7 +345,8 @@ function hall(out, bounds, eave, ridge, along, lod) {
       if (lod && major && i > 0)
         pier(out, f, a + i * bay, s.basementTop, eave - 0.31, 0.6, lod >= 2 ? lod : 0);
     }
-    archRow(out, f, a, b, s.basementTop + 0.012, eave - 0.044, windows, lod >= 2 ? 1 : 0);
+    // Sink the main wall edge into the offset mapped plinth beneath it to close the seam.
+    archRow(out, f, a, b, s.basementTop - 0.08, eave - 0.044, windows, lod >= 2 ? 1 : 0);
     if (lod) {
       ledge(out, 'band', f, a, b, eave - 0.15, 0.27, 0.22, c.bandDark);
       for (const y of [1.12, 1.68, eave - 0.65]) {

@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
@@ -24,6 +25,23 @@ const read = (name) => readFile(resolve(dir, name));
 const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
+const frame = await read('map-frame.json');
+const { anchor, heading, sourceUrl: mapSource, note } = JSON.parse(frame);
+const { references } = JSON.parse(await read('reference-rights.json'));
+spec.referencePages = references.map((reference) => reference.url);
+spec.geographicProposal = {
+  status: 'draft',
+  anchor,
+  heading,
+  groundModelY: 0,
+  source: mapSource,
+  sourceDocument: 'site-reference.json',
+  mapGeometrySource: 'map-frame.json',
+  mapGeometryHash: hashEvidenceText(frame),
+  note,
+};
+spec.mediumFiContext = { focus: { center: [0, 5, 0] } };
+source.files.documents = [...new Set([...source.files.documents, 'map-frame.json'])];
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);

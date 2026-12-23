@@ -29,7 +29,7 @@ export const surfaces = {
     roughness: 0.25,
     metallic: 0.02,
     doubleSided: true,
-    baseColorFactor: [0.71, 0.78, 0.76, 0.28],
+    baseColorFactor: [0.63, 0.76, 0.8, 0.38],
     alphaMode: 'BLEND',
   },
   canopyMetal: {
@@ -50,7 +50,7 @@ const granite = [0.56, 0.55, 0.525];
 const pale = [0.75, 0.727, 0.683];
 const window = [0.23, 0.3, 0.31];
 const slate = [0.38, 0.4, 0.395];
-const copper = [0.51, 0.61, 0.565];
+const copper = [0.31, 0.42, 0.365];
 const ref = 'palette:#ffffff';
 
 function face(out, slot, p, tint) {
@@ -251,7 +251,7 @@ function entrance(out, sign) {
 function sideCanopies(out, level) {
   const tint = [0.75, 0.81, 0.79];
   const edge = [0.36, 0.39, 0.38];
-  for (const { outline } of sitePlan.canopies) {
+  for (const { outline, sign } of sitePlan.canopies) {
     const roof = ([x, z]) => [x, 4.78 - (Math.abs(z) - 7.62) * 0.175, z];
     const roofVertices = outline.map(roof);
     const triangles = triangulate(outline.flat());
@@ -279,6 +279,11 @@ function sideCanopies(out, level) {
           z = a[1] + (b[1] - a[1]) * part;
         const top = roof([x, z]);
         fill(out, 'canopyMetal', x - 0.06, z - 0.06, x + 0.06, z + 0.06, 0, top[1], edge);
+        // Follow the existing post rhythm with sloped bars from the hall to the eave.
+        if (Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1])) {
+          const wall = roof([x, sign * 8.55]);
+          tubePath(out, 'canopyMetal', [[wall[0], wall[1] + 0.025, wall[2]], [x, top[1] + 0.025, z]], 0.037, edge, 4);
+        }
         if (j % 3 !== 0 && n > 2) {
           const next = (j + 1) / n;
           const nx = a[0] + (b[0] - a[0]) * next,

@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:1e5c5cff3031f78ed846c1223d7703513eeb3ef1d81d4bf17c8546608cc2b917",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:b12f9b7898d4cdfb26791750dcfd50c4fd58930c511c572f0efdb31113207dcf",
+    "placementHash": "sha256:58323d26b51ae259499e386deb5ea3a1fd647ff83239e075c541ef848fa9d3b1",
     "mapGeometryHash": "sha256:945b1d6933d4575f756e817e6e880e897b95cacb062231338251cf06eda68dbb",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,67 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The address-bearing 73-point outline fixes the school’s exterior. The original elevation field was rendered and inspected independently and retains the campus grade. Paving levels are approximate."
+    "notes": "The 73-vertex named footprint follows the current campus and more than 99.99 percent lies within the existing mask. Six native daylight views show one seated building across tile boundaries without disturbing the mapped campus roads and playing fields. Dated public-domain aerial imagery confirms the present roof and courtyard geometry. Ground contact refers to the displayed model. Absolute heights, planting and the road finish remain approximate. An apron overlay produced the same image pixels and was omitted.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:b12f9b7898d4cdfb26791750dcfd50c4fd58930c511c572f0efdb31113207dcf",
+      "reviewedOn": "2026-11-10",
+      "notes": "The address-bearing 73-point outline fixes the school’s exterior. The original elevation field was rendered and inspected independently and retains the campus grade. Paving levels are approximate."
+    },
+    "references": "reference-observations.json",
+    "nativePlacementEvidence": {
+      "captureReportHash": "sha256:839b05b41e0cdeafa123b955dd0fc22907ab4ddf8b05c0efb38f0dfad2feb8ed",
+      "sourceHash": "sha256:9ba4fecfa1d637b4a126c25b761118540308ba611055a3d00ed8e69ba73b86ca",
+      "runtimeHash": "sha256:77e90d1ff7bfe31c381902bf87aa27073935e2824662f345e0d5ddbaa749fd2e",
+      "modelCheckStamp": "b5ef397dbad9bf88",
+      "frames": [
+        {
+          "name": "walk-up",
+          "hash": "sha256:72fcb947d95b2793bc6373850fc663572cbcf989ce7557005354252e7e7e0522",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.92296604645692&lat=40.49272876579762&alt=259.9941&yaw=-0.9281440826813048&pitch=-0.04494074750606417&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fbloomington-school-placement%2Fterrain%2Fterrain-package.json",
+          "modelElevation": 255.50980058111682,
+          "notes": "The glazed doors face the paved approach and planted traffic island."
+        },
+        {
+          "name": "oblique-platform",
+          "hash": "sha256:1eecf8d1dfee62e613feb1309d538522eb0b253c53b15852d9869b6c565eb360",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.92153873526227&lat=40.49443908546758&alt=290.4941&yaw=2.3507519622754898&pitch=-0.24480142192580148",
+          "modelElevation": 255.50980058111682,
+          "notes": "The gym meets its paths without a visible gap. Playing fields remain visible."
+        },
+        {
+          "name": "under-the-leg",
+          "hash": "sha256:800d9bee23e9b28ecd5d2933ab8d8931927714a4e3e2f927b3bfccf6d274ba6b",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.9231384951631&lat=40.49241283377424&alt=263.7941&yaw=-1.009223078699948&pitch=-0.054024564693535254",
+          "modelElevation": 255.50980058111682,
+          "notes": "The entrance range, taller wing and circular drive align at approach distance."
+        },
+        {
+          "name": "park-overview",
+          "hash": "sha256:4cbc90a7aa4cadc277e6e1973d32d6bc2714a6e20356541903cfc076085d6bc2",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.92435468731443&lat=40.4923753097473&alt=304.4941&yaw=-0.7208596426613751&pitch=-0.26675485833457774",
+          "modelElevation": 255.50980058111682,
+          "notes": "The campus reads as one structure across tile boundaries."
+        },
+        {
+          "name": "level14-walk-up",
+          "hash": "sha256:be34d11bc9a02a8926ad02af5c46eafde2b0b30badefc6c14e1a49958d86478d",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.92296604645692&lat=40.49272876579762&alt=259.9941&yaw=-0.9281440826813048&pitch=-0.04494074750606417&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fbloomington-school-placement%2Fterrain%2Flevel14.json",
+          "modelElevation": 255.53054381379732,
+          "notes": "The coarse approach keeps the doors accessible."
+        },
+        {
+          "name": "level14-park-overview",
+          "hash": "sha256:2b5f4f7aee1d20c545715f8a5a34b31d89d1779fe18e92a8437a2646b3e54768",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T19%3A30%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.92435468731443&lat=40.4923753097473&alt=304.4941&yaw=-0.7208596426613751&pitch=-0.26675485833457774",
+          "modelElevation": 255.53054381379732,
+          "notes": "The coarse preview preserves the roundabout and adjoining fields."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

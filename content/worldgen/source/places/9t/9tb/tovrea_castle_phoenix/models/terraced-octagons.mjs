@@ -30,10 +30,11 @@ const cream = [0.93, 0.79, 0.52];
 const cap = [1, 0.86, 0.62];
 const grade = [0.58, 0.46, 0.35];
 const terrace = [0.66, 0.59, 0.47];
-const wood = [0.37, 0.19, 0.115];
-const glass = [0.18, 0.24, 0.21];
+const wood = [0.065, 0.13, 0.094];
+const glass = [0.095, 0.139, 0.119];
 const zinc = [0.78, 0.77, 0.65];
-const mint = [0.38, 0.59, 0.49];
+const darkGreen = [0.047, 0.16, 0.112];
+const mutedRed = [0.25, 0.068, 0.047];
 const tierDims = [
   [5.62, 7.98, 2.24, 0.48, 3.8],
   [4.26, 6.02, 1.82, 3.8, 6.8],
@@ -67,11 +68,26 @@ function battlements(out, footprint, y, detail, last) {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const along = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     coping(out, a, b, y + 0.22, 0.28, 0.44, cream);
+    if (detail > 0) coping(out, a, b, y + 0.055, 0.296, 0.068, darkGreen);
     const count = detail === 0 ? 2 : Math.max(1, Math.round(length / (last ? 0.72 : 1.16)));
     for (let t = 0; t < count; t++) {
       const start = along((t + 0.09) / count);
       const end = along((t + 0.57) / count);
       coping(out, start, end, y + 0.56, 0.31, 0.35, cap);
+      if (detail > 1) {
+        const [x, z] = along((t + 0.33) / count);
+        const dx = (b[1] - a[1]) / length;
+        const dz = (a[0] - b[0]) / length;
+        tube(
+          out,
+          'trim',
+          [x + dx * 0.151, y + 0.59, z + dz * 0.151],
+          [x + dx * 0.174, y + 0.59, z + dz * 0.174],
+          0.062,
+          last || (edge + t) % 2 === 0 ? darkGreen : mutedRed,
+          6,
+        );
+      }
     }
   }
 }
@@ -171,7 +187,7 @@ function dome(out, detail) {
         'roof',
         p,
         normalFor(...p.slice(0, 3)),
-        Math.floor((i * 16) / sides) % 2 === 0 ? mint : zinc,
+        Math.floor((i * 16) / sides) % 2 === 0 ? darkGreen : zinc,
       );
     }
   }

@@ -140,6 +140,52 @@ export function buildHouse(o, _frame, lod = 3) {
     };
     const openings = [];
     if (i === P.entryEdge) {
+      if (P.entranceFit) {
+        const buildApproach = (left, right, segments) => {
+          const base = P.foundationBottom + 0.09;
+          const side = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+          for (let j = 0; j < segments.length; j++) {
+            const [back, front, y0, y1, decline = 0] = segments[j];
+            const l0 = at(left, y0, back),
+              r0 = at(right, y0, back),
+              l1 = at(left, y1, front),
+              r1 = at(right, y1 - decline, front);
+            const lb = at(left, base, back),
+              rb = at(right, base, back),
+              lf = at(left, base, front),
+              rf = at(right, base, front);
+            face(o, 'foundation', [l0, r0, r1, l1], [0, 1, 0]);
+            face(
+              o,
+              'foundation',
+              [lb, l0, l1, lf],
+              side.map((v) => -v),
+            );
+            face(o, 'foundation', [rb, rf, r1, r0], side);
+            if (j === segments.length - 1) {
+              face(o, 'foundation', [l1, r1, rf, lf], n);
+              face(
+                o,
+                'foundation',
+                [at(left, base, segments[0][0]), lf, rf, at(right, base, segments[0][0])],
+                [0, -1, 0],
+              );
+            } else {
+              const next = segments[j + 1][2];
+              face(o, 'foundation', [l1, r1, at(right, next, front), at(left, next, front)], n);
+            }
+          }
+        };
+        const fit = P.entranceFit;
+        buildApproach(L * 0.46 - 2.35, L * 0.46 + 2.35, [
+          [0.025, fit.serviceRun, P.floor, fit.serviceToe, fit.serviceToeCrossfall],
+        ]);
+        const stairs = Array.from({ length: fit.personnelRises }, (_, j) => {
+          const y = P.floor - j * fit.personnelRise;
+          return [0.025 + j * fit.personnelRun, 0.025 + (j + 1) * fit.personnelRun, y, y];
+        });
+        buildApproach(L * 0.75 - 0.68, L * 0.75 + 0.68, stairs);
+      }
       openings.push(
         {
           x0: L * 0.46 - 2.4,

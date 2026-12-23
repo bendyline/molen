@@ -361,6 +361,59 @@ function upperCavea(out, lod) {
   edge(out, 'rock', a1, s.upperWallInner, s.upperWallOuter, s.upperWallHeight, tint.rock, 1);
 }
 
+// Heights above the 11.997 m orchestra registration follow public PNOA MDT02
+// transects at the middle tread, upper tread and outside of the retaining wall.
+// The .52 m parapet lip and interpolation between the measured transects are
+// visual estimates. Preserve the lower walk where this portion joins it.
+const upperSectionProfiles = [
+  [28, 7.64, 8.19, 10.22],
+  [35, 7.67, 11.16, 12.35],
+  [45, 10.94, 12.03, 13.48],
+  [56, 11.16, 14.98, 16.61],
+  [67, 11.32, 17.26, 19.20],
+  [78, 11.25, 18.45, 20.25],
+  [90, 11.58, 18.35, 20.12],
+  [102, 11.30, 18.39, 20.17],
+  [113, 11.80, 18.38, 19.87],
+  [124, 11.64, 18.68, 20.29],
+  [135, 11.96, 18.85, 20.33],
+  [145, 11.44, 18.36, 19.78],
+  [152, 11.73, 17.76, 19.47],
+];
+
+function upperSectionPoint(point) {
+  const [x, y, z] = point;
+  const lowerWalk = 7.6;
+  if (y <= lowerWalk) return point;
+  const last = upperSectionProfiles.length - 1;
+  const angle = Math.max(
+    upperSectionProfiles[0][0],
+    Math.min(Math.atan2(z, x) * 180 / Math.PI, upperSectionProfiles[last][0]),
+  );
+  const right = upperSectionProfiles.findIndex(([degrees]) => degrees >= angle);
+  const before = upperSectionProfiles[Math.max(0, right - 1)];
+  const after = upperSectionProfiles[right];
+  const toNext = before === after ? 0 : (angle - before[0]) / (after[0] - before[0]);
+  const profile = [lowerWalk, ...before.slice(1).map((height, i) => height + (after[i + 1] - height) * toNext)];
+  const original = [lowerWalk, 10.32, 14.67, s.upperWallHeight];
+  const upper = y <= original[1] ? 1 : y <= original[2] ? 2 : 3;
+  const intoTier = (y - original[upper - 1]) / (original[upper] - original[upper - 1]);
+  return [x, profile[upper - 1] + intoTier * (profile[upper] - profile[upper - 1]), z];
+}
+
+function fitUpperSection(out, lod) {
+  upperCavea({
+    addQuad(slot, texture, points, _normal, uvs, color) {
+      const fitted = points.map(upperSectionPoint);
+      out.addQuad(slot, texture, fitted, normalFor(...fitted), uvs, color);
+    },
+    addTriangle(slot, texture, points, _normal, uvs, color) {
+      const fitted = points.map(upperSectionPoint);
+      out.addTriangle(slot, texture, fitted, normalFor(...fitted), uvs, color);
+    },
+  }, lod);
+}
+
 function shaft(out, x, z, low, top, r, sides, complete) {
   const ring = (a, y, radius) => [x + Math.cos(a) * radius, y, z + Math.sin(a) * radius];
   const h = top - low;
@@ -503,7 +556,7 @@ function stage(out, lod) {
 function build(out, lod) {
   orchestra(out, lod);
   lowerCavea(out, lod);
-  upperCavea(out, lod);
+  fitUpperSection(out, lod);
   stage(out, lod);
 }
 

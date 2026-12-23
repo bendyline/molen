@@ -1,0 +1,148 @@
+{
+  "format": "molen/structure-model-correction-review@1",
+  "asset": "molen.worldgen.structure.museum_of_cham_sculpture",
+  "reviewedOn": "2026-12-23",
+  "representedDate": "2014-07-29",
+  "scope": "Normalize the existing stucco belt normals without changing geometry or placement.",
+  "originalVisualReview": {
+    "reviewedInputHash": "sha256:c2bbf35beb49d253cd56e5063b443292a4c92a52e2c31ce0b9b2011eaaff6e0a",
+    "sourceHash": "sha256:a951abd8f0fa5e29d0c5ef0110a5842698e44d7db784f6abcb7f721b3d082bbc",
+    "runtimeHash": "sha256:1adde5b0e725520462fd7f82ff104a7eb7b8005728ac0248c218421bfb67e4be",
+    "existingModelLedger": "23eed6add413a4cd normals"
+  },
+  "firstPassingModelCheck": "8fb2cf661403e481",
+  "sourceHash": "sha256:48458ad5fbaf8ba02c07b47eea63a7d0d5979017677370815bf2f0cd42a481eb",
+  "runtimeHash": "sha256:cc5bb9542fe13fe836ce16aaf0512ea57de43eda3613df35aa900e470252b460",
+  "levels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:44b9cd17bceb124a48555798432d0f048547f175b81185173fb6d3b7e479e48e"
+    },
+    {
+      "name": "district",
+      "hash": "sha256:1b7b1393988b830c30a51745a871ebe42770c6c9e1a27b9fd6843d7ea15379c9"
+    },
+    {
+      "name": "street",
+      "hash": "sha256:864ca53533152af4af8e60f8de1566b1cc393ca8172f1124c4c7b196e94fb934"
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:241f765535925d90461c3cd676c9f2e4a31767a3e338c88c397862e44e6b2ee8"
+    }
+  ],
+  "byteComparison": [
+    {
+      "model": "model.glb",
+      "normalizedStuccoVertices": 0,
+      "maxMasterUvDifference": 4.76837158203125e-7,
+      "positionsColorsAndTopologyExact": true,
+      "otherLodVertexAttributesExact": false
+    },
+    {
+      "model": "model.skyline.glb",
+      "normalizedStuccoVertices": 48,
+      "maxMasterUvDifference": 0,
+      "positionsColorsAndTopologyExact": true,
+      "otherLodVertexAttributesExact": true
+    },
+    {
+      "model": "model.district.glb",
+      "normalizedStuccoVertices": 48,
+      "maxMasterUvDifference": 0,
+      "positionsColorsAndTopologyExact": true,
+      "otherLodVertexAttributesExact": true
+    },
+    {
+      "model": "model.street.glb",
+      "normalizedStuccoVertices": 48,
+      "maxMasterUvDifference": 0,
+      "positionsColorsAndTopologyExact": true,
+      "otherLodVertexAttributesExact": true
+    },
+    {
+      "model": "model.closeup.glb",
+      "normalizedStuccoVertices": 48,
+      "maxMasterUvDifference": 0,
+      "positionsColorsAndTopologyExact": true,
+      "otherLodVertexAttributesExact": true
+    }
+  ],
+  "modelGate": {
+    "command": "node packages/tooling/scripts/check-structure-models.mjs --ids=museum_of_cham_sculpture --jobs=1",
+    "outputHash": "sha256:493d9625893304e10d7938758bf72624f0770dd4c4b7d044ca19416162d64b2a"
+  },
+  "mediumFi": {
+    "command": "node packages/tooling/scripts/check-medium-fi.mjs --ids=museum_of_cham_sculpture --strict",
+    "outputHash": "sha256:8576a39210768a9cab7eaa448977df47b8c3bf478be838c09753ae8c99cc9215"
+  },
+  "references": [
+    {
+      "slug": "original-entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Cham_Sculpture.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Museum_of_Cham_Sculpture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source": "<a href=\"//commons.wikimedia.org/wiki/User:Ph%C3%B3_Nh%C3%A1y\" title=\"User:Phó Nháy\">Phó Nháy</a> (<a href=\"//commons.wikimedia.org/wiki/User_talk:Ph%C3%B3_Nh%C3%A1y\" title=\"User talk:Phó Nháy\"><span class=\"signature-talk\">talk</span></a>) 04:57, 27 August 2011 (UTC)",
+      "date": "2011-08-23",
+      "licence": "pd",
+      "licenceUrl": "https://commons.wikimedia.org/wiki/Template:PD-user",
+      "sha1": "9a00364c7d409f222a6560beb2523810a1ddb82f",
+      "hash": "sha256:e6c195c9df5603ba869f419be3ae5695c7b890a2f3ac82f056aae48050ecf52d",
+      "metadataHash": "sha256:cca98e87989facef1e7a953f6bdcfa064fb8c6b1b520d0ac70699972e432441e"
+    },
+    {
+      "slug": "terrace-2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Terrace_-_Museum_of_Cham_Sculpture_-_Danang,_Vietnam_-_DSC01987.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Terrace_-_Museum_of_Cham_Sculpture_-_Danang%2C_Vietnam_-_DSC01987.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source": "<a href=\"//commons.wikimedia.org/wiki/User:Daderot\" title=\"User:Daderot\">Daderot</a>",
+      "date": "2014-07-29 01:51:45",
+      "licence": "cc0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha1": "d20f584c13f626f1041766a9cc4c33c66463e582",
+      "hash": "sha256:a810df76612802fb6d9100acb7af5f8bd8c7739b745d84ce670d5577019cae0a",
+      "metadataHash": "sha256:749f2f2cc362202466afa2c96552a44bf2484b5376bf328c7dea2a8b25e777f3"
+    }
+  ],
+  "placementHash": "sha256:e23cb7d18f1d5d042d5d55666d4642965d9ef3d8d218b0df950004e9b5c8f621",
+  "inspectedMatchedNative": [
+    {
+      "name": "historic-front-approach",
+      "prior": "sha256:cbd294d6ac68e109d8c537bb8624853c940e67228560259a309be80d62e8095e",
+      "inspected": "sha256:cbd294d6ac68e109d8c537bb8624853c940e67228560259a309be80d62e8095e",
+      "notes": "The stepped entry keeps its size and ochre opening surrounds. The duplicate façade and oversized bottom rise remain visible."
+    },
+    {
+      "name": "main-stairs",
+      "prior": "sha256:5e4ae16999ce733be67e455d9154be2cd52e441a42cbb04e64988e04f651539f",
+      "inspected": "sha256:5e4ae16999ce733be67e455d9154be2cd52e441a42cbb04e64988e04f651539f",
+      "notes": "The same modeled stair treads and glazing survive from eye level, with an unchanged overlap from the generic hall."
+    },
+    {
+      "name": "side-courtyard-stairs",
+      "prior": "sha256:d94c8eeb3b7835c10830e01a185a45d8ebfa9eb583041a533ad841d8f9f98477",
+      "inspected": "sha256:d94c8eeb3b7835c10830e01a185a45d8ebfa9eb583041a533ad841d8f9f98477",
+      "notes": "The correction preserves the five steps, cream returns and dark recess at the secondary approach."
+    },
+    {
+      "name": "side-foundation-and-neighbor",
+      "prior": "sha256:88d5bf974edcfaef81a44ee84e090261cab4c4aa027f78c9c0bdce4d196d3a06",
+      "inspected": "sha256:88d5bf974edcfaef81a44ee84e090261cab4c4aa027f78c9c0bdce4d196d3a06",
+      "notes": "The stucco and trim keep their appearance. The stock site leaves the rear base partly exposed and the generic frontage still intersects."
+    },
+    {
+      "name": "historic-terrace-and-wings",
+      "prior": "sha256:c1666f76aa1b9382d1d1a8e1ea55bd30291e2c57f5b3f339d26e8335fa9d1085",
+      "inspected": "sha256:c1666f76aa1b9382d1d1a8e1ea55bd30291e2c57f5b3f339d26e8335fa9d1085",
+      "notes": "The roof and terrace remain the same size, color and outline. The dated photograph records ochre stucco and terracotta terrace paving."
+    },
+    {
+      "name": "whole-compound-and-temples",
+      "prior": "sha256:909f2cf02d4d839f70a9d2893c0ec4eca07cb9d8ce9b580bebdd72ed72ec46d0",
+      "inspected": "sha256:909f2cf02d4d839f70a9d2893c0ec4eca07cb9d8ce9b580bebdd72ed72ec46d0",
+      "notes": "The stepped upper range and arcade silhouette remain stable at block scale. The independent map features stay in place."
+    }
+  ],
+  "limitations": [
+    "The generic hall intersects the authored model. The exact mask changes a detached generalized roof by 0.200 m at native z14.",
+    "Historic portico steps are high relative to native paving and the rear foundation is exposed at z15. Geographic approval remains pending."
+  ]
+}

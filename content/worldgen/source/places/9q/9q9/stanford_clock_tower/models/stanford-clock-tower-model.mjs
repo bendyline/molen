@@ -11,9 +11,8 @@ import {
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
-const plan = read('plan-controls'),
-  frame = read('map-frame');
-const [outline] = frame.geometry.polygons;
+const plan = read('plan-controls');
+const outline = plan.nativeFit.cutout;
 const {
   towerHalf,
   platformTop,
@@ -363,39 +362,89 @@ function bell(out, x, z, r, lod) {
     );
 }
 function towerBase(out, lod) {
-  const bottom = -0.16;
-  for (const [width, top] of [
+  const profile = [
     [7.18, 0.22],
     [6.59, 0.41],
     [6.02, platformTop],
-  ]) {
-    box(out, 'terrace', 0, bottom, 0, width, top - bottom, width, colors.terrace);
-    if (lod >= 1)
-      box(out, 'terrace', 0, top - 0.058, 0, width + 0.055, 0.058, width + 0.055, colors.stepEdge);
+  ];
+  const corners = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ];
+  const corner = (width, height, i) => {
+    const [x, z] = corners[i % 4];
+    return [(x * width) / 2, height, (z * width) / 2];
+  };
+  for (const [step, [width, top]] of profile.entries()) {
+    const bottom = profile[step - 1]?.[1] ?? -0.16;
+    const inner = profile[step + 1]?.[0];
+    const joint = lod ? top - 0.058 : top;
+    for (const [i, [x, z]] of corners.entries()) {
+      const [u, v] = corners[(i + 1) % 4];
+      const normal = [(x + u) / 2, 0, (z + v) / 2];
+      const riser = (a, b, tint) =>
+        face(
+          out,
+          'terrace',
+          [
+            corner(width, a, i),
+            corner(width, a, i + 1),
+            corner(width, b, i + 1),
+            corner(width, b, i),
+          ],
+          normal,
+          tint,
+        );
+      riser(bottom, joint, colors.terrace);
+      if (lod) riser(joint, top, colors.stepEdge);
+      const tread = [corner(width, top, i), corner(width, top, i + 1)];
+      tread.push(...(inner ? [corner(inner, top, i + 1), corner(inner, top, i)] : [[0, top, 0]]));
+      face(out, 'terrace', tread, [0, 1, 0], colors.terrace);
+    }
   }
-  for (const { bounds, axis, roof } of pergola) {
+  for (const { bounds, axis, roof, bays, joinsSpine } of pergola) {
     const [a, b, c, d] = bounds,
       x = (a + b) / 2,
       z = (c + d) / 2;
     const w = b - a,
       l = d - c;
-    box(out, 'terrace', x, -0.15, z, w + 0.27, platformTop + 0.15, l + 0.27, colors.terrace);
-    box(out, 'stone', x, roof - 0.23, z, w + 0.1, 0.25, l + 0.1, colors.stone);
-    box(out, 'terrace', x, roof + 0.016, z, w + 0.16, 0.078, l + 0.16, colors.terrace);
-    for (const pos of lod ? [0.19, 0.52, 0.84] : [0.28, 0.82])
-      for (const s of [-1, 1]) {
-        const px = axis === 'x' ? a + pos * w : x + s * (w / 2 - 0.32);
-        const pz = axis === 'z' ? c + pos * l : z + s * (l / 2 - 0.32);
-        box(out, 'stone', px, platformTop, pz, 0.34, roof - platformTop - 0.23, 0.34, colors.trim);
-        if (lod >= 2) box(out, 'stone', px, roof - 0.36, pz, 0.43, 0.16, 0.43, colors.trim);
+    const alongX = axis === 'x';
+    const length = alongX ? w : l;
+    const across = alongX ? l : w;
+    const start = alongX ? a : c;
+    const postInset = 0.24;
+    const beamOffset = across / 2 - postInset;
+    const lattice = (along, side, bottom, length, depth, height, tint) => {
+      const px = alongX ? start + along : x + side;
+      const pz = alongX ? z + side : start + along;
+      box(
+        out,
+        'stone',
+        px,
+        bottom,
+        pz,
+        alongX ? length : depth,
+        height,
+        alongX ? depth : length,
+        tint,
+      );
+    };
+    for (const offset of [-beamOffset, beamOffset]) {
+      lattice(length / 2, offset, roof - 0.24, length, 0.24, 0.18, colors.trim);
+      for (let i = 0; i <= bays; i++) {
+        if (joinsSpine && i === bays) continue;
+        const station = postInset + ((length - 2 * postInset) * i) / bays;
+        const bottom = -0.2;
+        lattice(station, offset, bottom, 0.3, 0.3, roof - 0.24 - bottom, colors.trim);
+        if (lod >= 2) lattice(station, offset, roof - 0.39, 0.43, 0.43, 0.15, colors.trim);
       }
-    if (lod === 3)
-      for (let i = 1; i < 6; i++) {
-        const q = i / 6;
-        if (axis === 'x')
-          box(out, 'detail', a + q * w, roof - 0.31, z, 0.112, 0.094, l - 0.18, colors.ceiling);
-        else box(out, 'detail', x, roof - 0.31, c + q * l, w - 0.18, 0.094, 0.112, colors.ceiling);
-      }
+    }
+    const spacing = length / (lod < 2 ? bays : 2 * bays);
+    for (let station = spacing / 2; station < length; station += spacing) {
+      lattice(station, 0, roof - 0.063, 0.118, across, 0.12, colors.trim);
+    }
   }
 }
 function buildLevel(out, lod) {
@@ -447,9 +496,8 @@ export const stanfordClockModel = {
   lookAt,
   buildingCutout: {
     outline,
-    minimumCoverage: 0.9,
     basis:
-      'Estimated extent of the freestanding shaft and two attached pergola arms, anchored to the campus intersection.',
+      'The archived 501 Lasuen Mall canopy polygon and just its equivalent coarse tile appendage. The nearby connected building remains independent.',
   },
   mediumFiContext: {
     scale: 0.96,

@@ -19,6 +19,11 @@ const at = (u, y, v) => [u0 * u + u1 * v, y, u1 * u - u0 * v];
 const architectural = ([x, z]) => [u0 * x + u1 * z, u1 * x - u0 * z];
 const north = [u1, 0, -u0];
 const east = [u0, 0, u1];
+const porchPlane = 19.2;
+const porchReveal = 1.82;
+const porchHalfWidth = 5.85;
+const porchCenter = (q.northGable[0] + q.northGable[1]) / 2;
+const porchBack = porchPlane - porchReveal - 0.06;
 const invert = (v) => v.map((x) => -x);
 const up = [0, 1, 0];
 const span = (x, a, b) => a + (b - a) * x;
@@ -212,11 +217,19 @@ function prism(out, u, v, width, depth, base, top, slot, color) {
 }
 
 function mappedAisles(out) {
-  const ql = outline.map(architectural);
-  for (let i = 0; i < outline.length; i++) {
-    const j = (i + 1) % outline.length;
-    const a = outline[i],
-      b = outline[j];
+  // The mapped outline includes the entrance porch. Its modeled walls and arch reveals
+  // supply the street front, so keep the overlapping background shell behind the recesses.
+  const aisleOutline = outline.map((point) => {
+    const [u, v] = architectural(point);
+    if (Math.abs(u - porchCenter) >= porchHalfWidth || v <= porchBack) return point;
+    const [x, , z] = at(u, 0, porchBack);
+    return [x, z];
+  });
+  const ql = aisleOutline.map(architectural);
+  for (let i = 0; i < aisleOutline.length; i++) {
+    const j = (i + 1) % aisleOutline.length;
+    const a = aisleOutline[i],
+      b = aisleOutline[j];
     const [u, v] = ql[i],
       [t, w] = ql[j];
     panel(
@@ -228,7 +241,7 @@ function mappedAisles(out) {
         at(t, q.aisleHeight, w),
         at(u, q.aisleHeight, v),
       ],
-      [a[2] - b[2], 0, b[0] - a[0]],
+      [a[1] - b[1], 0, b[0] - a[0]],
       i % 5 === 0 ? tint.courtStone : tint.stone,
     );
   }
@@ -417,19 +430,19 @@ function northFront(out, lod) {
 }
 
 function porch(out, lod, middle) {
-  const v = 19.2;
+  const v = porchPlane;
   const point = (u, y, d) => at(u, y, v + d);
   const outer = [
-    [middle - 5.85, 0.95],
-    [middle + 5.85, 0.95],
-    [middle + 5.85, 7.95],
-    [middle - 5.85, 7.95],
+    [middle - porchHalfWidth, 0.95],
+    [middle + porchHalfWidth, 0.95],
+    [middle + porchHalfWidth, 7.95],
+    [middle - porchHalfWidth, 7.95],
   ];
   const holes = [-2.52, 2.52].map((x) => arch(middle + x, 3.88, 1.07, 4.8, 6.72, lod < 2 ? 8 : 14));
   area(out, 'stone', point, outer, 0, north, tint.stone, holes);
   for (const hole of holes) {
-    reveal(out, point, hole, 1.82, tint.darkStone);
-    area(out, 'timber', point, hole, -1.82, north, tint.wood);
+    reveal(out, point, hole, porchReveal, tint.darkStone);
+    area(out, 'timber', point, hole, -porchReveal, north, tint.wood);
     rim(out, point, hole, 0.45, 0.092, north);
   }
   for (const offset of [-5.53, 5.53]) {

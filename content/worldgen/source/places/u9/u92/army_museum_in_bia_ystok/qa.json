@@ -39,7 +39,7 @@
   "captureReportHash": "sha256:99c3514d6a78f78eed16297c8b2bcd7fb687d8cb5c9b12cc62a2ac88b80693e6",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f2bd64d96f672b1f11e8ac5d15ea117dc967fbe879f273b6c4b3eddd5abc9551",
+    "placementHash": "sha256:63e1bfe7e20a6ef60439c99274225d86217bcc38728000fd9ffa2fd9ab4c1396",
     "mapGeometryHash": "sha256:e6246668fe71270ca902ceabc07b43f8e8ee53a481f4a0c87e8780a74e302287",
     "terrain": {
       "path": "terrain-grid.json",
@@ -60,9 +60,98 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Native way 231111093 and named museum node 9341475660 fix the address and the model footprint. The unchanged original ground was inspected separately. The entrance threshold and rear ground openings are approximate."
+    "notes": "The native 17-corner OSM way and the former museum's address node fix its 2020 premises and the retained anchor and heading. The original Terrarium field seats the entrance and main foundation. The exact August 2020 CC0 street photograph and the mapped paved footway and sett street support a narrow paver fill between the museum facade and the street. The final native views show continuous paved frontage and a flat threshold. Only the local landcover patch changes. The absolute ground and rear thresholds remain approximate, and the independent Polish national raster endpoints timed out during review.",
+    "reviewedOn": "2026-12-22",
+    "openMap": [
+      {
+        "ident": "way/231111093",
+        "version": 11,
+        "url": "https://www.openstreetmap.org/way/231111093/history/11"
+      },
+      {
+        "ident": "node/9341475660",
+        "version": 4,
+        "url": "https://www.openstreetmap.org/node/9341475660/history/4"
+      },
+      {
+        "ident": "way/309925153",
+        "version": 4,
+        "url": "https://www.openstreetmap.org/way/309925153/history/4"
+      },
+      {
+        "ident": "way/40906308",
+        "version": 15,
+        "url": "https://www.openstreetmap.org/way/40906308/history/15"
+      }
+    ],
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-12-19",
+      "placementHash": "sha256:f2bd64d96f672b1f11e8ac5d15ea117dc967fbe879f273b6c4b3eddd5abc9551",
+      "notes": "Native way 231111093 and named museum node 9341475660 fix the address and the model footprint. The unchanged original ground was inspected separately. The entrance threshold and rear ground openings are approximate."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/capture.json",
+      "reportHash": "sha256:32a6c76064d34e77801f8d88422e397904e65b941f662788ba82496dec3ebf30",
+      "sourceHash": "sha256:2bf019d791d9b82cb3fcafcdc4803beadb9ffa56869ed24deb0149f742de8368",
+      "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+      "inputHash": "sha256:527ffcbb911ba7311117340df005db6db07ccb2befbeed632c4a89ca83c1e312",
+      "modelCheckStamp": "75bd6ea6f92f396f",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "placementPavingHash": "sha256:153bf3b1dd8d97dfc572cc7fce0dc2041fbafd6bec4c854bc18c5e16d27bc15e",
+      "placementPavingPatch": "bialystok-museum-kilinskiego-front-pavers",
+      "display": "World Explorer hardware WebGL, exact Terrarium and OSM archive",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "kilinskiego-corner-and-walk",
+          "path": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/kilinskiego-corner-and-walk.png",
+          "hash": "sha256:6b981ac45d7181a6bdc04015cff8ff7b8753a431494476e516dfa5f1c1461341",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcentral-europe%2Fbialystok%2Fnative-terrain%2Fpackage.json&lon=23.16683900800325&lat=53.13212287895203&alt=136.1&yaw=-2.7905153921231616&pitch=0.09912863114152012",
+          "triangles": 4508,
+          "modelElevation": 134.0613183291489,
+          "notes": "The preexisting grass strip is replaced by continuous pavement along the museum wall, with the road preserved and a soft green edge outside the reviewed frontage."
+        },
+        {
+          "name": "museum-doorway-and-footway",
+          "path": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/museum-doorway-and-footway.png",
+          "hash": "sha256:17e55895938e310f71a8bbf8b8164495006143f1412b011ce3230d9f4a217d63",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcentral-europe%2Fbialystok%2Fnative-terrain%2Fpackage.json&lon=23.166576788380784&lat=53.132249202734165&alt=136.05&yaw=2.4726417711549127&pitch=0.0416411349218411",
+          "triangles": 4508,
+          "modelElevation": 134.0613183291489,
+          "notes": "The glazed museum threshold meets the existing and corrected pedestrian surface directly, with no exposed gap at the wall."
+        },
+        {
+          "name": "approach",
+          "path": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/approach.png",
+          "hash": "sha256:9d5e41424a8e6f3ee8694217f1879162f6f8dd6823684aa62116280eaa8210d8",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcentral-europe%2Fbialystok%2Fnative-terrain%2Fpackage.json&lon=23.166567794977663&lat=53.132371801576404&alt=136.7618&yaw=1.8737824391779792&pitch=0.06383059821425828",
+          "triangles": 4508,
+          "modelElevation": 134.0613183291489,
+          "notes": "The narrow paved strip covers the former grass along the facade without adding a duplicate building or disturbing the adjacent address."
+        },
+        {
+          "name": "rear-foundation",
+          "path": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/rear-foundation.png",
+          "hash": "sha256:04b8233f1ef5ef4799f95f3b8a475788a04e2226babbf958c1480888452c8898",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcentral-europe%2Fbialystok%2Fnative-terrain%2Fpackage.json&lon=23.16633859984631&lat=53.1319631574497&alt=138.0618&yaw=-1.2239412971259596&pitch=-0.006022813148049468",
+          "triangles": 4508,
+          "modelElevation": 134.0613183291489,
+          "notes": "The rear wall and ground-floor openings retain contact with the original host terrain and the neighboring building remains separate."
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/central-europe/bialystok/native-entrance-after/site-overview.png",
+          "hash": "sha256:83c228bd596c6a9c48b0172cfc333e221a656a46401f5d2713732a212d460915",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcentral-europe%2Fbialystok%2Fnative-terrain%2Fpackage.json&lon=23.166568447236678&lat=53.13241521765348&alt=153.08340487294197&yaw=1.8254926936071858&pitch=-0.49235992355274005",
+          "triangles": 4392,
+          "modelElevation": 134.0613183291489,
+          "notes": "One museum occupies the named footprint. The paved street edge follows the front of the building while the original road and side grounds remain visible."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

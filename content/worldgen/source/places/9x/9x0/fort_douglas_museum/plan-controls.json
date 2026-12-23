@@ -8,38 +8,14 @@
   "cell": "9x/9x0",
   "dimensions": {
     "outline": [
-      [
-        -12.28,
-        -16.72
-      ],
-      [
-        -12.28,
-        7.23
-      ],
-      [
-        -6.035,
-        7.23
-      ],
-      [
-        -6.035,
-        4.485
-      ],
-      [
-        -0.784,
-        4.485
-      ],
-      [
-        -0.784,
-        8.312
-      ],
-      [
-        19.1,
-        8.312
-      ],
-      [
-        19.1,
-        -16.72
-      ]
+      [-12.28, -16.72],
+      [-12.28, 7.23],
+      [-6.035, 7.23],
+      [-6.035, 4.485],
+      [-0.784, 4.485],
+      [-0.784, 8.312],
+      [19.1, 8.312],
+      [19.1, -16.72]
     ],
     "west": -12.28,
     "east": 19.1,
@@ -51,7 +27,7 @@
     "back": 8.312
   },
   "geometryBasis": "The museum’s main sandstone gallery and its occupied porch, registered to the named Dumke building footprint and documented Potter Street frontage.",
-  "sectionBasis": "Mapped front and rear outline, National Register single-storey masonry and gabled roof facts, and the original Qualla 2022 photo for the porch section and visible materials.",
+  "sectionBasis": "The survey roof sections use commercially reusable UGRC and USDA data. The front elevation uses the Beneathtimp May 2022 CC0 photograph and published register facts.",
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:a8f00a02cec99dc6e9612f329f0d5eb1112acf1e80dd0a2024d83b1575f2537d",
     "terrain-review.terrain.json": "sha256:a2893aaed2e315a3b94b2d1a7aa54c9ecc2169a83cb7f78258b32f053924c54e",
@@ -70,7 +46,77 @@
   ],
   "limitations": [
     "This is the Ezekiel R. Dumke Jr. main museum gallery at 1990 East Potter Street. The adjacent Kauffman barrack and the remainder of the fort are separate buildings.",
-    "Map geometry controls the exterior plan. Roof pitch, rear openings, porch floor height, sign lettering and weathered sandstone tones are estimated from the documented building and the street photograph.",
-    "Original public terrain was preserved. Step height and the masonry meeting the ground are approximate."
-  ]
+    "Open lidar and summer aerial imagery control roof form and large finishes. Individual shingles, rear apertures and narrow roof edges remain approximate. The sign reproduces the May 2022 exterior.",
+    "The original portable scene keeps its terrain. World Explorer uses a small public-domain USGS bare-earth patch. The stair, local roof edges and masonry junctions are simplified."
+  ],
+  "roofSurvey": {
+    "frontRidge": [-12.9, 8.14],
+    "wallFrontHeight": 5.57,
+    "porchRoofHeight": 4.15,
+    "rearSlope": -0.636,
+    "eastReturn": 5.45,
+    "eastReturnStart": 12.65,
+    "rearMembraneHeight": 4.45,
+    "crossSection": [
+      {
+        "left": [-12.5, 4.68],
+        "right": [-8.05, 6.29],
+        "end": 7.42,
+        "finish": "wingRoof"
+      },
+      {
+        "left": [-8.05, 6.29],
+        "right": [-6.11, 5.46],
+        "end": 7.42,
+        "finish": "wingRoof"
+      },
+      {
+        "left": [-6.11, 5.46],
+        "right": [-5.24, 4.5],
+        "end": 4.7,
+        "finish": "wingRoof"
+      },
+      {
+        "left": [-5.24, 4.5],
+        "right": [-0.86, 4.5],
+        "end": 4.7,
+        "finish": "membrane"
+      },
+      {
+        "left": [-0.86, 4.5],
+        "right": [4.65, 8.06],
+        "end": 8.57,
+        "finish": "centerRoof"
+      },
+      {
+        "left": [4.65, 8.06],
+        "right": [10.3, 4.45],
+        "end": 8.57,
+        "finish": "centerRoof"
+      },
+      {
+        "left": [10.3, 4.45],
+        "right": [12.65, 4.45],
+        "end": 8.57,
+        "finish": "membrane"
+      },
+      {
+        "left": [12.65, 4.45],
+        "right": [16.72, 7.57],
+        "end": 8.57,
+        "finish": "wingRoof"
+      },
+      {
+        "left": [16.72, 7.57],
+        "right": [19.32, 5.8],
+        "end": 8.57,
+        "finish": "wingRoof"
+      }
+    ],
+    "method": "The 2023 UGRC first-return surface establishes the front ridge and three transverse ridges. Pale shallow roofs in the 2021 and 2024 USDA orthophotos cross the west valley and the east return. Dimensions are simplified to the standing OSM footprint and historic 2022 scope."
+  },
+  "stairSurvey": {
+    "lowestStation": -0.55,
+    "basis": "The 2023 USGS 1 m bare-earth grid places the foot within 4 cm of 1487.61 m NAVD88 across the stair width. The visible seven-step side section is a generic approximation to the CC0 photograph."
+  }
 }

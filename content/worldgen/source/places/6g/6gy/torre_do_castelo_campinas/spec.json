@@ -16,27 +16,29 @@
     "reservoirLitres": 250000,
     "observationWindows": 6
   },
-  "visualBrief": "Slender round Art Deco water tower with upright exterior fins. Six upper observation windows and a projecting pale crown. Circular base and recessed low entrance.",
+  "visualBrief": "Tapered Art Deco water tower with cream vertical fins, a continuous projecting belt, six open lookout bays, and recessed louvers and entrance.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The trial entry faces the photographed south-southwest side of Praça 23 de Outubro.",
+    "front": "Local +Z faces the photographed south-southwest approach in Praça Vinte e Três de Outubro.",
     "origin": "Published map reference point with local grade at zero"
   },
   "referencePages": [
     "https://portal-adm.campinas.sp.gov.br/node/54583",
-    "https://www.visitecampinas.com.br/atracoes/torre-do-castelo",
+    "https://www.sanasa.com.br/torre-do-castelo-proporciona-visao-privilegiada/",
     "https://commons.wikimedia.org/wiki/File:Torre_do_Castelo_-_Campinas.JPG",
-    "https://whc.unesco.org/en/statesparties/br",
-    "https://mapcarta.com/pt/W331944751",
-    "https://whc.unesco.org/en/statesparties/br"
+    "https://commons.wikimedia.org/wiki/File:Torre_do_Castelo_-_panoramio_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Torre_do_Castelo_-_Campinas_-_20240623110912.jpg",
+    "https://www.openstreetmap.org/way/331944751/history/7",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3024/4631.png",
+    "https://registry.opendata.aws/copernicus-dem/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural exterior from open daylight photographs, published text dimensions and the official OSM footprint.",
   "limitations": [
-    "The height is a municipal control. Precise footprint radius, entrance heading and island paving are image-derived or provisional until surveyed."
+    "Approximate exterior proportions from the licensed photographs. Exact metalwork, antenna equipment, gallery screens, interior and island paving remain outside this medium-fi model."
   ],
   "qaCameras": [
     {
-      "name": "full Art Deco elevation",
+      "name": "full-art-deco-elevation",
       "position": [
         38,
         34,
@@ -50,7 +52,7 @@
       "fov": 43
     },
     {
-      "name": "round reservoir and window cadence",
+      "name": "round-reservoir-and-window-cadence",
       "position": [
         -35,
         33,
@@ -64,16 +66,16 @@
       "fov": 43
     },
     {
-      "name": "entry and upper balcony",
+      "name": "entry-and-upper-balcony",
       "position": [
-        13,
         9,
-        27
+        7,
+        39
       ],
       "lookAt": [
         0,
-        15,
-        2
+        12.6,
+        0
       ],
       "fov": 49
     }
@@ -112,12 +114,12 @@
             "roughness": 0.88,
             "metallic": 0
           },
-          "window": {
+          "recess": {
             "localRef": "palette:#ffffff",
-            "name": "blue-gray observation glazing",
+            "name": "Recessed louvers and entry",
             "slot": "window",
-            "roughness": 0.42,
-            "metallic": 0.1
+            "roughness": 0.64,
+            "metallic": 0.08
           },
           "metal": {
             "graph": "metal_painted",
@@ -130,20 +132,20 @@
     }
   },
   "size": [
-    12.039999961853027,
-    27,
-    12.039999961853027
+    10.699999809265137,
+    27.62000000476837,
+    11.029999732971191
   ],
   "actualBounds": {
     "min": [
-      -6.019999980926514,
-      0,
-      -6.019999980926514
+      -5.349999904632568,
+      -0.6200000047683716,
+      -5.309999942779541
     ],
     "max": [
-      6.019999980926514,
+      5.349999904632568,
       27,
-      6.019999980926514
+      5.71999979019165
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +176,24 @@
     }
   ],
   "mesh": {
-    "triangles": 1922,
-    "vertices": 3316,
+    "triangles": 2664,
+    "vertices": 4800,
     "materials": 6,
-    "bytes": 146132,
-    "sha256": "sha256:bbe860e887b00b7763f90b7e3de84a212f1385e68294e84b303060afd63a636e"
+    "bytes": 208480,
+    "sha256": "sha256:fed6c98948c230c35c1ae9075f7ed9c332e567c323d540cf14ab74c0f7d188eb"
+  },
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -47.07687,
+      -22.89006
+    ],
+    "heading": -0.58,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/331944751/history/7",
+    "mapGeometrySource": "map-frame.json",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The rebuilt plinth lies wholly inside the current OSM outline. Current Mapzen and Copernicus elevations differ by roughly four meters, so geographic approval remains pending.",
+    "mapGeometryHash": "sha256:84529137b9241b8bbfb2df0721d78e610aac1e9647e31ced770db30a3092047d"
   }
 }

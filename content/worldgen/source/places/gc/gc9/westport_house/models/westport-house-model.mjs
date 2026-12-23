@@ -268,7 +268,8 @@ function foundation(out, s) {
       p = s.p;
     const foot = (u) => {
       const [x, , z] = p(u, 0);
-      return p(u, Math.min(plinth - 0.12, grade(x, z) - 0.29));
+      const northContact = s === north ? -0.1 : Infinity;
+      return p(u, Math.min(plinth - 0.12, grade(x, z) - 0.29, northContact));
     };
     directed(out, 'terrace', [foot(a), foot(b), p(b, plinth), p(a, plinth)], s.normal, c.base);
   }
@@ -278,7 +279,10 @@ function dressFacade(out, s, lod) {
   strip(out, s, 0, L, cornice, 0.51, 0.34, c.cornice);
   if (!lod) return;
   strip(out, s, 0, L, cornice - 0.46, 0.24, 0.23);
-  strip(out, s, 0, L, 6.01, 0.3, 0.14, c.cornice);
+  if (s === east) {
+    strip(out, s, 0, L / 2 - 1.8, 6.01, 0.3, 0.14, c.cornice);
+    strip(out, s, L / 2 + 1.8, L, 6.01, 0.3, 0.14, c.cornice);
+  } else strip(out, s, 0, L, 6.01, 0.3, 0.14, c.cornice);
   if (lod >= 2)
     for (const u of [0.29, L - 0.29]) {
       for (let j = 0; j < 22; j++) {
@@ -324,16 +328,47 @@ function lakeside(out, lod) {
   foundation(out, west);
   dressFacade(out, west, lod);
 }
+
+function stairFlight(out, { sides, front, back, approach, upper, count, landing, slot }) {
+  const direction = Math.sign(back - front);
+  const run = back - front - direction * landing;
+  const heights = (step) => approach.map((base) => base + (upper - base) * step / count);
+  const a = [front, approach[0] - 0.27], b = [front, approach[1] - 0.27];
+  const edges = [[a, [front, approach[0]]], [b, [front, approach[1]]]];
+  for (let i = 0; i < count; i++) {
+    const near = front + run * i / count;
+    const far = i === count - 1 ? back : front + run * (i + 1) / count;
+    const [lowL, lowR] = heights(i), [highL, highR] = heights(i + 1);
+    const l = sides[0], r = sides[1];
+    directed(out, slot, [[l, lowL, near], [r, lowR, near], [r, highR, near], [l, highL, near]],
+      [0, 0, -direction], c.dress);
+    directed(out, slot, [[l, highL, near], [r, highR, near], [r, highR, far]], up, c.dress);
+    directed(out, slot, [[l, highL, near], [r, highR, far], [l, highL, far]], up, c.dress);
+    edges[0].push([near, highL], [far, highL]);
+    edges[1].push([near, highR], [far, highR]);
+  }
+  for (const [i, edge] of edges.entries()) {
+    edge.push([back, edge[0][1]]);
+    area(out, slot, edge, (station, height) => [sides[i], height, station], [i === 0 ? -1 : 1, 0, 0], c.dress);
+  }
+  directed(out, slot, [[sides[0], a[1], front], [sides[1], b[1], front],
+    [sides[1], approach[1], front], [sides[0], approach[0], front]], [0, 0, -direction], c.dress);
+}
+
 function eastFront(out, lod) {
   const L = east.length,
     windows = [];
+  // The national inventory counts eighteen steps. The stepped approach reaches the
+  // surveyed historic landing alignment and seats against the current Earth drape.
+  const sill = 3.6;
+  const doorShift = sill - 1.57;
   for (let i = -3; i <= 3; i++) {
     const u = L / 2 + i * 5.73;
     if (i) windows.push({ u, w: 1.51, low: 0.84, high: 2.61, arch: 0.17 });
     windows.push(
       i
         ? { u, w: 1.82, low: 4.05, high: 8.79, arch: 0.18 }
-        : { u, w: 2.32, low: 1.57, high: 6.82, arch: 1.02, door: true },
+        : { u, w: 2.32, low: sill, high: 6.82 + doorShift, door: true },
     );
     windows.push({ u, w: 1.55, low: 12.18, high: 15.4, arch: 0.12 });
   }
@@ -344,14 +379,37 @@ function eastFront(out, lod) {
     p = east.p;
   for (const sign of [-1, 1]) {
     const x = u + sign * 1.48;
-    beam(out, 'trim', p(x, 1.64, 0.28), p(x, 6.43, 0.28), 0.48, 0.49, c.dress);
+    beam(out, 'trim', p(x, 1.64 + doorShift, 0.28), p(x, 6.43 + doorShift, 0.28), 0.48, 0.49, c.dress);
   }
-  strip(out, east, u - 1.98, u + 1.98, 7.02, 0.44, 0.56);
-  for (let i = 0; i < (lod ? 7 : 3); i++) {
-    const n = lod ? 7 : 3,
-      y = 0.12 + (1.45 * (i + 1)) / n,
-      z = Z + (2.26 * (n - i)) / n;
-    box(out, 'trim', [-2.12, -0.23, Z - 0.15], [2.12, y, z], c.dress);
+  const lintel = 7.02 + doorShift;
+  strip(out, east, u - 1.98, u + 1.98, lintel, 0.31, 0.56);
+  const roof = [[u - 1.98, lintel + 0.135], [u, lintel + 1.18], [u + 1.98, lintel + 0.135]];
+  patch(out, east, 'trim', roof, 0.48, c.base);
+  for (const [a, b] of [[roof[0],roof[1]],[roof[1],roof[2]]]) {
+    beam(out, 'trim', p(...a, 0.51), p(...b, 0.51), 0.22, 0.55, c.dress);
+  }
+  const approach = [0.923, 0.875];
+  const sides = [-2.12, 2.12];
+  const front = 21.17;
+  const back = Z - 0.12;
+  stairFlight(out, { sides, front, back, approach, upper:sill, count:[4, 9, 18, 18][lod], landing:1.22, slot:'trim' });
+  // The historic limestone cheeks start behind the lowest steps and climb to the landing.
+  for (const [i, side] of sides.entries()) {
+    const outward = i ? 1 : -1;
+    const x = side - 0.015 * outward;
+    const outer = x + 0.32 * outward;
+    const base = approach[i] - 0.27;
+    const toe = [front - 0.95, approach[i] + 0.53];
+    const elbow = [back + 1.24, sill + 0.79];
+    const corner = [back, elbow[1]];
+    const cheek = [[toe[0], base], toe, elbow, corner, [back, base]];
+    area(out, 'terrace', cheek, (z, y) => [outer, y, z], [outward, 0, 0], c.base);
+    area(out, 'terrace', cheek, (z, y) => [x, y, z], [-outward, 0, 0], c.base);
+    directed(out, 'terrace', [[x, base, toe[0]], [outer, base, toe[0]],
+      [outer, toe[1], toe[0]], [x, toe[1], toe[0]]], [0, 0, 1], c.base);
+    for (const [[az, ay], [bz, by]] of [[toe, elbow], [elbow, corner]]) {
+      directed(out, 'trim', [[x, ay, az], [outer, ay, az], [outer, by, bz], [x, by, bz]], up, c.dress);
+    }
   }
 }
 
@@ -612,18 +670,10 @@ function terrace(out, lod) {
     ],
   ])
     balustrade(out, p, q, y, lod);
-  const count = lod ? 14 : 4;
-  const foot = grade((stairsL + stairsR) / 2, z - 4.45) - 0.05;
-  for (let i = 0; i < count; i++) {
-    const top = foot + ((y - foot) * (i + 1)) / count;
-    box(
-      out,
-      'terrace',
-      [stairsL, foot - 0.35, z - (4.48 * (count - i)) / count],
-      [stairsR, top, z + 0.14],
-      c.dress,
-    );
-  }
+  // The lower west apron has a small crossfall. Feather it into the treads so the
+  // whole first riser is visible and the upper landing remains level.
+  stairFlight(out, { sides:[stairsL, stairsR], front:z - 4.48, back:z, approach:[-0.282, 0.103],
+    upper:y, count:[4, 9, 14, 14][lod], landing:0, slot:'terrace' });
   const h = 5.21,
     x0 = -32.38,
     x1 = -X + 0.03,

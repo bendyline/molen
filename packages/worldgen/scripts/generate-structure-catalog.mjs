@@ -16,6 +16,7 @@ import { biomeJson } from './format-json.mjs';
 import { structureAssetSidecarPath } from './structure-asset-paths.mjs';
 import { buildBridge } from './structure-bridges.mjs';
 import { buildLandmark } from './structure-landmarks.mjs';
+import { readOptionalJson } from './structure-model-files.mjs';
 import { buildInfrastructure, buildUrban } from './structure-recipes.mjs';
 import { structureSourceDirectory } from './structure-source-paths.mjs';
 
@@ -334,6 +335,8 @@ for (const entry of pending) {
   );
   const hash = `sha256:${createHash('sha256').update(glb).digest('hex')}`;
   const dir = structureSourceDirectory(key);
+  const manifestPath = resolve(dir, 'source.json');
+  const registeredDocuments = (await readOptionalJson(manifestPath))?.files.documents ?? [];
   const source = {
     format: 'molen/source-bundle@1',
     id,
@@ -353,14 +356,14 @@ for (const entry of pending) {
       scripts: [],
       textures: [],
       sounds: [],
-      documents: ['README.md', 'preview.png'],
+      documents: [...new Set([...registeredDocuments, 'README.md', 'preview.png'])],
     },
   };
   const readme = `# ${entry.title} — ${entry.planId} structure asset\n\n![Lit Molen preview](preview.png)\n\nOriginal stylized geometry generated from the [100-structure plan](${relative(dir, planPath).replaceAll('\\', '/')}) by \`packages/worldgen/scripts/generate-structure-catalog.mjs\`. Visual brief: ${entry.brief}.\n\nProvisional dimensions: ${spec.size[0]} × ${spec.size[1]} × ${spec.size[2]} meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is \`${id}\`.\n\nSource: \`spec.json\`, \`models/source.glb\`; the imported runtime GLB and sidecar are under \`content/worldgen/${structureAssetSidecarPath(id).replace(/\/asset\.json$/, '')}\`. \`source.json\` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from \`scene.json\`.\n\nRebuild and re-import from the repository root using \`node packages/worldgen/scripts/generate-structure-catalog.mjs\` and \`node packages/worldgen/scripts/import-structure-catalog.mjs\`. Verify with \`node packages/worldgen/scripts/generate-structure-catalog.mjs --check\`, \`node scripts/check-source-bundles.mjs\`, and \`molen asset inspect ${id} --project content/worldgen/project.json --verify\`.\n\n${entry.planId[0] === 'C' ? 'The full-span design master needs tile-sized sections, measured approach transitions and segmented driveable collision before Earth placement.' : 'Site anchor, exact facade detail, LOD and collision refinement remain to be completed before in-place Earth-viewer release.'}\n`;
   await emit(resolve(dir, 'models/source.glb'), glb);
   await emitJson(resolve(dir, 'spec.json'), spec);
   await emitJson(resolve(dir, 'scene.json'), previewScene(spec));
-  await emitJson(resolve(dir, 'source.json'), source);
+  await emitJson(manifestPath, source);
   await emit(resolve(dir, 'README.md'), Buffer.from(readme));
   console.log(
     `${entry.planId} ${key}: ${buffers.triangleCount} triangles, ${glb.length} source bytes`,

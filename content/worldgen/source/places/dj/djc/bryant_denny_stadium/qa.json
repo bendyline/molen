@@ -34,30 +34,170 @@
   "captureReportHash": "sha256:24f57188f85a9873bc5d2c3618a2db3092d7071e27e4a23b24bc1bfe9aa4c3c3",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:6518511cf04dc85b2d562462b024745639939c2654adffb37053cd9975b92e0d",
+    "reviewedOn": "2026-12-23",
+    "placementHash": "sha256:550b4b3efefb7b77928e7be5c8bda20bffd8fe7a2c90c27d812473f9d6961d24",
+    "sourceHash": "sha256:d68ae507f4967336f9fc411076d452144f12640da464b27a1b927b749a3a071e",
+    "runtimeHash": "sha256:58e981e8a88d979aa3e9369064579543396e9c989995494b9bfe62bc0a01b52d",
     "mapGeometryHash": "sha256:84ab20b7d7d1d27728b62a6c5f5bceeb0b55c420d674be2d8b2fcc6f1a540d8b",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:800889fa3eef78eeffa22bb9f424e6b25847266649b77bae460111e112eb8fc7",
-      "descriptorHash": "sha256:0279e732cb3cede14193cd4e76e2c99d9eacb9bb178ecf555768c39a82c0e552",
-      "heightfieldHash": "sha256:d1e8f4db94120e1e67a5db49d94ce3b35d47a7f3097c5d7c8e58549bd5352387",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 512,
-      "rawTiles": 2,
-      "datumElevationMeters": 67.0938,
-      "absoluteHeightRangeMeters": [
-        63.9459,
-        67.5543
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Aligned to the original four playing-field corners. The field and foundation meet the original provider surface. The exact modern stadium polygon is used to mask its generic building footprint in the dated preview."
+    "groundContactVerified": true,
+    "terrain": {
+      "status": "passed",
+      "source": "https://www.fisheries.noaa.gov/inport/item/76801",
+      "license": "U.S. Geological Survey public-domain elevation data",
+      "surveyHash": "sha256:d286b39071700018887fcefe4840823b43f2870092a1383d11f3d65dfdc6cdb2",
+      "archiveHash": "sha256:8043f0ff5a9fe179c385b0a30eb385daecd97ab0b4eff05956dd55a8f76b2659",
+      "surveyFieldCenterM": 67.1281,
+      "runtimeFieldDatumM": 67.1284,
+      "registrationOffsetM": 0.065,
+      "minimumNativePaintedTurfClearanceM": 0.0661
+    },
+    "sources": {
+      "periodPhotos": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:North_Endzone.jpg",
+          "creator": "Holle012",
+          "date": "2007-03-28 original upload",
+          "license": "Public domain",
+          "nativeRevision": 1315611468,
+          "originalSha1": "4af3468733fa67df69bb7ae8f381056987833b4d",
+          "sha256": "sha256:68b0b6dca2efd4c868043cf8d1987d0e7b0e8df2048f9619ef99965e235902e3",
+          "observation": "Entrance faces the northern walk with two brick towers, a central glazed facade, open circular ramps, and a continuous overhanging top deck."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:BDSfromDennyChimes.JPG",
+          "creator": "CH52584",
+          "date": "2008-11-29",
+          "license": "Public domain",
+          "nativeRevision": 1252138794,
+          "originalSha1": "1d441f82c4bb874b6b4f96a52f039b4801cd5121",
+          "sha256": "sha256:ed9c8f472c1c1736a59e1a85c9267715e19096bb0d56a8fbf6f07f2ae0fb81b3",
+          "observation": "Same-era northern campus approach, stable lower siting and north canopy height behind the foreground walk."
+        }
+      ],
+      "naip": {
+        "identity": "al_m_3308752_ne_16_060_20230628_20231127",
+        "provider": "USDA National Agriculture Imagery Program",
+        "access": "https://planetarycomputer.microsoft.com/dataset/naip",
+        "license": "Public domain with USDA attribution",
+        "licenseReference": "https://registry.opendata.aws/naip/",
+        "acquisitionDate": "2023-06-28",
+        "groundResolutionMeters": 0.6,
+        "cropPixelWindow": [
+          1655,
+          7601,
+          2789,
+          8735
+        ],
+        "originalHash": "sha256:a5dcf0db3b2163ce8b213fecd71677f56335233a0a0cd8ae25d1e89c75884e4c"
+      },
+      "terrain": {
+        "record": "https://www.fisheries.noaa.gov/inport/item/76801",
+        "license": "U.S. Geological Survey public-domain elevation data",
+        "hash": "sha256:d286b39071700018887fcefe4840823b43f2870092a1383d11f3d65dfdc6cdb2",
+        "fieldCenterM": 67.12814545563893,
+        "details": {
+          "open playing field": {
+            "count": 15,
+            "rangeM": [
+              66.95459559700726,
+              67.14700758360189
+            ],
+            "medianM": 67.0027768113125
+          },
+          "north and south approaches and bowl": {
+            "count": 42,
+            "rangeM": [
+              66.6755247425147,
+              69.23585028371107
+            ],
+            "medianM": 67.70876240997018
+          },
+          "sideline facade and surrounding walk": {
+            "count": 18,
+            "rangeM": [
+              67.55091722762037,
+              69.22655000386112
+            ],
+            "medianM": 68.5417055859579
+          }
+        }
+      },
+      "openStreetMap": {
+        "license": "ODbL 1.0",
+        "featureVersions": [
+          "way/89748161 v22",
+          "way/108946808 v9",
+          "relation/1639197 v9"
+        ]
+      }
+    },
+    "captures": {
+      "reportHash": "sha256:e1ed4cff7afa41f910c28c0bec38d7ff03d9a4a82ac0aa4d0d0052dec6c07398",
+      "frames": [
+        {
+          "path": "capture-field-datum/south-bowl-and-campus-z13-economy.png",
+          "hash": "sha256:f4d64158902ced64fa19270bb04ad7e1829ac81b1ef3c92cd66d4adc089ced70",
+          "datumM": 67.1284,
+          "observation": "The former terrain strips are gone. Turf and marking values are continuous, and the stadium, road and adjacent buildings stay seated at the same plan position."
+        },
+        {
+          "path": "capture-field-datum/field-and-seating-z13-economy.png",
+          "hash": "sha256:01d6a9b79c773a1c2dab754b8c1a90fdc2ef41abfec063febe49bb998a5a6a42",
+          "datumM": 67.1284,
+          "observation": "The inside view has uninterrupted turf, both end zones and goalposts. The finer parts of the pale apron read more clearly at the adjusted datum; the low south stand and scoreboard remain seated."
+        },
+        {
+          "path": "capture-field-datum/south-bowl-and-campus-z14-economy.png",
+          "hash": "sha256:8c266514a8e577571b2b209ee376f11220acba465064afc38547a5921f8b64c4",
+          "datumM": 67.1284,
+          "observation": "The outer fascia, approach, streets, adjacent blocks and turf remain visually consistent with the matched baseline. The modern upper south stand is absent."
+        },
+        {
+          "path": "capture-field-datum/north-entry-z15-high.png",
+          "hash": "sha256:9da13def6a6b8e8d541899d385f79d4682132cff346b265bc63024c7bd23897d",
+          "datumM": 67.1284,
+          "observation": "The path arrives beside the shallow stair band and the brick piers and wall remain seated. The 6.5 cm datum correction has no visible effect on the public approach or adjacent grass."
+        },
+        {
+          "path": "capture-field-datum/field-and-seating-z15-high.png",
+          "hash": "sha256:09d71d8b92626365ae8f9c13f81b6bd4223413c8fbd1f7bf64b6e0947f3058ee",
+          "datumM": 67.1284,
+          "observation": "The yard lines, red end zones, pale apron, seating bands and open south scoreboard remain intact with the adjacent ground retained."
+        }
+      ]
+    },
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:6518511cf04dc85b2d562462b024745639939c2654adffb37053cd9975b92e0d",
+      "mapGeometryHash": "sha256:84ab20b7d7d1d27728b62a6c5f5bceeb0b55c420d674be2d8b2fcc6f1a540d8b",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:800889fa3eef78eeffa22bb9f424e6b25847266649b77bae460111e112eb8fc7",
+        "descriptorHash": "sha256:0279e732cb3cede14193cd4e76e2c99d9eacb9bb178ecf555768c39a82c0e552",
+        "heightfieldHash": "sha256:d1e8f4db94120e1e67a5db49d94ce3b35d47a7f3097c5d7c8e58549bd5352387",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 512,
+        "rawTiles": 2,
+        "datumElevationMeters": 67.0938,
+        "absoluteHeightRangeMeters": [
+          63.9459,
+          67.5543
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "Aligned to the original four playing-field corners. The field and foundation meet the original provider surface. The exact modern stadium polygon is used to mask its generic building footprint in the dated preview."
+    },
+    "notes": [
+      "The approval is for the live preview of the November 2008 model. A 0.065 m correction to its relative placement elevation registers the datum with the retained field survey and clears z13 ground from the painted turf. The stadium footprint mask and surrounding roads, terrain, and building geometry retain their tested behavior.",
+      "The present terrain pyramid generalizes the campus approach grades by about 1.1 m north of the model and around 1.7 m at the east plaza. The visible approach and apron are connected in the current renderer. Historic construction elevations and exact seating grades remain estimates."
+    ]
   },
   "fidelityReview": {
     "target": "medium-fi",

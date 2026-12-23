@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.red_house_hong_kong",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.red_house_hong_kong",
-    "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388"
+    "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0"
   },
-  "sourceHash": "sha256:aca0925559f127596f9f5fea8ba34771f19449762b5dee03ac23ffa50338bd91",
-  "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:fb389e8b997e0518fb9ae18cdcaf59ac987360c39f8541ecba6c92de46b93aac",
+  "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
-      "bytes": 62672,
-      "gzipBytes": 12082,
-      "triangles": 722,
-      "cpuBytes": 56460,
-      "gpuBytes": 56460,
+      "hash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
+      "bytes": 63452,
+      "gzipBytes": 12249,
+      "triangles": 732,
+      "cpuBytes": 57240,
+      "gpuBytes": 57240,
       "errorMeters": 0.47,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
-      "bytes": 79644,
-      "gzipBytes": 14991,
-      "triangles": 958,
-      "cpuBytes": 73428,
-      "gpuBytes": 73428,
+      "hash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
+      "bytes": 80424,
+      "gzipBytes": 15135,
+      "triangles": 968,
+      "cpuBytes": 74208,
+      "gpuBytes": 74208,
       "errorMeters": 0.23,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c6c4e59678271c557478697ca093dabd5eb9e937bfa675456d9782c6eaa6c3e4",
-      "bytes": 176092,
-      "gzipBytes": 31654,
-      "triangles": 2194,
-      "cpuBytes": 169836,
-      "gpuBytes": 169836,
+      "hash": "sha256:af721107a183eb8cc2d1c4502dfd8780b3bdda14ffec56169c17ce78481a518e",
+      "bytes": 176868,
+      "gzipBytes": 31834,
+      "triangles": 2204,
+      "cpuBytes": 170616,
+      "gpuBytes": 170616,
       "errorMeters": 0.095,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
-      "bytes": 195440,
-      "gzipBytes": 34876,
-      "triangles": 2442,
-      "cpuBytes": 189180,
-      "gpuBytes": 189180,
+      "hash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
+      "bytes": 196220,
+      "gzipBytes": 35055,
+      "triangles": 2452,
+      "cpuBytes": 189960,
+      "gpuBytes": 189960,
       "errorMeters": 0.03,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:af8a35c3c2d17280bfe272e5fe0ec0b9521835873b1d882848b8459b5ccf12d7",
+      "hash": "sha256:bc3fc5f0101b1d88c3c3c9f06656ea7680cf27e3fd68df4daab134eee7c38065",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:736619741fc350e41cb62e01186982c9a7b1da54ad32cfa2e6d0838897a610b4",
+      "hash": "sha256:be7840fe67d833e18dcf1045dbed9faa626d6b7ba499443ff37a317f7697af8c",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:62e60b81b314a66959c6fce99aba4eabb67c924e78649278760969cd9186ad2c",
+      "hash": "sha256:9423a983c83924a688fe333089c2aa0b51a2acac591094c4562239e370a488ed",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:78bd21367099a989d1efcf432814a1185836aa5644bd47e160801ffee6d78eeb",
+      "hash": "sha256:2afcc26a9814abc1ec8913da24c8d169ce429dd5747974f62182eb1fdc0603d7",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0a8be87aeaa7d4b7cbc9a8dbfd7db2ab2f404dcf9ea70847cb70be3c01c6d33c",
+      "hash": "sha256:6cf7409eae92e717994b7bf1bb701ca552d06e402d8c3cd8423600312068f278",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:efeb03a0aa64c89378d18bf24a753904a4e5b27360b696ce6a0e35cac82440e1",
+      "hash": "sha256:67b65da1b676f317f6df3c53f8b45f024c7ce2305fb34a384d9b683a1427d3ac",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:917c72983be26d9fdb8d8c167ced680b4a5c78c50e6a7fc9c115392e1edb4268",
+      "hash": "sha256:b264a2e5ac93d139c26797a30a94d61232c552dafffd98bcd078929a21dc8989",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:db2eb9ccf87c88dd6a9b76e1dff332b48288a4025a83e0f6443195795747605d",
+      "hash": "sha256:92c43908a77e77ffe9b0b9c6209ff711f6aa861fc13e06117c5554ec1b4b5e23",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a435e3fd264d97e7cbe1da34eed8e3708ed1998ebf20b5e10920af07dc6650d3",
+      "hash": "sha256:e453f56d8a4e4e189ff3ab367ce42f2a8682df46f541fd7c54c28a0fae66ab46",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8ac25c96200cad6cc7135d03bd4b7112872a21e7a744ed9fde87dcebfe0dd16b",
+      "hash": "sha256:267f83d28d8e6d4dd2fcc4fa0fe9bbe04ebe56e3df9b380581680ceadba3bec8",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:085e0471eab2f6373453677b4a7c0ef34df7e384b6413f3b16861abfe3d9b957",
+      "hash": "sha256:1e80eb43061bdb07629ce28d21124727e13a5d16df264f5fdab58e7842663341",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3bd3eb4c951733a99a819cd2cd3dab27911996045c27477f511b3b043028a704",
+      "hash": "sha256:89c2e2226b5796d02b4f308f46383487358792b6361c3173bfa7cda18a579705",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9818160b3ef1617df0180739a0a8093abbb293f6b52eb09047bfbe4a87617af1",
+      "hash": "sha256:5c8ada72c4f920e20c6fe9dfa26e40a7b75577194d7d18cc3e291f5bc23ebc3b",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33492,
+        "triangles": 33502,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-entrances-and-southeast-verandah.png",
-      "hash": "sha256:9b69292ea78403fa47c4f884e0483a8fb14e5241de76fc79229c63ef09e783dc",
+      "hash": "sha256:5407bf61ee67f5254d79114bd8ae46d0014ce978dd0d73d523f90c149d1513b2",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hooded-metal-windows-and-pierced-balustrade.png",
-      "hash": "sha256:ca7e24559f58b9aebbf7c6c0d9a808691ef501efc18213b372ecf107772c787c",
+      "hash": "sha256:2d04b97e565f38e6cc6ba9103d18263d622b7cd53ea0aae3865cf7ee2ef60059",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-kitchen-and-storeroom.png",
-      "hash": "sha256:ab7a2b319d0278d6abf4c450449393f0cac31a32d081668b009f103ab8c0a816",
+      "hash": "sha256:378fb608bcba4095a2aec414bff67eb23ac0691da1d620bd33ad37305283db4f",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-side-and-sloping-ground.png",
-      "hash": "sha256:30f18bd3871c7bea0f69e86302cc842c268f70e1249acfbf7efb14446af214e8",
+      "hash": "sha256:62eac39e7dee4dcd546a4bf289faf10a03632aa26df48fa8fcd2e6f9942e1ce1",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hung-lau-skyline.png",
-      "hash": "sha256:0e0ee4b000d73ca4d0d28133f1db150b0e8fbd76edd2e7b2aefaa467191ed045",
+      "hash": "sha256:92f5f0e0d7f2412caf68da5b99a2d9805d62b548c8f480c49ee8a2bb7325050d",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hung-lau-district.png",
-      "hash": "sha256:346b2c3c3b91ab4b55a62487737ccc5e3c8ffedb06a121f227c4f3cc020f2838",
+      "hash": "sha256:ace6bb29214f2870cdac0d46602848b45bd13dc7fd53e8c37de32e0a855b2e92",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hung-lau-street.png",
-      "hash": "sha256:a01585ab6bd89b297742af3c2d236a28924a7e560a0efc196df4cdb4ebc95aba",
+      "hash": "sha256:aa0e4438042b81700e0c4dd2dec7073a09bf6314102a3c4ce2f93d56b9ac153e",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:c6c4e59678271c557478697ca093dabd5eb9e937bfa675456d9782c6eaa6c3e4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:af721107a183eb8cc2d1c4502dfd8780b3bdda14ffec56169c17ce78481a518e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41204,
+        "triangles": 41214,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hung-lau-closeup.png",
-      "hash": "sha256:e75fdcf72c929ae013a76db6ce7d321753c9f4e1f747ebe54abcf148decc83eb",
+      "hash": "sha256:4f3ddbd0d3faccef5a368de408f78537c988efcdde8301bf9489175d691d6a1b",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:181a4ff6415ef3c91247bc9260b33fc29a2ce123926af7d84aca41b0ce2906f4",
+      "hash": "sha256:8924cd8247f7b5c568146d0fd178a71e2e749341b1143f1c7973da52216fe815",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:d5a4f970fc4d0ab2be83a64a5d2dcf5fb0f757020b47083528a6e987f7bd545c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:f214df0c2b839713c6f2382f87f4581e5e9f0aaf6f1f21440033adde9a1b355a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39732,
+        "triangles": 39742,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:efeb03a0aa64c89378d18bf24a753904a4e5b27360b696ce6a0e35cac82440e1",
+      "hash": "sha256:67b65da1b676f317f6df3c53f8b45f024c7ce2305fb34a384d9b683a1427d3ac",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:98a361684344d234ba509d69aec39c597ac689a0609295d023086245ace4c4a4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:56528d8ba62adb1af7446cd011f31ef47c95ec05f5654715d7519c7c207b9379",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39968,
+        "triangles": 39978,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3f70604431590f065a29f58c2d203310382bb0a63522edb769ef0caa0db5d1f1",
+      "hash": "sha256:ffbdb131e77b9e89d17f9a1832c0663ef8753b3c62a21f31a92e501166c39f51",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:c6c4e59678271c557478697ca093dabd5eb9e937bfa675456d9782c6eaa6c3e4",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:af721107a183eb8cc2d1c4502dfd8780b3bdda14ffec56169c17ce78481a518e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41204,
+        "triangles": 41214,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:53e2a6826b35a1801304676c28a15e8f92fd32c57e345a9030f766174e469000",
+      "hash": "sha256:4f056acd8ad08623715d9d07d48913770686e3352c8c314226c8a5de93e15b84",
       "state": {
         "assetId": "molen.worldgen.structure.red_house_hong_kong",
-        "runtimeHash": "sha256:1c0ace0b7c707e9be6509779cf664fd9dca35bf9c6bd55f44141ff1d56f5c388",
-        "lodHash": "sha256:fd80fb6f57e45cb4526c5964dbeb9606ea12586ca8a4a05e9f4210453b191c8c",
+        "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
+        "lodHash": "sha256:cd6c96e2a3e006d56d52fdcf19e0946fd553b0d5303d77c5d1156f5ead66d991",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41452,
+        "triangles": 41462,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/red_house_hong_kong/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

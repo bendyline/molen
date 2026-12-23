@@ -450,8 +450,17 @@ function cap(out, d) {
 function site(out, d) {
   const { apron, plaque } = layout;
   const center = [0, 0.276, 0];
-  for (let i = 0; i < apron.length; i++)
-    triangle(out, 'gravel', [center, apron[i], apron[(i + 1) % apron.length]], up, c.grit);
+  const bottomY = layout.foundationDepth;
+  for (let i = 0; i < apron.length; i++) {
+    const a = apron[i];
+    const b = apron[(i + 1) % apron.length];
+    const lowerA = [a[0], bottomY, a[2]];
+    const lowerB = [b[0], bottomY, b[2]];
+    const outward = [a[2] - b[2], 0, b[0] - a[0]];
+    triangle(out, 'gravel', [center, a, b], up, c.grit);
+    quad(out, 'gravel', [a, lowerA, lowerB, b], outward, c.grit);
+    triangle(out, 'gravel', [[0, bottomY, 0], lowerB, lowerA], [0, -1, 0], c.grit);
+  }
   const { x, z, y, width: w, length: l } = plaque;
   box(out, 'granite', [x - w / 2, y - 0.32, z - l / 2], [x + w / 2, y, z + l / 2], c.tablet);
   if (d === 0) return;

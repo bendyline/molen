@@ -9,119 +9,129 @@ export const surfaces = {
   trim: { graph: 'stone_limestone', slot: 'trim', roughness: 0.8, metallic: 0 },
   base: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.91, metallic: 0 },
   roof: { graph: 'concrete_plain', slot: 'roof', roughness: 0.88, metallic: 0 },
-  window: {
+  recess: {
     localRef: 'palette:#ffffff',
-    name: 'blue-gray observation glazing',
+    name: 'Recessed louvers and entry',
     slot: 'window',
-    roughness: 0.42,
-    metallic: 0.1,
+    roughness: 0.64,
+    metallic: 0.08,
   },
   metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.67, metallic: 0.09 },
 };
-const pale = [0.76, 0.75, 0.68],
-  grey = [0.59, 0.61, 0.57],
-  blue = [0.35, 0.43, 0.45],
-  step = [0.62, 0.58, 0.49],
-  trim = [0.85, 0.83, 0.74];
-const dark = [0.25, 0.29, 0.28];
-function ring(r, y, n) {
-  return Array.from({ length: n }, (_, i) => {
-    const angle = (i * Math.PI * 2) / n;
-    return [r * Math.sin(angle), y, r * Math.cos(angle)];
+
+const pale = [0.79, 0.765, 0.71];
+const trim = [0.86, 0.83, 0.76];
+const step = [0.56, 0.55, 0.51];
+const dark = [0.27, 0.29, 0.26];
+const louvers = [0.38, 0.39, 0.36];
+const radialStep = Math.PI / 3;
+
+function ring(radius, y, count, z = 0) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i * 2 * Math.PI) / count;
+    return [radius * Math.sin(angle), y, z + radius * Math.cos(angle)];
   });
 }
-function stacked(out, slot, l, n, c) {
+
+function stacked(out, slot, profile, count, color, z = 0) {
   loft(
     out,
     slot,
-    l.map(([y, r]) => ring(r, y, n)),
-    c,
+    profile.map(([y, radius]) => ring(radius, y, count, z)),
+    color,
   );
 }
-function use([x, y, z], a) {
-  const c = Math.cos(a),
-    s = Math.sin(a);
+
+function rotate([x, y, z], angle) {
+  const c = Math.cos(angle),
+    s = Math.sin(angle);
   return [x * c + z * s, y, z * c - x * s];
 }
-function face(out, slot, p, a, c) {
-  const points = p.map((v) => use(v, a));
-  quad(out, slot, points, normalFor(...points.slice(0, 3)), c);
-}
-function buttress(out, a, detail) {
-  const profiles = [
+
+function pier(out, angle, profile) {
+  const levels = profile.map(([y, width, face, back]) =>
     [
-      [-0.71, 0.37, 4.13],
-      [0.71, 0.37, 4.13],
-      [0.71, 0.37, 3.17],
-      [-0.71, 0.37, 3.17],
-    ],
-    [
-      [-0.49, 18.65, 4.38],
-      [0.49, 18.65, 4.38],
-      [0.49, 18.65, 3.18],
-      [-0.49, 18.65, 3.18],
-    ],
-    [
-      [-0.34, 21.72, 4.45],
-      [0.34, 21.72, 4.45],
-      [0.34, 21.72, 3.2],
-      [-0.34, 21.72, 3.2],
-    ],
-  ];
-  loft(
-    out,
-    'concrete',
-    profiles.map((level) => level.map((v) => use(v, a))),
-    pale,
+      [-width, y, face],
+      [width, y, face],
+      [width, y, back],
+      [-width, y, back],
+    ].map((point) => rotate(point, angle)),
   );
-  if (detail) {
-    face(
-      out,
-      'trim',
-      [
-        [-0.49, 18.61, 4.395],
-        [0.49, 18.61, 4.395],
-        [0.54, 19.08, 4.5],
-        [-0.54, 19.08, 4.5],
-      ],
-      a,
-      trim,
-    );
+  loft(out, 'concrete', levels, pale);
+}
+
+const shaftRadius = (height) => 4.41 - (height - 0.38) * 0.0127;
+
+function facade(out, slot, angle, left, right, bottom, top, offset, tint) {
+  const bottomDepth = shaftRadius(bottom) + offset;
+  const topDepth = shaftRadius(top) + offset;
+  const corners = [
+    [left, bottom, bottomDepth],
+    [right, bottom, bottomDepth],
+    [right, top, topDepth],
+    [left, top, topDepth],
+  ].map((point) => rotate(point, angle));
+  quad(out, slot, corners, normalFor(...corners.slice(0, 3)), tint);
+}
+
+function louverPair(out, angle, bottom, top, detail) {
+  facade(out, 'trim', angle, -1.37, 1.37, bottom - 0.13, top + 0.14, 0.016, trim);
+  for (const side of [-1, 1]) {
+    const left = side < 0 ? -1.12 : 0.12;
+    const right = side < 0 ? -0.12 : 1.12;
+    facade(out, 'recess', angle, left, right, bottom, top, 0.034, dark);
+    if (detail === 2) {
+      for (let y = bottom + 0.14; y < top - 0.14; y += 0.35) {
+        facade(
+          out,
+          'metal',
+          angle,
+          left,
+          right,
+          y,
+          Math.min(y + 0.137, top - 0.06),
+          0.053,
+          louvers,
+        );
+      }
+    }
   }
 }
+
 function tower(out, detail) {
   const n = [12, 24, 48][detail];
+  // The street plinth is set within the mapped footprint, which extends towards the entry.
   stacked(
     out,
     'base',
     [
-      [0, 6.02],
-      [0.23, 6.02],
-      [0.41, 5.44],
+      [-0.62, 5.28],
+      [0.18, 5.28],
+      [0.4, 5.07],
     ],
     n,
     step,
+    0.44,
   );
   stacked(
     out,
     'concrete',
     [
-      [0.39, 4],
-      [17.9, 4.19],
-      [20.9, 4.56],
-      [22.1, 5.0],
+      [0.38, 4.41],
+      [16.9, 4.2],
     ],
     n,
     pale,
   );
-  for (let i = 0; i < 6; i++) buttress(out, (i * Math.PI) / 3, detail);
   stacked(
     out,
     'trim',
     [
-      [21.12, 4.84],
-      [21.45, 5.56],
-      [22.31, 5.58],
+      [16.45, 4.17],
+      [16.8, 4.59],
+      [17.24, 5.24],
+      [17.57, 5.31],
+      [17.94, 5.14],
     ],
     n,
     trim,
@@ -130,8 +140,8 @@ function tower(out, detail) {
     out,
     'concrete',
     [
-      [22.25, 4.9],
-      [26.2, 4.86],
+      [17.8, 4.97],
+      [23.8, 4.7],
     ],
     n,
     pale,
@@ -140,90 +150,56 @@ function tower(out, detail) {
     out,
     'roof',
     [
-      [26.01, 4.9],
-      [26.3, 5.32],
-      [26.54, 5.31],
-      [27, 4.64],
+      [25.95, 4.59],
+      [26.33, 4.83],
+      [26.79, 4.81],
+      [27, 4.57],
     ],
     n,
     pale,
   );
   stacked(
     out,
-    'trim',
+    'concrete',
     [
-      [23.13, 4.89],
-      [23.31, 5.014],
+      [23.71, 2.65],
+      [26.14, 2.65],
     ],
     n,
-    trim,
+    [0.52, 0.49, 0.44],
   );
-  face(
-    out,
-    'window',
-    [
-      [-0.71, 0.409, 4.169],
-      [0.71, 0.409, 4.169],
-      [0.71, 3.63, 4.191],
-      [-0.71, 3.63, 4.191],
-    ],
-    0,
-    dark,
-  );
+  for (let i = 0; i < 6; i++) {
+    const angle = (i + 0.5) * radialStep;
+    pier(out, angle, [
+      [0.26, 0.67, 5.14, 4.07],
+      [16.8, 0.47, 5.35, 3.99],
+      [18.82, 0.39, 5.22, 4.51],
+    ]);
+    pier(out, angle, [
+      [23.29, 0.36, 4.93, 4.28],
+      [26.59, 0.31, 4.97, 4.34],
+      [27, 0.27, 4.7, 4.25],
+    ]);
+  }
+  facade(out, 'recess', 0, -0.85, 0.85, 0.42, 3.55, 0.055, dark);
   if (detail) {
+    for (const [left, right] of [
+      [-1.11, -0.87],
+      [0.87, 1.11],
+    ])
+      facade(out, 'trim', 0, left, right, 0.39, 4.18, 0.08, trim);
+    facade(out, 'trim', 0, -1.11, 1.11, 3.55, 4.18, 0.08, trim);
+    facade(out, 'metal', 0, -0.032, 0.032, 0.42, 3.52, 0.086, louvers);
+    box(out, 'base', [-1.2, 0.016, 4.35], [1.2, 0.19, 5.33], step);
+    box(out, 'base', [-1.2, 0.19, 4.35], [1.2, 0.39, 4.95], step);
     for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3;
-      const half = 1.28;
-      face(
-        out,
-        'window',
-        [
-          [-half, 23.47, 4.905],
-          [half, 23.47, 4.905],
-          [half, 25.69, 4.907],
-          [-half, 25.69, 4.907],
-        ],
-        a,
-        blue,
-      );
-      face(
-        out,
-        'trim',
-        [
-          [-1.4, 23.4, 4.88],
-          [1.4, 23.4, 4.88],
-          [1.4, 23.51, 4.913],
-          [-1.4, 23.51, 4.913],
-        ],
-        a,
-        trim,
-      );
-      if (detail === 2) {
-        for (const x of [-half, -0.42, 0.42, half]) {
-          face(
-            out,
-            'metal',
-            [
-              [x - 0.032, 23.45, 4.928],
-              [x + 0.032, 23.45, 4.928],
-              [x + 0.032, 25.69, 4.928],
-              [x - 0.032, 25.69, 4.928],
-            ],
-            a,
-            grey,
-          );
-        }
-      }
+      const angle = i * radialStep;
+      louverPair(out, angle, 9.35, 14.65, detail);
+      if (i !== 0) louverPair(out, angle, 2.8, 7.4, detail);
     }
-    box(out, 'trim', [-0.91, 3.59, 4.07], [0.91, 3.94, 4.45], trim);
   }
 }
-export function buildMaster(out) {
-  tower(out, 2);
-}
-export function buildDistrict(out) {
-  tower(out, 1);
-}
-export function buildSkyline(out) {
-  tower(out, 0);
-}
+
+export const buildMaster = (out) => tower(out, 2);
+export const buildDistrict = (out) => tower(out, 1);
+export const buildSkyline = (out) => tower(out, 0);

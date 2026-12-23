@@ -388,8 +388,8 @@ export const houseModel = {
   runtimeLodOverlay: {
     module: `${root}/models/house-model.mjs`,
     level: 'skyline',
-    export: 'houseSkyline',
-    errorMeters: 0.041,
+    export: 'houseDistrict',
+    errorMeters: 0.02,
     surfaces,
     authoredLevels: {
       district: { export: 'houseDistrict', errorMeters: 0.02, surfaces },

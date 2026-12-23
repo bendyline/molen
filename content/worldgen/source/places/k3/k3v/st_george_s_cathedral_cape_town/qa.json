@@ -2,41 +2,101 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
   "status": "completed",
-  "reviewedOn": "2026-12-19",
-  "reviewedBy": "Claude",
-  "inputHash": "sha256:a19620bd9cdb3d3dd12aeb12945893a6eb2aba516a07d3baa2fc54d731dddf1d",
-  "sourceHash": "sha256:4765cb33acd92f2b8e7a06fb6f4d10af681f1dcd414fa2e146e24538c8ea55a6",
-  "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:3bacb5cbc67bb649b2669e6d2853a9e04031aac4713184e583c51bc915ff34d4",
+  "sourceHash": "sha256:4f82701923e1d475ed50081db43c92877e080d7607ca843353ff035ffa1b47f1",
+  "runtimeHash": "sha256:2732ceffb6998817c6fa9c6272f7a2a6bed9af2f2c887bbd0eb16d67336c2106",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8e75752ca41cfb28a6480a3c60fb561d5afc94155d04bc2e6ab70def197d13f7",
+    "captureReportHash": "sha256:30c9c6c96c9eff294ce4462e949a4b70c226136e40d22fff74bef7569fa0525e",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/wale-street-transept-and-twin-porch.png",
+      "shots/transept-tracery-and-stepped-buttresses.png",
+      "shots/rounded-chancel-and-crossing-roofs.png"
     ],
-    "notes": "2026-12-19: By hand: The chancel roof ran on over the apse with nothing closing its end; it now ends at the chancel walls on a stone gable above the apse roof. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected the lit preview, turntables and detail views. The tall traceried north window, recessed twin porch arches, stepped buttresses, pointed clerestory, red roofs and rounded chancel read independently."
+    "notes": "All eight exact views were inspected. Both Wale Street arches and recessed timber backs are visible above the stair. The background aisle shell is kept behind the porch. The chancel roof still terminates on its stone gable, and the nave, buttresses and crossing retain their silhouettes.",
+    "previousReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:8e75752ca41cfb28a6480a3c60fb561d5afc94155d04bc2e6ab70def197d13f7",
+      "inspectedFrames": [
+        "shots/turntable/angle_0.png",
+        "shots/turntable/angle_1.png",
+        "shots/turntable/angle_2.png",
+        "shots/turntable/angle_3.png"
+      ],
+      "notes": "2026-12-19: By hand: The chancel roof ran on over the apse with nothing closing its end; it now ends at the chancel walls on a stone gable above the apse roof. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected the lit preview, turntables and detail views. The tall traceried north window, recessed twin porch arches, stepped buttresses, pointed clerestory, red roofs and rounded chancel read independently."
+    }
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3c8598b629748528dfb600db4a2699631d1ee98f6083fcbb9cd97cf45fe088c5",
+    "captureReportHash": "sha256:20ffe66b97df67dee572c63184432f96c3c92cc7629479a4c6c86084a6b501ab",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/wale-street-transept-and-twin-porch.png",
+      "shots/shared/transept-tracery-and-stepped-buttresses.png",
+      "shots/shared/rounded-chancel-and-crossing-roofs.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected eight dated viewer frames. Sandstone, limestone trim, tiled and slate roofs, recessed glazing and dark timber render at the mapped placement. Top-down footprint and asset unload checks passed."
+    "notes": "All seven exact target-only shared-material views and unload receipt were inspected. The pale sandstone, lighter trim, muted red roof tile, slate and dark door recesses remain consistent with the 2006 exterior. The authoring hall footprint is retained. This model review covers materials and openings. The street approach remains under geographic review.",
+    "previousReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:3c8598b629748528dfb600db4a2699631d1ee98f6083fcbb9cd97cf45fe088c5",
+      "inspectedFrames": [
+        "shots/shared/angle-0.png",
+        "shots/shared/placement.png"
+      ],
+      "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected eight dated viewer frames. Sandstone, limestone trim, tiled and slate roofs, recessed glazing and dark timber render at the mapped placement. Top-down footprint and asset unload checks passed."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d50a69e7d00c9da003e7b8746af7bf2ee73ab0e929aab0357669ba34eeb4cf63",
+    "captureReportHash": "sha256:135665c27b1b05442ba56f4a2e853b54828748106a1f10b4a12732fcf1d6e607",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/wale-street-transept-and-twin-porch.png",
+      "medium-fi/transept-tracery-and-stepped-buttresses.png",
+      "medium-fi/rounded-chancel-and-crossing-roofs.png",
+      "medium-fi/wale-street-skyline.png",
+      "medium-fi/wale-street-district.png",
+      "medium-fi/wale-street-street.png",
+      "medium-fi/wale-street-closeup.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected the 24 context and detail-level views. All four levels retain the projecting north transept and paired porch, nave, cross-gable and rounded chancel. Near levels retain the parapet, leaded window divisions and stepped buttresses."
+    "notes": "All 24 exact contextual and level views were inspected. The full porch silhouette and both arches persist at four levels. Near frames show the reveals and the front stair where terrain does not obscure it. The distant roof and chancel remain recognizable. The stock context contains the unchanged approximate terrain fixture.",
+    "previousReview": {
+      "status": "passed",
+      "captureReportHash": "sha256:d50a69e7d00c9da003e7b8746af7bf2ee73ab0e929aab0357669ba34eeb4cf63",
+      "inspectedFrames": [
+        "medium-fi/street-noon-high.png",
+        "medium-fi/block-late-high.png"
+      ],
+      "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected the 24 context and detail-level views. All four levels retain the projecting north transept and paired porch, nave, cross-gable and rounded chancel. Near levels retain the parapet, leaded window divisions and stepped buttresses."
+    }
   },
-  "captureReportHash": "sha256:8e75752ca41cfb28a6480a3c60fb561d5afc94155d04bc2e6ab70def197d13f7",
+  "captureReportHash": "sha256:30c9c6c96c9eff294ce4462e949a4b70c226136e40d22fff74bef7569fa0525e",
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:1b3afc871fd545ab81e6484af94fafc75c7132260f80b69a0c8dada10b767ef9",
@@ -68,7 +128,13 @@
     "target": "medium-fi",
     "status": "passed",
     "scope": "The existing St. George’s Cathedral in Cape Town as photographed on 1 January 2006, including the Wale Street north transept, nave, chancel and side aisles within the named mapped church outline.",
-    "notes": "The original January 2006 photograph guides the high recessed tracery window, pair of entrance arches, sandstone front, sloped roofs and stepped buttresses. The exact tracery and less-photographed chancel and south side use simplified estimates."
+    "notes": "The original 1 January 2006 public-domain Wale Street photograph establishes the sandstone front, paired recessed porch arches, vertical tracery, roof palette and buttresses. Removing the aisle shell from the recesses restores the visible pair. The approved exterior scope, simplified distal tracery and estimated south and chancel details still apply.",
+    "previousReview": {
+      "target": "medium-fi",
+      "status": "passed",
+      "scope": "The existing St. George’s Cathedral in Cape Town as photographed on 1 January 2006, including the Wale Street north transept, nave, chancel and side aisles within the named mapped church outline.",
+      "notes": "The original January 2006 photograph guides the high recessed tracery window, pair of entrance arches, sandstone front, sloped roofs and stepped buttresses. The exact tracery and less-photographed chancel and south side use simplified estimates."
+    }
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -87,64 +153,118 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:e061e37d4502ad899cad0ccdda949c8e1733020187d1a36fc2cefb53d7b1d100",
+    "recipeHash": "sha256:47778f7fa7bc363112ef2a8e57bf2802bad9418829b3c9573e4b959daa2ca624",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
-        "bytes": 91168,
-        "gzipBytes": 25715,
+        "hash": "sha256:7f3c33cc7972ef62266b9d75301aa8ec8cc156337984e229e62f72a809651ce5",
+        "bytes": 91708,
+        "gzipBytes": 26098,
         "triangles": 1000,
-        "cpuBytes": 83836,
-        "gpuBytes": 83836,
+        "cpuBytes": 84376,
+        "gpuBytes": 84376,
         "errorMeters": 1.3,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
-        "bytes": 235312,
-        "gzipBytes": 67895,
-        "triangles": 2776,
-        "cpuBytes": 227940,
-        "gpuBytes": 227940,
+        "hash": "sha256:1c9168863f344b865529a552f429d165e43516e103610d79b76868079f0b54e9",
+        "bytes": 236644,
+        "gzipBytes": 67518,
+        "triangles": 2793,
+        "cpuBytes": 229272,
+        "gpuBytes": 229272,
         "errorMeters": 0.48,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:833aa548567022aff30d809aa91033752375c39f0ae4711f306380394f6ee206",
-        "bytes": 304636,
-        "gzipBytes": 89078,
-        "triangles": 3564,
-        "cpuBytes": 297256,
-        "gpuBytes": 297256,
+        "hash": "sha256:e6ebe2c6efee4fb3fe627d24eab4e333a745a3652b146563c9967d26e27f7965",
+        "bytes": 304444,
+        "gzipBytes": 88821,
+        "triangles": 3562,
+        "cpuBytes": 297064,
+        "gpuBytes": 297064,
         "errorMeters": 0.16,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
-        "bytes": 308812,
-        "gzipBytes": 90657,
-        "triangles": 3612,
-        "cpuBytes": 301432,
-        "gpuBytes": 301432,
+        "hash": "sha256:9f4750b8a83b6ef77c5745d384186936fcab709d9d25b98cbd3e5c27c55db7d9",
+        "bytes": 308464,
+        "gzipBytes": 90678,
+        "triangles": 3608,
+        "cpuBytes": 301084,
+        "gpuBytes": 301084,
         "errorMeters": 0.065,
         "drawCalls": 6
       }
-    ]
+    ],
+    "previousReview": {
+      "status": "passed",
+      "recipeHash": "sha256:e061e37d4502ad899cad0ccdda949c8e1733020187d1a36fc2cefb53d7b1d100",
+      "levels": [
+        {
+          "name": "skyline",
+          "file": "model.skyline.glb",
+          "hash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
+          "bytes": 91168,
+          "gzipBytes": 25715,
+          "triangles": 1000,
+          "cpuBytes": 83836,
+          "gpuBytes": 83836,
+          "errorMeters": 1.3,
+          "drawCalls": 6
+        },
+        {
+          "name": "district",
+          "file": "model.district.glb",
+          "hash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
+          "bytes": 235312,
+          "gzipBytes": 67895,
+          "triangles": 2776,
+          "cpuBytes": 227940,
+          "gpuBytes": 227940,
+          "errorMeters": 0.48,
+          "drawCalls": 6
+        },
+        {
+          "name": "street",
+          "file": "model.street.glb",
+          "hash": "sha256:833aa548567022aff30d809aa91033752375c39f0ae4711f306380394f6ee206",
+          "bytes": 304636,
+          "gzipBytes": 89078,
+          "triangles": 3564,
+          "cpuBytes": 297256,
+          "gpuBytes": 297256,
+          "errorMeters": 0.16,
+          "drawCalls": 6
+        },
+        {
+          "name": "closeup",
+          "file": "model.closeup.glb",
+          "hash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
+          "bytes": 308812,
+          "gzipBytes": 90657,
+          "triangles": 3612,
+          "cpuBytes": 301432,
+          "gpuBytes": 301432,
+          "errorMeters": 0.065,
+          "drawCalls": 6
+        }
+      ]
+    }
   },
   "validation": {
     "completed": true,
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 8,
+    "currentFramesInspected": 39,
     "activePlacement": "st-george-s-cathedral-cape-town",
     "storyAnnotation": "bounded-sync-follows",
     "sceneValidation": true,
@@ -158,5 +278,13 @@
     "The model represents the named cathedral as seen in its 2006 Wale Street photograph. The projecting transept, twin entrance porch, tracery and buttresses are modeled directly from the published visual reference.",
     "Roof heights and unphotographed south and chancel details use estimates. The lower exterior uses the modern mapped outline and original terrain.",
     "Stone courses and leaded tracery are simplified at exterior viewing scale. The crypt and other interior spaces are outside this model."
-  ]
+  ],
+  "previousModelReview": {
+    "reviewedOn": "2026-12-19",
+    "reviewedBy": "Claude",
+    "inputHash": "sha256:a19620bd9cdb3d3dd12aeb12945893a6eb2aba516a07d3baa2fc54d731dddf1d",
+    "sourceHash": "sha256:4765cb33acd92f2b8e7a06fb6f4d10af681f1dcd414fa2e146e24538c8ea55a6",
+    "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+    "qaHash": "sha256:499a431370e14768b90c801e620bcaf09833223b859c8a61547a6b397ca07df0"
+  }
 }

@@ -96,10 +96,12 @@ import {
   portalPrompt,
   regionalEarthAttribution,
   SemanticTileBuffer,
+  selectEarthWaterFeatures,
   updateEarthDetail,
   updateEarthFog,
   withEarthAirports,
   withEarthLandcoverPatches,
+  withEarthWaterShorelines,
 } from '@bendyline/molen-earth/client';
 import { weatherOf } from '@bendyline/molen-kernel/world';
 import { type AircraftSpec, snowCoverAt, validateByKind } from '@bendyline/molen-schema';
@@ -1340,7 +1342,11 @@ async function main(): Promise<void> {
       content.airports,
     );
   };
-  const waterMesh = earthWaterMeshOptions(content.waterFeatures, loaded.descriptor);
+  const waterFeatures = selectEarthWaterFeatures(
+    content.waterFeatures,
+    params.get('date')?.slice(0, 10),
+  );
+  const waterMesh = earthWaterMeshOptions(waterFeatures, loaded.descriptor);
   if (adaptive && !semanticDemo && declaredSemantics.length > 0) {
     try {
       const opened = await createProfiledTerrainPackageSemanticLayers(loaded.descriptor, {
@@ -1396,11 +1402,10 @@ async function main(): Promise<void> {
           loaded.descriptor.surface?.seaLevel !== undefined
             ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
             : {}),
-          ...(content.waterFeatures?.size
+          ...(waterFeatures?.size
             ? {
                 exclude: (feature: TerrainWaterFeature) =>
-                  feature.id !== undefined &&
-                  content.waterFeatures?.has(String(feature.id)) === true,
+                  feature.id !== undefined && waterFeatures.has(String(feature.id)),
               }
             : {}),
         },
@@ -1409,23 +1414,27 @@ async function main(): Promise<void> {
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
         waterLayer: {
           visible: true,
-          renderer: observeSemanticTiles(
-            createDefaultTerrainSemanticRenderer({
-              renderLandcover: false,
-              renderTransportation: false,
-              renderBuildings: false,
-              materials: { water: waterMaterial },
-              waterOffset: 0.65,
-              ...waterMesh,
-              // The elevation carries Puget Sound bathymetry. Without a sea level each bay polygon
-              // sits at its lower-quartile depth and shallower seabed shows through as ground, as
-              // mountEarthView avoids the same way.
-              ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
-              loaded.descriptor.surface?.seaLevel !== undefined
-                ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
-                : {}),
-            }),
-            audioTerrain.observer,
+          renderer: withEarthWaterShorelines(
+            observeSemanticTiles(
+              createDefaultTerrainSemanticRenderer({
+                renderLandcover: false,
+                renderTransportation: false,
+                renderBuildings: false,
+                materials: { water: waterMaterial },
+                waterOffset: 0.65,
+                ...waterMesh,
+                // The elevation carries Puget Sound bathymetry. Without a sea level each bay polygon
+                // sits at its lower-quartile depth and shallower seabed shows through as ground, as
+                // mountEarthView avoids the same way.
+                ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
+                loaded.descriptor.surface?.seaLevel !== undefined
+                  ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
+                  : {}),
+              }),
+              audioTerrain.observer,
+            ),
+            waterFeatures,
+            loaded.descriptor,
           ),
         },
         ...(worldgen !== undefined

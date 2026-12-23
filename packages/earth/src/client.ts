@@ -767,7 +767,12 @@ export {
   viewInsetShift,
 } from './client/view-insets';
 export { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater } from './client/water';
-export { type EarthWaterFeatures, earthWaterMeshOptions } from './client/water-features';
+export {
+  type EarthWaterFeatures,
+  earthWaterMeshOptions,
+  selectEarthWaterFeatures,
+  withEarthWaterShorelines,
+} from './client/water-features';
 export { EarthWildlife, type EarthWildlifeStats } from './client/wildlife';
 export {
   type CreateEarthWorldgenOptions,

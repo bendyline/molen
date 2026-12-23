@@ -1,6 +1,7 @@
 /** Permanent museum exterior in the former St. Nicholas Edinoverie Church. */
 import fs from 'node:fs';
 import {
+  beam,
   loft,
   normalFor,
   radialRing,
@@ -17,6 +18,7 @@ const frame = read('map-frame');
 const ground = read('terrain-grid');
 const [outline] = frame.geometry.polygons;
 const {
+  architecture,
   coreVertexIndices,
   porches,
   foundationBottom,
@@ -263,6 +265,31 @@ function body(out, lod) {
   }
 }
 
+function pediment(out, front) {
+  const { pedimentRise, pedimentSetback, pedimentTrim } = architecture;
+  const a = -.11, b = front.length + .11, mid = (a + b) / 2;
+  const base = lowerCornice - .11;
+  const frontDepth = .135;
+  const backDepth = -pedimentSetback;
+  const section = (depth) => [front.point(a, base, depth), front.point(b, base, depth),
+    front.point(mid, base + pedimentRise, depth)];
+  const exterior = section(frontDepth), interior = section(backDepth);
+  face(out, 'plaster', exterior, front.n);
+  face(out, 'plaster', interior, front.n.map((v) => -v));
+  const axis = [front.n[2], 0, -front.n[0]];
+  face(out, 'metal', [exterior[0], interior[0], interior[2], exterior[2]], [-axis[0], 1, -axis[2]], color.roof);
+  face(out, 'metal', [exterior[2], interior[2], interior[1], exterior[1]], [axis[0], 1, axis[2]], color.roof);
+  const trimFace = frontDepth + .098;
+  const lower = [front.point(a - .10, base + .006, trimFace),
+    front.point(b + .10, base + .006, trimFace)];
+  beam(out, 'limestone', lower[0], lower[1], pedimentTrim, .269, color.limestone);
+  const crest = front.point(mid, base + pedimentRise + .065, trimFace);
+  const left = front.point(a, base + .068, trimFace);
+  const right = front.point(b, base + .068, trimFace);
+  for (const [inner, outer] of [[left,crest],[crest,right]])
+    beam(out, 'limestone', inner, outer, pedimentTrim, .227, color.limestone);
+}
+
 function porch(out, p, lod) {
   const [a, b] = p.outerIndices.map((i) => outline[i]);
   const [c, d] = p.innerIndices.map((i) => outline[i]);
@@ -276,7 +303,8 @@ function porch(out, p, lod) {
     q[1] + e.n[2] * (i < 2 ? 0.13 : 0),
   ]);
   prism(out, 'limestone', fascia, porchCeiling, lowerCornice - 0.12, color.limestone);
-  if (lod) prism(out, 'metal', ring, lowerCornice - 0.14, lowerCornice + 0.035, color.roof);
+  if (p.name === 'Marata') pediment(out, e);
+  else if (lod) prism(out, 'metal', ring, lowerCornice - 0.14, lowerCornice + 0.035, color.roof);
   const elevation = p.open ? inner : e;
   const gap = (e.length - 1.24) / 5;
   for (let i = 0; i < 6; i++) {
@@ -319,11 +347,39 @@ function stairs(out, lod) {
   }
 }
 
+function lunette(out, facade, lod) {
+  const { lunetteWidth, lunetteSpring, lunetteFrame } = architecture;
+  const center = facade.length / 2;
+  const r = lunetteWidth / 2;
+  const n = [6, 10, 14, 20][lod];
+  const point = (angle, radius, depth) => facade.point(center + radius * Math.cos(angle),
+    lunetteSpring + radius * Math.sin(angle), depth);
+  const glassDepth = .041;
+  const hub = facade.point(center, lunetteSpring, glassDepth);
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * i / n, b = Math.PI * (i + 1) / n;
+    face(out, 'dark', [hub, point(a,r,glassDepth), point(b,r,glassDepth)], facade.n);
+    face(out, 'limestone', [point(a,r,.079),point(b,r,.079),point(b,r+lunetteFrame,.079),
+      point(a,r+lunetteFrame,.079)],facade.n);
+  }
+  panel(out,'limestone',facade,center-r-lunetteFrame,center+r+lunetteFrame,
+    lunetteSpring-.16,lunetteSpring,.080);
+  if (!lod) return;
+  const frameDepth = .098;
+  const framingHub = facade.point(center, lunetteSpring + .036, frameDepth);
+  const spokes = lod > 1 ? 9 : 5;
+  for (let i = 1; i < spokes; i++)
+    beam(out,'dark',framingHub,point(Math.PI*i/spokes,r-.10,frameDepth),.084,.084,color.frame);
+  if (lod > 1) {
+    for (const radius of [r * .38, r * .72]) for (let i = 0; i < n; i++)
+      beam(out,'dark',point(Math.PI*i/n,radius,.128),point(Math.PI*(i+1)/n,radius,.128),.08,.073,color.frame);
+  }
+}
+
 function cupola(out, lod) {
   const {
     center,
     pedestalWidth: w,
-    pedestalTop,
     drumRadius: r,
     drumTop,
     domeTop,
@@ -331,48 +387,20 @@ function cupola(out, lod) {
   } = dome;
   const [x, z] = center,
     n = [12, 24, 32, 48][lod];
-  box(
-    out,
-    'plaster',
-    x,
-    upperCornice + 0.38,
-    z,
-    w,
-    pedestalTop - upperCornice - 0.38,
-    w,
-    color.plaster,
-  );
-  box(out, 'limestone', x, pedestalTop - 0.38, z, w + 0.44, 0.4, w + 0.44, color.limestone);
-  round(
-    out,
-    'limestone',
-    center,
-    [
-      [pedestalTop - 0.09, r + 0.28],
-      [pedestalTop + 0.3, r + 0.28],
-    ],
-    n,
-  );
-  round(
-    out,
-    'plaster',
-    center,
-    [
-      [pedestalTop + 0.28, r],
-      [drumTop - 0.3, r],
-    ],
-    n,
-  );
-  round(
-    out,
-    'limestone',
-    center,
-    [
-      [drumTop - 0.39, r + 0.31],
-      [drumTop + 0.03, r + 0.31],
-    ],
-    n,
-  );
+  const springBase = upperCornice + .39;
+  const [left, right, rear, front] = [x - w / 2, x + w / 2, z - w / 2, z + w / 2];
+  const shaft = [[left,front],[right,front],[right,rear],[left,rear]];
+  prism(out,'plaster',shaft,springBase,drumTop-.39,color.plaster);
+  const trim = shaft.map(([u,v]) => [x + (u-x)*1.034,z + (v-z)*1.034]);
+  prism(out,'limestone',trim,drumTop-.43,drumTop+.036,color.limestone);
+  // The front and the perpendicular lunette are both visible in the dated public photographs.
+  lunette(out,edge(shaft[0],shaft[1]),lod);
+  lunette(out,edge(shaft[1],shaft[2]),lod);
+  if (lod > 1) {
+    const frieze = edge(trim[0],trim[1]);
+    for (let u=.40;u<frieze.length-.31;u+=.59)
+      panel(out,'limestone',frieze,u,u+.155,drumTop-.41,drumTop-.24,.037);
+  }
   const height = domeTop - drumTop;
   const stages = lod ? [0, 0.16, 0.32, 0.49, 0.64, 0.77, 0.88, 0.95, 1] : [0, 0.38, 0.72, 0.9, 1];
   round(
@@ -396,40 +424,7 @@ function cupola(out, lod) {
     n,
     color.rail,
   );
-  if (!lod) return;
-  const ring = radialRing(pedestalTop, r, r, n, center, Math.PI / 8).map(([a, , b]) => [a, b]);
-  for (let i = 0; i < 8; i++) {
-    const first = Math.round(((i + 0.1) * n) / 8) % n;
-    const last = Math.round(((i + 0.9) * n) / 8) % n;
-    const e = edge(ring[first], ring[last]);
-    // The arched bay sits outside the furthest point of the curved drum wall.
-    const projection = r * (1 - Math.cos(Math.PI / 8)) + 0.035;
-    windowArch(
-      out,
-      e,
-      e.length / 2,
-      1.68,
-      pedestalTop + 0.66,
-      pedestalTop + 3.08,
-      lod,
-      color.dark,
-      projection,
-    );
-    if (lod >= 2) {
-      const [px, , pz] = e.point(0.22, 0, projection - 0.13);
-      box(
-        out,
-        'limestone',
-        px,
-        pedestalTop + 0.31,
-        pz,
-        0.26,
-        drumTop - pedestalTop - 0.62,
-        0.26,
-        color.limestone,
-      );
-    }
-  }
+
 }
 
 function buildLevel(out, lod) {

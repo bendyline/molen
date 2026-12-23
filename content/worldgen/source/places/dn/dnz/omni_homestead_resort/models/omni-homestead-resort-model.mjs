@@ -130,6 +130,12 @@ function box(out, slot, x0, x1, z0, z1, bottom, top, color) {
     color,
   );
 }
+function coveredMolding(out, x, z, width, depth, y, height) {
+  molding(out, x, z, width, depth, y, height);
+  const underside = rectangle(x - width / 2, x + width / 2, z - depth / 2, z + depth / 2)
+    .map(([a, b]) => world(a, y, b));
+  meshFace(out, 'trim', underside, [0, -1, 0], colors.shade);
+}
 function molding(out, x, z, width, depth, y, height, color = colors.white) {
   box(
     out,
@@ -267,18 +273,18 @@ function envelope(out, lod) {
 function veranda(out, lod) {
   const x = design.porticoCenter,
     z = design.porticoBack;
-  const base = -4.3,
-    mainTop = 4.33;
-  const col = (cx, cz, h, r) =>
+  const mainTop = 4.33;
+  const grades = design.porticoGrades;
+  const col = (cx, cz, h, r, grade) =>
     profile(
       out,
       'trim',
       cx,
       cz,
       [
-        [base, r * 1.33],
-        [base + 0.31, r * 1.33],
-        [base + 0.44, r],
+        [grade - 0.78, r * 1.33],
+        [grade + 0.18, r * 1.33],
+        [grade + 0.31, r],
         [h - 0.4, r * 0.84],
         [h - 0.24, r * 1.36],
         [h, r * 1.36],
@@ -286,28 +292,22 @@ function veranda(out, lod) {
       colors.white,
       lod === 0 ? 4 : lod === 1 ? 6 : 10,
     );
-  molding(out, x, z + 4.04, 16.4, 9.2, mainTop, 0.7);
+  coveredMolding(out, x, z + 4.04, 16.4, 9.2, mainTop, 0.7);
   for (const side of [-1, 1]) {
     const vx = x + side * 18.9;
-    molding(out, vx, z + 1.7, 21.3, 4.3, -0.6, 0.47);
-    if (lod >= 1) for (let j = 0; j < 5; j++) col(vx - 8.55 + j * 4.27, z + 3.47, -0.6, 0.22);
+    coveredMolding(out, vx, z + 1.7, 21.3, 4.3, -0.6, 0.47);
+    const sideGrade = side < 0 ? grades.sideWest : grades.sideEast;
+    if (lod >= 1) {
+      for (let j = 0; j < sideGrade.length; j++) {
+        col(vx - 8.55 + j * 4.27, z + 3.47, -0.6, 0.22, sideGrade[j]);
+      }
+    }
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < grades.front.length; i++) {
     const cx = x - 6.7 + i * 2.68;
-    col(cx, z + 7.95, mainTop, 0.31);
-    if (lod >= 2) col(cx, z + 4.37, mainTop, 0.27);
+    col(cx, z + 7.95, mainTop, 0.31, grades.front[i]);
+    if (lod >= 2) col(cx, z + 4.37, mainTop, 0.27, grades.back[i]);
   }
-  box(
-    out,
-    'stone',
-    x - 8.625,
-    x + 8.625,
-    z + 7.39,
-    z + 9.21,
-    base - 0.34,
-    base - 0.01,
-    colors.stone,
-  );
   molding(out, x, z + 8.16, 17.2, 0.32, mainTop + 1.0, 0.21);
   if (lod >= 2)
     for (let j = 0; j < 28; j++) {
@@ -324,18 +324,18 @@ function veranda(out, lod) {
         colors.white,
       );
     }
-  for (let step = 0; step < 3; step++) {
-    const back = z + 8.36 + step * 0.52,
-      front = back + 0.53;
+  // The approach below the main canopy remains drive-through. These treads meet only the wall-side threshold.
+  for (let step = 0; step < grades.threshold.length - 1; step++) {
+    const back = z + 0.18 + step * 0.75;
     box(
       out,
       'stone',
-      x - 7.8 - step * 0.14,
-      x + 7.8 + step * 0.14,
+      x - 1.86,
+      x + 1.86,
       back,
-      front,
-      base - 1.27,
-      base - 0.32 - step * 0.34,
+      back + 0.75,
+      grades.threshold[step] - 0.87,
+      grades.threshold[step] + 0.14,
       colors.stone,
     );
   }
@@ -411,7 +411,14 @@ function clock(out, lod) {
     [sw, sd] = design.towerUpper;
   towerFace(out, x, z, w, d, lo, a, lod, false);
   molding(out, x, z, w + 1.26, d + 1.26, a - 0.39, 0.47);
-  hipped(out, x, z, w + 0.65, d + 0.66, a + 0.1, 2.2, lod, true);
+  const lowerRim = rectangle(x - (w + 0.65) / 2, x + (w + 0.65) / 2,
+    z - (d + 0.66) / 2, z + (d + 0.66) / 2).map(([rx, rz]) => world(rx, a + 0.075, rz));
+  const upperRim = rectangle(x - sw / 2, x + sw / 2, z - sd / 2, z + sd / 2)
+    .map(([rx, rz]) => world(rx, a + 1.96, rz));
+  for (let i = 0; i < lowerRim.length; i++) {
+    const next = (i + 1) % lowerRim.length;
+    meshFace(out, 'roof', [lowerRim[i], lowerRim[next], upperRim[next], upperRim[i]], up, colors.green);
+  }
   towerFace(out, x, z, sw, sd, a + 1.96, b, lod, true);
   molding(out, x, z, sw + 1.06, sd + 1.08, b - 0.27, 0.42);
   hipped(out, x, z, sw + 0.74, sd + 0.74, b + 0.18, c - b - 0.18, lod, true);

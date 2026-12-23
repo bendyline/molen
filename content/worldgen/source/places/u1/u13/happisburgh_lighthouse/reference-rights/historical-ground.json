@@ -1,0 +1,423 @@
+{
+  "format": "molen/structure-reference-observations@1",
+  "candidateId": "happisburgh_lighthouse",
+  "checkedOn": "2026-12-22",
+  "terrain": {
+    "publisher": "Environment Agency",
+    "catalogue": "https://environment.data.gov.uk/dataset/dbadf364-0192-4bcf-a223-f3d403f08682",
+    "license": "Open Government Licence v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "copyright": "© Environment Agency copyright and/or database right",
+    "horizontalCrs": "British National Grid (EPSG:27700)",
+    "verticalDatum": "Ordnance Datum Newlyn",
+    "surveys": [
+      {
+        "year": "1999",
+        "dataset": "https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/1999/2/TG3530",
+        "archiveHash": "sha256:61033bdf570ceeda4344cc63c31732bcfd721ede9e45124bca2a8d81a6f4f261",
+        "member": "DTM_F0003798_19990401_19990430.tif",
+        "rasterSha256": "5c33f095ae19cde3a858ba6b1b6711319c1f3ba6f6ec689e7b98161734b434c7",
+        "metadataSha256": "d0a96ac48574269f5c65d2702962fb9df9a398203da91a38f5342cc8ef649db9",
+        "bounds27700": [638000, 330000, 640000, 332000],
+        "cellSizeMeters": [2, 2],
+        "samplesOdnM": [
+          19.034022783390387, 19.316560998327247, 19.242148416376175, 19.23313409229852,
+          19.230908358205443, 19.227998176469846, 19.22606621185884, 19.225349591335334,
+          19.223669568817474, 19.225521724190777, 19.22806538416895, 19.127500325655014
+        ]
+      },
+      {
+        "year": "2009",
+        "dataset": "https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2009/1/TG3530",
+        "archiveHash": "sha256:df43e46bdf0f5804b229db9bdb8e6efc35065c3f92d3f8f2ae40804f00dc61fd",
+        "member": "DTM_F0112296_20090118_20090120.tif",
+        "rasterSha256": "9e2190aa14d37518f94846accbcd79eee419791d360149c1d60d97de6aa69ba0",
+        "metadataSha256": "eeeccd19165ae08fe6da5b8886aa75a29d56c584557f275114b40b68296da9cc",
+        "bounds27700": [638000, 330000, 640000, 332000],
+        "cellSizeMeters": [1, 1],
+        "samplesOdnM": [
+          18.83420427477892, 19.470990852524505, 19.367311145665592, 19.348205129939704,
+          19.341616369268056, 19.32920513607701, 19.317815701730602, 19.312504159313903,
+          19.292106849206004, 19.27331982632441, 19.159558309322676, 18.962745775279224
+        ]
+      }
+    ],
+    "stationCoordinatesEPSG27700": [
+      [638408.8310682239, 330624.2603123197],
+      [638418.3516583104, 330634.7411849124],
+      [638415.7261706732, 330631.8508732346],
+      [638415.4232295892, 330631.5173757299],
+      [638415.3155171938, 330631.39879883773],
+      [638415.1000923868, 330631.1616450597],
+      [638414.8846675588, 330630.92449127464],
+      [638414.7769551368, 330630.80591438524],
+      [638414.2451249755, 330630.22044098465],
+      [638413.6392423557, 330629.5534459668],
+      [638412.2928359336, 330628.07123481156],
+      [638410.2732247475, 330625.84791804897]
+    ],
+    "sourceAccuracy": "Nominal vertical RMSE ±0.15 m. Cells represent 2 m and 1 m bare-earth grids.",
+    "interpretation": "Equal average of each valid raster's cell-center bilinear estimates. Adjacent snapshots bracket the modeled year. Native ground uses a tapered 18 m by 18 m grid of 1 m samples based on these independent rasters, and the tower datum is the averaged toe grade."
+  },
+  "buildingMap": {
+    "way": {
+      "id": 212790843,
+      "version": 10,
+      "originalVersion": 7,
+      "maximumNodeChangeMeters": 0,
+      "meanNodeCenterOffsetMeters": 9.747325545875782e-7,
+      "area": 57.99380941072319,
+      "ring": [
+        [-0.6536593086639186, -4.2882760632783175],
+        [-2.079825073000393, -3.8096018536016345],
+        [-3.257084548298735, -2.8633855264633894],
+        [-4.0441665975231444, -1.5832107961177826],
+        [-4.34016326557321, -0.10266131162643433],
+        [-4.111438567517325, 1.3890196681022644],
+        [-3.3916284883453045, 2.7137210480868816],
+        [-2.254732195069664, 3.704463859088719],
+        [-0.8554752187046688, 4.261060854420066],
+        [0.6514169096481055, 4.294456671923399],
+        [2.0843098710174672, 3.8046513218432665],
+        [3.2615693463012576, 2.86956824362278],
+        [4.041924198492779, 1.5782627435401082],
+        [4.337920866601053, 0.0977137740701437],
+        [4.109196168501512, -1.3939676051959395],
+        [3.3893860893440433, -2.7075381530448794],
+        [2.2592169930721866, -3.709414233453572],
+        [0.8532328197034076, -4.254880187101662],
+        [-0.6536593086639186, -4.2882760632783175]
+      ],
+      "frameAnchor": [1.5370315166666666, 52.82047807777778],
+      "pin": [1.5370315166666666, 52.82047807777778],
+      "currentMapSuppression": {
+        "replaceFootprint": false,
+        "buildingCutout": null
+      }
+    },
+    "checkedOn": "2026-12-22",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "archive": {
+      "url": "https://build.protomaps.com/20261217.pmtiles",
+      "tiles": [
+        {
+          "z": 15,
+          "x": 16523,
+          "y": 10701,
+          "sha256": "a0624a3f30da8f57b928871c8f5f364e4f2400ee7c12730b6659f1d67dca16e4",
+          "features": [
+            {
+              "id": "way/212790843",
+              "tags": {
+                "sort_rank": 400,
+                "kind": "building",
+                "height": 45
+              },
+              "area": 58.58755556968861,
+              "overlap": 57.74462971454813,
+              "coverage": 0.9856125443885804
+            },
+            {
+              "id": "way/251503861",
+              "tags": {
+                "sort_rank": 400,
+                "kind": "building",
+                "height": 8
+              },
+              "area": 297.1377193549104,
+              "overlap": 0.23202952609594507,
+              "coverage": 0.0007808820993836931
+            },
+            {
+              "id": "way/1307531486",
+              "tags": {
+                "sort_rank": 400,
+                "kind": "building"
+              },
+              "area": 20.08809213220593,
+              "overlap": 0,
+              "coverage": 0
+            }
+          ]
+        },
+        {
+          "z": 15,
+          "x": 16524,
+          "y": 10701,
+          "sha256": "ad0ea34851b282272dd102d78cabd6af2d04834b0f9a3998a834d51b0b50b03b",
+          "features": [
+            {
+              "id": "way/1307531486",
+              "tags": {
+                "sort_rank": 400,
+                "kind": "building"
+              },
+              "area": 20.08809213220593,
+              "overlap": 0,
+              "coverage": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "publishedFacts": [
+    {
+      "page": "https://historicengland.org.uk/listing/the-list/list-entry/1306338",
+      "checkedOn": "2026-12-22",
+      "observation": "The listed tower has its entrance toward the west. The original southwest door sector remains approximate."
+    },
+    {
+      "page": "https://happisburgh.org.uk/lighthouse/technical/",
+      "checkedOn": "2026-12-22",
+      "observation": "The operator gives a 26 m tower and a 41 m light elevation above mean high water springs."
+    }
+  ],
+  "photos": [
+    {
+      "credit": "SiJa2007 / Simon Jacobs",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:HappisburghLighthouse.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:HappisburghLighthouse.JPG",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:d01071637bdff5350fe1aaa39d9f823a64e4fcff4da425c942aab0cd55ecea67",
+      "observation": "The full 2007 original records the five bands, taper, gallery, lantern and red roof."
+    },
+    {
+      "credit": "Matthew Field",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/w/index.php?title=File:Happisburgh_lighthouse_uk.jpg&oldid=1292078539",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:d850dbc349142f1bd069d21d8c5b0248f6d297f95362c01e8ef41fcfac7ae737",
+      "observation": "The 21 June 2006 elevated view fixes the relation of the tower, cottages and broad grounds."
+    },
+    {
+      "credit": "Andrew Hornby",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Happisburgh_Lighthouse_-_geograph.org.uk_-_62299.jpg",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:4ca483b990bfa64ebe36c02fa2f497ca2b92e6cd21045475b45676acb2c1e3ab",
+      "observation": "The July 2005 westward source records the bold band proportions and daylight palette."
+    },
+    {
+      "credit": "Katy Walters",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Happisburgh_Lighthouse_-_geograph.org.uk_-_34225.jpg",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:c46c8983f032406f763a86106a9bdc7d2994b3bb79e303c8dab702e6fb96ab56",
+      "observation": "The August 2005 field view anchors the isolated tower silhouette."
+    },
+    {
+      "credit": "Christine Matthews",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/w/index.php?title=File:Happisburgh_lighthouse,_Norfolk_-_geograph.org.uk_-_894542.jpg&oldid=975053140",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:ac0093fd3de06e1cdf051cdf7a8ee12c92d3cdb800a87d145f38c7553f42d7ea",
+      "observation": "The survey-era side view records the unchanged contextual siting and dark stone base."
+    },
+    {
+      "credit": "Kevin Millican",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Happisburgh_Lighthouse_(L)_(3845268759).jpg",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:56d960727a440b796a686ba0e8a826e7d2a3ed205457e08f9965f3e2f414770b",
+      "observation": "The 22 August 2009 photograph records the approach between masonry walls and low cottages."
+    },
+    {
+      "credit": "Martin Speck",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Happisburgh_Lighthouse_-_geograph.org.uk_-_2685785.jpg",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:b6bee9589169fef5b7e3dbd3c61a5f604a3848d787ae7760a944b39468946c32",
+      "observation": "The September 2011 distant southwest view confirms the grounded ridge silhouette."
+    },
+    {
+      "credit": "Michael Garlick",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Happisburgh_Lighthouse_-_geograph.org.uk_-_4879487.jpg",
+      "checkedOn": "2026-12-22",
+      "hash": "sha256:0dbd7bf25cfc94cefab47ce3a4cbff99b571f789ca67e2664009c4848f76cad1",
+      "observation": "The March 2016 image records the long adjoining walls and confirms the neighboring cottage arrangement in outline."
+    }
+  ],
+  "approach": [
+    {
+      "name": "southwest reference",
+      "wgs84": [1.5368828670246997, 52.82038824666028],
+      "modelledHistoricalOdnMeters": 18.9341,
+      "oldNativeMeters": 18.8454,
+      "nativeMeters": 18.9829
+    },
+    {
+      "name": "tower axis",
+      "wgs84": [1.5370315166666666, 52.82047807777778],
+      "modelledHistoricalOdnMeters": 19.3938,
+      "oldNativeMeters": 19.1666,
+      "nativeMeters": 19.3889
+    },
+    {
+      "name": "approach 3.90 m",
+      "wgs84": [1.5369905235738723, 52.8204533050549],
+      "modelledHistoricalOdnMeters": 19.3047,
+      "oldNativeMeters": 19.166,
+      "nativeMeters": 19.3034
+    },
+    {
+      "name": "approach 4.35 m",
+      "wgs84": [1.5369857936016267, 52.820450446662896],
+      "modelledHistoricalOdnMeters": 19.2907,
+      "oldNativeMeters": 19.1598,
+      "nativeMeters": 19.2918
+    },
+    {
+      "name": "inner tread",
+      "wgs84": [1.536984111833717, 52.82044943034568],
+      "modelledHistoricalOdnMeters": 19.2863,
+      "oldNativeMeters": 19.1571,
+      "nativeMeters": 19.2878,
+      "treadAboveNativeMeters": 0.3812
+    },
+    {
+      "name": "middle tread",
+      "wgs84": [1.5369807482978983, 52.82044739771122],
+      "modelledHistoricalOdnMeters": 19.2786,
+      "oldNativeMeters": 19.1515,
+      "nativeMeters": 19.2805,
+      "treadAboveNativeMeters": 0.2551
+    },
+    {
+      "name": "outer tread",
+      "wgs84": [1.5369773847620791, 52.82044536507664],
+      "modelledHistoricalOdnMeters": 19.2719,
+      "oldNativeMeters": 19.1459,
+      "nativeMeters": 19.2739,
+      "treadAboveNativeMeters": 0.1285
+    },
+    {
+      "name": "first tread toe",
+      "wgs84": [1.5369757029941695, 52.82044434875932],
+      "modelledHistoricalOdnMeters": 19.2689,
+      "oldNativeMeters": 19.143,
+      "nativeMeters": 19.2708,
+      "treadAboveNativeMeters": 0.1315
+    },
+    {
+      "name": "approach 6.1 m",
+      "wgs84": [1.5369673992651163, 52.820439330692196],
+      "modelledHistoricalOdnMeters": 19.2579,
+      "oldNativeMeters": 19.1264,
+      "nativeMeters": 19.2581
+    },
+    {
+      "name": "approach 7 m",
+      "wgs84": [1.5369579393206252, 52.82043361390614],
+      "modelledHistoricalOdnMeters": 19.2494,
+      "oldNativeMeters": 19.1024,
+      "nativeMeters": 19.2478
+    },
+    {
+      "name": "approach 9 m",
+      "wgs84": [1.536936917221756, 52.82042090993446],
+      "modelledHistoricalOdnMeters": 19.1938,
+      "oldNativeMeters": 19.0434,
+      "nativeMeters": 19.1772
+    },
+    {
+      "name": "approach 12 m",
+      "wgs84": [1.5369053840734526, 52.82040185396998],
+      "modelledHistoricalOdnMeters": 19.0451,
+      "oldNativeMeters": 18.9343,
+      "nativeMeters": 19.0434
+    }
+  ],
+  "foundation": [
+    {
+      "wgs84": [1.537096625507673, 52.82047807777777],
+      "nativeMeters": 19.4091,
+      "offsetFromModelOriginsMeters": 0.1401
+    },
+    {
+      "wgs84": [1.5370916693922583, 52.82046302063269],
+      "nativeMeters": 19.3697,
+      "offsetFromModelOriginsMeters": 0.1007
+    },
+    {
+      "wgs84": [1.5370775555696572, 52.820450255797354],
+      "nativeMeters": 19.3538,
+      "offsetFromModelOriginsMeters": 0.0848
+    },
+    {
+      "wgs84": [1.5370564327414205, 52.820441726604976],
+      "nativeMeters": 19.3562,
+      "offsetFromModelOriginsMeters": 0.0872
+    },
+    {
+      "wgs84": [1.5370315166666668, 52.8204387315505],
+      "nativeMeters": 19.3274,
+      "offsetFromModelOriginsMeters": 0.0584
+    },
+    {
+      "wgs84": [1.537006600591913, 52.820441726604976],
+      "nativeMeters": 19.3046,
+      "offsetFromModelOriginsMeters": 0.0356
+    },
+    {
+      "wgs84": [1.536985477763676, 52.820450255797354],
+      "nativeMeters": 19.291,
+      "offsetFromModelOriginsMeters": 0.022
+    },
+    {
+      "wgs84": [1.5369713639410754, 52.82046302063269],
+      "nativeMeters": 19.2774,
+      "offsetFromModelOriginsMeters": 0.0084
+    },
+    {
+      "wgs84": [1.5369664078256604, 52.82047807777777],
+      "nativeMeters": 19.2448,
+      "offsetFromModelOriginsMeters": -0.0242
+    },
+    {
+      "wgs84": [1.5369713639410754, 52.82049313491764],
+      "nativeMeters": 19.1448,
+      "offsetFromModelOriginsMeters": -0.1242
+    },
+    {
+      "wgs84": [1.536985477763676, 52.82050589974038],
+      "nativeMeters": 19.1773,
+      "offsetFromModelOriginsMeters": -0.0917
+    },
+    {
+      "wgs84": [1.537006600591913, 52.820514428920156],
+      "nativeMeters": 19.1199,
+      "offsetFromModelOriginsMeters": -0.1491
+    },
+    {
+      "wgs84": [1.5370315166666668, 52.82051742396942],
+      "nativeMeters": 19.094,
+      "offsetFromModelOriginsMeters": -0.175
+    },
+    {
+      "wgs84": [1.5370564327414205, 52.820514428920156],
+      "nativeMeters": 19.1589,
+      "offsetFromModelOriginsMeters": -0.1101
+    },
+    {
+      "wgs84": [1.5370775555696572, 52.82050589974038],
+      "nativeMeters": 19.3071,
+      "offsetFromModelOriginsMeters": 0.0381
+    },
+    {
+      "wgs84": [1.5370916693922583, 52.82049313491764],
+      "nativeMeters": 19.3759,
+      "offsetFromModelOriginsMeters": 0.1069
+    }
+  ]
+}

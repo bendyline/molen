@@ -14,4 +14,4 @@ The two east-facing photographs guide the west elevation. Roof heights and joins
 
 The massing follows the mapped mansion and verandas. The sampled terrain is retained and individual steps and grades remain approximate.
 
-Build: `node content/worldgen/source/places/dq/dq2/north_carolina_executive_mansion/models/generate-north-carolina-executive-mansion.mjs`. Add `--check` to verify exact regeneration. 2953 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dq2/north_carolina_executive_mansion/models/generate-north-carolina-executive-mansion.mjs`. Add `--check` to verify exact regeneration. 2961 triangles; 5 materials; no embedded photographs.

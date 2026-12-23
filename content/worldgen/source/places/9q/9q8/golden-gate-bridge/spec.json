@@ -1,5 +1,5 @@
 {
-  "id": "molen.worldgen.structure.golden_gate_bridge",
+  "id": "C01",
   "generator": "golden-gate-bridge",
   "title": "Golden Gate Bridge suspension section",
   "mainSpanMeters": 1280,
@@ -7,5 +7,93 @@
   "towerHeightMeters": 227,
   "deckHeightMeters": 70,
   "widthMeters": 27,
-  "visualBrief": "Original stylized suspension-section study: two towers, parabolic cables and hangers, red truss and roadway. Water-level center pivot, +X along bridge, +Y up. Approaches are omitted."
+  "visualBrief": "Original medium-fi suspension-section study with paired continuous cables, four visually open tower bays, separate walkways and an open deck truss. Water-level center pivot, +X along bridge, +Y up.",
+  "assetId": "molen.worldgen.structure.golden_gate_bridge",
+  "qaCameras": [
+    { "name": "section-profile", "position": [0, 240, 1310], "lookAt": [0, 115, 0] },
+    { "name": "tower-portal", "position": [940, 120, 67], "lookAt": [640, 125, 0] },
+    { "name": "roadway-and-cables", "position": [840, 80, 14], "lookAt": [640, 111, 1] },
+    { "name": "deck-underside", "position": [-699, 32, 95], "lookAt": [-641, 66, 0] }
+  ],
+  "mediumFiContext": { "scale": 2, "far": 4300, "focus": { "center": [640, 87, 0] } },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q8/golden-gate-bridge/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "name": "painted-steel",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.58,
+        "metallic": 0.13
+      },
+      "trim": {
+        "slot": "trim",
+        "name": "structural-trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "name": "deck-surface",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83,
+        "metallic": 0.04
+      },
+      "foundation": {
+        "slot": "foundation",
+        "name": "concrete-foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.92,
+        "metallic": 0.02
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "name": "painted-steel",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.58,
+            "metallic": 0.13
+          },
+          "trim": {
+            "slot": "trim",
+            "name": "structural-trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "name": "deck-surface",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83,
+            "metallic": 0.04
+          },
+          "foundation": {
+            "slot": "foundation",
+            "name": "concrete-foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
+            "metallic": 0.02
+          }
+        }
+      }
+    }
+  },
+  "actualBounds": { "min": [-983, 0, -16.25], "max": [983, 227, 16.25] },
+  "mesh": {
+    "triangles": 11204,
+    "vertices": 24880,
+    "materials": 4,
+    "bytes": 1032520,
+    "sha256": "sha256:c09c11683609ef691d80d4f9793854167ed9f6fff0f64bcc99c658d6fff0f6d5"
+  }
 }

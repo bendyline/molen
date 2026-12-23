@@ -369,7 +369,7 @@ function tower(out, s, lod) {
     'stone',
     [x - width / 2, x + width / 2, front - depth, front],
     foundationBottom,
-    baseTop,
+    baseTop - 0.26,
   );
   block(
     out,

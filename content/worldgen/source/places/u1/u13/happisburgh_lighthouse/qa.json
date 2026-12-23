@@ -273,105 +273,31 @@
   },
   "captureReportHash": "sha256:1c2838391e9ee0e2cf22a16146f0c287deff5cf5030970109b553e8fbe596f58",
   "geographicReview": {
-    "status": "pending",
-    "placementHash": "sha256:970694d1eea74ac69af3c2691ac2ced73c15ad48dfc871b112442c590911fe40",
-    "mapGeometryHash": "sha256:9a3a057328976367c6976fc552c4b7fc325628e295f4607ff32c1f0c76730936",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b055e942c39c859511e0ffbe3fd91ed2b27fbc715f20f97afc598a02f09a5589",
-      "descriptorHash": "sha256:2f6157a890eb6b580a7a38f9a38fa7ac30c85a42cdef936d415872642ba67a22",
-      "heightfieldHash": "sha256:5f7e06f2452da7d9b91722d0e8d5ca9d30dd430f0bef7a986ca0065eaca24c99",
-      "originalFieldUnchanged": true,
-      "sourceHeightValues": 16641,
-      "rawTiles": 2,
-      "independentSpanMeters": 256,
-      "sourceOutputPixelSpacingMeters": 2.886999750854249,
-      "pngRoundTripMaxErrorMeters": 0.00010722866058543445,
-      "frozenBeforeFloorsAndSections": true,
-      "actualUnmaskedFieldInspected": true,
-      "historicalGradeAndRegistrationApproximate": true,
-      "renderedDatumMeters": 18.845355825304694,
-      "independentEnvironmentAgencyRasterHash": "sha256:d98fd3c545b8c65c9bf1eb5184eb139c5981585f890e1f0c508db9ae008c35ff",
-      "approach": [
-        {
-          "station": "inner-tread-center-4.51m",
-          "modeledTopY": 0.4,
-          "nativeGroundY": 0.31175620992906516,
-          "modeledRiseAboveRuntimeGrade": 0.08824379007093486,
-          "independentGroundY": 0.5260486602783203,
-          "modeledRiseAboveIndependentGrade": -0.1260486602783203
-        },
-        {
-          "station": "mid-tread-center-4.83m",
-          "modeledTopY": 0.26666666666666666,
-          "nativeGroundY": 0.3061889459236937,
-          "modeledRiseAboveRuntimeGrade": -0.03952227925702706,
-          "independentGroundY": 0.5131645202636719,
-          "modeledRiseAboveIndependentGrade": -0.2464978535970052
-        },
-        {
-          "station": "outer-tread-center-5.15m",
-          "modeledTopY": 0.13333333333333333,
-          "nativeGroundY": 0.30049983057557483,
-          "modeledRiseAboveRuntimeGrade": -0.1671664972422415,
-          "independentGroundY": 0.5003604888916016,
-          "modeledRiseAboveIndependentGrade": -0.36702715555826826
-        },
-        {
-          "station": "first-tread-toe-5.31m",
-          "modeledTopY": 0.13333333333333333,
-          "nativeGroundY": 0.2976095786456341,
-          "modeledRiseAboveRuntimeGrade": -0.16427624531230076,
-          "independentGroundY": 0.4939918518066406,
-          "modeledRiseAboveIndependentGrade": -0.3606585184733073
-        }
-      ]
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "Current open map retains the eighteen original tower nodes. The exact lighthouse mask removes an intersecting 45 m generic OSM extrusion and retains the keeper cottages and path. The native lower tread is partially below grade. The independent 2022 OGL 1 m survey puts the fixed sill below local grade relative to the same southwest reference. The public-domain photograph establishes the 2007 tower presentation and leaves entry ground details unresolved.",
-    "reviewedOn": "2026-12-17",
+    "status": "passed",
+    "reviewedOn": "2026-12-22",
     "reviewedBy": "OpenAI Codex",
-    "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
-    "captureReportHash": "sha256:7d288444a53ff13aecd69c20e65b89046f8b810bf9f734955cb447b224f7fa31",
+    "placementHash": "sha256:43e162cc90f30a921478977cca6ec05e6c61e1bd8a85ed8b3f27481af8261671",
+    "sourceHash": "sha256:75c8334e6a8ebf08c711f53dab8be0ae01d1340e61e1a4ec54234ab24cdbf3f3",
+    "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
+    "mapGeometryHash": "sha256:9a3a057328976367c6976fc552c4b7fc325628e295f4607ff32c1f0c76730936",
+    "capturePath": "native-placement-review.json",
+    "captureReportHash": "sha256:5bb206b815d2f574ac5d06a001ee8883e843e83301cd3558303d0a4924818872",
+    "groundContactVerified": true,
+    "terrain": {
+      "path": "reference-rights/historical-ground.json",
+      "hash": "sha256:5c8c6a234140abd4dfa4709f96f8f2825d0b4f896a4a0c3375ad2662123c200f",
+      "datumElevationMeters": 19.269,
+      "verticalRegistrationVerified": true,
+      "historicalGradeAndRegistrationApproximate": true
+    },
     "sources": "reference-rights/placement-review.md",
-    "checks": {
-      "towerFootprint": "passed",
-      "sameTowerDuplicateSuppression": "passed",
-      "adjoiningCottageAndPath": "passed",
-      "stairAndApproachContact": "pending",
-      "footprintWay": "way/212790843 v10",
-      "cottageWay": "way/251503861",
-      "buildingCutoutMinimumCoverage": 0.95,
-      "nativeViews": [
-        {
-          "name": "tower-cottages-and-approach",
-          "currentImageHash": "sha256:cb77ac5e84cb4d6eb1c34cbaafe7596c9883c9c7b07edc0588f868f4466d625a",
-          "trialImageHash": "sha256:685ee67ca3f989442751c576840970c97efe67599866e44c0998b585b435c375",
-          "buildings": [
-            212,
-            211
-          ]
-        },
-        {
-          "name": "opposite-coastal-side",
-          "currentImageHash": "sha256:fb0209afc4662297f397550445d442a43c9ff417979b39598575536c7f39983f",
-          "trialImageHash": "sha256:7ae8b5fec859da0d2d74f337c14dabf7eb4872285093bc5a5be9ed3c3b3a3ea6",
-          "buildings": [
-            212,
-            211
-          ]
-        },
-        {
-          "name": "entry-and-footpath",
-          "currentImageHash": "sha256:1aff7b30ba9480810f40cab7ba3c0556a1dc01579700cd245c68fcc480a33bbf",
-          "trialImageHash": "sha256:ecf37ea1e6e717e22734e472bf55334d59c6f544315be66039eeafcf6af4387f",
-          "buildings": [
-            212,
-            211
-          ]
-        }
-      ]
+    "approximateGeographicPreview": true,
+    "notes": "An equal average of the valid 2 m April 1999 and 1 m January 2009 cells at the stair toe gives 19.269 m ODN. The 18 m square grid preserves the measured rise to the grounds with an 8 m blend. The terrain brackets 2007 and the modeled steps use the existing approximate dimensions. The native close views show the toe and masonry base sitting on the lawn. The current map still has one named lighthouse, the targeted removal, the adjoining cottage envelope and the road.",
+    "priorFinding": {
+      "placementHash": "sha256:970694d1eea74ac69af3c2691ac2ced73c15ad48dfc871b112442c590911fe40",
+      "reviewedOn": "2026-12-17",
+      "status": "pending",
+      "notes": "Current open map retains the eighteen original tower nodes. The exact lighthouse mask removes an intersecting 45 m generic OSM extrusion and retains the keeper cottages and path. The native lower tread is partially below grade. The independent 2022 OGL 1 m survey puts the fixed sill below local grade relative to the same southwest reference. The public-domain photograph establishes the 2007 tower presentation and leaves entry ground details unresolved."
     }
   },
   "fidelityReview": {
@@ -388,9 +314,7 @@
     "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
     "referenceInputHash": "76c5fc9f7be0aaf665ddab893786a57c3d17c0df3f890becc4d1b88c81e5e36e",
     "acceptedReferencePaths": [],
-    "auxiliaryReferencePaths": [
-      "references/sija2007-original.jpg"
-    ],
+    "auxiliaryReferencePaths": ["references/sija2007-original.jpg"],
     "imageryEvidenceHash": "sha256:88cd380c8b08304a824d6ca1ba587d28d748d105a7789ec4d15c81274359d24e",
     "excludedHistoricalImagery": [],
     "notes": "Qualla-first36families/zeroconflicts screenedbeforegapfilling. Unrelatedpublishedcharts/towns/jetty/lifeboat andattributionphotos unselected; primary404CC0file unused. Exactlyone native single-versionoriginal720x960/459910bytes personallyinspected, SHA152fffa925b367d568433f7cccc564991df8ad7b3/SHA256d01071637bdff5350fe1aaa39d9f823a64e4fcff4da425c942aab0cd55ecea67/native revision1292077659. NativeAuthoraccountSiJa2007, explicitnamedPD-user-en release sameaccount, exactoriginal2007-04-29 16:52uploaderrow/bytecount/dimensions and TakenbySimonJacobsoriginalcaption agree. Narrowtested original-captionbinding rejectswronggrant/author/uploader/caption/bytes/derivativehistory/restrictiverights. No fabricatedprofile-alias/Own tag/nativeJSONchanges/Quallamedia-rights repair. Primarylocal lighthouse technicaltext gives26m tower versus41m lightabove tide andblacklamproomback; textonly, no protectedwebsitephotos/maps/diagrams/cottages/trees/pillbox/artwork/photographictextures/generatedbitmaps adopted. The exact full-size credited public-domain original was inspected again for the current placement review."

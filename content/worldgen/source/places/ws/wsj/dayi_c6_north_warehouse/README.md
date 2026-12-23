@@ -24,4 +24,4 @@ Qualla-first38families/zero conflicts screened. Reused exact already-cleared pho
 
 All four LODs retain whole northern C6body/full roof/ridge/all walls/base/gables/pilasters/window-roller panels/closed entrances. Higher LODs restore mullions/frames/gutters/flutes/corrugation. Parent Pier2 ensemble unfinished; no southern C6 geometry duplicated.
 
-Build: `node content/worldgen/source/places/ws/wsj/dayi_c6_north_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4158 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/dayi_c6_north_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4174 triangles; 5 materials; no embedded photographs.

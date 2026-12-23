@@ -1,0 +1,5 @@
+# El Paso Museum of Art placement review
+
+The museum’s mapped perimeter and corner entrance agree with the 2012 and 2014 USDA aerial photographs. Its footprint mask covers both generic museum fragments in the open vector archive. The adjacent buildings and their footprints remain distinct. [OpenStreetMap museum, version 16](https://www.openstreetmap.org/way/262818915/history/16) · [Main entrance, version 2](https://www.openstreetmap.org/node/4059893039/history/2) · [USDA NAIP](https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/).
+
+The public 2014 one-meter bare-earth lidar supports the plaza grading and the settled doorway. The 2011 photograph confirms the shape of the near-flush plaza entrance and the exposed blue wing. Ten native views cover all four detail levels. Exact historical sill height and wider city context remain approximate. [2014 USGS lidar tile](https://www.sciencebase.gov/catalog/item/5eacedd182cefae35a24b2b9) · [Wmpearl’s 2011 public-domain photograph](https://commons.wikimedia.org/wiki/File:El_Paso_Museum_of_Art._El_Paso,_Texas.jpg).

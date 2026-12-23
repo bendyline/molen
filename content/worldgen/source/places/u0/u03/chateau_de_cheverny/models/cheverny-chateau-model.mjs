@@ -29,6 +29,17 @@ const {
   lanternTop,
   entry,
 } = plan.section;
+const gardenCrossing = {
+  x: -1.03,
+  wall: -5.96,
+  landing: -19.59,
+  toe: -24.02,
+  width: 3.94,
+  threshold: 1.42,
+  toeHeight: -0.024,
+  steps: 8,
+  bays: 4,
+};
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
   roof: { slot: 'roof', graph: 'slate', roughness: 0.87, metallic: 0 },
@@ -233,7 +244,8 @@ function faces(out, lod) {
       const top = outer ? pavilionEaves : center ? centralEaves : wingEaves;
       panel(out, 'stone', e, 0, e.length, foundationBottom, baseCourse, 0, colors.base);
       panel(out, 'stone', e, 0, e.length, baseCourse, top, 0, colors.stone);
-      for (const y of [...beltLines, top - 0.34])
+      const courses = lod === 0 ? beltLines.slice(1) : [...beltLines, top - 0.34];
+      for (const y of courses)
         if (y < top - 0.08)
           panel(out, 'stone', e, 0, e.length, y, y + 0.15, y > 14.5 ? 0.31 : 0.097, colors.course);
       if (e.length < 2.15) continue;
@@ -242,8 +254,9 @@ function faces(out, lod) {
         const u = (e.length * (k + 0.5)) / count,
           [localX, , z] = e.point(u, 0);
         const onEntry = e.n[2] > 0.85 && z > 7 && Math.abs(localX - entry.x) < 1.45;
+        const onGardenEntry = e.n[2] < -0.85 && z < -5.84 && Math.abs(localX - gardenCrossing.x) < 1.14;
         const width = outer ? 1.06 : 0.95;
-        if (!onEntry) sash(out, e, u, width, 2.14, 4.84, lod, false);
+        if (!onEntry && !onGardenEntry) sash(out, e, u, width, 2.14, 4.84, lod, false);
         sash(out, e, u, width, 6.3, 9.48, lod, false);
         if (outer || center) sash(out, e, u, width * 0.96, 11.39, 14.08, lod, outer);
         else if (lod && e.n[2] > 0.85) medallion(out, e, u, 12.8, 0.41, lod);
@@ -313,6 +326,8 @@ function hip(out, bounds, eaves, ridge, shoulder = 0.29) {
     q = [b + 0.3, eaves, c - 0.31],
     r = [b + 0.3, eaves, d + 0.32],
     s = [a - 0.3, eaves, d + 0.32];
+  // A continuous limestone cornice and underside close the eaves against the walls.
+  box(out, 'stone', x, eaves - 0.13, z + 0.005, b - a + 0.6, 0.13, d - c + 0.63, colors.course);
   const u = [x - w, ridge, z],
     v = [x + w, ridge, z];
   for (const points of [
@@ -480,10 +495,72 @@ function steps(out, lod) {
         colors.base,
       );
 }
+function gardenBridge(out, lod) {
+  const { x, wall, landing, toe, width, threshold, toeHeight, steps, bays } = gardenCrossing;
+  const deckBase = threshold - 0.16;
+  const span = (wall - landing) / bays;
+  const halfOpening = span * 0.41;
+  const spring = 0.35;
+  const crown = deckBase - 0.15;
+  const west = x - width / 2;
+  const east = x + width / 2;
+  box(out, 'stone', x, deckBase, (wall + landing) / 2, width, 0.16, wall - landing, colors.course);
+
+  for (let bay = 0; lod > 0 && bay < bays; bay++) {
+    const center = landing + (bay + 0.5) * span;
+    const opening = arch(center, halfOpening, spring, crown, lod >= 2 ? 12 : 6);
+    for (let i = 1; i < opening.length; i++) {
+      const [near, low] = opening[i - 1];
+      const [far, high] = opening[i];
+      for (const [side, sign] of [[west, -1], [east, 1]])
+        face(out, 'stone', [
+          [side, low, near], [side, high, far], [side, deckBase, far], [side, deckBase, near],
+        ], [sign, 0, 0], colors.base);
+      face(out, 'stone', [[west, low, near], [east, low, near], [east, high, far], [west, high, far]],
+        [0, -1, 0], colors.base);
+    }
+  }
+  for (let pier = 0; pier <= bays; pier++) {
+    const boundary = landing + pier * span;
+    const shoulder = span / 2 - halfOpening;
+    const start = Math.max(landing, boundary - shoulder);
+    const end = Math.min(wall, boundary + shoulder);
+    box(out, 'stone', x, foundationBottom, (start + end) / 2, width,
+      deckBase - foundationBottom, end - start, colors.base);
+  }
+
+  if (lod === 0) {
+    face(out, 'stone', [[west, toeHeight, toe], [east, toeHeight, toe],
+      [east, threshold, landing], [west, threshold, landing]], [0, 1, 0], colors.course);
+    return;
+  }
+
+  const stepCount = steps;
+  const tread = (landing - toe) / stepCount;
+  for (let i = 0; i < stepCount; i++) {
+    const rise = toeHeight + ((threshold - toeHeight) * (i + 1)) / stepCount;
+    box(out, 'stone', x, foundationBottom, toe + (i + 0.5) * tread, width,
+      rise - foundationBottom, tread, colors.course);
+  }
+
+  const railing = threshold + 0.89;
+  for (const side of [west + 0.1, east - 0.1]) {
+    beam(out, 'detail', [side, railing, landing], [side, railing, wall], 0.064, 0.07, colors.dark);
+    const posts = lod >= 2 ? 19 : 8;
+    for (let i = 0; i <= posts; i++)
+      box(out, 'detail', side, threshold + 0.022, landing + ((wall - landing) * i) / posts,
+        0.067, 0.86, 0.067, colors.dark);
+  }
+
+  const door = edge([x - 0.84, wall], [x + 0.84, wall]);
+  panel(out, 'stone', door, 0, door.length, threshold, threshold + 2.18, 0.11, colors.highlight);
+  panel(out, 'detail', door, 0.13, door.length - 0.13, threshold, threshold + 2.02, 0.13, colors.timber);
+}
 function buildLevel(out, lod) {
   faces(out, lod);
   roofs(out, lod);
   steps(out, lod);
+  gardenBridge(out, lod);
 }
 export const chevernySkyline = (out) => buildLevel(out, 0);
 export const chevernyDistrict = (out) => buildLevel(out, 1);
@@ -552,3 +629,4 @@ export const chevernyModel = {
   sourceLicense:
     'Original deterministic geometry under the repository license. French cadastral footprint through OpenStreetMap, ODbL 1.0. Exact AndrewHorne photographer-released public-domain photo.',
 };
+

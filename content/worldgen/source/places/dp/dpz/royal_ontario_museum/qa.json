@@ -74,30 +74,558 @@
   "captureReportHash": "sha256:2e18b6910c5b760bbd2fd9c990a478348dfee8a4d67b6d8e188ad7ee8051625a",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:19ab3f8a71f2c4fa40b34c41985493bafe8c78c822c903f3aed53d8bb00b1dbf",
-    "mapGeometryHash": "sha256:acd8f73b21136b70d823b84ceff654f269ad6c4e40cb14eaae9b1ebe4a77e501",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e82aabf06be30b1a9b53f58935cf4722383e50513b167b246a0ccbe67760ecc6",
-      "descriptorHash": "sha256:bbd420e4c82ed5f180de473d5bb32d47a4a089334928cd690a777c218b09db4a",
-      "heightfieldHash": "sha256:4ea4b9e9ec08236c37a101b1482862fd24adaadc3278fac37acc4cc918c6c8cf",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 109.6977,
-      "absoluteHeightRangeMeters": [
-        108.7988,
-        110.9694
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "reviewedOn": "2026-12-23",
+    "placementId": "royal-ontario-museum",
+    "placementHash": "sha256:ef9f13c50119c47e68adc43a2f41211a0b65bc8b3f33e1cd6f7f0315e90611d0",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The native museum outline and mapped individual parts establish the massing. Archived named way 12000625 locates the then-standing planetarium. Inspected dated placement and the unchanged original unmasked terrain. Base contact is approximate."
+    "mapGeometryHash": "sha256:acd8f73b21136b70d823b84ceff654f269ad6c4e40cb14eaae9b1ebe4a77e501",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:19ab3f8a71f2c4fa40b34c41985493bafe8c78c822c903f3aed53d8bb00b1dbf",
+      "mapGeometryHash": "sha256:acd8f73b21136b70d823b84ceff654f269ad6c4e40cb14eaae9b1ebe4a77e501",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:e82aabf06be30b1a9b53f58935cf4722383e50513b167b246a0ccbe67760ecc6",
+        "descriptorHash": "sha256:bbd420e4c82ed5f180de473d5bb32d47a4a089334928cd690a777c218b09db4a",
+        "heightfieldHash": "sha256:4ea4b9e9ec08236c37a101b1482862fd24adaadc3278fac37acc4cc918c6c8cf",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 109.6977,
+        "absoluteHeightRangeMeters": [
+          108.7988,
+          110.9694
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The native museum outline and mapped individual parts establish the massing. Archived named way 12000625 locates the then-standing planetarium. Inspected dated placement and the unchanged original unmasked terrain. Base contact is approximate."
+    },
+    "references": "reference-rights/royal-ontario-museum-site-review.json",
+    "terrain": {
+      "siteGrade": "royal-ontario-museum-trca-survey",
+      "siteGradeHash": "sha256:018e4f9714984fd3b17175fd3716553acfa4c4b9e5ec6bb1d486b534217c28ab",
+      "datum": "CGVD2013",
+      "survey": "Natural Resources Canada HRDEM TRCA-GTA, 2023, 1 m",
+      "foundationDatumMeters": 113.4,
+      "planetariumDatumMeters": 112.3,
+      "measuredDomeTopMeters": 137.566,
+      "modeledDomeTopMeters": 137.56,
+      "blendMeters": 34,
+      "gradeApproximate": true,
+      "westonStairFit": "The terrain beneath the mapped central stair run is lowered by up to 0.32 m to seat the stepped reconstruction. Native fine-tier terrain samples differ from the survey by up to 0.135 m. Coarse-tier sampling generalizes the steep west approach, with a maximum difference of 0.823 m at the Queen’s Park curb.",
+      "foundations": "terrain-site-survey.json"
+    },
+    "buildingMask": {
+      "museum": "OSM way 4942687",
+      "southAnnex": "OSM way 30327147 v3",
+      "historicalPlanetarium": "OSM way 12000625 v12",
+      "annexTotalSquareMeters": 72.141,
+      "annexMaskedSquareMeters": 72.123
+    },
+    "checkedModel": {
+      "sourceHash": "sha256:5b800f31261970aecd579a6ae4c356858f1859135258f1943742d3e892398e99",
+      "runtimeHash": "sha256:095ea61497dabfeb2bfe2e6e8671761210f11fb32233bf2691beca478aed66df",
+      "standingModelStamp": "27f328f0161d9401",
+      "reviewedModelStamp": "fe839b592c5b137b",
+      "sourceInputHash": "sha256:760852737c3551fd1fe9575fdf216f7555a2fe10978ab622e97ec7bf62f4a499",
+      "levels": [
+        {
+          "name": "skyline",
+          "triangles": 936,
+          "hash": "sha256:0bb519121f57865071221c872c7b999ce7d7ab99b8efc5ff20ef579848faedad"
+        },
+        {
+          "name": "district",
+          "triangles": 3026,
+          "hash": "sha256:fa00d5b8ef080402b1b8ab0f431a92844be3bc55da8734344980e8d7011e0062"
+        },
+        {
+          "name": "street",
+          "triangles": 10638,
+          "hash": "sha256:a1fc0892bd2d4520ecb28794cf9f716942c17a3584baf05ce3bc173fd3a92e77"
+        },
+        {
+          "name": "closeup",
+          "triangles": 29150,
+          "hash": "sha256:d14d3ff170f5955e6f37911b11d97d48c81c40080c147c6720c4bdf1ec049f97"
+        }
+      ],
+      "modelGate": "Passed targeted model and strict medium-fi checks."
+    },
+    "nativeCapture": {
+      "reports": [
+        {
+          "folder": "capture-placement",
+          "sha256": "sha256:0462d014e2b16ce196a76c69f64ff8330dabbcfb017c0d1c82fcf03a8f1ddf9a"
+        },
+        {
+          "folder": "capture-photo-daylight",
+          "sha256": "sha256:697b8b05574fecd457a609b85e11af5331f646119f72cb57b3425489f52c87d6"
+        }
+      ],
+      "inspectedFrames": [
+        {
+          "name": "crystal-entry-west-oblique",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393163.018946098,
+            "y": 119.30000000000001,
+            "z": -3916431.5571579956,
+            "yaw": 0.3503068854833581,
+            "pitch": -0.06973214297702081
+          },
+          "sha256": "sha256:86b870054be0f1e968316f2d2ad3ba6fb6281a48a08f370ae076ee45a3e5cb27",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "Bloor grade anchor",
+              "surveyed": 113.402,
+              "rendered": 113.404,
+              "residual": 0.002
+            },
+            {
+              "name": "Bloor entry apron",
+              "surveyed": 113.483,
+              "rendered": 113.48,
+              "residual": -0.003
+            },
+            {
+              "name": "Bloor curb",
+              "surveyed": 113.276,
+              "rendered": 113.262,
+              "residual": -0.014
+            },
+            {
+              "name": "Philosophers Walk north",
+              "surveyed": 112.449,
+              "rendered": 112.495,
+              "residual": 0.046
+            },
+            {
+              "name": "Queen Park historic entry",
+              "surveyed": 112.801,
+              "rendered": 112.859,
+              "residual": 0.058
+            },
+            {
+              "name": "Queen Park curb",
+              "surveyed": 114.553,
+              "rendered": 114.419,
+              "residual": -0.134
+            },
+            {
+              "name": "former planetarium entrance",
+              "surveyed": 112.083,
+              "rendered": 112.03,
+              "residual": -0.053
+            },
+            {
+              "name": "former planetarium street",
+              "surveyed": 112.213,
+              "rendered": 112.21,
+              "residual": -0.003
+            },
+            {
+              "name": "inner terrace",
+              "surveyed": 110.395,
+              "rendered": 110.392,
+              "residual": -0.003
+            },
+            {
+              "name": "south boundary",
+              "surveyed": 111.651,
+              "rendered": 111.733,
+              "residual": 0.082
+            }
+          ],
+          "observation": "The Bloor paving seats against the lower blue-gray glazing; street trees partly obscure the approach."
+        },
+        {
+          "name": "bloor-street-photo-angle",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393171.814436831,
+            "y": 136.4,
+            "z": -3916455.0440338547,
+            "yaw": 1.0114692012412294,
+            "pitch": -0.16478838736769702
+          },
+          "sha256": "sha256:47a28e5ef7dd83727b02d98fe1de2b459de9262efece68fb83544a487736379d",
+          "level": "closeup",
+          "observation": "The Crystal reads as projecting silver plates and inset blue-gray diagonals above a near-level sidewalk."
+        },
+        {
+          "name": "weston-door-and-limestone",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393048.9994342495,
+            "y": 118.60000000000001,
+            "z": -3916374.7117892364,
+            "yaw": 2.662264826913683,
+            "pitch": -0.023934345536802706
+          },
+          "sha256": "sha256:cbeeaf3c065f6ea35e406350d26e0e5c0a0be943799929748d69f5b2846e1866",
+          "level": "closeup",
+          "observation": "Three ochre door bays, pale jambs and an arched stone panel stand above the broad stairs. Generalized sidewalk meets the lowest treads."
+        },
+        {
+          "name": "former-planetarium-footing",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393034.625776893,
+            "y": 116.5,
+            "z": -3916271.694583478,
+            "yaw": -3.1331433015779533,
+            "pitch": 0.009433635764982046
+          },
+          "sha256": "sha256:f6bf0cffbfc75468e7f8f9a5662cd12bc5b5a242a683ff8fd124dcbc2c9548e6",
+          "level": "closeup",
+          "observation": "The concrete podium seats against its paved forecourt beneath the pale dome."
+        },
+        {
+          "name": "planetarium-and-stone-range",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393003.373948413,
+            "y": 122.4,
+            "z": -3916258.788681651,
+            "yaw": -3.0093650914062535,
+            "pitch": 0.04433390526276227
+          },
+          "sha256": "sha256:f8bcfc345a6d2771903620a4424cdb271eb9dcffe6a35e12d2d50ec99fd6bc5a",
+          "level": "street",
+          "observation": "The dome and dark podium glazing are distinct beside the stone range and a separately mapped neighboring building."
+        },
+        {
+          "name": "north-east-museum-corner",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393058.362686845,
+            "y": 162.4,
+            "z": -3916494.7625746094,
+            "yaw": 1.975361215753569,
+            "pitch": -0.26721146658842787
+          },
+          "sha256": "sha256:4ffa65855c00012fcf0070dc92051f289dec4bfd1023183829c1b8c8b2fbfb0d",
+          "level": "street",
+          "observation": "Both the long stone facade and the cool Crystal facets remain visible above Bloor."
+        },
+        {
+          "name": "district-heritage-courtyard",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6393244.698075269,
+            "y": 218.4,
+            "z": -3916167.9479913586,
+            "yaw": -0.9143278244519447,
+            "pitch": -0.4190129913628609
+          },
+          "sha256": "sha256:b39f21ecefcc8ad4af3ccaf80bdae8156f5a689c3202aa91d9c8fd637775a774",
+          "level": "district",
+          "samples": [
+            {
+              "name": "Bloor grade anchor",
+              "surveyed": 113.402,
+              "rendered": 113.411,
+              "residual": 0.009
+            },
+            {
+              "name": "Bloor entry apron",
+              "surveyed": 113.483,
+              "rendered": 113.489,
+              "residual": 0.006
+            },
+            {
+              "name": "Bloor curb",
+              "surveyed": 113.276,
+              "rendered": 113.28,
+              "residual": 0.004
+            },
+            {
+              "name": "Philosophers Walk north",
+              "surveyed": 112.449,
+              "rendered": 112.531,
+              "residual": 0.082
+            },
+            {
+              "name": "Queen Park historic entry",
+              "surveyed": 112.801,
+              "rendered": 113.149,
+              "residual": 0.348
+            },
+            {
+              "name": "Queen Park curb",
+              "surveyed": 114.553,
+              "rendered": 113.73,
+              "residual": -0.823
+            },
+            {
+              "name": "former planetarium entrance",
+              "surveyed": 112.083,
+              "rendered": 112.007,
+              "residual": -0.076
+            },
+            {
+              "name": "former planetarium street",
+              "surveyed": 112.213,
+              "rendered": 112.182,
+              "residual": -0.031
+            },
+            {
+              "name": "inner terrace",
+              "surveyed": 110.395,
+              "rendered": 110.41,
+              "residual": 0.015
+            },
+            {
+              "name": "south boundary",
+              "surveyed": 111.651,
+              "rendered": 111.768,
+              "residual": 0.117
+            }
+          ],
+          "observation": "The stone wings, connecting roof, dome and Crystal remain distinct in the mapped block."
+        },
+        {
+          "name": "skyline-institutional-block",
+          "daylight": "2015-05-27T14:30:00Z",
+          "camera": {
+            "x": -6392934.361042871,
+            "y": 267.4,
+            "z": -3916675.826465255,
+            "yaw": 2.0721802835958094,
+            "pitch": -0.3542264463895716
+          },
+          "sha256": "sha256:30055731938d9e1f27180b4fbfded4a6388384b2c4158048904e3a399026ca28",
+          "level": "skyline",
+          "observation": "The pale Crystal facets and stone range remain legible across the surrounding blocks."
+        },
+        {
+          "name": "crystal-entry-west-oblique",
+          "daylight": "2015-05-27T21:03:00Z",
+          "camera": {
+            "x": -6393163.018946098,
+            "y": 119.30000000000001,
+            "z": -3916431.5571579956,
+            "yaw": 0.3503068854833581,
+            "pitch": -0.06973214297702081
+          },
+          "sha256": "sha256:5403141f1b7d120db168bbbfc01b0d24fdd1d846c95d2cf21bf02cf9f3e9d70a",
+          "level": "closeup",
+          "observation": "Late-May light at the reference hour shows cool silver facets above the blue-gray glazing and paved Bloor approach."
+        },
+        {
+          "name": "bloor-street-photo-angle",
+          "daylight": "2015-05-27T21:03:00Z",
+          "camera": {
+            "x": -6393171.814436831,
+            "y": 136.4,
+            "z": -3916455.0440338547,
+            "yaw": 1.0114692012412294,
+            "pitch": -0.16478838736769702
+          },
+          "sha256": "sha256:daadc209b3a725830e3bdcc2f4ec46e9155ae588a9a8957a8c9509bc36f5c7ae",
+          "level": "closeup",
+          "observation": "Late-May light at the reference hour shows cool silver facets above the blue-gray glazing and paved Bloor approach."
+        }
+      ]
+    },
+    "supplementaryVisualReview": [
+      {
+        "kind": "portable",
+        "captureReportHash": "sha256:3f7294f36fb595a35b278319dcea3b00a93d9ebbdcbe42256fe72701f1a5043e",
+        "inspectedFrames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:7635445127de1f9ff71738efdb8edad7746e088eba7a5a5b632b6d7c6b6efc33"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:f8fb023a9a769d15edff0795b25c9b70fb1713050307d40d9d5b2fef1b92a810"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:6ae96fface5a553015cfb70c6807475c298f92422e1e8949327cd083a93f914d"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:10b3ccbe7b968247a1e92e650171b68365b131040df07ef0749adca38dae0cab"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:3fbce7abdd2adcd5276049a8bd5f09493509800a8a3ee8a1e27b60d534a13165"
+          },
+          {
+            "path": "shots/bloor-crystal-cantilevers-and-glazing.png",
+            "hash": "sha256:d4e5b0664d5d71cd8fad1ff6e5a048221877ad9fa405db92196e61a3abd586b2"
+          },
+          {
+            "path": "shots/queens-park-stone-entrance-and-tower.png",
+            "hash": "sha256:a310b9a6931de2786b7b6256ecd38d440ba7971de69e7275dc0a2b9b1dd2d01f"
+          },
+          {
+            "path": "shots/mclaughlin-planetarium-and-south-wing.png",
+            "hash": "sha256:fe4adb89cd3aa5c6c9fad876eba4335e450afd3a5130a0e84d6aaa931058562e"
+          },
+          {
+            "path": "shots/whole-museum-heritage-wings-and-crystal.png",
+            "hash": "sha256:7a113f998028ad66a9c5059dec464b8df59ed0adda71d26d02f877b078b041ac"
+          }
+        ]
+      },
+      {
+        "kind": "shared",
+        "captureReportHash": "sha256:38bb7d4d963f8635a6e053331f1de0fd7d5215dce4a8f0e08256e48f1c909631",
+        "inspectedFrames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:ea31e15494e690b6b135961a38fa9228f1ec345a8b66d18206d459fadf73e1fb"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:dcfba72663670508a220f3a2ea70befffd37dcea2ae236ba646d92051cf7267f"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:1bb825afd6c867404080e036984151545ceed299fdd857c37dcbe5e2e3d5d52b"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:b3d062e466860723a36b354698a22432eabf6d5c173f7d5bbed431c57a656cee"
+          },
+          {
+            "path": "shots/shared/bloor-crystal-cantilevers-and-glazing.png",
+            "hash": "sha256:9317390c6051f43e1cfea70374ca61ddf492ab2ff61786fb577da0c9105f7f76"
+          },
+          {
+            "path": "shots/shared/queens-park-stone-entrance-and-tower.png",
+            "hash": "sha256:235160edc48d7edd2c882332bd2c737b8eac4e6065c9759a32864b19cd027414"
+          },
+          {
+            "path": "shots/shared/mclaughlin-planetarium-and-south-wing.png",
+            "hash": "sha256:fb75039aa2ba397845440c169aa089be3fb20b94fe60cda4b9072dbeff394f7f"
+          },
+          {
+            "path": "shots/shared/whole-museum-heritage-wings-and-crystal.png",
+            "hash": "sha256:a93e0389b902f4dc7a592cc10a682422c1951addddae87b4a9ed7adb24e0877e"
+          }
+        ]
+      },
+      {
+        "kind": "medium-fi",
+        "captureReportHash": "sha256:5af84fb00bfe5b214c9c790db3fc983d3f50c6225b3ca9b3e1de93e8be51e253",
+        "inspectedFrames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:2685bc908240a2df2be62e199fda1084799d82ffd9ffb9ea44aca12a2ed1e929"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:264eb840e4bad2a4591a779249210a227f7be8e659f66b6689bdd030a8920008"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:81df7c6e226a30c5b4deae013241ae5834e8983b1e943751cbc53e175f745f4e"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:a0c0a9533fd950d481f770f594adac78323dc602e7e6b0435fbba8b295f780b3"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:ca16f6b1d12c36776ec3c6e7998f3683c357f758558b327fde335fe2c400768f"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:a2e403c1e0d2c30a2809e9d0b0eb1d4dbe9d04468d2118a89a9e3e4bce76549a"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:9372f616e5c241fa1039203325b84a3e6353bba7b46357ca56d872670c009985"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:19d74bf5865798a9033892db306985d0f6d8b879d27316bb9881fd8d9a4556a4"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:0b915dc5c4fef0d825d12d9be9b7c0e54e6dc6ce087eeca9b86b02fa4d47a977"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:9f7fce4c51e6b67fc56e65c824f112497495d722538b148d402854e4034bd9bd"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:23e0232315784cd488e75c914c38784d3ad763df377caea4b0176d7c18b37710"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:3fb39a9b0c0d11f42a22ee3a62b551fab401a64e0b08041baf2a545be557b352"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:104f00e3a4dde51c5fbf47e1c82461b1e7f185893fc5c032874423fba4425905"
+          },
+          {
+            "path": "medium-fi/bloor-crystal-cantilevers-and-glazing.png",
+            "hash": "sha256:6f0beaada0eef95d0dd6c571034bd426a1cd0f9beff57592c2c778b5f994bcd8"
+          },
+          {
+            "path": "medium-fi/queens-park-stone-entrance-and-tower.png",
+            "hash": "sha256:7140c05e940cfefabbae5bf33b1598a1c6b5b781b8e22a95c01a2d7b22546fe2"
+          },
+          {
+            "path": "medium-fi/mclaughlin-planetarium-and-south-wing.png",
+            "hash": "sha256:4879e315908cab93e8e7f063f6a65ece52551029a225ea6a7d485020861abba3"
+          },
+          {
+            "path": "medium-fi/whole-museum-heritage-wings-and-crystal.png",
+            "hash": "sha256:d8087cde875da5ddb35ac9052c4a5c84eb905d8cf05d144b760cb1ae24128032"
+          },
+          {
+            "path": "medium-fi/whole-royal-ontario-museum-skyline.png",
+            "hash": "sha256:34f0bd7c10d6884559f40d2458785a561dc8cc6f68e4adeb2c385e5934d48614"
+          },
+          {
+            "path": "medium-fi/whole-royal-ontario-museum-district.png",
+            "hash": "sha256:20bcfeb5ea697fc531fad4eafc7627bb2b8ed8097a902438e6b50e469f07eaab"
+          },
+          {
+            "path": "medium-fi/whole-royal-ontario-museum-street.png",
+            "hash": "sha256:9a159660cc9c1a8439d32a65166996f37fd06c67284a9ca8d5224af0ec56ef30"
+          },
+          {
+            "path": "medium-fi/whole-royal-ontario-museum-closeup.png",
+            "hash": "sha256:092ca1238813c2212d3c32ccd2fb861c48ec2d572a3e219ad54d413d4a432e03"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:8f4cac5af01735891e8722ae56067dca600b15aceb5a7a08edec7b197877d73a"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:a2e403c1e0d2c30a2809e9d0b0eb1d4dbe9d04468d2118a89a9e3e4bce76549a"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:5dfba438bfbe89c4ebded12a7ed76b8a22b4f00cd8810ed3da88153d34936bde"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:8afa7af35bcdcb4cb2e0d628b164e0e816e1310f81ad674a04279b5e1f134489"
+          }
+        ]
+      }
+    ],
+    "notes": "The 2015 representation includes the then-standing McLaughlin Planetarium. Open lidar and dated CC0 photographs establish the Bloor apron, Queen’s Park entrance landing and former planetarium podium. The pale limestone, ochre doors, white dome, concrete band and blue-gray glazing read in context. The annex mask removes the mapped duplicate from the finer tiles. Exact stone carving, handrails, paving and individual stair dimensions are approximate."
   },
   "fidelityReview": {
     "target": "medium-fi",

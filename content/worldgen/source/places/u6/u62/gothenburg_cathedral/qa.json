@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:2566b51f6893e8916db77146946db6c8a4836a5723e185f6221d6939b60ef4ce",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f36b56e7ee1ac2486b276822c967c2ed1a580d6925863b797ff007d1d0e8c877",
+    "placementHash": "sha256:49ffb46a5a8a160a312a16cd8d771eac406c7b2681b32492272863f12200e2cd",
     "mapGeometryHash": "sha256:dd7cd5cb37427a3d00929052b599eab5f4c6c10ee3b1848c2ca5430ffdb90a7c",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,79 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named OSM way fixes the building outline and alignment. A separate ground-focused render confirms the west stairs and adjacent foundations meet the original elevation field without an opening. Individual thresholds and local grade remain approximate."
+    "notes": "OSM way 24059735 v26, the municipal 2021 orthophoto and the eight archived attached parts agree with the fixed anchor, heading and building cutout. December 2025 CC0 imagery shows the west portico nearly flush with its broad gravel apron, and the Göteborgs Stad 0.5 m ground grid gives 4.02–4.46 m RH 2000 at the checked positions. The local paved apron and an estimated 0.62 m lowering relative to the unchanged west terrain reference seat the entrance on the apron and preserve contact at the east apse without editing the host elevation field. The placed foundations and individual thresholds are approximate.",
+    "reviewedOn": "2026-12-22",
+    "openMap": [
+      {
+        "ident": "way/24059735",
+        "version": 26,
+        "url": "https://www.openstreetmap.org/way/24059735/history/26"
+      },
+      {
+        "ident": "way/4273199",
+        "version": 20,
+        "url": "https://www.openstreetmap.org/way/4273199/history/20"
+      }
+    ],
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-10",
+      "placementHash": "sha256:f36b56e7ee1ac2486b276822c967c2ed1a580d6925863b797ff007d1d0e8c877",
+      "notes": "The named OSM way fixes the building outline and alignment. A separate ground-focused render confirms the west stairs and adjacent foundations meet the original elevation field without an opening. Individual thresholds and local grade remain approximate."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/scandinavia/gothenburg/native-apron-height-after/capture.json",
+      "reportHash": "sha256:0248cea765777e23a85fa7c4d1d5e690703a5fb47acd31ac3b4d08e6e0ac54fa",
+      "sourceHash": "sha256:89ebd6b18b4263db1d1eeac80c56944083598038dcf687e49e5bd64c4d53e705",
+      "runtimeHash": "sha256:1ba75f311adf55c3ab89e2b49aa6e7954507c57acad2ba4cbffe55786b4e1917",
+      "inputHash": "sha256:c84972cc9b0834eeb7e1bc4bf3c7863e7b40f025abfc1c09542604e0e616ff77",
+      "modelCheckStamp": "d704e92b351c8699",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "placementPavingHash": "sha256:2797e336d17162a238c5bbce2590aacb5b0f15e3116c8f4e6a66c0db617e480c",
+      "placementPavingPatch": "gothenburg-cathedral-west-apron",
+      "display": "World Explorer hardware WebGL, exact Terrarium and OSM archive, with the reviewed local paving",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "approach",
+          "path": ".artifacts/review-resume/scandinavia/gothenburg/native-apron-height-after/approach.png",
+          "hash": "sha256:58ee08967ea88e0ce9a459e44205eb36d813e044906e454519b38baa4a1a2392",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fgothenburg%2Fnative-terrain%2Fpackage.json&lon=11.964095076992383&lat=57.70425893145087&alt=17.9725&yaw=-0.40524398211383583&pitch=0.18818526817130254",
+          "triangles": 2493,
+          "modelElevation": 14.652383912114948,
+          "notes": "The same west approach now meets the portico over a paved apron, with the low step edge seated at path grade and the neighboring gardens retained."
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/scandinavia/gothenburg/native-apron-height-after/site-overview.png",
+          "hash": "sha256:c22c24afd6b2ef1076dfa8fd2de154f71659ec0d7eb6557aff523862b298f214",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fgothenburg%2Fnative-terrain%2Fpackage.json&lon=11.964056161180347&lat=57.704200133902745&alt=94.6374979543686&yaw=-0.46606805584146827&pitch=-0.6584081873067533",
+          "triangles": 975,
+          "modelElevation": 14.652383912114948,
+          "notes": "The single cathedral follows the streets and square. The pale apron reaches the western portico and connects to the mapped footpaths. The dark green clock stage and gray roofs read consistently."
+        },
+        {
+          "name": "west-portico-and-apron",
+          "path": ".artifacts/review-resume/scandinavia/gothenburg/native-apron-height-after/west-portico-and-apron.png",
+          "hash": "sha256:7459414872919a8cb6f472c2620e809db253ceab256cddc04c9ef95ca6554aca",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fgothenburg%2Fnative-terrain%2Fpackage.json&lon=11.96458179274677&lat=57.704495075287866&alt=17.6&yaw=-0.11135896031910349&pitch=0.02499479361892007",
+          "triangles": 3925,
+          "modelElevation": 14.652383912114948,
+          "notes": "The 0.62 m relative adjustment seats the portico against the continuous pale apron and reduces the formerly prominent stair run to a low edge under the columns."
+        },
+        {
+          "name": "east-apse-foundation",
+          "path": ".artifacts/review-resume/scandinavia/gothenburg/native-apron-height-after/east-apse-foundation.png",
+          "hash": "sha256:14ec1ca26cb891ce07518f40ab0886ae372a03366cc1abcbcd0e9eed65c96dff",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fgothenburg%2Fnative-terrain%2Fpackage.json&lon=11.965894456971673&lat=57.70452830424506&alt=16.9&yaw=-2.9500667455339253&pitch=0.101911424754401",
+          "triangles": 3925,
+          "modelElevation": 14.652383912114948,
+          "notes": "The east plinth maintains direct contact with the original grade, with the darker base courses still visible above the grass."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

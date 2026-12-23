@@ -7,18 +7,10 @@
     37.5462
   ],
   "heading": -1.567311928460762,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 58.121,
   "orientation": "fixed",
   "replaceFootprint": false,
-  "terrainReference": {
-    "anchor": [
-      -77.45166069630152,
-      37.54620148991219
-    ],
-    "modelHeight": 0,
-    "basis": "Original unmodified ground near the North Laurel Street entrance. Coarse source grade and exact threshold elevation remain approximate."
-  },
   "bounds": [
     -77.45264069915288,
     37.54592776913614,
@@ -46,5 +38,107 @@
     "scope": "OpenStreetMap way 229623395 fixes the 24-corner theater envelope and the North Laurel Street frontage. The footprints of front towers, roof subdivisions and hall volumes are estimated inside the mapped outline."
   },
   "source": "https://www.openstreetmap.org/way/229623395",
-  "note": "Two verified Qualla CC0 street photographs establish the Laurel Street façade as documented on 2023-06-07. The tall pointed entrance recess, tower shafts and copper lanterns, window pairs and bands, limestone street base, and brick wing and corner pavilion are modeled from visible proportions. The mapped boundary fixes the plan envelope. Rear roof, stage mass, exact building and tower elevations, and details screened from the street are medium-fi estimates. Only the June 2023 exterior is represented. The original 128 m DEM field is unchanged. Source ground near the Laurel Street entrance supplies Y=0. Foundation, threshold and grade remain approximate. The model contains original geometry and shared procedural materials. Foreground objects, branded signage, surrounding sites and interior features are outside its scope."
+  "note": "The June 2023 exterior, original mapped envelope and fixed North Laurel Street heading are retained. A target-only footprint mask clears the generic theater from the modeled façade. The February–March 2025 Richmond bare-earth survey registers the established sidewalk reference at 58.121 m NAVD88 and supplies a small grade blended into the surrounding block.",
+  "buildingCutout": {
+    "outline": [
+      [
+        -31.03385541978558,
+        -45.377485569996395
+      ],
+      [
+        -31.110673506307013,
+        -39.305358349984814
+      ],
+      [
+        -30.36486542641788,
+        -39.293933491327294
+      ],
+      [
+        -30.864983884720534,
+        5.19697303625286
+      ],
+      [
+        -31.621954676251484,
+        5.194335437813464
+      ],
+      [
+        -32.027694786992704,
+        38.5734412246167
+      ],
+      [
+        -14.317344959091395,
+        38.78519602833602
+      ],
+      [
+        -14.192984630581654,
+        28.653203002702984
+      ],
+      [
+        13.201715948808394,
+        28.995789788620687
+      ],
+      [
+        13.386841335123654,
+        14.20379846615549
+      ],
+      [
+        19.219751225312926,
+        14.27707966137489
+      ],
+      [
+        19.237310581197033,
+        12.432474376658906
+      ],
+      [
+        30.079361845952192,
+        12.576166419700467
+      ],
+      [
+        30.169587130140282,
+        5.8509504204096245
+      ],
+      [
+        29.056433707308006,
+        5.838245579070998
+      ],
+      [
+        29.843580701493547,
+        -44.35335718186156
+      ],
+      [
+        24.678619832903735,
+        -44.43313712198181
+      ],
+      [
+        24.693042314941067,
+        -45.37748548989383
+      ],
+      [
+        9.042294262025754,
+        -45.61736841534485
+      ],
+      [
+        9.028640596968685,
+        -44.893671251047245
+      ],
+      [
+        -9.393978217497246,
+        -45.143212515587024
+      ],
+      [
+        -9.37983247168995,
+        -46.00812644917178
+      ],
+      [
+        -25.24230495356227,
+        -46.204616332240406
+      ],
+      [
+        -25.24544181995202,
+        -45.30435941727312
+      ]
+    ],
+    "minimumCoverage": 0.95,
+    "basis": "OpenStreetMap way 229623395 version 10 and independently inspected 2021, 2023 and 2025 USDA NAIP windows. The archived generic theater covers the modeled pointed arch and limestone base. This mask removes that feature and matches no neighboring building."
+  }
 }

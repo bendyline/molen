@@ -71,30 +71,296 @@
   "captureReportHash": "sha256:5d22a017bbf92fed6a8c2a58b67ca7daf815dd6642877593b601177bb038f044",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:8a99ec4c1fc5ef1b1a240459c9234013f5068305276900c0abaef5db7956951a",
+    "reviewedOn": "2026-12-22",
+    "reviewedBy": "OpenAI Codex",
+    "placementId": "national-museum-of-finland",
+    "placementHash": "sha256:c2aca795ddf084a0305cea4475fa67892b8ce20efd210c2f8fad1a2ec6f95b49",
+    "inputHash": "sha256:4075854ec1fa2d04f21a776dc463a10eb9e36167396ddd0628c82c51c4fdd3e9",
     "mapGeometryHash": "sha256:ae7e5b3708d0cae718f75a565ee412ecfffd9032a4029ccffd2c0a6899674586",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:917d503ae5243b57928e7e0d4b695ae7076cf700917a8c03452431fbb6e26972",
-      "descriptorHash": "sha256:9d7010df904b7e048848ab71cb1ef7c821861c9bad08a5d5afae4f56ddd474b4",
-      "heightfieldHash": "sha256:f5ff28c44b54fbfb3434650759a2c80b0555bd218248812334e2a49e9904c31a",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 33.3815,
-      "absoluteHeightRangeMeters": [
-        23.4397,
-        51.053
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "captureReportHash": "sha256:091714778edc6210bd18d2766aa815b20ba416ca05b2a185eab392ff54158624",
+    "orientationPolicy": "fixed",
     "approximateGeographicPreview": true,
-    "notes": "Registered to original relation 6635 with its native outer way and two courtyard ways. The original 256-meter elevation field stays unchanged. The entrance node fixes the stair. Foundations and historic grade remain approximate."
+    "groundContactVerified": true,
+    "notes": "The current preview of the original museum follows the original 64-vertex OpenStreetMap relation and both courtyard rings. The historic main entrance aligns with current OSM node 319771993. The stair foot at the center now rises 0.12 m from the native rendered paving, compared with a 3.98 m baseline gap. A small side difference follows the rendered forecourt slope. The open City of Helsinki terrain translates to the native view using nearby stable street controls. This is an approximate terrain-relative registration, with the N2000 source heights and native rendered heights recorded separately. The live preview preserves the newer Uusi Kansallinen footprint and roof as separate mapped context. The August 2026 open photos show a design difference between the mapped generic addition and the actual low glass pavilion. The original museum model was authored from its August 2012 exterior and still renders both courts open. The updated property and its added glazing are beyond the original model placement. The roof assembly retains its dark slopes, pale walls, red upper tower and muted copper spire. A narrow inner eave seam remains an estimated model junction.",
+    "terrain": {
+      "relativeRegistration": true,
+      "verticalRegistrationVerified": false,
+      "sourceHeightDatum": "N2000",
+      "localNativeTranslation": {
+        "nativeMinusN2000OnStreet": [
+          17.38611255579687,
+          17.668907006063503,
+          17.647212863493287,
+          17.564504636524106,
+          17.479048153966367
+        ],
+        "translationMeters": 17.564504636524106,
+        "trialElevationOffset": -0.42
+      },
+      "foot": [
+        {
+          "name": "front--2-7.15",
+          "officialN2000": 12.511215449632546,
+          "baselineDrape": 30.087292060496093,
+          "baselineModel": 33.61306381225586,
+          "renderedDrape": 29.182858190594228,
+          "renderedModel": 29.2830638885498,
+          "coordinate": [
+            24.93203151469544,
+            60.17480831187349
+          ]
+        },
+        {
+          "name": "front-0-7.15",
+          "officialN2000": 12.476103125621608,
+          "baselineDrape": 29.635860345664018,
+          "baselineModel": 33.61306381225586,
+          "renderedDrape": 29.167397602388228,
+          "renderedModel": 29.283063888549805,
+          "coordinate": [
+            24.932064093272967,
+            60.17481607385534
+          ]
+        },
+        {
+          "name": "front-2-7.15",
+          "officialN2000": 12.461521995683153,
+          "baselineDrape": 28.92533102800314,
+          "baselineModel": 33.61306381225586,
+          "renderedDrape": 28.896351042401573,
+          "renderedModel": 29.283063888549805,
+          "coordinate": [
+            24.93209667185049,
+            60.174823835835355
+          ]
+        }
+      ],
+      "courts": [
+        {
+          "name": "court-23181939-center",
+          "officialN2000": 12.852571393349445,
+          "baselineDrape": 36.888959014026305,
+          "baselineModel": null,
+          "renderedDrape": 30.796058611637125,
+          "renderedModel": null,
+          "coordinate": [
+            24.9315761125,
+            60.17472588752025
+          ]
+        },
+        {
+          "name": "court-23181940-center",
+          "officialN2000": 11.547231190830926,
+          "baselineDrape": 36.79521363264056,
+          "baselineModel": null,
+          "renderedDrape": 29.19953563869293,
+          "renderedModel": null,
+          "coordinate": [
+            24.931566775,
+            60.175086100034406
+          ]
+        }
+      ],
+      "officialSurvey": {
+        "path": "helsinki-2021-dtm.tif",
+        "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=avoindata__Korkeusmalli_2021_1m&format=image%2Ftiff&subset=E%2825496080%2C25496320%29&subset=N%286673425%2C6673705%29",
+        "sha256": "sha256:47b3e1941b4ab2787f4009d7cf5bd48e01e025d906c4f079cc65fe268fd76207",
+        "bytes": 277029,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/make-better-use-of-geospatial-data/open-geographic-data",
+        "credit": "City of Helsinki City Survey Services"
+      },
+      "siteGrade": {
+        "name": "helsinki-national-museum-original-building-site",
+        "path": "content/earth/terrain/site-grades.json",
+        "captureHash": "sha256:6f96f703ff901a5bd836cd49d83fc1aa81c0a712cecf9f5896026cb8be944d8c"
+      }
+    },
+    "openMap": {
+      "url": "https://www.openstreetmap.org/relation/6635",
+      "license": "ODbL 1.0",
+      "hash": "sha256:1c1dd868aa20157dc9488fb40889ed7243fec9b941f0a498e1bb1ab9a3a94972",
+      "exactCurrentRevision": 28,
+      "entrance": {
+        "id": 319771993,
+        "version": 10,
+        "local": [
+          16.111596136388098,
+          10.655264505181538
+        ],
+        "original": [
+          16.111595721587044,
+          10.655265371257904
+        ],
+        "originalExact": true
+      },
+      "ways": [
+        {
+          "id": 124681352,
+          "version": 13,
+          "corners": 64
+        },
+        {
+          "id": 23181939,
+          "version": 8,
+          "corners": 8
+        },
+        {
+          "id": 23181940,
+          "version": 6,
+          "corners": 12
+        }
+      ],
+      "vectorArchive": "https://build.protomaps.com/20261217.pmtiles",
+      "activeHistoricProxyCoverage": [
+        {
+          "id": "way/481877111",
+          "coverage": 0.9973156065385341
+        },
+        {
+          "id": "relation/6635",
+          "coverage": 0.9987107392701792
+        }
+      ]
+    },
+    "referenceObservations": {
+      "representedDate": "2012-08-13",
+      "livePreview": true,
+      "orthophoto": {
+        "path": "helsinki-2012-ortho.png",
+        "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wms?service=WMS&version=1.1.1&request=GetMap&layers=avoindata%3AOrtoilmakuva_2012&styles=&format=image%2Fpng&srs=EPSG%3A3879&bbox=25496080%2C6673425%2C25496320%2C6673705&width=1200&height=1400",
+        "sha256": "sha256:89f6c55abcf64516ebea2b4304013f59cec173120d460efd3214d2fcbf681909",
+        "bytes": 2693283,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://aura.futuai.fi/dataset/c7934f27-98e4-4f7e-8921-59090daaa8f9",
+        "credit": "City of Helsinki City Survey Services"
+      },
+      "photos": [
+        {
+          "path": "museum-2007-overview.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Kansallismuseo_Helsinki.jpg",
+          "sha256": "sha256:a23468f831a936297f3ff1c67ccb58a6adea70c7ce00c05ad44876366e0cdb34",
+          "bytes": 727179,
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kansallismuseo_Helsinki.jpg",
+          "credit": "Mahlum"
+        },
+        {
+          "file": "courtyard-2012.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/National_Museum_of_Finland_-_DSC03842.JPG/960px-National_Museum_of_Finland_-_DSC03842.JPG",
+          "hash": "sha256:2a15e11f06c52436eac4514ae3b044e28dd65d8c9187fca8c7b7e66ae2c1b646",
+          "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Finland_-_DSC03842.JPG",
+          "credit": "Daderot",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "street-2012.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/National_Museum_of_Finland_-_DSC03828.JPG/960px-National_Museum_of_Finland_-_DSC03828.JPG",
+          "hash": "sha256:9664b899bbb7697c7ff7f6832671aa5388649268e7b04ab32069e3ede9f0da21",
+          "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Finland_-_DSC03828.JPG",
+          "credit": "Daderot",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "august-2026-aerial.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Kansallismuseo_laajennettuna.jpg/960px-Kansallismuseo_laajennettuna.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Kansallismuseo_laajennettuna.jpg",
+          "credit": "Harria",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "capturedOn": "2026-08-17",
+          "hash": "sha256:239f180a70c8d717f6700d5ddaaee7e9d173c85487002f4aa188c9f1e0c8a2bf"
+        },
+        {
+          "file": "august-2026-annex.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/National_Museum_of_Finland_new_courtyard_during_renovation_(Kansallismuseo%2C_Helsinki%2C_Finland)_Aug_18%2C_2026.jpg/960px-National_Museum_of_Finland_new_courtyard_during_renovation_(Kansallismuseo%2C_Helsinki%2C_Finland)_Aug_18%2C_2026.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Finland_new_courtyard_during_renovation_(Kansallismuseo,_Helsinki,_Finland)_Aug_18,_2026.jpg",
+          "credit": "Lasse Keskinen",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "capturedOn": "2026-08-18",
+          "hash": "sha256:916bd430c032f73dd6cc8f9eb1c6e3e2a9e1148220ab9fb697752a70cf66701e"
+        }
+      ]
+    },
+    "nativePlacementEvidence": {
+      "report": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\capture.json",
+      "sourceHash": "sha256:fa3120d5c6be0b42a5e5963e478650c27c264ef1b3b38fa85938414a5240cb01",
+      "runtimeHash": "sha256:cf02dd94709b28448d8d1d565345399c19052e2a11683e197711e63f746d195e",
+      "standingModelCheck": "fdd7a54001a2c667",
+      "scopedModelCheck": "458156cb85383819",
+      "environment": {
+        "siteGrades": "sha256:6f96f703ff901a5bd836cd49d83fc1aa81c0a712cecf9f5896026cb8be944d8c",
+        "paving": "sha256:6c23e021d20eb5906803748c6aef3cfcab6dba6089a1a15ad44ad9b5535dbed4"
+      },
+      "frames": [
+        {
+          "name": "main-entrance-and-stair",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\main-entrance-and-stair.png",
+          "sha256": "sha256:dca7709f3129a096212c624640194c3fdbd537ad18003e6885979199f5130ffe",
+          "observation": "The main arch aligns with the original OSM doorway above the granite flight."
+        },
+        {
+          "name": "stair-and-mannerheimintie",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\stair-and-mannerheimintie.png",
+          "sha256": "sha256:af314c1a0289539f12535021905aaacbefca178cbd669c873699056555031cce",
+          "observation": "The lower treads seat onto the paved forecourt and the flower clump no longer obstructs the stair."
+        },
+        {
+          "name": "tower-and-street-oblique",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\tower-and-street-oblique.png",
+          "sha256": "sha256:10edeb8d06f1d0fb70c1f7d43713519cecb8f343caa1b8393bf0cad7281e9b7a",
+          "observation": "The solid copper-trimmed eaves hold against the tower silhouette."
+        },
+        {
+          "name": "first-court-interior",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\first-court-interior.png",
+          "sha256": "sha256:60e322bbe0d4328becd7e12f2e4f46645acfab9622e98ebb05c5f83896546e4d",
+          "observation": "The independently mapped first court remains open and its lower windows are above the paving."
+        },
+        {
+          "name": "rear-foundations-and-slope",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\rear-foundations-and-slope.png",
+          "sha256": "sha256:75cc0ebb9fcb2c9ce62c68d08c0c0cc70b234917ad98a9e075f52141ac9024ce",
+          "observation": "The rear wall meets the gradually changing site surface and remains clear of its perimeter walk."
+        },
+        {
+          "name": "both-courtyards-and-district",
+          "path": "D:\\gh\\molen\\.artifacts\\review-resume\\helsinki-national-museum\\native-preview-final\\both-courtyards-and-district.png",
+          "sha256": "sha256:b301b0a37f4f941c2cf3317aa630eb6e61a52064954d51ac578b2178bb4cee04",
+          "observation": "The original museum remains a live preview. The newer round annex is visible in the surrounding native context."
+        }
+      ]
+    },
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:8a99ec4c1fc5ef1b1a240459c9234013f5068305276900c0abaef5db7956951a",
+      "mapGeometryHash": "sha256:ae7e5b3708d0cae718f75a565ee412ecfffd9032a4029ccffd2c0a6899674586",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:917d503ae5243b57928e7e0d4b695ae7076cf700917a8c03452431fbb6e26972",
+        "descriptorHash": "sha256:9d7010df904b7e048848ab71cb1ef7c821861c9bad08a5d5afae4f56ddd474b4",
+        "heightfieldHash": "sha256:f5ff28c44b54fbfb3434650759a2c80b0555bd218248812334e2a49e9904c31a",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 33.3815,
+        "absoluteHeightRangeMeters": [
+          23.4397,
+          51.053
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "Registered to original relation 6635 with its native outer way and two courtyard ways. The original 256-meter elevation field stays unchanged. The entrance node fixes the stair. Foundations and historic grade remain approximate."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -6,8 +6,8 @@ import {
   B as box,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -147,41 +147,89 @@ function openings(out, wall, topAt, lod, windowRows, gate) {
     baseB = foot(b);
   const yA = topAt(a),
     yB = topAt(b);
-  let polygon = [
+  const polygon = [
     [0, baseA],
     [length, baseB],
     [length, yB],
     [0, yA],
   ];
   if (gate) {
-    const center = length / 2,
-      width = Math.min(length * 0.58, 3.4);
-    const left = center - width / 2,
-      right = center + width / 2;
-    const low = Math.min(baseA, baseB) - 0.035,
-      spring = Math.max(baseA, baseB) + 2.72;
-    const count = [5, 8, 12, 16][lod];
-    const arc = Array.from({ length: count + 1 }, (_, i) => {
-      const t = (Math.PI * i) / count;
-      return [center - (width / 2) * Math.cos(t), spring + 1.12 * Math.sin(t)];
-    });
-    const opening = [[left, low], ...arc, [right, low]];
-    polygon = [[0, baseA], ...opening, [length, baseB], [length, yB], [0, yA]];
-    recess(out, wall, opening, 0.96, 'timber', c.timber, lod);
-    if (lod >= 2) {
-      const surround = ([u, y]) => at(center + (u - center) * 1.12, y + 0.18, 0.039);
-      for (let i = 1; i < arc.length; i++) {
-        const a = arc[i - 1],
-          b = arc[i];
+    const { along, width, height, stepWidths, tread, rise } = s.entry;
+    const left = along - width / 2;
+    const right = along + width / 2;
+    const [toeX, , toeZ] = at(along, 0, stepWidths.length * tread);
+    const toe = ground([toeX, toeZ]) + s.entry.approachDrapeLift + 0.035;
+    const sill = toe + stepWidths.length * rise;
+    const head = sill + height;
+    const opening = [
+      [left, sill],
+      [left, head],
+      [right, head],
+      [right, sill],
+    ];
+    recess(out, wall, opening, 0.42, 'timber', c.timber, lod);
+    planar(
+      out,
+      lod >= 2 ? 'weathered' : 'masonry',
+      polygon,
+      [opening],
+      ([u, y]) => at(u, y),
+      normal,
+      c.warm,
+    );
+    if (lod) {
+      const trim = 0.13;
+      planar(
+        out,
+        'timber',
+        [
+          [left - trim, sill],
+          [left - trim, head + 0.27],
+          [right + trim, head + 0.27],
+          [right + trim, sill],
+        ],
+        [opening],
+        ([u, y]) => at(u, y, 0.045),
+        normal,
+        c.timber,
+      );
+    }
+    for (const [i, stepWidth] of stepWidths.entries()) {
+      const run = (stepWidths.length - i) * tread;
+      const start = along - stepWidth / 2;
+      const end = along + stepWidth / 2;
+      const bed = toe - 0.22;
+      const low = i ? toe + i * rise : bed;
+      const top = toe + (i + 1) * rise;
+      const back = i === stepWidths.length - 1 ? -0.012 : run - tread;
+      face(
+        out,
+        'cut',
+        [at(start, top, back), at(end, top, back), at(end, top, run), at(start, top, run)],
+        up,
+        c.light,
+      );
+      face(
+        out,
+        'cut',
+        [at(start, low, run), at(end, low, run), at(end, top, run), at(start, top, run)],
+        normal,
+        c.coping,
+      );
+      const side = [(b[0] - a[0]) / length, 0, (b[1] - a[1]) / length];
+      for (const [u, n] of [
+        [start, side.map((value) => -value)],
+        [end, side],
+      ])
         face(
           out,
           'cut',
-          [at(...a, 0.041), at(...b, 0.041), surround(b), surround(a)],
-          normal,
+          [at(u, bed, back), at(u, bed, run), at(u, top, run), at(u, top, back)],
+          n,
           c.coping,
         );
-      }
     }
+    return;
   }
   const windows = [];
   if (windowRows.length && lod) {
@@ -378,7 +426,10 @@ function perimeter(out, lod) {
       : isBastion(i) && wall.length >= 1.47 && (i % 3 === 0 || i === 8)
         ? [0.65]
         : [];
-    openings(out, wall, top, lod, rows, i === s.entryEdge);
+    if (i === s.entry.firstEdge) {
+      // The entry survey marks the recess along two nearly collinear mapped wall pieces.
+      openings(out, plane(a, outline[s.entry.lastEdge + 1], 1), top, lod, [], true);
+    } else if (i !== s.entry.lastEdge) openings(out, wall, top, lod, rows, false);
     coping(out, wall, top(a), top(b), lod, high);
     if (!high) continue;
     const { at, length, normal } = wall;

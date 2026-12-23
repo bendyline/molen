@@ -68,8 +68,11 @@
   "captureReportHash": "sha256:01902b905f190eeea3ecaaa8925eda81d3c31d2e5474a972863a4c30e5298c7c",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:b160f6958d8bbee253af14204e4dfe99ba100924134afc94156bc64f09f51372",
-    "mapGeometryHash": "sha256:9841004ed7dce0b8bdb9327ab016f5606cb4b41aa6e90dba805ff3246c43ab32",
+    "placementHash": "sha256:827944c7d1d69f68a4088c815bb28d7db6cd42a140deb070aa6393ef56e9a8e4",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "reviewedOn": "2026-12-22",
+    "captureReportHash": "sha256:398e823c9164c7902f9286f38fa2479429ad9f08117d5c2d2633dd6d94c9ffd7",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:dc028cbd7dbe1c5165979ba3e6827a180956f20667c9e340ed13bab1da525151",
@@ -89,9 +92,34 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "The eighteen corners of OpenStreetMap way 296923182 register the nave, transepts and west tower. The unmasked original terrain shows the south stairs and low stone base meeting the field. Exact threshold grade remains approximate."
+    "notes": "OSM way 296923182 matches the eighteen corners of the church frame. The exact occupied outline and the isolated coarse proxy component remove the duplicate wall from the nave, transept and tower at both tested levels without taking over the churchyard or roads. The intact arched windows and pale steeple now remain visible through the settled native placement. The front stair seats on the fine terrain. Coarse terrain visually recesses part of the stair. The ground check is approximate and uses open Terrarium samples.",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:b160f6958d8bbee253af14204e4dfe99ba100924134afc94156bc64f09f51372",
+      "mapGeometryHash": "sha256:9841004ed7dce0b8bdb9327ab016f5606cb4b41aa6e90dba805ff3246c43ab32",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:dc028cbd7dbe1c5165979ba3e6827a180956f20667c9e340ed13bab1da525151",
+        "descriptorHash": "sha256:3e103aa6f80a9ee70452e06b62e6fe6a73f96209bb58b5fc18c6936413a9ec2d",
+        "heightfieldHash": "sha256:0dbad71a4da692749fb6b4cfa4c0ad99158416091e0743973afa7897c3640940",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 128,
+        "rawTiles": 1,
+        "datumElevationMeters": 25.1171,
+        "absoluteHeightRangeMeters": [
+          23.9756,
+          25.7849
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The eighteen corners of OpenStreetMap way 296923182 register the nave, transepts and west tower. The unmasked original terrain shows the south stairs and low stone base meeting the field. Exact threshold grade remains approximate."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

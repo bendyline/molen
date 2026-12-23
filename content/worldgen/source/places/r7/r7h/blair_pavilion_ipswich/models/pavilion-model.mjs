@@ -87,13 +87,23 @@ function hip(out, x0, x1, z0, z1, y, top, edgeLength) {
     d = [x0, y, z1];
   const u = [x0 + edgeLength, top, z],
     v = [x1 - edgeLength, top, z];
+  const underside = ([x, elevation, depth]) => [x, elevation - 0.115, depth];
   for (const p of [
     [a, b, v, u],
     [d, c, v, u],
     [a, d, u],
     [b, c, v],
-  ])
+  ]) {
     face(out, 'metal', p, [0, 1, 0]);
+    face(out, 'trim', p.map(underside), [0, -1, 0], warm);
+  }
+  for (const [first, last, outward] of [
+    [a, b, [0, 0, -1]],
+    [b, c, [1, 0, 0]],
+    [c, d, [0, 0, 1]],
+    [d, a, [-1, 0, 0]],
+  ])
+    face(out, 'iron', [first, last, underside(last), underside(first)], outward, warm);
 }
 function ventilator(out, x, z, y, lod) {
   const sides = lod > 1 ? 8 : 6;
@@ -151,6 +161,7 @@ function ventilator(out, x, z, y, lod) {
     red,
   );
 }
+const eastStair = { wallEdge: 7, firstTread: -33.78, landingStart: -29.34, wall: -27.84, north: -2.51, south: -3.77 };
 function pavilion(out, lod) {
   shell(out, 'brick', wallOutline, foundationBottom, brickTop);
   shell(out, 'plaster', wallOutline, brickTop, eave);
@@ -175,8 +186,18 @@ function pavilion(out, lod) {
     if (s.len < 4.2) continue;
     panel(out, 'trim', s, 0, brickTop - 0.18, s.len, brickTop + 0.035, 0.04, warm);
     const n = Math.max(1, Math.round(s.len / 2.9));
+    const x = wallOutline[i];
+    const next = wallOutline[(i + 1) % wallOutline.length];
+    const stairDoor = i === eastStair.wallEdge
+      ? s.len * (((eastStair.north + eastStair.south) / 2 - x[1]) / (next[1] - x[1]))
+      : undefined;
+    if (stairDoor !== undefined) {
+      panel(out, 'trim', s, stairDoor - 0.57, brickTop - 0.11, stairDoor + 0.57, 5.98, 0.055, warm);
+      panel(out, 'dark', s, stairDoor - 0.47, brickTop - 0.11, stairDoor + 0.47, 5.85, 0.071, brown);
+    }
     for (let j = 0; j < n; j++) {
       const u = (s.len * (j + 0.5)) / n;
+      if (stairDoor !== undefined && Math.abs(u - stairDoor) < 1.11) continue;
       panel(out, 'trim', s, u - 0.61, 5.13, u + 0.61, 7.56, 0.042, warm);
       panel(out, 'dark', s, u - 0.47, 5.31, u + 0.47, 7.41, 0.066, window);
       if (lod > 1) {
@@ -210,7 +231,9 @@ function veranda(out, lod) {
     if (s.len < 2.0) continue;
     const inset = ([x, z], y) => [x, y, z - 2.24];
     const outer = ([x, z], y) => [x, y, z + 0.18];
-    face(out, 'metal', [inset(a, 3.85), inset(b, 3.85), outer(b, 2.74), outer(a, 2.74)], [0, 1, 0]);
+    const roofTop = [inset(a, 3.85), inset(b, 3.85), outer(b, 2.74), outer(a, 2.74)];
+    face(out, 'metal', roofTop, [0, 1, 0]);
+    face(out, 'trim', roofTop.map(([x,y,z]) => [x,y - 0.065,z]), [0, -1, 0], warm);
     face(
       out,
       'trim',
@@ -248,13 +271,11 @@ function veranda(out, lod) {
   }
 }
 function stair(out, lod) {
-  const end = -28.02,
-    start = -33.78,
-    z0 = -3.77,
-    z1 = -2.51;
+  const { firstTread: start, landingStart: end, wall, south: z0, north: z1 } = eastStair;
   const lower = grade(start, (z0 + z1) / 2) + 0.19,
     high = brickTop - 0.11;
-  const n = lod > 1 ? 23 : 11;
+  block(out, 'iron', end - 0.04, high - 0.09, z0 - 0.06, wall, high, z1 + 0.06);
+  const n = lod > 1 ? 19 : 10;
   for (let i = 0; i < n; i++) {
     const a = start + ((end - start) * i) / n,
       b = start + ((end - start) * (i + 1)) / n;
@@ -262,6 +283,8 @@ function stair(out, lod) {
     block(out, 'iron', a, y - 0.077, z0, b + 0.05, y, z1);
   }
   for (const z of [z0, z1]) {
+    beam(out, 'iron', [end, high + 0.84, z], [wall, high + 0.84, z], 0.053, 0.054, colors.iron);
+    block(out, 'iron', end - 0.023, high - 0.035, z - 0.026, end + 0.023, high + 0.84, z + 0.026);
     beam(out, 'iron', [start, lower + 0.84, z], [end, high + 0.84, z], 0.053, 0.054, colors.iron);
     beam(out, 'iron', [start, lower - 0.07, z], [end, high - 0.07, z], 0.07, 0.13, colors.iron);
     if (lod > 1)

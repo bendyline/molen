@@ -1,0 +1,125 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.e01_cylindrical_water_tower",
+  "status": "completed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:5e1bd8c33790985cb42363264123abf86ae4885082d88a29df6a49637efd0540",
+  "sourceHash": "sha256:0ee2feff1f266b37857f0e072e2f773de00782827b7a88558dcdf8e0aa304bb0",
+  "runtimeHash": "sha256:4aca664cc6df26550d706304283cec6ade980cf811256135e387ea7250bd4d2e",
+  "captureReportHash": "sha256:5f69cbc2ea298c24e1d73b2f03f0fd2be35f00ad2a850dea0a8fbc1fb83b3300",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5f69cbc2ea298c24e1d73b2f03f0fd2be35f00ad2a850dea0a8fbc1fb83b3300",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The round pale tank and shallow conical cap sit on one slender centered stem. The tank, roof break and full support stay distinct in all rotations."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7f6c8d359fab62b58bb971d261d074cdea87b096fa4ac7ea2de4caff0ed2f45d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png"
+    ],
+    "notes": "The round pale tank and shallow conical cap sit on one slender centered stem. The tank, roof break and full support stay distinct in all rotations. The stock asset-review views load the correct mesh and release it cleanly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bed2dde90e6a81e540f5a837366bf534c509eb89dd2b2721e4e5ebb3028e15e3",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "An elevated tank above the lower contextual buildings remains recognizable at distance. Skyline facets increase modestly while the tank and stem persist across every level."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Generic cylindrical tank, cap and single support for point-based reuse at an independently chosen height.",
+    "notes": "Original static design in the 100-structure plan. The dimensions are provisional and the review covers reusable visual geometry."
+  },
+  "imageryReview": {
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "Original repository geometry and palette; no external reference imagery was used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:41ea1d65b315e9a63e4c670eb1ef1a0cc8b71f87663db5a94066e11262d77d16",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f760575b041303444e05d803e425cbbafe428e19de3c9c363e45edda50e36cef",
+        "bytes": 5152,
+        "gzipBytes": 1946,
+        "triangles": 236,
+        "cpuBytes": 4104,
+        "gpuBytes": 4104,
+        "errorMeters": 0.08,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:294987e7d0e11320935555cae81fc185aa52c1b0add01acf42a2ed39e672673f",
+        "bytes": 8928,
+        "gzipBytes": 2546,
+        "triangles": 236,
+        "cpuBytes": 5896,
+        "gpuBytes": 5896,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:294987e7d0e11320935555cae81fc185aa52c1b0add01acf42a2ed39e672673f",
+        "bytes": 8928,
+        "gzipBytes": 2546,
+        "triangles": 236,
+        "cpuBytes": 5896,
+        "gpuBytes": 5896,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:294987e7d0e11320935555cae81fc185aa52c1b0add01acf42a2ed39e672673f",
+        "bytes": 8928,
+        "gzipBytes": 2546,
+        "triangles": 236,
+        "cpuBytes": 5896,
+        "gpuBytes": 5896,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ],
+    "modelCheck": "fc1c767b872cfc79",
+    "notes": "Current stock geometry check and strict medium-fi audit passed."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.e09_solar_inverter_field",
+  "status": "completed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:ed732d9868a471799c64ca4e39f95a39e0649dce20d0361ae60acf2f5cc3d951",
+  "sourceHash": "sha256:e429462261dea1a55c7c336e50fb14d5599701390a7417d5ae2655e48ff68b19",
+  "runtimeHash": "sha256:3b12718231a154ecf5a9ef196e243ee60455e3be0b740b37e32319cd8935b94d",
+  "captureReportHash": "sha256:61932e6954b67883ed9f3b96c5fda69371872d3ba6fdede99bb17e08f4ff28a4",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:61932e6954b67883ed9f3b96c5fda69371872d3ba6fdede99bb17e08f4ff28a4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Blue-gray panel rows and four light inverter housings remain distinct. The pale end strip and regular spacing between rows read directly in the oblique views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:32c2af91e413cea51b645752d74036d3f48e21be266ba80656701879388a7265",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png"
+    ],
+    "notes": "Blue-gray panel rows and four light inverter housings remain distinct. The pale end strip and regular spacing between rows read directly in the oblique views. The stock asset-review views load the correct mesh and release it cleanly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:05e7d9d2e2852ae95fdc74ec6fb0b556c3b42ec5f8bd6d9766662abfaa92a966",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The low panel rows and light equipment rhythm remain visible at block and skyline distance. The untextured silhouette is faint as expected for a low field. Close views retain the access gaps and panel color separation."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Generic solar field with panel rows, repeated housings and access spacing.",
+    "notes": "Original static design in the 100-structure plan. The dimensions are provisional and the review covers reusable visual geometry."
+  },
+  "imageryReview": {
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "Original repository geometry and palette; no external reference imagery was used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:41ea1d65b315e9a63e4c670eb1ef1a0cc8b71f87663db5a94066e11262d77d16",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0506e68d57e78c057d9ccf8eecf4aa4011775631312db2b570ff94f0c50c4544",
+        "bytes": 11828,
+        "gzipBytes": 4613,
+        "triangles": 636,
+        "cpuBytes": 10776,
+        "gpuBytes": 10776,
+        "errorMeters": 0.22,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:9833e48bec7b8da957cacd448d9147f6fe8bd5787d6093a7fda859d138c19069",
+        "bytes": 32296,
+        "gzipBytes": 6105,
+        "triangles": 636,
+        "cpuBytes": 29256,
+        "gpuBytes": 29256,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9833e48bec7b8da957cacd448d9147f6fe8bd5787d6093a7fda859d138c19069",
+        "bytes": 32296,
+        "gzipBytes": 6105,
+        "triangles": 636,
+        "cpuBytes": 29256,
+        "gpuBytes": 29256,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9833e48bec7b8da957cacd448d9147f6fe8bd5787d6093a7fda859d138c19069",
+        "bytes": 32296,
+        "gzipBytes": 6105,
+        "triangles": 636,
+        "cpuBytes": 29256,
+        "gpuBytes": 29256,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ],
+    "modelCheck": "ee3f3158cf23c823",
+    "notes": "Current stock geometry check and strict medium-fi audit passed."
+  }
+}

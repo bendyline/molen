@@ -113,7 +113,11 @@ function crenels(out, a, b, y, thickness, gap, height, lod) {
         ],
         color.stone,
       );
-    } else box(side, 'limestone', [left, y, -thickness], [right, y + height, 0.14], color.wall);
+    } else {
+      // Leave the visible coping face to the ashlar cap at the detailed levels.
+      const bodyTop = y + height - (lod > 1 ? 0.07 : 0);
+      box(side, 'limestone', [left, y, -thickness], [right, bodyTop, 0.14], color.wall);
+    }
     if (lod > 1)
       box(
         side,

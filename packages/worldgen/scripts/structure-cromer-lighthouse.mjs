@@ -171,7 +171,9 @@ function opening(o, f, h, d, green = false) {
   const dep = d ? 0.22 : 0,
     trim = green ? 'green' : 'frame',
     x = (h.x0 + h.x1) / 2;
-  rect(o, h.door ? 'green' : 'glass', f, h.x0, h.y0, h.x1, h.y1, d ? -dep : 0.008);
+  const fill = h.blind ? 'wall' : h.door ? 'green' : 'glass';
+  rect(o, fill, f, h.x0, h.y0, h.x1, h.y1, d ? -dep : 0.008);
+  if (h.blind && !d) return;
   if (!d) return;
   const v = [
     [h.x0, h.y0],
@@ -191,7 +193,7 @@ function opening(o, f, h, d, green = false) {
     rect(o, 'frame', f, xx - 0.047, h.y0 - 0.05, xx + 0.047, h.y1 + 0.05, -0.07);
   for (const yy of [h.y0, h.y1])
     rect(o, 'frame', f, h.x0 - 0.05, yy - 0.047, h.x1 + 0.05, yy + 0.047, -0.07);
-  if (!h.door) {
+  if (!h.door && !h.blind) {
     rect(o, 'frame', f, x - 0.021, h.y0, x + 0.021, h.y1, -0.14);
     const rows = d === 1 ? 1 : h.short ? 1 : 4;
     for (let j = 1; j <= rows; j++) {
@@ -215,11 +217,12 @@ function opening(o, f, h, d, green = false) {
   );
   rect(o, trim, f, h.x0 - 0.1, h.y0 - 0.15, h.x1 + 0.1, h.y0 - 0.08, 0.14);
 }
+const foundationBottom = -0.46;
 function facade(o, r, i, top, holes, d, green = false) {
   const f = face(r, i);
-  if (!d) rect(o, 'wall', f, 0, -0.12, f.len, top);
+  if (!d) rect(o, 'wall', f, 0, foundationBottom, f.len, top);
   else {
-    const ys = [-0.12, top, ...holes.flatMap((h) => [h.y0, h.y1])].sort((a, b) => a - b);
+    const ys = [foundationBottom, top, ...holes.flatMap((h) => [h.y0, h.y1])].sort((a, b) => a - b);
     for (let j = 1; j < ys.length; j++) {
       const y = (ys[j - 1] + ys[j]) / 2,
         hh = holes.filter((h) => y > h.y0 && y < h.y1).sort((a, b) => a.x0 - b.x0);
@@ -262,7 +265,7 @@ function cottage(o, part, idx, d) {
   const r = part.outline,
     top = part.eave,
     hip = part.roof === 'hipped';
-  cap(o, 'wall', r, -0.12, false);
+  cap(o, 'wall', r, foundationBottom, false);
   for (let i = 0; i < 4; i++) {
     const f = face(r, i),
       holes = [];
@@ -274,17 +277,56 @@ function cottage(o, part, idx, d) {
       for (let j = 0; j < count; j++) {
         const x = (f.len * (j + 0.5)) / count,
           w = idx === 2 ? 0.85 : 1.0;
-        for (const y of hip ? [0.65, 3.72] : [0.58])
+        const isLinkDoor = idx === 2 && i === 2;
+        const isKeeperEntrance = idx === 1 && i === 2 && j === 1;
+        const openingBase = hip
+          ? idx === 0
+            ? [0.65, 2.95]
+            : [isKeeperEntrance ? 0.27 : 0.65, 3.72]
+          : [isLinkDoor ? 0.32 : 1.15];
+        for (const y of openingBase)
           holes.push({
             x0: x - w / 2,
             x1: x + w / 2,
             y0: y,
-            y1: y + (hip ? 1.72 : 1.85),
-            door: idx === 2 && j === 1,
+            y1:
+              y +
+              (isKeeperEntrance && y < 1
+                ? 2.02
+                : hip
+                  ? idx === 0
+                    ? 1.38
+                    : 1.72
+                  : isLinkDoor
+                    ? 1.95
+                    : 1.12),
+            door: isLinkDoor || (isKeeperEntrance && y < 1),
+            short: idx === 2 && !isLinkDoor,
           });
       }
     }
     facade(o, r, i, top, holes, d, hip);
+    if (idx === 1 && i === 2) {
+      // The older daylight photograph shows a small red hipped hood with pale bracing.
+      const x = f.len / 2;
+      const outerLeft = f.P(x - 1.04, 2.55, 0.86),
+        outerRight = f.P(x + 1.04, 2.55, 0.86);
+      const innerLeft = f.P(x - 1.04, 2.6, 0.02),
+        innerRight = f.P(x + 1.04, 2.6, 0.02);
+      const peak = f.P(x, 3.12, 0.07);
+      const tileRed = rgb('673738');
+      for (const points of [
+        [outerLeft, outerRight, peak],
+        [innerLeft, outerLeft, peak],
+        [outerRight, innerRight, peak],
+      ]) {
+        T(o, 'roof', points, [0, 1, 0], tileRed);
+      }
+      Q(o, 'frame', [innerRight, outerRight, outerLeft, innerLeft], [0, -1, 0]);
+      for (const side of [-0.73, 0.73]) {
+        rod(o, 'frame', f.P(x + side, 2.18, 0.05), f.P(x + side, 2.57, 0.74), 0.07, d);
+      }
+    }
   }
   const cx = r.reduce((a, v) => a + v[0], 0) / 4,
     cz = r.reduce((a, v) => a + v[1], 0) / 4,
@@ -409,7 +451,7 @@ function lathe(o, s, pr, n, d = 1) {
 }
 function tower(o, d) {
   const r = ring(0, 3.1).map((v) => [v[0], v[2]]);
-  cap(o, 'wall', r, -0.12, false);
+  cap(o, 'wall', r, foundationBottom, false);
   for (let i = 0; i < 8; i++) {
     const f = face(r, i),
       holes = [],
@@ -434,6 +476,14 @@ function tower(o, d) {
           y1,
           short: y0 > 10,
         });
+    }
+    if (i === 5) {
+      // The seaward portrait shows two glazed sashes around a blind middle opening.
+      holes.push(
+        { x0: x - 0.52, x1: x + 0.52, y0: 1.25, y1: 2.95 },
+        { x0: x - 0.51, x1: x + 0.51, y0: 5.85, y1: 7.32, blind: true },
+        { x0: x - 0.55, x1: x + 0.55, y0: 10.55, y1: 11.42, short: true },
+      );
     }
     facade(o, r, i, 13.25, holes, d);
   }
@@ -629,7 +679,7 @@ export const cromerLighthouseModel = {
     {
       name: 'stepped-gallery-open-white-balustrade-round-glazed-lantern',
       position: [17, 17, 13],
-      lookAt: [5, 15.4, -0.86],
+      lookAt: [tc[0], 15.4, tc[1]],
     },
     {
       name: 'two-hipped-cottage-wings-green-trim-and-low-gable-link',
@@ -647,7 +697,7 @@ export const cromerLighthouseModel = {
   geographicStatus: 'proposal',
   groundContactBasis:
     p.geometryBasis +
-    ' Independent256m129²field frozen at fixedNEapproach beforegeometry; actualcliffthreshold/foundations and livehostterraincontact unverified.',
+    ' The original portable field is retained. The world preview uses the local Environment Agency terrain overlay. Exact masonry thresholds are estimated.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-cromer-lighthouse.mjs',
     level: 'skyline',
@@ -662,10 +712,10 @@ export const cromerLighthouseModel = {
   },
   limitations: [
     p.geometryBasis,
-    'Whole1833octagonaltower and allconnectedkeeperaccommodation retained as two two-storeyhippedwings andlowgabledlink. Original9pointnativeaggregateoutline preserved incontrols; finepartsubdivision/towercentre[5,-.86]/3.1mradius/eaves5.8m/ridges7.65–7.8m/link3–4.6m estimatedfromsingleclearwholephoto. Official18mstructuraltower separatefrom84mMHWlight elevation; mainshaft13.25m/gallery13.95m/lantern17m/roof18m/finial18.8m/mast21.1m are photo-boundedintermediates andhardware, notsurveyedlevels.',
-    'Qualla-first30families/0reservedconflicts;publishedmodernexteriors attribution-requiring andunused. OneStavros1own2007original:explicitnativePD-user-en grant boundtoexactsame-name/date/size/original-uploaddescription andnativeSHA1/originalpixels. NativePermissionabsent, acceptedonlybystrictsamelineoriginalphotographer-uploadproof; no source metadata/category/articlebody edits. Allarchitecturalreferencepixelsinspected; operator2025textconfirmssurvivingoctagonaltower/20thcenturylantern/threecottages. No restrictedphotos,photo-textures/generatedbitmap/downloadedmesh.',
-    'Whiteeightflatshaftfaces/steppedcornices/physicallyopenwhiteoctagonalbalustrade/rounddarkglazedlantern/slimframes/grayroundedcap/weatherhardware. Twoobservedoffsetwindowstacks physicallyrecessedatdetailedLODs; whitecottagepaintedsashes/greensills/grayhippedslateroofs/chimneys/lowblankgablelink. Hiddenrearwindowcensus/roofvalleys/cottagepartitions/currentradiomastdetails,2007greenpaint/trimandpatina approximate. Skylinewindowdepth/slatecourses/finesashbarsandbalusters simplify; entireconnectedbody/crown preserved.',
-    'Detachedgarage/chaletpark/golfclub/widerboundarywalls withoutwholetrace/yardpaving/grass/cliff/sea/trees/interiors excluded. No hugepropertyslab or inventedvisiblefoundation. Standaloneportable/shared/contextflatfixtures separatefrom truegeographicgrade; ordinarypreview/replaceFootprint=false.',
-    'Independent256m129x129field/all16641values/twooriginalrawtiles/PNG frozenbeforegeometry unchanged; providerNEapproachdatum74.8043m,absolute47.3–75.4315m,relative-27.5043–.6272m. Terrainfieldisnotfinefoundation/cliffthreshold survey; actualhostcontactunverified. No terrainfit/flatten/reacquisition.',
+    'The 18 m structure and its 84 m charted light elevation are distinct. The 1 m survey locates the tower and attached roof footprints. Intermediate cornice, lantern and hardware heights are photographic estimates.',
+    'The public-domain Stavros1 photograph remains the original reference. Kolforn, Chris Holifield and John Fielding supply independently licensed views of the openings and connected roof plan. The scene has no photograph-based textures.',
+    'The eight-sided painted shaft, white open gallery, dark glazed lantern, pale cap, dark slate and green trim follow the visible parts. Window counts on hidden façades, concealed junctions and hardware remain approximate.',
+    'The nearby garage, boundary wall, paths, coastal terrain and neighborhood remain outside the authored structure. The map preview uses the nine-point duplicate mask while the lighthouse is resident.',
+    'The original portable terrain remains a documentary reference. The local 1 m bare-earth overlay supports the geographic model, and the external threshold detailing is a generic estimate.',
   ],
 };

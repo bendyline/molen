@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-    "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab"
+    "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3"
   },
-  "sourceHash": "sha256:4c4a929d45e9004479bdc8677acbec91ebe109ccca449e3cb748fed11e3078ff",
-  "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:e113ccf4a2baa5da47520ba69f323958dc2aa006159824f154c2646878ee5512",
+  "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
-      "bytes": 56440,
-      "gzipBytes": 14136,
-      "triangles": 674,
-      "cpuBytes": 50196,
-      "gpuBytes": 50196,
+      "hash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
+      "bytes": 60556,
+      "gzipBytes": 15169,
+      "triangles": 724,
+      "cpuBytes": 54312,
+      "gpuBytes": 54312,
       "errorMeters": 0.24,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
-      "bytes": 93412,
-      "gzipBytes": 22201,
-      "triangles": 1134,
-      "cpuBytes": 86076,
-      "gpuBytes": 86076,
+      "hash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
+      "bytes": 101272,
+      "gzipBytes": 24064,
+      "triangles": 1232,
+      "cpuBytes": 93936,
+      "gpuBytes": 93936,
       "errorMeters": 0.14,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:eb725b556f6b0dc14c842eea83f6b57f534508d00f430b94c8b53cee4efbb1e1",
-      "bytes": 176300,
-      "gzipBytes": 39309,
-      "triangles": 2224,
-      "cpuBytes": 168936,
-      "gpuBytes": 168936,
+      "hash": "sha256:e81cc6fef2ff39855c94165d7dc22270b15b7c4a6ceb2b175029231a0ed4e51c",
+      "bytes": 180572,
+      "gzipBytes": 41104,
+      "triangles": 2276,
+      "cpuBytes": 173208,
+      "gpuBytes": 173208,
       "errorMeters": 0.063,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
-      "bytes": 196892,
-      "gzipBytes": 45321,
-      "triangles": 2488,
-      "cpuBytes": 189528,
-      "gpuBytes": 189528,
+      "hash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
+      "bytes": 200696,
+      "gzipBytes": 46895,
+      "triangles": 2534,
+      "cpuBytes": 193332,
+      "gpuBytes": 193332,
       "errorMeters": 0.024,
       "drawCalls": 6
     }
@@ -97,29 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f71a4d7ace073d210394f2fd3f2771af3add4f451b0adf6fe65663f6954fe6f9",
+      "hash": "sha256:3c2772b1bd78532c14495a86fae2b82ccf8ee7b07731155cb5b84306d7584b21",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          45.5081,
+          45.5051,
           31.22,
           81.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -135,35 +142,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c76e1466535ab697dce32fe2f6ba90be39920f2ca3ea855ec276794fdfd1e5f9",
+      "hash": "sha256:9db1653e07971549761bf86c9883ca3e302a9f9784e071652a55bfda2b018bfc",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          45.5081,
+          45.5051,
           31.22,
           81.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -179,35 +194,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:da2190f4880d230aa63e4b1f4b2b84d3bba6ff749cad59aadf43b011d7e221d1",
+      "hash": "sha256:43b5def3cf0e81202f5dd44e5baa01d848c7b4f207f938b1fbd1b76e017c9656",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          45.5081,
+          45.5051,
           31.22,
           81.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -223,35 +246,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:61f84bc2c4e13fa680a7cce8239b2a5b7ff4597bd006ab938b9d66eee6708581",
+      "hash": "sha256:714e79ee3061237051c0eff2fc94049679e76f60fed9833c670ffb40871b2b9e",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          45.5081,
+          45.5051,
           31.22,
           81.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -267,35 +298,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b7a16783487ee4f2ea22cb2dad1c14a6a0e1cc528ea44c5353b50b715b7d6a42",
+      "hash": "sha256:62efd90c722e0d36df418334509bdeeda164ce896e928e4eba249c7f3f17a124",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -311,35 +350,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2f85553eea566ebcdaf56b61bb21dc766800362e2a372f97101e1ef60597fbab",
+      "hash": "sha256:b2f715708043b3ae4e6e379b7955291080026c3a7c3c184f029cc34298850332",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -355,35 +402,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:66d747954149942d9dc3120c9331623d4e9d7520b6edb939a5b94726ce5369f0",
+      "hash": "sha256:accffd778f128ffdcfa7b1416b60d405213ae9aac8fa7e3fd4cb0c3342d67d8d",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -399,35 +454,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:097439bf731977db2a0b1e362288f899c1db4ec3e5e28b66125aebcc81c282ae",
+      "hash": "sha256:6cfdab81a4db65da7d635603018df29a9ee69d98f134fdae6e0d8240b011156a",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -443,35 +506,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:09c6235c8b03b5cac862927c6a0d80fe1aa774f63f31e31ad4e9091504cb39e3",
+      "hash": "sha256:9739eefe96a5bc8f4e3cf91e2d3b142330720ace9de6dcf539388038e215e42f",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          191.5081,
+          191.5051,
           105.22,
           334.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -487,35 +558,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f9d188d897b5937cdbe45d7bbe05c470836541d716d0fea4112056e4e7f0d6f7",
+      "hash": "sha256:db89424639240d51e2c5f8b538da6c53e361eb275933cb537a21b03c5e8e5b6b",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          191.5081,
+          191.5051,
           105.22,
           334.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -531,35 +610,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c26627b2ec0701317fd7d7baa063887bd32585753023cb4957fed19dad7bb18d",
+      "hash": "sha256:7730b34844db2aeb656571650195653412f7737d701a5e070690c0d027b654c5",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          191.5081,
+          191.5051,
           105.22,
           334.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -575,35 +662,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b0d08973f4640417f8ba810391745147d044cc344b226329c86fb52b9b0d527e",
+      "hash": "sha256:0a20bb04e633beb42ddbc816bbf658a4468349ae231e923e0b405283b5a23c49",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          191.5081,
+          191.5051,
           105.22,
           334.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -619,35 +714,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:747a965ed55a505173cd2291ddf925aa13df3296788c642906cea8a0dfd66990",
+      "hash": "sha256:a3aaf7b2d9c246e0ecc02754b2603bc1119fc56acb64cccf01093a4d1a173b51",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33444,
+        "triangles": 33494,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          191.5081,
+          191.5051,
           105.22,
           334.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-stair-veranda-and-ventilators.png",
-      "hash": "sha256:d9f7120f6b1d8c83fac7fd36d6a7c6f82c179a9146086f71d22df484b0b691be",
+      "hash": "sha256:ac7e5ba8fe9815943f07482d61fc7272800a6022603c0084434bfcdf9404ca0f",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-joins-and-rear-range.png",
-      "hash": "sha256:71be85c6c3eeeb30faf7aeea101bfa9357d74ed5a662a23c822bb7dd3244870c",
+      "hash": "sha256:4501d510120afd8a80c2742e107cf8bf827ef5746bd7e81e90194d2174814a3f",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-blair-pavilion-skyline.png",
-      "hash": "sha256:af1509b6b27b765b9f95ebaf5288ecffab6bfcded0bf2591f7c20e889d881092",
+      "hash": "sha256:28f455e3424e792d7a823759bf6ce2a60ef5bf5c3b4557759691ff83d084ac03",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-blair-pavilion-district.png",
-      "hash": "sha256:053a708a3f18b34ecb33ab63207420b4c0135e7461c851fcdba1011eb8289160",
+      "hash": "sha256:811888d7c1e958f9432682994b4af49782a13b51dd303560374236520a2ea147",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-blair-pavilion-street.png",
-      "hash": "sha256:cf1ad18f3e55187c90f06feb020de30b8d2b28404b891e148fc5c7634c272eaa",
+      "hash": "sha256:978c1a02848c3c564bd11ed080013ac95fb5d2150bd5d1c2c3b5f74424088d9d",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:eb725b556f6b0dc14c842eea83f6b57f534508d00f430b94c8b53cee4efbb1e1",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:e81cc6fef2ff39855c94165d7dc22270b15b7c4a6ceb2b175029231a0ed4e51c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41234,
+        "triangles": 41286,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-blair-pavilion-closeup.png",
-      "hash": "sha256:882abdc5a2d2dc79a127390a6b7d89f4a62323f2a423e8188455b6fcf27b11df",
+      "hash": "sha256:d4d3d4f796e716c7419e41a8a70044f7dff10ca882976dc1e74e4e51e8293e88",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
@@ -927,35 +1078,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8bcb64720def223dd20aa916917744eb5e96747aecfb13d34c01cef5eb2ff4bb",
+      "hash": "sha256:b366c060035edf7411c1b161b0d99e3e8c663180c5edf84d481c83353f4d386e",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:b1e2460537bdfe3b5139aceae8e86a05361b0f5814c5de0b3ab9f7dcb0ccc992",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:ce2ee7fcd33ba236c7444b8452c6649f0b3305615d3dddff2c7073929a244283",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39684,
+        "triangles": 39734,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -971,35 +1130,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2f85553eea566ebcdaf56b61bb21dc766800362e2a372f97101e1ef60597fbab",
+      "hash": "sha256:b2f715708043b3ae4e6e379b7955291080026c3a7c3c184f029cc34298850332",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:1d2f8411ce996c8aa49896e8e7272e42872410900501909e7b244830d7aeff5a",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:820c5f5d2781e872e1a4eb44cf3cc28dcb0771f276db2be546aef25b07c2d789",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40144,
+        "triangles": 40242,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -1015,35 +1182,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:da3f99d3a06e67c5061ca2faaea0df80189d692a672dc6b8c87d77f1d45669f4",
+      "hash": "sha256:29e0963e045fe1140a9fa692d58fece27c22100870183b5c3eb169b891ea7385",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:eb725b556f6b0dc14c842eea83f6b57f534508d00f430b94c8b53cee4efbb1e1",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:e81cc6fef2ff39855c94165d7dc22270b15b7c4a6ceb2b175029231a0ed4e51c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41234,
+        "triangles": 41286,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -1059,35 +1234,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3f71df4c7e420cdef3cf08b311ffcee24c93627239fc04692ecacfe984e748bf",
+      "hash": "sha256:c18cbec03b762fe47bd100ffc957ac1404dacc16554289aae27d0d92a366d235",
       "state": {
         "assetId": "molen.worldgen.structure.blair_pavilion_ipswich",
-        "runtimeHash": "sha256:5cac7a94c71022befa1f71d2d011a80e702bc5711bf371577c0c3ef331fc88ab",
-        "lodHash": "sha256:f6db246d7ddfa9e4c4ece53ed760fd9b883cfc51bf451ceab8b320ba1f30343c",
+        "runtimeHash": "sha256:43d59a26d6eeb5f2e9525d2494586b2f5ef386c778e922c23c180c33728723d3",
+        "lodHash": "sha256:7bfd6e1063c611d270d699309fd8fea41983fc41ca41d037c951e4c8d091f817",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41498,
+        "triangles": 41544,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r7/r7h/blair_pavilion_ipswich/terrain-review.height.png"
         },
         "position": [
-          94.5081,
+          94.5051,
           67.22,
           166.7838
         ],
         "lookAt": [
-          -2.4919,
+          -2.4949,
           16.22,
           -1.2162
         ],
@@ -1103,8 +1286,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.4949,
+          5.22,
+          -1.2162
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

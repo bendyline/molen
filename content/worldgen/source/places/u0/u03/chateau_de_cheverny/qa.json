@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:726dd0a85debad5cf8bc50b345dadf9df7bb7f0f37c6488dde6896b14351595b",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:05b5c0c573b4c010f7eb31fe01c396fe4b232749a8256fa19331650831a668fc",
+    "placementHash": "sha256:21066aab5187bb22c3f88b20ed9653b25a370740d117d0d7ad97b5b99bf144ac",
     "mapGeometryHash": "sha256:4ec1d114a5ee0095f39292cc81da79e9f757356507367c8b66f08cf9f086531d",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,100 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The 24 cadastral footprint points and the heritage identity establish the main château and its orientation. Original terrain was independently inspected. It exposes more of the western plinth and covers the lowest edge of the eastern plinth."
+    "notes": "The existing south datum and cadastral footprint are retained. In the modern native package, the rear passage uses a level four-arch limestone bridge and a separate eight-step stair in the mapped corridor, with a rail from the landing to the northern door. The stairs meet the existing walk. The old bridge surface and stair feature are suppressed only inside the north corridor, and the south stair and approach are unchanged. The host terrain is unchanged. Step rise, arch sections, and the garden paving and planting are approximate.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-10",
+      "placementHash": "sha256:05b5c0c573b4c010f7eb31fe01c396fe4b232749a8256fa19331650831a668fc",
+      "groundContactVerified": false,
+      "notes": "The 24 cadastral footprint points and the heritage identity establish the main château and its orientation. Original terrain was independently inspected. It exposes more of the western plinth and covers the lowest edge of the eastern plinth."
+    },
+    "openMap": [
+      {
+        "id": "way/107251244",
+        "version": 12,
+        "page": "https://www.openstreetmap.org/way/107251244/history/12"
+      },
+      {
+        "id": "way/230150713",
+        "version": 3,
+        "page": "https://www.openstreetmap.org/way/230150713/history/3"
+      },
+      {
+        "id": "way/241584290",
+        "version": 4,
+        "page": "https://www.openstreetmap.org/way/241584290/history/4"
+      },
+      {
+        "id": "way/1285721550",
+        "version": 1,
+        "page": "https://www.openstreetmap.org/way/1285721550/history/1"
+      }
+    ],
+    "rearCrossingControls": {
+      "landingElevation": 97.91438293457031,
+      "lastTreadElevation": 96.65087890625,
+      "approachElevation": 96.47204557147636,
+      "deckLengthMeters": 13.63,
+      "stairLengthMeters": 4.43,
+      "retainedModelOrigin": 96.49437994115884,
+      "terrainChanged": false
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/france/cheverny/rear-fit/trial/capture.json",
+      "reportHash": "sha256:48ce30bc38de3da5b83597e399ebe5d8d81a30fe188fdeffe5edd20757e5f125",
+      "sourceHash": "sha256:523f7e72d614e78685413b8273058e8a3a1ef8359cf43382067e5e9c078d51c6",
+      "runtimeHash": "sha256:10abf7a86e96b6c252a0e0fba547934fc38894ece067efd9275ad416e59f8bd5",
+      "scopedDryRunModelStamp": "3467cba626574657",
+      "historicModelStamp": "97b07be8d8e23ab2",
+      "display": "World Explorer hardware WebGL, exact Terrarium and Protomaps archive",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "approach",
+          "path": ".artifacts/review-resume/france/cheverny/rear-fit/trial/approach.png",
+          "hash": "sha256:1ab4f356c28fedde3d86aea67d5ee2c31ac138d525fa75ff2b9f25377b507e8e",
+          "beforeHash": "sha256:1ab4f356c28fedde3d86aea67d5ee2c31ac138d525fa75ff2b9f25377b507e8e",
+          "notes": "The south stair, facade, model origin and approach are retained pixel for pixel. The north-only mask leaves the south line with the same archived feature ID intact.",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ffrance%2Fcheverny%2Fnative-terrain%2Fpackage.json&lon=1.458467170043808&lat=47.49994843944204&alt=99.1964&yaw=-2.4060377892179594&pitch=0.16858735885359588",
+          "triangles": 5413,
+          "elevation": 96.49437994115884
+        },
+        {
+          "name": "rear-foundation",
+          "path": ".artifacts/review-resume/france/cheverny/rear-fit/trial/rear-foundation.png",
+          "hash": "sha256:fe8819defedf67c844231b219ab7e98dcb5af1b91d4e54f63e953da078c9a5a9",
+          "beforeHash": "sha256:f9ac77031326f50f86b48880ef067e364b912eb2a8ea21d8c2645fa5002476bb",
+          "notes": "Four openings below the level masonry deck are visible from the side. The railing leads to the north door, and the separate stair descends at the garden end. The pier bases meet the rendered slope. The archive ramp is gone.",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ffrance%2Fcheverny%2Fnative-terrain%2Fpackage.json&lon=1.4576147856547514&lat=47.50044937935243&alt=100.4964&yaw=0.6937948276091873&pitch=0.13431841770406933",
+          "triangles": 5413,
+          "elevation": 96.49437994115884
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/france/cheverny/rear-fit/trial/site-overview.png",
+          "hash": "sha256:118b589420fe301b2ee8ea4a8b0ed883b3287b15f74cbb379f4b7ea075b6131c",
+          "beforeHash": "sha256:118b589420fe301b2ee8ea4a8b0ed883b3287b15f74cbb379f4b7ea075b6131c",
+          "notes": "The oblique south overview is pixel-identical. One château remains in its native footprint and the surrounding mapped buildings and park paths remain present.",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ffrance%2Fcheverny%2Fnative-terrain%2Fpackage.json&lon=1.4586009040824615&lat=47.49992419259681&alt=142.82839945449828&yaw=-2.493211390815995&pitch=-0.6075025302753275",
+          "triangles": 4685,
+          "elevation": 96.49437994115884
+        },
+        {
+          "name": "north-bridge-and-stair-from-garden",
+          "path": ".artifacts/review-resume/france/cheverny/rear-fit/trial/north-bridge-and-stair-from-garden.png",
+          "hash": "sha256:06ac8bcaab0884d8d031c5fa8b23bb0750fd7de2e1372ffa1149058e1ce2e553",
+          "beforeHash": "sha256:8f6436bf13e20e6bd7999022d1e62c9d54edf0b8991d038166e7230179cb065a",
+          "notes": "Eight distinct broad stairs meet the existing pedestrian approach. The deck leads level to the north door. The terrain textures and gravel edge are approximate.",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ffrance%2Fcheverny%2Fnative-terrain%2Fpackage.json&lon=1.4581061758318727&lat=47.50060227064875&alt=100.9&yaw=1.4015937325586882&pitch=-0.01666512371394138",
+          "triangles": 5413,
+          "elevation": 96.49437994115884
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

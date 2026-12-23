@@ -20,4 +20,4 @@ Concrete construction includes the roof and reeper system; no timber structural 
 
 Original independent128m/16641height terrain acquired before floor/main sections. Provider/coarse-DEM ground contact approximate. Original field/frame/floors/main parameters are preserved during geometry/render review, with no masks/flattening/cutouts/re-acquisition or visual refit. Dated2018preview, no automatic current-world replacement.
 
-Build: `node content/worldgen/source/places/tc/tc0/independence_memorial_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 25232 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tc/tc0/independence_memorial_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 25376 triangles; 4 materials; no embedded photographs.
