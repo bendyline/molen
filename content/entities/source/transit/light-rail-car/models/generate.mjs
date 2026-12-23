@@ -13,10 +13,10 @@ import { fileURLToPath } from 'node:url';
 import * as T from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { joinedPath } from '../../../../../../packages/worldgen/scripts/joined-path.mjs';
 import { textShapes } from '../../../../../../packages/entities/scripts/lettering-outlines.mjs';
 import { detailKit } from '../../../../../../packages/entities/scripts/vehicle-detail.mjs';
 import { panelTools } from '../../../../../../packages/entities/scripts/vehicle-interiors.mjs';
+import { joinedPath } from '../../../../../../packages/worldgen/scripts/joined-path.mjs';
 
 // GLTFExporter uses FileReader only to pack its binary buffer in Node.
 globalThis.FileReader = class {
