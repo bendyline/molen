@@ -7,6 +7,14 @@ import { packedColorAttribute } from './color-attribute';
 import { bindMaterialGroups } from './material-groups';
 import type { NightWindowLighting } from './night-windows';
 
+/** Surfaces drawn by materials that a whole building cell shares, its vertices numbered. */
+export interface NumberedSurfaces {
+  /** The number (0–255) a surface's vertices carry, or undefined for one drawn on its own. */
+  numberOf(slot: MaterialSlot, materialRef: string): number | undefined;
+  /** The shared material that draws every numbered surface of a slot. */
+  materialFor(slot: MaterialSlot): THREE.Material;
+}
+
 export interface WorldgenMaterialSet {
   /** Optional shared nighttime overlay controller; the caller owns its lifetime. */
   nightWindows?: NightWindowLighting;
@@ -25,6 +33,11 @@ export interface WorldgenMaterialSet {
    * draws with `generatedMaterialFor`, which shows those surfaces at their mean twice over.
    */
   meanColoredMaterialFor?(slot: MaterialSlot, materialRef: string): THREE.Material;
+  /**
+   * Materials shared across surfaces (`createLayeredMaterialSet`): prepared building cells number
+   * their vertices and draw with these, in place of `meanColoredMaterialFor`.
+   */
+  numbered?: NumberedSurfaces;
   dispose?(): void;
 }
 

@@ -43,7 +43,7 @@ describe('the shared Earth look', () => {
     expect(env.background).toBe(EARTH_SKY_PALETTE.dayZenith);
   });
 
-  it('keeps open shade at a quarter of sunlit ground, under the light its palettes were matched in', () => {
+  it('keeps open shade at a third of sunlit ground, under the light its palettes were matched in', () => {
     const color = new Color(EARTH_SKY_PALETTE.dayHorizon);
     const fill =
       EARTH_LIGHTING.dayAmbient * (color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722);
@@ -52,16 +52,16 @@ describe('the shared Earth look', () => {
     // Level ground in sun: what the orthophoto comparisons were made under. Change the balance,
     // not the total, or every ground and roof palette moves.
     expect(fill + sun).toBeCloseTo(2.97, 1);
-    expect(fill / (fill + sun)).toBeGreaterThan(0.23);
-    expect(fill / (fill + sun)).toBeLessThan(0.32);
+    expect(fill / (fill + sun)).toBeGreaterThan(0.28);
+    expect(fill / (fill + sun)).toBeLessThan(0.38);
     // A cast shadow also hides the bright sky around the sun: it keeps 1 - circumsolar of the
-    // fill, about an eighth of sunlit ground at this elevation. Clear skies send half to two thirds
-    // of their light from around the sun; aerial photographs show building shadows near black.
+    // fill, about a quarter of sunlit ground at this elevation: dark, with its detail readable, as
+    // most aerial photographs show it (one survey's near-black shadows are not the rule).
     const shadow = ((1 - EARTH_LIGHTING.circumsolar) * fill) / (fill + sun);
-    expect(EARTH_LIGHTING.circumsolar).toBeGreaterThanOrEqual(0.4);
-    expect(EARTH_LIGHTING.circumsolar).toBeLessThanOrEqual(0.7);
-    expect(shadow).toBeGreaterThan(0.07);
-    expect(shadow).toBeLessThan(0.15);
+    expect(EARTH_LIGHTING.circumsolar).toBeGreaterThanOrEqual(0.1);
+    expect(EARTH_LIGHTING.circumsolar).toBeLessThanOrEqual(0.4);
+    expect(shadow).toBeGreaterThan(0.2);
+    expect(shadow).toBeLessThan(0.3);
   });
 
   it('keeps a moonless night readable, dark blue and under the street lamps', () => {
@@ -181,5 +181,44 @@ describe('the shared Earth look', () => {
     });
     expect(airborne.far).toEqual({ center: [0, 100, 0], radius: 6_000 });
     expect(earthShadowFocus('fly', [0, 300, 0], [1, 0, 0], 0).far.radius).toBe(4_800);
+  });
+
+  it('nests a finer shadow map in front of a camera close to the ground', () => {
+    const focus = (
+      mode: 'walk' | 'drive' | 'fly',
+      height: number,
+      subjectDistance = 0,
+    ): ReturnType<typeof earthShadowFocus> =>
+      earthShadowFocus(mode, [0, 100 + height, 0], [1, 0, 0], 100, subjectDistance, true);
+    // Without a renderer that draws one, nothing changes.
+    expect(earthShadowFocus('walk', [0, 2, 0], [1, 0, 0], 0).near).toBeUndefined();
+    const walk = focus('walk', 2);
+    expect(walk.radius).toBe(160);
+    expect(walk.near?.radius).toBe(20);
+    // Mostly ahead, with some behind for what stands beside the camera.
+    expect(walk.near?.center[0]).toBeCloseTo(12);
+    expect(walk.near?.center[1]).toBe(100);
+    expect(focus('drive', 3).near?.radius).toBe(32);
+    // A free camera by the ground: the near map is what its one map used to be, and the focused
+    // one no longer ends 40 m out.
+    const low = focus('fly', 2);
+    expect(low.near?.radius).toBe(26);
+    expect(low.radius).toBe(160);
+    // The aircraft it follows is inside the near map.
+    const chase = focus('fly', 6, 40);
+    expect(chase.near?.radius).toBe(40);
+    expect(Math.abs(40 - (chase.near?.center[0] ?? 0)) + 10).toBeLessThan(40);
+    // From higher up, or behind a large aircraft, one map as before.
+    for (const [height, distance] of [
+      [40, 0],
+      [600, 0],
+      [6, 110],
+    ] as const) {
+      const single = focus('fly', height, distance);
+      expect(single.near).toBeUndefined();
+      expect(single.radius).toBe(
+        earthShadowFocus('fly', [0, 100 + height, 0], [1, 0, 0], 100, distance).radius,
+      );
+    }
   });
 });

@@ -186,12 +186,12 @@
                   "rightUp": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      -0.47123889803846897
+                      "rollRight",
+                      0.47123889803846897
                     ]
                   },
-                  "rollDown": {
-                    "op": "min",
+                  "rollRight": {
+                    "op": "max",
                     "args": [
                       "rollInput",
                       0
@@ -200,12 +200,12 @@
                   "rightDown": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      -0.3141592653589793
+                      "rollLeft",
+                      0.3141592653589793
                     ]
                   },
-                  "rollUp": {
-                    "op": "max",
+                  "rollLeft": {
+                    "op": "min",
                     "args": [
                       "rollInput",
                       0
@@ -256,15 +256,15 @@
                   "leftUp": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      0.47123889803846897
+                      "rollLeft",
+                      -0.47123889803846897
                     ]
                   },
                   "leftDown": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      0.3141592653589793
+                      "rollRight",
+                      -0.3141592653589793
                     ]
                   }
                 },
@@ -347,6 +347,12 @@
                     "component": "aircraftState",
                     "path": [
                       "yawRate"
+                    ]
+                  },
+                  "sideslip": {
+                    "component": "aircraftState",
+                    "path": [
+                      "sideslip"
                     ]
                   },
                   "flapPosition": {
@@ -452,21 +458,21 @@
                       2350
                     ]
                   },
-                  "turnDegrees": {
+                  "rightYawRate": {
                     "op": "multiply",
                     "args": [
                       "yawRate",
-                      -57.29577951308232
+                      -1
                     ]
                   },
-                  "rollUp": {
+                  "rollRight": {
                     "op": "max",
                     "args": [
                       "rollInput",
                       0
                     ]
                   },
-                  "rollDown": {
+                  "rollLeft": {
                     "op": "min",
                     "args": [
                       "rollInput",
@@ -476,29 +482,29 @@
                   "leftUp": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      0.47123889803846897
+                      "rollLeft",
+                      -0.47123889803846897
                     ]
                   },
                   "leftDown": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      0.3141592653589793
+                      "rollRight",
+                      -0.3141592653589793
                     ]
                   },
                   "rightUp": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      -0.47123889803846897
+                      "rollRight",
+                      0.47123889803846897
                     ]
                   },
                   "rightDown": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      -0.3141592653589793
+                      "rollLeft",
+                      0.3141592653589793
                     ]
                   },
                   "aileronL": {
@@ -564,104 +570,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "DC3.speed-right.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "mph",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.speed-right.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.speed-right.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-0.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-0.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-0.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-1.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-1.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-1.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-2.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-2.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-2.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-0.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-0.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-right-0.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-1.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-1.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-right-1.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-2.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "DC3.altimeter-right-2.available": {
-                    "op": "greater",
-                    "args": [
-                      "DC3.altimeter-right-2.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
                   "DC3.attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -687,6 +595,90 @@
                     "op": "greater",
                     "args": [
                       "DC3.attitude-pitch.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.altimeter-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.altimeter-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.altimeter-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.altimeter-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.turn-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.turn-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.turn-turn.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.vsi.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "verticalFpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.vsi.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.vsi.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.speed-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "mph",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.speed-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.speed-right.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -718,45 +710,59 @@
                       -100000000000000000000
                     ]
                   },
-                  "DC3.heading.availableValue": {
+                  "DC3.altimeter-right-2.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "feet",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.heading.available": {
+                  "DC3.altimeter-right-2.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.heading.availableValue",
+                      "DC3.altimeter-right-2.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.heading-right.availableValue": {
+                  "DC3.altimeter-right-1.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "feet",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.heading-right.available": {
+                  "DC3.altimeter-right-1.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.heading-right.availableValue",
+                      "DC3.altimeter-right-1.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.vsi.availableValue": {
+                  "DC3.altimeter-right-0.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "verticalFpm",
+                      "feet",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.vsi.available": {
+                  "DC3.altimeter-right-0.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.vsi.availableValue",
+                      "DC3.altimeter-right-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.turn-right-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.turn-right-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.turn-right-turn.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -774,31 +780,45 @@
                       -100000000000000000000
                     ]
                   },
-                  "DC3.turn.availableValue": {
+                  "DC3.flaps.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "turnDegrees",
+                      "flapPosition",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.turn.available": {
+                  "DC3.flaps.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.turn.availableValue",
+                      "DC3.flaps.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.turn-right.availableValue": {
+                  "DC3.manifold-left.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "turnDegrees",
+                      "engine1",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.turn-right.available": {
+                  "DC3.manifold-left.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.turn-right.availableValue",
+                      "DC3.manifold-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.manifold-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.manifold-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.manifold-right.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -830,31 +850,143 @@
                       -100000000000000000000
                     ]
                   },
-                  "DC3.flaps.availableValue": {
+                  "DC3.fuel-pressure-left.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "flapPosition",
+                      "engine1",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.flaps.available": {
+                  "DC3.fuel-pressure-left.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.flaps.availableValue",
+                      "DC3.fuel-pressure-left.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.compass.availableValue": {
+                  "DC3.fuel-pressure-right.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "engine2",
                       -100000000000000000000
                     ]
                   },
-                  "DC3.compass.available": {
+                  "DC3.fuel-pressure-right.available": {
                     "op": "greater",
                     "args": [
-                      "DC3.compass.availableValue",
+                      "DC3.fuel-pressure-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-pressure-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-pressure-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.oil-pressure-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-pressure-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-pressure-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.oil-pressure-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-temperature-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-temperature-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.oil-temperature-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-temperature-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.oil-temperature-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.oil-temperature-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.cylinder-temperature-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.cylinder-temperature-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.cylinder-temperature-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.cylinder-temperature-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.cylinder-temperature-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.cylinder-temperature-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.carburetor-air-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.carburetor-air-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.carburetor-air-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.carburetor-air-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "DC3.carburetor-air-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "DC3.carburetor-air-right.availableValue",
                       -100000000000000000000
                     ]
                   }
@@ -910,6 +1042,151 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "DC3-heading-drum",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-attitude-bank",
+                    "source": "roll",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "DC3-attitude-pitch",
+                    "source": "pitch",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "DC3-attitude-bank",
+                    "source": "DC3.attitude-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-attitude-pitch",
+                    "source": "DC3.attitude-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-altimeter-2",
+                    "source": "DC3.altimeter-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-altimeter-1",
+                    "source": "DC3.altimeter-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-altimeter-0",
+                    "source": "DC3.altimeter-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-altimeter-0",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-altimeter-1",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-altimeter-2",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-turn-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "DC3-turn-turn",
+                    "source": "DC3.turn-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.0832,
+                    "min": -0.0156,
+                    "max": 0.0156,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "DC3-vsi",
+                    "source": "verticalFpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -2000,
+                        -4.2
+                      ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        2000,
+                        1.06
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-vsi",
+                    "source": "DC3.vsi.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "DC3-speed-right",
                     "source": "mph",
                     "property": "rotation",
@@ -959,133 +1236,13 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "DC3-altimeter-0",
-                    "source": "DC3.altimeter-0.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-1",
-                    "source": "DC3.altimeter-1.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-2",
-                    "source": "DC3.altimeter-2.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-0",
-                    "source": "feet",
+                    "node": "DC3-heading-right-drum",
+                    "source": "trueHeading",
                     "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.006283185307179587,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-altimeter-1",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-altimeter-2",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.00006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-altimeter-right-0",
-                    "source": "DC3.altimeter-right-0.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-right-1",
-                    "source": "DC3.altimeter-right-1.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-right-2",
-                    "source": "DC3.altimeter-right-2.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-altimeter-right-0",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.006283185307179587,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-altimeter-right-1",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-altimeter-right-2",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.00006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-attitude-bank",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
+                    "axis": "y",
                     "scale": -1,
                     "period": 6.283185307179586,
-                    "responseSeconds": 0.08
-                  },
-                  {
-                    "node": "DC3-attitude-pitch",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.1365,
-                    "min": -0.039,
-                    "max": 0.039,
-                    "responseSeconds": 0.08
-                  },
-                  {
-                    "node": "DC3-attitude-bank",
-                    "source": "DC3.attitude-bank.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-attitude-pitch",
-                    "source": "DC3.attitude-pitch.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
+                    "responseSeconds": 0.15
                   },
                   {
                     "node": "DC3-attitude-right-bank",
@@ -1099,11 +1256,10 @@
                   {
                     "node": "DC3-attitude-right-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.126,
-                    "min": -0.036,
-                    "max": 0.036,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -1121,65 +1277,79 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "DC3-heading-drum",
-                    "source": "trueHeading",
-                    "property": "rotation",
-                    "axis": "y",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-heading-drum",
-                    "source": "DC3.heading.available",
+                    "node": "DC3-altimeter-right-2",
+                    "source": "DC3.altimeter-right-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "DC3-heading-right-drum",
-                    "source": "trueHeading",
-                    "property": "rotation",
-                    "axis": "y",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-heading-right-drum",
-                    "source": "DC3.heading-right.available",
+                    "node": "DC3-altimeter-right-1",
+                    "source": "DC3.altimeter-right-1.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "DC3-vsi",
-                    "source": "verticalFpm",
+                    "node": "DC3-altimeter-right-0",
+                    "source": "DC3.altimeter-right-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-altimeter-right-0",
+                    "source": "feet",
                     "property": "rotation",
                     "axis": "z",
-                    "keys": [
-                      [
-                        -2000,
-                        -2.5
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        2000,
-                        2.5
-                      ]
-                    ],
-                    "responseSeconds": 0.5,
-                    "missing": "hold"
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "DC3-vsi",
-                    "source": "DC3.vsi.available",
+                    "node": "DC3-altimeter-right-1",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-altimeter-right-2",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "DC3-turn-right-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "DC3-turn-right-turn",
+                    "source": "DC3.turn-right-turn.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-turn-right-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.0832,
+                    "min": -0.0156,
+                    "max": 0.0156,
+                    "responseSeconds": 0.3
                   },
                   {
                     "node": "DC3-vsi-right",
@@ -1189,15 +1359,15 @@
                     "keys": [
                       [
                         -2000,
-                        -2.5
+                        -4.2
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         2000,
-                        2.5
+                        1.06
                       ]
                     ],
                     "responseSeconds": 0.5,
@@ -1206,138 +1376,6 @@
                   {
                     "node": "DC3-vsi-right",
                     "source": "DC3.vsi-right.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-turn",
-                    "source": "turnDegrees",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -6,
-                        -0.6
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        6,
-                        0.6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "DC3-turn",
-                    "source": "DC3.turn.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-turn-right",
-                    "source": "turnDegrees",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -6,
-                        -0.6
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        6,
-                        0.6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "DC3-turn-right",
-                    "source": "DC3.turn-right.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-rpm-left",
-                    "source": "rpm1",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1000,
-                        1.5
-                      ],
-                      [
-                        2000,
-                        3
-                      ],
-                      [
-                        3000,
-                        4.5
-                      ],
-                      [
-                        4000,
-                        6
-                      ]
-                    ],
-                    "responseSeconds": 0.25,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "DC3-rpm-left",
-                    "source": "DC3.rpm-left.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "DC3-rpm-right",
-                    "source": "rpm2",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1000,
-                        1.5
-                      ],
-                      [
-                        2000,
-                        3
-                      ],
-                      [
-                        3000,
-                        4.5
-                      ],
-                      [
-                        4000,
-                        6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "DC3-rpm-right",
-                    "source": "DC3.rpm-right.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1368,6 +1406,452 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "DC3-manifold-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.011500000000000288
+                      ],
+                      [
+                        0.25,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.85,
+                        -0.11500000000000021
+                      ],
+                      [
+                        1,
+                        0.9199999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-manifold-left",
+                    "source": "DC3.manifold-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-manifold-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.011500000000000288
+                      ],
+                      [
+                        0.25,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.85,
+                        -0.11500000000000021
+                      ],
+                      [
+                        1,
+                        0.9199999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-manifold-right",
+                    "source": "DC3.manifold-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-rpm-left",
+                    "source": "rpm1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        3000,
+                        2.3
+                      ]
+                    ],
+                    "responseSeconds": 0.25,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-rpm-left",
+                    "source": "DC3.rpm-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-rpm-right",
+                    "source": "rpm2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        3000,
+                        2.3
+                      ]
+                    ],
+                    "responseSeconds": 0.25,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-rpm-right",
+                    "source": "DC3.rpm-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-fuel-pressure-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -0.09200000000000008
+                      ],
+                      [
+                        0.85,
+                        0.45999999999999996
+                      ],
+                      [
+                        1,
+                        0.6440000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-fuel-pressure-left",
+                    "source": "DC3.fuel-pressure-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-fuel-pressure-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -0.09200000000000008
+                      ],
+                      [
+                        0.85,
+                        0.45999999999999996
+                      ],
+                      [
+                        1,
+                        0.6440000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-fuel-pressure-right",
+                    "source": "DC3.fuel-pressure-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-oil-pressure-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -1.035
+                      ],
+                      [
+                        0.85,
+                        -0.41400000000000015
+                      ],
+                      [
+                        1,
+                        -0.2759999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-oil-pressure-left",
+                    "source": "DC3.oil-pressure-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-oil-pressure-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -1.035
+                      ],
+                      [
+                        0.85,
+                        -0.41400000000000015
+                      ],
+                      [
+                        1,
+                        -0.2759999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-oil-pressure-right",
+                    "source": "DC3.oil-pressure-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-oil-temperature-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.25,
+                        -0.575
+                      ],
+                      [
+                        0.85,
+                        0.22999999999999998
+                      ],
+                      [
+                        1,
+                        0.5366666666666666
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-oil-temperature-left",
+                    "source": "DC3.oil-temperature-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-oil-temperature-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.25,
+                        -0.575
+                      ],
+                      [
+                        0.85,
+                        0.22999999999999998
+                      ],
+                      [
+                        1,
+                        0.5366666666666666
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-oil-temperature-right",
+                    "source": "DC3.oil-temperature-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-cylinder-temperature-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.1028571428571428
+                      ],
+                      [
+                        0.25,
+                        -0.5914285714285714
+                      ],
+                      [
+                        0.85,
+                        0.2628571428571429
+                      ],
+                      [
+                        1,
+                        0.5257142857142858
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-cylinder-temperature-left",
+                    "source": "DC3.cylinder-temperature-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-cylinder-temperature-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.1028571428571428
+                      ],
+                      [
+                        0.25,
+                        -0.5914285714285714
+                      ],
+                      [
+                        0.85,
+                        0.2628571428571429
+                      ],
+                      [
+                        1,
+                        0.5257142857142858
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-cylinder-temperature-right",
+                    "source": "DC3.cylinder-temperature-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-carburetor-air-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.19166666666666687
+                      ],
+                      [
+                        0.25,
+                        -0.07666666666666666
+                      ],
+                      [
+                        0.85,
+                        0.15333333333333332
+                      ],
+                      [
+                        1,
+                        0.30666666666666664
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-carburetor-air-left",
+                    "source": "DC3.carburetor-air-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "DC3-carburetor-air-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.19166666666666687
+                      ],
+                      [
+                        0.25,
+                        -0.07666666666666666
+                      ],
+                      [
+                        0.85,
+                        0.15333333333333332
+                      ],
+                      [
+                        1,
+                        0.30666666666666664
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "DC3-carburetor-air-right",
+                    "source": "DC3.carburetor-air-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "DC3-compass-drum",
                     "source": "trueHeading",
                     "property": "rotation",
@@ -1375,13 +1859,6 @@
                     "scale": -1,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "DC3-compass-drum",
-                    "source": "DC3.compass.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
                   },
                   {
                     "node": "DC3-lever-2",
@@ -1840,6 +2317,12 @@
                 "yawRate"
               ]
             },
+            "sideslip": {
+              "component": "aircraftState",
+              "path": [
+                "sideslip"
+              ]
+            },
             "flapPosition": {
               "component": "aircraftState",
               "path": [
@@ -1943,21 +2426,21 @@
                 2350
               ]
             },
-            "turnDegrees": {
+            "rightYawRate": {
               "op": "multiply",
               "args": [
                 "yawRate",
-                -57.29577951308232
+                -1
               ]
             },
-            "rollUp": {
+            "rollRight": {
               "op": "max",
               "args": [
                 "rollInput",
                 0
               ]
             },
-            "rollDown": {
+            "rollLeft": {
               "op": "min",
               "args": [
                 "rollInput",
@@ -1967,29 +2450,29 @@
             "leftUp": {
               "op": "multiply",
               "args": [
-                "rollUp",
-                0.47123889803846897
+                "rollLeft",
+                -0.47123889803846897
               ]
             },
             "leftDown": {
               "op": "multiply",
               "args": [
-                "rollDown",
-                0.3141592653589793
+                "rollRight",
+                -0.3141592653589793
               ]
             },
             "rightUp": {
               "op": "multiply",
               "args": [
-                "rollDown",
-                -0.47123889803846897
+                "rollRight",
+                0.47123889803846897
               ]
             },
             "rightDown": {
               "op": "multiply",
               "args": [
-                "rollUp",
-                -0.3141592653589793
+                "rollLeft",
+                0.3141592653589793
               ]
             },
             "aileronL": {
@@ -2055,104 +2538,6 @@
                 -100000000000000000000
               ]
             },
-            "DC3.speed-right.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "mph",
-                -100000000000000000000
-              ]
-            },
-            "DC3.speed-right.available": {
-              "op": "greater",
-              "args": [
-                "DC3.speed-right.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-0.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-0.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-0.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-1.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-1.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-1.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-2.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-2.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-2.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-0.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-0.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-right-0.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-1.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-1.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-right-1.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-2.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "DC3.altimeter-right-2.available": {
-              "op": "greater",
-              "args": [
-                "DC3.altimeter-right-2.availableValue",
-                -100000000000000000000
-              ]
-            },
             "DC3.attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2178,6 +2563,90 @@
               "op": "greater",
               "args": [
                 "DC3.attitude-pitch.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-2.available": {
+              "op": "greater",
+              "args": [
+                "DC3.altimeter-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-1.available": {
+              "op": "greater",
+              "args": [
+                "DC3.altimeter-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-0.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "DC3.altimeter-0.available": {
+              "op": "greater",
+              "args": [
+                "DC3.altimeter-0.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.turn-turn.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "rightYawRate",
+                -100000000000000000000
+              ]
+            },
+            "DC3.turn-turn.available": {
+              "op": "greater",
+              "args": [
+                "DC3.turn-turn.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.vsi.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "verticalFpm",
+                -100000000000000000000
+              ]
+            },
+            "DC3.vsi.available": {
+              "op": "greater",
+              "args": [
+                "DC3.vsi.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.speed-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "mph",
+                -100000000000000000000
+              ]
+            },
+            "DC3.speed-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.speed-right.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2209,45 +2678,59 @@
                 -100000000000000000000
               ]
             },
-            "DC3.heading.availableValue": {
+            "DC3.altimeter-right-2.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "feet",
                 -100000000000000000000
               ]
             },
-            "DC3.heading.available": {
+            "DC3.altimeter-right-2.available": {
               "op": "greater",
               "args": [
-                "DC3.heading.availableValue",
+                "DC3.altimeter-right-2.availableValue",
                 -100000000000000000000
               ]
             },
-            "DC3.heading-right.availableValue": {
+            "DC3.altimeter-right-1.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "feet",
                 -100000000000000000000
               ]
             },
-            "DC3.heading-right.available": {
+            "DC3.altimeter-right-1.available": {
               "op": "greater",
               "args": [
-                "DC3.heading-right.availableValue",
+                "DC3.altimeter-right-1.availableValue",
                 -100000000000000000000
               ]
             },
-            "DC3.vsi.availableValue": {
+            "DC3.altimeter-right-0.availableValue": {
               "op": "coalesce",
               "args": [
-                "verticalFpm",
+                "feet",
                 -100000000000000000000
               ]
             },
-            "DC3.vsi.available": {
+            "DC3.altimeter-right-0.available": {
               "op": "greater",
               "args": [
-                "DC3.vsi.availableValue",
+                "DC3.altimeter-right-0.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.turn-right-turn.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "rightYawRate",
+                -100000000000000000000
+              ]
+            },
+            "DC3.turn-right-turn.available": {
+              "op": "greater",
+              "args": [
+                "DC3.turn-right-turn.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2265,31 +2748,45 @@
                 -100000000000000000000
               ]
             },
-            "DC3.turn.availableValue": {
+            "DC3.flaps.availableValue": {
               "op": "coalesce",
               "args": [
-                "turnDegrees",
+                "flapPosition",
                 -100000000000000000000
               ]
             },
-            "DC3.turn.available": {
+            "DC3.flaps.available": {
               "op": "greater",
               "args": [
-                "DC3.turn.availableValue",
+                "DC3.flaps.availableValue",
                 -100000000000000000000
               ]
             },
-            "DC3.turn-right.availableValue": {
+            "DC3.manifold-left.availableValue": {
               "op": "coalesce",
               "args": [
-                "turnDegrees",
+                "engine1",
                 -100000000000000000000
               ]
             },
-            "DC3.turn-right.available": {
+            "DC3.manifold-left.available": {
               "op": "greater",
               "args": [
-                "DC3.turn-right.availableValue",
+                "DC3.manifold-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.manifold-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "DC3.manifold-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.manifold-right.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2321,31 +2818,143 @@
                 -100000000000000000000
               ]
             },
-            "DC3.flaps.availableValue": {
+            "DC3.fuel-pressure-left.availableValue": {
               "op": "coalesce",
               "args": [
-                "flapPosition",
+                "engine1",
                 -100000000000000000000
               ]
             },
-            "DC3.flaps.available": {
+            "DC3.fuel-pressure-left.available": {
               "op": "greater",
               "args": [
-                "DC3.flaps.availableValue",
+                "DC3.fuel-pressure-left.availableValue",
                 -100000000000000000000
               ]
             },
-            "DC3.compass.availableValue": {
+            "DC3.fuel-pressure-right.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "engine2",
                 -100000000000000000000
               ]
             },
-            "DC3.compass.available": {
+            "DC3.fuel-pressure-right.available": {
               "op": "greater",
               "args": [
-                "DC3.compass.availableValue",
+                "DC3.fuel-pressure-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-pressure-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-pressure-left.available": {
+              "op": "greater",
+              "args": [
+                "DC3.oil-pressure-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-pressure-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-pressure-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.oil-pressure-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-temperature-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-temperature-left.available": {
+              "op": "greater",
+              "args": [
+                "DC3.oil-temperature-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-temperature-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "DC3.oil-temperature-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.oil-temperature-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.cylinder-temperature-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "DC3.cylinder-temperature-left.available": {
+              "op": "greater",
+              "args": [
+                "DC3.cylinder-temperature-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.cylinder-temperature-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "DC3.cylinder-temperature-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.cylinder-temperature-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.carburetor-air-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "DC3.carburetor-air-left.available": {
+              "op": "greater",
+              "args": [
+                "DC3.carburetor-air-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "DC3.carburetor-air-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "DC3.carburetor-air-right.available": {
+              "op": "greater",
+              "args": [
+                "DC3.carburetor-air-right.availableValue",
                 -100000000000000000000
               ]
             }
@@ -2401,6 +3010,151 @@
               "missing": "hide"
             },
             {
+              "node": "DC3-heading-drum",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-attitude-bank",
+              "source": "roll",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "DC3-attitude-pitch",
+              "source": "pitch",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "DC3-attitude-bank",
+              "source": "DC3.attitude-bank.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-attitude-pitch",
+              "source": "DC3.attitude-pitch.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-altimeter-2",
+              "source": "DC3.altimeter-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-altimeter-1",
+              "source": "DC3.altimeter-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-altimeter-0",
+              "source": "DC3.altimeter-0.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-altimeter-0",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.006283185307179587,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-altimeter-1",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.0006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-altimeter-2",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.00006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-turn-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "DC3-turn-turn",
+              "source": "DC3.turn-turn.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-turn-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.0832,
+              "min": -0.0156,
+              "max": 0.0156,
+              "responseSeconds": 0.3
+            },
+            {
+              "node": "DC3-vsi",
+              "source": "verticalFpm",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -2000,
+                  -4.2
+                ],
+                [
+                  0,
+                  -1.5707963267948966
+                ],
+                [
+                  2000,
+                  1.06
+                ]
+              ],
+              "responseSeconds": 0.5,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-vsi",
+              "source": "DC3.vsi.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "DC3-speed-right",
               "source": "mph",
               "property": "rotation",
@@ -2450,133 +3204,13 @@
               "missing": "hide"
             },
             {
-              "node": "DC3-altimeter-0",
-              "source": "DC3.altimeter-0.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-1",
-              "source": "DC3.altimeter-1.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-2",
-              "source": "DC3.altimeter-2.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-0",
-              "source": "feet",
+              "node": "DC3-heading-right-drum",
+              "source": "trueHeading",
               "property": "rotation",
-              "axis": "z",
-              "scale": 0.006283185307179587,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-altimeter-1",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.0006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-altimeter-2",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.00006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-altimeter-right-0",
-              "source": "DC3.altimeter-right-0.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-right-1",
-              "source": "DC3.altimeter-right-1.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-right-2",
-              "source": "DC3.altimeter-right-2.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-altimeter-right-0",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.006283185307179587,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-altimeter-right-1",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.0006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-altimeter-right-2",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.00006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-attitude-bank",
-              "source": "roll",
-              "property": "rotation",
-              "axis": "z",
+              "axis": "y",
               "scale": -1,
               "period": 6.283185307179586,
-              "responseSeconds": 0.08
-            },
-            {
-              "node": "DC3-attitude-pitch",
-              "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.1365,
-              "min": -0.039,
-              "max": 0.039,
-              "responseSeconds": 0.08
-            },
-            {
-              "node": "DC3-attitude-bank",
-              "source": "DC3.attitude-bank.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-attitude-pitch",
-              "source": "DC3.attitude-pitch.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
+              "responseSeconds": 0.15
             },
             {
               "node": "DC3-attitude-right-bank",
@@ -2590,11 +3224,10 @@
             {
               "node": "DC3-attitude-right-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.126,
-              "min": -0.036,
-              "max": 0.036,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -2612,65 +3245,79 @@
               "missing": "hide"
             },
             {
-              "node": "DC3-heading-drum",
-              "source": "trueHeading",
-              "property": "rotation",
-              "axis": "y",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-heading-drum",
-              "source": "DC3.heading.available",
+              "node": "DC3-altimeter-right-2",
+              "source": "DC3.altimeter-right-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "DC3-heading-right-drum",
-              "source": "trueHeading",
-              "property": "rotation",
-              "axis": "y",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-heading-right-drum",
-              "source": "DC3.heading-right.available",
+              "node": "DC3-altimeter-right-1",
+              "source": "DC3.altimeter-right-1.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "DC3-vsi",
-              "source": "verticalFpm",
+              "node": "DC3-altimeter-right-0",
+              "source": "DC3.altimeter-right-0.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-altimeter-right-0",
+              "source": "feet",
               "property": "rotation",
               "axis": "z",
-              "keys": [
-                [
-                  -2000,
-                  -2.5
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  2000,
-                  2.5
-                ]
-              ],
-              "responseSeconds": 0.5,
-              "missing": "hold"
+              "scale": 0.006283185307179587,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "DC3-vsi",
-              "source": "DC3.vsi.available",
+              "node": "DC3-altimeter-right-1",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.0006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-altimeter-right-2",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.00006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "DC3-turn-right-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "DC3-turn-right-turn",
+              "source": "DC3.turn-right-turn.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
+            },
+            {
+              "node": "DC3-turn-right-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.0832,
+              "min": -0.0156,
+              "max": 0.0156,
+              "responseSeconds": 0.3
             },
             {
               "node": "DC3-vsi-right",
@@ -2680,15 +3327,15 @@
               "keys": [
                 [
                   -2000,
-                  -2.5
+                  -4.2
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   2000,
-                  2.5
+                  1.06
                 ]
               ],
               "responseSeconds": 0.5,
@@ -2697,138 +3344,6 @@
             {
               "node": "DC3-vsi-right",
               "source": "DC3.vsi-right.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-turn",
-              "source": "turnDegrees",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -6,
-                  -0.6
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  6,
-                  0.6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "DC3-turn",
-              "source": "DC3.turn.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-turn-right",
-              "source": "turnDegrees",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -6,
-                  -0.6
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  6,
-                  0.6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "DC3-turn-right",
-              "source": "DC3.turn-right.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-rpm-left",
-              "source": "rpm1",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  1000,
-                  1.5
-                ],
-                [
-                  2000,
-                  3
-                ],
-                [
-                  3000,
-                  4.5
-                ],
-                [
-                  4000,
-                  6
-                ]
-              ],
-              "responseSeconds": 0.25,
-              "missing": "hold"
-            },
-            {
-              "node": "DC3-rpm-left",
-              "source": "DC3.rpm-left.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "DC3-rpm-right",
-              "source": "rpm2",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  1000,
-                  1.5
-                ],
-                [
-                  2000,
-                  3
-                ],
-                [
-                  3000,
-                  4.5
-                ],
-                [
-                  4000,
-                  6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "DC3-rpm-right",
-              "source": "DC3.rpm-right.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2859,6 +3374,452 @@
               "missing": "hide"
             },
             {
+              "node": "DC3-manifold-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.011500000000000288
+                ],
+                [
+                  0.25,
+                  -1.7249999999999999
+                ],
+                [
+                  0.85,
+                  -0.11500000000000021
+                ],
+                [
+                  1,
+                  0.9199999999999999
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-manifold-left",
+              "source": "DC3.manifold-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-manifold-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.011500000000000288
+                ],
+                [
+                  0.25,
+                  -1.7249999999999999
+                ],
+                [
+                  0.85,
+                  -0.11500000000000021
+                ],
+                [
+                  1,
+                  0.9199999999999999
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-manifold-right",
+              "source": "DC3.manifold-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-rpm-left",
+              "source": "rpm1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  3000,
+                  2.3
+                ]
+              ],
+              "responseSeconds": 0.25,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-rpm-left",
+              "source": "DC3.rpm-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-rpm-right",
+              "source": "rpm2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  3000,
+                  2.3
+                ]
+              ],
+              "responseSeconds": 0.25,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-rpm-right",
+              "source": "DC3.rpm-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-fuel-pressure-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -0.09200000000000008
+                ],
+                [
+                  0.85,
+                  0.45999999999999996
+                ],
+                [
+                  1,
+                  0.6440000000000001
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-fuel-pressure-left",
+              "source": "DC3.fuel-pressure-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-fuel-pressure-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -0.09200000000000008
+                ],
+                [
+                  0.85,
+                  0.45999999999999996
+                ],
+                [
+                  1,
+                  0.6440000000000001
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-fuel-pressure-right",
+              "source": "DC3.fuel-pressure-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-oil-pressure-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -1.035
+                ],
+                [
+                  0.85,
+                  -0.41400000000000015
+                ],
+                [
+                  1,
+                  -0.2759999999999998
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-oil-pressure-left",
+              "source": "DC3.oil-pressure-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-oil-pressure-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -1.035
+                ],
+                [
+                  0.85,
+                  -0.41400000000000015
+                ],
+                [
+                  1,
+                  -0.2759999999999998
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-oil-pressure-right",
+              "source": "DC3.oil-pressure-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-oil-temperature-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.7249999999999999
+                ],
+                [
+                  0.25,
+                  -0.575
+                ],
+                [
+                  0.85,
+                  0.22999999999999998
+                ],
+                [
+                  1,
+                  0.5366666666666666
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-oil-temperature-left",
+              "source": "DC3.oil-temperature-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-oil-temperature-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.7249999999999999
+                ],
+                [
+                  0.25,
+                  -0.575
+                ],
+                [
+                  0.85,
+                  0.22999999999999998
+                ],
+                [
+                  1,
+                  0.5366666666666666
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-oil-temperature-right",
+              "source": "DC3.oil-temperature-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-cylinder-temperature-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.1028571428571428
+                ],
+                [
+                  0.25,
+                  -0.5914285714285714
+                ],
+                [
+                  0.85,
+                  0.2628571428571429
+                ],
+                [
+                  1,
+                  0.5257142857142858
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-cylinder-temperature-left",
+              "source": "DC3.cylinder-temperature-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-cylinder-temperature-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.1028571428571428
+                ],
+                [
+                  0.25,
+                  -0.5914285714285714
+                ],
+                [
+                  0.85,
+                  0.2628571428571429
+                ],
+                [
+                  1,
+                  0.5257142857142858
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-cylinder-temperature-right",
+              "source": "DC3.cylinder-temperature-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-carburetor-air-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.19166666666666687
+                ],
+                [
+                  0.25,
+                  -0.07666666666666666
+                ],
+                [
+                  0.85,
+                  0.15333333333333332
+                ],
+                [
+                  1,
+                  0.30666666666666664
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-carburetor-air-left",
+              "source": "DC3.carburetor-air-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "DC3-carburetor-air-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.19166666666666687
+                ],
+                [
+                  0.25,
+                  -0.07666666666666666
+                ],
+                [
+                  0.85,
+                  0.15333333333333332
+                ],
+                [
+                  1,
+                  0.30666666666666664
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "DC3-carburetor-air-right",
+              "source": "DC3.carburetor-air-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "DC3-compass-drum",
               "source": "trueHeading",
               "property": "rotation",
@@ -2866,13 +3827,6 @@
               "scale": -1,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
-            },
-            {
-              "node": "DC3-compass-drum",
-              "source": "DC3.compass.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
             },
             {
               "node": "DC3-lever-2",

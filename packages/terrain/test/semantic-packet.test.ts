@@ -184,6 +184,12 @@ describe('semantic tile packets', () => {
       ],
     });
     land.pois = [{ class: 'bus_stop', point: [0.6, 0.6] }];
+    land.cliffs = [
+      [
+        [0.1, 0.4],
+        [0.3, 0.5],
+      ],
+    ];
     for (const tile of [features, land])
       rememberTerrainSemanticTilePacket(tile, packTerrainSemanticTile(tile));
     for (const pois of [false, true]) {
@@ -193,6 +199,7 @@ describe('semantic tile packets', () => {
       if (packet === undefined) throw new Error('composed tile has no packet');
       expect(terrainSemanticTileFromPacket(structuredClone(packet))).toEqual(composed);
       expect(composed.pois).toEqual(pois ? land.pois : undefined);
+      expect(composed.cliffs).toEqual(land.cliffs);
     }
   });
 

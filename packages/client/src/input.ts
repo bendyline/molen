@@ -151,7 +151,6 @@ export class InputMap {
   private keyValues = new Map<string, number>();
   private otherValues = new Map<string, number>();
   private padValues = new Map<string, number>();
-  private capsLockOn = false;
   /** Software controls (touch joysticks, on-screen buttons): source → action → value. */
   private readonly virtualValues = new Map<string, Map<string, number>>();
   private pads: InputGamepad[] = [];
@@ -409,13 +408,6 @@ export class InputMap {
       target.addEventListener(type, fn);
       this.listeners.push([type, fn]);
     };
-    // Caps Lock is a state, not a held key: every key event carries it.
-    const readCapsLock = (ev: unknown): void => {
-      const state = (ev as { getModifierState?(key: string): boolean }).getModifierState?.(
-        'CapsLock',
-      );
-      if (typeof state === 'boolean') this.capsLockOn = state;
-    };
     add('keydown', (ev) => {
       const event = ev as {
         code: string;
@@ -426,7 +418,6 @@ export class InputMap {
         altKey?: boolean;
         preventDefault?(): void;
       };
-      readCapsLock(ev);
       if (editable(ev, event.code) || event.defaultPrevented || event.isComposing) return;
       // Preserve browser/assistive shortcuts while allowing a modifier itself to be bound.
       if (
@@ -445,10 +436,7 @@ export class InputMap {
         event.preventDefault?.();
       this.pressKey(event.code, eventTime(ev));
     });
-    add('keyup', (ev) => {
-      readCapsLock(ev);
-      this.releaseKey((ev as { code: string }).code, eventTime(ev));
-    });
+    add('keyup', (ev) => this.releaseKey((ev as { code: string }).code, eventTime(ev)));
     add('mousedown', (ev) => {
       if (!editable(ev)) this.press(`Mouse${(ev as { button: number }).button}`);
     });
@@ -496,10 +484,6 @@ export class InputMap {
   /** Whether a key (by code, such as `ShiftLeft`) is held and taken by the map. */
   isKeyDown(code: string): boolean {
     return this.accepting && this.keys.has(code);
-  }
-  /** Caps Lock as the latest key event reported it (false until a key is pressed). */
-  get capsLock(): boolean {
-    return this.capsLockOn;
   }
 
   /**

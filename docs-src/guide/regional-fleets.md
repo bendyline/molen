@@ -5,8 +5,8 @@ vehicle type IDs and contains no models. China, Japan, Korea, South Asia, mainla
 Southeast Asia, the Philippines, Taiwan, several European, South American and African markets,
 and North America have separate mixtures, including motorcycles, scooters, mopeds and
 auto-rickshaws where they are common. These are visual approximations, not sales or registration
-statistics. Unknown areas use a global fallback. Aircraft and ships keep their independent global
-pools.
+statistics. Unknown areas use a global fallback. Harbor boats have a small catalog of their own
+([below](#harbor-boats)); aircraft, ferries and ships on mapped routes keep their global pools.
 
 ## Content and selection
 
@@ -51,6 +51,21 @@ Existing traffic changes naturally through despawning, without replacing a car b
 (valid range 1–128). Custom hosts pass `fleet.carsAt` to `EarthAmbient`/`installAmbient`, and
 `fleet.parkedAt` as the third argument of `createTerrainSurfaceRenderer`. Hosts without fleet
 content retain their original behavior.
+
+## Harbor boats
+
+The boats moored at docks and under way near them ([ambient life](ambient-life.md)) come from
+`provides.harbor-fleet`: the same `molen/fleet-catalog@1` format, in a document of its own so its
+regions bind apart from the road's. The stock catalog is `content/entities/fleets/harbor.json`. Its
+one regional profile gives the Low Countries their canal launches (sloepen); everywhere else gets
+the global mixture of speedboats, sailboats, fishing boats and tugs.
+
+A weight multiplies the share a boat's size and rig already give it at each kind of dock. A type
+that any profile weights is found only where the profile in force weights it. A type no catalog
+mentions, such as a host pack's own boat, is found everywhere at its `ambientRole.weight` (0 leaves
+it out). `loadEarthContent` returns the catalogs as `harborFleet`; `createEarthHarborFleet` resolves
+them, and its `boatsAt` goes to `EarthHarbors`. `mountEarthView` and World Explorer do this. A tile's
+berths take the mixture at its center, boats under way the one at the camera.
 
 ## Two- and three-wheelers
 

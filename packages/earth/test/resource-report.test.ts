@@ -21,10 +21,11 @@ describe('Earth resource census', () => {
     scene.add(second);
     const admission = new FrameAdmissionQueue();
     const release = admission.reserve(400);
-    const sample = () =>
+    const sample = (materialLayerBytes?: number) =>
       earthResourceReport({
         renderer: { scene, admission, uploadRelease: { active: true, bytes: 4 } },
         canvas: { width: 16, height: 12 },
+        materialLayerBytes,
       });
     expect(sample()).toMatchObject({
       allocations: {
@@ -46,6 +47,11 @@ describe('Earth resource census', () => {
       peakInFlightBytes: 400,
       peakInFlightByLabel: { 'host:reserved': 400 },
       releasedUploadBytes: 4,
+    });
+    // Texture arrays that shaders bind for themselves: the host says what they take.
+    expect(sample(1000)).toMatchObject({
+      textureBytes: 1032,
+      owners: { buildings: { textureBytes: 1032 } },
     });
     scene.remove(second);
     release();

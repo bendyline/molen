@@ -58,6 +58,17 @@ describe('Earth road-sign conventions', () => {
       expect(signs.profileAt(x, z)).toBe(signs.profileAt(x, z));
     }
   });
+
+  it('draws the streets of the United States and Canada wider than others', () => {
+    const signs = createEarthRoadSigns({ catalog, atlas }, 1);
+    const at = (lon: number, lat: number) => signs.streetWidthsAt(...wgs84ToWorld(1, lon, lat)).id;
+    expect(at(-122.33, 47.61)).toBe(at(-77.04, 38.91));
+    expect(at(-79.38, 43.65)).toBe(at(-122.33, 47.61));
+    expect(at(13.4, 52.52)).not.toBe(at(-122.33, 47.61));
+    // Mexico City, and nowhere: the common table.
+    expect(at(-99.13, 19.43)).toBe(at(13.4, 52.52));
+    expect(at(-140, 0)).toBe(at(13.4, 52.52));
+  });
   it('loads sign content without architectural styles, fonts or model downloads', async () => {
     const readJson = vi.fn(json),
       readBytes = vi.fn();

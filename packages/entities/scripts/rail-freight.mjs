@@ -129,11 +129,27 @@ export function carMarkings(
 
 // --- 50 ft high-cube boxcar ---------------------------------------------------------------------
 
+/** Pressed hat-section post on a side sheet: broad at the sheet (x), narrower at its crest. */
+function hatPost(m, material, s, x, y0, y1, z, { base = 0.2, crest = 0.11, depth = 0.075 } = {}) {
+  m.slab(
+    material,
+    [
+      [s * x, -z - base / 2],
+      [s * (x + depth), -z - crest / 2],
+      [s * (x + depth), -z + crest / 2],
+      [s * x, -z + base / 2],
+    ],
+    y1 - y0,
+    'xz',
+    [0, y0, 0],
+  );
+}
+
 export function boxcar(recipe) {
   const M = railMaterials({ body: recipe.color });
   const { root, body, m, tc, striker } = freightBase(recipe, M, 'boxcar-50ft');
-  const H = 1.53, // side sheet half-width
-    E = striker - 0.12, // end sheet outer face
+  const H = 1.51, // side sheet half-width
+    E = striker - 0.15, // end sheet
     sill = 1.0,
     floor = 1.17,
     eave = 4.92,
@@ -146,9 +162,10 @@ export function boxcar(recipe) {
     sillBottom: sill,
     bearers: [-3.2, 3.2],
   });
-  // Side sheets (outer face at ±H), side sills, top chords and exterior hat-section posts that
-  // stop at the door posts.
+  // Side sheets (outer face at ±H), side sills that deepen under the door, top chords and the
+  // hat-section posts between the door posts and the corners.
   const door = 1.55;
+  const doorTop = eave - 0.34;
   for (const s of [1, -1]) {
     m.slab(
       M.body,
@@ -162,48 +179,90 @@ export function boxcar(recipe) {
       'zy',
       [s > 0 ? H : -H + 0.03, 0, 0],
     );
-    m.span(M.body, [s * H - 0.03, sill - 0.08, -E], [s * (H + 0.04), sill + 0.12, E]);
-    m.span(M.body, [s * H - 0.03, eave - 0.1, -E - 0.02], [s * (H + 0.05), eave, E + 0.02]);
-    const posts = [];
-    for (let i = 0; i < 6; i++) {
-      const z = door + 0.42 + (i * (E - door - 0.6)) / 5.4;
-      posts.push(z, -z);
-    }
-    for (const z of posts) {
-      m.box(M.body, [0.045, eave - sill - 0.12, 0.11], [s * (H + 0.022), (sill + eave) / 2, z]);
-      m.box(M.body, [0.02, eave - sill - 0.12, 0.18], [s * (H + 0.006), (sill + eave) / 2, z]);
-    }
-    // Plug door: panel standing proud in the opening, door posts and header, horizontal
-    // stiffeners, top and bottom tracks, operating pipes and the two locking bars with cams.
-    const dx = s * (H + 0.025);
-    m.box(M.body, [0.04, eave - 0.32 - floor, 2 * door - 0.1], [dx, (eave - 0.32 + floor) / 2, 0]);
-    for (const z of [-door, door])
-      m.box(M.body, [0.07, eave - sill - 0.1, 0.12], [s * (H + 0.035), (sill + eave) / 2, z]);
-    m.box(M.body, [0.07, 0.14, 2 * door + 0.12], [s * (H + 0.035), eave - 0.25, 0]);
+    m.slab(
+      M.body,
+      [
+        [-E, sill - 0.08],
+        [-4.5, sill - 0.08],
+        [-3.4, sill - 0.28],
+        [3.4, sill - 0.28],
+        [4.5, sill - 0.08],
+        [E, sill - 0.08],
+        [E, sill + 0.14],
+        [-E, sill + 0.14],
+      ],
+      0.12,
+      'zy',
+      [s > 0 ? H + 0.09 : -H + 0.03, 0, 0],
+    );
+    m.span(M.body, [s * H - 0.03, eave - 0.14, -E - 0.02], [s * (H + 0.09), eave, E + 0.02]);
     for (let i = 0; i < 6; i++)
-      m.box(M.body, [0.025, 0.07, 2 * door - 0.2], [s * (H + 0.055), floor + 0.35 + i * 0.6, 0]);
-    for (const y of [floor + 0.05, eave - 0.36]) {
-      m.box(M.frame, [0.05, 0.06, 2 * door + 3.2], [s * (H + 0.055), y, s * -1.5]);
-      m.cyl(M.steel, 0.022, 0.022, 2 * door - 0.1, [s * (H + 0.075), y + 0.12, 0], 'z', 6);
+      for (const d of [1, -1])
+        hatPost(m, M.body, s, H, sill + 0.12, eave - 0.12, d * (door + 0.42 + i * 1.08));
+    // Plug door: a framed leaf with pressed ribs, its posts and header, the tracks it slides
+    // along, four lock rods with their cams, and the operating wheel that turns them.
+    m.span(M.body, [s * H, floor + 0.02, -door + 0.06], [s * (H + 0.05), doorTop, door - 0.06]);
+    for (const d of [1, -1]) {
+      m.span(
+        M.body,
+        [s * H, floor + 0.02, d * (door - 0.18)],
+        [s * (H + 0.095), doorTop, d * (door - 0.06)],
+      );
+      m.box(M.body, [0.12, eave - sill - 0.1, 0.1], [s * (H + 0.05), (sill + eave) / 2, d * door]);
     }
-    for (const z of [-0.75, 0.75]) {
+    for (let i = 0; i < 7; i++) {
+      const y = floor + 0.3 + i * 0.455;
+      m.slab(
+        M.body,
+        [
+          [s * (H + 0.04), y - 0.14],
+          [s * (H + 0.09), y - 0.07],
+          [s * (H + 0.09), y + 0.07],
+          [s * (H + 0.04), y + 0.14],
+        ],
+        2 * (door - 0.18),
+        'xy',
+        [0, 0, -(door - 0.18)],
+      );
+    }
+    const track = [2 * door + 3.3, s * -1.6];
+    m.box(M.frame, [0.07, 0.1, track[0]], [s * (H + 0.12), floor - 0.02, track[1]]);
+    m.box(M.frame, [0.07, 0.12, track[0]], [s * (H + 0.12), doorTop + 0.08, track[1]]);
+    m.box(M.frame, [0.1, 0.24, 0.1], [s * (H + 0.12), floor + 0.1, s * -(2 * door + 1.72)]);
+    for (const z of [-1.12, -0.42, 0.42, 1.12]) {
       m.cyl(
         M.steel,
-        0.02,
-        0.02,
-        eave - floor - 0.5,
-        [s * (H + 0.085), (eave + floor) / 2 - 0.1, z],
+        0.024,
+        0.024,
+        doorTop - floor,
+        [s * (H + 0.125), (doorTop + floor) / 2, z],
         'y',
         6,
+        true,
       );
-      for (const y of [floor + 0.25, eave - 0.55])
-        m.box(M.frame, [0.05, 0.1, 0.12], [s * (H + 0.08), y, z]);
-      m.box(M.steel, [0.03, 0.05, 0.42], [s * (H + 0.1), floor + 1.4, z - 0.2]);
+      for (const y of [floor + 0.16, doorTop - 0.16])
+        m.box(M.frame, [0.08, 0.13, 0.14], [s * (H + 0.115), y, z]);
     }
-    // Door stops at the far end of the track.
-    m.box(M.frame, [0.07, 0.2, 0.1], [s * (H + 0.06), floor + 0.1, s * -(2 * door + 1.6)]);
+    m.box(M.frame, [0.07, 0.07, 2.34], [s * (H + 0.115), floor + 1.21, 0]);
+    m.box(M.frame, [0.09, 0.26, 0.26], [s * (H + 0.13), floor + 1.21, 0]);
+    m.lathe(
+      M.steel,
+      [
+        [0.23, 0.015],
+        [0.23, -0.015],
+        [0.195, -0.015],
+        [0.195, 0.015],
+        [0.23, 0.015],
+      ],
+      16,
+      'x',
+      [s * (H + 0.2), floor + 1.21, 0],
+    );
+    for (const a of [0, Math.PI / 2])
+      m.box(M.steel, [0.02, 0.42, 0.03], [s * (H + 0.2), floor + 1.21, 0], [a, 0, 0]);
   }
-  // Ends: corrugated (horizontal ribs), corner posts, gable to the roof.
+  // Ends: deep horizontal corrugations between corner posts under the gable, and a crossover
+  // platform on the end sill.
   for (const dir of [1, -1]) {
     m.slab(
       M.body,
@@ -218,99 +277,106 @@ export function boxcar(recipe) {
       'xy',
       [0, 0, dir > 0 ? E - 0.03 : -E],
     );
-    for (let i = 0; i < 7; i++) {
-      const y = sill + 0.45 + i * 0.52;
-      m.box(M.body, [2 * H - 0.3, 0.2, 0.05], [0, y, dir * (E + 0.02)]);
-      m.box(M.body, [2 * H - 0.5, 0.1, 0.03], [0, y, dir * (E + 0.055)]);
-    }
+    const wave = corrugations(sill + 0.2, eave - 0.1, 0.4, 0.085, 0.34);
+    m.slab(
+      M.body,
+      [
+        [dir * (E - 0.01), eave - 0.1],
+        [dir * (E - 0.01), sill + 0.2],
+        ...wave.map(([y, d]) => [dir * (E + d), y]),
+      ],
+      2 * H - 0.36,
+      'zy',
+      [H - 0.18, 0, 0],
+    );
     for (const s of [1, -1])
-      m.box(
+      m.span(
         M.body,
-        [0.12, eave - sill, 0.12],
-        [s * (H - 0.03), (sill + eave) / 2, dir * (E - 0.03)],
+        [s * (H - 0.16), sill, dir * (E - 0.1)],
+        [s * (H + 0.03), eave, dir * (E + 0.07)],
       );
+    m.span(M.steel, [-H + 0.1, floor - 0.02, dir * E], [H - 0.1, floor + 0.02, dir * striker]);
   }
-  // Peaked roof sheet with an eave overhang and raised panel seams.
+  // Galvanised roof: peaked sheet with an eave overhang and raised panel seams.
   m.slab(
-    M.body,
+    M.steel,
     [
-      [-H - 0.05, eave - 0.02],
-      [-H - 0.05, eave + 0.03],
+      [-H - 0.1, eave - 0.02],
+      [-H - 0.1, eave + 0.03],
       [0, ridge + 0.05],
-      [H + 0.05, eave + 0.03],
-      [H + 0.05, eave - 0.02],
+      [H + 0.1, eave + 0.03],
+      [H + 0.1, eave - 0.02],
       [0, ridge],
     ],
-    2 * E + 0.1,
+    2 * E + 0.18,
     'xy',
-    [0, 0, -E - 0.05],
+    [0, 0, -E - 0.09],
   );
   for (let i = 0; i <= 12; i++) {
     const z = -E + 0.3 + (i * (2 * E - 0.6)) / 12;
     for (const s of [1, -1]) {
       const a = Math.atan2(ridge - eave, H);
       m.box(
-        M.body,
-        [Math.hypot(H, ridge - eave), 0.03, 0.08],
+        M.steel,
+        [Math.hypot(H, ridge - eave), 0.04, 0.1],
         [s * H * 0.5, (eave + ridge) / 2 + 0.05, z],
         [0, 0, -s * a],
       );
     }
   }
-  // Safety appliances: side ladders at all four corners, end ladders, sill steps, grabs.
+  // Safety appliances: low side ladders and sill steps at the corners, a ladder and a grab on
+  // each end.
   for (const s of [1, -1])
     for (const dir of [1, -1]) {
       ladder(m, M.body, {
-        x: s * (H + 0.02),
-        z: dir * (E - 0.42),
-        y0: sill - 0.05,
-        y1: 3.4,
+        x: s * (H + 0.03),
+        z: dir * (E - 0.31),
+        y0: sill,
+        y1: 2.55,
         width: 0.42,
         along: 'z',
-        out: 0.05,
+        out: 0.08,
+        rungs: 4,
       });
-      sillStep(m, M.body, s * (H + 0.04), dir * (E - 0.12), sill + 0.05);
-      grab(
-        m,
-        M.body,
-        [s * (H + 0.02), 3.75, dir * (E - 0.62)],
-        [s * (H + 0.02), 3.75, dir * (E - 0.22)],
-        [s, 0, 0],
-      );
+      sillStep(m, M.body, s * (H + 0.06), dir * (E - 0.2), sill - 0.02);
     }
   for (const dir of [1, -1]) {
-    const x = -dir * 0.95;
     ladder(m, M.body, {
-      x,
+      x: -dir * 1.02,
       z: dir * (E + 0.08),
-      y0: floor,
-      y1: 3.3,
+      y0: floor + 0.1,
+      y1: 2.75,
       width: 0.42,
       along: 'x',
-      out: 0.08,
+      out: 0.09,
+      rungs: 4,
     });
     grab(
       m,
       M.body,
-      [dir * 0.2, floor + 0.35, dir * (E + 0.08)],
-      [dir * 0.75, floor + 0.35, dir * (E + 0.08)],
+      [dir * 0.3, floor + 0.5, dir * (E + 0.08)],
+      [dir * 0.85, floor + 0.5, dir * (E + 0.08)],
       [0, 0, dir],
     );
   }
-  // B end (rear): high-mounted brake wheel and brake step.
-  brakeWheel(m, M, -1, 0.75, 3.45, -(E + 0.08));
-  m.span(M.steel, [0.3, 2.62, -(E + 0.42)], [1.2, 2.66, -(E + 0.06)]);
-  for (const x of [0.32, 1.18]) m.rod(M.frame, [x, 2.62, -(E + 0.4)], [x, 2.25, -(E + 0.08)], 0.02);
+  // B end (rear): the brake wheel within reach of its step.
+  brakeWheel(m, M, -1, 0.7, 2.75, -(E + 0.08));
+  m.span(M.steel, [0.3, 1.72, -(E + 0.42)], [1.15, 1.76, -(E + 0.06)]);
+  for (const x of [0.33, 1.12]) m.rod(M.frame, [x, 1.72, -(E + 0.4)], [x, 1.4, -(E + 0.07)], 0.02);
   brakeGear(m, M, -0.6, 0.86);
+  // Markings lie on the sheet between the posts, reflectors along the sill.
   carMarkings(m, M, {
-    halfWidth: H + 0.03,
+    halfWidth: H,
     number: recipe.number ?? '501234',
-    markY: 4.1,
-    z: 5.0,
-    dataY: 2.1,
-    reflectY: sill + 0.04,
-    reflectZ: [-7.2, -5.4, -3.6, 3.6, 5.4, 7.2],
+    markY: 4.2,
+    z: 4.67,
+    height: 0.21,
   });
+  for (const s of [1, -1]) {
+    stencilBlock(m, M.lettering, s, s * (H + 0.004), 2.2, s * 4.67, 0.8, 4);
+    stencilBlock(m, M.lettering, s, s * (H + 0.004), 2.2, -s * 4.67, 0.8, 3);
+    reflectors(m, M, s, s * (H + 0.09), sill + 0.04, [-7.0, -5.75, -4.67, 4.67, 5.75, 7.0]);
+  }
   return { model: finishFreight(root, body, m) };
 }
 
@@ -322,64 +388,116 @@ const sheetMat = (name, color, metalness = 0.25, roughness = 0.62) =>
 export function coveredHopper(recipe) {
   const M = railMaterials({ body: recipe.color });
   const { root, body, m, tc, striker } = freightBase(recipe, M, 'covered-hopper');
-  const H = 1.53,
+  const H = 1.54,
     top = 4.36,
     crown = 4.46,
-    knee = 4.08, // where the sloped end sheet meets the vertical end
+    knee = 3.95, // where the sloped end sheet meets the vertical end
     E = striker - 0.4,
-    bottom = 1.45, // side sheet lower edge over the bays
-    bay = 5.55; // the end slope meets the side sheet bottom here
+    bottom = 1.24, // side sheet lower edge, on the side sill
+    bay = 5.55; // the end slope meets the side sill here
   const slope = (E - bay) / (knee - bottom); // dz per metre of height
   const slopeY = (z) => bottom + (Math.abs(z) - bay) / slope;
-  // Side sheets: trapezoids whose lower corners follow the sloped ends.
-  const outline = [
-    [-bay, bottom],
-    [bay, bottom],
-    [E, knee],
-    [E, top],
-    [-E, top],
-    [-E, knee],
+  const zAt = (y) => (y >= knee ? E : bay + (y - bottom) * slope);
+  // The sides bow outward: half-width at each height, straight between them.
+  const bow = [
+    [bottom, H - 0.06],
+    [2.15, H],
+    [3.5, H],
+    [knee, H - 0.03],
+    [top - 0.08, H - 0.06],
   ];
-  for (const s of [1, -1]) {
-    m.slab(M.body, outline, 0.03, 'zy', [s > 0 ? H : -H + 0.03, 0, 0]);
-    m.span(M.body, [s * H - 0.02, bottom - 0.08, -bay], [s * (H + 0.05), bottom + 0.06, bay]);
-    for (const d of [1, -1])
-      m.rod(M.body, [s * (H + 0.02), bottom, d * bay], [s * (H + 0.02), knee, d * E], 0.045, 4);
-    m.span(M.body, [s * H - 0.02, top - 0.12, -E - 0.03], [s * (H + 0.06), top, E + 0.03]);
-    // Exterior side posts down to the sheet's lower edge.
-    for (let i = -8; i <= 8; i++) {
-      const z = i * 0.93;
-      const y0 = Math.abs(z) <= bay ? bottom : slopeY(z);
-      if (y0 > top - 0.4) continue;
-      m.box(M.body, [0.05, top - 0.12 - y0, 0.1], [s * (H + 0.025), (top - 0.12 + y0) / 2, z]);
+  const xAt = (y) => {
+    const i = Math.max(
+      1,
+      Math.min(
+        bow.length - 1,
+        bow.findIndex(([v]) => v >= y),
+      ),
+    );
+    const [y0, x0] = bow[i - 1],
+      [y1, x1] = bow[i];
+    return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+  };
+  // Shell: smooth side sheets with their lower corners cut away along the sloped end sheets.
+  for (let i = 0; i + 1 < bow.length; i++) {
+    const [y0, x0] = bow[i],
+      [y1, x1] = bow[i + 1];
+    const z0 = zAt(y0),
+      z1 = zAt(y1);
+    for (const s of [1, -1]) {
+      m.face(
+        M.body,
+        [
+          [s * x0, y0, -z0],
+          [s * x0, y0, z0],
+          [s * x1, y1, z1],
+          [s * x1, y1, -z1],
+        ],
+        [s, 0, 0],
+      );
+      m.face(
+        M.body,
+        [
+          [-x0, y0, s * z0],
+          [x0, y0, s * z0],
+          [x1, y1, s * z1],
+          [-x1, y1, s * z1],
+        ],
+        [0, -0.5, s],
+      );
     }
   }
-  // Sloped end sheets with the short vertical end above them.
+  for (const s of [1, -1]) {
+    // Side sill from end to end, top chord, weld seams and the edge along each sloped end.
+    m.span(M.body, [s * (H - 0.14), 1.0, -striker + 0.02], [s * (H + 0.03), 1.27, striker - 0.02]);
+    m.span(M.body, [s * (H - 0.1), top - 0.12, -E - 0.03], [s * (H + 0.03), top, E + 0.03]);
+    for (const z of [-7.4, -5.55, -3.7, -1.85, 0, 1.85, 3.7, 5.55, 7.4]) {
+      const y0 = Math.max(bottom, slopeY(z));
+      const ys = [y0, ...bow.map(([y]) => y).filter((y) => y > y0 + 0.05)];
+      m.path(
+        M.body,
+        ys.map((y) => [s * xAt(y), y, z]),
+        0.022,
+        4,
+      );
+    }
+    for (const d of [1, -1])
+      m.path(
+        M.body,
+        bow.slice(0, 4).map(([y, x]) => [s * x, y, d * zAt(y)]),
+        0.045,
+        4,
+      );
+  }
+  // End frames: corner posts from the side sill to the top chord, a post over each bolster, cross
+  // rails, and webs that carry the slope sheet on the stub sill.
   for (const d of [1, -1]) {
-    m.face(
-      M.body,
-      [
-        [-H, knee, d * E],
-        [H, knee, d * E],
-        [H, bottom, d * bay],
-        [-H, bottom, d * bay],
-      ],
-      [0, 0.6, d],
-    );
-    m.face(
-      M.body,
-      [
-        [-H, knee, d * E],
-        [H, knee, d * E],
-        [H, top, d * E],
-        [-H, top, d * E],
-      ],
-      [0, 0, d],
-    );
+    for (const s of [1, -1]) {
+      m.box(M.body, [0.12, knee - 1.2, 0.12], [s * (H - 0.09), (knee + 1.2) / 2, d * (E - 0.05)]);
+      m.box(M.body, [0.1, slopeY(tc) - 1.2, 0.3], [s * (H - 0.1), (slopeY(tc) + 1.2) / 2, d * tc]);
+      m.box(
+        M.body,
+        [0.07, 0.09, E - zAt(2.55) + 0.05],
+        [s * (H - 0.09), 2.55, (d * (E + zAt(2.55))) / 2],
+      );
+      m.slab(
+        M.body,
+        [
+          [d * (bay + 0.1), 1.05],
+          [d * (E - 0.5), 1.05],
+          [d * (E - 0.5), slopeY(E - 0.5)],
+          [d * (bay + 0.1), slopeY(bay + 0.1)],
+        ],
+        0.03,
+        'zy',
+        [s * 0.2 + 0.015, 0, 0],
+      );
+    }
+    for (const y of [1.85, 2.55]) m.box(M.body, [2 * H - 0.2, 0.1, 0.05], [0, y, d * (E - 0.03)]);
     for (const x of [-0.75, 0, 0.75])
       m.rod(
         M.body,
-        [x, knee - 0.05, d * (E + 0.02)],
+        [x, knee, d * (E + 0.01)],
         [x, bottom + 0.4, d * (bay + 0.4 * slope + 0.02)],
         0.035,
         4,
@@ -387,14 +505,14 @@ export function coveredHopper(recipe) {
   }
   // Three hopper bays: chutes converging on an outlet gate with its capstans.
   for (const c of [-3.7, 0, 3.7]) {
-    const a = [c - 1.85, c + 1.85],
+    const a = [c - 1.8, c + 1.8],
       gate = 0.42,
-      low = 0.68;
+      low = 0.52;
     const T0 = [
-      [-H, bottom, a[0]],
-      [H, bottom, a[0]],
-      [H, bottom, a[1]],
-      [-H, bottom, a[1]],
+      [-H + 0.08, bottom, a[0]],
+      [H - 0.08, bottom, a[0]],
+      [H - 0.08, bottom, a[1]],
+      [-H + 0.08, bottom, a[1]],
     ];
     const B0 = [
       [-gate, low, c - gate],
@@ -409,11 +527,13 @@ export function coveredHopper(recipe) {
     }
     m.span(M.frame, [-0.5, low - 0.04, c - 0.5], [0.5, low, c + 0.5]);
     m.span(M.frame, [-0.45, low - 0.2, c - 0.45], [0.45, low - 0.04, c + 0.45]);
-    m.cyl(M.frame, 0.03, 0.03, 1.6, [0, low - 0.14, c + 0.3], 'x', 6);
+    m.cyl(M.frame, 0.03, 0.03, 1.6, [0, low - 0.12, c + 0.3], 'x', 6);
     for (const s of [1, -1])
-      m.cyl(M.steel, 0.07, 0.07, 0.1, [s * 0.82, low - 0.14, c + 0.3], 'x', 6);
+      m.cyl(M.steel, 0.07, 0.07, 0.1, [s * 0.82, low - 0.12, c + 0.3], 'x', 6);
   }
-  // Roof with a continuous trough hatch: coaming, eight covers, latches.
+  m.span(M.body, [-0.16, 0.95, -bay], [0.16, 1.22, bay]);
+  // Roof with a continuous trough hatch (coaming, eight covers, latches) between two running
+  // boards on brackets.
   m.slab(
     M.body,
     [
@@ -438,47 +558,60 @@ export function coveredHopper(recipe) {
     for (const s of [1, -1])
       m.box(M.frame, [0.05, 0.08, 0.1], [s * 0.42, crown + 0.06, (z0 + z1) / 2]);
   }
-  // Stub sills and bolsters, end platforms under the sloped ends, ladders, grabs, hand brake.
+  for (const s of [1, -1]) {
+    m.span(M.steel, [s * 0.66, crown + 0.07, -E - 0.12], [s * 1.04, crown + 0.1, E + 0.12]);
+    for (let i = 0; i <= 6; i++)
+      m.box(
+        M.body,
+        [0.4, 0.09, 0.05],
+        [s * 0.86, crown + 0.03, -E + 0.1 + (i * (2 * E - 0.2)) / 6],
+      );
+  }
+  for (const d of [1, -1])
+    m.span(M.steel, [-0.66, crown + 0.07, d * (E - 0.24)], [0.66, crown + 0.1, d * (E + 0.12)]);
+  // Stub sills and bolsters, end sills and platforms, ladders, grabs, hand brake.
   for (const d of [1, -1]) {
     m.span(M.frame, [-0.21, 0.68, d * 5.9], [0.21, 1.1, d * striker]);
-    m.span(M.frame, [-1.4, 0.69, d * tc - 0.2], [1.4, 1.05, d * tc + 0.2]);
-    m.span(M.frame, [-H + 0.04, 0.82, d * (striker - 0.14)], [H - 0.04, 1.1, d * striker]);
-    m.span(M.steel, [-H + 0.1, 1.1, d * (E - 0.6)], [H - 0.1, 1.14, d * (striker - 0.04)]);
-    // End ladder rising from the platform to the roof, braced back to the slope sheet.
-    const x = -d * 1.12;
-    const lz = d * (E + 0.08);
-    for (const u of [-0.21, 0.21])
-      m.box(M.body, [0.05, top - 1.14, 0.012], [x + u, (top + 1.14) / 2, lz]);
-    for (let y = 1.4; y < top - 0.1; y += 0.4)
-      m.rod(M.body, [x - 0.21, y, lz], [x + 0.21, y, lz], 0.012, 5);
-    for (const y of [1.6, 2.6, 3.6]) {
-      const back = y < knee ? bay + (y - bottom) * slope : E;
-      for (const u of [-0.21, 0.21]) m.rod(M.body, [x + u, y, lz], [x + u, y, d * back], 0.012, 4);
-    }
-    for (const s of [1, -1]) {
-      sillStep(m, M.body, s * (H - 0.05), d * (striker - 0.3), 1.12);
-      grab(
-        m,
-        M.body,
-        [s * (H + 0.02), 3.0, d * (E - 0.55)],
-        [s * (H + 0.02), 3.0, d * (E - 0.15)],
-        [s, 0, 0],
-      );
-    }
+    m.span(M.frame, [-1.4, 0.69, d * tc - 0.2], [1.4, 1.02, d * tc + 0.2]);
+    m.span(M.frame, [-H + 0.1, 0.82, d * (striker - 0.14)], [H - 0.1, 1.1, d * striker]);
+    m.span(M.steel, [-H + 0.12, 1.1, d * (E - 0.6)], [H - 0.12, 1.14, d * (striker - 0.04)]);
+    ladder(m, M.body, {
+      x: -d * 1.1,
+      z: d * E,
+      y0: 1.14,
+      y1: top - 0.05,
+      width: 0.42,
+      along: 'x',
+      out: 0.1,
+      rungs: 8,
+    });
+    ladder(m, M.body, {
+      x: -d * (H - 0.03),
+      z: d * (E - 0.3),
+      y0: 1.2,
+      y1: top - 0.05,
+      width: 0.42,
+      along: 'z',
+      out: 0.09,
+      rungs: 8,
+    });
+    for (const y of [1.6, 2.05, 2.5, 3.4])
+      grab(m, M.body, [d * (H - 0.03), y, d * (E - 0.45)], [d * (H - 0.03), y, d * E], [d, 0, 0]);
+    for (const s of [1, -1]) sillStep(m, M.body, s * (H - 0.02), d * (striker - 0.3), 1.05);
   }
-  brakeWheel(m, M, -1, 0.6, 2.2, -(striker - 0.42));
-  m.rod(M.frame, [0.6, 1.14, -(striker - 0.32)], [0.6, 1.7, -(striker - 0.32)], 0.04, 6);
-  brakeGear(m, M, -7.3, 1.6, 0.55, false);
+  brakeWheel(m, M, -1, 0.6, 2.4, -E);
+  brakeGear(m, M, -7.3, 1.55, 0.6, false);
   carMarkings(m, M, {
-    halfWidth: H + 0.03,
+    halfWidth: H,
     number: recipe.number ?? '402215',
-    markY: 3.85,
-    z: 4.6,
-    dataY: 2.25,
-    reflectY: bottom - 0.02,
-    reflectZ: [-5.0, -3.7, -1.2, 1.2, 3.7, 5.0],
+    markY: 3.2,
+    z: 4.62,
+    height: 0.3,
+    dataY: 2.42,
     ink: M.ink,
   });
+  for (const s of [1, -1])
+    reflectors(m, M, s, s * (H + 0.03), 1.14, [-7.2, -5.0, -2.6, 0, 2.6, 5.0, 7.2]);
   return { model: finishFreight(root, body, m) };
 }
 
@@ -736,88 +869,134 @@ export function wellCar(recipe) {
     wellEnd = 8.14,
     floor = 0.24,
     deck = 1.15,
-    girderTop = 1.97;
-  // Side girders: deep in the well, stepping up over the trucks; top and bottom chords and
-  // stiffeners on the outer face.
+    girderTop = 1.97,
+    end = striker - 0.02;
+  // Side girders: a deep web beside the well that rises on a diagonal to clear each truck, and
+  // steps down to a shallow sill over it. Chords and hat-section stakes stand on the outer face.
+  const lowBreak = [7.7, 8.75], // the diagonal along the web's lower edge
+    topBreak = [9.05, 9.6], // the step along its top edge
+    sillLow = 1.0,
+    sillTop = 1.5;
   const outline = [
-    [-striker + 0.02, 1.0],
-    [-(wellEnd + 0.35), 1.0],
-    [-wellEnd, floor],
-    [wellEnd, floor],
-    [wellEnd + 0.35, 1.0],
-    [striker - 0.02, 1.0],
-    [striker - 0.02, girderTop],
-    [-striker + 0.02, girderTop],
+    [-end, sillLow],
+    [-lowBreak[1], sillLow],
+    [-lowBreak[0], floor],
+    [lowBreak[0], floor],
+    [lowBreak[1], sillLow],
+    [end, sillLow],
+    [end, sillTop],
+    [topBreak[1], sillTop],
+    [topBreak[0], girderTop],
+    [-topBreak[0], girderTop],
+    [-topBreak[1], sillTop],
+    [-end, sillTop],
   ];
+  const chordX = [G - 0.12, G + 0.08];
   for (const s of [1, -1]) {
     m.slab(M.body, outline, 0.03, 'zy', [s > 0 ? G : -G + 0.03, 0, 0]);
-    m.span(
-      M.body,
-      [s * (G - 0.32), girderTop - 0.12, -striker + 0.02],
-      [s * (G + 0.03), girderTop, striker - 0.02],
-    );
-    m.span(M.body, [s * (G - 0.22), floor, -wellEnd], [s * (G + 0.03), floor + 0.1, wellEnd]);
-    for (let i = -7; i <= 7; i++)
+    const chord = (z0, y0, z1, y1, thick) => {
+      const run = Math.hypot(z1 - z0, y1 - y0);
       m.box(
         M.body,
-        [0.03, girderTop - floor - 0.22, 0.08],
-        [s * (G + 0.015), (girderTop + floor) / 2 - 0.01, i * 1.08],
+        [chordX[1] - chordX[0], thick, run],
+        [(s * (chordX[0] + chordX[1])) / 2, (y0 + y1) / 2, (z0 + z1) / 2],
+        [-Math.atan2(y1 - y0, z1 - z0), 0, 0],
       );
+    };
+    chord(-topBreak[0], girderTop - 0.08, topBreak[0], girderTop - 0.08, 0.16);
+    chord(-lowBreak[0], floor + 0.09, lowBreak[0], floor + 0.09, 0.18);
     for (const d of [1, -1]) {
-      m.box(
-        M.body,
-        [0.03, girderTop - 1.0, 0.08],
-        [s * (G + 0.015), (girderTop + 1.0) / 2, d * (wellEnd + 0.55)],
-      );
-      // Corner ladders and sill steps over the trucks.
+      chord(d * topBreak[0], girderTop - 0.06, d * topBreak[1], sillTop - 0.05, 0.1);
+      chord(d * topBreak[1], sillTop - 0.05, d * end, sillTop - 0.05, 0.1);
+      chord(d * lowBreak[0], floor + 0.05, d * lowBreak[1], sillLow + 0.05, 0.1);
+      chord(d * lowBreak[1], sillLow + 0.05, d * end, sillLow + 0.05, 0.1);
+      hatPost(m, M.body, s, G, sillLow + 0.05, girderTop - 0.1, d * 8.82, { depth: 0.07 });
+    }
+    for (let i = -4; i <= 4; i++)
+      hatPost(m, M.body, s, G, floor + 0.16, girderTop - 0.14, i * 1.72, {
+        base: 0.3,
+        crest: 0.18,
+        depth: 0.07,
+      });
+    for (const d of [1, -1]) {
+      // Corner ladder up to the end platform, its handrail, and the sill step.
       ladder(m, M.body, {
-        x: s * (G + 0.02),
-        z: d * (striker - 0.45),
-        y0: 0.65,
-        y1: girderTop + 0.4,
+        x: s * (G + 0.06),
+        z: d * (striker - 0.42),
+        y0: 0.62,
+        y1: sillTop + 0.02,
         width: 0.4,
         along: 'z',
         out: 0.05,
+        rungs: 3,
       });
-      sillStep(m, M.body, s * (G + 0.03), d * (striker - 0.15), 1.02);
+      const x = s * 1.42;
+      m.path(
+        M.body,
+        [
+          [x, sillTop - 0.02, d * 9.75],
+          [x, 2.3, d * 9.75],
+          [x, 2.3, d * (end - 0.05)],
+          [x, sillTop - 0.02, d * (end - 0.05)],
+        ],
+        0.02,
+        5,
+      );
+      m.path(
+        M.body,
+        [
+          [x, 2.3, d * (end - 0.05)],
+          [s * 0.42, 2.3, d * (end - 0.05)],
+          [s * 0.42, deck, d * (end - 0.05)],
+        ],
+        0.02,
+        5,
+      );
+      m.rod(M.body, [x, 1.75, d * (end - 0.05)], [s * 0.42, 1.75, d * (end - 0.05)], 0.016, 5);
     }
   }
-  // Well floor bearers and container guides at the four corners of the well.
+  // Well floor bearers, the bulkhead and platform at each end, and the guide arms that lead a
+  // container down into the well.
   for (let i = -5; i <= 5; i++)
     m.span(M.frame, [-G + 0.03, floor, i * 1.5 - 0.07], [G - 0.03, floor + 0.11, i * 1.5 + 0.07]);
   for (const d of [1, -1]) {
-    m.span(M.body, [-G + 0.03, 1.0, d * (wellEnd + 0.05)], [G - 0.03, deck, d * (striker - 0.02)]);
+    m.span(M.body, [-G + 0.03, 1.0, d * (wellEnd + 0.05)], [G - 0.03, deck, d * end]);
     m.span(M.frame, [-0.21, 0.68, d * (wellEnd + 0.4)], [0.21, 1.0, d * striker]);
     m.span(M.frame, [-1.4, 0.69, d * tc - 0.2], [1.4, 1.0, d * tc + 0.2]);
-    m.span(M.body, [-G + 0.03, floor, d * (wellEnd - 0.12)], [G - 0.03, deck, d * wellEnd]);
+    m.span(
+      M.body,
+      [-G + 0.03, floor, d * (wellEnd - 0.05)],
+      [G - 0.03, deck, d * (wellEnd + 0.07)],
+    );
+    m.span(M.steel, [-1.38, deck, d * (striker - 0.95)], [1.38, deck + 0.04, d * (end - 0.01)]);
     for (const s of [1, -1]) {
-      m.box(M.body, [0.1, 1.2, 0.18], [s * 1.33, deck + 0.6, d * (wellEnd + 0.03)]);
+      m.box(M.body, [0.1, 1.3, 0.2], [s * 1.33, deck + 0.65, d * (wellEnd + 0.06)]);
       m.box(
         M.body,
-        [0.08, 0.5, 0.1],
-        [s * 1.33, deck + 1.35, d * (wellEnd + 0.12)],
-        [-d * 0.5, 0, 0],
+        [0.1, 0.5, 0.12],
+        [s * 1.33, deck + 1.5, d * (wellEnd + 0.18)],
+        [d * 0.45, 0, 0],
       );
-      grab(
-        m,
+      m.rod(
         M.body,
-        [s * 0.4, deck + 0.3, d * striker],
-        [s * 1.0, deck + 0.3, d * striker],
-        [0, 0, d],
+        [s * 1.33, deck + 1.2, d * (wellEnd + 0.12)],
+        [s * 1.33, deck, d * (wellEnd + 0.95)],
+        0.04,
+        4,
       );
     }
   }
-  brakeWheel(m, M, -1, 0.75, 1.75, -(striker - 0.2), { housing: false });
-  m.box(M.frame, [0.3, 0.45, 0.14], [0.75, 1.35, -(striker - 0.12)]);
-  brakeGear(m, M, -(wellEnd + 0.9), 1.2, 0.6, false);
-  // Reporting marks on the girder ends over the trucks.
+  brakeWheel(m, M, -1, 0.92, 1.95, -(striker - 0.42), { housing: false });
+  m.box(M.frame, [0.3, 0.8, 0.14], [0.92, 1.58, -(striker - 0.49)]);
+  brakeGear(m, M, -(wellEnd + 0.75), 1.32, 0.6, false);
+  // Reporting marks between the stakes near the left end of each girder.
   for (const s of [1, -1]) {
-    const x = s * (G + 0.035),
-      z = s * (striker - 1.9);
-    sideText(m, M.lettering, 'MLNX', s, x, 1.72, z, 0.2);
-    sideText(m, M.lettering, recipe.number ?? '720318', s, x, 1.42, z, 0.16);
-    stencilBlock(m, M.lettering, s, x, 1.75, -z - s * 0.4, 0.7, 3);
-    reflectors(m, M, s, s * (G + 0.03), girderTop - 0.25, [-6, -3, 0, 3, 6]);
+    const x = s * (G + 0.005),
+      z = s * 6.02;
+    sideText(m, M.lettering, 'MLNX', s, x, 1.45, z, 0.26);
+    sideText(m, M.lettering, recipe.number ?? '720318', s, x, 1.08, z, 0.2);
+    stencilBlock(m, M.lettering, s, x, 1.45, -z, 0.9, 4);
+    reflectors(m, M, s, s * (G + 0.08), girderTop - 0.08, [-7.7, -4.6, -1.5, 1.5, 4.6, 7.7]);
   }
   m.emit(body);
   // The containers sit in the well, upper locked on the lower with interbox connectors.
@@ -836,15 +1015,15 @@ export function wellCar(recipe) {
 
 export function autorack(recipe) {
   const M = railMaterials({ body: recipe.color });
-  const perforated = sheetMat('rail-perforated-panel', recipe.panelColor ?? '#8a9093', 0.45, 0.7);
+  const panel = sheetMat('rail-perforated-panel', recipe.panelColor ?? '#8a9093', 0.45, 0.7);
   const { root, body, m, tc, striker } = freightBase(recipe, M, 'autorack');
-  const H = 1.56,
+  const H = 1.52, // outer face of the side panels; posts stand proud of it
     deck = 1.25,
-    eave = 5.55,
+    eave = 5.2,
     crown = 5.92,
     E = striker - 0.18;
   // 89 ft flatcar: side sills, deck, fishbelly centre sill, bolsters, end sills.
-  for (const s of [1, -1]) m.span(M.frame, [s * 1.48, 0.95, -striker], [s * 1.56, deck, striker]);
+  for (const s of [1, -1]) m.span(M.body, [s * 1.48, 0.93, -striker], [s * 1.58, deck, striker]);
   m.span(M.frame, [-1.5, deck - 0.06, -striker], [1.5, deck, striker]);
   m.slab(
     M.frame,
@@ -864,108 +1043,140 @@ export function autorack(recipe) {
   );
   for (const d of [1, -1]) {
     m.span(M.frame, [-1.45, 0.7, d * tc - 0.22], [1.45, deck - 0.06, d * tc + 0.22]);
-    m.span(M.frame, [-1.5, 0.82, d * (striker - 0.14)], [1.5, deck, d * striker]);
+    m.span(M.body, [-1.5, 0.82, d * (striker - 0.14)], [1.5, deck, d * striker]);
   }
-  // Rack sides: posts, perforated panels between kick plate and fascia, rails, fascia.
-  const bays = 19;
+  // Rack sides: galvanised panels ribbed along the car between painted posts with flared feet, a
+  // kick rail and a top rail, solid painted panels over the trucks and at the corners.
+  const bays = 12,
+    corner = 0.62;
+  const postAt = (i) => -(E - corner) + (i * 2 * (E - corner)) / bays;
+  const ribs = corrugations(deck + 0.2, eave - 0.12, 0.42, 0.035, 0.6);
   for (const s of [1, -1]) {
-    m.span(perforated, [s * (H - 0.08), deck + 0.2, -E], [s * (H - 0.06), eave - 0.8, E]);
-    m.span(M.body, [s * (H - 0.08), deck, -E], [s * (H - 0.02), deck + 0.2, E]);
-    m.span(M.body, [s * (H - 0.09), eave - 0.8, -E - 0.02], [s * H, eave, E + 0.02]);
-    for (const y of [deck + 0.2, 3.15, eave - 0.8])
-      m.span(M.body, [s * (H - 0.08), y - 0.05, -E], [s * (H - 0.02), y + 0.05, E]);
+    m.slab(
+      panel,
+      [
+        [s * (H - 0.06), eave - 0.12],
+        [s * (H - 0.06), deck + 0.2],
+        ...ribs.map(([y, d]) => [s * (H - 0.035 + d), y]),
+      ],
+      2 * E - 0.1,
+      'xy',
+      [0, 0, -E + 0.05],
+    );
+    m.span(M.body, [s * (H - 0.08), deck, -E], [s * (H + 0.05), deck + 0.22, E]);
+    m.span(M.body, [s * (H - 0.08), eave - 0.16, -E], [s * (H + 0.06), eave, E]);
     for (let i = 0; i <= bays; i++) {
-      const z = -E + (i * 2 * E) / bays;
-      m.box(M.body, [0.08, eave - deck - 0.8, 0.12], [s * (H - 0.04), (eave - 0.8 + deck) / 2, z]);
-      m.box(M.body, [0.02, eave - deck - 0.8, 0.2], [s * (H - 0.005), (eave - 0.8 + deck) / 2, z]);
-    }
-    for (let i = 0; i < bays; i++) {
-      const z = -E + ((i + 0.5) * 2 * E) / bays;
-      for (const y of [2.2, 4.1])
-        m.box(M.body, [0.025, 0.04, (2 * E) / bays - 0.2], [s * (H - 0.05), y, z]);
-    }
-    // Corner ladders and sill steps on the flatcar.
-    for (const d of [1, -1]) {
-      ladder(m, M.body, {
-        x: s * 1.58,
-        z: d * (striker - 0.55),
-        y0: 0.6,
-        y1: 2.6,
-        width: 0.4,
-        along: 'z',
-        out: 0.04,
+      hatPost(m, M.body, s, H - 0.03, deck + 0.2, eave - 0.14, postAt(i), {
+        base: 0.24,
+        crest: 0.13,
+        depth: 0.08,
       });
-      sillStep(m, M.body, s * 1.56, d * (striker - 0.15), 0.97);
-    }
-  }
-  // Arched roof with transverse ribs and an overhang.
-  const arch = [];
-  for (let i = 0; i <= 8; i++) {
-    const a = Math.PI * (i / 8);
-    arch.push([-Math.cos(a) * (H + 0.03), eave + Math.sin(a) * (crown - eave - 0.02)]);
-  }
-  const roof = [
-    ...arch,
-    ...arch
-      .slice()
-      .reverse()
-      .map(([x, y]) => [x * 0.985, y - 0.04]),
-  ];
-  m.slab(M.body, roof, 2 * E + 0.12, 'xy', [0, 0, -E - 0.06]);
-  for (let k = 0; k <= 12; k++) {
-    const z = -E + (k * 2 * E) / 12;
-    for (let i = 0; i < 8; i++) {
-      const [x0, y0] = arch[i],
-        [x1, y1] = arch[i + 1];
-      const len = Math.hypot(x1 - x0, y1 - y0);
-      m.box(
+      m.slab(
         M.body,
-        [len, 0.025, 0.06],
-        [(x0 + x1) / 2, (y0 + y1) / 2 + 0.01, z],
-        [0, 0, Math.atan2(y1 - y0, x1 - x0)],
+        [
+          [postAt(i) - 0.3, deck + 0.2],
+          [postAt(i) + 0.3, deck + 0.2],
+          [postAt(i) + 0.08, deck + 0.7],
+          [postAt(i) - 0.08, deck + 0.7],
+        ],
+        0.03,
+        'zy',
+        [s > 0 ? H + 0.03 : -H, 0, 0],
       );
     }
+    for (const i of [1, bays - 2])
+      m.span(
+        M.body,
+        [s * (H - 0.03), deck + 0.2, postAt(i)],
+        [s * (H + 0.015), eave - 0.14, postAt(i + 1)],
+      );
+    for (const d of [1, -1]) {
+      m.span(
+        M.body,
+        [s * (H - 0.1), deck + 0.2, d * (E - corner)],
+        [s * (H + 0.02), eave - 0.14, d * E],
+      );
+      // Full-height ladder at the right-hand corner of each side, a short one at the left.
+      ladder(m, M.body, {
+        x: s * (H + 0.06),
+        z: d * (striker - 0.5),
+        y0: 0.6,
+        y1: s * d < 0 ? eave - 0.05 : 2.3,
+        width: 0.42,
+        along: 'z',
+        out: 0.06,
+        rungs: s * d < 0 ? 10 : 4,
+      });
+      sillStep(m, M.body, s * 1.58, d * (striker - 0.15), 0.97);
+    }
   }
-  // End doors: two perforated leaves in a frame, with locking bars and a header.
+  // Galvanised roof: a bevelled arch carried down to the top rails, stiffened by pressed ribs.
+  const arch = [
+    [H + 0.06, eave],
+    [H - 0.06, eave + 0.36],
+    [H - 0.5, crown - 0.1],
+    [0, crown - 0.03],
+  ];
+  const across = (out) => {
+    const half = arch.map(([x, y]) => [x + out * 0.8, y + out]);
+    return [
+      ...half,
+      ...half
+        .slice(0, -1)
+        .reverse()
+        .map(([x, y]) => [-x, y]),
+    ];
+  };
+  const shell = (out, inner) => [...across(out), ...across(inner).reverse()];
+  m.slab(panel, shell(0, -0.04), 2 * E, 'xy', [0, 0, -E]);
+  for (let k = 0; k <= 26; k++)
+    m.slab(panel, shell(0.03, 0), 0.16, 'xy', [0, 0, -E + 0.03 + (k * (2 * E - 0.22)) / 26]);
+  // End doors: two solid leaves closing the whole end up to the roof, with a hinge post on each
+  // side, pressed stiffeners, a galvanised cap band and the lock bar over the joint.
   for (const d of [1, -1]) {
     const z = d * E;
-    m.span(M.body, [-H, eave - 0.3, z - 0.06], [H, eave, z + 0.06]);
+    m.slab(
+      M.body,
+      [
+        [-H, deck],
+        [H, deck],
+        [H, eave],
+        [-H, eave],
+      ],
+      0.06,
+      'xy',
+      [0, 0, d > 0 ? z - 0.02 : z - 0.04],
+    );
+    m.slab(panel, across(-0.02), 0.06, 'xy', [0, 0, d > 0 ? z - 0.02 : z - 0.04]);
     for (const s of [1, -1]) {
-      m.span(M.body, [s * (H - 0.12), deck, z - 0.08], [s * H, eave, z + 0.08]);
-      m.span(
-        perforated,
-        [s * 0.03, deck + 0.12, z - 0.015],
-        [s * (H - 0.14), eave - 0.34, z + 0.015],
-      );
-      for (const y of [deck + 0.15, 3.1, eave - 0.38])
-        m.span(M.body, [s * 0.03, y - 0.05, z - 0.03], [s * (H - 0.14), y + 0.05, z + 0.03]);
-      m.span(M.body, [s * 0.03, deck + 0.12, z - 0.03], [s * 0.12, eave - 0.34, z + 0.03]);
-      m.cyl(
-        M.steel,
-        0.02,
-        0.02,
-        eave - deck - 0.5,
-        [s * 0.75, (eave + deck) / 2 - 0.1, z + d * 0.05],
-        'y',
-        6,
-        true,
-      );
+      m.span(M.body, [s * (H - 0.14), deck, z - 0.08], [s * (H + 0.02), eave, z + d * 0.1]);
+      for (const y of [deck + 0.3, deck + 1.25, deck + 2.2, deck + 3.15, eave - 0.16])
+        m.span(M.body, [s * 0.14, y - 0.06, z], [s * (H - 0.16), y + 0.06, z + d * 0.075]);
+      m.span(M.body, [s * 0.07, deck + 0.1, z], [s * 0.18, eave, z + d * 0.08]);
       grab(
         m,
         M.body,
-        [s * 1.2, deck + 0.3, d * (striker - 0.02)],
-        [s * 0.6, deck + 0.3, d * (striker - 0.02)],
+        [s * 0.95, deck + 0.75, z + d * 0.06],
+        [s * 0.45, deck + 0.75, z + d * 0.06],
         [0, 0, d],
       );
     }
+    m.span(M.frame, [-0.05, deck + 0.05, z], [0.05, crown - 0.16, z + d * 0.07]);
+    m.cyl(M.steel, 0.026, 0.026, 3.6, [0, deck + 1.95, z + d * 0.1], 'y', 6, true);
+    for (const y of [deck + 0.35, deck + 1.1, deck + 3.4])
+      m.box(M.frame, [0.2, 0.16, 0.1], [0, y, z + d * 0.09]);
   }
-  brakeWheel(m, M, -1, -1.0, 2.0, -(E + 0.12));
+  brakeWheel(m, M, -1, -0.95, 2.2, -(E + 0.07));
   brakeGear(m, M, -3.0, 0.85, 0.75);
+  // Reporting marks on the painted panel nearest the left end of each side.
+  const markZ = (postAt(bays - 2) + postAt(bays - 1)) / 2;
   for (const s of [1, -1]) {
-    const x = s * (H + 0.004);
-    sideText(m, M.ink, `MLNX ${recipe.number ?? '801276'}`, s, x, eave - 0.4, s * (E - 4.2), 0.34);
-    stencilBlock(m, M.ink, s, x, eave - 0.25, -s * (E - 2.2), 1.2, 3);
-    reflectors(m, M, s, s * 1.56, 1.08, [-12, -8, -4, 0, 4, 8, 12]);
+    const x = s * (H + 0.02);
+    sideText(m, M.ink, 'MLNX', s, x, 3.75, s * markZ, 0.36);
+    sideText(m, M.ink, recipe.number ?? '801276', s, x, 3.2, s * markZ, 0.3);
+    stencilBlock(m, M.ink, s, x, 2.55, s * markZ, 1.1, 4);
+    stencilBlock(m, M.ink, s, x, 3.2, -s * markZ, 1.1, 3);
+    reflectors(m, M, s, s * 1.58, 1.08, [-12, -8, -4, 0, 4, 8, 12]);
   }
   return { model: finishFreight(root, body, m) };
 }
@@ -1063,12 +1274,7 @@ export function gondola(recipe) {
     m.span(M.body, [s * H - 0.02, sill - 0.06, -E], [s * (H + 0.05), sill + 0.14, E]);
     for (let i = 0; i <= 12; i++) {
       const z = -E + 0.6 + (i * (2 * E - 1.2)) / 12;
-      m.box(M.body, [0.05, top - sill - 0.12, 0.1], [s * (H + 0.025), (top + sill) / 2 - 0.03, z]);
-      m.box(
-        M.body,
-        [0.015, top - sill - 0.12, 0.17],
-        [s * (H + 0.006), (top + sill) / 2 - 0.03, z],
-      );
+      hatPost(m, M.body, s, H, sill + 0.05, top - 0.04, z, { depth: 0.07 });
     }
     for (const d of [1, -1]) {
       ladder(m, M.body, {
@@ -1097,32 +1303,54 @@ export function gondola(recipe) {
       'xy',
       [0, 0, d > 0 ? E - 0.025 : -E],
     );
-    for (const y of [1.45, 1.95, 2.42])
-      m.box(M.body, [2 * H - 0.2, 0.1, 0.07], [0, y, d * (E + 0.035)]);
+    const wave = corrugations(sill + 0.18, top - 0.08, 0.35, 0.085, 0.34);
+    m.slab(
+      M.body,
+      [
+        [d * (E - 0.01), top - 0.08],
+        [d * (E - 0.01), sill + 0.18],
+        ...wave.map(([y, out]) => [d * (E + out), y]),
+      ],
+      2 * H - 0.22,
+      'zy',
+      [H - 0.11, 0, 0],
+    );
     for (const s of [1, -1])
       m.box(M.body, [0.12, top - sill, 0.12], [s * (H - 0.04), (top + sill) / 2, d * (E - 0.03)]);
-    m.box(M.body, [0.12, top - sill, 0.06], [0, (top + sill) / 2, d * (E + 0.03)]);
+    ladder(m, M.body, {
+      x: -d * 1.1,
+      z: d * (E + 0.08),
+      y0: sill + 0.1,
+      y1: top - 0.1,
+      width: 0.42,
+      along: 'x',
+      out: 0.08,
+      rungs: 4,
+    });
     grab(
       m,
       M.body,
-      [d * 0.25, floor + 0.2, d * (E + 0.07)],
-      [d * 0.8, floor + 0.2, d * (E + 0.07)],
+      [d * 0.35, floor + 0.2, d * (E + 0.08)],
+      [d * 0.9, floor + 0.2, d * (E + 0.08)],
       [0, 0, d],
     );
   }
   brakeWheel(m, M, -1, 0.85, 2.15, -(E + 0.08), { housing: true });
-  m.span(M.steel, [0.45, 1.3, -(E + 0.42)], [1.25, 1.34, -(E + 0.07)]);
+  m.span(M.steel, [0.45, 1.3, -(E + 0.38)], [1.25, 1.34, -(E + 0.07)]);
   brakeGear(m, M, -0.5, 0.86);
+  // Markings lie on the sheet between two posts, reflectors along the sill.
   carMarkings(m, M, {
-    halfWidth: H + 0.025,
+    halfWidth: H,
     number: recipe.number ?? '355207',
     markY: 2.2,
-    z: 5.0,
+    z: 5.46,
     height: 0.24,
-    dataY: 1.55,
-    reflectY: sill + 0.04,
-    reflectZ: [-7, -3.5, 0, 3.5, 7],
   });
+  for (const s of [1, -1]) {
+    stencilBlock(m, M.lettering, s, s * (H + 0.004), 1.55, s * 5.46, 0.85, 4);
+    stencilBlock(m, M.lettering, s, s * (H + 0.004), 1.55, -s * 5.46, 0.85, 3);
+    reflectors(m, M, s, s * (H + 0.05), sill + 0.04, [-7, -3.5, 0, 3.5, 7]);
+  }
   const load = scrapLoad(H - 0.08, E - 0.12, floor, top + 0.18);
   return { model: finishFreight(root, body, m, [load]) };
 }
@@ -1229,20 +1457,12 @@ export function centerbeam(recipe) {
   brakeGear(m, M, -4.0, 0.85, 0.75);
   for (const s of [1, -1]) {
     const x = s * (H + 0.004);
-    sideText(
-      m,
-      M.lettering,
-      `MLNX ${recipe.number ?? '603418'}`,
-      s,
-      x,
-      1.07,
-      s * (striker - 3.6),
-      0.17,
-    );
-    stencilBlock(m, M.lettering, s, x, 1.12, -s * (striker - 3.2), 0.9, 2);
+    sideText(m, M.lettering, `MLNX ${recipe.number ?? '603418'}`, s, x, 1.07, s * 8.27, 0.17);
+    stencilBlock(m, M.lettering, s, x, 1.12, -s * 8.27, 0.9, 2);
   }
   m.emit(body);
-  // Lumber: five tiers of wrapped bundles each side, leaning on the beam, strapped down.
+  // Lumber: bundles stacked four long on each side, leaning on the beam and strapped down. One
+  // stack a side stands a tier lower, and some bundles are bare boards.
   const load = group('load');
   const l = new Mesher();
   const bundleLen = (2 * B - 0.5 - 3 * 0.12) / 4;
@@ -1253,18 +1473,20 @@ export function centerbeam(recipe) {
       .multiply(new T.Matrix4().makeRotationZ(s * angle))
       .multiply(new T.Matrix4().makeTranslation(-pivot.x, -pivot.y, 0));
     const p = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(toWorld).toArray();
-    for (let tier = 0; tier < 5; tier++)
-      for (let k = 0; k < 4; k++) {
+    const tiers = s > 0 ? [4, 4, 3, 4] : [4, 3, 4, 4];
+    for (let k = 0; k < 4; k++)
+      for (let tier = 0; tier < tiers[k]; tier++) {
+        const cover = (tier + 2 * k + (s > 0 ? 1 : 0)) % 3 ? wrap : lumber;
         const z0 = -B + 0.25 + k * (bundleLen + 0.12),
           z1 = z0 + bundleLen;
         const y0 = deck + 0.1 + tier * 0.62,
           y1 = y0 + 0.58;
         const xa = s * 0.22,
           xb = s * 1.5;
-        l.face(wrap, [p(xa, y1, z0), p(xb, y1, z0), p(xb, y1, z1), p(xa, y1, z1)], [0, 1, 0]);
-        l.face(wrap, [p(xb, y0, z0), p(xb, y1, z0), p(xb, y1, z1), p(xb, y0, z1)], [s, 0, 0]);
-        l.face(wrap, [p(xa, y0, z0), p(xa, y1, z0), p(xa, y1, z1), p(xa, y0, z1)], [-s, 0, 0]);
-        l.face(wrap, [p(xa, y0, z0), p(xb, y0, z0), p(xb, y0, z1), p(xa, y0, z1)], [0, -1, 0]);
+        l.face(cover, [p(xa, y1, z0), p(xb, y1, z0), p(xb, y1, z1), p(xa, y1, z1)], [0, 1, 0]);
+        l.face(cover, [p(xb, y0, z0), p(xb, y1, z0), p(xb, y1, z1), p(xb, y0, z1)], [s, 0, 0]);
+        l.face(cover, [p(xa, y0, z0), p(xa, y1, z0), p(xa, y1, z1), p(xa, y0, z1)], [-s, 0, 0]);
+        l.face(cover, [p(xa, y0, z0), p(xb, y0, z0), p(xb, y0, z1), p(xa, y0, z1)], [0, -1, 0]);
         l.face(lumber, [p(xa, y0, z1), p(xb, y0, z1), p(xb, y1, z1), p(xa, y1, z1)], [0, 0, 1]);
         l.face(lumber, [p(xa, y0, z0), p(xb, y0, z0), p(xb, y1, z0), p(xa, y1, z0)], [0, 0, -1]);
         // Dunnage strips under the upper bundles, visible at the outer face.
@@ -1284,9 +1506,10 @@ export function centerbeam(recipe) {
           }
       }
     // Straps from the top chord over the load to winches on the side sill.
-    const corner = p(s * 1.5, deck + 0.1 + 5 * 0.62 - 0.04, 0);
     for (let k = 0; k < 8; k++) {
       const z = -B + 1.3 + (k * (2 * B - 2.6)) / 7;
+      const stack = tiers[Math.min(3, Math.floor((z + B - 0.19) / (bundleLen + 0.12)))];
+      const corner = p(s * 1.5, deck + 0.1 + stack * 0.62 - 0.04, 0);
       l.path(
         M.safety,
         [

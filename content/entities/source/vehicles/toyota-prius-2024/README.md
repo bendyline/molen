@@ -23,3 +23,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2024 Toyota Prius Excel PHEV - Silver Metallic - 10-2024, Side](https://commons.wikimedia.org/wiki/File:2024_Toyota_Prius_Excel_PHEV_-_1987cc_2.0_(225PS)_Plug-in_Hybrid_-_Silver_Metallic_-_10-2024,_Side.jpg) — Harvey Bold, CC0 (side profile)
 - [Toyota PRIUS HEV Z (6AA-MXWH60-AHXHB) rear](https://commons.wikimedia.org/wiki/File:Toyota_PRIUS_HEV_Z_(6AA-MXWH60-AHXHB)_rear.jpg) — Tokumeigakarinoaoshima, CC0 (straight rear)
 - [Toyota PRIUS Z 2WD (6AA-MXWH60-AHXHB) interior](https://commons.wikimedia.org/wiki/File:Toyota_PRIUS_Z_2WD_(6AA-MXWH60-AHXHB)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/toyota-prius-2024.mjs`: one arc from the nose tip over a peak behind the front seats to a high tail, side windows tapering to a blade, and a flank crease that dives from haunch to sill. The front lamps are plain swept strips, not the maker's own graphic, and the tail is a black panel with one level light bar. Only the front doors have visible handles; the rear ones, hidden in the window corners on the car, are not drawn.

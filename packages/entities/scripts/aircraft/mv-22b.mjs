@@ -1,7 +1,6 @@
 /** MV-22B, from the USAF rescue arrangement and cited cockpit photography.
  * Geometry is original; dimensions without an independent drawing remain estimates. */
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitLiner } from './cockpit-fit.mjs';
+import { cockpitBulkhead, cockpitLiner, dashboardCover } from './cockpit-fit.mjs';
 import {
   bar,
   lathe,
@@ -12,7 +11,13 @@ import {
   contour as section,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { ventOutlet } from './ga-interior.mjs';
+import { artDisc, artLine } from './gauge-atlas.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { breakers, centreConsole, slingSeat, switchPanel } from './heli-cockpit.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
+import { placard } from './light-heli-cabin.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -52,7 +57,7 @@ function v22Stick(d, P, { height, rake }) {
     P.tread,
   );
   const top = [0, height, rake];
-  d.add(bar([0, 0.09, 0], top, 0.013, 14, 0.012), P.alloy);
+  d.add(bar([0, 0.09, 0], top, 0.013, 14, 0.012), P.black);
   const grip = [
     [
       P.grip,
@@ -147,8 +152,11 @@ export const mv22Frame = () => ({
   cy: 1.9,
   ry: 1.3,
   cabinZ: 5.85,
+  // The crew door is on the right, behind the cockpit.
+  boards: -1,
   cabinWidth: 2.1,
-  eye: [0.62, 2.65, 5.85],
+  // The aircraft commander's seat is the right one, as in helicopters.
+  eye: [-0.62, 2.65, 5.85],
   panelZ: 6.65,
   floor: 1.05,
 });
@@ -598,7 +606,8 @@ export function buildMV22(s) {
       source: 'yawInput',
       property: 'rotation',
       axis: 'y',
-      scale: -0.35,
+      // Right rudder swings the trailing edge right (-X).
+      scale: 0.35,
     });
     ellipsoid(d, [side * 2.77, 5.43, -7.8], [0.055, 0.055, 0.1], d.red, 8);
   }
@@ -930,14 +939,23 @@ export function buildMV22(s) {
 function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'MV22-cabin'),
-    ins = instrumentGeometry(cabin, 'MV22'),
-    { bindings, derived, ink, black } = ins,
-    pt = panelTools(d);
+    ins = instrumentGeometry(cabin, 'MV22', { style: 'modern', flange: true }),
+    { bindings, derived, ink, black } = ins;
   const P = partPalette();
-  const face = mat('MV22-panel', '#343f3f', { side: T.DoubleSide }),
-    liner = mat('MV22-liner', '#808884', { side: T.DoubleSide }),
-    seat = mat('MV22-seat', '#4b5550'),
-    belt = mat('MV22-belts', '#aaa99b');
+  const face = mat('MV22-panel', '#2d3335', { side: T.DoubleSide }),
+    liner = mat('MV22-liner', '#666d6b', { side: T.DoubleSide }),
+    deck = mat('MV22-deck', '#565c5a', { roughness: 0.95 }),
+    cushion = mat('MV22-seat', '#3b413e', { roughness: 0.95 }),
+    shell = mat('MV22-seat-shell', '#2f3537', { roughness: 0.8 }),
+    belt = mat('MV22-belts', '#4a4d42', { roughness: 0.95 });
+  // One gray for posts, roof and walls, so the lining does not show the skin's own triangles.
+  root.userData.cabinLining = {
+    frame: '#626967',
+    ceiling: '#656c6a',
+    wall: '#646b69',
+    floor: '#565c5a',
+    sill: '#474d4c',
+  };
   const sources = Object.fromEntries(
     [
       'airspeed',
@@ -996,113 +1014,95 @@ function cockpit(root, m) {
     [505, 805],
     [505, 730],
   ].map(([u, v]) => at(u, v));
-  // Four 0.27 m multifunction displays, primary flight displays outboard (cockpit photograph). The
-  // outer pair sits inboard enough that the attitude card's square mask stays behind the panel
-  // and the radio heads above it, inside the side glazing.
-  const displayXs = [0.68, 0.4, -0.4, -0.68],
-    holes = [0.68, -0.68].map((x) => rect(x, py(602), 0.15, 0.12, z));
-  holes.push(rect(px(783), py(615), 0.085, 0.085, z));
-  sheet(d, contour, face, [0, 0, -1], holes);
+  // Six-inch multifunction displays, a pair before each pilot, keys on all four sides of the
+  // bezel (cockpit photographs): attitude outboard; inboard the right pilot's map and the left
+  // pilot's engine page.
+  sheet(d, contour, face, [0, 0, -1]);
   outline(d, contour, 0.011, m.dark);
-  // Each display is its own square bezel, buttons on all four sides, with panel showing in the
-  // 2.5 cm gap between a pilot's pair (cockpit photographs): the bezel frames the recessed screen.
-  const bezel = mat('MV22-display-bezel', '#1e2427', { roughness: 0.7 }),
-    bw = 0.255,
-    sw = 0.205,
-    sh = 0.255,
-    sy = -0.008,
-    front = z - 0.016;
-  for (const [i, x] of displayXs.entries()) {
-    const y = py(630),
-      screen = rect(x, y + sy, sw, sh, z - 0.004),
-      hole = i === 0 || i === 3 ? [rect(x, py(602), 0.15, 0.12, z - 0.004)] : [];
-    sheet(d, screen, black, [0, 0, -1], hole);
-    const top = y + sy + sh / 2,
-      bottom = y + sy - sh / 2;
-    d.box([bw, y + 0.16 - top, 0.016], [x, (y + 0.16 + top) / 2, z - 0.008], bezel);
-    d.box([bw, bottom - (y - 0.16), 0.016], [x, (bottom + y - 0.16) / 2, z - 0.008], bezel);
-    for (const side of [-1, 1]) {
-      d.box([(bw - sw) / 2, sh, 0.016], [x + (side * (bw + sw)) / 4, y + sy, z - 0.008], bezel);
-      for (let j = 0; j < 6; j++) {
-        const by = y - 0.118 + j * 0.048;
-        d.box([0.012, 0.016, 0.005], [x + side * 0.115, by, front - 0.0025], face);
-        d.box([0.006, 0.002, 0.001], [x + side * 0.115, by, front - 0.0055], ink);
-      }
-    }
-    for (let j = 0; j < 5; j++)
-      d.box([0.024, 0.013, 0.005], [x - 0.08 + j * 0.04, y + 0.14, front - 0.0025], face);
-    for (let j = 0; j < 4; j++)
-      d.box([0.022, 0.011, 0.005], [x - 0.06 + j * 0.04, y - 0.148, front - 0.0025], face);
-    pt.knob(x - 0.106, y - 0.148, front - 0.0065, 0.008);
-    pt.knob(x + 0.106, y - 0.148, front - 0.0065, 0.008);
-    if (i === 0 || i === 3) {
-      ins.horizon(`pfd-${i}`, [x, py(602), z + 0.018], 0.15, 0.12, { blankBackdrop: true });
-      ins.readout(`tas-${i}`, [x + 0.075, y - 0.045, z - 0.012], 'knots', 3, 0.019);
-      ins.readout(`alt-${i}`, [x - 0.06, y - 0.045, z - 0.012], 'feet', 5, 0.018, ink, true);
-      ins.readout(`heading-${i}`, [x + 0.065, y - 0.106, z - 0.012], 'headingDegrees', 3, 0.019);
-      ins.dial(
-        `vsi-${i}`,
-        [x - 0.065, y - 0.105, z - 0.012],
-        0.03,
-        'verticalFpm',
-        [
-          [-4000, -2.4],
-          [0, 0],
-          [4000, 2.4],
+  for (const [name, x, page] of [
+    ['right-map', -0.4, 'nd'],
+    ['right-flight', -0.68, 'pfd'],
+    ['left-flight', 0.68, 'pfd'],
+    ['left-engine', 0.4, 'engine'],
+  ])
+    glassScreen(cabin, `MV22-${name}`, {
+      at: [x, py(630), z - 0.003],
+      size: [0.166, 0.166],
+      page,
+      style: 'efis',
+      engine: 'turboshaft',
+      bezel: {
+        width: 0.038,
+        depth: 0.016,
+        colour: '#1d2224',
+        keyColour: '#454c4e',
+        keys: { top: 5, bottom: 4, left: 6, right: 6 },
+        knobs: [
+          [-0.104, -0.104, 0.007],
+          [0.104, -0.104, 0.007],
         ],
-        [-4000, 0, 4000],
-        'FPM',
-        { tickLabels: { '-4000': '-4', 4000: '4' } },
-      );
-      for (const [text, xx, yy] of [
-        ['TAS', x + 0.075, y - 0.024],
-        ['GEO FT', x - 0.06, y - 0.024],
-        ['TRUE', x + 0.065, y - 0.086],
-      ])
-        d.text(text, [xx, yy, z - 0.013], 0.009, Math.PI, ink);
-    } else {
-      for (let j = 1; j <= 2; j++) {
-        sources[`engine${j}`] = {
-          component: 'aircraftState',
-          path: ['engines', `engine-${j}`, 'rpm'],
-        };
-        derived[`enginePercent${j}`] = { op: 'multiply', args: [`engine${j}`, 100] };
-        const xx = x + (j === 1 ? 0.056 : -0.056);
-        ins.dial(
-          `rpm-${i}-${j}`,
-          [xx, y + 0.07, z - 0.012],
-          0.04,
-          `enginePercent${j}`,
-          [
-            [0, -2.4],
-            [100, 2.4],
-          ],
-          [0, 50, 100],
-          `RPM ${j}`,
-        );
-      }
-      ins.dial(
-        `nacelle-gauge-${i}`,
-        [x, y - 0.033, z - 0.012],
-        0.042,
-        'nacelleDegrees',
-        [
-          [0, -Math.PI / 2],
-          [90, 0],
-        ],
-        [0, 45, 90],
-        'NAC',
-      );
-      d.text('SIM RPM %', [x, y - 0.095, z - 0.013], 0.014, Math.PI, ink, 'display');
-      d.text('TEMP / FUEL --', [x, y - 0.112, z - 0.013], 0.012, Math.PI, ink);
-    }
+      },
+    });
+  // The small display at the head of the center column (cockpit photographs) and, right of it,
+  // the standby attitude, airspeed and altitude. What the photographed display showed is not
+  // legible: here it carries the nacelle angle and both proprotors' speed.
+  const small = [px(650), 2.083];
+  switchPanel(cabin, 'MV22-center-display', {
+    at: [...small, z - 0.003],
+    size: [0.2, 0.135],
+    depth: 0.012,
+    colour: '#1d2224',
+    detail: 0.5,
+  });
+  d.box([0.152, 0.094, 0.002], [small[0] + 0.014, small[1], z - 0.0045], black);
+  for (const y of [0.032, -0.032])
+    d.add(new T.CylinderGeometry(0.0075, 0.009, 0.014, 14).rotateX(Math.PI / 2), P.black, [
+      small[0] - 0.081,
+      small[1] + y,
+      z - 0.01,
+    ]);
+  const flat = { square: false, bezel: { lip: 0.0008, back: 0.0006, outer: 1.03, segments: 24 } };
+  ins.dial(
+    'nacelle',
+    [small[0] + 0.05, small[1], z - 0.0078],
+    0.035,
+    'nacelleDegrees',
+    [
+      [0, -Math.PI / 2],
+      [90, 0],
+    ],
+    [0, 30, 60, 90],
+    'NACELLE DEG',
+    { minorStep: 10, ...flat },
+  );
+  for (let j = 1; j <= 2; j++) {
+    sources[`engine${j}`] = {
+      component: 'aircraftState',
+      path: ['engines', `engine-${j}`, 'rpm'],
+    };
+    derived[`enginePercent${j}`] = { op: 'multiply', args: [`engine${j}`, 100] };
   }
-  // Offset three-instrument standby cluster, with a blank navigational indicator below.
-  ins.horizon('standby', at(783, 615, 0.018), 0.085, 0.085, { round: true, blankBackdrop: true });
+  ins.twin(
+    'rpm',
+    [small[0] - 0.024, small[1], z - 0.0078],
+    0.035,
+    [
+      { label: '1', source: 'enginePercent1', kind: 'broad' },
+      { label: '2', source: 'enginePercent2', kind: 'lance', material: '#efbe45' },
+    ],
+    [
+      [0, -2.36],
+      [120, 2.36],
+    ],
+    [0, 20, 40, 60, 80, 100, 120],
+    'NR % 1 / 2',
+    { minorStep: 10, ...flat },
+  );
+  ins.attitude('standby', at(783, 612, -0.004), 0.037);
   ins.dial(
     'standby-speed',
-    at(853, 580, -0.006),
-    0.041,
+    at(856, 578, -0.004),
+    0.031,
     'knots',
     [
       [0, -2.4],
@@ -1111,147 +1111,171 @@ function cockpit(root, m) {
       [350, 2.4],
     ],
     [0, 100, 200, 300],
-    'TAS',
+    'KNOTS',
+    { minorStep: 20 },
   );
-  ins.altimeter('standby-altitude', at(853, 645, -0.006), 0.041, 'feet');
-  d.add(new T.CircleGeometry(0.056, 28).rotateY(Math.PI), black, at(851, 725, -0.006));
-  d.ring(0.057, 0.005, at(851, 725, -0.01), m.metal);
-  d.text('NAV --', at(851, 725, -0.012), 0.011, Math.PI, ink, 'display');
-  // The small display beside the standby instruments at the head of the centre column (cockpit
-  // photographs); the landing gear, flap and parking brake stand at the console's foot.
-  d.box([0.2, 0.135, 0.012], [px(650), 2.083, z - 0.006], m.dark);
-  d.box([0.15, 0.1, 0.004], [px(650) + 0.012, 2.083, z - 0.013], black);
-  for (const y of [2.113, 2.053]) pt.knob(px(650) - 0.082, y, z - 0.018, 0.009);
-  // Upper autoflight controller and side radio windows. No invented modes or values.
-  beveledBox(d, [0.82, 0.145, 0.12], [0, 2.22, 6.72], face, 0.012);
-  for (let i = 0; i < 6; i++) {
-    pt.knob(-0.34 + i * 0.135, 2.21, 6.65, 0.017);
-    d.box([0.035, 0.026, 0.012], [-0.34 + i * 0.135, 2.17, 6.65], m.dark);
-  }
-  d.text('AFCS', [0, 2.274, 6.65], 0.015, Math.PI, ink);
-  // Radio heads sit on the panel's top edge, under the side glazing (x 0.89 m there); they also
-  // hide the top of each attitude card's mask.
+  ins.altimeter('standby-altitude', at(856, 643, -0.004), 0.031, 'feet');
+  // The round green scope low on the right of the column, dark with nothing to show, and the
+  // radio call plate under it.
+  placard(cabin, 'MV22-scope', at(853, 712, -0.004), 0.082, 0.082, {
+    face: '#1d2224',
+    ink: '#0d1112',
+    detail: 0.6,
+    art: [
+      artDisc(36, '#4a5153'),
+      artDisc(34, '#0b1a12'),
+      artDisc(23, '#2c6a45'),
+      artDisc(22.4, '#0b1a12'),
+      artDisc(10, '#2c6a45'),
+      artDisc(9.4, '#0b1a12'),
+      ...Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI) / 6,
+          p = (r) => [Math.sin(a) * r, Math.cos(a) * r];
+        return artLine(p(28), p(32), 0.8, '#3c8f5c');
+      }),
+    ].join(''),
+  });
+  placard(cabin, 'MV22-radio-call', at(853, 748, -0.002), 0.07, 0.02, {
+    face: '#1d2224',
+    ink: '#d8dace',
+    lines: [
+      ['RADIO CALL', 4, -4],
+      ['168241', 5, 4],
+    ],
+  });
+  // Autoflight controller proud of the glareshield's middle, a radio head either side of it.
+  d.add(roundedBox([0.56, 0.135, 0.14], 0.012, 1), face, [0, 2.273, 6.665]);
+  switchPanel(cabin, 'MV22-flight-director', {
+    at: [0, 2.273, 6.5945],
+    size: [0.54, 0.118],
+    rows: [
+      ['B CPLD', 'B HOVER', 'N 180', 'N 3000', 'N 200', 'N 110', 'B APPR', 'B NAV'],
+      ['B BRG', 'B WPT', 'K HDG', 'K ALT', 'K RAD ALT', 'K AIRSPD', 'B VERT', 'B TEST'],
+    ],
+    weights: [1, 1.2],
+    depth: 0.004,
+    colour: '#1f2527',
+    detail: 0.5,
+  });
   for (const side of [-1, 1]) {
-    beveledBox(d, [0.4, 0.075, 0.08], [side * 0.68, 2.295, 6.68], face, 0.01);
-    d.box([0.24, 0.026, 0.01], [side * 0.66, 2.295, 6.636], black);
-    pt.knob(side * 0.83, 2.295, 6.63, 0.017);
+    d.add(roundedBox([0.52, 0.078, 0.09], 0.01, 1), face, [side * 0.56, 2.291, 6.685]);
+    switchPanel(cabin, `MV22-radio-head-${side}`, {
+      at: [side * 0.565, 2.291, 6.6395],
+      size: [0.46, 0.062],
+      rows: [['B MASTER CAUT', 'k VOL', 'N 251.000', 'N 126.200', 'k CHAN', 'A !FIRE']],
+      depth: 0.004,
+      colour: '#1f2527',
+      detail: 0.42,
+    });
   }
-  d.box([1.7, 0.055, 0.22], [0, 2.155, 6.78], m.dark);
-  // The centre pedestal between the seats, as in the cockpit photographs: the central display at
-  // its head under the panel, the two keypads side by side below it and, at its foot, the landing
-  // gear handle, the flap lever and the parking brake handle (control stations, below). Its foot
-  // stands on the crew deck; its head stays under the centre column's standby instruments and
-  // inside the inboard displays' edges as seen from either seat.
-  const consoleAt = [0.045, 1.78, 6.3],
-    tilt = 0.55,
-    onConsole = (x, y, zz = -0.046) => [
-      consoleAt[0] + x,
-      consoleAt[1] + y * Math.cos(tilt) - zz * Math.sin(tilt),
-      consoleAt[2] + y * Math.sin(tilt) + zz * Math.cos(tilt),
-    ];
-  const console = group(cabin, 'MV22-console', consoleAt);
-  console.rotation.x = tilt;
-  const cd = detailKit(console, console.name),
-    cp = panelTools(cd);
-  beveledBox(cd, [0.5, 0.88, 0.09], [0, -0.05, 0], face, 0.025);
-  cd.box([0.26, 0.2, 0.02], [0, 0.255, -0.06], black);
-  outline(cd, rect(0, 0.255, 0.31, 0.25, -0.075), 0.01, m.dark);
-  cd.text('NAVIGATION --', [0, 0.255, -0.078], 0.018, Math.PI, ink);
+  // The glareshield's deck, from the panel's top edge to the foot of the windscreen.
+  dashboardCover(
+    d,
+    [
+      [-0.978, 2.148, z],
+      [-0.89, 2.26, z],
+      [0.89, 2.26, z],
+      [0.978, 2.148, z],
+    ],
+    [
+      [-0.955, 2.13, 6.7],
+      [-0.79, 2.13, 7.08],
+      [0, 2.13, 7.2],
+      [0.79, 2.13, 7.08],
+      [0.955, 2.13, 6.7],
+    ],
+    m.dark,
+  );
+  // One black column runs from under the standby instruments down between the seats (cockpit
+  // photographs): the large display at its head, two keypads side by side on the slope below and,
+  // on the level foot, the gear handle, flap lever and parking brake (control stations, below).
+  const console = group(cabin, 'MV22-console', [0.045, 0, 0]),
+    cd = detailKit(console, console.name),
+    [[head], [slope, reach], [shelf, long]] = centreConsole(
+      cd,
+      console,
+      'MV22-console-face',
+      [
+        [1.965, 6.625],
+        [1.735, 6.475],
+        [1.6, 6.17],
+        [1.565, 5.79],
+      ],
+      { half: 0.2, floor: 1.38, front: [1.9, 6.7], material: face },
+    );
+  glassScreen(head, 'MV22-control-display', {
+    at: [0, 0, -0.004],
+    size: [0.17, 0.176],
+    page: 'text',
+    style: 'efis',
+    lines: [
+      'FLT PLAN     1/3',
+      '',
+      '01 KNKX',
+      '02 WPT  047  8.4',
+      '03 WPT  051 12.6',
+      '',
+      'GS 240  ETE 6:24',
+    ],
+    bezel: {
+      width: [0.036, 0.034],
+      depth: 0.014,
+      colour: '#1d2224',
+      keyColour: '#454c4e',
+      keys: { bottom: 6, left: 7, right: 7 },
+      knobs: [
+        [-0.104, -0.106, 0.007],
+        [0.104, -0.106, 0.007],
+      ],
+    },
+  });
+  const keys = [
+    ['B COM', 'B NAV', 'B IFF', 'B MSN', 'B TST'],
+    ['B 1', 'B 2', 'B 3', 'B A', 'B B'],
+    ['B 4', 'B 5', 'B 6', 'B C', 'B D'],
+    ['B 7', 'B 8', 'B 9', 'B E', 'B F'],
+    ['B .', 'B 0', 'B -', 'B N', 'B S'],
+    ['B DIR', 'B FPL', 'B MARK', 'B CLR', 'B ENT'],
+  ];
   for (const side of [-1, 1])
-    for (let row = 0; row < 6; row++)
-      for (let col = 0; col < 5; col++) {
-        const x = side * 0.12 + (col - 2) * 0.038,
-          y = 0.085 - row * 0.047;
-        cd.box([0.031, 0.028, 0.012], [x, y, -0.065], m.dark);
-        cd.text(
-          row < 2 ? String((row * 5 + col) % 10) : ['NAV', 'COM', 'ENT', 'CLR', 'FPL'][col],
-          [x, y, -0.073],
-          0.008,
-          Math.PI,
-          ink,
-        );
-      }
-  for (const side of [-1, 1]) cp.knob(side * 0.2, 0.33, -0.08, 0.014);
-  // Gear, flap and brake plate at the pedestal's foot.
-  cd.box([0.44, 0.17, 0.008], [0, -0.27, -0.049], m.dark);
-  outline(cd, rect(0, -0.27, 0.44, 0.17, -0.0535), 0.0012, ink);
+    switchPanel(slope, `MV22-keypad-${side}`, {
+      at: [side * 0.097, 0, -0.004],
+      size: [0.188, reach - 0.03],
+      rows: keys,
+      colour: '#1f2527',
+      detail: 0.42,
+    });
+  // Straight below the keypads, clear of the seats' armoured sides as each pilot looks down.
+  const footAt = long / 2 - 0.1;
+  switchPanel(shelf, 'MV22-foot-plate', {
+    at: [0, footAt - 0.01, -0.002],
+    size: [0.382, 0.165],
+    depth: 0.006,
+    colour: '#1f2527',
+    detail: 0.3,
+  });
+  for (const side of [-1, 1])
+    switchPanel(shelf, `MV22-interphone-${side}`, {
+      at: [side * 0.097, -long / 2 + 0.09, -0.004],
+      size: [0.188, 0.155],
+      title: side > 0 ? 'LEFT ICS' : 'RIGHT ICS',
+      rows: [
+        ['T 1', 'T 2', 'T 3', 'T 4', 'T NAV'],
+        ['K VOL', 'K TX', 'D HOT MIC'],
+      ],
+      colour: '#1f2527',
+      detail: 0.42,
+    });
   cd.finish();
-  const overhead = group(cabin, 'MV22-overhead', [0, 2.79, 4.5]);
-  overhead.rotation.x = -Math.PI / 2;
-  const od = detailKit(overhead, overhead.name),
-    op = panelTools(od);
-  beveledBox(od, [1.45, 1.7, 0.06], [0, 0, 0], face, 0.015);
-  // Central controls follow the rescue manual's lighting/APU/engine sequence.
-  for (const [label, y, h] of [
-    ['LIGHTING', -0.58, 0.44],
-    ['APU / ECS', -0.1, 0.46],
-    ['ENGINE CONTROL', 0.43, 0.56],
-  ]) {
-    outline(od, rect(0, y, 0.43, h, -0.035), 0.003, ink);
-    od.text(label, [0, y + h / 2 - 0.045, -0.039], 0.017, Math.PI, ink);
-  }
-  for (const x of [-0.11, 0.11]) {
-    op.knob(x, -0.52, -0.05, 0.035);
-    op.knob(x, -0.68, -0.05, 0.024);
-  }
-  op.knob(0.055, -0.12, -0.055, 0.035);
-  od.box([0.065, 0.08, 0.035], [-0.12, -0.12, -0.06], d.red);
-  od.text('ECS', [-0.12, -0.045, -0.04], 0.015, Math.PI, ink);
-  od.text('APU', [0.055, -0.045, -0.04], 0.015, Math.PI, ink);
   for (const side of [-1, 1]) {
-    od.box([0.065, 0.22, 0.035], [side * 0.12, 0.4, -0.055], black);
-    od.box([0.085, 0.1, 0.045], [side * 0.12, 0.45, -0.078], d.red);
-    od.text(side > 0 ? 'LEFT' : 'RIGHT', [side * 0.12, 0.59, -0.04], 0.012, Math.PI, ink);
-  }
-  od.rod([0, 0.25, -0.05], [0, 0.5, -0.05], 0.012, m.metal);
-  od.box([0.07, 0.04, 0.05], [0, 0.32, -0.075], d.red);
-  od.text('ROTOR BRAKE', [0, 0.2, -0.04], 0.012, Math.PI, ink);
-  // Side banks retain their distinct switch versus circuit-breaker groupings.
-  for (const side of [-1, 1])
-    for (const [row, y] of [-0.43, 0.35].entries()) {
-      const x = side * 0.49;
-      outline(od, rect(x, y, 0.42, 0.7, -0.035), 0.003, ink);
-      od.text(
-        side > 0 ? (row ? 'ELECTRICAL' : 'LIGHTS') : row ? 'CIRCUIT BREAKERS' : 'AIR SYSTEMS',
-        [x, y + 0.3, -0.04],
-        0.014,
-        Math.PI,
-        ink,
-      );
-      for (let r = 0; r < (side < 0 ? 5 : 3); r++)
-        for (let col = 0; col < 4; col++) {
-          const xx = x - 0.135 + col * 0.09,
-            yy = y + 0.19 - r * (side < 0 ? 0.1 : 0.17);
-          if (side < 0) {
-            od.add(new T.CylinderGeometry(0.014, 0.014, 0.025, 8).rotateX(Math.PI / 2), black, [
-              xx,
-              yy,
-              -0.055,
-            ]);
-            od.text(String(col + 1), [xx, yy - 0.027, -0.04], 0.01, Math.PI, ink);
-          } else {
-            od.rod([xx, yy, -0.04], [xx, yy + 0.025, -0.085], 0.006, m.metal);
-            od.box([0.04, 0.015, 0.007], [xx, yy - 0.04, -0.04], black);
-          }
-        }
-    }
-  od.finish();
-  // Overhead liner below the cabin roof crown (it stood above the roof at its edges).
-  d.box([1.12, 0.04, 1.85], [0, 2.86, 4.65], liner);
-  for (const side of [-1, 1]) {
-    const x = side * 0.62,
-      // The crew stand on a raised deck. The seat slides under the eye, its cushion 0.8 m below it.
-      g = group(cabin, `MV22-seat-${side}`, [x, 1.38, 5.75]),
-      dd = detailKit(g, g.name);
-    dd.box([0.36, 0.32, 0.45], [0, 0.19, 0], m.metal);
-    beveledBox(dd, [0.51, 0.14, 0.56], [0, 0.4, 0], seat, 0.03);
-    beveledBox(dd, [0.53, 0.82, 0.14], [0, 0.87, -0.27], seat, 0.025);
-    beveledBox(dd, [0.32, 0.25, 0.14], [0, 1.4, -0.27], seat, 0.025);
-    for (const dx of [-0.14, 0.14])
-      dd.rod([dx, 1.22, -0.18], [dx * 0.35, 0.48, -0.17], 0.024, belt);
-    dd.rod([-0.2, 0.49, -0.1], [0.2, 0.49, 0.18], 0.023, belt);
-    dd.box([0.065, 0.045, 0.025], [0, 0.49, 0.05], m.metal);
-    dd.finish();
+    const x = side * 0.62;
+    // Dark armoured buckets on the raised deck, their reference points 0.78 m under the eye.
+    crewSeat(d, 'armoured', {
+      at: [x, 1.87, 5.75],
+      floor: 0.49,
+      width: 0.45,
+      palette: { cushion, trim: cushion, shell, strap: belt },
+    });
     const stick = group(cabin, `MV22-cyclic-${side}`, [x, 1.4, 6.25]),
       sd = detailKit(stick, stick.name);
     v22Stick(sd, P, { height: 0.56, rake: -0.08 });
@@ -1305,7 +1329,7 @@ function cockpit(root, m) {
       const lean = [0.26, 0, 0];
       pd.add(place(roundedBox([0.13, 0.17, 0.016], 0.016, 1), [0, 0, 0], lean), P.steel);
       pd.add(place(roundedBox([0.108, 0.13, 0.005], 0.012, 1), [0, 0.01, -0.0095], lean), P.tread);
-      pd.add(bar([-0.06, -0.09, 0.02], [0.06, -0.09, 0.02], 0.009, 12), P.alloy);
+      pd.add(bar([-0.06, -0.09, 0.02], [0.06, -0.09, 0.02], 0.009, 12), P.steel);
       pd.add(
         tube(
           [
@@ -1316,7 +1340,7 @@ function cockpit(root, m) {
           0.011,
           12,
         ),
-        P.alloy,
+        P.steel,
       );
       pd.finish();
       bindings.push({
@@ -1328,24 +1352,49 @@ function cockpit(root, m) {
         scale: -Math.sign(dx) * 0.05,
       });
     }
-    const sideboard = group(cabin, `MV22-sideboard-${side}`, [side * 1.05, 1.98, 5.7]);
+    // Wall panels under the side window, reaching back to the skin.
+    const sideboard = group(cabin, `MV22-sideboard-${side}`, [side * 1.05, 1.99, 5.72]);
     sideboard.rotation.y = (side * Math.PI) / 2;
-    const bd = detailKit(sideboard, sideboard.name),
-      bp = panelTools(bd);
-    beveledBox(bd, [1.25, 0.25, 0.08], [0, 0, 0], face, 0.015);
-    for (let j = 0; j < 7; j++) {
-      bp.knob(-0.5 + j * 0.16, 0.035, -0.06, 0.018);
-      bd.box([0.07, 0.035, 0.01], [-0.5 + j * 0.16, -0.07, -0.05], m.dark);
-    }
-    bd.finish();
+    d.add(roundedBox([0.18, 0.2, 0.96], 0.014, 1), face, [side * 1.11, 1.99, 5.72]);
+    for (const [i, [title, rows]] of [
+      [
+        'OXYGEN / HEAT',
+        [
+          ['T SUPPLY', 'K FLOW', 'T HEAT'],
+          ['T VENT', 'K TEMP', 'T DEFOG'],
+        ],
+      ],
+      [
+        'LIGHTS',
+        [
+          ['K FLOOD', 'K PANEL', 'K DISPLAY'],
+          ['T NVG', 'T CHART', 'k DIM'],
+        ],
+      ],
+      [
+        'HELMET',
+        [
+          ['T HUD', 'K BRT', 'T L/R'],
+          ['T ICS', 'K VOL', 'T MIC'],
+        ],
+      ],
+    ].entries())
+      switchPanel(sideboard, `MV22-wall-${side}-${i}`, {
+        at: [(1 - i) * side * -0.3, 0, -0.034],
+        size: [0.28, 0.16],
+        title,
+        rows,
+        colour: '#262c2e',
+        detail: 0.32,
+      });
   }
-  d.box([2.1, 0.05, 3.15], [0, 1.04, 5.1], m.dark);
+  d.box([2.1, 0.05, 3.15], [0, 1.04, 5.1], deck);
   // The crew stand on a raised deck over the cabin floor, with a riser at its aft edge.
-  d.box([2, 0.05, 1.9], [0, 1.355, 5.72], m.dark);
-  d.box([2, 0.33, 0.05], [0, 1.215, 4.77], m.dark);
+  d.box([2, 0.05, 1.9], [0, 1.355, 5.72], deck);
+  d.box([2, 0.33, 0.05], [0, 1.215, 4.77], deck);
   // Footwell under the panel: the deck runs on to a toe board, closed by a forward bulkhead, so
   // the view past the panel's lower edge no longer drops into the nose bay and its gear leg.
-  d.box([1.9, 0.05, 0.5], [0, 1.355, 6.91], m.dark);
+  d.box([1.9, 0.05, 0.5], [0, 1.355, 6.91], deck);
   sheet(
     d,
     [
@@ -1356,10 +1405,73 @@ function cockpit(root, m) {
       [-0.88, 1.93],
       [-1.02, 1.6],
     ].map(([x, y]) => [x, y, 7.15]),
-    m.dark,
+    liner,
     [0, 0, -1],
   );
-  // Cockpit bulkhead following the cabin section (its square corners stood out of the roof).
+  // The bulkhead behind the seats, at the step down to the cabin, with its companionway. The
+  // photographs only look forward: the equipment racks either side of it are an estimate.
+  cockpitBulkhead(d, root, {
+    z: 4.745,
+    yFrom: 1.05,
+    yTo: 2.98,
+    material: liner,
+    normal: [0, 0, 1],
+    holes: [
+      [
+        [-0.32, 1.4],
+        [0.32, 1.4],
+        [0.32, 2.62],
+        [0.24, 2.7],
+        [-0.24, 2.7],
+        [-0.32, 2.62],
+      ],
+    ],
+  });
+  outline(
+    d,
+    [
+      [-0.32, 1.385, 4.75],
+      [-0.32, 2.62, 4.75],
+      [-0.24, 2.7, 4.75],
+      [0.24, 2.7, 4.75],
+      [0.32, 2.62, 4.75],
+      [0.32, 1.385, 4.75],
+    ],
+    0.014,
+    m.dark,
+    false,
+  );
+  for (const side of [-1, 1]) {
+    d.add(roundedBox([0.56, 1.1, 0.2], 0.012, 1), shell, [side * 0.68, 1.93, 4.85]);
+    for (const [i, rows] of [
+      [
+        ['A PWR', 'k -', 'T TEST'],
+        ['C -', 'C -', 'C -', 'C -'],
+      ],
+      [['N 28.0', 'A FAULT', 'B RESET']],
+      [
+        ['C -', 'C -', 'C -', 'C -', 'C -'],
+        ['A PWR', 'T BIT'],
+      ],
+    ].entries())
+      switchPanel(cabin, `MV22-rack-${side}-${i}`, {
+        at: [side * 0.68, 2.27 - i * 0.34, 4.953],
+        rotation: [0, Math.PI, 0],
+        size: [0.5, 0.32],
+        rows,
+        colour: '#343b3d',
+        detail: 0.2,
+      });
+    for (const zz of [4.42, 3.92])
+      slingSeat(d, {
+        at: [side * 0.98, 1.485, zz],
+        rotation: [0, (-side * Math.PI) / 2, 0],
+        canvas: belt,
+        tube: m.metal,
+        plain: true,
+      });
+  }
+  // The forward cabin's far end, following the cabin section inside the skin.
   sheet(
     d,
     [
@@ -1377,11 +1489,9 @@ function cockpit(root, m) {
     ].map(([x, y]) => [x, y, 3.55]),
     liner,
     [0, 0, 1],
-    [rect(0, 1.91, 0.7, 1.72, 3.55)],
   );
   // Fit the flight deck to the airframe, so no painted skin shows from the seats: liners down
-  // the sidewalls from the deck to the window sills, aft bulkhead to toe board, and a headliner
-  // under the roof forward of the cabin's overhead liner.
+  // the sidewalls from the deck to the window sills, aft bulkhead to toe board.
   cockpitLiner(d, root, {
     zFrom: 4.8,
     zTo: 7.14,
@@ -1393,32 +1503,86 @@ function cockpit(root, m) {
   });
   // The roof dips to 2.92 m beside the centreline over the pilots' heads. That dip is the
   // overhead console's black underside (cockpit photograph looking forward): switch panels flank
-  // the centre fire / engine-lever column, set with toggles and knobs.
-  const overheadBlack = mat('MV22-overhead', '#181c1e', { roughness: 0.8 });
+  // the centre fire / engine-lever column.
+  const overheadBlack = mat('MV22-overhead', '#181c1e', { roughness: 0.8 }),
+    overhead = group(cabin, 'MV22-overhead', [0, 2.859, 6.0]);
+  overhead.rotation.x = -Math.PI / 2;
   d.box([1.1, 0.02, 0.85], [0, 2.9, 5.995], overheadBlack);
   for (const side of [-1, 1]) {
-    const x = side * 0.37;
-    beveledBox(d, [0.33, 0.03, 0.62], [x, 2.875, 6.0], face, 0.008);
-    for (const zz of [5.9, 6.1]) d.box([0.31, 0.003, 0.006], [x, 2.8585, zz], overheadBlack);
-    for (const [row, zz] of [5.8, 6.0, 6.2].entries())
-      for (const [col, dx] of [-0.1, 0, 0.1].entries()) {
-        const at = [x + side * dx, 2.86, zz];
-        if ((row + col) % 2) {
-          d.add(new T.CylinderGeometry(0.016, 0.016, 0.018, 12), black, [at[0], 2.851, zz]);
-          d.box([0.003, 0.002, 0.012], [at[0], 2.8415, zz + 0.006], ink);
-        } else
-          for (const ox of [-0.025, 0.025]) {
-            d.add(new T.CylinderGeometry(0.006, 0.006, 0.006, 8), m.metal, [at[0] + ox, 2.857, zz]);
-            d.rod([at[0] + ox, 2.857, zz], [at[0] + ox, 2.834, zz + 0.008], 0.0028, m.metal);
-          }
-      }
+    d.add(roundedBox([0.35, 0.03, 0.64], 0.008, 1), overheadBlack, [side * 0.37, 2.876, 6.0]);
+    for (const [col, row, title, rows] of [
+      [0, 0, 'BREAKERS', breakers(['ESS', 'MAIN', 'AUX', 'BATT', 'AC'], 4)],
+      [1, 0, 'BREAKERS', breakers(['ESS', 'MAIN', 'AUX', 'BATT', 'AC'], 4)],
+      ...(side > 0
+        ? [
+            [
+              0,
+              1,
+              'ELECTRICAL',
+              [
+                ['T GEN 1', 'T GEN 2'],
+                ['T CONV 1', 'T CONV 2'],
+                ['K VOLTS', 'T EXT PWR'],
+              ],
+            ],
+            [
+              1,
+              1,
+              'FUEL',
+              [
+                ['T BOOST 1', 'T BOOST 2'],
+                ['K X-FEED', 'T DUMP'],
+                ['T FEED', 'T SPONSON'],
+              ],
+            ],
+          ]
+        : [
+            [
+              0,
+              1,
+              'APU / ECS',
+              [
+                ['T APU', 'B START'],
+                ['K TEMP', 'T BLEED'],
+                ['T ECS', 'K FLOW'],
+              ],
+            ],
+            [
+              1,
+              1,
+              'LIGHTS / ICE',
+              [
+                ['T POSN', 'T ANTI COLL'],
+                ['T FORM', 'K DOME'],
+                ['T PITOT', 'T BLADE'],
+              ],
+            ],
+          ]),
+    ])
+      switchPanel(overhead, `MV22-overhead-${side}-${col}-${row}`, {
+        at: [side * (0.288 + col * 0.166), 0.157 - row * 0.31, 0],
+        size: [0.16, 0.3],
+        title,
+        rows,
+        colour: '#1f2527',
+        detail: 0.36,
+      });
+    // Fresh-air outlets in the header over the windscreen, two to each pilot.
+    d.add(roundedBox([0.52, 0.075, 0.07], 0.014, 1), overheadBlack, [side * 0.5, 2.95, 6.37]);
+    for (const x of [0.34, 0.66])
+      ventOutlet(d, {
+        at: [side * x, 2.945, 6.334],
+        radius: 0.026,
+        ring: P.black,
+        ball: black,
+      });
   }
   // Forward overhead console between the pilots' heads (cockpit photographs looking up): at its
   // forward end the fire-suppression panel, two T-handles on yellow-and-black placards either side
   // of the discharge button; just aft of it the two engine control levers (OFF / IDLE / FLY)
   // hanging in fore-and-aft slots 0.15 m apart; then the engine start switches and the battery
   // switch.
-  beveledBox(d, [0.34, 0.05, 0.62], [0, 2.865, 6.0], face, 0.012);
+  beveledBox(d, [0.34, 0.05, 0.62], [0, 2.865, 6.0], overheadBlack, 0.012);
   const ecl = [0.075, -0.075];
   for (const x of ecl) d.box([0.018, 0.003, 0.2], [x, 2.8385, 6.08], black);
   d.box([0.3, 0.004, 0.085], [0, 2.838, 6.255], m.dark);
@@ -1457,15 +1621,17 @@ function cockpit(root, m) {
     };
   }
   const down = [-Math.PI / 2, 0, 0],
-    foot = [tilt, 0, 0];
+    foot = [shelf.rotation.x, 0, 0];
+  root.updateMatrixWorld(true);
+  const onConsole = (x, y) => shelf.localToWorld(new T.Vector3(x, y, -0.008)).toArray();
   const stations = [
-    // At the pedestal's foot, left to right as seen from behind the seats: the wheel-shaped gear
-    // handle, the flap lever and the parking brake T-handle.
+    // On the console's level foot, left to right from the seats: the wheel-shaped gear handle, the
+    // flap lever and the parking brake T-handle.
     {
       action: 'gear',
       style: 'jet',
       scale: 0.75,
-      at: onConsole(0.15, -0.255, -0.054),
+      at: onConsole(0.125, footAt),
       rotation: foot,
       label: 'LDG GEAR',
       labelAt: [0, -0.05, -0.001],
@@ -1475,7 +1641,7 @@ function cockpit(root, m) {
       action: 'flaps',
       style: 'toggle',
       scale: 1.4,
-      at: onConsole(-0.07, -0.25, -0.054),
+      at: onConsole(0, footAt),
       rotation: foot,
       label: 'FLAP',
       labelAt: [0, -0.04, -0.001],
@@ -1484,7 +1650,7 @@ function cockpit(root, m) {
     {
       action: 'brake',
       style: 'tee',
-      at: onConsole(-0.16, -0.28, -0.054),
+      at: onConsole(-0.125, footAt),
       rotation: foot,
       label: 'PARK BRK',
       labelAt: [0, -0.04, -0.001],

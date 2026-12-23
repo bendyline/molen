@@ -10,6 +10,7 @@ import type { MatGraphDoc } from '../src/matgraph-types';
 import { bakePixelGrid } from '../src/pixelgrid';
 import type { PixelGridDoc } from '../src/pixelgrid-types';
 import { registerMaterialSchemas } from '../src/schema';
+import { bakeSurface } from '../src/surface-bake';
 
 registerMaterialSchemas();
 
@@ -106,6 +107,30 @@ describe('material bake workers', () => {
     expect(timings).toHaveLength(3);
     pool.dispose();
     expect(a.terminated && b.terminated).toBe(true);
+  });
+  it('bakes surfaces in turn with the rest, both textures transferred', async () => {
+    const graph = validated<MatGraphDoc>('matgraph', {
+      format: 'molen/matgraph@1',
+      size: [8, 8],
+      seed: 7,
+      nodes: [
+        { id: 'height', type: 'noise', params: {} },
+        { id: 'normal', type: 'height-to-normal', input: 'height', params: {} },
+      ],
+      outputs: { baseColor: 'height', normal: 'normal' },
+    });
+    const a = worker();
+    const pool = createMaterialBakeWorkerPool([a.port]);
+    const jobs = [
+      pool.bakeSurface(graph, 16),
+      pool.bakeSurface({ ...graph, alphaTest: 0.5 }, 16).catch((error) => error.message),
+    ];
+    a.run();
+    a.run();
+    const [surface, refused] = await Promise.all(jobs);
+    expect(surface).toEqual(bakeSurface(graph, 16));
+    expect(refused).toMatch(/does not bake to a surface/);
+    pool.dispose();
   });
   it('settles queued and active jobs when a worker fails or the pool is disposed', async () => {
     const a = worker();

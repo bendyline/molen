@@ -20,6 +20,7 @@ import {
   type AmbientOccupant,
   type AmbientOccupantSeat,
   type AmbientRoleData,
+  type AmbientSolid,
   type AmbientTileInput,
   type AmbientTypes,
   type AmbientVehicleType,
@@ -614,7 +615,7 @@ export class EarthAmbient implements SemanticTileObserver {
       position: readonly [number, number, number];
       direction: readonly [number, number, number];
     },
-    solids: readonly { x: number; z: number; radius: number }[] = [],
+    solids: readonly AmbientSolid[] = [],
   ): void {
     if (this.disposed) return;
     // Solids apply from the next tick: a car a walker takes out of traffic holds the cars queued

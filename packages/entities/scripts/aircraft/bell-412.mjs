@@ -3,18 +3,22 @@
  * Independent meter landmarks, not the UH-1H shell scaled to another rotor.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { partPalette, pedalGeometry, stationMotion, switchGeometry } from './cockpit-parts.mjs';
+import { avionicsUnit } from './avionics-units.mjs';
 import {
-  hueyCollective,
-  hueyCyclic,
-  roundedRegion,
-  skinBacking,
-  skinPatch,
-  waterlines,
-} from './huey.mjs';
+  partPalette,
+  pedalGeometry,
+  roundedBox,
+  stationMotion,
+  switchGeometry,
+} from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { whiskyCompass } from './ga-interior.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { breakers, centreConsole, rowSeat, switchPanel } from './heli-cockpit.mjs';
+import { hueyCollective, hueyCyclic, roundedRegion, skinPatch, waterlines } from './huey.mjs';
+import { fuelSignals, instrumentGeometry, POUNDS } from './instrument-geometry.mjs';
+import { heliDials, heliSignals, placard } from './light-heli-cabin.mjs';
 import {
-  beveledBox,
   cleanGeometry,
   detailKit,
   fittedFloor,
@@ -71,10 +75,10 @@ export function buildBell412(s) {
     for (let i = 0; i < points.length; i++) {
       const a = new T.Vector3(...points[i]),
         b = new T.Vector3(...points[(i + 1) % points.length]),
-        n = Math.floor(a.distanceTo(b) / 0.105);
+        n = Math.floor(a.distanceTo(b) / 0.13);
       for (let k = 1; k < n; k++)
         d.add(
-          new T.SphereGeometry(0.0038, 5, 3),
+          new T.OctahedronGeometry(0.0042),
           metal,
           a
             .clone()
@@ -534,6 +538,7 @@ export function buildBell412(s) {
   }
   const boom = (z, w, y, h) => ({
     z,
+    at: [z, w, y, h],
     points: Array.from({ length: 12 }, (_, i) => [
       w * Math.sin((i * Math.PI) / 6),
       y + h * Math.cos((i * Math.PI) / 6),
@@ -560,12 +565,25 @@ export function buildBell412(s) {
       b = boomStations[k + 1],
       u = (a[0] - z) / (a[0] - b[0]),
       q = boom(z, ...[1, 2, 3].map((n) => a[n] * (1 - u) + b[n] * u));
-    outline(
-      d,
-      q.points.map((a) => [...a, z]),
-      0.004,
-      seam,
-    );
+    // A flat band 3 mm proud of the skin: as rods these six joints were 2,300 triangles.
+    const [, half, middle, high] = q.at;
+    const band = q.points.map(([x, y]) => [
+      x * (1 + 0.003 / half),
+      middle + (y - middle) * (1 + 0.003 / high),
+    ]);
+    for (let i = 0; i < band.length; i++) {
+      const [x0, y0] = band[i],
+        [x1, y1] = band[(i + 1) % band.length];
+      quad(
+        d,
+        [x0, y0, z - 0.004],
+        [x1, y1, z - 0.004],
+        [x1, y1, z + 0.004],
+        [x0, y0, z + 0.004],
+        seam,
+        [x0 + x1, y0 + y1 - 2 * middle, 0],
+      );
+    }
   }
   // The fin keeps a broad chord up to the tail-rotor gearbox (in-flight side photos).
   const fin = [
@@ -664,15 +682,17 @@ export function buildBell412(s) {
     bd.finish();
   }
   rd.finish();
-  const tr = group(root, 'tail-rotor', [0.2, 3.235, -8.88]),
+  // On the starboard (-X) side of the fin, as on every 412 (CH-146 photo): the port-side rotor is
+  // the UH-1H's.
+  const tr = group(root, 'tail-rotor', [-0.2, 3.235, -8.88]),
     td = detailKit(tr, '412-tail-rotor');
-  td.rod([-0.18, 0, 0], [0.1, 0, 0], 0.06, metal);
+  td.rod([0.18, 0, 0], [-0.1, 0, 0], 0.06, metal);
   // The yoke across the hub that both blade roots bolt to: the blades used to start 8 cm clear
   // of the shaft with nothing between.
-  td.box([0.046, 0.3, 0.1], [0.025, 0, 0], metal);
+  td.box([0.046, 0.3, 0.1], [-0.025, 0, 0], metal);
   for (const side of [-1, 1]) {
-    td.box([0.035, 1.17, 0.23], [0.025, side * 0.72, 0], dark);
-    td.box([0.037, 0.16, 0.23], [0.025, side * 1.22, 0], paint);
+    td.box([0.035, 1.17, 0.23], [-0.025, side * 0.72, 0], dark);
+    td.box([0.037, 0.16, 0.23], [-0.025, side * 1.22, 0], paint);
   }
   td.finish();
   d.finish();
@@ -705,8 +725,12 @@ function cockpit412(root, m, sections) {
     panelRoot = group(cabin, '412-instrument-panel'),
     // Charcoal, as in the cited INAER EC-IPM and AB-412 Griffon photographs (Commons).
     panel = mat('412-panel-gray', '#2d3234'),
-    cloth = mat('412-gray-fabric', '#69716d', { roughness: 0.95 }),
-    floor = mat('412-floor', '#514d43'),
+    trim = mat('412-cabin-trim', '#6b706c', { roughness: 0.95 }),
+    floor = mat('412-floor', '#5c605c', { roughness: 0.95 }),
+    // The AB-412's seats: brown shells and gray-green cushions, blue straps.
+    shell = mat('412-seat-shell', '#4d423a', { roughness: 0.8 }),
+    cushion = mat('412-seat-cushion', '#555c57', { roughness: 0.95 }),
+    belt = mat('412-harness', '#333c4d', { roughness: 0.95 }),
     bindings = [],
     z = 2.91,
     // The rectified photograph has no absolute size. Its 52 px radius flight dials are 3.125 in
@@ -714,31 +738,16 @@ function cockpit412(root, m, sections) {
     // The 2.0 m width used before was a cabin-fit guess: it drew every dial 1.45 times too large
     // and put the hood through the windscreen.
     k = 0.0794 / 104;
-  // Line the painted skin round the cockpit (the walls under and between the door windows, the
-  // posts and the roof between the green roof windows) in dark gray trim: the double-sided ivory
-  // paint showed beside and below the panel and on the inside of the doors. The nose bulb has its
-  // own footwell lining.
-  // Aft of the cockpit the cabin walls and roof take the cabin's gray-beige trim.
-  {
-    const lining = mat('412-cockpit-lining', '#3d4341', { roughness: 0.92 }),
-      trim = mat('412-cabin-trim', '#8e8a7e', { roughness: 0.95 }),
-      ld = detailKit(cabin, '412-lining');
-    skinBacking(ld, root, {
-      materials: [m.paint, m.red],
-      inside: ([x, y, z]) =>
-        z > AFT_WALL + 0.01 &&
-        // The bulb's top rows and flanks too, where the footwell lining's edges stand 3.5 cm off
-        // the skin under the windscreen base and beside the panel ends.
-        (z < 2.93 || (z < 3.3 && (y > 1.33 || Math.abs(x) > 0.86))) &&
-        y > 0.72 &&
-        y < 2.3 &&
-        Math.abs(x) < 1.26,
-      lining: ([, , z]) => (z > 1.55 ? lining : trim),
-      toward: ([, , z]) => [0, 1.45, Math.min(z, 2.6)],
-    });
-    ld.finish();
-  }
-  let d = detailKit(cabin, '412-cockpit-floor');
+  // One gray for the doors, posts and roof: the lining keeps the skin's own triangles, and two
+  // shades of it would show them.
+  root.userData.cabinLining = {
+    frame: '#686e6a',
+    ceiling: '#6b716d',
+    wall: '#696f6b',
+    floor: '#5c605c',
+    sill: '#4b514e',
+  };
+  const d = detailKit(cabin, '412-cockpit');
   // Clear of the belly and of the skin's lower chamfer, level with the door sills.
   fittedFloor(d, sections, floor, { y: 0.7, front: 2.65, back: AFT_WALL, width: 2.2 });
   // Aft cabin wall just behind the side-facing seats: the skin's own section there, drawn a
@@ -750,14 +759,13 @@ function cockpit412(root, m, sections) {
       const [bx, by] = b.points[i];
       return [(x + (bx - x) * f) * 0.99, 1.5 + (y + (by - y) * f - 1.5) * 0.99, AFT_WALL];
     });
-  sheet(d, wall, m.paint, [0, 0, 1]);
-  d.finish();
-  d = detailKit(panelRoot, '412-panel');
+  sheet(d, wall, trim, [0, 0, 1]);
+
   // The hood top sits 0.32 m below the eye, low in the windscreen as in the side photographs.
-  const tools = panelTools(d),
-    xy = (u, v) => [(900 - u) * k, 1.625 - v * k];
-  // Outer top corners stop just under the wrapped windscreen corners above the long nose.
-  const outlinePixels = [
+  const pk = detailKit(panelRoot, '412-panel'),
+    xy = (u, v) => [(900 - u) * k, 1.625 - v * k],
+    // Outer top corners stop just under the wrapped windscreen corners above the long nose.
+    face = [
       [10, 230],
       [240, 65],
       [570, 5],
@@ -767,270 +775,501 @@ function cockpit412(root, m, sections) {
       [1790, 240],
       [1790, 570],
       [10, 540],
-    ],
-    face = outlinePixels.map(([u, v]) => [...xy(u, v), z]);
-  const gaugeOpenings = [];
+    ].map(([u, v]) => [...xy(u, v), z]);
   // The 0.18 m deep glare shield narrows and falls towards the windscreen, which wraps down
   // round the nose bulb: a full-width forward face stood through the glass.
   const rear = face.map(([x, y]) => [x * 0.76, y - 0.22, z + 0.18]);
-  sheet(d, rear, m.dark, [0, 0, 1]);
+  sheet(pk, rear, m.dark, [0, 0, 1]);
   for (let i = 0; i < face.length; i++) {
-    const a = face[i],
-      b = face[(i + 1) % face.length];
-    quad(d, a, b, rear[(i + 1) % face.length], rear[i], m.dark, [0, 1, 0]);
+    const p = face[i],
+      q = face[(i + 1) % face.length];
+    quad(pk, p, q, rear[(i + 1) % face.length], rear[i], m.dark, [0, 1, 0]);
   }
-  outline(d, face.slice(0, 7), 0.028, m.dark, false);
-  const gauge = (u, v, r, label, source, att = false) => {
-    const [x, y] = xy(u, v),
-      radius = r * k;
-    gaugeOpenings.push(
-      Array.from({ length: 32 }, (_, i) => [
-        x + Math.cos((i * Math.PI) / 16) * radius,
-        y + Math.sin((i * Math.PI) / 16) * radius,
-        z,
-      ]),
+  outline(pk, face.slice(0, 7), 0.021, m.dark, false);
+  sheet(pk, face, panel, [0, 0, -1]);
+  pk.finish();
+  // N7506M's analog fit, in the rectified photograph's pixels: the pilot on the right (larger u)
+  // has the fuller set, and the two engines' gauges stand side by side in the middle.
+  const ins = instrumentGeometry(panelRoot, '412', { style: 'modern', flange: true }),
+    signals = heliSignals('412', ins.derived),
+    rimmed =
+      (options) =>
+      (...given) =>
+        ins.dial(...given.slice(0, 7), { ...given[7], ...options }),
+    dials = heliDials({ ...ins, dial: rimmed({ bezel: { segments: 24 } }) }, signals),
+    // The two-inch engine gauges are clamped from behind: a round rim and no flange.
+    small = heliDials(
+      { ...ins, dial: rimmed({ square: false, bezel: { segments: 16 } }) },
+      signals,
+    ),
+    GREEN = '#3d9552',
+    RED = '#d74437',
+    BROAD = 46,
+    SMALL = 30;
+  const on = ([u, v], dz = -0.004) => [...xy(u, v), z + dz],
+    r = (pixels) => pixels * k;
+  for (const [who, speed, ball, height, rpm, torque, compass, climb] of [
+    [
+      'copilot',
+      [155, 215, 44],
+      [268, 175, 54],
+      [397, 158, BROAD],
+      [497, 158, 42],
+      [497, 270, 42],
+      [265, 352, 56],
+      [397, 276, BROAD],
+    ],
+    [
+      'pilot',
+      [1184, 135, BROAD],
+      [1341, 182, 60],
+      [1485, 187, BROAD],
+      [1052, 135, BROAD],
+      [1184, 298, BROAD],
+      [1341, 381, 62],
+      [1485, 310, BROAD],
+    ],
+  ]) {
+    dials.airspeed(`${who}-speed`, on(speed), r(speed[2]), { max: 160, vne: 140 });
+    ins.attitude(`${who}-attitude`, on(ball), r(ball[2]));
+    ins.altimeter(`${who}-altimeter`, on(height), r(height[2]), signals.feet);
+    dials.climb(`${who}-climb`, on(climb), r(climb[2]));
+    ins.directional(`${who}-hsi`, on(compass), r(compass[2]), signals.trueHeading, {
+      cdi: true,
+    });
+    // Rotor on the broad needle, the Twin Pac's power turbines on the thin one.
+    dials.dualTach(`${who}-tachometer`, on(rpm), r(rpm[2]), {
+      rotor: [91, 104.5],
+      caption: 'ROTOR / ENG %',
+    });
+    ins.twin(
+      `${who}-torque`,
+      on(torque),
+      r(torque[2]),
+      [
+        {
+          label: 'mast',
+          source: 'power',
+          reads: [
+            [0, 0],
+            [0.08, 16],
+            [1, 92],
+          ],
+          kind: 'broad',
+        },
+        {
+          label: 'engines',
+          source: 'power',
+          reads: [
+            [0, 0],
+            [0.08, 8],
+            [1, 48],
+          ],
+          kind: 'lance',
+        },
+      ],
+      [
+        [0, -2.36],
+        [120, 2.36],
+      ],
+      [0, 20, 40, 60, 80, 100, 120],
+      'TORQUE %',
+      { minorStep: 5, bands: [[0, 100, GREEN]], marks: [[100, RED]], responseSeconds: 0.4 },
     );
-    tools.gauge(x, y, z - 0.001, radius, undefined, false);
-    d.text(label, [x, y - radius * 0.35, z - 0.005], radius * 0.17, Math.PI, d.ivory);
-    if (att) {
-      const h = group(panelRoot, `412-horizon-${u}`, [x, y, z - 0.006]),
-        hd = detailKit(h, 'attitude');
-      const sky = mat('412-attitude-sky', '#628da3'),
-        earth = mat('412-attitude-earth', '#81714e');
-      hd.add(new T.CircleGeometry(radius * 0.8, 24, 0, Math.PI).rotateY(Math.PI), sky);
-      hd.add(new T.CircleGeometry(radius * 0.8, 24, Math.PI, Math.PI).rotateY(Math.PI), earth);
-      for (let i = -2; i <= 2; i++)
-        hd.rod([-0.035, i * 0.014, -0.003], [0.035, i * 0.014, -0.003], 0.0015, hd.ivory);
-      hd.finish();
-      bindings.push({ node: h.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-      d.rod([x - radius * 0.7, y, z - 0.012], [x + radius * 0.7, y, z - 0.012], 0.0025, d.amber);
-    } else {
-      const n = group(panelRoot, `412-needle-${u}-${v}`, [x, y, z - 0.008]),
-        nd = detailKit(n, 'needle');
-      nd.rod([0, -radius * 0.2, 0], [0, radius * 0.77, 0], 0.002, nd.ivory);
-      nd.finish();
-      if (source)
-        bindings.push({
-          node: n.name,
-          source,
-          property: 'rotation',
-          axis: 'z',
-          scale:
-            source === 'airspeed'
-              ? 0.035
-              : source === 'altitude'
-                ? 0.0206
-                : source === 'heading'
-                  ? -1
-                  : 2.9,
-          offset: source === 'heading' ? 0 : -1.65,
-        });
-    }
-  };
-  // Read directly from the rectified N7506M panel, retaining its asymmetric equipment fit.
-  for (const [u, v, r, label, source, att] of [
-    [163, 184, 47, 'KTS', 'airspeed'],
-    [265, 175, 62, 'ATT', null, true],
-    [397, 153, 47, 'ALT', 'altitude'],
-    [489, 153, 45, 'RPM', 'rotorSpeed'],
-    [402, 275, 46, 'VSI'],
-    [494, 276, 42, 'TQ', 'power'],
-    [265, 352, 64, 'HSI', 'heading'],
-    [167, 354, 44, 'NAV'],
-    [718, 160, 34, 'HYD'],
-    [792, 157, 34, 'HYD'],
-    [796, 246, 37, 'FUEL'],
-    [653, 326, 32, 'VOLT'],
-    [722, 327, 34, 'AMP'],
-    [795, 327, 34, 'FUEL'],
-    [1048, 125, 52, 'RPM', 'rotorSpeed'],
-    [1047, 320, 47, 'NAV'],
-    [1184, 130, 52, 'KTS', 'airspeed'],
-    [1341, 180, 68, 'ATT', null, true],
-    [1485, 181, 52, 'ALT', 'altitude'],
-    [1184, 298, 49, 'TQ', 'power'],
-    [1341, 381, 70, 'HSI', 'heading'],
-    [1483, 308, 49, 'VSI'],
-    [1185, 480, 51, 'TURN'],
-    [1490, 497, 52, 'RAD ALT', 'altitude'],
-  ])
-    gauge(u, v, r, label, source, att);
-  for (const u of [873, 948])
-    for (const [v, label] of [
-      [153, 'N1'],
-      [239, 'ITT'],
-      [325, 'OIL'],
-      [410, 'PRESS'],
-      [493, 'TEMP'],
+  }
+  ins.directional('copilot-radio-compass', on([160, 354]), r(34), signals.trueHeading);
+  ins.directional('pilot-radio-compass', on([1052, 318]), r(44), signals.trueHeading);
+  ins.turnAndSlip('pilot-turn', on([1184, 482]), r(BROAD), {
+    turn: signals.rightYawRate,
+    slip: 'sideslip',
+    coordinator: false,
+  });
+  ins.clock('clock', on([1485, 480]), r(BROAD * 0.9), 10.2);
+  for (const [engine, u] of [
+    [1, 873],
+    [2, 948],
+  ]) {
+    small.gasProducer(`gas-producer-${engine}`, on([u, 153]), r(SMALL), {
+      caption: `N1 % ${engine}`,
+    });
+    small.temperature(`turbine-${engine}`, on([u, 239]), r(SMALL), { caption: 'ITT °C X100' });
+    for (const [name, v, caption, max, step, reading, green, limit, off] of [
+      ['oil-pressure', 325, 'OIL PSI', 120, 40, 92, [80, 115], 115],
+      ['oil-temperature', 410, 'OIL °C', 150, 50, 78, [10, 115], 115, 15],
+      ['fuel-pressure', 493, 'FUEL PSI', 50, 10, 18, [4, 35], 35],
     ])
-      gauge(u, v, 34, label, 'power');
-  sheet(d, face, panel, [0, 0, -1], gaugeOpenings);
-  const box = (u, v, w, h, material = m.dark) => {
-    const [x, y] = xy(u, v);
-    return d.box([w * k, h * k, 0.013], [x, y, z - 0.021], material);
-  };
-  box(680, 454, 215, 155);
-  for (let row = 0; row < 7; row++)
-    for (let col = 0; col < 5; col++) {
-      const [x, y] = xy(594 + col * 42, 393 + row * 20);
-      d.box([0.029, 0.012, 0.006], [x, y, z - 0.032], row === 0 ? d.amber : m.seam);
-    }
-  box(440, 445, 190, 160);
-  box(440, 435, 159, 115, mat('412-radar', '#1c383b'));
-  const [rx, ry] = xy(440, 435);
-  for (const r of [0.018, 0.036, 0.054]) d.ring(r, 0.0013, [rx, ry, z - 0.034], d.green);
-  for (const [u, v, w, h] of [
-    [165, 444, 86, 60],
-    [1053, 218, 110, 52],
-    [1050, 493, 100, 95],
-    [1185, 383, 95, 35],
-    [1340, 531, 170, 66],
-    [1655, 397, 99, 111],
-    [1645, 513, 99, 100],
+      small.steady(`${name}-${engine}`, on([u, v]), r(SMALL), {
+        caption,
+        max,
+        step,
+        reading,
+        off,
+        green,
+        limit,
+      });
+  }
+  for (const [name, u, v, caption, max, step, reading, green, limit, off] of [
+    ['hydraulic-1', 718, 160, 'HYD 1 X100', 15, 5, 10, [9, 11], 11],
+    ['hydraulic-2', 793, 160, 'HYD 2 X100', 15, 5, 10, [9, 11], 11],
+    ['transmission-oil', 718, 243, 'XMSN PSI', 100, 20, 54, [40, 70], 70],
+    ['transmission-temperature', 793, 243, 'XMSN °C', 150, 50, 76, [15, 110], 110, 15],
+    ['dc-voltage', 645, 326, 'VOLTS DC', 30, 10, 27.5, [26, 28.5]],
+    ['ammeter', 719, 326, 'AMPS X10', 30, 10, 9, [0, 20], 20],
   ])
-    box(u, v, w, h);
-  for (const u of [1648, 1655]) {
-    const [x, y] = xy(u, u === 1648 ? 510 : 397);
-    tools.knob(x, y, z - 0.05, 0.027);
+    small.steady(name, on([u, v]), r(SMALL), { caption, max, step, reading, off, green, limit });
+  const sources = fuelSignals('412', ins.derived, { fuelHundreds: POUNDS / 100 });
+  small.quantity('fuel-quantity', on([793, 326]), r(SMALL), '412.fuelHundreds', {
+    caption: 'FUEL LB X100',
+    max: 24,
+    step: 6,
+  });
+  // Fire handles and warnings at the top of the face, the caution panel under the center gauges,
+  // and the small panels between the dials.
+  const caution = (words) => words.map((word) => `A ${word}`);
+  for (const [name, u, v, w, h, rows, options] of [
+    ['fire-handles', 742, 82, 0.2, 0.036, [['H FIRE 1', 'A !BAGGAGE FIRE', 'H FIRE 2']]],
+    ['copilot-warning', 445, 88, 0.07, 0.018, [['A MSTR CAUT', 'A !RPM']]],
+    ['pilot-warning', 1118, 66, 0.07, 0.018, [['A !RPM', 'A MSTR CAUT']]],
+    [
+      'caution-panel',
+      680,
+      454,
+      0.164,
+      0.118,
+      [
+        caution(['OIL PRESS 1', 'CAUT PWR', 'OIL PRESS 2']),
+        caution(['FUEL BOOST 1', 'XMSN OIL', 'FUEL BOOST 2']),
+        caution(['DC GEN 1', 'C BOX OIL', 'DC GEN 2']),
+        caution(['CHIP 1', 'HYDRAULIC', 'CHIP 2']),
+        caution(['FUEL LOW', 'DOOR LOCK', 'ROTOR BRAKE']),
+        ['B TEST', '-', 'k BRT'],
+      ],
+    ],
+    ['compass-set', 165, 445, 0.07, 0.05, [['K SYNC', 'T SLAVE']]],
+    ['rpm-set', 1052, 232, 0.076, 0.03, [['T HYD 1', 'T HYD 2']]],
+    [
+      'fuel-control',
+      1052,
+      470,
+      0.08,
+      0.105,
+      [
+        ['T BOOST 1', 'T BOOST 2'],
+        ['T X-FEED', 'T INTCON'],
+        ['B TEST', 'K FUEL QTY'],
+      ],
+    ],
+    ['autopilot-lights', 1184, 391, 0.076, 0.026, [['A *HP 1', 'A *HP 2', 'A SAS']]],
+    ['navigation-select', 1341, 515, 0.13, 0.06, [['T ILS/VOR', 'K CRS', 'K HDG', 'T ADF']]],
+    [
+      'lighting',
+      1665,
+      430,
+      0.1,
+      0.12,
+      [
+        ['K PILOT', 'K ENG'],
+        ['K CSL', 'K CPLT'],
+      ],
+    ],
+    ['static-source', 1665, 287, 0.08, 0.05, [['T STATIC', 'T PITOT']]],
+  ])
+    switchPanel(panelRoot, `412-${name}`, {
+      at: on([u, v]),
+      size: [w, h],
+      rows,
+      depth: 0.006,
+      detail: 0.5,
+      screws: h > 0.045,
+      colour: '#262b2d',
+      ...options,
+    });
+  placard(panelRoot, '412-limits', on([568, 288], -0.0015), 0.05, 0.072, {
+    face: '#262b2d',
+    ink: '#d3d5ca',
+    detail: 0.5,
+    lines: [
+      ['BELL 412EP', 5, -26],
+      ['ROTOR 91-104.5', 4, -14],
+      ['TORQUE 100', 4, -4],
+      ['AIRSPEED', 4, 8],
+      ['140 KN MAX', 5, 17],
+    ],
+  });
+  // The weather radar's scope between the copilot's compass and the caution panel.
+  glassScreen(panelRoot, '412-radar', {
+    at: on([442, 447], -0.003),
+    size: [0.1, 0.078],
+    page: 'nd',
+    style: 'efis',
+    bezel: {
+      around: { left: 0.012, right: 0.022, top: 0.012, bottom: 0.022 },
+      depth: 0.012,
+      colour: '#1d2123',
+      keyColour: '#444b4e',
+      buttons: [-0.036, -0.018, 0, 0.018, 0.036].map((x) => [x, -0.05, 0.012, 0.007]),
+      knobs: [
+        [0.061, 0.024, 0.006],
+        [0.061, -0.002, 0.006],
+        [0.061, -0.028, 0.006],
+      ],
+    },
+  });
+  whiskyCompass(cabin, '412', ins, {
+    at: [0, 1.8, 2.79],
+    size: 0.03,
+    mount: [0, 1.87, 2.835],
+    source: signals.trueHeading,
+  });
+
+  // The black pedestal from under the panel back between the seats (AB-412 Griffon photograph):
+  // AFCS, hydraulic and fuel switches on its canted head, then the radios in two columns.
+  const [[canted, steep], [flat, long]] = centreConsole(
+      d,
+      cabin,
+      '412-console',
+      [
+        [1.17, 2.86],
+        [1.01, 2.42],
+        [0.94, 1.36],
+      ],
+      { half: 0.184, floor: 0.725, front: [1.12, 2.95], material: m.dark },
+    ),
+    column = 0.0755,
+    black = '#262b2d',
+    pair = (parent, y, height, left, right) => {
+      for (const [side, [name, title, rows, weights]] of [
+        [1, left],
+        [-1, right],
+      ])
+        switchPanel(parent, `412-${name}`, {
+          at: [side * column, y, -0.004],
+          size: [0.146, height - 0.006],
+          title,
+          rows,
+          weights,
+          colour: black,
+          detail: 0.45,
+        });
+    };
+  pair(
+    canted,
+    steep / 2 - 0.1,
+    0.17,
+    [
+      'engine-1-panel',
+      'ENG 1',
+      [
+        ['G GOV', 'T PART SEP'],
+        ['T FUEL TRANS', 'T BOOST'],
+      ],
+    ],
+    [
+      'engine-2-panel',
+      'ENG 2',
+      [
+        ['G GOV', 'T PART SEP'],
+        ['T FUEL TRANS', 'T BOOST'],
+      ],
+    ],
+  );
+  pair(
+    canted,
+    steep / 2 - 0.27,
+    0.17,
+    [
+      'afcs-panel',
+      'AFCS',
+      [
+        ['B HP 1', 'B HP 2', 'B SAS/ATT'],
+        ['B TEST', 'B F TRIM', 'B CPL'],
+        ['A *HP 1', 'A *HP 2', 'A FT OFF'],
+      ],
+    ],
+    [
+      'control-panel',
+      'HYD / TRIM',
+      [
+        ['T SYS 1', 'T SYS 2', 'T FORCE TRIM'],
+        ['T STEP', 'T RPM WARN', 'B RESET'],
+      ],
+    ],
+  );
+  let along = long / 2 - 0.012;
+  for (const [i, [left, right]] of [
+    [
+      ['COM 1', '118.00     121.50'],
+      ['COM 2', '126.20     124.85'],
+    ],
+    [
+      ['NAV 1', '108.00     110.50'],
+      ['NAV 2', '113.90     109.30'],
+    ],
+    [
+      ['ADF', 'ADF  350.0'],
+      ['XPDR', 'ATC  1200  STBY'],
+    ],
+  ].entries()) {
+    for (const [side, [title, text]] of [
+      [1, left],
+      [-1, right],
+    ])
+      avionicsUnit(flat, `412-radio-${i}-${side}`, 'tuner', {
+        at: [side * column, along - 0.04, -0.006],
+        style: 'collins',
+        lines: [text],
+        title,
+        colour: '#22272a',
+      });
+    along -= 0.082;
   }
-  for (const [u, v] of [
-    [1340, 531],
-    [165, 445],
-    [1050, 494],
+  const interphone = [
+    ['T COM 1', 'T COM 2', 'T FM', 'T NAV'],
+    ['K VOL', 'K TX', 'D HOT MIC'],
+  ];
+  for (const [height, left, right] of [
+    [
+      0.125,
+      ['copilot-interphone', 'CPLT ICS', interphone],
+      ['pilot-interphone', 'PLT ICS', interphone],
+    ],
+    [
+      0.15,
+      [
+        'fm-radio',
+        'FM COMM',
+        [
+          ['N 151.250', 'K CHAN'],
+          ['k VOL', 'k SQL', 'T GUARD'],
+        ],
+      ],
+      [
+        'cargo-panel',
+        'CARGO / HOIST',
+        [
+          ['T ARM', 'G RELEASE'],
+          ['T HOIST PWR', 'G CABLE CUT'],
+        ],
+      ],
+    ],
+    [
+      0.15,
+      [
+        'heater-panel',
+        'HEAT / VENT',
+        [
+          ['K TEMP', 'T AFT OUTLET'],
+          ['T VENT', 'T DEFOG'],
+        ],
+      ],
+      [
+        'locator-panel',
+        'ELT / VOICE REC',
+        [
+          ['T ELT ARM', 'A *REC'],
+          ['B TEST', 'B ERASE'],
+        ],
+      ],
+    ],
   ]) {
-    const [x, y] = xy(u, v);
-    tools.buttons(x, y, z - 0.04, 4, 0.023);
+    pair(flat, along - height / 2, height, left, right);
+    along -= height;
   }
-  for (const u of [625, 859]) {
-    box(u, 71, 160, 22, m.red);
-    const [x, y] = xy(u, 71);
-    d.text('FIRE', [x, y, z - 0.04], 0.013, Math.PI, d.ivory);
-  }
-  // Switch placards are geometry labels, not copied photographic textures.
-  for (const [u, v, label] of [
-    [600, 289, 'HYDRAULIC'],
-    [1038, 261, 'ROTOR RPM'],
-    [1350, 580, 'BELL 412EP'],
-    [626, 120, 'MASTER CAUTION'],
-  ]) {
-    const [x, y] = xy(u, v);
-    d.box([0.115, 0.016, 0.028], [x, y, z - 0.016], d.ivory);
-    d.text(label, [x, y, z - 0.032], 0.01, Math.PI, m.seam);
-  }
-  d.finish();
-  d = detailKit(cabin, '412-cockpit');
-  const console = group(cabin, '412-console', [0, 0.97, 1.9]);
-  console.rotation.x = Math.PI / 2 - 0.18;
-  const pd = detailKit(console, 'pedestal'),
-    pt = panelTools(pd);
-  // A narrow pedestal from under the panel back between the seats, filled with a stack of
-  // radio and nav control heads (AB-412 Griffon photograph): each a screwed plate with knobs,
-  // small amber windows and button rows, red switch guards at the top. Local -Z faces up.
-  pd.box([0.36, 1.85, 0.12], [0, 0, 0.05], m.dark);
-  const front = -0.022;
-  for (const [y, h, kind, label] of [
-    [0.83, 0.16, 'guards'],
-    [0.64, 0.19, 'radio', '118.00'],
-    [0.435, 0.19, 'radio', '121.50'],
-    [0.235, 0.17, 'keys', '7000'],
-    [0.04, 0.19, 'radio', '108.00'],
-    [-0.16, 0.17, 'knobs'],
-    [-0.36, 0.19, 'radio', '0350'],
-    [-0.56, 0.17, 'switches'],
-    [-0.77, 0.2, 'keys'],
-  ]) {
-    pd.box([0.33, h, 0.012], [0, y, front + 0.006], m.seam);
-    for (const side of [-1, 1])
-      for (const yy of [-h * 0.42, h * 0.42])
-        pd.add(new T.SphereGeometry(0.004, 5, 3), m.metal, [side * 0.152, y + yy, front]);
-    if (label) {
-      const wy = kind === 'radio' ? y + h * 0.18 : y + h * 0.26;
-      pd.box([0.13, 0.03, 0.004], [0, wy, front - 0.002], pd.dark);
-      pd.text(label, [0, wy, front - 0.0045], 0.013, Math.PI, pd.amber);
-    }
-    if (kind === 'radio') {
-      for (const x of [-0.115, 0.115]) pt.knob(x, y + h * 0.12, front - 0.0065, 0.017);
-      for (const x of [-0.05, 0, 0.05]) pt.knob(x, y - h * 0.06, front - 0.0065, 0.008);
-      pt.buttons(0, y - h * 0.27, front - 0.0045, 5, 0.05);
-    } else if (kind === 'keys') {
-      const rows = label ? [y - h * 0.08, y - h * 0.32] : [y + h * 0.2, y - h * 0.05, y - h * 0.3];
-      for (const yy of rows) pt.buttons(0, yy, front - 0.0045, label ? 5 : 6, label ? 0.05 : 0.046);
-    } else if (kind === 'knobs') {
-      for (const yy of [y + h * 0.18, y - h * 0.2])
-        for (let i = 0; i < 4; i++) pt.knob((i - 1.5) * 0.075, yy, front - 0.0065, 0.011);
-    } else {
-      // Toggle rows; the top head carries two red guards over the outboard switches.
-      const count = kind === 'guards' ? 4 : 6;
-      for (let i = 0; i < count; i++) {
-        const x = (i - (count - 1) / 2) * (kind === 'guards' ? 0.07 : 0.05);
-        pd.rod([x, y - 0.01, front], [x, y + 0.01, front - 0.026], 0.0045, m.metal);
-        pd.text('ON', [x, y + h * 0.33, front - 0.0005], 0.0065, Math.PI, pd.ivory);
-        if (kind === 'guards' && Math.abs(x) > 0.07)
-          pd.box([0.03, 0.055, 0.03], [x, y, front - 0.015], m.red);
-      }
-    }
-  }
-  pd.finish();
+  // The chart bin's lid fills the aft end.
+  const bin = detailKit(flat, '412-chart-bin'),
+    lid = along + long / 2 - 0.02;
+  bin.add(roundedBox([0.3, lid, 0.02], 0.006, 1, 1), trim, [0, along - lid / 2 - 0.004, -0.006]);
+  bin.finish();
+
+  // Overhead console between the green roof windows: breakers aft, switches forward, reading with
+  // the head tipped back.
   const overhead = group(cabin, '412-overhead', [0, 2.17, 1.83]);
   overhead.rotation.x = -Math.PI / 2;
   const od = detailKit(overhead, 'overhead');
-  od.box([0.56, 0.85, 0.045], [0, 0, 0], m.dark);
-  for (let row = 0; row < 7; row++)
-    for (let col = 0; col < 6; col++) {
-      const x = (col - 2.5) * 0.075,
-        y = (row - 3) * 0.1;
-      od.rod([x, y, -0.03], [x, y + 0.015, -0.065], 0.005, m.metal);
-      if (row % 2 === 0) od.text('ON', [x, y - 0.026, -0.032], 0.008, Math.PI, od.ivory);
-    }
+  od.add(roundedBox([0.44, 0.85, 0.045], 0.014, 1), m.dark);
+  const circuits = ['ENG', 'FUEL', 'HYD', 'LTS', 'ICS', 'COM', 'NAV', 'ADF', 'HTR', 'GEN', 'AP'];
+  for (const [title, side, row, rows] of [
+    ['DC BUS 1', 1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 5, circuits)],
+    ['DC BUS 2', -1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 5, circuits)],
+    ['AC BUS 1', 1, 1, breakers(['AC', 'AC'], 5, circuits)],
+    ['AC BUS 2', -1, 1, breakers(['AC', 'AC'], 5, circuits)],
+    [
+      'ELECTRICAL',
+      1,
+      2,
+      [
+        ['T GEN 1', 'T GEN 2', 'T INV 1'],
+        ['T BATT 1', 'T BATT 2', 'T INV 2'],
+      ],
+    ],
+    [
+      'LIGHTS',
+      -1,
+      2,
+      [
+        ['T POSN', 'T ANTI COLL', 'T STROBE'],
+        ['K DOME', 'K CONSOLE', 'T LDG'],
+      ],
+    ],
+    [
+      'START',
+      1,
+      3,
+      [
+        ['T START 1', 'T IGN 1'],
+        ['T PITOT 1', 'T EMERG LT'],
+      ],
+    ],
+    [
+      'WIPERS',
+      -1,
+      3,
+      [
+        ['T START 2', 'T IGN 2'],
+        ['T PITOT 2', 'K WIPER'],
+      ],
+    ],
+  ])
+    switchPanel(overhead, `412-overhead-${title.toLowerCase().replaceAll(' ', '-')}`, {
+      at: [side * 0.102, 0.318 - row * 0.188, -0.0245],
+      size: [0.192, 0.18],
+      title,
+      rows,
+      colour: black,
+      detail: 0.36,
+    });
   // Engine fuel switches, guarded, at the front of the overhead console (412EP flight manual):
   // ENG 1 and ENG 2 move together as the engine master.
-  for (const [k, label] of [
-    [-1, 'ENG 1 FUEL'],
-    [1, 'ENG 2 FUEL'],
-  ]) {
-    const pivot = group(overhead, `412-engine-fuel-${k}`, [k * 0.07, -0.37, -0.0225]);
-    const pk = detailKit(pivot, pivot.name);
-    switchGeometry(pk, { style: 'guarded', scale: 1.15, palette: parts });
-    pk.finish();
+  for (const side of [-1, 1]) {
+    const pivot = group(overhead, `412-engine-fuel-${side}`, [side * 0.07, -0.375, -0.0245]);
+    const kit = detailKit(pivot, pivot.name);
+    switchGeometry(kit, { style: 'guarded', scale: 1.15, palette: parts });
+    kit.finish();
     pivot.userData.aircraftControl = {
       action: 'engine',
       motion: stationMotion('engine', 'guarded'),
     };
-    od.text(label, [k * 0.07, -0.33, -0.0235], 0.0085, Math.PI, od.ivory);
   }
+  placard(overhead, '412-engine-fuel-legend', [0, -0.375, -0.0235], 0.05, 0.02, {
+    face: '#262b2d',
+    ink: '#d3d5ca',
+    detail: 0.5,
+    lines: [
+      ['ENG FUEL', 4, -4],
+      ['2  -  1', 4, 4],
+    ],
+  });
   od.finish();
-  const seat = (x, z, yaw = 0, crew = false) => {
-    // The eye is fixed by the side view and the floor by the skin; crew cushions sit 0.8 m under it.
-    const y = crew ? 1.09 : 0.99,
-      g = group(cabin, `412-seat-${x}-${z}`, [x, y, z]);
-    g.rotation.y = yaw;
-    const sd = detailKit(g, 'seat'),
-      w = crew ? 0.48 : 0.42,
-      leg = 0.7 - y;
-    beveledBox(sd, [w, 0.11, 0.46], [0, 0, 0], cloth);
-    const b = beveledBox(sd, [w, 0.63, 0.1], [0, 0.31, -0.24], cloth);
-    b.rotation.x = -0.1;
-    for (const side of [-1, 1]) {
-      sd.rod([side * w * 0.39, leg, -0.18], [side * w * 0.39, 0, -0.18], 0.018, m.metal);
-      sd.rod([side * w * 0.39, leg, 0.18], [side * w * 0.39, 0, 0.18], 0.018, m.metal);
-      sheet(
-        sd,
-        [
-          [side * 0.16, 0.6, -0.18],
-          [side * 0.12, 0.6, -0.18],
-          [side * 0.01, 0.09, 0.14],
-          [side * 0.05, 0.09, 0.14],
-        ],
-        m.dark,
-        [0, 0, 1],
-      );
-    }
-    sd.box([0.06, 0.04, 0.02], [0, 0.08, 0.15], m.metal);
-    sd.finish();
-  };
+
   for (const side of [-1, 1]) {
     const x = side * 0.55;
-    seat(x, 2.05, 0, true);
+    // Crew seats with the eye 0.78 m above their reference points.
+    crewSeat(d, 'bucket', {
+      at: [x, 1.16, 2.02],
+      floor: 0.455,
+      width: 0.46,
+      palette: { cushion, trim: cushion, shell, strap: belt, metal: m.metal },
+    });
     // UH-1N-style bent cyclic from its floor gaiter, the 412 grip with its coolie-hat trim switch.
     const stick = group(cabin, `412-cyclic-${side}`, [x, 0.7, 2.38]),
       sd = detailKit(stick, 'cyclic');
@@ -1084,10 +1323,24 @@ function cockpit412(root, m, sections) {
       });
     }
   }
-  for (const x of [-0.85, -0.42, 0.42, 0.85]) seat(x, 0.95);
-  for (const x of [-0.87, -0.435, 0, 0.435, 0.87]) seat(x, -0.05);
+  const row = { floor: 0.38, segments: 2, fabric: cushion, metal: m.metal, belt };
+  for (const x of [-0.85, -0.42, 0.42, 0.85])
+    rowSeat(d, { at: [x, 1.08, 0.75], width: 0.42, ...row });
+  for (const x of [-0.87, -0.435, 0, 0.435, 0.87])
+    rowSeat(d, { at: [x, 1.08, -0.25], width: 0.42, ...row });
   for (const side of [-1, 1])
-    for (const z of [-1.0, -1.48]) seat(side * 0.75, z, (side * Math.PI) / 2);
+    for (const at of [-1.0, -1.48])
+      rowSeat(d, {
+        at: [side * 0.55, 1.08, at],
+        rotation: [0, (side * Math.PI) / 2, 0],
+        width: 0.42,
+        ...row,
+      });
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...bindings, ...ins.bindings],
+    derived: ins.derived,
+    sources,
+  };
 }

@@ -20,3 +20,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2025 Ram 1500 rear view](https://commons.wikimedia.org/wiki/File:2025_Ram_1500_rear_view.jpg) — Deathpallie325, CC BY-SA 4.0 (rear three-quarter)
 - ['19 Ram 1500 Hemi Crew Cab](https://commons.wikimedia.org/wiki/File:%2719_Ram_1500_Hemi_Crew_Cab.jpg) — Bull-Doser, public domain (side profile, DT body)
 - [2022 Ram 1500 interior](https://commons.wikimedia.org/wiki/File:2022_Ram_1500_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/ram-1500-2025.mjs`: a wide hood with a raised middle and a slot either side of it, a broad framed grille with level bars, slim lamps, a bright bumper with its own intake, and tail lamps with clear centres. The grille carries no emblem or lettering and the lamps are plain. The cabin has a black dash around the tall screen, a satin band and grey seat centres; the seat colours are estimated.

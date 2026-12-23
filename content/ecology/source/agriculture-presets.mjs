@@ -48,7 +48,7 @@ export function agricultureCrops() {
     spacing: name === 'rice' ? 0.8 : 1.15,
     interval: 3.2,
     color,
-    soil: '#b0a07d',
+    soil: '#8a7a62',
     ripe,
     sowingMonth: name === 'wheat' ? 10 : name === 'rice' ? 5 : 4,
     growingMonths: name === 'wheat' ? 9 : name === 'sugarcane' ? 10 : 6,
@@ -65,7 +65,7 @@ export function agricultureCrops() {
     spacing: 0.9,
     interval: 3.2,
     color: '#5f6e62',
-    soil: '#b0a07d',
+    soil: '#8a7a62',
     ripe: '#a79d64',
     sowingMonth: 4,
     growingMonths: 4,
@@ -119,7 +119,7 @@ export function agricultureCrops() {
       spacing,
       interval,
       color,
-      soil: '#b0a07d',
+      soil: '#8a7a62',
       ripe: color,
       sowingMonth: 4,
       growingMonths: 6,
@@ -153,9 +153,9 @@ export function agricultureForHabitat(name) {
     crops = mix(['root_crop', 4], ['maize', 3], ['sorghum', 2], ['rice', 2]);
     orchards = mix(['fruit', 3], ['banana', 1], ['coconut', 1]);
   }
-  if (/african_savanna/.test(name))
+  if (/african_savanna|sudanian_savanna/.test(name))
     crops = mix(['sorghum', 5], ['maize', 3], ['cotton', 1], ['pasture', 2]);
-  if (/asian_moist|east_asian/.test(name)) {
+  if (/asian_moist|east_asian|bengal/.test(name)) {
     crops = mix(['rice', 5], ['wheat', 2], ['maize', 2], ['root_crop', 1]);
     orchards = mix(['fruit', 4], ['tea', 2]);
   }
@@ -165,6 +165,21 @@ export function agricultureForHabitat(name) {
   }
   return { crops, orchards, tropical };
 }
+
+/** The habitat whose measured cropland (ground-colors.mjs) each farming region's soil is. */
+export const FARMED_GROUND = {
+  south_asian_lowland: 'south_asian_monsoon',
+  european_temperate: 'european_broadleaf',
+  african_moist: 'african_savanna',
+  atlantic_pasture: 'atlantic_lowland',
+  corn_belt: 'prairie_parkland',
+  cerrado_pampas: 'pampas',
+  indus_gangetic: 'south_asian_monsoon',
+  east_asian_lowland: 'east_asian_deciduous',
+  east_african_highland: 'african_savanna',
+  australian_wheatbelt: 'australian_woodland',
+  australian_tropical: 'australian_woodland',
+};
 
 // Natural vegetation is not a crop calendar. These independent authored priors refine the
 // generic habitat channel, using the already-shipped atlas rather than another download.
@@ -241,6 +256,20 @@ export function agricultureOverrides(regions) {
         ['oil_palm', 2],
       ],
       true,
+    ),
+    // Rain-fed western Britain, Ireland and Norway's coast are grass: about three quarters of the
+    // farmed land in Wales and Ireland is permanent pasture. Europe's arable mix painted yellow
+    // rapeseed round Caernarfon.
+    zone(
+      'atlantic_pasture',
+      'Atlantic pasture agricultural prior',
+      ['Celtic broadleaf forests', 'North Atlantic moist mixed forests', 'Caledon conifer forests'],
+      [
+        ['pasture', 10],
+        ['wheat', 2],
+        ['root_crop', 1],
+      ],
+      [['fruit', 1]],
     ),
     zone(
       'corn_belt',

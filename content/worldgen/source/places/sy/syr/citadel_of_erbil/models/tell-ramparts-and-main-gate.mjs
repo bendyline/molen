@@ -1,4 +1,5 @@
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   extrude,
   facade,
@@ -26,12 +27,14 @@ export const surfaces = {
     roughness: 0.93,
   },
 };
-const clay = rgb('a77f61'),
-  earth = rgb('a28769'),
-  cliff = rgb('ad8c6d');
-const outerBrick = rgb('ad8060'),
-  ochre = rgb('bd9470'),
-  trim = rgb('c0a181'),
+// Tints of surfaces that are tan already: the mound shows about #a89b82, its walls #b39b78. The
+// first tints were those colors themselves, and earth laid on earth came out orange.
+const clay = rgb('d3be97'),
+  earth = rgb('c2beb7'),
+  cliff = rgb('bcb5ab');
+const outerBrick = rgb('decba3'),
+  ochre = rgb('ddcba8'),
+  trim = rgb('d7c6a5'),
   shadow = rgb('594b40');
 const lerp = (a, b, t) => a + (b - a) * t;
 const faces = (ring) => outwardRing(ring).map((q, i, r) => wallFace(q, r[(i + 1) % r.length]));
@@ -94,7 +97,6 @@ function wall(out, level) {
       D = Step(0, 0, 0);
     quad4(out, 'brick', A, B, C, D, i % 4 === 0 ? clay : outerBrick);
     quad4(out, 'cornice', D, C, Step(length, 0, -depth), Step(0, 0, -depth), trim);
-    if (!level) continue;
     quad4(
       out,
       'adobe',
@@ -104,6 +106,7 @@ function wall(out, level) {
       Step(length, 0, -depth),
       clay,
     );
+    if (!level) continue;
     for (const end of [0, length]) {
       const y = end === 0 ? base0 : base1,
         t = end === 0 ? top0 : top1;
@@ -304,8 +307,10 @@ function build(target, level) {
   mainGateWing(out, level);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+// The gate wings' brick cornice lies on the wall it crowns.
+const LAYERS = { over: ['cornice'] };
+export const buildSkyline = layered((out) => build(out, 0), LAYERS);
+export const buildDistrict = layered((out) => build(out, 1), LAYERS);
+export const buildStreet = layered((out) => build(out, 2), LAYERS);
+export const buildCloseup = layered((out) => build(out, 3), LAYERS);
 export const buildMaster = buildCloseup;

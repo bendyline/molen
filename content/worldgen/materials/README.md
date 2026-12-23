@@ -97,6 +97,7 @@ open lattice or a silhouette that needs visible holes.
 | metal_rosette_screen | Open circular and eight-point star screen; 100 mm working strips, filtered alpha coverage | 2 × 2 m | 0.65 |
 | stone_checker_fine | Fine 100 mm cool grey checker paving for plazas and sidewalks | 0.20 × 0.20 m | 0.88 |
 | membrane | Flat roofing membrane: 1 m rolls with welded laps and end laps, cap-sheet granules, ponding stains, grime (regional flat roofs repeat it over 6 m) | 4 × 4 m | 0.88 |
+| membrane_coated | The same rolls under a clean white coating or single-ply sheet: a tint shows nearly at its own lightness (every generated flat roof: a fifth to two thirds of them are white from the air) | 6 × 6 m | 0.88 |
 | etfe_film | Smooth neutral opaque ETFE film; cushion shape remains geometry | 2 × 2 m | 0.22–0.28 |
 | gravel | Roof ballast and surface aggregate | 2 × 2 m | 0.88 |
 

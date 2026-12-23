@@ -2,7 +2,6 @@
  * Metres, +Y up, +Z forward, +X pilot left. No external stores.
  */
 
-import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
 import {
   contour,
   leverGeometry,
@@ -13,8 +12,11 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, artText, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { fighterTub } from './fighter-tub.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
-import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -39,8 +41,8 @@ export const gripenFrame = () => ({
   cabinZ: 2.9,
   cabinWidth: 0.88,
   eye: [0, 2.48, 2.9],
-  panelZ: 3.85,
-  floor: 1.15,
+  panelZ: 3.68,
+  floor: 1.17,
 });
 
 /** Ray-casts onto the triangles `build(kit)` emits (the same quads the airframe uses) and lifts
@@ -355,7 +357,13 @@ export function buildGripenC(s) {
           [, w, b, t] = foreAt(z),
           u = (2 * y - b - t) / (t - b);
         return [
-          [side * (w * Math.sqrt(Math.max(0, 1 - u * u)) - 0.01), y, z],
+          // Sunk a centimetre into the body, but beside the cockpit only as far as the tub's wall.
+          [
+            side *
+              (w * Math.sqrt(Math.max(0, 1 - u * u)) - (z > 2.5 ? -0.01 : z > 2 ? -0.004 : 0.01)),
+            y,
+            z,
+          ],
           [x + side * 0.005, y, z],
         ];
       });
@@ -799,31 +807,28 @@ export function buildGripenC(s) {
 
 function gripenCockpit(root, m) {
   const cabin = group(root, 'cockpit'),
-    panelMount = group(cabin, 'Gripen-panel-assembly', [0, -0.18, 0]),
-    ins = instrumentGeometry(panelMount, 'Gripen'),
-    { bindings, derived, ink, black, amber } = ins;
-  let d = detailKit(panelMount, 'Gripen-cabin');
-  const panel = mat('Gripen-panel', '#3f494d', { side: T.DoubleSide }),
-    button = mat('Gripen-buttons', '#1e292d'),
-    green = mat('Gripen-display', '#99d6a6', { emissive: '#356544', emissiveIntensity: 0.6 }),
-    cushion = mat('Gripen-cushion', '#526451'),
-    belt = mat('Gripen-harness', '#9b9e87');
-  const sources = Object.fromEntries(
-    [
-      'airspeed',
-      'pitch',
-      'roll',
-      'yaw',
-      'verticalSpeed',
-      'gearPosition',
-      'flapPosition',
-      'loadFactor',
-    ].map((k) => [
-      { airspeed: 'trueAirspeed', gearPosition: 'gear' }[k] ?? k,
-      { component: 'aircraftState', path: [k] },
-    ]),
-  );
-  sources.altitude = { component: 'transform', path: ['pos', 1] };
+    d = detailKit(cabin, 'Gripen-cabin'),
+    bindings = [];
+  // A dark tub round a black panel (ADAS 2018 seat view); grays kept light enough to read.
+  const panel = mat('Gripen-panel', '#33393c', { roughness: 0.8, side: T.DoubleSide }),
+    wall = mat('Gripen-wall', '#454c4f', { roughness: 0.85, side: T.DoubleSide }),
+    pad = mat('Gripen-pad', '#282b2d', { roughness: 0.92, side: T.DoubleSide }),
+    black = mat('Gripen-black', '#15181a', { roughness: 0.7, side: T.DoubleSide }),
+    green = mat('Gripen-display', '#99d6a6', { emissive: '#356544', emissiveIntensity: 0.6 });
+  root.userData.cabinLining = {
+    frame: '#2a2e30',
+    ceiling: '#2a2e30',
+    wall: '#3a4043',
+    floor: '#2f3436',
+  };
+  const sources = {
+      gear: { component: 'aircraftState', path: ['gearPosition'] },
+      flapPosition: { component: 'aircraftState', path: ['flapPosition'] },
+    },
+    derived = {
+      gearDown: { op: 'greater', args: ['gear', 0.999] },
+      gearExposed: { op: 'greater', args: ['gear', 0.02] },
+    };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -831,158 +836,146 @@ function gripenCockpit(root, m) {
     ['power', 'power'],
   ])
     sources[k] = { component: 'aircraftInput', path: [v] };
-  Object.assign(derived, {
-    knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
-    feet: { op: 'multiply', args: ['altitude', 3.2808398950131] },
-    verticalFpm: { op: 'multiply', args: ['verticalSpeed', 196.85039370079] },
-    headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
-    trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
-    gearDown: { op: 'greater', args: ['gear', 0.999] },
-    gearExposed: { op: 'greater', args: ['gear', 0.02] },
+  const z = gripenFrame().panelZ,
+    deck = 1.76,
+    floor = 1.17,
+    look = { face: '#2a2f32', ink: '#e4e7e1', line: '#121618', knob: '#121517', edge: '#30363a' },
+    flat = { ...look, face: '#343a3d', line: '#1a1e20' };
+  fighterTub(d, root, cabin, {
+    z: { aft: 2.02, seat: 2.08, console: 3.57, panel: z, front: 4.1 },
+    // The sill falls forward along the canopy rail.
+    y: { floor, deck, skirt: 1.66, sill: (at) => 2.087 + (3.85 - at) * 0.114 },
+    inner: 0.272,
+    pad: { wide: 0.045, deep: 0.045, round: 0.015, from: 2.08, to: 3.58, lift: -0.004 },
+    paint: { wall, deck: panel, floor: panel, pad, bulkhead: panel },
   });
-  const z = 3.85,
-    rect = (x, y, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([u, v]) => [x + u * w, y + v * h, z + dz]),
-    txt = (t, x, y, h = 0.008, color = ink, dz = -0.026, role = 'panel') =>
-      d.text(t, [x, y, z + dz], h, Math.PI, color, role);
   const edge = [
-    [-0.38, 1.98],
-    [-0.4, 2.3],
-    [-0.29, 2.42],
-    [-0.13, 2.45],
-    [0.13, 2.45],
-    [0.29, 2.42],
-    [0.4, 2.3],
-    [0.38, 1.98],
-    [0.13, 1.98],
-    [0.12, 1.96],
-    [-0.12, 1.96],
-    [-0.13, 1.98],
+    [0.4, 1.68],
+    [0.41, 2.09],
+    [0.335, 2.2],
+    [0.24, 2.245],
+    [0.13, 2.262],
+    [-0.13, 2.262],
+    [-0.24, 2.245],
+    [-0.335, 2.2],
+    [-0.41, 2.09],
+    [-0.4, 1.68],
   ];
-  const holes = [rect(0.207, 2.228, 0.125, 0.085), rect(0, 2.11, 0.15748, 0.21082)];
   sheet(
     d,
     edge.map((p) => [...p, z]),
     panel,
     [0, 0, -1],
-    holes,
   );
-  outline(
-    d,
-    edge.map((p) => [...p, z - 0.004]),
-    0.008,
-    black,
-  );
-  for (let i = 0; i < 7; i++) {
-    const a = edge[i],
-      b = edge[i + 1];
-    quad(
-      d,
-      [...a, z],
-      [...b, z],
-      // Narrow enough at its forward end to stay inside the windscreen's base and sill.
-      [b[0] * 0.7, b[1] - 0.08, z + 0.3],
-      [a[0] * 0.7, a[1] - 0.08, z + 0.3],
-      button,
-      [0, 1, 0],
-    );
-  }
-  // 6.2 x 8.3 inch active portrait areas, matching Saab's ICAS paper and display exhibit.
-  for (const [x, y] of [
-    [0.207, 2.23],
-    [-0.207, 2.23],
-    [0, 2.11],
-  ]) {
-    const h =
-      x === 0.207
-        ? [rect(0.207, 2.228, 0.125, 0.085, -0.008)]
-        : x === 0
-          ? [rect(0, 2.11, 0.15748, 0.21082, -0.008)]
-          : [];
-    sheet(d, rect(x, y, 0.196, 0.25, -0.008), button, [0, 0, -1], h);
-    if (x !== 0)
-      sheet(
-        d,
-        rect(x, y, 0.15748, 0.21082, -0.013),
-        black,
-        [0, 0, -1],
-        x > 0 ? [rect(0.207, 2.228, 0.125, 0.085, -0.013)] : [],
-      );
-    for (let i = 0; i < 6; i++) {
-      d.box([0.012, 0.008, 0.004], [x - 0.075 + i * 0.03, y - 0.118, z - 0.018], panel);
-      if (i < 5)
-        for (const side of [-1, 1])
-          d.box([0.009, 0.012, 0.004], [x + side * 0.089, y - 0.079 + i * 0.039, z - 0.018], panel);
-    }
-    for (const side of [-1, 1])
-      d.add(new T.CylinderGeometry(0.006, 0.006, 0.009, 10).rotateX(Math.PI / 2), panel, [
-        x + side * 0.089,
-        y + 0.115,
-        z - 0.02,
-      ]);
-  }
-  ins.horizon('attitude', [0.207, 2.228, z + 0.01], 0.123, 0.083, { blankBackdrop: true });
-  txt('FLIGHT / SIM', 0.207, 2.318, 0.007, green, undefined, 'display');
-  txt('TAS', 0.244, 2.285, 0.005, green, undefined, 'display');
-  ins.readout('speed', [0.244, 2.271, z - 0.025], 'knots', 3, 0.009, green);
-  txt('GEO FT', 0.161, 2.285, 0.005, green, undefined, 'display');
-  ins.readout('altitude', [0.161, 2.271, z - 0.025], 'feet', 5, 0.007, green, true, true);
-  txt('FPM', 0.207, 2.17, 0.006, green, undefined, 'display');
-  ins.readout(
-    'vertical-speed',
-    [0.207, 2.146, z - 0.025],
-    'verticalFpm',
-    5,
-    0.009,
-    green,
-    true,
-    true,
-  );
-  sheet(d, rect(0, 2.11, 0.15748, 0.21082, 0.025), black, [0, 0, -1]);
-  const rose = group(panelMount, 'Gripen-heading', [0, 2.12, z + 0.018]),
-    rd = detailKit(rose, rose.name);
-  for (let i = 0; i < 72; i++) {
-    const a = (i * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    rd.rod(p(i % 6 ? 0.058 : 0.054), p(0.063), 0.00065, green);
-    if (i % 6 === 0) rd.text(String(i / 2), p(0.044), 0.006, Math.PI, green);
-  }
-  rd.finish();
-  bindings.push({
-    node: rose.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
+  const rim = [[0.409, 2.075], ...edge.slice(2, 8), [-0.409, 2.075]];
+  hood(d, {
+    edge: rim,
+    z,
+    over: 0.055,
+    thick: 0.018,
+    // Narrow enough at its forward end to stay inside the windscreen's base and sill.
+    front: rim.map(([x, y]) => [x * 0.78, y - 0.05, z + 0.32]),
+    material: pad,
   });
-  ins.available('heading', 'trueHeading', rose.name);
-  txt('NAV / SIM', 0, 2.202, 0.006, green, 0.016);
-  txt('TRUE', 0, 2.12, 0.006, green, 0.015);
-  txt('MAP UNAVAILABLE', 0, 2.032, 0.005, amber, 0.016);
-  d.rod([0, 2.192, z + 0.016], [0, 2.18, z + 0.016], 0.0013, ink);
-  txt('SYSTEMS', -0.207, 2.307, 0.008, green);
-  txt('ENG --', -0.207, 2.27, 0.01, amber);
-  txt('FUEL --', -0.207, 2.242, 0.009, amber, undefined, 'display');
-  txt('SENSORS INOP', -0.207, 2.2, 0.006, amber, undefined, 'display');
-  txt('SIM', -0.207, 2.156, 0.007, green);
-  // Raised central input panel occupies the gap above the lower middle display.
-  sheet(d, rect(0, 2.365, 0.234, 0.166, -0.025), button, [0, 0, -1]);
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 4; col++) {
-      const x = 0.075 - col * 0.035,
-        y = 2.42 - row * 0.032;
-      d.box([0.026, 0.022, 0.005], [x, y, z - 0.032], panel);
-      txt(String(row * 4 + col + 1), x, y, 0.005, ink, -0.036);
-    }
-  sheet(d, rect(-0.075, 2.37, 0.061, 0.122, -0.032), black, [0, 0, -1]);
-  for (const [i, l] of ['MENU', 'COM', 'NAV', 'SYS'].entries())
-    txt(l, -0.075, 2.41 - i * 0.028, 0.006, green, -0.037);
+  // Three equal portrait displays, 6.2 x 8.3 inches lit (Saab's ICAS paper and the display
+  // exhibit), the middle one lower under the keypad: flight data, map, radar.
+  const display = (name, x, y, page, at = z - 0.016) =>
+    glassScreen(cabin, `Gripen-${name}`, {
+      at: [x, y, at],
+      size: [0.15748, 0.21082],
+      page,
+      style: 'fighter',
+      engine: 'fighter',
+      bezel: {
+        width: 0.0195,
+        depth: 0.026,
+        colour: '#1b1f21',
+        keyColour: '#3d4448',
+        keys: { left: 7, right: 7, bottom: 6 },
+        knobs: [
+          [-0.0885, 0.1155, 0.0055],
+          [0.0885, 0.1155, 0.0055],
+        ],
+      },
+    });
+  display('MFD-centre', 0, 1.913, 'hsd', z - 0.03);
+  display('MFD-left', 0.227, 2.06, 'pfd');
+  display('MFD-right', -0.227, 2.06, 'radar');
+  beveledBox(d, [0.19, 0.24, 0.034], [0, 1.913, z - 0.002], black, 0.004);
+  // The keypad stands out over the middle display on its own block, its menu window at the right.
+  const keypad = group(cabin, 'Gripen-keypad', [0, 2.156, z - 0.068]);
+  keypad.rotation.x = 0.2;
+  controlPanel(keypad, 'Gripen-keypad-face', {
+    rotation: [0, 0, 0],
+    size: [0.248, 0.136],
+    thick: 0.06,
+    at: [0, 0, 0.045],
+    look: { ...look, key: '#434b4f' },
+    legend: 4.4,
+    rows: [
+      'b:MEN b:1 b:2 b:3 b:DAT x x',
+      'b:HOME b:4 b:5 b:6 b:IFF x x',
+      'b:ENT b:7 b:8 b:9 b:CLR x x',
+      { row: 'x x c:/#a8622f x x x x', h: 0.45 },
+    ],
+  });
+  glassScreen(keypad, 'Gripen-menu', {
+    at: [-0.083, 0.012, -0.0175],
+    size: [0.06, 0.084],
+    page: 'text',
+    style: 'mono',
+    lines: ['MENU', '> COM', 'NAV', 'SYSTEMS', 'TEST'],
+    bezel: { width: 0.005, depth: 0.005, colour: '#101314' },
+  });
+  // Lower panels flank the middle display: engine control, emergency power and the landing gear
+  // handle on the left; the warning panel, flap override and parking brake on the right.
+  const lean = 0.2,
+    lowAt = [0.247, 1.795, z - 0.022];
+  for (const side of [-1, 1])
+    controlPanel(cabin, `Gripen-lower-${side}`, {
+      at: [side * lowAt[0], lowAt[1], lowAt[2]],
+      rotation: [lean, 0, 0],
+      size: [0.196, 0.226],
+      thick: 0.014,
+      look,
+      rows:
+        side > 0
+          ? [
+              { row: 'g:APU_EMGY x', h: 1 },
+              { row: 'K:ENG_CTRL x', h: 1 },
+              { row: 'w:NORM/#e8a13a w:28.1_V/#e8a13a', h: 0.55 },
+              { row: 'b:UO3 b:UO2 b:UO1 b:IFF', h: 0.7 },
+            ]
+          : [
+              { row: 'x', h: 1.55 },
+              { row: 'c:MISSION c:AIR_DATA c:ENGINE', h: 0.36 },
+              { row: 'c:HYD_1 c:HYD_2 c:FUEL', h: 0.36 },
+              { row: 'c:DC_BUS c:AC_BUS/#b67c28 c:OXY', h: 0.36 },
+              { row: 'c:FLT_CTRL c:CANOPY c:FIRE/#8f2d25', h: 0.36 },
+            ],
+      draw:
+        side > 0
+          ? () =>
+              artBox(46, -56, 13, 74, '#0b0d0e', 'rx="4"') +
+              artText('DOWN', 72, -24, 4.2) +
+              artText('UP', 72, -84, 4.2)
+          : undefined,
+    });
+  const lowerAt = (side, u, v, out = 0.0145) => [
+    side * lowAt[0] + u,
+    lowAt[1] + v * Math.cos(lean) + out * Math.sin(lean),
+    lowAt[2] + v * Math.sin(lean) - out * Math.cos(lean),
+  ];
+  // The pedestal runs down between the knees to the stick.
+  beveledBox(d, [0.15, 0.16, 0.09], [0, 1.735, z + 0.02], panel, 0.01);
+  beveledBox(d, [0.13, 0.5, 0.08], [0, 1.42, z + 0.05], panel, 0.01);
+  controlPanel(cabin, 'Gripen-pedestal-face', {
+    at: [0, 1.72, z - 0.026],
+    rotation: [0, 0, 0],
+    size: [0.136, 0.124],
+    look,
+    rows: ['k:BRT k:CONT', 't:PITOT t:NAV t:TILS'],
+  });
   const hud = group(cabin, 'Gripen-HUD', [0, 2.28, 3.73]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.18;
@@ -1012,14 +1005,15 @@ function gripenCockpit(root, m) {
   const hudOutline = [hud, hc];
   outline(hd, hc, 0.0022, mat('Gripen-HUD-edge', '#b08d4a', { metalness: 0.6, roughness: 0.35 }));
   for (const side of [-1, 1]) {
-    hd.rod([side * 0.17, -0.07, 0.16], [side * 0.205, 0.14, 0], 0.009, button);
-    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.14, 0], button);
+    hd.rod([side * 0.17, -0.07, 0.16], [side * 0.205, 0.14, 0], 0.009, black);
+    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.14, 0], black);
   }
-  hd.box([0.31, 0.018, 0.16], [0, -0.009, 0.077], button);
+  hd.box([0.31, 0.03, 0.16], [0, -0.015, 0.077], black);
   hd.finish();
-  const lamp = group(panelMount, 'Gripen-gear-lamp', [0.34, 2.02, z - 0.027]),
+  const lamp = group(cabin, 'Gripen-gear-lamp', lowerAt(1, -0.016, 0.03)),
     ld = detailKit(lamp, lamp.name);
-  ld.box([0.012, 0.01, 0.003], [0, 0, 0], green);
+  lamp.rotation.x = lean;
+  ld.box([0.012, 0.012, 0.003], [0, 0, 0], green);
   ld.finish();
   bindings.push({
     node: lamp.name,
@@ -1028,146 +1022,77 @@ function gripenCockpit(root, m) {
     scale: 1,
     missing: 'hide',
   });
-  txt('GEAR', 0.34, 1.999, 0.005);
-  d.finish();
-  d = detailKit(cabin, 'Gripen-tub');
-  // Tub, side consoles and the short centre stick from the installed cockpit arrangement.
-  // The tub stays inside the lower forebody and below the canopy-sill bridges: a full-width
-  // floor and upright walls used to show through the belly and the sill as dark strips.
-  // The floor runs wall to wall and up to the front bulkhead: a narrow floor ending at z 3.8
-  // left open strips through which the pilot saw down into the nose-gear bay.
-  d.box([0.36, 0.035, 1.9], [0, 1.17, 2.85], panel);
-  sheet(
-    d,
+  // Side consoles: the throttle's quadrant forward on the left behind the engine start panel,
+  // the canopy handle on the right.
+  const bank = (side, list) =>
+    consolePanels(
+      cabin,
+      `Gripen-console-${side > 0 ? 'left' : 'right'}`,
+      { x: side * 0.384, y: deck, front: 3.555, width: 0.216, look: flat },
+      list,
+    );
+  const slotX = 0.345,
+    slotZ = 3.17;
+  bank(1, [
+    [0.15, { rows: ['t:LP_COCK x h:EMGY'] }],
     [
-      [-0.205, 1.19, 1.95],
-      [0.205, 1.19, 1.95],
-      [0.265, 1.19, 4.16],
-      [-0.265, 1.19, 4.16],
-    ],
-    panel,
-    [0, 1, 0],
-  );
-  sheet(
-    d,
-    [
-      [-0.25, 1.16],
-      [0.25, 1.16],
-      [0.4, 1.3],
-      [0.42, 1.64],
-      [-0.42, 1.64],
-      [-0.4, 1.3],
-    ].map(([x, y]) => [x, y, 4.15]),
-    panel,
-    [0, 0, -1],
-  );
-  // Fit: dark liners follow the skin from the floor up to the canopy sill, the console tops run out
-  // to them and a bulkhead closes the nose ahead of the pedals, so no painted skin shows beside
-  // the consoles, around the panel or along the sill (it did all round the old sloped walls).
-  sillLiner(d, root, {
-    zFrom: 1.95,
-    zTo: 4.16,
-    yFrom: 1.15,
-    yTo: 2.3,
-    material: panel,
-    zSteps: 24,
-    inset: 0.012,
-  });
-  consoleShelf(d, root, { zFrom: 2.2, zTo: 3.6, y: 1.68, x: 0.44, material: panel, inset: 0.025 });
-  // The floor runs out to the liners: past its edges the lower skin showed as light lines.
-  consoleShelf(d, root, {
-    zFrom: 1.95,
-    zTo: 4.16,
-    y: 1.187,
-    x: 0.19,
-    material: panel,
-    steps: 12,
-    inset: 0.025,
-  });
-  cockpitBulkhead(d, root, { z: 4.16, yFrom: 1.15, yTo: 2.06, material: panel });
-  for (const side of [-1, 1]) {
-    d.box([0.18, 0.14, 1.4], [side * 0.35, 1.61, 2.9], panel);
-    const g = group(cabin, `Gripen-console-${side}`, [side * 0.35, 1.69, 2.9]);
-    g.rotation.x = Math.PI / 2;
-    const gd = detailKit(g, g.name);
-    for (let i = 0; i < 4; i++) {
-      const y = 0.5 - i * 0.31;
-      gd.box([0.16, 0.28, 0.01], [0, y, 0], panel);
-      outline(
-        gd,
-        [
-          [-0.077, y - 0.13, -0.007],
-          [0.077, y - 0.13, -0.007],
-          [0.077, y + 0.13, -0.007],
-          [-0.077, y + 0.13, -0.007],
+      0.34,
+      {
+        rows: [
+          { row: 't:AFT_SEL t:TRIM b:CUT', h: 0.6 },
+          { row: 'x', h: 2 },
+          { row: 't:HOLD t:REV/yellow t:TEST', h: 0.6 },
         ],
-        0.0015,
-        black,
-      );
-      gd.text(
-        (side === 1 ? ['ENGINE', 'RADIO', 'POWER', 'FUEL'] : ['LIGHT', 'CANOPY', 'OXY', 'ECS'])[i],
-        [0, y + 0.09, -0.009],
-        0.006,
-        Math.PI,
-        ink,
-      );
-      // The throttle stands on the left RADIO plate; the ENGINE and CANOPY plates carry stations.
-      if ((side === 1 && i < 2) || (side === -1 && i === 1)) continue;
-      for (let j = 0; j < 3; j++) {
-        const x = -0.048 + j * 0.048;
-        gd.add(new T.CylinderGeometry(0.004, 0.004, 0.004, 6).rotateX(Math.PI / 2), m.metal, [
-          x,
-          y - 0.02,
-          -0.007,
-        ]);
-        gd.add(new T.CylinderGeometry(0.0016, 0.0024, 0.018, 10).rotateX(-1.2), m.metal, [
-          x,
-          y - 0.016,
-          -0.016,
-        ]);
-      }
-    }
-    gd.finish();
-  }
-  const seat = group(cabin, 'Gripen-Mk10L-seat', [0, 1.51, 2.82]),
+        draw: () =>
+          artBox((0.384 - slotX) * 1000, 10, 13, 190, '#0b0d0e', 'rx="5"') +
+          [-70, -35, 0, 35, 70]
+            .map((y) => artBox((0.384 - slotX) * 1000 - 14, y + 10, 8, 1, look.ink))
+            .join(''),
+      },
+    ],
+    [0.19, { title: 'RADIO', rows: ['w:251.600 w:124.850', 'k:COM_1 k:COM_2 K:MODE'] }],
+    [0.17, { title: 'POWER', rows: ['t:MAIN t:GEN t:APU', 'b b h'] }],
+    [0.18, { title: 'FUEL', rows: ['d k:XFER', 't t t'] }],
+    [0.2, { rows: ['b*5', 'b*5', 'b*5'] }],
+    [0.2, { rows: ['o k', 't t t'] }],
+  ]);
+  bank(-1, [
+    [0.19, { title: 'LIGHTING', rows: ['k:PANEL k:DISPL k:FLOOD', 't:NAV t:FORM t:LAND'] }],
+    [0.2, { title: 'CANOPY', rows: ['x'] }],
+    [0.19, { title: 'OXYGEN', rows: ['d o T:100%', 't t t'] }],
+    [0.19, { title: 'ECS', rows: ['K:TEMP k:FLOW', 't:RAM t:DEMIST t:SUIT'] }],
+    [0.17, { title: 'EWS', rows: ['w:AUTO w:STBY', 'b b b b'] }],
+    [0.19, { rows: ['b*5', 'b*5', 'b*5'] }],
+    [0.3, { rows: ['o k', 't t t', 'k k k'] }],
+  ]);
+  // Mk 10L seat, laid back 27 degrees.
+  const seat = group(cabin, 'Gripen-Mk10L-seat', [0, 1.7, 2.92]),
     sd = detailKit(seat, seat.name);
-  seat.rotation.x = -0.24;
-  beveledBox(sd, [0.47, 0.13, 0.53], [0, 0.05, 0.08], button, 0.03);
-  beveledBox(sd, [0.4, 0.09, 0.46], [0, 0.13, 0.1], cushion, 0.025);
-  beveledBox(sd, [0.45, 0.68, 0.13], [0, 0.48, -0.16], button, 0.03);
-  beveledBox(sd, [0.36, 0.56, 0.1], [0, 0.48, -0.08], cushion, 0.02);
-  beveledBox(sd, [0.32, 0.25, 0.22], [0, 0.94, -0.17], button, 0.04);
-  for (const side of [-1, 1]) {
-    sd.box([0.035, 0.68, 0.18], [side * 0.23, 0.46, -0.13], panel);
-    sd.box([0.045, 0.54, 0.016], [side * 0.09, 0.49, -0.019], belt);
-    sd.box([0.14, 0.024, 0.038], [side * 0.1, 0.19, 0.28], belt);
-    sd.box([0.04, 0.033, 0.02], [side * 0.09, 0.24, 0.015], m.metal);
-  }
-  sd.ring(0.045, 0.007, [0, 0.18, 0.36], amber);
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5;
-    sd.add(new T.SphereGeometry(0.0075, 5, 3), black, [
-      Math.sin(a) * 0.045,
-      0.18 + Math.cos(a) * 0.045,
-      0.36,
-    ]);
-  }
+  crewSeat(sd, 'martin', {
+    floor: 1.7 - floor,
+    recline: 0.44,
+    rake: 0.2,
+    palette: {
+      cushion: mat('Gripen-cushion', '#4d5a49', { roughness: 0.94 }),
+      shell: mat('Gripen-seat-shell', '#2a2f31', { roughness: 0.75 }),
+      strap: mat('Gripen-harness', '#8d907c', { roughness: 0.95 }),
+    },
+  });
   sd.finish();
   // Short centre stick: a rubber gaiter, a slim shaft and the Gripen's rounded grip.
-  const stick = group(cabin, 'Gripen-stick', [0, 1.46, 3.26]),
+  const stick = group(cabin, 'Gripen-stick', [0, 1.5, 3.41]),
     st = detailKit(stick, stick.name);
   gripenStickGeometry(st);
   st.finish();
+  beveledBox(d, [0.15, 1.5 - floor, 0.15], [0, (1.5 + floor) / 2, 3.41], panel, 0.012);
   bindings.push(
     { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
     { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.14 },
   );
-  const th = group(cabin, 'Gripen-throttle', [0.32, 1.7, 3.04]),
+  const th = group(cabin, 'Gripen-throttle', [slotX, deck, slotZ]),
     td = detailKit(th, th.name);
   leverGeometry(td, { style: 'hotas-euro', height: 0.075, rake: -0.01, side: 1 });
   td.finish();
-  // The throttle's quadrant slot on the left console.
-  d.box([0.012, 0.003, 0.2], [0.32, 1.6965, 3.04], button);
   bindings.push({
     node: th.name,
     source: 'power',
@@ -1177,9 +1102,9 @@ function gripenCockpit(root, m) {
     offset: -0.3,
   });
   for (const side of [-1, 1]) {
-    const g = group(cabin, `Gripen-pedal-${side}`, [side * 0.14, 1.31, 3.62]),
+    const g = group(cabin, `Gripen-pedal-${side}`, [side * 0.16, 1.36, 3.72]),
       gd = detailKit(g, g.name);
-    pedalGeometry(gd, { style: 'fighter', side, drop: 0.06, scale: 0.92, lean: 0.34 });
+    pedalGeometry(gd, { style: 'fighter', side, drop: 0.12, scale: 0.92, lean: 0.34 });
     gd.finish();
     bindings.push({
       node: g.name,
@@ -1193,48 +1118,48 @@ function gripenCockpit(root, m) {
   // Where the controls are (reference-review.json cockpit sources): the gear handle on the panel's
   // lower left beside its lamp, the flap override and the parking brake handle on the lower right,
   // the speed brake on the throttle grip, the engine start button forward on the left console and
-  // the canopy handle on the right console, ahead of the seat. The panel assembly sits 0.18 m lower than drawn.
-  const panelAt = (x, y) => [x, y - 0.18, z - 0.002],
-    top = [Math.PI / 2, 0, 0];
+  // the canopy handle on the right console.
+  const top = [Math.PI / 2, 0, 0],
+    tilt = [lean, 0, 0];
   const stations = [
     {
       action: 'gear',
       style: 'jet',
-      scale: 0.7,
-      at: panelAt(0.345, 2.17),
-      label: 'LDG GEAR',
-      labelAt: [0, 0.034, -0.002],
-      labelHeight: 0.006,
+      scale: 0.8,
+      at: lowerAt(1, -0.046, 0.056),
+      rotation: tilt,
     },
     {
       action: 'flaps',
       style: 'toggle',
       scale: 1.15,
-      at: panelAt(-0.345, 2.2),
+      at: lowerAt(-1, 0.045, 0.062),
+      rotation: tilt,
       label: 'FLAPS',
-      labelAt: [0, 0.028, -0.002],
-      labelHeight: 0.006,
+      labelAt: [0, 0.026, -0.001],
+      labelHeight: 0.005,
     },
     {
       action: 'brake',
       style: 'tee',
-      scale: 0.7,
-      at: panelAt(-0.345, 2.07),
+      scale: 0.75,
+      at: lowerAt(-1, -0.035, 0.062),
+      rotation: tilt,
       label: 'PARK BRK',
-      labelAt: [0, 0.026, -0.002],
-      labelHeight: 0.006,
+      labelAt: [0, 0.026, -0.001],
+      labelHeight: 0.005,
     },
     {
       action: 'speedBrake',
       style: 'slider',
       parent: 'Gripen-throttle',
-      at: [0.299, 1.835, 3.032],
+      at: [slotX - 0.021, deck + 0.135, slotZ - 0.008],
       rotation: [0, Math.PI / 2, 0],
     },
     {
       action: 'engine',
       style: 'button',
-      at: [0.35, 1.696, 3.38],
+      at: [0.384, deck + 0.0045, 3.474],
       rotation: top,
       label: 'ENG START',
       labelAt: [0, 0.036, -0.002],
@@ -1242,10 +1167,8 @@ function gripenCockpit(root, m) {
     {
       action: 'canopy',
       style: 'canopy',
-      at: [-0.35, 1.696, 3.06],
+      at: [-0.384, deck + 0.0045, 3.255],
       rotation: top,
-      label: 'CANOPY',
-      labelAt: [0, -0.045, -0.002],
     },
   ];
   return {
@@ -1258,68 +1181,6 @@ function gripenCockpit(root, m) {
   };
 }
 
-/** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's
- * column climbs the wall in 1 cm steps and stops below `yTo` where that side's skin ends or jumps
- * to another surface (a shoulder or chine outboard), so the liner meets the sill instead of
- * leaving a painted strip above its last row, and never reaches out through the skin. */
-function sillLiner(
-  d,
-  root,
-  { zFrom, zTo, yFrom, yTo, material, zSteps = 14, ySteps = 8, inset = 0.008 },
-) {
-  for (const side of [1, -1]) {
-    const columns = [];
-    for (let i = 0; i <= zSteps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / zSteps,
-        segments = skinSection(root, z);
-      let lo = yFrom,
-        last = wallAt(segments, yFrom, side);
-      if (last === undefined) {
-        columns.push(undefined);
-        continue;
-      }
-      for (let y = yFrom + 0.01; y <= yTo + 1e-9; y += 0.01) {
-        const x = wallAt(segments, y, side);
-        if (x === undefined || Math.abs(x - last) > 0.03) break;
-        lo = y;
-        last = x;
-      }
-      columns.push(
-        Array.from({ length: ySteps + 1 }, (_, j) => {
-          const y = yFrom + ((lo - yFrom) * j) / ySteps,
-            x = wallAt(segments, y, side);
-          return x === undefined ? undefined : [x - side * inset, y, z];
-        }),
-      );
-    }
-    for (let i = 0; i < zSteps; i++)
-      for (let j = 0; j < ySteps; j++) {
-        const corners = [
-          columns[i]?.[j],
-          columns[i + 1]?.[j],
-          columns[i + 1]?.[j + 1],
-          columns[i]?.[j + 1],
-        ];
-        if (corners.every(Boolean)) quad(d, ...corners, material, [-side, 0, 0]);
-      }
-  }
-}
-/** A console top at height `y` from its outboard edge `x` out to the skin, both sides. */
-function consoleShelf(d, root, { zFrom, zTo, y, x, material, steps = 8, inset = 0.008 }) {
-  for (const side of [1, -1]) {
-    const row = [];
-    for (let i = 0; i <= steps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / steps,
-        wall = wallAt(skinSection(root, z), y, side);
-      if (wall !== undefined) row.push([z, wall - side * inset]);
-    }
-    for (let i = 0; i + 1 < row.length; i++) {
-      const [z0, w0] = row[i],
-        [z1, w1] = row[i + 1];
-      quad(d, [side * x, y, z0], [side * x, y, z1], [w1, y, z1], [w0, y, z0], material, [0, 1, 0]);
-    }
-  }
-}
 /** Gripen centre stick: a ribbed gaiter on its pedestal, a slim raked shaft and a rounded grip
  * whose broad head overhangs forward and to the thumb (+X) side; trim hat, two buttons and a
  * castle switch on top, the trigger in front and a pinky paddle low on the front. */

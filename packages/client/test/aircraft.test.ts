@@ -586,3 +586,41 @@ it('moves the gear, its doors and the flaps with their positions, not the select
   expect(leg.visible).toBe(true);
   visual.dispose();
 });
+
+it("fills in a model's own named signals when the host only passes state and input", () => {
+  const model = new THREE.Group(),
+    leg = new THREE.Group();
+  leg.name = 'left-leg';
+  model.add(leg);
+  const spec: AircraftSpec = {
+    ...SPEC,
+    visual: {
+      ...SPEC.visual,
+      rotors: [],
+      interior: undefined,
+      animation: {
+        sources: { gearTravel: { component: 'aircraftState', path: ['gearPosition'] } },
+        bindings: [
+          { node: 'left-leg', source: 'gearTravel', property: 'rotation', axis: 'x', scale: 2 },
+        ],
+      },
+    },
+  };
+  const visual = createAircraftVisual(model, spec);
+  const state = { gearPosition: 0.5 } as AircraftStateData;
+  const input = {
+    power: 0,
+    pitch: 0,
+    roll: 0,
+    yaw: 0,
+    engine: false,
+    gear: true,
+    flaps: false,
+    brake: false,
+  };
+  visual.update(state, input, 0);
+  expect(leg.rotation.x).toBeCloseTo(1, 6);
+  // A host that reads the sources itself keeps its own value.
+  visual.update(state, input, 0, { gearTravel: 0.25 });
+  expect(leg.rotation.x).toBeCloseTo(0.5, 6);
+});

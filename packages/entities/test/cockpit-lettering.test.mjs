@@ -8,9 +8,11 @@ import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 const root = new URL('../../../content/entities/', import.meta.url);
 it.each([
-  ['p-51', 'period'],
-  ['oh-6', 'technical'],
-])('%s embeds antialiased lettering without changing instrument pivots', async (slug, font) => {
+  // Their dials are printed with the gauge kit, so the font letters the placards and switches (the
+  // OH-6's turning compass card), and the still print is the mesh of all the gauge faces.
+  ['p-51', 'period', { name: 'cockpit-gauges' }, 'Mustang-airspeed'],
+  ['oh-6', 'technical', { name: 'cockpit-gauges' }, 'OH6-airspeed'],
+])('%s embeds antialiased lettering without changing instrument pivots', async (slug, font, printed, needleName) => {
   const source = JSON.parse(await readFile(new URL(`source/aircraft/${slug}/source.json`, root)));
   const atlas = await readFile(
     new URL(`source/aircraft/${slug}/textures/cockpit-font-${font}.png`, root),
@@ -58,11 +60,16 @@ it.each([
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     '',
   );
-  const label = scene.getObjectByName('airspeed-label');
-  expect(label.geometry.index.count).toBe('AIRSPEED'.length * 6);
-  expect(label.parent).toBe(scene.getObjectByName('needle-airspeed').parent);
-  expect(label.material.map.image.width).toBe(1024);
-  expect(label.material.depthWrite).toBe(false);
+  const label = scene.getObjectByName(printed.name);
+  const lettered = [];
+  scene.traverse((node) => {
+    if (node.material?.userData.molenCockpitLettering) lettered.push(node.material);
+  });
+  expect(lettered.length).toBeGreaterThan(0);
+  for (const material of lettered) {
+    expect(material.map.image.width).toBe(1024);
+    expect(material.depthWrite).toBe(false);
+  }
   // Every control is the aircraft's own part (no bolted switch module), and its legends are
   // printed in the cockpit's font.
   expect(scene.getObjectByName('flight-controls')).toBeUndefined();
@@ -78,7 +85,7 @@ it.each([
   visual.update({ ...components.aircraftState, airspeed: 0 }, components.aircraftInput, 0, {}, 0);
   scene.updateMatrixWorld(true);
   const printedPose = label.matrixWorld.clone();
-  const needle = scene.getObjectByName('needle-airspeed'),
+  const needle = scene.getObjectByName(needleName),
     restAngle = needle.rotation.z;
   visual.update({ ...components.aircraftState, airspeed: 100 }, components.aircraftInput, 1, {}, 1);
   scene.updateMatrixWorld(true);

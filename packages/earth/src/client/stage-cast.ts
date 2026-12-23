@@ -16,6 +16,7 @@
  * Related: stage-path.ts (the pose), stage.ts (the player), ../client/aircraft.ts in molen-client.
  */
 
+import { MOVING_CASTERS } from '@bendyline/molen-client';
 import { type AircraftVisual, createAircraftVisual } from '@bendyline/molen-client/aircraft';
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
@@ -135,6 +136,7 @@ export class StageActor {
           node.userData.walkIgnore = true;
         });
         object.visible = false;
+        object.userData[MOVING_CASTERS] = true;
         await host.prepare?.(object);
         if (this.disposed) {
           this.visual?.dispose();

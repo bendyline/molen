@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [25 Chevrolet Equinox LT](https://commons.wikimedia.org/wiki/File:25_Chevrolet_Equinox_LT.jpg) — HJUdall, CC0 (front three-quarter, LT in red)
 - [Chevrolet Equinox Plus (探界者Plus) RS 03 China 2025-03-28](https://commons.wikimedia.org/wiki/File:Chevrolet_Equinox_Plus_(%E6%8E%A2%E7%95%8C%E8%80%85Plus)_RS_03_China_2025-03-28.jpg) — Navigator84, CC BY-SA 4.0 (side profile, same body)
 - [2025 Chevrolet Equinox interior](https://commons.wikimedia.org/wiki/File:2025_Chevrolet_Equinox_interior.jpg) — Deathpallie325, CC BY 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/chevrolet-equinox-2025.mjs`: a high square hood over a tall grille of waved bars, slim running lamps on the hood's edge with the main lamps lower down in dark pods, rounded black arches, and a painted fin leaning forward between the doors and a dark quarter window. The cabin is black over tan with round outer vents and a wide screen. The badge is a plain ring. Side sections and the seats are estimated from the photographs, and the side view comes from the Equinox Plus sold in China, which shares the body.

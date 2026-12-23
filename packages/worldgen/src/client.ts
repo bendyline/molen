@@ -52,6 +52,7 @@ export {
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
+  interiorPublished,
 } from './client/interior-streamer';
 export type { ResolvedMaterialSet, ResolvedMaterialSetOptions } from './client/materials';
 export {
@@ -147,6 +148,8 @@ export {
 } from './client/structure-streamer';
 export type { LoadedStylePack, LoadStylePackOptions } from './client/stylepack-loader';
 export { loadStylePack, withStylePackDocuments } from './client/stylepack-loader';
+export type { SurfaceTextureArray, SurfaceTextureLayers } from './client/surface-materials';
+export { createLayeredMaterialSet, type LayeredMaterialSet } from './client/surface-materials';
 export {
   createTurf,
   isTurfObject,
@@ -156,6 +159,6 @@ export {
   turfReach,
 } from './client/turf';
 export { createTuftGeometry } from './client/turf-geometry';
-export type { WorldgenMaterialSet } from './client/upload';
+export type { NumberedSurfaces, WorldgenMaterialSet } from './client/upload';
 export { buffersToObject3D, disposeWorldgenObject } from './client/upload';
 export { TURF_TUFT_MODEL } from './client/vegetation';

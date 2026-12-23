@@ -51,6 +51,7 @@ export const NAVIGATION_ACTIONS: {
   readonly vector: 'nav-vector';
   readonly cyclic: 'nav-cyclic';
   readonly recover: 'nav-recover';
+  readonly uncouple: 'nav-uncouple';
   readonly horn: 'nav-horn';
   readonly propeller: 'nav-propeller';
   readonly mixture: 'nav-mixture';
@@ -102,6 +103,7 @@ export const NAVIGATION_ACTIONS: {
   vector: 'nav-vector',
   cyclic: 'nav-cyclic',
   recover: 'nav-recover',
+  uncouple: 'nav-uncouple',
   horn: 'nav-horn',
   propeller: 'nav-propeller',
   mixture: 'nav-mixture',
@@ -208,8 +210,8 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  * down and up (`NavigationInput.ascend`), as Z/C lower and raise power when flying. Walk and
  * drive use R to interact (board or leave a vehicle), Space to jump or brake, Shift to sprint
  * or pull the handbrake, and V to switch the vehicle view; on foot Q/E step sideways as A/D do
- * (and F interacts too), and in a vehicle Q/E lean the rider of a cycle and Backspace recovers
- * a stopped vehicle; H (or a gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose down/up, A/D (or ←/→)
+ * (and F interacts too), and in a vehicle Q/E lean the rider of a cycle, Backspace recovers a
+ * stopped vehicle and C uncouples a train's cars; H (or a gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose down/up, A/D (or ←/→)
  * bank, Q/E work the rudder or pedals, Z/C (or numpad −/+, Page Down/Up) lower and raise
  * throttle or collective, and Ctrl stays free for browser shortcuts such as Ctrl+W and for a
  * host's own chords. In a vehicle or an aircraft − and = zoom the view out and in while held
@@ -320,6 +322,7 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
         KeyQ: A.leanLeft,
         KeyE: A.leanRight,
         Backspace: A.recover,
+        KeyC: A.uncouple,
         // No road vehicle has a tail hook; H is the horn, as in most driving games.
         KeyH: A.horn,
       },
@@ -416,6 +419,8 @@ export interface PilotInput {
 export interface NavigationInput {
   /** Repair presses in the drive profile (Backspace); the host requires a stopped vehicle. */
   recover?: number;
+  /** Presses of the rail uncoupling key in the drive profile (C); only trains have a use for it. */
+  uncouple?: number;
   /**
    * Held rider lean in the drive profile (Q/E), -1..1 (right positive), present while held.
    * It is for ridden machines (a cycle, a board); hosts ignore it in a car.
@@ -513,11 +518,11 @@ export interface NavigationInputSourceOptions extends NavigationPointerOptions {
   getGamepads?: () => readonly (InputGamepad | null)[];
   /**
    * Progressive keys (default true). Movement keys (W A S D, the arrows, Q/E) push to the stop
-   * and spring back. With Caps Lock on, or Shift held where the profile leaves Shift free (in an
-   * aircraft), a press on foot, driving or flying moves its stick, wheel, pedals or walk
-   * gradually instead, which stays where the key lets go, and such a tap eases it back to centre.
-   * False turns that off: Caps Lock and Shift change nothing. See `PROGRESSIVE_KEY_AXES`,
-   * `PROGRESSIVE_MODIFIER_KEYS` and `setProgressiveKeys`.
+   * and spring back. With Shift held where the profile leaves Shift free (in an aircraft, unless
+   * the bindings change), a press moves its stick, wheel, pedals or walk gradually instead, which
+   * stays where the key lets go, and such a tap eases it back to centre. False turns that off:
+   * Shift changes nothing. See `PROGRESSIVE_KEY_AXES`, `PROGRESSIVE_MODIFIER_KEYS` and
+   * `setProgressiveKeys`.
    */
   progressiveKeys?: boolean;
   /** Rates and the tap length of progressive keys. */
@@ -535,6 +540,7 @@ export class NavigationInputSource {
   private viewPresses = 0;
   private boostPresses = 0;
   private autopilotPresses = 0;
+  private uncouplePresses = 0;
   private actuatorPresses: Record<string, number> = {};
   private profile: NavigationProfileName;
   private readonly pilotPresses = {
@@ -622,6 +628,9 @@ export class NavigationInputSource {
       this.map.onPress(A.autopilot, () => {
         this.autopilotPresses++;
       }),
+      this.map.onPress(A.uncouple, () => {
+        this.uncouplePresses++;
+      }),
       this.map.onReset(() => {
         this.keyAxes.reset();
         this.pointer.reset();
@@ -629,6 +638,7 @@ export class NavigationInputSource {
         this.viewPresses = 0;
         this.boostPresses = 0;
         this.autopilotPresses = 0;
+        this.uncouplePresses = 0;
         this.actuatorPresses = {};
         this.pilotPresses.engine = 0;
         this.pilotPresses.gear = 0;
@@ -684,9 +694,9 @@ export class NavigationInputSource {
     );
   }
 
-  /** Whether a key going down now is progressive: Caps Lock on, or a free modifier held. */
+  /** Whether a key going down now is progressive: a modifier the profile leaves free is held. */
   private progressivePress(): boolean {
-    return this.map.capsLock || this.modifierKeys.some((code) => this.map.isKeyDown(code));
+    return this.modifierKeys.some((code) => this.map.isKeyDown(code));
   }
 
   /**
@@ -737,6 +747,9 @@ export class NavigationInputSource {
       ...(this.profile === 'drive' && this.pilotPresses.recover > 0
         ? { recover: this.pilotPresses.recover }
         : {}),
+      ...(this.profile === 'drive' && this.uncouplePresses > 0
+        ? { uncouple: this.uncouplePresses }
+        : {}),
       ...(lean !== 0 ? { lean } : {}),
       ...(this.profile === 'drive' && v(A.horn) !== 0 ? { horn: true } : {}),
       ...(this.profile === 'drive' && this.map.hasAxis(A.brakePedal)
@@ -749,6 +762,7 @@ export class NavigationInputSource {
     this.viewPresses = 0;
     this.boostPresses = 0;
     this.autopilotPresses = 0;
+    this.uncouplePresses = 0;
     this.pilotPresses.engine = 0;
     this.pilotPresses.gear = 0;
     this.pilotPresses.flaps = 0;

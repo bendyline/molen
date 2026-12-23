@@ -322,6 +322,8 @@ describe('createTerrainWaterStages', () => {
     expect(terrainWaterStageOf(west)?.sea).toBe(false);
     expect(terrainWaterStageOf(west)?.level).toBeCloseTo(20, 3);
     expect(terrainWaterStageOf(east)).toEqual(terrainWaterStageOf(west));
+    // And says how wide the whole lake is, which neither tile's piece can.
+    expect(terrainWaterStageOf(west)?.span).toBeCloseTo(LAKE.east - LAKE.west, 0);
   });
 
   it('reads a lake at the level of the tile that asks, and at the finest once a nearer tile has', async () => {
@@ -399,6 +401,52 @@ describe('createTerrainWaterStages', () => {
     expect(levels?.[0]).toBeCloseTo(20, 1);
     expect(levels?.[1]).toBe(levels?.[0]);
   });
+
+  it('levels two waters that each take the other for the larger, whichever is asked first', async () => {
+    // Two features of two ponds each. A pond of each shares a bank; the others stand apart, and
+    // count toward their feature's shore, so each of the pair finds the other's feature the longer.
+    const rect = (west: number, north: number, east: number, south: number) => ({
+      outer: [
+        [west, north],
+        [east, north],
+        [east, south],
+        [west, south],
+      ].map(([u, v]) => [(u as number) / SIZE, (v as number) / SIZE]) as [number, number][],
+    });
+    const seven = {
+      id: 7,
+      class: 'water',
+      polygons: [rect(40.5, 40.5, 80.5, 80.5), rect(20.5, 150.5, 100.5, 230.5)],
+    };
+    const eight = {
+      id: 8,
+      class: 'water',
+      polygons: [rect(80.5, 40.5, 120.5, 80.5), rect(140.5, 150.5, 220.5, 230.5)],
+    };
+    const levels = async (water: TerrainWaterFeature[]) => {
+      const stages = stagesFor((x) => (x < 80.5 ? 12 : 15), {
+        async load(address) {
+          const tile = createEmptyTerrainSemanticTile();
+          if (address.level === LEVEL && address.x === 0 && address.z === 0) tile.water = water;
+          return tile;
+        },
+      });
+      const tile = await stages.source.load(
+        { level: LEVEL, x: 0, z: 0 },
+        new AbortController().signal,
+      );
+      return Object.fromEntries(
+        (tile?.water ?? []).map(({ id, polygons }) => [
+          id,
+          terrainWaterStageOf(polygons?.[0] as never)?.level,
+        ]),
+      );
+    };
+    const forward = await levels([structuredClone(seven), structuredClone(eight)]);
+    expect(forward[7]).toBeDefined();
+    expect(forward[8]).toBe(forward[7]);
+    expect(await levels([structuredClone(eight), structuredClone(seven)])).toEqual(forward);
+  }, 5_000);
 
   it('stands a strip beside a lake the host stages at the height the host gives it', async () => {
     const features = besideLake({ west: LAKE.west - 20, north: 820.5, south: 920.5 });

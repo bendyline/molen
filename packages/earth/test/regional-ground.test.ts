@@ -7,7 +7,11 @@ import {
 } from '@bendyline/molen-worldgen-earth/kernel';
 import { Color } from 'three';
 import { describe, expect, it } from 'vitest';
-import { createRegionalGrass, createRegionalGroundColor } from '../src/client/regional-ground';
+import {
+  createRegionalBankColor,
+  createRegionalGrass,
+  createRegionalGroundColor,
+} from '../src/client/regional-ground';
 
 const atlas = JSON.parse(
   await readFile(new URL('../../../content/ecology/ecoregions.json', import.meta.url), 'utf8'),
@@ -33,6 +37,32 @@ describe('regional grass under a wheel', () => {
     // A class the palette does not name reads as its unmapped ground.
     expect(at(-111.094, 32.224, 'no_such_class')).toBe(false);
     expect(at(-122.01, 47.568, 'no_such_class')).toBe(true);
+  });
+});
+
+describe('regional shores', () => {
+  it("carries the region's grassland, beach or rock down to the water, one lookup a cell", () => {
+    let asked = 0;
+    const bankAt = createRegionalBankColor((x) => {
+      asked++;
+      if (x < 0) return undefined;
+      return x < 1000
+        ? {
+            open_ground: '#8e836a',
+            grassland: '#5b5e4b',
+            beach: '#8a7c6a',
+            bare_rock: '#706a5b',
+          }
+        : { open_ground: '#8e836a' };
+    });
+    expect(bankAt(10, 10, 'bank')).toBe('#5b5e4b');
+    expect(bankAt(200, 90, 'beach')).toBe('#8a7c6a');
+    expect(bankAt(200, 90, 'cliff')).toBe('#706a5b');
+    expect(asked).toBe(1);
+    // A region that names no grassland banks with its unmapped ground, and no beach is terrain's.
+    expect(bankAt(2000, 10, 'bank')).toBe('#8e836a');
+    expect(bankAt(2000, 10, 'beach')).toBeUndefined();
+    expect(bankAt(-10, 10, 'bank')).toBeUndefined();
   });
 });
 

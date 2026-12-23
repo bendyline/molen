@@ -263,7 +263,8 @@ describe('ordinary regional architecture', () => {
           ),
         );
       }
-      expect(seen.size).toBe(9);
+      // East and Southeast Asian families build their temples apart from other worship.
+      expect(seen.size).toBe([...seen].some((style) => style.endsWith('.temple')) ? 10 : 9);
     }
   });
   it('keeps homes colored and commercial/apartment/tower palettes mostly neutral', () => {
@@ -271,12 +272,15 @@ describe('ordinary regional architecture', () => {
       if (!style.id.startsWith('molen.worldgen.regional.')) continue;
       const entries = style.palettes.regional_wall?.entries ?? [];
       let total = 0,
-        colored = 0;
+        colored = 0,
+        warm = 0;
       for (const entry of entries) {
         const weight = entry.weight ?? 1;
+        const { s } = new Color(entry.color).getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace);
         total += weight;
-        if (new Color(entry.color).getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace).s >= 0.25)
-          colored += weight;
+        if (s >= 0.25) colored += weight;
+        // Earth and brick textures bring color of their own, so their tints are paler than the wall.
+        if (s >= 0.2) warm += weight;
       }
       expect(total, style.id).toBeGreaterThan(0);
       // Where a town's flats, shops and offices are built like its houses (brick rows, rendered
@@ -286,16 +290,19 @@ describe('ordinary regional architecture', () => {
       const urban = /\.(commercial|apartments|civic)(\.|$)/.test(style.id);
       if (/\.(industrial|tower)(\.|$)/.test(style.id) || (urban && !likeHouses))
         expect(colored / total, style.id).toBeLessThanOrEqual(0.25);
-      // Whitewash and pale limestone are those places' color; a worship hall follows its town.
-      else if (!urban && !/\.(neutral|aegean|levantine)\.|\.worship(\.|$)/.test(style.id))
-        expect(colored / total, style.id).toBeGreaterThanOrEqual(1 / 3);
+      // Whitewash, pale limestone and grey sandstone under harl are those places' color; a worship hall follows its town, and a temple is dark timber or white.
+      else if (
+        !urban &&
+        !/\.(neutral|aegean|levantine|scottish|federal)\.|\.(worship|temple)(\.|$)/.test(style.id)
+      )
+        expect(warm / total, style.id).toBeGreaterThanOrEqual(1 / 3);
     }
   });
 
   it('covers every architectural atlas region, with a conservative worldwide fallback', () => {
-    // Thirty-nine profiles, each repeating the explicit precedents ahead of its own rules;
-    // still a bounded shared metadata payload (84 KB: about 2.2 KB a family).
-    expect(gzipSync(bytes).length).toBeLessThan(90_000);
+    // Forty-three profiles, each repeating the explicit precedents ahead of its own rules;
+    // still a bounded shared metadata payload (98 KB: about 2.3 KB a family).
+    expect(gzipSync(bytes).length).toBeLessThan(100_000);
     for (const region of atlas.regions) {
       const profile = library.select({ regionId: region.id }).architectureProfile;
       expect(profile, region.id).toBeDefined();
@@ -408,8 +415,8 @@ describe('ordinary regional architecture', () => {
     const styles = Object.values(pack.archstyles).filter((style) =>
       style.id.startsWith('molen.worldgen.regional.'),
     );
-    // 39 families: five uses in three facade rhythms, four in one.
-    expect(styles).toHaveLength(39 * (5 * 3 + 4));
+    // 43 families: five uses in three facade rhythms, four in one.
+    expect(styles).toHaveLength(43 * (5 * 3 + 4) + 3);
     for (const style of styles) {
       const build = () => {
         const builder = new MeshBufferBuilder();
@@ -441,12 +448,15 @@ describe('ordinary regional architecture', () => {
       expect(a.result.recipe?.heightSource, style.id).toBe('height');
       expect(a.result.record?.height, style.id).toBe(17);
       expect(a.result.recipe?.floors, style.id).toBe(5);
-      // Five storeys are flat-roofed, except where the style's roofs were built that high.
-      const pitchedAtFive = style.roof.choices.some(
-        (choice) => choice.type !== 'flat' && (choice.when?.levelsMax ?? 99) >= 5,
+      // Five storeys are flat-roofed, except where the style's roofs were built that high; some
+      // regions build both (`flat`: the Low Countries' extensions and infill among their gables).
+      const atFive = style.roof.choices.filter(
+        ({ when }) => (when?.levelsMin ?? 0) <= 5 && (when?.levelsMax ?? 99) >= 5,
       );
-      if (pitchedAtFive) expect(a.result.recipe?.roof.type, style.id).not.toBe('flat');
-      else expect(a.result.recipe?.roof.type, style.id).toBe('flat');
+      const forms = new Set(atFive.map((choice) => choice.type));
+      if (!forms.has('flat')) expect(a.result.recipe?.roof.type, style.id).not.toBe('flat');
+      if (forms.size === 1 && forms.has('flat'))
+        expect(a.result.recipe?.roof.type, style.id).toBe('flat');
       expect(a.mesh.triangleCount, style.id).toBeGreaterThan(12);
       expect(a.mesh.triangleCount, style.id).toBeLessThan(15_000);
       expect(Array.from(a.mesh.positions).every(Number.isFinite), style.id).toBe(true);

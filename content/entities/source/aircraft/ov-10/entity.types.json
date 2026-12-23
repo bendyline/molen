@@ -350,6 +350,12 @@
                       "yaw"
                     ]
                   },
+                  "yawRate": {
+                    "component": "aircraftState",
+                    "path": [
+                      "yawRate"
+                    ]
+                  },
                   "roll": {
                     "component": "aircraftState",
                     "path": [
@@ -360,6 +366,12 @@
                     "component": "aircraftState",
                     "path": [
                       "pitch"
+                    ]
+                  },
+                  "loadFactor": {
+                    "component": "aircraftState",
+                    "path": [
+                      "loadFactor"
                     ]
                   },
                   "verticalSpeed": {
@@ -378,12 +390,6 @@
                     "component": "aircraftState",
                     "path": [
                       "gearPosition"
-                    ]
-                  },
-                  "fuel": {
-                    "component": "aircraftState",
-                    "path": [
-                      "fuel"
                     ]
                   },
                   "power": {
@@ -441,9 +447,37 @@
                       "engine-2",
                       "shaftPower"
                     ]
+                  },
+                  "Bronco.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "Bronco.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
                   }
                 },
                 "derived": {
+                  "Bronco.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "Bronco.fuelKg",
+                      "Bronco.fuelCapacity"
+                    ]
+                  },
+                  "Bronco.fuelPounds": {
+                    "op": "multiply",
+                    "args": [
+                      "Bronco.fuelOnBoard",
+                      2.20462
+                    ]
+                  },
                   "knots": {
                     "op": "multiply",
                     "args": [
@@ -472,11 +506,11 @@
                       6.283185307179586
                     ]
                   },
-                  "degreesTrue": {
+                  "rightYawRate": {
                     "op": "multiply",
                     "args": [
-                      "trueHeading",
-                      57.29577951308232
+                      "yawRate",
+                      -1
                     ]
                   },
                   "verticalFpm": {
@@ -504,21 +538,14 @@
                     "op": "multiply",
                     "args": [
                       "shaft1",
-                      0.0001876172607879925
+                      0.00003527204502814259
                     ]
                   },
                   "torque2": {
                     "op": "multiply",
                     "args": [
                       "shaft2",
-                      0.0001876172607879925
-                    ]
-                  },
-                  "fuelPounds": {
-                    "op": "multiply",
-                    "args": [
-                      "fuel",
-                      2.20462
+                      0.00003527204502814259
                     ]
                   },
                   "gearLocked": {
@@ -591,17 +618,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.front-altimeter-0.availableValue": {
+                  "Bronco.front-altimeter-2.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.front-altimeter-0.available": {
+                  "Bronco.front-altimeter-2.available": {
                     "op": "greater",
                     "args": [
-                      "Bronco.front-altimeter-0.availableValue",
+                      "Bronco.front-altimeter-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -619,24 +646,24 @@
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.front-altimeter-2.availableValue": {
+                  "Bronco.front-altimeter-0.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.front-altimeter-2.available": {
+                  "Bronco.front-altimeter-0.available": {
                     "op": "greater",
                     "args": [
-                      "Bronco.front-altimeter-2.availableValue",
+                      "Bronco.front-altimeter-0.availableValue",
                       -100000000000000000000
                     ]
                   },
                   "Bronco.front-heading.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "degreesTrue",
+                      "trueHeading",
                       -100000000000000000000
                     ]
                   },
@@ -644,6 +671,20 @@
                     "op": "greater",
                     "args": [
                       "Bronco.front-heading.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.turn-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.turn-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.turn-turn.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -658,6 +699,48 @@
                     "op": "greater",
                     "args": [
                       "Bronco.front-VSI.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.standby-bank.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "roll",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.standby-bank.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.standby-bank.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.standby-pitch.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "pitch",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.standby-pitch.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.standby-pitch.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.accelerometer.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "loadFactor",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.accelerometer.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.accelerometer.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -689,6 +772,20 @@
                       -100000000000000000000
                     ]
                   },
+                  "Bronco.TIT-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.TIT-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.TIT-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
                   "Bronco.torque-2.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -717,10 +814,24 @@
                       -100000000000000000000
                     ]
                   },
+                  "Bronco.TIT-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.TIT-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.TIT-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
                   "Bronco.fuel.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "fuelPounds",
+                      "Bronco.fuelPounds",
                       -100000000000000000000
                     ]
                   },
@@ -728,6 +839,20 @@
                     "op": "greater",
                     "args": [
                       "Bronco.fuel.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.oil.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Bronco.oil.available": {
+                    "op": "greater",
+                    "args": [
+                      "Bronco.oil.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -804,7 +929,7 @@
                   "Bronco.rear-heading.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "degreesTrue",
+                      "trueHeading",
                       -100000000000000000000
                     ]
                   },
@@ -829,17 +954,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.rear-altimeter-0.availableValue": {
+                  "Bronco.rear-altimeter-2.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.rear-altimeter-0.available": {
+                  "Bronco.rear-altimeter-2.available": {
                     "op": "greater",
                     "args": [
-                      "Bronco.rear-altimeter-0.availableValue",
+                      "Bronco.rear-altimeter-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -857,17 +982,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.rear-altimeter-2.availableValue": {
+                  "Bronco.rear-altimeter-0.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Bronco.rear-altimeter-2.available": {
+                  "Bronco.rear-altimeter-0.available": {
                     "op": "greater",
                     "args": [
-                      "Bronco.rear-altimeter-2.availableValue",
+                      "Bronco.rear-altimeter-0.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -902,7 +1027,7 @@
                   "Bronco.rear-fuel.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "fuelPounds",
+                      "Bronco.fuelPounds",
                       -100000000000000000000
                     ]
                   },
@@ -927,11 +1052,10 @@
                   {
                     "node": "Bronco-front-ADI-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.10500000000000001,
-                    "min": -0.03,
-                    "max": 0.03,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -959,28 +1083,28 @@
                         0
                       ],
                       [
-                        60,
-                        0.9
+                        50,
+                        0.55
                       ],
                       [
                         100,
-                        2
+                        1.75
                       ],
                       [
                         150,
-                        3.2
+                        2.9
                       ],
                       [
                         200,
-                        4.2
-                      ],
-                      [
-                        250,
-                        5
+                        3.95
                       ],
                       [
                         300,
-                        5.6
+                        5.3
+                      ],
+                      [
+                        400,
+                        6
                       ]
                     ],
                     "responseSeconds": 0.2,
@@ -994,8 +1118,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-front-altimeter-0",
-                    "source": "Bronco.front-altimeter-0.available",
+                    "node": "Bronco-front-altimeter-2",
+                    "source": "Bronco.front-altimeter-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1008,8 +1132,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-front-altimeter-2",
-                    "source": "Bronco.front-altimeter-2.available",
+                    "node": "Bronco-front-altimeter-0",
+                    "source": "Bronco.front-altimeter-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1042,27 +1166,34 @@
                     "responseSeconds": 0.15
                   },
                   {
-                    "node": "Bronco-front-heading",
-                    "source": "degreesTrue",
+                    "node": "Bronco-front-heading-card",
+                    "source": "trueHeading",
                     "property": "rotation",
                     "axis": "z",
-                    "keys": [
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        360,
-                        6.283185307179586
-                      ]
-                    ],
-                    "responseSeconds": 0,
+                    "scale": -1,
                     "period": 6.283185307179586,
-                    "missing": "hold"
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "Bronco-front-heading",
+                    "node": "Bronco-front-heading-card",
                     "source": "Bronco.front-heading.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Bronco-turn-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "Bronco-turn-turn",
+                    "source": "Bronco.turn-turn.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1075,15 +1206,15 @@
                     "keys": [
                       [
                         -4000,
-                        -2.6
+                        -4.41238898038469
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         4000,
-                        2.6
+                        1.2707963267948965
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1097,6 +1228,67 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Bronco-standby-bank",
+                    "source": "roll",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "Bronco-standby-pitch",
+                    "source": "pitch",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "Bronco-standby-bank",
+                    "source": "Bronco.standby-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Bronco-standby-pitch",
+                    "source": "Bronco.standby-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Bronco-accelerometer",
+                    "source": "loadFactor",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -4,
+                        -2.2
+                      ],
+                      [
+                        0,
+                        -0.6
+                      ],
+                      [
+                        8,
+                        2.6
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Bronco-accelerometer",
+                    "source": "Bronco.accelerometer.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Bronco-torque-1",
                     "source": "torque1",
                     "property": "rotation",
@@ -1104,11 +1296,11 @@
                     "keys": [
                       [
                         0,
-                        -2.4
+                        -2.5
                       ],
                       [
-                        110,
-                        2.4
+                        24,
+                        2.5
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1147,6 +1339,35 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Bronco-TIT-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3333333333333335
+                      ],
+                      [
+                        0.5,
+                        0.08333333333333348
+                      ],
+                      [
+                        1,
+                        1.4166666666666665
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Bronco-TIT-1",
+                    "source": "Bronco.TIT-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Bronco-torque-2",
                     "source": "torque2",
                     "property": "rotation",
@@ -1154,11 +1375,11 @@
                     "keys": [
                       [
                         0,
-                        -2.4
+                        -2.5
                       ],
                       [
-                        110,
-                        2.4
+                        24,
+                        2.5
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1197,8 +1418,37 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Bronco-TIT-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3333333333333335
+                      ],
+                      [
+                        0.5,
+                        0.08333333333333348
+                      ],
+                      [
+                        1,
+                        1.4166666666666665
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Bronco-TIT-2",
+                    "source": "Bronco.TIT-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Bronco-fuel",
-                    "source": "fuelPounds",
+                    "source": "Bronco.fuelPounds",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
@@ -1207,8 +1457,8 @@
                         -2.3
                       ],
                       [
-                        1600,
-                        2.3
+                        1700,
+                        2.44
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1222,6 +1472,35 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Bronco-oil",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.4,
+                        0.2875000000000001
+                      ],
+                      [
+                        1,
+                        0.71875
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Bronco-oil",
+                    "source": "Bronco.oil.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Bronco-flap-position",
                     "source": "flapPosition",
                     "property": "rotation",
@@ -1229,11 +1508,11 @@
                     "keys": [
                       [
                         0,
-                        -1.4
+                        -2
                       ],
                       [
                         1,
-                        1.4
+                        2
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1247,21 +1526,7 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-gear-lamp-0",
-                    "source": "gearLocked",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Bronco-gear-lamp-1",
-                    "source": "gearLocked",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Bronco-gear-lamp-2",
+                    "node": "Bronco-gear-lamps",
                     "source": "gearLocked",
                     "property": "visible",
                     "scale": 1,
@@ -1405,11 +1670,10 @@
                   {
                     "node": "Bronco-rear-ADI-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.0693,
-                    "min": -0.0198,
-                    "max": 0.0198,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -1437,28 +1701,28 @@
                         0
                       ],
                       [
-                        60,
-                        0.9
+                        50,
+                        0.55
                       ],
                       [
                         100,
-                        2
+                        1.75
                       ],
                       [
                         150,
-                        3.2
+                        2.9
                       ],
                       [
                         200,
-                        4.2
-                      ],
-                      [
-                        250,
-                        5
+                        3.95
                       ],
                       [
                         300,
-                        5.6
+                        5.3
+                      ],
+                      [
+                        400,
+                        6
                       ]
                     ],
                     "responseSeconds": 0.2,
@@ -1472,26 +1736,16 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-rear-heading",
-                    "source": "degreesTrue",
+                    "node": "Bronco-rear-heading-card",
+                    "source": "trueHeading",
                     "property": "rotation",
                     "axis": "z",
-                    "keys": [
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        360,
-                        6.283185307179586
-                      ]
-                    ],
-                    "responseSeconds": 0,
+                    "scale": -1,
                     "period": 6.283185307179586,
-                    "missing": "hold"
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "Bronco-rear-heading",
+                    "node": "Bronco-rear-heading-card",
                     "source": "Bronco.rear-heading.available",
                     "property": "visible",
                     "scale": 1,
@@ -1505,15 +1759,15 @@
                     "keys": [
                       [
                         -4000,
-                        -2.6
+                        -4.41238898038469
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         4000,
-                        2.6
+                        1.2707963267948965
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1527,8 +1781,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-rear-altimeter-0",
-                    "source": "Bronco.rear-altimeter-0.available",
+                    "node": "Bronco-rear-altimeter-2",
+                    "source": "Bronco.rear-altimeter-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1541,8 +1795,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Bronco-rear-altimeter-2",
-                    "source": "Bronco.rear-altimeter-2.available",
+                    "node": "Bronco-rear-altimeter-0",
+                    "source": "Bronco.rear-altimeter-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1626,7 +1880,7 @@
                   },
                   {
                     "node": "Bronco-rear-fuel",
-                    "source": "fuelPounds",
+                    "source": "Bronco.fuelPounds",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
@@ -1636,7 +1890,7 @@
                       ],
                       [
                         1700,
-                        2.3
+                        2.44
                       ]
                     ],
                     "responseSeconds": 0,
@@ -2009,6 +2263,12 @@
                 "yaw"
               ]
             },
+            "yawRate": {
+              "component": "aircraftState",
+              "path": [
+                "yawRate"
+              ]
+            },
             "roll": {
               "component": "aircraftState",
               "path": [
@@ -2019,6 +2279,12 @@
               "component": "aircraftState",
               "path": [
                 "pitch"
+              ]
+            },
+            "loadFactor": {
+              "component": "aircraftState",
+              "path": [
+                "loadFactor"
               ]
             },
             "verticalSpeed": {
@@ -2037,12 +2303,6 @@
               "component": "aircraftState",
               "path": [
                 "gearPosition"
-              ]
-            },
-            "fuel": {
-              "component": "aircraftState",
-              "path": [
-                "fuel"
               ]
             },
             "power": {
@@ -2100,9 +2360,37 @@
                 "engine-2",
                 "shaftPower"
               ]
+            },
+            "Bronco.fuelKg": {
+              "component": "aircraftState",
+              "path": [
+                "fuel"
+              ]
+            },
+            "Bronco.fuelCapacity": {
+              "component": "aircraft",
+              "path": [
+                "spec",
+                "fuel",
+                "capacity"
+              ]
             }
           },
           "derived": {
+            "Bronco.fuelOnBoard": {
+              "op": "coalesce",
+              "args": [
+                "Bronco.fuelKg",
+                "Bronco.fuelCapacity"
+              ]
+            },
+            "Bronco.fuelPounds": {
+              "op": "multiply",
+              "args": [
+                "Bronco.fuelOnBoard",
+                2.20462
+              ]
+            },
             "knots": {
               "op": "multiply",
               "args": [
@@ -2131,11 +2419,11 @@
                 6.283185307179586
               ]
             },
-            "degreesTrue": {
+            "rightYawRate": {
               "op": "multiply",
               "args": [
-                "trueHeading",
-                57.29577951308232
+                "yawRate",
+                -1
               ]
             },
             "verticalFpm": {
@@ -2163,21 +2451,14 @@
               "op": "multiply",
               "args": [
                 "shaft1",
-                0.0001876172607879925
+                0.00003527204502814259
               ]
             },
             "torque2": {
               "op": "multiply",
               "args": [
                 "shaft2",
-                0.0001876172607879925
-              ]
-            },
-            "fuelPounds": {
-              "op": "multiply",
-              "args": [
-                "fuel",
-                2.20462
+                0.00003527204502814259
               ]
             },
             "gearLocked": {
@@ -2250,17 +2531,17 @@
                 -100000000000000000000
               ]
             },
-            "Bronco.front-altimeter-0.availableValue": {
+            "Bronco.front-altimeter-2.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Bronco.front-altimeter-0.available": {
+            "Bronco.front-altimeter-2.available": {
               "op": "greater",
               "args": [
-                "Bronco.front-altimeter-0.availableValue",
+                "Bronco.front-altimeter-2.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2278,24 +2559,24 @@
                 -100000000000000000000
               ]
             },
-            "Bronco.front-altimeter-2.availableValue": {
+            "Bronco.front-altimeter-0.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Bronco.front-altimeter-2.available": {
+            "Bronco.front-altimeter-0.available": {
               "op": "greater",
               "args": [
-                "Bronco.front-altimeter-2.availableValue",
+                "Bronco.front-altimeter-0.availableValue",
                 -100000000000000000000
               ]
             },
             "Bronco.front-heading.availableValue": {
               "op": "coalesce",
               "args": [
-                "degreesTrue",
+                "trueHeading",
                 -100000000000000000000
               ]
             },
@@ -2303,6 +2584,20 @@
               "op": "greater",
               "args": [
                 "Bronco.front-heading.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.turn-turn.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "rightYawRate",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.turn-turn.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.turn-turn.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2317,6 +2612,48 @@
               "op": "greater",
               "args": [
                 "Bronco.front-VSI.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.standby-bank.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "roll",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.standby-bank.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.standby-bank.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.standby-pitch.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "pitch",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.standby-pitch.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.standby-pitch.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.accelerometer.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "loadFactor",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.accelerometer.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.accelerometer.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2348,6 +2685,20 @@
                 -100000000000000000000
               ]
             },
+            "Bronco.TIT-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.TIT-1.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.TIT-1.availableValue",
+                -100000000000000000000
+              ]
+            },
             "Bronco.torque-2.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2376,10 +2727,24 @@
                 -100000000000000000000
               ]
             },
+            "Bronco.TIT-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.TIT-2.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.TIT-2.availableValue",
+                -100000000000000000000
+              ]
+            },
             "Bronco.fuel.availableValue": {
               "op": "coalesce",
               "args": [
-                "fuelPounds",
+                "Bronco.fuelPounds",
                 -100000000000000000000
               ]
             },
@@ -2387,6 +2752,20 @@
               "op": "greater",
               "args": [
                 "Bronco.fuel.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.oil.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Bronco.oil.available": {
+              "op": "greater",
+              "args": [
+                "Bronco.oil.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2463,7 +2842,7 @@
             "Bronco.rear-heading.availableValue": {
               "op": "coalesce",
               "args": [
-                "degreesTrue",
+                "trueHeading",
                 -100000000000000000000
               ]
             },
@@ -2488,17 +2867,17 @@
                 -100000000000000000000
               ]
             },
-            "Bronco.rear-altimeter-0.availableValue": {
+            "Bronco.rear-altimeter-2.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Bronco.rear-altimeter-0.available": {
+            "Bronco.rear-altimeter-2.available": {
               "op": "greater",
               "args": [
-                "Bronco.rear-altimeter-0.availableValue",
+                "Bronco.rear-altimeter-2.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2516,17 +2895,17 @@
                 -100000000000000000000
               ]
             },
-            "Bronco.rear-altimeter-2.availableValue": {
+            "Bronco.rear-altimeter-0.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Bronco.rear-altimeter-2.available": {
+            "Bronco.rear-altimeter-0.available": {
               "op": "greater",
               "args": [
-                "Bronco.rear-altimeter-2.availableValue",
+                "Bronco.rear-altimeter-0.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2561,7 +2940,7 @@
             "Bronco.rear-fuel.availableValue": {
               "op": "coalesce",
               "args": [
-                "fuelPounds",
+                "Bronco.fuelPounds",
                 -100000000000000000000
               ]
             },
@@ -2586,11 +2965,10 @@
             {
               "node": "Bronco-front-ADI-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.10500000000000001,
-              "min": -0.03,
-              "max": 0.03,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -2618,28 +2996,28 @@
                   0
                 ],
                 [
-                  60,
-                  0.9
+                  50,
+                  0.55
                 ],
                 [
                   100,
-                  2
+                  1.75
                 ],
                 [
                   150,
-                  3.2
+                  2.9
                 ],
                 [
                   200,
-                  4.2
-                ],
-                [
-                  250,
-                  5
+                  3.95
                 ],
                 [
                   300,
-                  5.6
+                  5.3
+                ],
+                [
+                  400,
+                  6
                 ]
               ],
               "responseSeconds": 0.2,
@@ -2653,8 +3031,8 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-front-altimeter-0",
-              "source": "Bronco.front-altimeter-0.available",
+              "node": "Bronco-front-altimeter-2",
+              "source": "Bronco.front-altimeter-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2667,8 +3045,8 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-front-altimeter-2",
-              "source": "Bronco.front-altimeter-2.available",
+              "node": "Bronco-front-altimeter-0",
+              "source": "Bronco.front-altimeter-0.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2701,27 +3079,34 @@
               "responseSeconds": 0.15
             },
             {
-              "node": "Bronco-front-heading",
-              "source": "degreesTrue",
+              "node": "Bronco-front-heading-card",
+              "source": "trueHeading",
               "property": "rotation",
               "axis": "z",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  360,
-                  6.283185307179586
-                ]
-              ],
-              "responseSeconds": 0,
+              "scale": -1,
               "period": 6.283185307179586,
-              "missing": "hold"
+              "responseSeconds": 0.15
             },
             {
-              "node": "Bronco-front-heading",
+              "node": "Bronco-front-heading-card",
               "source": "Bronco.front-heading.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Bronco-turn-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "Bronco-turn-turn",
+              "source": "Bronco.turn-turn.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2734,15 +3119,15 @@
               "keys": [
                 [
                   -4000,
-                  -2.6
+                  -4.41238898038469
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   4000,
-                  2.6
+                  1.2707963267948965
                 ]
               ],
               "responseSeconds": 0,
@@ -2756,6 +3141,67 @@
               "missing": "hide"
             },
             {
+              "node": "Bronco-standby-bank",
+              "source": "roll",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "Bronco-standby-pitch",
+              "source": "pitch",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "Bronco-standby-bank",
+              "source": "Bronco.standby-bank.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Bronco-standby-pitch",
+              "source": "Bronco.standby-pitch.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Bronco-accelerometer",
+              "source": "loadFactor",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -4,
+                  -2.2
+                ],
+                [
+                  0,
+                  -0.6
+                ],
+                [
+                  8,
+                  2.6
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Bronco-accelerometer",
+              "source": "Bronco.accelerometer.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Bronco-torque-1",
               "source": "torque1",
               "property": "rotation",
@@ -2763,11 +3209,11 @@
               "keys": [
                 [
                   0,
-                  -2.4
+                  -2.5
                 ],
                 [
-                  110,
-                  2.4
+                  24,
+                  2.5
                 ]
               ],
               "responseSeconds": 0,
@@ -2806,6 +3252,35 @@
               "missing": "hide"
             },
             {
+              "node": "Bronco-TIT-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3333333333333335
+                ],
+                [
+                  0.5,
+                  0.08333333333333348
+                ],
+                [
+                  1,
+                  1.4166666666666665
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Bronco-TIT-1",
+              "source": "Bronco.TIT-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Bronco-torque-2",
               "source": "torque2",
               "property": "rotation",
@@ -2813,11 +3288,11 @@
               "keys": [
                 [
                   0,
-                  -2.4
+                  -2.5
                 ],
                 [
-                  110,
-                  2.4
+                  24,
+                  2.5
                 ]
               ],
               "responseSeconds": 0,
@@ -2856,8 +3331,37 @@
               "missing": "hide"
             },
             {
+              "node": "Bronco-TIT-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3333333333333335
+                ],
+                [
+                  0.5,
+                  0.08333333333333348
+                ],
+                [
+                  1,
+                  1.4166666666666665
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Bronco-TIT-2",
+              "source": "Bronco.TIT-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Bronco-fuel",
-              "source": "fuelPounds",
+              "source": "Bronco.fuelPounds",
               "property": "rotation",
               "axis": "z",
               "keys": [
@@ -2866,8 +3370,8 @@
                   -2.3
                 ],
                 [
-                  1600,
-                  2.3
+                  1700,
+                  2.44
                 ]
               ],
               "responseSeconds": 0,
@@ -2881,6 +3385,35 @@
               "missing": "hide"
             },
             {
+              "node": "Bronco-oil",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.4,
+                  0.2875000000000001
+                ],
+                [
+                  1,
+                  0.71875
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Bronco-oil",
+              "source": "Bronco.oil.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Bronco-flap-position",
               "source": "flapPosition",
               "property": "rotation",
@@ -2888,11 +3421,11 @@
               "keys": [
                 [
                   0,
-                  -1.4
+                  -2
                 ],
                 [
                   1,
-                  1.4
+                  2
                 ]
               ],
               "responseSeconds": 0,
@@ -2906,21 +3439,7 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-gear-lamp-0",
-              "source": "gearLocked",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Bronco-gear-lamp-1",
-              "source": "gearLocked",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Bronco-gear-lamp-2",
+              "node": "Bronco-gear-lamps",
               "source": "gearLocked",
               "property": "visible",
               "scale": 1,
@@ -3064,11 +3583,10 @@
             {
               "node": "Bronco-rear-ADI-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.0693,
-              "min": -0.0198,
-              "max": 0.0198,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -3096,28 +3614,28 @@
                   0
                 ],
                 [
-                  60,
-                  0.9
+                  50,
+                  0.55
                 ],
                 [
                   100,
-                  2
+                  1.75
                 ],
                 [
                   150,
-                  3.2
+                  2.9
                 ],
                 [
                   200,
-                  4.2
-                ],
-                [
-                  250,
-                  5
+                  3.95
                 ],
                 [
                   300,
-                  5.6
+                  5.3
+                ],
+                [
+                  400,
+                  6
                 ]
               ],
               "responseSeconds": 0.2,
@@ -3131,26 +3649,16 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-rear-heading",
-              "source": "degreesTrue",
+              "node": "Bronco-rear-heading-card",
+              "source": "trueHeading",
               "property": "rotation",
               "axis": "z",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  360,
-                  6.283185307179586
-                ]
-              ],
-              "responseSeconds": 0,
+              "scale": -1,
               "period": 6.283185307179586,
-              "missing": "hold"
+              "responseSeconds": 0.15
             },
             {
-              "node": "Bronco-rear-heading",
+              "node": "Bronco-rear-heading-card",
               "source": "Bronco.rear-heading.available",
               "property": "visible",
               "scale": 1,
@@ -3164,15 +3672,15 @@
               "keys": [
                 [
                   -4000,
-                  -2.6
+                  -4.41238898038469
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   4000,
-                  2.6
+                  1.2707963267948965
                 ]
               ],
               "responseSeconds": 0,
@@ -3186,8 +3694,8 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-rear-altimeter-0",
-              "source": "Bronco.rear-altimeter-0.available",
+              "node": "Bronco-rear-altimeter-2",
+              "source": "Bronco.rear-altimeter-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -3200,8 +3708,8 @@
               "missing": "hide"
             },
             {
-              "node": "Bronco-rear-altimeter-2",
-              "source": "Bronco.rear-altimeter-2.available",
+              "node": "Bronco-rear-altimeter-0",
+              "source": "Bronco.rear-altimeter-0.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -3285,7 +3793,7 @@
             },
             {
               "node": "Bronco-rear-fuel",
-              "source": "fuelPounds",
+              "source": "Bronco.fuelPounds",
               "property": "rotation",
               "axis": "z",
               "keys": [
@@ -3295,7 +3803,7 @@
                 ],
                 [
                   1700,
-                  2.3
+                  2.44
                 ]
               ],
               "responseSeconds": 0,

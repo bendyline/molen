@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2024 Ford Ranger V6 Limited (Argentina), rear side.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_rear_side.jpg) — Just a Man, CC BY 4.0 (rear three-quarter)
 - [2024 Ford Ranger V6 Limited (Argentina), side.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_side.jpg) — Just a Man, CC BY 4.0 (side profile)
 - [2024 Ford Ranger interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_interior.jpg) — Deathpallie325, CC BY 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/ford-ranger-2025.mjs`: an upright face with a two-deck grille crossed by one bright bar, tall square-lensed lamps, a clamshell hood, a straight shoulder over squared arches and a fender vent. The lamps have one level running light in place of the maker's C-shaped signature. The cabin has a black shelf dash around the tall screen and dark grey seats; the seat colours are estimated.

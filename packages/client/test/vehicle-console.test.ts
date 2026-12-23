@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { AircraftInputData, AircraftSpec, AircraftStateData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type AircraftCockpitSession,
   applyAircraftControl,
@@ -36,6 +36,8 @@ import { createControlPart } from '../src/console/parts';
 import { leanPedals, pedalLean } from '../src/console/pedals';
 import { placeTip } from '../src/console/tooltip';
 import { navigationInputProfiles, TouchLever } from '../src/navigation';
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('touch lever', () => {
   it('moves by thumb travel from where the thumb landed, never jumping', () => {
@@ -293,9 +295,9 @@ const p51 = (
   )[0] as { components: { aircraft: { spec: AircraftSpec } } }
 ).components.aircraft.spec;
 
-function flying(grounded: boolean) {
+function flying(grounded: boolean, spec: AircraftSpec = p51) {
   const model = p51Model();
-  const visual = createAircraftVisual(model, p51);
+  const visual = createAircraftVisual(model, spec);
   const air: { input: AircraftInputData; state: AircraftStateData } = {
     input: {
       power: 0.4,
@@ -312,17 +314,17 @@ function flying(grounded: boolean) {
   const session = (): AircraftCockpitSession => ({
     id: 'p51',
     cockpit: visual.cockpit,
-    spec: p51,
+    spec,
     input: air.input,
     state: air.state,
     change: (change) => {
-      air.input = applyAircraftControl(air.input, change, p51, air.state);
+      air.input = applyAircraftControl(air.input, change, spec, air.state);
     },
     release: () => {},
   });
   const actions = new Map<string, number>();
   const items = aircraftDeck(
-    { kind: 'aircraft', visual, spec: p51, session },
+    { kind: 'aircraft', visual, spec, session },
     { setAction: (action, value) => actions.set(action, value), mirror: false },
   );
   return { model, visual, air, items, actions };
@@ -373,6 +375,46 @@ describe('aircraft deck', () => {
     // The bolted-on module's plungers are not the handles: the kit's are drawn instead.
     const gear = names(item(items, 'gear').part?.().scene ?? new THREE.Object3D());
     expect(gear.has('flight-gear-common')).toBe(false);
+  });
+  it("shows a glass cockpit's speed and altitude scales, redrawn as they repaint", () => {
+    // A 2D context that accepts any call: what it paints is aircraft-displays.test.ts's to check.
+    const context = new Proxy({} as Record<string, unknown>, {
+      get: (target, name: string) =>
+        name in target
+          ? target[name]
+          : name === 'measureText'
+            ? () => ({ width: 6 })
+            : () => ({ addColorStop: () => undefined }),
+    });
+    vi.stubGlobal(
+      'OffscreenCanvas',
+      class {
+        getContext = () => context;
+      },
+    );
+    const { visual, air, items } = flying(false, {
+      ...p51,
+      visual: {
+        ...p51.visual,
+        displays: [
+          {
+            page: 'pfd',
+            style: 'garmin',
+            center: [0, 1.5, 1],
+            normal: [0, 0, -1],
+            size: [0.2, 0.15],
+          },
+        ],
+      },
+    });
+    const parts = ['speed', 'altitude'].map((id) => item(items, id).part?.());
+    visual.update(air.state, air.input, 1000, { airspeed: 60 }, 0);
+    for (const part of parts) {
+      expect(part?.pose({})).toBe(true);
+      // Nothing in the picture moves, so only the repaint says to draw it again.
+      expect(part?.pose({})).toBe(true);
+      part?.dispose();
+    }
   });
   it('lifts a part from its rest pose, wherever the live part stands, and moves it as the cockpit does', () => {
     const { model, visual, items } = flying(false);

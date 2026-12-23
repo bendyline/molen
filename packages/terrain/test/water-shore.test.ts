@@ -14,6 +14,7 @@ import {
   WaterShoreSurfaceBuilder,
   waterBeachRun,
   waterCalmByWidth,
+  waterPond,
 } from '../src/water-shore';
 import { buildTerrainWaterBanks } from '../src/water-shoreline';
 
@@ -259,6 +260,103 @@ describe('water that meets its shore', () => {
     expect(waterCalmByWidth(Number.POSITIVE_INFINITY)).toBe(0);
   });
 
+  it('opens a channel mapped through open water, and makes no shore of its sides there', () => {
+    const box = (minX: number, minZ: number, maxX: number, maxZ: number) => ({
+      outer: [
+        [minX, minZ],
+        [maxX, minZ],
+        [maxX, maxZ],
+        [minX, maxZ],
+      ] as [number, number][],
+    });
+    // Venice: a lagoon over the tile's south half, and a dredged canal, 160 m wide, mapped
+    // through it that runs on inland.
+    const lagoon = { polygon: SEA, height: 2.15, sea: true, class: 'water', subclass: 'lake' };
+    const canal = {
+      polygon: box(0.3, 0.1, 0.7, 0.9),
+      height: 2.15,
+      sea: true,
+      class: 'water',
+      subclass: 'canal',
+    };
+    const { geometry, shore } = surface(tile(3), [lagoon, canal]);
+    const p = geometry.getAttribute('position');
+    const calm = geometry.getAttribute(WATER_CALM_ATTRIBUTE);
+    let inland = 0;
+    for (let i = 0; i < p.count; i++) {
+      const z = p.getZ(i);
+      if (z > 201) expect(calm.getX(i)).toBe(0);
+      // Nearer its own banks than the lagoon's.
+      if (z < 100) {
+        inland++;
+        expect(calm.getX(i)).toBe(1);
+      }
+    }
+    expect(inland).toBeGreaterThan(0);
+    // The canal's end in the lagoon is no shore; its end inland is.
+    expect(shore.shoreEdge(1, 0, 2)).toBeUndefined();
+    expect(shore.shoreEdge(1, 0, 0)).toBeDefined();
+    // Another level is another water: a lock's canal keeps its walls.
+    const { shore: stepped } = surface(tile(3), [lagoon, { ...canal, height: 3 }]);
+    expect(stepped.shoreEdge(1, 0, 2)).toBeDefined();
+  });
+
+  it('calls small standing water and basins ponds, never rivers, lakes or a clipped corner', () => {
+    const square = (min: number, max: number): TerrainSemanticPolygon => ({
+      outer: [
+        [min, min],
+        [max, min],
+        [max, max],
+        [min, max],
+      ],
+    });
+    const pond = (class_: string | undefined, subclass?: string, polygon = square(0.3, 0.6)) =>
+      waterPond(
+        {
+          polygon,
+          ...(class_ !== undefined ? { class: class_ } : {}),
+          ...(subclass !== undefined ? { subclass } : {}),
+        },
+        1000,
+      );
+    expect(pond('water')).toBe(true);
+    expect(pond('water', 'lake')).toBe(true);
+    expect(pond('water', 'river')).toBe(false);
+    expect(pond('ocean')).toBe(false);
+    // An invented world's sea has no class.
+    expect(pond(undefined)).toBe(false);
+    // Too wide, or running past the tile: its class alone says.
+    expect(pond('water', 'lake', square(0.1, 0.9))).toBe(false);
+    expect(pond('water', 'lake', square(-0.02, 0.1))).toBe(false);
+    expect(pond('water', 'pond', square(-0.02, 0.9))).toBe(true);
+    // Read whole (water-stages.ts), a tank across a tile's edge is one, and a lake's corner is not.
+    const cut = (span: number) =>
+      waterPond({ polygon: square(-0.02, 0.2), class: 'water', span }, 1000);
+    expect(cut(290)).toBe(true);
+    expect(cut(4000)).toBe(false);
+    expect(pond('water', 'basin', square(0.1, 0.9))).toBe(true);
+  });
+
+  it('keeps the swell off a pond, and marks it so its color can be its own', () => {
+    const polygon: TerrainSemanticPolygon = {
+      outer: [
+        [0.3, 0.3],
+        [0.7, 0.3],
+        [0.7, 0.7],
+        [0.3, 0.7],
+      ],
+    };
+    const range = (subclass: string): [number, number] => {
+      const { geometry } = surface(tile(1), [{ polygon, height: 2, class: 'water', subclass }]);
+      const calm = geometry.getAttribute(WATER_CALM_ATTRIBUTE);
+      const values = Array.from({ length: calm.count }, (_, i) => calm.getX(i));
+      return [Math.min(...values), Math.max(...values)];
+    };
+    expect(range('pond')).toEqual([-1, -1]);
+    expect(range('basin')).toEqual([-1, -1]);
+    expect(range('river')).toEqual([1, 1]);
+  });
+
   it('slopes a dry beach into the water and starts the surf at its waterline', () => {
     // Bondi: sand at 3.5 m above a sea drawn at 2.15 m.
     const context = tile(3.5);
@@ -322,5 +420,96 @@ describe('water that meets its shore', () => {
       // A dry beach's face runs down to the water; low sand meets it at the mapped edge.
       expect(high).toBeCloseTo(200 + (run * (ground + 0.18 - 2.15)) / (ground + 0.18 - 2.1), 2);
     }
+  });
+
+  describe('bare strip of a natural shore', () => {
+    const bare = (
+      body: Partial<WaterShoreBody>,
+      landcover: TerrainLandcoverFeature[] = [],
+      built?: (u: number, v: number) => number,
+      context = tile(3.5),
+    ) =>
+      new WaterShore(
+        [{ polygon: SEA, height: 2.15, ...body }],
+        context,
+        0.18,
+        landcover,
+        built,
+      ).bareShore();
+    const wood = (name: string): TerrainLandcoverFeature => ({
+      ...BEACH,
+      class: name,
+      polygons: [
+        {
+          outer: [
+            [0, 0.1],
+            [1, 0.1],
+            [1, 0.5],
+            [0, 0.5],
+          ],
+        },
+      ],
+    });
+
+    it('lies on the dry side of a wild shore, ragged, and fades where plants take over', () => {
+      const geometry = bare({ sea: true, class: 'ocean' }, [wood('forest')]);
+      if (!geometry) throw new Error('Expected a bare strip');
+      const p = geometry.getAttribute('position');
+      const c = geometry.getAttribute('color');
+      const widths = new Set<number>();
+      for (let i = 0; i < p.count; i++) {
+        const inland = 200 - p.getZ(i);
+        expect(inland).toBeGreaterThanOrEqual(-1e-3);
+        expect(inland).toBeLessThanOrEqual(7 * 1.75 + 1e-3);
+        expect(p.getY(i)).toBeCloseTo(3.5 + 0.18 + 0.05, 4);
+        if (c.getW(i) === 0) widths.add(Math.round(inland * 10));
+      }
+      expect(widths.size).toBeGreaterThan(5);
+      // Wet rock at the water is darker than the dry above it.
+      const at = (test: (z: number) => boolean) => {
+        const reds = [...Array(p.count).keys()]
+          .filter((i) => test(p.getZ(i)))
+          .map((i) => c.getX(i));
+        return reds.reduce((sum, red) => sum + red, 0) / reds.length;
+      };
+      expect(at((z) => z > 199.99)).toBeLessThan(0.7 * at((z) => z < 199));
+    });
+
+    it('leaves beaches, kept and built land, and made edges as they are', () => {
+      const sea = { sea: true, class: 'ocean' };
+      expect(bare(sea, [BEACH])).toBeUndefined();
+      expect(bare(sea, [wood('park')])).toBeUndefined();
+      expect(bare(sea, [], () => 0.4)).toBeUndefined();
+      expect(bare({ class: 'canal' })).toBeUndefined();
+      expect(bare({ class: 'pond' })).toBeUndefined();
+      expect(bare({ class: 'lake', span: 200 })).toBeUndefined();
+      expect(bare({ class: 'lake', span: 9000 })).toBeDefined();
+      expect(bare({ class: 'river' })).toBeDefined();
+    });
+
+    it('meets the neighboring tile’s strip: its raggedness is the world’s', () => {
+      const east = tile(3.5);
+      const next = { ...east, origin: [1400, 2000] } as TerrainPyramidTileLayerContext;
+      next.heightfield = new Heightfield(new Float32Array(17 * 17).fill(0.675), 17, 17, {
+        origin: [1400, 2000],
+        worldSize: [400, 400],
+        height: { min: -10, max: 10 },
+      });
+      const edge = (geometry: THREE.BufferGeometry | undefined, x: number) => {
+        const p = geometry?.getAttribute('position');
+        if (!p) throw new Error('Expected a bare strip');
+        return [
+          ...new Set(
+            [...Array(p.count).keys()]
+              .filter((i) => Math.abs(p.getX(i) - x) < 1e-3)
+              .map((i) => p.getZ(i).toFixed(2)),
+          ),
+        ].sort();
+      };
+      const sea = { sea: true, class: 'ocean' };
+      expect(edge(bare(sea, [], undefined, east), 400)).toEqual(
+        edge(bare(sea, [], undefined, next), 0),
+      );
+    });
   });
 });

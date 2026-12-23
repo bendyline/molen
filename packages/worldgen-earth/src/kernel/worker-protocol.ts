@@ -48,6 +48,7 @@ export interface WorldgenWorkerGenerate {
   buildingInfillExclusions?: SemanticAdapterOptions['buildingInfillExclusions'];
   /** The exclusions packed (see packPolygons), as a host thread sends them. */
   packedInfillExclusions?: PackedPolygons;
+  landmarkGround?: SemanticAdapterOptions['landmarkGround'];
   renderCellsOnly?: boolean;
   kind: 'generate';
   id: number;
@@ -182,6 +183,9 @@ export function createWorldgenWorkerHandler(
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
           ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
+          ...(request.landmarkGround !== undefined
+            ? { landmarkGround: request.landmarkGround }
+            : {}),
         },
         STEP_EVERY_BUILDINGS,
       );

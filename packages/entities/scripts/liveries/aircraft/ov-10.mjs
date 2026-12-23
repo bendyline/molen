@@ -216,54 +216,55 @@ export default function design({ kit: k, space, slots: all, bounds }) {
     ...both('eject-rear', 'eject'),
     ...both('no-step', noStep),
   ];
-  // Underside zones for wraparound-free schemes: pod belly, boom bellies, wing and tail undersides.
+  // Underside zones for wraparound-free schemes: pod belly, boom bellies, sponson, wing and tail
+  // undersides. Each is cut to the shape it belongs to: loose boxes put belly paint on the
+  // sponson tops, the nacelle tops ahead of the wing, the boom tops at the fins and both sides of
+  // every leading edge and hinge.
+  /** Lower skin of a lifting surface: under its chord line, and above the bent line of its nose,
+   * its deepest point a quarter of the way back and its trailing edge, all [z, y] and a finger's
+   * breadth clear of the skin, so nacelles, pod and fins below it keep their own paint. */
+  const lowerSkin = (color, chord, nose, deep, rear) => ({
+    color,
+    planes: [
+      space.below(SHELL, chord),
+      space.sideLine(SHELL, nose, deep),
+      space.sideLine(SHELL, deep, rear),
+      space.behind(SHELL, nose[0]),
+      space.ahead(SHELL, rear[0]),
+    ],
+  });
   const under = (color) => [
+    // The pod's own lower flanks are the outer limit (its widest section, 3 mm out), so the
+    // sponsons' upper skins beside it stay in the upper colors.
     {
       color,
       planes: [
         space.below(SHELL, 1.42),
-        space.plane(SHELL, [-1, 0, 0], [0.9, 0, 0]),
-        space.plane(SHELL, [1, 0, 0], [-0.9, 0, 0]),
+        ...[1, -1].flatMap((x) => [
+          space.plane(SHELL, [-x * 0.2675, 0.103, 0], [x * 0.447, 1.195, 0]),
+          space.plane(SHELL, [-x * 0.175, 0.167, 0], [x * 0.447, 1.195, 0]),
+        ]),
       ],
     },
     // Boom bellies: a line from the nacelle chin (y 1.98) to the slim tail boom (y 2.3).
-    {
-      color,
-      planes: [
-        space.sideLine(SHELL, [1.6, 1.98], [-6.2, 2.3], -1),
-        space.plane(SHELL, [1, 0, 0], [1.6, 0, 0]),
-      ],
-    },
-    {
-      color,
-      planes: [
-        space.sideLine(SHELL, [1.6, 1.98], [-6.2, 2.3], -1),
-        space.plane(SHELL, [-1, 0, 0], [-1.6, 0, 0]),
-      ],
-    },
-    {
-      color,
-      planes: [
-        space.below(SHELL, 2.8),
-        space.above(SHELL, 2.62),
-        space.ahead(SHELL, -1.7),
-        space.behind(SHELL, 0.8),
-      ],
-    },
-    { color, planes: [space.below(SHELL, 4.55), space.above(SHELL, 4.4)] },
-    // Sponson undersides, below each stub wing's mid-plane (root y 1.17 at x 0.45, tip 1.03).
     ...[1, -1].map((x) => ({
       color,
       planes: [
-        space.plane(SHELL, [-x * 0.126, -1, 0], [x * 0.45, 1.17, 0]),
+        space.sideLine(SHELL, [1.6, 1.98], [-6.2, 2.3], -1),
+        space.plane(SHELL, [x, 0, 0], [x * 1.6, 0, 0]),
+      ],
+    })),
+    lowerSkin(color, 2.779, [0.6, 2.77], [0.17, 2.66], [-1.63, 2.76]),
+    lowerSkin(color, 4.529, [-6.81, 4.525], [-7.03, 4.47], [-7.67, 4.51]),
+    // Sponson undersides, below each stub wing's chord line (y 1.2 at x 0.45, 1.04 at x 1.5).
+    ...[1, -1].map((x) => ({
+      color,
+      planes: [
+        space.plane(SHELL, [-x * 0.1524, -1, 0], [x * 0.45, 1.199, 0]),
         space.plane(SHELL, [x, 0, 0], [x * 0.4, 0, 0]),
         space.plane(SHELL, [-x, 0, 0], [x * 1.7, 0, 0]),
       ],
     })),
-    {
-      color,
-      planes: [space.below(SHELL, 2.68), space.above(SHELL, 2.5), space.behind(SHELL, -6.7)],
-    },
   ];
 
   const references = {
@@ -309,11 +310,11 @@ export default function design({ kit: k, space, slots: all, bounds }) {
     p[SHELL] = { ...p[SHELL], zones: under(SEA_GRAY) };
     for (const n of bodySlots)
       if (/flap|aileron/.test(n))
-        p[n] = { ...p[n], zones: [{ color: SEA_GRAY, planes: [space.below(n, 2.8)] }] };
+        p[n] = { ...p[n], zones: [{ color: SEA_GRAY, planes: [space.below(n, 2.779)] }] };
     p['body-Bronco-elevator-skin-Bronco-gray'] = {
       ...p['body-Bronco-elevator-skin-Bronco-gray'],
       zones: [
-        { color: SEA_GRAY, planes: [space.below('body-Bronco-elevator-skin-Bronco-gray', 4.535)] },
+        { color: SEA_GRAY, planes: [space.below('body-Bronco-elevator-skin-Bronco-gray', 4.529)] },
       ],
     };
     for (const n of [

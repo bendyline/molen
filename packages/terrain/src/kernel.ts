@@ -39,6 +39,7 @@ export {
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
   TERRAIN_BUILT_UP_CALIBRATION,
+  TERRAIN_SHADED_GROUND,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
@@ -75,12 +76,17 @@ export {
 } from './built-up-grid';
 export {
   decodeCanopyGrid,
+  decodeCanopyHeights,
   emptyTerrainCanopyCoverage,
+  interpolateTerrainCanopy,
+  interpolateTerrainCanopyHeight,
   sampleTerrainCanopy,
   type TerrainCanopyCoverage,
   type TerrainCanopyGrid,
+  type TerrainCanopyHeights,
   type TerrainCanopySource,
   terrainCanopyCoverage,
+  terrainCanopyHeights,
   withTerrainCanopy,
 } from './canopy-grid';
 export {
@@ -94,10 +100,24 @@ export {
   withTerrainClassifiedCover,
 } from './classified-cover';
 export {
+  TERRAIN_CLIFF_GROUND,
+  TERRAIN_CLIFF_REACH,
+  type TerrainCliffField,
+  terrainCliffField,
+} from './cliff-lines';
+export {
+  decodeCoverGrid,
+  TERRAIN_COVER_CLASSES,
+  type TerrainCoverGrid,
+  type TerrainCoverSource,
+  terrainCoverFeatures,
+} from './cover-grid';
+export {
   CURB_PARKING_AXIS,
   CURB_PARKING_LANE,
   CURB_TRAFFIC_LANE,
   curbCarsNear,
+  curbParkingCurbs,
   curbParkingEdgeSide,
   curbParkingLineSide,
   curbParkingReserve,
@@ -148,6 +168,17 @@ export {
   terrainGroundCrown,
   terrainGroundLattice,
 } from './ground-crowns';
+export {
+  decodeGroundToneGrid,
+  sampleTerrainGroundTone,
+  TERRAIN_GROUND_TONE,
+  type TerrainGroundTone,
+  type TerrainGroundToneGrid,
+  type TerrainGroundToneSource,
+  terrainGroundTone,
+  terrainGroundToneShare,
+  withTerrainGroundTone,
+} from './ground-tone-grid';
 export { Heightfield, type HeightfieldCollider, type HeightfieldOptions } from './heightfield';
 export { gradeHighwayBridges } from './highway-grading';
 export {
@@ -218,10 +249,12 @@ export {
   pointInRing,
   polygonArea,
   polygonBounds,
+  polygonPointTest,
   ringArea,
   ringSignedArea,
   type TerrainSemanticBounds,
 } from './polygon';
+export { clipPolygonToBox } from './polygon-box-clip';
 export {
   assertTerrainPyramidAddress,
   type TerrainPyramidDescriptor,
@@ -292,6 +325,7 @@ export {
   createEmptyTerrainSemanticTile,
   type TerrainAgricultureObservation,
   type TerrainBridgeProfileSample,
+  type TerrainBuildingAppearance,
   type TerrainBuildingFeature,
   type TerrainCultivation,
   type TerrainLandcoverFeature,
@@ -327,6 +361,13 @@ export {
   type StreetTreeOptions,
   type StreetTreeSite,
 } from './street-trees';
+export {
+  TERRAIN_STREET_WIDTHS,
+  TERRAIN_STREET_WIDTHS_NORTH_AMERICA,
+  type TerrainStreetWidthRow,
+  type TerrainStreetWidths,
+  terrainStreetWidthRows,
+} from './street-widths';
 export {
   heightfieldSubtileFromPng,
   heightfieldTileFromPng,

@@ -62,7 +62,11 @@
     },
     "roof": {
       "choices": [
-        { "ref": "matgraph:molen.worldgen.material.membrane", "weight": 2 },
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
+        },
         { "ref": "matgraph:molen.worldgen.material.gravel", "weight": 2 }
       ],
       "palette": "roof",
@@ -98,12 +102,23 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        { "color": "#f1f6fb", "weight": 4 },
+        { "color": "#dbe1e6", "weight": 5 },
+        { "color": "#abb0b4", "weight": 4 },
+        { "color": "#767a80", "weight": 3 },
+        { "color": "#595d63", "weight": 2 },
+        { "color": "#867f70", "weight": 1 }
+      ],
+      "jitter": { "hue": 0.004, "saturation": 0.02, "lightness": 0.04 }
+    },
     "wall": {
       "entries": [{ "color": "#dacdb3", "weight": 1 }],
       "jitter": { "hue": 0.005, "saturation": 0.03, "lightness": 0.04 }
     },
     "roof": {
-      "entries": [{ "color": "#c9c6bf", "weight": 1, "name": "white membrane" }],
+      "entries": [{ "color": "#cdcfd1", "weight": 1, "name": "white membrane" }],
       "jitter": { "hue": 0, "saturation": 0.01, "lightness": 0.03 }
     },
     "trim": {

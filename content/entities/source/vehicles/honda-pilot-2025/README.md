@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2023 Honda Pilot front view](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_front_view.jpg) — deathpallie325, CC BY-SA 4.0 (front, TrailSport in Sonic Gray Pearl)
 - [Honda Pilot 3.5 Elite AWD 2024 (54210182186)](https://commons.wikimedia.org/wiki/File:Honda_Pilot_3.5_Elite_AWD_2024_(54210182186).jpg) — RL GNZLZ from Chile, CC BY-SA 2.0 (side profile)
 - [2023 Honda Pilot interior](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/honda-pilot-2025.mjs`: a blunt upright nose, a dark grille with cut corners level with square lamps, upright air slots at the corners, painted pillars both sides of the third-row window, dark panels where the rear glass turns the corner, raised rails and stubby wedge tail lamps joined by a dark band. The cabin has an upright dash, a tablet, a row of three knobs, button shifting and captain's chairs. The badge is a plain ring and the lettering on the tail band is left out. Section shapes and the seats are estimated.

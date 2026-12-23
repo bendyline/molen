@@ -254,19 +254,30 @@ function gearHandle(k, P) {
  * controllers ride on the sidewall armrests. A long overhead runs from the windscreen header back
  * over the seats. */
 const g650Deck = {
+  style: 'epic',
   colors: {
-    panel: '#454c51',
-    // The pedestal and panel's slate blue-grey (Atchison's daylight photographs).
-    console: '#55616b',
-    glare: '#1c1e20',
-    lining: '#a9a5a4',
+    // Dark grey throughout, headliner included (N650GA); the pedestal is a slate blue-grey.
+    panel: '#474d51',
+    console: '#4d565d',
+    glare: '#1f2124',
+    lining: '#5f6365',
+    ceiling: '#74777a',
+    overhead: '#3d4347',
+    partition: '#77797a',
+    door: '#7d6248',
+    trim: '#8d8f8f',
     floor: '#56514c',
-    seat: '#c5b597',
-    bezel: '#2a2e31',
+    bezel: '#26292c',
   },
+  look: { face: '#3a4044', ink: '#e6e8e2', edge: '#2b3033' },
   pedals: { style: 'airliner', scale: 0.95, lean: 0.27 },
   // Inboard armrests stowed, as photographed: the pedestal stays clear between the seats.
-  seat: { armrests: 1 },
+  seat: {
+    armrests: 'outboard',
+    palette: { cushion: '#b7a88b', trim: '#a5967a', shell: '#4b4f52', pad: '#b7a88b' },
+  },
+  overhead: { length: 0.84, width: 0.6 },
+  partition: { behind: 1.2, door: { half: 0.26, height: 1.68 } },
   leverSpacing: 0.09,
   control(c, { P, side }) {
     yoke(c, P, side);
@@ -276,89 +287,99 @@ const g650Deck = {
     throttle(k, P, index ? 1 : -1);
   },
   build(c) {
-    const { d, m, P, sy, sz, floor, overhead: o } = c,
+    const { d, m, P, sy, floor, overhead: o, fascia } = c,
       [ex, ey, ez] = c.eye,
-      z = sz;
-    const W = 0.3,
-      H = 0.22,
-      Y = sy + 0.035;
-    c.screen(d, 0.495, Y, z, W, H, 'pfd', { horizon: 'horizon-0' });
-    c.screen(d, 0.165, Y, z, W, H, 'eicas');
-    c.screen(d, -0.165, Y, z, W, H, 'map');
-    c.screen(d, -0.495, Y, z, W, H, 'pfd', { horizon: 'horizon-3' });
+      z = c.boardZ,
+      face = z - 0.005;
+    // Four landscape displays edge to edge; the captain's inner one is split between the map and
+    // the engine readings.
+    const W = 0.305,
+      H = 0.222,
+      Y = sy + 0.04,
+      map = 0.198,
+      strip = W - map;
+    c.screen('g650-map-0', {
+      at: [0.166 + strip / 2, Y, face],
+      size: [map - 0.001, H],
+      page: 'nd',
+      bezel: { around: { left: 0.011, right: 0.0005, top: 0.011, bottom: 0.011 } },
+    });
+    c.screen('g650-engine', {
+      at: [0.166 - map / 2, Y, face],
+      size: [strip - 0.001, H],
+      page: 'engine',
+      engine: 'turbofan',
+      bezel: { around: { left: 0.0005, right: 0.011, top: 0.011, bottom: 0.011 } },
+    });
+    c.screen('g650-systems', { at: [-0.166, Y, face], size: [W, H], page: 'systems' });
+    for (const [i, x] of [0.497, -0.497].entries())
+      c.screen(`g650-pfd-${i}`, { at: [x, Y, face], size: [W, H], page: 'pfd' });
     // Clocks outboard of each PFD.
+    for (const side of [-1, 1])
+      c.plate(`g650-clock-${side}`, {
+        at: [side * 0.692, sy - 0.01, z],
+        size: [0.05, 0.06],
+        rows: ['w:10:24/amber', 'b b'],
+        screws: false,
+      });
+    // Glareshield: the guidance panel in the middle, a display controller either side (the
+    // captain's shows the standby), key panels at the ends.
+    const plate = (name, x, wide, rows) =>
+      c.plate(name, { at: [x, fascia.y, fascia.z], size: [wide, fascia.h], rows });
+    plate('g650-guidance-left', 0.115, 0.226, [
+      'w:250/amber w:090/amber b:FD b:AT',
+      'k:SPEED k:HDG b:LNAV b:APR',
+    ]);
+    plate('g650-guidance-right', -0.115, 0.226, [
+      'b:AP b:VNAV w:+00/amber w:41000/amber',
+      'b:FLCH b:ALT k:VS k:ALT',
+    ]);
     for (const side of [-1, 1]) {
-      d.box([0.034, 0.05, 0.006], [side * 0.69, sy - 0.02, z - 0.001], m.bezel);
-      d.box([0.024, 0.01, 0.002], [side * 0.69, sy - 0.012, z - 0.0045], m.amber);
+      plate(`g650-controller-${side}`, side * 0.32, 0.176, ['b x x x b', 'b x x x b', 'b x x x b']);
+      c.screen(`g650-controller-screen-${side}`, {
+        at: [side * 0.32, fascia.y, fascia.z - 0.005],
+        size: side > 0 ? [0.066, 0.056] : [0.088, 0.056],
+        ...(side > 0
+          ? { page: 'standby' }
+          : { page: 'text', lines: ['PFD HSI', 'WX  OFF', 'TRAF ON', 'TERR ON'] }),
+        bezel: { width: 0.004, depth: 0.004 },
+      });
+      plate(`g650-keys-${side}`, side * 0.473, 0.126, ['b*5', 'b*5']);
+      plate(`g650-warning-${side}`, side * 0.569, 0.062, ['c:WARN', 'c:CAUT']);
     }
-    // Glareshield band under the hood, the whole panel's width: the guidance panel's readouts and
-    // knobs in the middle, a display controller either side, key panels at the ends.
-    const gy = sy + 0.195,
-      gz = z - 0.062;
-    d.box([1.3, 0.074, 0.045], [0, gy, z - 0.0395], m.console);
-    d.box([0.46, 0.064, 0.004], [0, gy, gz - 0.002], m.bezel);
-    for (let q = 0; q < 6; q++) {
-      const x = (q - 2.5) * 0.072;
-      d.box([0.032, 0.011, 0.002], [x, gy + 0.014, gz - 0.0045], m.amber);
-      c.tools.knob(x, gy - 0.012, gz - 0.004, 0.008);
-    }
-    for (const side of [-1, 1]) {
-      d.box([0.17, 0.066, 0.004], [side * 0.35, gy, gz - 0.002], m.bezel);
-      d.box([0.13, 0.054, 0.004], [side * 0.575, gy, gz - 0.002], m.bezel);
-      for (let r = 0; r < 4; r++)
-        for (const u of [-1, 1])
-          d.box(
-            [0.012, 0.008, 0.003],
-            [side * 0.35 + u * 0.068, gy + 0.021 - r * 0.014, gz - 0.005],
-            d.dark,
-          );
-      for (let r = 0; r < 2; r++)
-        for (let q = 0; q < 4; q++)
-          d.box(
-            [0.022, 0.016, 0.004],
-            [side * 0.575 + (q - 1.5) * 0.028, gy + 0.011 - r * 0.022, gz - 0.005],
-            d.dark,
-          );
-    }
-    c.standby(d, 0.35, gy, gz - 0.006, 0.058);
-    c.screen(d, -0.35, gy, gz - 0.006, 0.08, 0.04, 'cdu');
-    // Centre panel under the displays, the pedestal's head.
+    // Centre panel under the displays, the pedestal's head: brake accumulator gauges, the
+    // autobrake selector over its buttons, the landing gear.
     const ly = sy - 0.148,
       lz = z - 0.004;
-    d.box([0.44, 0.105, 0.02], [0, ly, z + 0.006], m.console);
-    for (const x of [0.185, -0.185])
-      d.box([0.012, 0.064, 0.002], [x, ly - 0.004, lz - 0.001], P.black);
-    // Brake accumulator gauge and the autobrake selector with its three buttons.
-    d.box([0.05, 0.075, 0.004], [0.1, ly, lz - 0.002], m.bezel);
-    for (const [x, material] of [
-      [0.112, m.green],
-      [0.088, m.amber],
-    ])
-      d.box([0.006, 0.05, 0.002], [x, ly, lz - 0.0045], material);
-    c.tools.knob(0.005, ly + 0.022, lz - 0.002, 0.011);
-    for (const x of [-0.026, 0.005, 0.036])
-      d.box([0.018, 0.018, 0.006], [x, ly - 0.026, lz - 0.003], d.dark);
-    // Gear panel right of centre: three greens over the handle, horn silence and lock release
-    // either side of it.
-    d.box([0.075, 0.095, 0.004], [-0.098, ly, lz - 0.002], m.bezel);
-    for (const x of [-0.118, -0.098, -0.078])
-      d.box([0.012, 0.009, 0.003], [x, ly + 0.036, lz - 0.005], m.green);
-    d.box([0.008, 0.062, 0.002], [-0.098, ly - 0.012, lz - 0.0045], P.black);
-    d.box([0.014, 0.012, 0.006], [-0.124, ly - 0.004, lz - 0.005], d.dark);
-    d.add(new T.CylinderGeometry(0.005, 0.005, 0.008, 12).rotateX(Math.PI / 2), P.red, [
-      -0.072,
-      ly - 0.004,
-      lz - 0.006,
-    ]);
-    c.text(d, 'LDG GEAR', [-0.098, ly - 0.048, lz - 0.0045], 0.005);
-    const gear = c.control('cockpit-gear', [-0.098, ly - 0.012, lz - 0.004], [0, 0, 0], {
+    c.plate('g650-brakes', {
+      at: [0.105, ly, z],
+      size: [0.09, 0.105],
+      title: 'BRAKE ACCUM',
+      rows: ['d d', 't:ANTISKID'],
+    });
+    c.plate('g650-autobrake', {
+      at: [0.012, ly, z],
+      size: [0.092, 0.105],
+      title: 'AUTOBRAKE',
+      rows: [{ row: 'K', h: 1.4 }, 'b:LOW b:MED b:HI'],
+    });
+    c.gearPlate('g650-gear-plate', {
+      at: [-0.09, ly, z],
+      size: [0.108, 0.105],
+      rows: [
+        { row: 'c:L/green c:NOSE/green c:R/green', h: 0.7, live: 'lit' },
+        { row: 'b:HORN x b:LOCK/red', h: 2 },
+        { row: 'x:LDG_GEAR', h: 0.5 },
+      ],
+    });
+    const gear = c.control('cockpit-gear', [-0.09, ly - 0.008, lz - 0.002], [0, 0, 0], {
       action: 'gear',
       motion: rot('x', -0.7, 0.35),
     });
     gearHandle(gear, P);
     // Fire handles at the panel's ends: L for the left engine (+X), R for the right.
     for (const [i, x] of [0.185, -0.185].entries())
-      fireHandle(c, d, P, i ? 'R' : 'L', [x, ly - 0.034, lz - 0.002]);
+      fireHandle(c, d, P, i ? 'R' : 'L', [x, ly - 0.034, lz + 0.002]);
     // Pedestal, as photographed from the seats (Flickr, Jeff Atchison's G650ER set, 2023): MCDU 1
     // and 2 on a slope under the centre panel with the throttle quadrant raised between them; on
     // the flat run behind, the FUEL CONTROL panel (L and R lift toggles), MCDU 3 with the speed
@@ -386,19 +407,25 @@ const g650Deck = {
       ],
       half,
     );
-    const mcdu = (k, x, v) => {
-      k.box([0.145, 0.232, 0.012], [x, v, -0.006], m.bezel);
-      c.screen(k, x, v + 0.062, -0.013, 0.094, 0.07, 'cdu');
-      for (const u of [-1, 1])
-        for (let r = 0; r < 4; r++)
-          k.box([0.01, 0.007, 0.004], [x + u * 0.061, v + 0.038 + r * 0.016, -0.013], d.dark);
-      for (let r = 0; r < 5; r++)
-        for (let q = 0; q < 6; q++)
-          k.box(
-            [0.016, 0.012, 0.004],
-            [x + (q - 2.5) * 0.021, v - 0.014 - r * 0.019, -0.013],
-            d.dark,
-          );
+    const mcdu = (k, i, x, v) => {
+      c.keypad(
+        `g650-mcdu-${i}`,
+        {
+          at: [x, v, 0],
+          size: [0.146, 0.232],
+          screen: [0.104, 0.09],
+          lines: [
+            'ACTIVE FLT PLAN',
+            'BETTE  FL180',
+            'ACK    FL450',
+            'EBONY  FL470',
+            'ALLRY  FL470',
+            'DEPARTURE  1/3',
+          ],
+          keys: Array(6).fill('b*7'),
+        },
+        k.root.parent,
+      );
     };
     // The MCDU slope, its face-local y running up and forward.
     const tilt = Math.atan2(yF - yM, zF - zM),
@@ -408,7 +435,7 @@ const g650Deck = {
         [0, (yM + yF) / 2 + 0.001 * Math.cos(tilt), (zM + zF) / 2 - 0.001 * Math.sin(tilt)],
         [Math.PI / 2 - tilt, 0, 0],
       );
-    for (const x of [0.142, -0.142]) mcdu(mcduSlope, x, 0);
+    for (const [i, x] of [0.142, -0.142].entries()) mcdu(mcduSlope, i, x, 0);
     // Display brightness strip at the top of the slope, between the MCDUs.
     const dim = slopeLength / 2 - 0.028;
     mcduSlope.box([0.12, 0.034, 0.004], [0, dim, -0.002], m.bezel);
@@ -441,7 +468,7 @@ const g650Deck = {
       });
       fuelSwitch(run, P);
     }
-    mcdu(quad, 0, ez + 0.095);
+    mcdu(quad, 2, 0, ez + 0.095);
     // Speed brake slot left of MCDU 3 (RETRACT forward), flap gate right of it (UP forward).
     for (const x of [0.112, -0.112]) {
       quad.box([0.034, 0.23, 0.003], [x, ez + 0.14, -0.0015], m.panel);
@@ -489,56 +516,27 @@ const g650Deck = {
     parkBrakeHandle(park, P);
     // Aft row: system switches over the cockpit call panel and satcom handset (left), the trim
     // panel (centre: roll rocker, rudder trim knob, backup pitch rocker), a plain lid (right).
-    for (const v of [-0.0725, -0.1725])
-      quad.box([0.13, 0.093, 0.003], [0.145, ez + v, -0.0015], m.panel);
-    quad.box([0.142, 0.19, 0.003], [0, ez - 0.1225, -0.0015], m.panel);
-    quad.box([0.13, 0.19, 0.003], [-0.145, ez - 0.1225, -0.0015], m.panel);
-    for (const [x, v, material] of [
-      [0.185, -0.045, d.dark],
-      [0.185, -0.09, d.dark],
-      [0.125, -0.045, d.dark],
-      [0.1, -0.045, d.dark],
-      [0.1, -0.09, m.amber],
-      [0.19, -0.15, d.dark],
-      [0.165, -0.15, d.dark],
-      [0.19, -0.19, d.dark],
-      [0.165, -0.19, d.dark],
-      [-0.03, -0.06, d.dark],
-    ])
-      quad.box([0.017, 0.017, 0.007], [x, ez + v, -0.0035], material);
-    c.text(quad, 'COCKPIT CALL', [0.145, ez - 0.133, -0.0035], 0.0045);
-    quad.add(place(roundedBox([0.028, 0.066, 0.016], 0.006), [0.112, ez - 0.172, -0.008]), P.steel);
-    c.text(quad, 'TRIM', [0, ez - 0.036, -0.0035], 0.0055);
-    for (const [x, v] of [
-      [0.04, -0.06],
-      [0.026, -0.06],
-      [-0.023, -0.14],
-      [-0.037, -0.14],
-    ])
-      quad.add(place(roundedBox([0.012, 0.03, 0.012], 0.003), [x, ez + v, -0.006]), P.black);
-    quad.add(
-      place(
-        lathe(
-          [
-            [0, 0],
-            [0.014, 0],
-            [0.012, 0.014],
-            [0, 0.016],
-          ],
-          16,
-        ),
-        [0.03, ez - 0.135, -0.002],
-        [-Math.PI / 2, 0, 0],
-      ),
-      P.black,
-    );
-    quad.box([0.004, 0.02, 0.004], [0.03, ez - 0.128, -0.0185], d.ivory);
-    quad.add(new T.CylinderGeometry(0.008, 0.008, 0.006, 14).rotateX(Math.PI / 2), P.black, [
-      0.03,
-      ez - 0.18,
-      -0.004,
-    ]);
-    quad.box([0.03, 0.012, 0.002], [-0.16, ez - 0.19, -0.004], d.dark);
+    const aftPlate = (name, x, wide, options) =>
+      c.plate(name, {
+        at: [x, yM + 0.001, ez - 0.1225],
+        rotation: [Math.PI / 2, 0, 0],
+        size: [wide, 0.19],
+        ...options,
+      });
+    aftPlate('g650-call', 0.145, 0.134, {
+      rows: [
+        'b:FLT_CTL b:HYD b:STBY',
+        'b:RUD b:YD b:OFF',
+        'x:COCKPIT_CALL',
+        'b:CABIN b:GND x',
+        'k:HF k:PA k:SAT',
+      ],
+    });
+    aftPlate('g650-trim', 0, 0.146, {
+      title: 'TRIM',
+      rows: ['t:ROLL t:ROLL', 'x K:RUDDER', 't:PITCH t:BACKUP', 'b:ON x'],
+    });
+    aftPlate('g650-lid', -0.145, 0.134, { rows: ['x'] });
     // Cupholder tray at the aft end: three steel cups in a moulded tray.
     d.add(place(roundedBox([0.43, 0.02, 0.14], 0.01), [0, yM + 0.002, aft + 0.07]), m.console);
     for (const x of [0.13, 0, -0.13]) {
@@ -586,122 +584,56 @@ const g650Deck = {
         P.grip,
         [side * (Math.abs(ex) + 0.4), consoleTop, ez + 0.36],
       );
+      // The sill of each console carries that pilot's audio and lighting knobs.
+      c.plate(`g650-side-audio-${side}`, {
+        at: [side * (inner + 0.05), consoleTop + 0.001, ez + 0.24],
+        rotation: [Math.PI / 2, 0, 0],
+        size: [0.1, 0.19],
+        rows: ['k k', 'k k', 'b b', 'k k'],
+      });
     }
-    // Overhead. Its forward run slopes down to the windscreen header: exterior and cockpit
-    // lights, anti-ice and windshield heat across the front, fuel and electrical behind.
-    const header = o.z + o.depth / 2,
-      drop = 0.095,
-      run = 0.38,
-      length = Math.hypot(run, drop),
-      fwd = c.face(
-        'g650-overhead-forward',
-        [0, o.y - 0.0275 - drop / 2, header + run / 2],
-        [-Math.PI / 2 + Math.atan2(drop, run), 0, Math.PI],
-      );
-    fwd.box([0.52, length, 0.05], [0, 0, 0.025], m.console);
-    const front = length / 2 - 0.05;
-    for (let r = 0; r < 2; r++)
-      for (let q = 0; q < 6; q++)
-        fwd.box([0.018, 0.016, 0.006], [-0.235 + q * 0.024, front - r * 0.024, -0.003], d.dark);
-    for (let r = 0; r < 2; r++)
-      fwd.box([0.018, 0.016, 0.006], [-0.075, front - r * 0.024, -0.003], d.dark);
-    for (const [x, y] of [
-      [-0.04, front],
-      [-0.04, front - 0.026],
-      [0.0, front - 0.012],
-      [0.04, front],
-      [0.04, front - 0.026],
-    ])
-      fwd.add(new T.CylinderGeometry(0.008, 0.008, 0.012, 12).rotateX(Math.PI / 2), P.black, [
-        x,
-        y,
-        -0.006,
-      ]);
-    for (let r = 0; r < 2; r++)
-      for (let q = 0; q < 4; q++)
-        fwd.box(
-          [0.018, 0.016, 0.006],
-          [0.09 + q * 0.04, front - r * 0.024, -0.003],
-          r === 1 && q === 0 ? m.cyan : m.amber,
-        );
-    // Behind them the wing and cowl anti-ice knobs, then electrical power (left), the fire
-    // extinguisher and APU control (centre) and fuel (right).
-    const knobs = front - 0.08;
-    for (let q = 0; q < 4; q++)
-      fwd.add(new T.CylinderGeometry(0.009, 0.009, 0.014, 12).rotateX(Math.PI / 2), P.black, [
-        0.02 + q * 0.04,
-        knobs,
-        -0.007,
-      ]);
-    for (let r = 0; r < 3; r++)
-      for (let q = 0; q < 4; q++) {
-        const x = q < 2 ? -0.22 + q * 0.045 : 0.1 + q * 0.04,
-          lit = (q + r) % 3 === 0 ? (q < 2 ? m.cyan : m.amber) : d.dark;
-        fwd.box([0.018, 0.016, 0.006], [x, knobs - 0.06 - r * 0.05, -0.003], lit);
-      }
-    const apuAt = -0.15,
-      fireAt = -0.03;
-    fwd.box([0.05, 0.05, 0.003], [fireAt, apuAt, -0.0015], P.red);
-    fwd.box([0.04, 0.04, 0.006], [fireAt, apuAt, -0.003], d.dark);
-    for (const x of [0.08, 0.12]) fwd.box([0.018, 0.016, 0.006], [x, apuAt, -0.003], d.dark);
-    c.text(fwd, 'APU', [0.03, apuAt + 0.032, -0.002], 0.008);
-    // The APU master: a lit pushbutton on the sloping panel (face-local x is the body's -X, its
-    // y runs forward and down the slope), its pivot just under the face.
-    const slope = Math.atan2(drop, run),
-      [sa, ca] = [Math.sin(slope), Math.cos(slope)],
-      apu = c.control(
-        'cockpit-engine-common',
-        [
-          -0.03,
-          o.y - 0.0275 - drop / 2 - apuAt * sa - 0.003 * ca,
-          header + run / 2 + apuAt * ca - 0.003 * sa,
-        ],
-        [-Math.PI / 2 + slope, 0, 0],
+    // Overhead: lights, anti-ice and windshield heat across the front, fuel, air and electrical
+    // panels behind, the engine fire and APU controls on the centreline.
+    const panels = [
+      ['EXTERIOR LTS', 'b:NAV b:BCN b:STRB b:LOGO', 'b:TAXI b:LDG_L b:LDG_R b:WING'],
+      ['COCKPIT LTS', 'k:FLOOD K:MASTER k:DOME', 'k:PNL k:OVHD k:FLOOR'],
+      ['ANTI ICE', 'c:OFF/amber c:OFF/amber c:OFF/amber', 'c:PROBE c:AUTO/blue c:WSHLD'],
+      ['HYDRAULIC', 'b:LEFT b:RIGHT', 'b:PTU b:AUX b:RAT'],
+      ['ENGINE START', 'b:L K:MODE b:R', 'g:CRANK b:IGN g:CRANK'],
+      ['AIR', 'k:COCKPIT k:FWD k:AFT', 'b:L_PACK b:ISLN b:R_PACK'],
+      ['ELECTRIC POWER', 'b:L_GEN c:AUTO/blue b:R_GEN', 'b:EXT c:OFF/amber b:EMER'],
+      ['APU', 'x b:START b:STOP', 'b:READY b:BLEED g:FIRE'],
+      ['FUEL SYSTEM', 'b:L_MAIN b:XFLOW b:R_MAIN', 'b:L_ALT b:INTERTANK b:R_ALT'],
+      ['BATTERIES', 'b:LEFT b:RIGHT', 'w:28 w:28'],
+      ['FIRE', 'g:L b:TEST g:R', 'b:DISCH1 b:DISCH2'],
+      ['PRESSURIZATION', 'K:MODE w:8000 k:MAN', 'b:FLT b:LDG g:DUMP'],
+    ];
+    const cw = (o.w - 0.04) / 3,
+      cl = (o.l - 0.05) / 4;
+    for (const [i, [title, ...rows]] of panels.entries())
+      c.plate(
+        `g650-overhead-${i}`,
         {
-          action: 'engine',
-          motion: { property: 'position', axis: 'z', scale: 0.003 },
+          at: [(1 - (i % 3)) * cw, -o.l / 2 + 0.025 + (Math.floor(i / 3) + 0.5) * cl, 0],
+          size: [cw - 0.004, cl - 0.004],
+          title,
+          rows,
+          legend: 5,
+          density: 0.3,
         },
+        o.face,
       );
-    stamp(apu, [0, 0, 0], [0, 0, 0], (t) =>
-      switchGeometry(t, { style: 'korry', scale: 1.4, lit: P.lamp, palette: P }),
+    // The APU master: a lit pushbutton at the left of its panel.
+    const apu = c.control(
+      'cockpit-engine-common',
+      [cw / 3, -o.l / 2 + 0.025 + 2.62 * cl, -0.004],
+      [0, 0, 0],
+      { action: 'engine', motion: { property: 'position', axis: 'z', scale: 0.003 } },
+      o.face,
     );
-    // Main overhead over the seats: system and fire test, the display-switching knobs, bleed air
-    // and temperature; the circuit-breaker panels aft.
-    const roof = c.face('g650-overhead', [0, o.y - 0.028, o.z], [-Math.PI / 2, 0, Math.PI]);
-    for (let r = 0; r < 3; r++)
-      for (let q = 0; q < 8; q++)
-        if (r !== 2 || q % 2)
-          roof.box(
-            [0.022, 0.018, 0.006],
-            [(q - 3.5) * (o.w / 9), 0.2 - r * 0.045, -0.003],
-            q === 6 && r === 0 ? m.amber : d.dark,
-          );
-    for (const [x, y] of [
-      [-0.03, 0.06],
-      [0.03, 0.06],
-      [-0.05, 0.01],
-      [0.0, 0.01],
-      [0.05, 0.01],
-    ])
-      roof.add(new T.CylinderGeometry(0.009, 0.009, 0.014, 12).rotateX(Math.PI / 2), P.black, [
-        x,
-        y,
-        -0.007,
-      ]);
-    for (const [x, material] of [
-      [0.17, m.amber],
-      [0.21, d.dark],
-      [0.25, m.amber],
-    ])
-      roof.box([0.022, 0.018, 0.006], [x, 0.04, -0.003], material);
-    for (const side of [-1, 1])
-      for (let r = 0; r < 3; r++)
-        for (let q = 0; q < 5; q++)
-          roof.box(
-            [0.012, 0.012, 0.004],
-            [side * (0.04 + q * 0.045), -0.09 - r * 0.05, -0.002],
-            P.black,
-          );
+    stamp(apu, [0, 0, 0], [0, 0, 0], (t) =>
+      switchGeometry(t, { style: 'korry', scale: 1.2, lit: P.lamp, palette: P }),
+    );
   },
 };
 

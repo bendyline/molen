@@ -1,19 +1,19 @@
 /** Parts for type-specific transport flight decks. Holds no aircraft's arrangement: each type lays
- * out its own deck in its *-cockpit.mjs module from published dimensions. Geometry is original and
- * diagrammatic. Displays are live where the simulation has the value (attitude, true airspeed,
- * geometric altitude, true heading, vertical speed, engine speed, flaps, gear and the crew's own
- * inputs) and dark or dashed where it does not. No vendor imagery, no invented readings.
+ * out its own deck in its *-cockpit.mjs module from published dimensions. Geometry is original.
+ *
+ * The deck is one closed room: a panel across the nose with returns to the side walls, a
+ * glareshield that falls away to the window sills, consoles, pedestal, overhead panel, headliner,
+ * walls, floor and a rear bulkhead with its door. What stands on it comes from the shared kits:
+ * displays from `glass-screens.mjs` (painted live by the client), round instruments from
+ * `instrument-geometry.mjs`, keypads from `avionics-units.mjs`, switch panels from
+ * `control-plates.mjs`, seats from `cockpit-seats.mjs`, levers and wheels from `cockpit-parts.mjs`.
  *
  * Frames. Body frame as in transport-kit: +X pilot left, +Y up, +Z forward. Every mounting surface
  * is a group whose local X is body X, whose local Y runs up the surface as its labels read and whose
  * local -Z faces the crew, so one set of part builders serves panel, pedestal, overhead and consoles.
- *
- * Screens sit in panel apertures. Symbology that moves (horizon card, tapes, compass cards) lives
- * behind the panel face and behind a black mask with windows, so it never shows outside its window:
- *   +0.015 backing, +0.011 horizon card, +0.008 horizon mask, +0.0075 tape ground,
- *   +0.006 moving tapes and cards, +0.0045 screen mask, +0.003 fixed symbols, +0.002 digits,
- *   0 panel face, -0.006 bezel face.
+ * Screens and gauges stand a few millimetres in front of the surface: it needs no holes.
  */
+import { avionicsUnit } from './avionics-units.mjs';
 import {
   bar,
   batch,
@@ -32,10 +32,16 @@ import {
   tube,
   yokeGeometry,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { controlPlate } from './control-plates.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import { beveledBox, detailKit, group, mat, sheet, T } from './mesh-kit.mjs';
 
-const PI = Math.PI;
+const PI = Math.PI,
+  lerp = (a, b, t) => a + (b - a) * t,
+  clamp01 = (v) => Math.min(1, Math.max(0, v)),
+  ease = (t) => t * t * (3 - 2 * t);
 /** A kit seen through a mounting transform: library parts drawn in their own frame (levers stand
  * on +Y, forward +Z) land rotated and moved into the host's. */
 export const onFrame = (d, at = [0, 0, 0], rotation = [0, 0, 0]) => ({
@@ -49,136 +55,6 @@ export const rect = (x, y, w, h, z = 0) => [
   [x + w / 2, y + h / 2, z],
   [x - w / 2, y + h / 2, z],
 ];
-export function rounded(x, y, w, h, r, z = 0, n = 3) {
-  const out = [];
-  for (const [cx, cy, a0] of [
-    [x + w / 2 - r, y + h / 2 - r, 0],
-    [x - w / 2 + r, y + h / 2 - r, PI / 2],
-    [x - w / 2 + r, y - h / 2 + r, PI],
-    [x + w / 2 - r, y - h / 2 + r, 1.5 * PI],
-  ])
-    for (let i = 0; i <= n; i++) {
-      const a = a0 + (i * PI) / 2 / n;
-      out.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z]);
-    }
-  return out;
-}
-export const circle = (x, y, r, z = 0, n = 24) =>
-  Array.from({ length: n }, (_, i) => [
-    x + r * Math.cos((2 * PI * i) / n),
-    y + r * Math.sin((2 * PI * i) / n),
-    z,
-  ]);
-
-// 3 x 5 cells, read row by row. Shared with vehicle-detail's lettering, plus a few symbols.
-const GLYPHS = {
-  A: '010101111101101',
-  B: '110101110101110',
-  C: '011100100100011',
-  D: '110101101101110',
-  E: '111100110100111',
-  F: '111100110100100',
-  G: '011100101101011',
-  H: '101101111101101',
-  I: '111010010010111',
-  J: '001001001101010',
-  K: '101101110101101',
-  L: '100100100100111',
-  M: '101111111101101',
-  N: '101111111111101',
-  O: '010101101101010',
-  P: '110101110100100',
-  Q: '010101101111011',
-  R: '110101110101101',
-  S: '011100010001110',
-  T: '111010010010010',
-  U: '101101101101111',
-  V: '101101101101010',
-  W: '101101111111101',
-  X: '101101010101101',
-  Y: '101101010010010',
-  Z: '111001010100111',
-  0: '111101101101111',
-  1: '010110010010111',
-  2: '110001010100111',
-  3: '110001010001110',
-  4: '101101111001001',
-  5: '111100110001110',
-  6: '011100111101111',
-  7: '111001010010010',
-  8: '111101111101111',
-  9: '111101111001110',
-  '-': '000000111000000',
-  '.': '000000000000010',
-  '/': '001001010100100',
-  ':': '000010000010000',
-  '+': '000010111010000',
-  '<': '001010100010001',
-  '>': '100010001010100',
-};
-/** Flat lettering facing -Z, centred on the origin; each lit run in a row is one quad. */
-export function textGeometry(text, height) {
-  const px = height / 5,
-    chars = [...String(text).toUpperCase()],
-    width = (chars.length * 4 - 1) * px,
-    positions = [],
-    index = [];
-  chars.forEach((ch, n) => {
-    const bits = GLYPHS[ch];
-    if (!bits) return;
-    for (let row = 0; row < 5; row++)
-      for (let c = 0; c < 3; c++) {
-        if (bits[row * 3 + c] !== '1' || (c > 0 && bits[row * 3 + c - 1] === '1')) continue;
-        let e = c;
-        while (e < 2 && bits[row * 3 + e + 1] === '1') e++;
-        // Seen from -Z, reading runs toward -X.
-        const x0 = width / 2 - (n * 4 + c) * px,
-          x1 = width / 2 - (n * 4 + e + 1) * px + px * 0.15,
-          y1 = height / 2 - row * px,
-          y0 = y1 - px * 0.85,
-          b = positions.length / 3;
-        positions.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y1, 0);
-        index.push(b, b + 1, b + 2, b, b + 2, b + 3);
-      }
-  });
-  const g = new T.BufferGeometry();
-  g.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  g.setIndex(index);
-  g.computeVertexNormals();
-  return g;
-}
-/** Width of `textGeometry(text, height)`: four pixel columns a character, less the last gap. */
-export const textWidth = (text, height) =>
-  (Math.max(1, [...String(text)].length * 4 - 1) * height) / 5;
-/**
- * Lay a legend out inside `maxWidth` by `maxHeight`: one line at `height` when it fits, else broken
- * at a space into the two lines that letter largest (MASTER over WARN, as push-lights read), shrunk
- * only as far as the widest line or the stack's height needs. A `\n` in `text` fixes the lines.
- * Lines sit 1.4 letter heights apart. Returns `{ lines, height }`.
- */
-export function fitLegend(text, maxWidth, maxHeight, height) {
-  const value = String(text),
-    words = value.split(' ');
-  const options = value.includes('\n')
-    ? [value.split('\n')]
-    : [
-        [value],
-        ...words
-          .slice(1)
-          .map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]),
-      ];
-  let best;
-  for (const lines of options) {
-    const size = Math.min(
-      height,
-      maxHeight / (lines.length * 1.4 - 0.4),
-      ...lines.map((line) => (height * maxWidth) / textWidth(line, height)),
-    );
-    // A tie keeps the earlier layout: one line before two.
-    if (!best || size > best.height * (1 + 1e-9)) best = { lines, height: size };
-  }
-  return best;
-}
 
 /** Common telemetry: the same named readings the ATR and C-17 decks use. */
 function telemetry(engines) {
@@ -210,31 +86,34 @@ function telemetry(engines) {
     gearUnlocked: { op: 'less', args: ['gearPosition', 0.98] },
     gearExposed: { op: 'greater', args: ['gearPosition', 0.02] },
   };
-  for (let i = 1; i <= engines; i++) {
-    sources[`engine${i}`] = {
-      component: 'aircraftState',
-      path: ['engines', `engine-${i}`, 'rpm'],
-    };
+  for (const [k, id] of engines.entries()) {
+    const i = k + 1;
+    sources[`engine${i}`] = { component: 'aircraftState', path: ['engines', id, 'rpm'] };
     derived[`rpm${i}`] = { op: 'multiply', args: [`engine${i}`, 100] };
     // Each thrust lever follows its own engine's lever setting. The aircraft runtime supplies this
     // signal (falling back to the common throttle); a parked model reads the input directly.
-    sources[`engines.engine-${i}.power`] = {
+    sources[`engines.${id}.power`] = {
       component: 'aircraftInput',
-      path: ['engines', `engine-${i}`, 'power'],
+      path: ['engines', id, 'power'],
     };
   }
   return { sources, derived };
 }
 
 /**
- * ctx: { parent, prefix, eye, floor, engines, skin(z, y), sill(z), top(z), lining? }
- * style: colours for panel, glareshield, controller, seat, seatTrim, liner, floor, carpet.
+ * ctx: { parent, prefix, eye, floor, bulkheadZ, engineIds?, skin(z, y), sill(z), top(z), crown(z),
+ * point(z, a, side, offset), angle(z, y) }, the measured inside of the nose.
+ * style: `displays` (the glass-screens style); `glass` [aft, front], the stations the windows run
+ * between; colours for panel, returns, plate, face (the glareshield's), glareshield, console,
+ * liner (ceiling), wall, floor, bezel, lettering, seat { cushion, trim, shell, ... }.
  */
 export function flightDeck(ctx, style) {
   const { parent, prefix: P, eye, floor } = ctx;
-  const cabin = group(parent, 'cockpit');
+  const cabin = group(parent, 'cockpit'),
+    engineIds = ctx.engineIds ?? ['engine-1', 'engine-2'],
+    [glassAft, glassFront] = style.glass;
   const n = (s) => `${P}-${s}`;
-  const { sources, derived } = telemetry(ctx.engines ?? 2),
+  const { sources, derived } = telemetry(engineIds),
     bindings = [],
     kits = [],
     instruments = [];
@@ -246,69 +125,75 @@ export function flightDeck(ctx, style) {
   // so the per-type cockpit finish profiles (cockpit-materials/library.json) recognise them.
   const shared = (name, color, extra = {}) =>
     mat(name, color, { roughness: 0.8, metalness: 0.04, ...extra });
-  const m = {
-    panel: shared('instrument-panel', style.panel),
-    shield: shared('coaming-padding', style.glareshield ?? '#26292b', { roughness: 0.97 }),
-    face: flat('controller', style.controller ?? style.panel),
-    black: flat('screen', '#05080a', { roughness: 0.25 }),
-    bezel: flat('bezel', style.bezel ?? '#1d2225', { roughness: 0.55 }),
-    tape: flat('tape-ground', '#3c444a', { roughness: 0.6 }),
-    ink: glow('ink', '#e8eef0', 0.6),
-    green: glow('green', '#46d27a'),
-    cyan: glow('cyan', '#52d0e4'),
-    magenta: glow('magenta', '#d763d0'),
-    amber: glow('amber', '#f2b33d'),
-    red: glow('red', '#e8473c', 0.6),
-    // Unlit annunciator lenses: coloured glass with its legend, dark until a fault.
-    lensRed: glow('lens-red', '#7c2a26', 0.12),
-    lensAmber: glow('lens-amber', '#7d6326', 0.12),
-    lensGreen: glow('lens-green', '#2f5a3f', 0.1),
-    lensWhite: glow('lens-white', '#6c7174', 0.08),
-    paint: glow('lettering', style.lettering ?? '#e4e6df', 0.12),
-    knob: flat('knob', style.knob ?? '#17191b', { roughness: 0.5 }),
-    toggle: flat('toggle', '#c8ccce', { metalness: 0.6, roughness: 0.35 }),
-    key: flat('key', style.key ?? '#30363a', { roughness: 0.6 }),
-    seat: flat('seat', style.seat, { roughness: 0.95 }),
-    seatTrim: flat('seat-frame', style.seatTrim ?? '#2b2e31'),
-    liner: flat('liner', style.liner ?? '#c7cac6', { side: T.DoubleSide, roughness: 0.92 }),
-    // Lower sidewalls and the footwell sides, darker than the roof lining.
-    wall: flat('wall-liner', style.wall ?? style.liner ?? '#c7cac6', {
-      side: T.DoubleSide,
-      roughness: 0.92,
-    }),
-    floor: flat('floor', style.floor ?? '#3a3e41', { roughness: 1 }),
-    metal: shared('detail-alloy', '#a0a7aa', { metalness: 0.6, roughness: 0.35 }),
-    grip: flat('grip', style.grip ?? '#1f2224', { roughness: 0.7 }),
+  const liner = style.liner ?? '#c7cac6',
+    wall = style.wall ?? liner,
+    m = {
+      panel: shared('instrument-panel', style.panel),
+      shield: shared('coaming-padding', style.glareshield ?? '#2b2f33', { roughness: 0.97 }),
+      face: flat('controller', style.face ?? style.panel),
+      console: flat('console', style.console ?? style.panel),
+      bezel: flat('bezel', style.bezel ?? '#24292c', { roughness: 0.6 }),
+      green: glow('green', '#46d27a'),
+      amber: glow('amber', '#f2b33d'),
+      white: glow('white', '#e4ebe8', 0.4),
+      red: glow('red', '#e8473c', 0.6),
+      liner: flat('liner', liner, { side: T.DoubleSide, roughness: 0.92 }),
+      // Sidewalls and rear bulkhead, usually darker than the headliner.
+      wall: flat('wall-liner', wall, { side: T.DoubleSide, roughness: 0.92 }),
+      floor: flat('floor', style.floor ?? '#3a3e41', { roughness: 1 }),
+      metal: shared('detail-alloy', '#a0a7aa', { metalness: 0.6, roughness: 0.35 }),
+      grip: flat('grip', style.grip ?? '#25292b', { roughness: 0.7 }),
+    };
+  // What the finishing passes line the last of the skin with: the deck's own trim.
+  ctx.parent.parent.userData.cabinLining = {
+    frame: style.frame ?? wall,
+    ceiling: liner,
+    wall,
+    floor: style.floor ?? '#3a3e41',
   };
-  // The shared parts library's palette (cockpit-parts.mjs), panel plates in this deck's controller
+  // The shared parts library's palette (cockpit-parts.mjs), panel plates in this deck's console
   // colour so a lever gate or switch plate reads as part of its console.
-  const parts = partPalette({ panel: m.face, legend: m.paint, ...style.parts });
+  const parts = partPalette({ panel: m.console, ...style.parts });
   const cd = detailKit(cabin, n('cabin-fixed'));
   kits.push(cd);
-  const register = (ins) => {
-    instruments.push(ins);
-    return ins;
-  };
-  const label = (d, text, at, height, material = m.paint) =>
-    d.add(textGeometry(text, height), material, at);
+  const bind = (b) => bindings.push(b);
 
-  /** A mounting surface. along: the surface's reading-up direction in the body frame. */
-  function surface(name, origin, along = [0, 1, 0]) {
-    const y = new T.Vector3(...along).normalize(),
-      z = new T.Vector3(0, -y.z, y.y),
-      x = new T.Vector3(1, 0, 0),
+  /**
+   * A mounting surface with its local X and Y along `across` and `up` of the body frame. Its fixed
+   * parts join the cabin's own meshes; `own` keeps them under the surface's node.
+   */
+  function surfaceOn(name, origin, across, up, own = false) {
+    const x = new T.Vector3(...across).normalize(),
+      z = x
+        .clone()
+        .cross(new T.Vector3(...up))
+        .normalize(),
       g = group(cabin, n(name), origin);
-    g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
-    const d = detailKit(g, n(`${name}-fixed`));
-    kits.push(d);
-    let ins;
-    const S = {
+    g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, z.clone().cross(x), z));
+    let d, ins;
+    if (own) {
+      d = detailKit(g, n(`${name}-fixed`));
+      kits.push(d);
+    } else {
+      const frame = new T.Group();
+      frame.position.copy(g.position);
+      frame.quaternion.copy(g.quaternion);
+      cd.root.add(frame);
+      d = {
+        add: (geometry, material, at) => cd.add(geometry, material, at, frame),
+        box: (size, at, material) => cd.box(size, at, material, frame),
+        rod: (a, b, r, material) => cd.rod(a, b, r, material, frame),
+      };
+    }
+    return {
       name,
       g,
       d,
-      holes: [],
       get ins() {
-        ins ??= register(instrumentGeometry(g, n(name)));
+        if (!ins) {
+          ins = instrumentGeometry(g, n(name), { style: style.gauges });
+          instruments.push(ins);
+        }
         return ins;
       },
       /** Body-frame point of a local surface point. */
@@ -317,39 +202,87 @@ export function flightDeck(ctx, style) {
         return new T.Vector3(...p).applyMatrix4(g.matrix).toArray();
       },
     };
-    return S;
   }
-  /** A child frame on a surface, e.g. a canted display or a controller housing. */
-  function moving(S, name, at, build) {
-    const g = group(S.g, n(name), at),
-      d = detailKit(g, g.name);
-    build(d, g);
-    d.finish();
-    return g;
+  /** A surface square to the fuselage. along: its reading-up direction in the body frame. */
+  const surface = (name, origin, along = [0, 1, 0], own = false) =>
+    surfaceOn(name, origin, [1, 0, 0], along, own);
+  /** A skin of quads through `rows` of points, smooth, turned to face along `toward`. */
+  function grid(d, rows, material, toward) {
+    const k = rows[0].length,
+      positions = rows.flat(2),
+      index = [];
+    for (let i = 0; i + 1 < rows.length; i++)
+      for (let j = 0; j + 1 < k; j++) {
+        const a = i * k + j;
+        index.push(a, a + k, a + 1, a + 1, a + k, a + k + 1);
+      }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    const normal = g.getAttribute('normal'),
+      sum = new T.Vector3();
+    for (let i = 0; i < normal.count; i++) sum.add(new T.Vector3().fromBufferAttribute(normal, i));
+    if (sum.dot(new T.Vector3(...toward)) < 0) {
+      for (let i = 0; i < index.length; i += 3)
+        [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
+      g.setIndex(index);
+      g.computeVertexNormals();
+    }
+    return d.add(g, material);
   }
-  const bind = (b) => bindings.push(b);
 
-  // ---------------------------------------------------------------- panel faces and screens
-  /** Sheet with the surface's accumulated apertures, a dark back and a lit edge trim. */
-  function panelSheet(S, contour, { depth = 0.1, material = m.panel } = {}) {
+  // ---------------------------------------------------------------- what stands on a surface
+  /**
+   * A live display with `size` [w, h] of glass at x, y. `page` and the rest as in glass-screens.mjs;
+   * `bezel` margins default to a slim frame in the deck's bezel colour.
+   */
+  const display = (S, name, x, y, size, page, { bezel, z = -0.0045, ...rest } = {}) =>
+    glassScreen(S.g, n(name), {
+      at: [x, y, z],
+      size,
+      page,
+      style: style.displays,
+      ...rest,
+      bezel: { colour: style.bezel ?? '#24292c', width: 0.0095, ...bezel },
+    });
+  /** A control display unit: keypad and its live screen. */
+  const cdu = (S, name, x, y, lines, { z = -0.001, ...rest } = {}) =>
+    avionicsUnit(S.g, n(name), 'cdu', {
+      at: [x, y, z],
+      style: style.displays,
+      colour: style.cdu ?? '#2b3034',
+      keyColour: style.cduKeys ?? '#535a5f',
+      lines,
+      ...rest,
+    });
+  /** A switch panel (control-plates.mjs) of `items` in the deck's plate colour. */
+  const plate = (S, name, x, y, w, h, items, { z = 0, ...rest } = {}) =>
+    controlPlate(S.g, n(name), {
+      at: [x, y, z],
+      size: [w, h],
+      colour: style.plate ?? style.panel,
+      edge: style.plateEdge ?? '#1f2427',
+      ink: style.lettering ?? '#e9ebe4',
+      items,
+      lit: (geometry, colour, at) => S.d.add(geometry, m[colour], at),
+      ...rest,
+    });
+
+  // ---------------------------------------------------------------- panel faces
+  /** The panel's face with its edges returned forward by `depth`. */
+  function panelSheet(S, outline, { depth = 0.05, material = m.panel } = {}) {
     sheet(
       S.d,
-      contour.map(([x, y]) => [x, y, 0]),
+      outline.map(([x, y]) => [x, y, 0]),
       material,
       [0, 0, -1],
-      S.holes,
     );
-    sheet(
-      S.d,
-      contour.map(([x, y]) => [x, y, depth]),
-      m.bezel,
-      [0, 0, 1],
-    );
-    const mx = contour.reduce((t, p) => t + p[0], 0) / contour.length,
-      my = contour.reduce((t, p) => t + p[1], 0) / contour.length;
-    for (let i = 0; i < contour.length; i++) {
-      const [ax, ay] = contour[i],
-        [bx, by] = contour[(i + 1) % contour.length];
+    const mx = outline.reduce((t, p) => t + p[0], 0) / outline.length,
+      my = outline.reduce((t, p) => t + p[1], 0) / outline.length;
+    for (let i = 0; i < outline.length; i++) {
+      const [ax, ay] = outline[i],
+        [bx, by] = outline[(i + 1) % outline.length];
       let nx = by - ay,
         ny = -(bx - ax);
       if (nx * ((ax + bx) / 2 - mx) + ny * ((ay + by) / 2 - my) < 0) [nx, ny] = [-nx, -ny];
@@ -366,634 +299,29 @@ export function flightDeck(ctx, style) {
       );
     }
   }
-  /** Bezel, aperture and backing. b: [left, right, top, bottom] margins as the crew sees them. */
-  function screen(S, name, x, y, w, h, { b = [0.018, 0.018, 0.018, 0.03], keys = 0 } = {}) {
-    const { d } = S,
-      L = x + w / 2 + b[0],
-      R = x - w / 2 - b[1],
-      U = y + h / 2 + b[2],
-      D = y - h / 2 - b[3];
-    S.holes.push(rect(x, y, w, h, 0));
-    sheet(
-      d,
-      [
-        [L, D, -0.006],
-        [R, D, -0.006],
-        [R, U, -0.006],
-        [L, U, -0.006],
-      ],
-      m.bezel,
-      [0, 0, -1],
-      [rect(x, y, w, h, -0.006)],
-    );
-    for (const [cx, cy, sw, sh] of [
-      [(L + R) / 2, U - 0.002, L - R, 0.004],
-      [(L + R) / 2, D + 0.002, L - R, 0.004],
-      [L - 0.002, (U + D) / 2, 0.004, U - D],
-      [R + 0.002, (U + D) / 2, 0.004, U - D],
-    ])
-      d.box([sw, sh, 0.006], [cx, cy, -0.003], m.bezel);
-    // Return all four edges to the glass. At oblique angles the bezel used to
-    // have an open gap through which the space behind the panel was visible.
-    for (const sign of [-1, 1]) {
-      d.box([w, 0.004, 0.02], [x, y + sign * (h / 2 + 0.002), 0.004], m.black);
-      d.box([0.004, h + 0.008, 0.02], [x + sign * (w / 2 + 0.002), y, 0.004], m.black);
-    }
-    d.box([w + 0.012, h + 0.012, 0.002], [x, y, 0.015], m.black);
-    for (let i = 0; i < keys; i++) {
-      const kx = x + w * 0.42 - (i * w * 0.84) / Math.max(1, keys - 1);
-      d.box(
-        [Math.min(0.022, (w * 0.7) / keys), 0.009, 0.006],
-        [kx, D + b[3] * 0.45, -0.009],
-        m.key,
-      );
-    }
-    const G = group(S.g, n(name), [x, y, 0]),
-      dd = detailKit(G, n(`${name}-fixed`));
-    kits.push(dd);
-    let ins;
-    return {
-      G,
-      dd,
-      w,
-      h,
-      get ins() {
-        ins ??= register(instrumentGeometry(G, n(name)));
-        return ins;
-      },
-    };
-  }
-  /** Mask in front of moving symbology: the screen in black, with windows. */
-  const mask = (s, windows) =>
-    sheet(s.dd, rect(0, 0, s.w + 0.006, s.h + 0.006, 0.0045), m.black, [0, 0, -1], windows);
-  const lines = (d, points, r, material, z) => {
-    for (let i = 0; i < points.length - 1; i++)
-      d.rod([...points[i], z], [...points[i + 1], z], r, material);
-  };
-  const tri = (d, a, b, c, material) => sheet(d, [a, b, c], material, [0, 0, -1]);
-  const frameBox = (d, cx, cy, w, h, r, material, z = 0.003) =>
-    lines(
-      d,
-      [
-        [cx + w / 2, cy - h / 2],
-        [cx - w / 2, cy - h / 2],
-        [cx - w / 2, cy + h / 2],
-        [cx + w / 2, cy + h / 2],
-        [cx + w / 2, cy - h / 2],
-      ],
-      r,
-      material,
-      z,
-    );
-
-  /** Vertical tape whose ticks scroll with the reading; the readout box carries the digits.
-   * Position channels cannot wrap, so the ladder follows the reading modulo one tick cycle and
-   * jumps back by exactly one cycle, which the repeating ticks hide. */
-  function tape(s, name, win, source, span, tick, every, { side = 1, ground = true } = {}) {
-    // side 1: ticks on the tape's edge toward the screen's right; -1 toward its left.
-    const k = win.h / span,
-      cycle = tick * every,
-      period = cycle * k,
-      signal = `${s.G.name}.${name}.cycle`;
-    derived[signal] = { op: 'modulo', args: [source, cycle] };
-    if (ground) s.dd.box([win.w, win.h, 0.0005], [win.cx, win.cy, 0.0075], m.tape);
-    const edge = win.cx - (side * win.w) / 2,
-      g = group(s.G, `${s.G.name}-${name}-tape`, [0, win.cy, 0.006]),
-      d = detailKit(g, g.name);
-    for (
-      let i = -Math.ceil((win.h / 2 + period) / (tick * k));
-      i * tick * k <= win.h / 2 + period;
-      i++
-    ) {
-      const major = ((i % every) + every) % every === 0,
-        len = win.w * (major ? 0.32 : 0.18);
-      d.box(
-        [len, Math.max(0.0007, win.h * 0.006), 0.0004],
-        [edge + (side * len) / 2, i * tick * k, 0],
-        m.ink,
-      );
-    }
-    d.finish();
-    bind({ node: g.name, source: signal, property: 'position', axis: 'y', scale: -k });
-    s.ins.available(`${name}-tape`, source, g.name);
-  }
-  /** Black box with a white outline and live digits, pointing at the tape's reading. */
-  function readoutBox(s, name, cx, cy, w, h, source, digits, { signed = false, color } = {}) {
-    s.dd.box([w, h, 0.0006], [cx, cy, 0.003], m.black);
-    frameBox(s.dd, cx, cy, w, h, Math.max(0.0005, h * 0.03), color ?? m.ink, 0.0028);
-    s.ins.readout(name, [cx, cy, 0.002], source, digits, h * 0.62, color ?? m.ink, signed, true);
-  }
-  /** Rotating compass card with numerals; rest shows north at the top index. */
-  function rose(s, cx, cy, r, { labels = true, step = 5 } = {}) {
-    const g = group(s.G, `${s.G.name}-rose`, [cx, cy, 0.006]),
-      d = detailKit(g, g.name);
-    for (let deg = 0; deg < 360; deg += step) {
-      const a = (deg * PI) / 180,
-        p = (q) => [-Math.sin(a) * q, Math.cos(a) * q, 0],
-        len = deg % 10 ? 0.06 : 0.11;
-      d.rod(p(r * (1 - len)), p(r), Math.max(0.0005, r * 0.008), m.ink);
-      if (labels && deg % 30 === 0)
-        d.add(
-          textGeometry(deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90], r * 0.1),
-          m.ink,
-          p(r * 0.78),
-        ).rotation.z = a;
-    }
-    d.finish();
-    bind({
-      node: g.name,
-      source: 'trueHeading',
-      property: 'rotation',
-      axis: 'z',
-      scale: -1,
-      period: 2 * PI,
-      responseSeconds: 0.15,
-    });
-    s.ins.available('rose', 'trueHeading', g.name);
-    // Lubber mark at the top index.
-    tri(
-      s.dd,
-      [cx + r * 0.05, cy + r * 1.08, 0.003],
-      [cx - r * 0.05, cy + r * 1.08, 0.003],
-      [cx, cy + r * 0.99, 0.003],
-      m.ink,
-    );
-    return g;
-  }
-  /** Horizontal heading scale on a drum about the screen's vertical: its front scrolls sideways
-   * through the window and wraps through north. r: drum radius, about 1.15 window widths. */
-  function headingDrum(s, win, r) {
-    const g = group(s.G, `${s.G.name}-heading-drum`, [win.cx, win.cy, 0.006 + r]),
-      d = detailKit(g, g.name);
-    s.dd.box([win.w, win.h, 0.0005], [win.cx, win.cy, 0.0075], m.tape);
-    for (let deg = 0; deg < 360; deg += 5) {
-      const a = (deg * PI) / 180,
-        // North faces the crew at rest; headings increase toward the screen's right.
-        p = (q, y) => [-Math.sin(a) * q, y, -Math.cos(a) * q],
-        major = deg % 10 === 0;
-      d.box(
-        [Math.max(0.0007, win.h * 0.04), win.h * (major ? 0.32 : 0.18), 0.0004],
-        p(r, win.h * (major ? 0.32 : 0.41)),
-        m.ink,
-      ).rotation.y = a;
-      if (major)
-        d.add(textGeometry(String(deg / 10), win.h * 0.28), m.ink, p(r, -win.h * 0.12)).rotation.y =
-          a;
-    }
-    d.finish();
-    bind({
-      node: g.name,
-      source: 'trueHeading',
-      property: 'rotation',
-      axis: 'y',
-      scale: -1,
-      period: 2 * PI,
-      responseSeconds: 0.15,
-    });
-    s.ins.available('heading-drum', 'trueHeading', g.name);
-    s.dd.box([0.0012, win.h * 1.1, 0.0005], [win.cx, win.cy, 0.003], m.amber);
-  }
-
-  // ---------------------------------------------------------------- displays
   /**
-   * Primary flight display. f: element boxes as fractions of the screen, [cx, cy, w, h], +x toward
-   * the screen's left as the crew sees it. heading: { kind: 'arc' | 'tape' | 'rose', ... }.
+   * Three gear lights, live: green with the gear down and locked, amber under way. `at` lists
+   * their places on the surface, `shape` draws one (a lens by default).
    */
-  function pfd(S, name, x, y, w, h, f, opt = {}) {
-    const s = screen(S, name, x, y, w, h, opt.screen),
-      box = ([cx, cy, bw, bh]) => ({ cx: cx * w, cy: cy * h, w: bw * w, h: bh * h }),
-      A = box(f.attitude),
-      windows = [rounded(A.cx, A.cy, A.w, A.h, Math.min(A.w, A.h) * (f.corner ?? 0.12), 0.0045)];
-    s.ins.horizon('attitude', [A.cx, A.cy, 0.011], A.w * 1.02, A.h * 1.02, { blankBackdrop: true });
-    // Bank scale above the sphere.
-    for (const deg of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) {
-      const a = (deg * PI) / 180,
-        r = A.h * 0.5,
-        p = (q) => [A.cx - Math.sin(a) * q, A.cy + Math.cos(a) * q, 0.003];
-      s.dd.rod(p(r * 0.9), p(r * (deg % 30 ? 0.95 : 1.0)), A.h * 0.005, m.ink);
+  function gearLights(S, name, at, { w = 0.02, h = 0.011, z = -0.0062 } = {}) {
+    for (const [tag, source, colour, dz] of [
+      ['', 'gearDown', 'green', 0],
+      ['-transit', 'gearMoving', 'amber', 0.0004],
+    ]) {
+      const g = group(S.g, n(`${name}${tag}`), [0, 0, z + dz]),
+        d = detailKit(g, g.name);
+      for (const [x, y] of at) d.add(new T.PlaneGeometry(w, h).rotateY(PI), m[colour], [x, y, 0]);
+      d.finish();
+      bind({ node: g.name, source, property: 'visible', scale: 1, missing: 'hide' });
     }
-    const V = box(f.speed),
-      H = box(f.altitude);
-    windows.push(rect(V.cx, V.cy, V.w, V.h, 0.0045), rect(H.cx, H.cy, H.w, H.h, 0.0045));
-    tape(s, 'speed', V, 'knots', f.speedSpan ?? 80, 10, 2, { side: 1 });
-    tape(s, 'altitude', H, 'feet', f.altitudeSpan ?? 800, 100, 5, { side: -1 });
-    readoutBox(s, 'speed', V.cx, V.cy, V.w * 0.86, V.h * 0.12, 'knots', 3);
-    readoutBox(s, 'altitude', H.cx, H.cy, H.w * 1.05, H.h * 0.11, 'feet', 5, { signed: true });
-    label(s.dd, 'TAS', [V.cx, V.cy - V.h / 2 - h * 0.035, 0.003], h * 0.025, m.cyan);
-    label(s.dd, 'GEO FT', [H.cx, H.cy - H.h / 2 - h * 0.035, 0.003], h * 0.025, m.cyan);
-    if (f.vsi) {
-      const Q = box(f.vsi);
-      windows.push(rect(Q.cx, Q.cy, Q.w, Q.h, 0.0045));
-      s.dd.box([Q.w, Q.h, 0.0005], [Q.cx, Q.cy, 0.0075], m.tape);
-      for (const v of [-6, -2, -1, 0, 1, 2, 6]) {
-        const yy = Q.cy + Math.sign(v) * Math.sqrt(Math.abs(v) / 6) * Q.h * 0.45;
-        s.dd.box(
-          [Q.w * (v ? 0.25 : 0.4), Math.max(0.0007, h * 0.004), 0.0004],
-          [Q.cx + Q.w * 0.2, yy, 0.006],
-          m.ink,
-        );
-      }
-      // Needle pivoted beyond the screen's edge, as on the real displays.
-      const pivot = [Q.cx - Q.w * 1.1, Q.cy, 0.0035],
-        reach = Q.w * 1.45,
-        angle = (v) =>
-          -PI / 2 + Math.sign(v) * Math.atan((Math.sqrt(Math.abs(v) / 6000) * Q.h * 0.45) / reach);
-      s.ins.pointer(
-        'vsi',
-        pivot,
-        reach,
-        'verticalFpm',
-        [
-          [-6000, angle(-6000)],
-          [-1000, angle(-1000)],
-          [0, 0 - PI / 2],
-          [1000, angle(1000)],
-          [6000, angle(6000)],
-        ],
-        { responseSeconds: 0.2 },
-      );
-    }
-    const hd = f.heading;
-    if (hd.kind === 'tape') {
-      const W = box(hd.box);
-      windows.push(rect(W.cx, W.cy, W.w, W.h, 0.0045));
-      headingDrum(s, W, W.w * 1.15);
-    } else {
-      const c = box([hd.center[0], hd.center[1], 0, 0]),
-        r = hd.radius * h;
-      if (hd.kind === 'arc') {
-        const W = box(hd.window);
-        windows.push(rect(W.cx, W.cy, W.w, W.h, 0.0045));
-      } else windows.push(circle(c.cx, c.cy, r * 1.12, 0.0045, 36));
-      rose(s, c.cx, c.cy, r);
-      tri(
-        s.dd,
-        [c.cx, c.cy + r * 0.35, 0.003],
-        [c.cx + r * 0.12, c.cy - r * 0.15, 0.003],
-        [c.cx - r * 0.12, c.cy - r * 0.15, 0.003],
-        m.ink,
-      );
-      label(s.dd, 'TRU', [c.cx + r * 0.55, c.cy + r * 1.05, 0.003], h * 0.025, m.green);
-    }
-    mask(s, windows);
-    // Flight mode annunciator columns: outlined and empty, since no mode is simulated.
-    if (f.fma) {
-      const [cy, fw, fh, cols] = f.fma;
-      for (let i = 0; i < cols; i++) {
-        const cx = (fw * w) / 2 - ((i + 0.5) * fw * w) / cols;
-        if (i)
-          s.dd.box(
-            [0.0008, fh * h, 0.0004],
-            [(fw * w) / 2 - (i * fw * w) / cols, cy * h, 0.003],
-            m.ink,
-          );
-        s.dd.box([(fw * w * 0.12) / cols, 0.0012, 0.0004], [cx, cy * h, 0.003], m.green);
-      }
-    }
-    return s;
   }
-  /** Navigation display: an expanded arc or a full rose, range rings, own-ship symbol. */
-  function nd(S, name, x, y, w, h, opt = {}) {
-    const s = screen(S, name, x, y, w, h, opt.screen),
-      arc = opt.kind !== 'rose',
-      cy = arc ? h * (opt.center ?? -0.32) : 0,
-      r = arc ? h * (opt.radius ?? 0.68) : Math.min(w, h) * 0.4;
-    rose(s, 0, cy, r, { step: 5 });
-    // The rose is wider than the screen in arc mode: the panel face hides the rest.
-    for (const q of [0.5, 0.75]) {
-      for (let a = -60; a <= 60; a += 6) {
-        const t = (a * PI) / 180,
-          p = [-Math.sin(t) * r * q, cy + Math.cos(t) * r * q, 0.003];
-        if (!arc || Math.abs(t) < 0.9) s.dd.box([r * 0.012, r * 0.012, 0.0004], p, m.ink);
-      }
-    }
-    tri(
-      s.dd,
-      [0, cy + r * 0.07, 0.003],
-      [r * 0.04, cy - r * 0.05, 0.003],
-      [-r * 0.04, cy - r * 0.05, 0.003],
-      m.ink,
-    );
-    readoutBox(s, 'track', 0, h * 0.44, w * 0.13, h * 0.06, 'degreesTrue', 3);
-    label(s.dd, 'TRU', [-w * 0.12, h * 0.44, 0.003], h * 0.028, m.green);
-    label(s.dd, 'GS --', [w * 0.38, h * 0.44, 0.003], h * 0.028, m.ink);
-    label(s.dd, 'NO ROUTE', [-w * 0.3, -h * 0.44, 0.003], h * 0.026, m.ink);
-    mask(s, [rect(0, 0, w, h, 0.0045)]);
-    return s;
-  }
-  /** Engine speed on an arc gauge, live, with its digits; EGT and the rest dashed. */
-  function arcGauge(s, name, cx, cy, r, source, full = 110) {
-    // Zero near nine o'clock, increasing clockwise as the crew sees it.
-    const a0 = -PI / 2 - 0.15,
-      a1 = a0 + 3.75,
-      angle = (v) => a0 + ((a1 - a0) * v) / full;
-    for (let i = 0; i <= 22; i++) {
-      const a = a0 + ((a1 - a0) * i) / 22,
-        b = a0 + ((a1 - a0) * (i + 1)) / 22,
-        p = (t, q) => [cx - Math.sin(t) * q, cy + Math.cos(t) * q, 0.003];
-      if (i < 22) s.dd.rod(p(a, r), p(b, r), r * 0.025, m.ink);
-      if (i % 2 === 0) s.dd.rod(p(a, r * 0.86), p(a, r), r * 0.02, m.ink);
-    }
-    s.dd.rod(
-      [cx - Math.sin(angle(100)) * r * 0.8, cy + Math.cos(angle(100)) * r * 0.8, 0.003],
-      [cx - Math.sin(angle(100)) * r * 1.12, cy + Math.cos(angle(100)) * r * 1.12, 0.003],
-      r * 0.04,
-      m.red,
-    );
-    s.ins.pointer(
-      name,
-      [cx, cy, 0.0025],
-      r * 0.95,
-      source,
-      [
-        [0, a0],
-        [full, a1],
-      ],
-      { responseSeconds: 0.25 },
-    );
-    readoutBox(s, `${name}-digits`, cx - r * 0.75, cy + r * 0.45, r * 0.9, r * 0.38, source, 3);
-  }
-  const blankGauge = (s, cx, cy, r, text) => {
-    for (let i = 0; i < 16; i++) {
-      const a = -PI / 2 - 0.15 + (3.75 * i) / 16,
-        b = -PI / 2 - 0.15 + (3.75 * (i + 1)) / 16;
-      s.dd.rod(
-        [cx - Math.sin(a) * r, cy + Math.cos(a) * r, 0.003],
-        [cx - Math.sin(b) * r, cy + Math.cos(b) * r, 0.003],
-        r * 0.025,
-        m.ink,
-      );
-    }
-    label(s.dd, '--', [cx, cy, 0.003], r * 0.3, m.ink);
-    label(s.dd, text, [cx, cy - r * 0.55, 0.003], r * 0.22, m.cyan);
-  };
-  /** Engine display: live engine speed dials, blank EGT, flap and gear where simulated. */
-  function engines(S, name, x, y, w, h, opt = {}) {
-    const s = screen(S, name, x, y, w, h, opt.screen),
-      count = ctx.engines ?? 2,
-      r = Math.min(w / (count * 2.6), h * 0.16),
-      rowY = opt.row ?? h * 0.27;
-    for (let i = 0; i < count; i++) {
-      const cx = ((count - 1) / 2 - i) * w * (count > 2 ? 0.24 : 0.36);
-      arcGauge(s, `rpm-${i + 1}`, cx, rowY, r, `rpm${i + 1}`);
-      if (opt.egt !== false) blankGauge(s, cx, rowY - r * 2.5, r * 0.8, 'EGT');
-    }
-    label(s.dd, opt.caption ?? 'RPM', [0, rowY + r * 0.2, 0.003], h * 0.03, m.cyan);
-    if (opt.flaps) flapScale(s, -w * 0.33, -h * 0.3, h * 0.2);
-    label(s.dd, 'FUEL --', [w * 0.25, -h * 0.4, 0.003], h * 0.028, m.ink);
-    mask(s, []);
-    return s;
-  }
-  /** Flap position slider on a screen. */
-  function flapScale(s, cx, cy, len) {
-    s.dd.rod([cx, cy + len / 2, 0.003], [cx, cy - len / 2, 0.003], len * 0.012, m.ink);
-    const g = group(s.G, `${s.G.name}-flap`, [cx, cy + len / 2, 0.0025]),
-      d = detailKit(g, g.name);
-    d.box([len * 0.16, len * 0.035, 0.0005], [len * 0.06, 0, 0], m.green);
-    d.finish();
-    bind({
-      node: g.name,
-      source: 'flapPosition',
-      property: 'position',
-      axis: 'y',
-      scale: -len,
-      min: -len,
-      max: 0,
-      responseSeconds: 0.3,
-    });
-    s.ins.available('flap', 'flapPosition', g.name);
-    label(s.dd, 'FLAP', [cx, cy + len / 2 + len * 0.12, 0.003], len * 0.08, m.cyan);
-  }
-  /** Systems or secondary page: static diagram, dashed values; nothing invented. */
-  function systems(S, name, x, y, w, h, opt = {}) {
-    const s = screen(S, name, x, y, w, h, opt.screen),
-      title = opt.title ?? 'STATUS';
-    label(s.dd, title, [0, h * 0.42, 0.003], h * 0.035, m.ink);
-    s.dd.box([w * 0.3, 0.0008, 0.0004], [0, h * 0.39, 0.003], m.ink);
-    const rows = opt.rows ?? ['N2 --', 'FF --', 'OIL P --', 'OIL T --', 'VIB --'];
-    rows.forEach((text, i) => {
-      for (const side of [-1, 1])
-        label(s.dd, text, [side * w * 0.24, h * (0.25 - i * 0.12), 0.003], h * 0.03, m.ink);
-    });
-    if (opt.gear) gearLamps(s.dd, s.G, `${s.G.name}-gear`, 0, -h * 0.36, h * 0.045, 0.003, true);
-    mask(s, []);
-    return s;
-  }
-  /** Three gear-down marks, live. */
-  function gearLamps(d, parentGroup, name, cx, cy, size, z, caption) {
-    [
-      [0, size * 1.3],
-      [size * 1.6, -size * 0.2],
-      [-size * 1.6, -size * 0.2],
-    ].forEach(([dx, dy], i) => {
-      const g = group(parentGroup, `${name}-${i}`, [cx + dx, cy + dy, z]),
-        k = detailKit(g, g.name);
-      k.box([size, size * 0.7, 0.002], [0, 0, 0], m.green);
-      k.finish();
-      bind({ node: g.name, source: 'gearDown', property: 'visible', scale: 1, missing: 'hide' });
-      const t = group(parentGroup, `${name}-transit-${i}`, [cx + dx, cy + dy, z]),
-        kt = detailKit(t, t.name);
-      kt.box([size, size * 0.7, 0.002], [0, 0, 0.0004], m.amber);
-      kt.finish();
-      bind({ node: t.name, source: 'gearMoving', property: 'visible', scale: 1, missing: 'hide' });
-    });
-    if (caption) label(d, 'GEAR', [cx, cy - size * 1.4, z], size * 0.55, m.cyan);
-  }
-  /** Multifunction display: navigation above, systems below, as on landscape suites. */
-  function mfd(S, name, x, y, w, h, opt = {}) {
-    const s = screen(S, name, x, y, w, h, opt.screen),
-      split = opt.split ?? 0.62,
-      top = h * (0.5 - split),
-      r = Math.min(w * 0.45, h * split * 0.95);
-    const ry = top - h * split * 0.35;
-    rose(s, 0, ry, r, { step: 5 });
-    tri(
-      s.dd,
-      [0, ry + r * 0.07, 0.003],
-      [r * 0.04, ry - r * 0.05, 0.003],
-      [-r * 0.04, ry - r * 0.05, 0.003],
-      m.ink,
-    );
-    readoutBox(s, 'track', 0, h * 0.45, w * 0.12, h * 0.05, 'degreesTrue', 3);
-    s.dd.box([w * 0.96, 0.001, 0.0004], [0, top, 0.003], m.ink);
-    const rows = opt.rows ?? ['FUEL --', 'HYD --', 'ELEC --'];
-    for (const [i, text] of rows.entries())
-      label(
-        s.dd,
-        text,
-        [w * 0.3 - i * w * 0.3, top - h * (1 - split) * 0.5 + h * 0.02, 0.003],
-        h * 0.028,
-        m.ink,
-      );
-    // The rose runs off the top half: the mask keeps it there.
-    mask(s, [rect(0, top + (h * split) / 2 - 0.001, w, h * split, 0.0045)]);
-    return s;
-  }
-  /** Integrated standby: small attitude window over speed and altitude digits. */
-  function standby(S, name, x, y, size) {
-    const s = screen(S, name, x, y, size, size, { b: [0.012, 0.012, 0.012, 0.016], keys: 3 });
-    s.ins.horizon('attitude', [0, size * 0.04, 0.011], size * 0.56, size * 0.56, {
-      blankBackdrop: true,
-    });
-    readoutBox(s, 'speed', size * 0.36, size * 0.04, size * 0.24, size * 0.1, 'knots', 3);
-    readoutBox(s, 'altitude', -size * 0.37, size * 0.04, size * 0.24, size * 0.1, 'feet', 5, {
-      signed: true,
-    });
-    mask(s, [rounded(0, size * 0.04, size * 0.5, size * 0.5, size * 0.06, 0.0045)]);
-    return s;
-  }
-  /** Round electromechanical dial on a surface, live. */
-  function dial(S, name, x, y, r, source, calibration, ticks, caption, options) {
-    S.ins.dial(name, [x, y, -0.008], r, source, calibration, ticks, caption, options);
-  }
-
-  // ---------------------------------------------------------------- controllers and keypads
-  /**
-   * Glareshield controller housing on a surface. spec: { x, y, w, h, depth, windows: [[cx, w, label]],
-   * knobs: [[cx, cy, r]], buttons: [[cx, cy, w, h]], lamps: [[cx, cy, w, h, colour]] } in housing
-   * coordinates, +x to the crew's left.
-   */
-  function controller(S, spec) {
-    const { d } = S,
-      { x, y, w, h, depth = 0.05 } = spec,
-      z = -depth / 2;
-    beveledBox(d, [w, h, depth], [x, y, z + 0.005], m.face, 0.006);
-    const front = -depth + 0.004;
-    for (const [cx, cw, text, cy = 0.012] of spec.windows ?? []) {
-      d.box([cw, h * 0.2, 0.002], [x + cx, y + cy, front], m.black);
-      label(d, '---', [x + cx, y + cy, front - 0.0015], h * 0.12, m.amber);
-      if (text) label(d, text, [x + cx, y + cy + h * 0.2, front], h * 0.075);
-    }
-    for (const [cx, cy, r] of spec.knobs ?? []) {
-      d.add(new T.CylinderGeometry(r, r * 1.05, 0.018, 14).rotateX(PI / 2), m.knob, [
-        x + cx,
-        y + cy,
-        front - 0.008,
-      ]);
-      d.add(new T.CylinderGeometry(r * 0.62, r * 0.62, 0.008, 12).rotateX(PI / 2), m.knob, [
-        x + cx,
-        y + cy,
-        front - 0.02,
-      ]);
-      d.box([0.002, r * 0.5, 0.002], [x + cx, y + cy + r * 0.45, front - 0.0245], m.paint);
-    }
-    for (const [cx, cy, bw, bh, color] of spec.buttons ?? []) {
-      d.box([bw, bh, 0.008], [x + cx, y + cy, front - 0.003], m.key);
-      d.box(
-        [bw * 0.6, bh * 0.18, 0.001],
-        [x + cx, y + cy + bh * 0.2, front - 0.0075],
-        color ? m[color] : m.green,
-      );
-    }
-    for (const [cx, cy, text, size = h * 0.07] of spec.labels ?? [])
-      label(d, text, [x + cx, y + cy, front], size);
-  }
-  /**
-   * Annunciator lens: a warning or caution push-light. The legend stays inside the lens: a long
-   * one breaks into two lines (MASTER over WARN) before it shrinks (`fitLegend`).
-   */
-  function lamp(S, x, y, w, h, color, text) {
-    const lens =
-      { red: m.lensRed, amber: m.lensAmber, green: m.lensGreen, white: m.lensWhite }[color] ??
-      m[color];
-    S.d.box([w + 0.008, h + 0.008, 0.016], [x, y, -0.006], m.bezel);
-    S.d.box([w, h, 0.004], [x, y, -0.015], lens);
-    if (!text) return;
-    const fit = fitLegend(text, w * 0.84, h * 0.8, h * 0.3),
-      step = fit.height * 1.4;
-    for (const [i, line] of fit.lines.entries())
-      label(
-        S.d,
-        line,
-        [x, y + ((fit.lines.length - 1) / 2 - i) * step, -0.0175],
-        fit.height,
-        m.ink,
-      );
-  }
-  /** Flight management keypad: screen, line keys each side, alpha and numeric keys. */
-  function cdu(S, name, x, y, w, h, { screenColor = 'green' } = {}) {
-    const { d } = S,
-      sw = w * 0.62,
-      sh = h * 0.36,
-      sy = y + h * 0.24;
-    beveledBox(d, [w, h, 0.03], [x, y, -0.012], m.face, 0.006);
-    d.box([sw, sh, 0.002], [x, sy, -0.028], m.black);
-    for (let i = 0; i < 6; i++) {
-      const ly = sy + sh * 0.4 - (i * sh * 0.8) / 5;
-      label(d, i % 2 ? '----' : '--', [x + sw * 0.25, ly, -0.0295], sh * 0.06, m[screenColor]);
-      for (const side of [-1, 1])
-        d.box([w * 0.07, sh * 0.07, 0.008], [x + side * (sw / 2 + w * 0.08), ly, -0.03], m.key);
-    }
-    label(d, name, [x, sy + sh * 0.43, -0.0295], sh * 0.07, m.ink);
-    const ky = y - h * 0.05;
-    for (let r = 0; r < 6; r++)
-      for (let c = 0; c < 5; c++)
-        d.box(
-          [w * 0.1, h * 0.045, 0.008],
-          [x - w * 0.06 - c * w * 0.11, ky - r * h * 0.065, -0.03],
-          m.key,
-        );
-    for (let r = 0; r < 4; r++)
-      for (let c = 0; c < 3; c++)
-        d.box(
-          [w * 0.085, h * 0.045, 0.008],
-          [x + w * 0.38 - c * w * 0.1, ky - r * h * 0.065 - h * 0.06, -0.03],
-          m.key,
-        );
-    for (let c = 0; c < 6; c++)
-      d.box([w * 0.12, h * 0.04, 0.008], [x + w * 0.37 - c * w * 0.148, y - h * 0.0, -0.03], m.key);
-  }
-  /** A field of guarded toggles, rotary selectors and annunciators for overhead and side panels. */
-  function switchField(S, x, y, w, h, { rows = 4, cols = 6, seed = 1, title } = {}) {
-    const { d } = S;
-    d.box([w, h, 0.006], [x, y, -0.003], m.face);
-    // Etched sub-panel outline.
-    frameBox(d, x, y, w * 0.97, h * 0.95, 0.0011, m.paint, -0.0065);
-    if (title) label(d, title, [x, y + h * 0.42, -0.0065], Math.min(0.012, h * 0.08));
-    for (let r = 0; r < rows; r++)
-      for (let c = 0; c < cols; c++) {
-        const cx = x + w * 0.4 - (c * w * 0.8) / Math.max(1, cols - 1),
-          cy = y + h * 0.28 - (r * h * 0.62) / Math.max(1, rows - 1),
-          kind = (r * 7 + c * 3 + seed) % 5;
-        if (kind === 0) {
-          d.add(new T.CylinderGeometry(0.009, 0.01, 0.012, 10).rotateX(PI / 2), m.knob, [
-            cx,
-            cy,
-            -0.012,
-          ]);
-          d.box([0.002, 0.007, 0.002], [cx, cy + 0.004, -0.019], m.paint);
-        } else if (kind === 1 || kind === 4) {
-          d.box([0.014, 0.012, 0.004], [cx, cy, -0.008], m.knob);
-          d.rod([cx, cy, -0.01], [cx, cy + 0.006, -0.026], 0.0025, m.toggle);
-        } else if (kind === 2) {
-          d.box([0.02, 0.016, 0.008], [cx, cy, -0.009], m.key);
-          d.box(
-            [0.016, 0.004, 0.001],
-            [cx, cy + 0.003, -0.0135],
-            (r + c + seed) % 3 ? m.cyan : m.amber,
-          );
-        } else {
-          d.box([0.02, 0.016, 0.008], [cx, cy, -0.009], m.key);
-          d.box([0.016, 0.004, 0.001], [cx, cy - 0.003, -0.0135], m.ink);
-        }
-        if ((r + c) % 2 === 0) d.box([0.016, 0.0018, 0.0005], [cx, cy - 0.013, -0.0065], m.paint);
-      }
-  }
-
   /**
    * Landing gear lever, live: a lever with a wheel-shaped knob standing out of the panel in a
    * slotted escutcheon, knob up with the gear up and down with it down. `marks` are the legends at
    * the slot's ends (and middle, for the 737's OFF).
    */
   function gearLever(S, x, y, { marks = ['UP', 'DN'], lamp = false, scale = 0.78, knob } = {}) {
-    gate(S.d, x, y, { w: 0.07, h: 0.13, marks: marks.length });
-    for (const [i, text] of marks.entries())
-      label(
-        S.d,
-        text,
-        [x - 0.024, y + 0.045 - (i * 0.09) / Math.max(1, marks.length - 1), -0.0068],
-        0.008,
-      );
+    gate(S, 'gear-gate', x, y, { w: 0.062, h: 0.13, marks });
     // Rest-relative: the lever points at the crew at rest; up for gear up, down for gear down. The
     // old lever turned 0.8 pi with the gear and put its knob through the panel when down.
     return live(S.g, 'gear-lever', [x, y, -0.006], {
@@ -1017,16 +345,38 @@ export function flightDeck(ctx, style) {
       },
     });
   }
-  /** A lever's escutcheon on a surface: a plate, its slot and `marks` detent lines beside it. */
-  function gate(d, x, y, { w, h, marks = 3, z = 0 }) {
-    d.box([w, h, 0.004], [x, y, z - 0.002], m.face);
-    d.box([0.009, h * 0.82, 0.002], [x, y, z - 0.0045], m.black);
-    for (let i = 0; i < marks; i++)
-      d.box(
-        [w * 0.22, 0.0018, 0.001],
-        [x + w * 0.3, y - h * 0.36 + (i * h * 0.72) / Math.max(1, marks - 1), z - 0.0045],
-        m.paint,
-      );
+  /** A lever's escutcheon: a plate with its slot and the detents' `marks` lettered beside it, top
+   * to bottom ('' for a bare line). `title` heads it, `side` 1 letters it on the crew's right. */
+  function gate(S, name, x, y, { w, h, marks = [], title, side = 1, slot = 0.82, size = 0.006 }) {
+    const top = title ? h * 0.42 - 0.011 : (h * slot) / 2,
+      foot = (-h * slot) / 2;
+    return plate(
+      S,
+      name,
+      x,
+      y,
+      w,
+      h,
+      [
+        (p) => {
+          p.rect(0, (top + foot) / 2, 0.009, top - foot, '#0e1011', { r: 0.003 });
+          for (const [i, text] of marks.entries()) {
+            const v = lerp(
+              top - 0.006,
+              foot + 0.006,
+              marks.length > 1 ? i / (marks.length - 1) : 0.5,
+            );
+            p.line([
+              [side * 0.007, v],
+              [side * w * 0.24, v],
+            ]);
+            if (text) p.text(text, side * w * 0.36, v, size, { max: w * 0.26 });
+          }
+          if (title) p.text(title, 0, h / 2 - 0.0075, size, { max: w * 0.92 });
+        },
+      ],
+      { screws: false },
+    );
   }
   /**
    * A live control: a pivot group named `name` under `parentGroup` at `at`, turned to `rest`, its
@@ -1056,39 +406,12 @@ export function flightDeck(ctx, style) {
       };
     return g;
   }
-  /** Digital clock or chronometer face. */
-  function clock(S, x, y, w = 0.06, h = 0.05) {
-    S.d.box([w, h, 0.012], [x, y, -0.006], m.bezel);
-    S.d.box([w * 0.8, h * 0.4, 0.002], [x, y + h * 0.08, -0.0125], m.black);
-    label(S.d, '--:--', [x, y + h * 0.08, -0.0138], h * 0.2, m.green);
-    for (const dx of [-1, 1])
-      S.d.box([0.008, 0.006, 0.004], [x + dx * w * 0.25, y - h * 0.3, -0.013], m.key);
-  }
-  /** Rotary selector with a pointer, on a surface. */
-  function knob(S, x, y, r = 0.012) {
-    S.d.add(new T.CylinderGeometry(r * 1.4, r * 1.4, 0.003, 14).rotateX(PI / 2), m.bezel, [
-      x,
-      y,
-      -0.002,
-    ]);
-    S.d.add(new T.CylinderGeometry(r, r * 1.05, 0.016, 12).rotateX(PI / 2), m.knob, [x, y, -0.01]);
-    S.d.box([0.002, r * 0.6, 0.002], [x, y + r * 0.45, -0.0185], m.paint);
-  }
-  /** Row of guarded switches: striped guards over toggles. */
-  function guarded(S, x, y, count, pitch = 0.03, colour = 'amber') {
-    for (let i = 0; i < count; i++) {
-      const cx = x + ((count - 1) / 2 - i) * pitch;
-      S.d.box([0.012, 0.012, 0.004], [cx, y, -0.004], m.knob);
-      S.d.rod([cx, y, -0.006], [cx, y + 0.005, -0.02], 0.0022, m.toggle);
-      S.d.box([0.02, 0.032, 0.003], [cx, y + 0.004, -0.024], m[colour]).rotation.x = -0.35;
-    }
-  }
   /** Cursor control device: palm rest with a trackpad. */
   function palmRest(S, x, y, w = 0.1, l = 0.15) {
-    beveledBox(S.d, [w, l, 0.04], [x, y, -0.02], m.face, 0.015);
-    S.d.box([w * 0.55, l * 0.3, 0.004], [x, y + l * 0.22, -0.041], m.black);
+    beveledBox(S.d, [w, l, 0.04], [x, y, -0.02], m.console, 0.015);
+    S.d.box([w * 0.55, l * 0.3, 0.004], [x, y + l * 0.22, -0.041], m.grip);
     for (const dx of [-1, 1])
-      S.d.box([w * 0.18, 0.012, 0.004], [x + dx * w * 0.22, y - l * 0.05, -0.041], m.key);
+      S.d.box([w * 0.18, 0.012, 0.004], [x + dx * w * 0.22, y - l * 0.05, -0.041], m.bezel);
   }
   /** Pull handle, e.g. the parking brake: a T or a striped grip on a short shaft. */
   function handle(S, x, y, { colour = 'red', width = 0.06 } = {}) {
@@ -1117,253 +440,280 @@ export function flightDeck(ctx, style) {
       0.005,
     );
   }
-  /** Stabilizer trim wheel standing in the pedestal's side: a black wheel with a rounded rim, a
-   * white stripe across its face that shows it turning, and a folding crank handle. */
-  function trimWheel(x, y, z, r = 0.11) {
-    const s = Math.sign(x),
-      g = group(cabin, n(`trim-wheel-${x > 0 ? 'L' : 'R'}`), [x, y, z]),
-      d = detailKit(g, g.name);
-    d.add(
+  /** Stabilizer trim wheel standing in the pedestal's side: a black wheel with a rounded rim,
+   * `marks` white blocks round it that show it turning, and a folding crank handle. */
+  function trimWheel(x, y, z, r = 0.11, { marks = 8, wide = 0.012, handle = true } = {}) {
+    const s = Math.sign(x);
+    cd.add(
       place(
         lathe(
           [
-            [0, -0.012],
-            [r * 0.9, -0.012],
-            [r, -0.006],
-            [r, 0.006],
-            [r * 0.9, 0.012],
-            [0, 0.012],
+            [r * 0.72, -wide * 0.8],
+            [r * 0.9, -wide],
+            [r, -wide * 0.5],
+            [r, wide * 0.5],
+            [r * 0.9, wide],
+            [r * 0.72, wide * 0.8],
           ],
           28,
           50,
         ),
-        [0, 0, 0],
+        [x, y, z],
         [0, 0, PI / 2],
       ),
       m.grip,
     );
-    d.box([0.002, 0.016, r * 1.9], [s * 0.0125, 0, 0], m.toggle).rotation.x = 0.4;
-    d.add(bar([s * 0.012, r * 0.68, 0], [s * 0.045, r * 0.68, 0], 0.006, 12), m.metal);
-    d.add(bar([s * 0.045, r * 0.68, 0], [s * 0.08, r * 0.68, 0], 0.011, 14), m.grip);
-    d.finish();
-  }
-  /** Head-up display: a combiner glass on arms hanging from the roof. at: [x, y, z] of its centre. */
-  function hud(at, { w = 0.17, h = 0.13, roof } = {}) {
-    const glass = mat(n('hud-combiner'), '#9fc7b3', {
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-      side: T.DoubleSide,
-      roughness: 0.1,
-    });
-    const [x, y, z] = at,
-      d = cd;
-    const pane = d.box([w, h, 0.004], [x, y, z], glass);
-    pane.rotation.x = 0.2;
-    const top = roof ?? y + 0.3;
-    for (const s of [-1, 1])
-      d.rod(
-        [x + s * w * 0.48, y + h * 0.45, z + 0.01],
-        [x + s * w * 0.3, top, z + 0.12],
-        0.008,
-        m.grip,
-      );
-    beveledBox(d, [w * 0.8, 0.07, 0.16], [x, top - 0.02, z + 0.14], m.panel, 0.02);
+    for (let i = 0; i < marks; i++) {
+      const a = ((i + 0.3) * 2 * PI) / marks;
+      cd.box(
+        [wide * 1.7, 0.004, (r * PI) / marks / 1.6],
+        [x, y + Math.cos(a) * r * 0.988, z + Math.sin(a) * r * 0.988],
+        parts.white,
+      ).rotation.x = a;
+    }
+    if (!handle) return;
+    cd.add(
+      bar([x + s * 0.012, y + r * 0.68, z], [x + s * 0.045, y + r * 0.68, z], 0.006, 10),
+      m.metal,
+    );
+    cd.add(
+      bar([x + s * 0.045, y + r * 0.68, z], [x + s * 0.08, y + r * 0.68, z], 0.011, 12),
+      m.grip,
+    );
   }
 
   // ---------------------------------------------------------------- structure
-  /** Where the windscreen glass begins, once the glareshield is built (see glareshield). */
-  let glassFrontZ;
   /** Body-frame half-breadth available at (z, y), less a margin. */
   const room = (z, y, margin = 0.03) => Math.max(0, ctx.skin(z, y) - margin);
+  /** Where the windows' upper edge meets the crown: the front of the headliner. */
+  const headZ = (() => {
+    let z = glassAft;
+    while (z < glassFront && ctx.crown(z) > ctx.top(z) + 0.004) z += 0.01;
+    return z;
+  })();
+  /** The glareshield once built: the side returns close against it. */
+  let shield;
   /**
-   * Glareshield: the aft face from the panel top up to topY at z = lipZ, a top that runs forward
-   * under the windscreen sill and is clipped to the skin, and the underside over the displays.
+   * Glareshield: a face `height` tall at z = lipZ under a rolled lip at topY, level over `flat`
+   * each side of the middle and falling from there to the window sills, as a real one is shaped to
+   * the view over it. Its top runs forward under the windscreen, meeting the skin all round.
+   * `endHeight` is the face's height where it meets the wall. Returns the face as a surface, its
+   * origin at the middle of the lower edge, `middle(x)`, the face's mid-height there, and
+   * `panelTop(x)`, the body height the main panel may reach under it.
    */
   function glareshield({
     lipZ,
     topY,
-    faceBottom,
+    height,
     panelTopZ,
     panelTopY,
-    halfWidth,
-    slope = 0.12,
-    step = 0.04,
-    glassFront,
+    panelHalf,
+    flat: level = 0.4,
+    slope = 0.5,
+    endHeight = 0.05,
+    step = 0.06,
   }) {
-    const d = cd,
-      zs = [];
+    const row = (z) => {
+        // Never below the foot of the windscreen, or a dark well opens in front of the glass.
+        const c = Math.max(topY - slope * (z - lipZ), ctx.sill(glassFront) - 0.02),
+          e = Math.min(c, ctx.sill(z) - 0.014),
+          w = room(z, e, 0.014),
+          from = Math.min(level / Math.max(w, 1e-3), 0.6);
+        return { z, w, y: (t) => lerp(c, e, ease(clamp01((Math.abs(t) - from) / (1 - from)))) };
+      },
+      columns = Array.from({ length: 25 }, (_, i) => i / 12 - 1),
+      lip = row(lipZ),
+      rows = [];
+    for (let z = lipZ; z < glassFront; z += step) rows.push(row(z));
+    rows.push(row(glassFront));
+    grid(
+      cd,
+      rows.filter((r) => r.w > 0.05).map((r) => columns.map((t) => [t * r.w, r.y(t), r.z])),
+      m.shield,
+      [0, 1, 0],
+    );
     // Close the nose across the front edge of the windscreen, from its sill to the crown: a ray
     // over the shield that misses the glass otherwise met the bare inside of the painted nose.
-    glassFrontZ = glassFront;
-    if (glassFront !== undefined) {
-      const y0 = ctx.sill(glassFront) - 0.015,
-        y1 = ctx.crown(glassFront) - 0.004,
-        // Up to where the skin still leaves room: a sliver at the crown stood above the faceted
-        // skin, which runs under the drawn crown at the nose.
-        edge = Array.from({ length: 21 }, (_, i) => {
-          const y = y0 + ((y1 - y0) * i) / 20;
-          return [room(glassFront, y, 0.012), y];
-        }).filter(([x]) => x > 0.06);
-      // Where the glass's foot crosses the nose top there is no band to close.
-      if (edge.length > 2)
-        sheet(
-          d,
-          [
-            ...edge.map(([x, y]) => [x, y, glassFront]),
-            ...edge.reverse().map(([x, y]) => [-x, y, glassFront]),
-          ],
-          m.shield,
-          [0, 0, -1],
-        );
-    }
-    for (let z = lipZ; z < lipZ + 1.4; z += step) zs.push(z);
-    const tops = zs
-      .map((z) => {
-        // Falls away forward; where the model's sill is lower than the shield, it shows behind the glass.
-        const y = topY - slope * (z - lipZ);
-        return [z, y, Math.min(halfWidth, room(z, y, 0.035))];
-      })
-      .filter(([, , w], i) => i === 0 || w > 0.05);
-    for (let i = 0; i < tops.length - 1; i++) {
-      const [z0, y0, w0] = tops[i],
-        [z1, y1, w1] = tops[i + 1];
+    const y0 = ctx.sill(glassFront) - 0.015,
+      y1 = ctx.crown(glassFront) - 0.004,
+      edge = Array.from({ length: 13 }, (_, i) => {
+        const y = lerp(y0, y1, i / 12);
+        return [room(glassFront, y, 0.012), y];
+      }).filter(([x]) => x > 0.06);
+    // Where the glass's foot crosses the nose top there is no band to close.
+    if (y1 > y0 && edge.length > 2)
       sheet(
-        d,
+        cd,
         [
-          [w0, y0, z0],
-          [-w0, y0, z0],
-          [-w1, y1, z1],
-          [w1, y1, z1],
+          ...edge.map(([x, y]) => [x, y, glassFront]),
+          ...edge.reverse().map(([x, y]) => [-x, y, glassFront]),
         ],
         m.shield,
-        [0, z1 - z0, y0 - y1],
+        [0, 0, -1],
       );
-    }
-    // Skirts from the shield's edges up to the windscreen sill, where the sill stands above the
-    // shield: between them the inside of the painted nose showed.
-    for (const s of [-1, 1])
-      for (let i = 0; i < tops.length - 1; i++) {
-        const edge = [tops[i], tops[i + 1]].map(([z, y, w]) => {
-          const up = Math.max(y, ctx.sill(z) - 0.012);
-          return [
-            [s * w, y, z],
-            [s * room(z, up, 0.012), up, z],
-          ];
-        });
-        // Only where the sill stands over the shield, and inside the skin at the sill.
-        if (
-          edge.some(([[x0, y0], [x1, y1]]) => y1 - y0 < 0.004 || Math.abs(x1) < Math.abs(x0) - 0.01)
-        )
-          continue;
-        sheet(d, [edge[0][0], edge[1][0], edge[1][1], edge[0][1]], m.shield, [-s, 0.5, 0]);
-      }
-    // Rolled leather lip.
-    d.rod(
-      [tops[0][2], topY - 0.008, lipZ - 0.004],
-      [-tops[0][2], topY - 0.008, lipZ - 0.004],
-      0.014,
+    // The padded lip, then the face under it and the shadowed underside back to the panel.
+    const end = (t) =>
+        ease(clamp01((Math.abs(t) - level / lip.w) / Math.max(1e-3, 1 - level / lip.w))),
+      foot = (t) => lip.y(t) - lerp(height, endHeight, end(t)),
+      S = surface('glareshield-face', [0, topY - height, lipZ], [0, 1, 0], true),
+      // The shield's top over the panel's upper edge: where it falls to the sills the panel's
+      // corners are cut down with it, or they stand out above it against the window.
+      over = row(panelTopZ),
+      panelTop = (x) => Math.min(panelTopY, over.y(x / over.w) - 0.02);
+    cd.add(
+      tube(
+        columns.map((t) => [t * lip.w, lip.y(t) - 0.009, lipZ - 0.002]),
+        0.015,
+        8,
+      ),
       m.shield,
     );
-    const S = surface('glareshield-face', [0, faceBottom, lipZ], [0, 1, 0]),
-      h = topY - faceBottom;
-    sheet(S.d, rect(0, h / 2, tops[0][2] * 2, h, 0), m.shield, [0, 0, -1]);
-    // Underside from the lip back to the panel's top edge.
-    sheet(
-      d,
+    grid(
+      S.d,
+      [(t) => lip.y(t) - 0.006, foot].map((f) =>
+        columns.map((t) => [t * lip.w, f(t) - topY + height, 0]),
+      ),
+      m.face,
+      [0, 0, -1],
+    );
+    grid(
+      cd,
       [
-        [tops[0][2], faceBottom, lipZ],
-        [-tops[0][2], faceBottom, lipZ],
-        [-tops[0][2], panelTopY, panelTopZ],
-        [tops[0][2], panelTopY, panelTopZ],
+        columns.map((t) => [t * lip.w, foot(t), lipZ]),
+        columns.map((t) => [t * panelHalf, panelTop(t * panelHalf), panelTopZ]),
       ],
       m.shield,
       [0, -1, 0],
     );
-    return { S, height: h, halfWidth: tops[0][2] };
+    shield = { lipZ, w: lip.w, foot: foot(1) };
+    return {
+      S,
+      height,
+      halfWidth: lip.w,
+      panelTop,
+      middle: (x) => (lip.y(x / lip.w) + foot(x / lip.w)) / 2 - topY + height,
+    };
   }
-  /** Inner lining of the skin between section angles from(z) and to(z) (0 at the crown), from
-   * station fromZ forward to toZ, offset inside the skin. Both sides, or one. */
+  /**
+   * The panel's side returns: from its outboard edges (at `half`, heights v0 to v1 on surface S)
+   * aft and out to the side walls under the ends of the glareshield. Returns a surface on each, so
+   * that loudspeakers and vents mount there; `low` carries them further down than the panel.
+   */
+  function sideReturns(S, half, v0, v1, { low = v0, material = m.panel } = {}) {
+    const z = shield.lipZ - 0.004,
+      steps = 5;
+    return [1, -1].map((side) => {
+      const rows = Array.from({ length: steps + 1 }, (_, i) => {
+        const inner = S.world([side * half, lerp(low, v1, i / steps), 0]),
+          y = lerp(S.world([0, low, 0])[1], shield.foot, i / steps);
+        return [inner, [side * Math.max(half, room(z, y, 0.05)), y, z]];
+      });
+      grid(cd, rows, material, [-side, 0, -1]);
+      // A rolled edge against the wall: run into it, the return met its facets on a ragged line.
+      cd.add(
+        tube(
+          rows.map(([, edge]) => edge),
+          0.016,
+          8,
+        ),
+        material,
+      );
+      const [a, b] = rows[2],
+        out = new T.Vector3(...b).sub(new T.Vector3(...a)).multiplyScalar(side),
+        // Up it as a whole: its inboard edge leans with the panel and its outboard one stands.
+        up = [0, 1].reduce(
+          (sum, i) => sum.add(new T.Vector3(...rows[4][i])).sub(new T.Vector3(...rows[1][i])),
+          new T.Vector3(),
+        );
+      const R = surfaceOn(
+        `return-${side > 0 ? 'L' : 'R'}`,
+        a.map((v, i) => (v + b[i]) / 2),
+        out.toArray(),
+        up.toArray(),
+      );
+      return Object.assign(R, { width: out.length() });
+    });
+  }
+  /**
+   * Trim on the inside of the skin between section angles from(z) and to(z) (0 at the crown), from
+   * station fromZ forward to toZ. `inset` stands it off the skin, one value or [at from, at to].
+   */
   function lining({
     fromZ,
     toZ,
     from,
     to,
     material = m.liner,
-    step = 0.08,
-    n = 10,
+    step = 0.12,
+    cells = 6,
     inset = 0.03,
     sides = [-1, 1],
   }) {
-    const zs = [];
-    for (let z = fromZ; z < toZ - 1e-6; z += step) zs.push(z);
-    zs.push(toZ);
-    for (const side of sides) {
-      const positions = [],
-        index = [];
-      for (const z of zs) {
-        const a0 = from(z),
-          a1 = Math.max(a0 + 1e-3, to(z));
-        for (let j = 0; j <= n; j++)
-          positions.push(...ctx.point(z, a0 + ((a1 - a0) * j) / n, side, -inset));
-      }
-      for (let i = 0; i < zs.length - 1; i++)
-        for (let j = 0; j < n; j++) {
-          const a = i * (n + 1) + j,
-            b = a + n + 1;
-          index.push(a, b, a + 1, a + 1, b, b + 1);
-        }
-      const g = new T.BufferGeometry();
-      g.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-      g.setIndex(index);
-      g.computeVertexNormals();
-      cd.add(g, material);
-    }
+    const zs = [],
+      [i0, i1] = Array.isArray(inset) ? inset : [inset, inset],
+      count = Math.max(1, Math.round((toZ - fromZ) / step));
+    for (let i = 0; i <= count; i++) zs.push(lerp(fromZ, toZ, i / count));
+    for (const side of sides)
+      grid(
+        cd,
+        zs.map((z) => {
+          const a0 = from(z),
+            a1 = Math.max(a0 + 1e-3, to(z));
+          return Array.from({ length: cells + 1 }, (_, j) =>
+            ctx.point(z, lerp(a0, a1, j / cells), side, -lerp(i0, i1, j / cells)),
+          );
+        }),
+        material,
+        [-side, 0, 0],
+      );
   }
-  /** Lining heights as section angles: below the side windows and over the roof. */
-  // The lining tucks under the window sill member: a 0.04 rad margin left a band of painted skin.
-  const below = (z) => ctx.angle(z, ctx.sill(z)) + 0.012,
-    floorAngle = (z) => ctx.angle(z, floor + 0.01),
-    aboveWindows = (z) => Math.max(0, ctx.angle(z, ctx.top(z)) - 0.04);
-  /** Linings: under the side windows from the floor up (on to `lowerTo`, the footwell, when
-   * given), and over the roof. */
-  function walls(fromZ, toZ, options = {}) {
-    const { lowerTo = toZ, ...rest } = options;
-    // The transport kit's coaming lines the nose from 0.45 m ahead of the eye forward, from the
-    // windscreen sill down to 0.6 m under the eye: ahead of that the lining runs under it, tucked
-    // up behind its lower edge (nearer the skin), or the two fought in the same depth.
-    // Its rows step 0.08 m aft from the glass's front edge while short of that line.
-    let coamingZ = eye[2] + 0.45;
-    if (glassFrontZ !== undefined) {
-      const span = glassFrontZ - eye[2],
-        k = Math.ceil((span - 0.45) / 0.08 - 1e-9) - 1;
-      coamingZ = eye[2] + span - k * 0.08;
-    }
+  /**
+   * Headliner and side walls from the rear bulkhead at `aft` forward to the panel. Along the
+   * windows they stop behind the window frames; aft of the last window one wall runs from the
+   * ceiling to the floor. `footZ` is the footwell's front wall.
+   */
+  function walls({ aft, footZ }) {
+    const floorAngle = (z) => ctx.angle(z, floor + 0.01),
+      sill = (z) => ctx.angle(z, ctx.sill(z)) + 0.012,
+      split = (z) => ctx.angle(z, ctx.top(glassAft) + 0.02),
+      side = shield.lipZ;
     lining({
-      fromZ,
-      toZ: Math.min(lowerTo, coamingZ),
-      from: below,
+      fromZ: aft,
+      toZ: headZ,
+      from: () => 0,
+      // Up behind the header along the glass, so no strip of skin shows between them.
+      to: (z) => (z < glassAft ? split(z) : ctx.angle(z, ctx.top(z)) - 0.002),
+      material: m.liner,
+      inset: [0.03, 0.013],
+      cells: 8,
+    });
+    lining({
+      fromZ: aft,
+      toZ: glassAft,
+      from: split,
       to: floorAngle,
       material: m.wall,
-      ...rest,
+      inset: [0.013, 0.042],
+      cells: 9,
     });
-    if (lowerTo > coamingZ)
-      lining({
-        fromZ: coamingZ,
-        toZ: lowerTo,
-        from: (z) => ctx.angle(z, eye[1] - 0.57),
-        to: floorAngle,
-        material: m.wall,
-        ...rest,
-        inset: 0.024,
-      });
     lining({
-      fromZ,
-      toZ,
-      from: () => 0,
-      to: aboveWindows,
-      material: options.roof ?? m.liner,
-      ...options.roofOptions,
+      fromZ: glassAft,
+      // Past the returns' outer edges, so the two cross instead of meeting on a slot.
+      toZ: side + 0.07,
+      from: sill,
+      to: floorAngle,
+      material: m.wall,
+      inset: 0.042,
+    });
+    // Ahead of the panel's returns: the sides of the footwell, under the nose's own coaming.
+    lining({
+      fromZ: side + 0.05,
+      toZ: footZ,
+      from: (z) => ctx.angle(z, shield.foot - 0.2),
+      to: floorAngle,
+      material: m.bezel,
+      inset: 0.024,
+      cells: 4,
     });
   }
   /** Height of the inner roof at half-breadth x on station z. */
@@ -1379,101 +729,215 @@ export function flightDeck(ctx, style) {
   }
   /**
    * Overhead panel: a plane under the roof from forward edge zF to aft edge zA, halfWidth wide,
-   * hanging `drop` below the roof at its edges. Returns its surface, local Y running aft.
+   * hanging `drop` below the roof at its edges, with a padded rim. Returns its surface, local Y
+   * running aft.
    */
-  function overhead({ zF, zA, halfWidth, drop = 0.03, material = m.panel }) {
+  function overhead({ zF, zA, halfWidth, drop = 0.03, material = m.panel, name = 'overhead' }) {
     const yF = roofAt(zF, halfWidth) - drop,
       yA = roofAt(zA, halfWidth) - drop,
       L = Math.hypot(zF - zA, yA - yF),
-      S = surface('overhead', [0, (yF + yA) / 2, (zF + zA) / 2], [0, yA - yF, zA - zF]);
+      S = surface(name, [0, (yF + yA) / 2, (zF + zA) / 2], [0, yA - yF, zA - zF]);
     sheet(S.d, rect(0, 0, halfWidth * 2, L, 0), material, [0, 0, -1]);
     // Side skirts up to the roof, as a strip of quads: triangulating the whole outline joined
-    // runs of nearly collinear roof points into sliver triangles. Then a forward end plate.
-    for (const side of [-1, 1]) {
-      const edge = [],
-        roof = [];
-      for (let i = 0; i <= 8; i++) {
-        const z = zF + ((zA - zF) * i) / 8;
-        edge.push([side * halfWidth, yF + ((yA - yF) * i) / 8, z]);
-        roof.push([side * halfWidth, roofAt(z, halfWidth, 0.0) + 0.01, z]);
-      }
-      for (let i = 0; i < 8; i++)
-        sheet(cd, [edge[i], edge[i + 1], roof[i + 1], roof[i]], material, [side, 0, 0]);
-    }
+    // runs of nearly collinear roof points into sliver triangles. Then the end plates.
+    for (const side of [-1, 1])
+      grid(
+        cd,
+        Array.from({ length: 6 }, (_, i) => {
+          const z = lerp(zF, zA, i / 5);
+          return [
+            [side * halfWidth, lerp(yF, yA, i / 5), z],
+            [side * (halfWidth + 0.015), roofAt(z, halfWidth, 0) + 0.01, z],
+          ];
+        }),
+        material,
+        [side, 0, 0],
+      );
+    for (const [z, y, way] of [
+      [zF, yF, 1],
+      [zA, yA, -1],
+    ])
+      sheet(
+        cd,
+        [
+          [halfWidth, y, z],
+          [-halfWidth, y, z],
+          [-halfWidth, roofAt(z, halfWidth, 0) + 0.01, z],
+          [halfWidth, roofAt(z, halfWidth, 0) + 0.01, z],
+        ],
+        material,
+        [0, 0, way],
+      );
+    for (const side of [-1, 1])
+      S.d.add(
+        tube(
+          [
+            [side * halfWidth, -L / 2, 0.001],
+            [side * halfWidth, L / 2, 0.001],
+          ],
+          0.007,
+          6,
+        ),
+        material,
+      );
+    S.d.add(
+      tube(
+        [
+          [-halfWidth - 0.006, -L / 2, 0.001],
+          [halfWidth + 0.006, -L / 2, 0.001],
+        ],
+        0.009,
+        6,
+      ),
+      material,
+    );
+    return { S, length: L };
+  }
+  /**
+   * Side console along the wall: a top at y with a rounded inboard edge, from z0 (aft) to z1
+   * (forward, under the panel's return), its face down to a recessed kick. Returns the top as a
+   * surface, its origin over the middle of the console's length at `inboard` + half its width.
+   */
+  function sideConsole(side, { z0, z1, y, inboard, top = m.console, material = m.console }) {
+    const count = Math.ceil((z1 - z0) / 0.12),
+      zs = Array.from({ length: count + 1 }, (_, i) => lerp(z0, z1, i / count)),
+      out = (z) => Math.max(inboard + 0.02, room(z, y, 0.035)),
+      r = 0.02,
+      kick = floor + 0.09;
+    grid(
+      cd,
+      zs.map((z) => [
+        [side * out(z), y, z],
+        [side * (inboard + r), y, z],
+      ]),
+      top,
+      [0, 1, 0],
+    );
+    grid(
+      cd,
+      zs.map((z) =>
+        Array.from({ length: 4 }, (_, i) => {
+          const a = (i * PI) / 6;
+          return [side * (inboard + r - r * Math.sin(a)), y - r + r * Math.cos(a), z];
+        }),
+      ),
+      top,
+      [-side, 1, 0],
+    );
+    for (const [x0, y0, x1, y1] of [
+      [inboard, y - r, inboard, kick],
+      [inboard, kick, inboard + 0.05, kick],
+      [inboard + 0.05, kick, inboard + 0.05, floor],
+    ])
+      sheet(
+        cd,
+        [
+          [side * x0, y0, z0],
+          [side * x0, y0, z1],
+          [side * x1, y1, z1],
+          [side * x1, y1, z0],
+        ],
+        material,
+        x0 === x1 ? [-side, 0, 0] : [0, -1, 0],
+      );
     sheet(
       cd,
       [
-        [halfWidth, yF, zF],
-        [-halfWidth, yF, zF],
-        [-halfWidth, roofAt(zF, halfWidth, 0) + 0.01, zF],
-        [halfWidth, roofAt(zF, halfWidth, 0) + 0.01, zF],
+        [side * inboard, y - r, z0],
+        [side * (inboard + r), y, z0],
+        [side * out(z0), y, z0],
+        [side * room(z0, floor, 0.035), floor, z0],
+        [side * inboard, floor, z0],
       ],
       material,
       [0, 0, -1],
     );
-    return { S, length: L };
+    const mid = (z0 + z1) / 2;
+    return Object.assign(
+      surface(
+        `console-${side > 0 ? 'L' : 'R'}`,
+        [(side * (inboard + out(mid))) / 2, y + 0.001, mid],
+        [0, 0, 1],
+      ),
+      { half: (out(mid) - inboard) / 2 },
+    );
   }
-  /** Side console shelf along the wall: top at y from z0 (aft) to z1 (forward), inboard edge x. */
-  function sideConsole(side, { z0, z1, y, inboard, material = m.panel }) {
-    const zs = [];
-    for (let z = z0; z <= z1 + 1e-6; z += 0.05) zs.push(z);
-    const out = (z) => Math.max(inboard + 0.02, room(z, y, 0.035));
-    sheet(
-      cd,
-      [
-        ...zs.map((z) => [side * inboard, y, z]),
-        ...zs
-          .slice()
-          .reverse()
-          .map((z) => [side * out(z), y, z]),
-      ],
-      material,
-      [0, 1, 0],
-    );
-    sheet(
-      cd,
-      [
-        [side * inboard, y, z0],
-        [side * inboard, y, z1],
-        [side * inboard, floor, z1],
-        [side * inboard, floor, z0],
-      ],
-      material,
-      [-side, 0, 0],
-    );
-    for (const z of [z0, z1])
-      sheet(
-        cd,
-        [
-          [side * inboard, y, z],
-          [side * out(z), y, z],
-          [side * out(z), floor, z],
-          [side * inboard, floor, z],
-        ],
-        material,
-        [0, 0, z === z0 ? -1 : 1],
+  /** A padded ledge along the side wall under the window sills, z0 to z1: `drop` below the sill. */
+  function sillLedge(z0, z1, { drop = 0.05, wide = 0.05, material = m.wall } = {}) {
+    for (const side of [-1, 1]) {
+      const rows = Array.from({ length: 9 }, (_, i) => {
+        const z = lerp(z0, z1, i / 8),
+          y = ctx.sill(z) - drop,
+          x = room(z, y, 0.035),
+          // Runs out at both ends.
+          k = wide * Math.pow(Math.sin(PI * clamp01(0.08 + (0.84 * i) / 8)), 2 ** 0.5);
+        return [
+          [side * x, y + 0.012, z],
+          [side * (x - k * 0.8), y + 0.01, z],
+          [side * (x - k), y - 0.004, z],
+          [side * (x - k * 0.85), y - 0.03, z],
+          [side * room(z, y - 0.05, 0.035), y - 0.05, z],
+        ];
+      });
+      grid(cd, rows, material, [-side, 1, 0]);
+    }
+  }
+  /**
+   * What hangs along the windscreen header: a sun visor folded on its rail over each pilot, and a
+   * grab handle by the side window. `from` and `to` are the rail's stations, forward and aft. The
+   * visors are the headliner's own grey with an edge and two hinges: a dark one folded flat against
+   * the ceiling read as a hole in it.
+   */
+  function visors({ from = headZ - 0.06, to = glassAft + 0.35 } = {}) {
+    const along = (z, side, down, off) => ctx.point(z, ctx.angle(z, ctx.top(z)) - down, side, -off);
+    for (const side of [-1, 1]) {
+      const zs = Array.from({ length: 8 }, (_, i) => lerp(from, to, i / 7));
+      cd.add(
+        tube(
+          zs.map((z) => along(z, side, 0.05, 0.062)),
+          0.006,
+          6,
+        ),
+        m.metal,
       );
-    return surface(
-      `console-${side > 0 ? 'L' : 'R'}`,
-      [(side * (inboard + out((z0 + z1) / 2))) / 2, y + 0.001, (z0 + z1) / 2],
-      [0, 0, 1],
-    );
+      // The leaf, folded up behind its rail.
+      const leaf = Array.from({ length: 5 }, (_, i) => lerp(from - 0.1, from - 0.36, i / 4)),
+        [near, far] = [0.066, 0.155];
+      grid(
+        cd,
+        [near, far].map((down) => leaf.map((z) => along(z, side, down, 0.056))),
+        m.liner,
+        [-side, -1, 0],
+      );
+      const rim = [
+        ...leaf.map((z) => along(z, side, near, 0.056)),
+        ...leaf.toReversed().map((z) => along(z, side, far, 0.056)),
+      ];
+      cd.add(tube([...rim, rim[0]], 0.0035, 6), m.wall);
+      for (const z of [leaf[1], leaf[3]])
+        cd.add(
+          bar(along(z, side, 0.046, 0.062), along(z, side, near + 0.008, 0.059), 0.008, 8),
+          m.metal,
+        );
+      const a = along(glassAft + 0.28, side, 0.1, 0.03),
+        b = along(glassAft + 0.06, side, 0.1, 0.03);
+      const mid = (p, q, t, off) => p.map((v, i) => lerp(v, q[i], t) - (i === 0 ? side * off : 0));
+      cd.add(tube([a, mid(a, b, 0.12, 0.05), mid(a, b, 0.88, 0.05), b], 0.009, 8), m.grip);
+    }
+  }
+  /** Standby compass: a live card in a small case, its face at [x, y, z]. */
+  function compass(x, y, z, { r = 0.027 } = {}) {
+    const S = surface('compass', [x, y, z]);
+    S.d.add(place(roundedBox([r * 2.9, r * 2.3, 0.075], 0.012, 1), [0, 0, 0.032]), m.grip);
+    S.ins.headingDrum('card', [0, 0, -0.008], r, 'trueHeading');
   }
   /** Nosewheel steering tiller: a small wheel with a knob on the side console. */
   function tiller(S, x, y) {
     const { d } = S;
-    d.add(new T.CylinderGeometry(0.02, 0.025, 0.03, 12).rotateX(PI / 2), m.knob, [x, y, -0.015]);
-    d.add(new T.TorusGeometry(0.06, 0.009, 8, 28), m.grip, [x, y, -0.035]);
-    d.add(bar([x + 0.06, y, -0.035], [x - 0.06, y, -0.035], 0.006, 12), m.grip);
-    d.add(bar([x + 0.045, y + 0.02, -0.035], [x + 0.045, y + 0.02, -0.075], 0.009, 12), m.grip);
-  }
-  /** Clip a panel outline's corners inside the nose: |x| no wider than the skin allows there. */
-  function fitToSkin(S, contour, margin = 0.035) {
-    return contour.map(([x, v]) => {
-      const [, y, z] = S.world([x, v, 0.05]),
-        r = room(z, y, margin);
-      return [Math.sign(x) * Math.min(Math.abs(x), r), v];
-    });
+    d.add(new T.CylinderGeometry(0.02, 0.025, 0.03, 12).rotateX(PI / 2), m.grip, [x, y, -0.015]);
+    d.add(new T.TorusGeometry(0.052, 0.009, 6, 20), m.grip, [x, y, -0.035]);
+    d.add(bar([x + 0.052, y, -0.035], [x - 0.052, y, -0.035], 0.006, 8), m.grip);
+    d.add(bar([x + 0.04, y + 0.016, -0.035], [x + 0.04, y + 0.016, -0.075], 0.009, 10), m.grip);
   }
   /**
    * A panel outline from v0 (bottom) to v1 (top) on surface S whose sides follow the skin, no
@@ -1538,54 +1002,90 @@ export function flightDeck(ctx, style) {
       [0, 1, 0],
     );
   }
+  /**
+   * The rear bulkhead at station z from floor to ceiling, with the cabin door in the middle:
+   * `door` { x, w, h } in metres. Returns its surface, facing forward: local X runs to the
+   * aircraft's right, the origin is the foot of the door.
+   */
+  function rearBulkhead(z, { door = {}, material = m.wall } = {}) {
+    const { x = 0, w = 0.62, h = 1.78 } = door,
+      top = ctx.crown(z) - 0.02,
+      edge = Array.from({ length: 17 }, (_, i) => {
+        const y = lerp(floor, top, ease(i / 16) * 0.35 + (0.65 * i) / 16);
+        return [room(z, y, 0.012), y];
+      });
+    sheet(
+      cd,
+      [...edge.map(([ex, y]) => [ex, y, z]), ...edge.reverse().map(([ex, y]) => [-ex, y, z])],
+      material,
+      [0, 0, 1],
+    );
+    const S = surfaceOn('rear-bulkhead', [x, floor, z], [-1, 0, 0], [0, 1, 0]),
+      tall = Math.min(h, top - floor - 0.12);
+    // Frame, leaf, handle.
+    for (const s of [-1, 1])
+      beveledBox(
+        S.d,
+        [0.035, tall + 0.035, 0.03],
+        [s * (w / 2 + 0.0175), tall / 2, -0.012],
+        m.console,
+        0.006,
+      );
+    beveledBox(S.d, [w + 0.07, 0.035, 0.03], [0, tall + 0.0175, -0.012], m.console, 0.006);
+    plate(
+      S,
+      'door',
+      0,
+      tall / 2 + 0.006,
+      w - 0.008,
+      tall - 0.012,
+      [
+        (p) => {
+          const line = '#00000040';
+          p.rect(0, 0, w - 0.07, tall - 0.09, 'none', { r: 0.02, stroke: line, line: 0.004 });
+          p.rect(0, -tall * 0.36, w * 0.6, tall * 0.14, '#5e656a', { r: 0.008 });
+          for (let i = 0; i < 9; i++)
+            p.rect(0, -tall * 0.36 + (i - 4) * tall * 0.014, w * 0.54, tall * 0.007, '#30363a');
+          p.disc(0, tall * 0.33, 0.014, '#22272a', { stroke: '#9aa1a4', line: 0.004 });
+          p.rect(0, tall * 0.43, w * 0.4, 0.036, '#e8e8e0', { r: 0.004 });
+          p.text('CREW ONLY', 0, tall * 0.43, 0.017, { fill: '#a33129', max: w * 0.36 });
+          p.rect(w * 0.36, 0, 0.07, 0.15, '#4c5358', { r: 0.008 });
+        },
+      ],
+      { depth: 0.014, colour: style.door ?? wall, edge: '#4a5054', screws: false, density: 300 },
+    );
+    S.d.add(
+      bar([-w * 0.36, 0.04 + tall / 2, -0.034], [-w * 0.36, tall / 2 - 0.04, -0.034], 0.009, 8),
+      m.metal,
+    );
+    return Object.assign(S, {
+      door: w / 2 + 0.04,
+      top: top - floor,
+      at: (y) => room(z, floor + y, 0.012),
+    });
+  }
+  /** An observer's seat folded against the rear bulkhead at x on its surface. */
+  function jumpSeat(S, x, { w = 0.38, y = 0.46, material } = {}) {
+    const cloth = material ?? seatPalette.cushion;
+    beveledBox(S.d, [w, 0.5, 0.045], [x, y + 0.62, -0.04], cloth, 0.016);
+    beveledBox(S.d, [w, 0.36, 0.06], [x, y + 0.14, -0.05], cloth, 0.018);
+    S.d.box([w * 0.94, 1.0, 0.02], [x, y + 0.4, -0.012], m.grip);
+  }
 
   // ---------------------------------------------------------------- crew stations
-  /** Crew seat: pan, reclined back, headrest, armrests, pedestal on tracks. */
-  function seat(
-    x,
-    { z = eye[2], cushion = 0.8, back = 0.3, width = 0.5, color, consoleArmrest = false } = {},
-  ) {
-    const d = cd,
-      sy = eye[1] - cushion,
-      sz = z - back + 0.28,
-      cloth = color ? flat(`seat-${color.slice(1)}`, color, { roughness: 0.95 }) : m.seat;
-    beveledBox(d, [width, 0.11, 0.5], [x, sy - 0.055, sz], cloth, 0.035);
-    const bz = z - back - 0.05,
-      backrest = beveledBox(d, [width * 0.96, 0.74, 0.12], [x, sy + 0.36, bz], cloth, 0.035);
-    backrest.rotation.x = -0.14;
-    for (const sign of [-1, 1]) {
-      const bx = x + sign * width * 0.39;
-      beveledBox(d, [0.074, 0.065, 0.435], [bx, sy - 0.005, sz], cloth, 0.016);
-      beveledBox(d, [0.075, 0.59, 0.083], [bx, sy + 0.346, bz + 0.052], cloth, 0.018).rotation.x =
-        -0.14;
-      // Lap webbing lies on the pad and terminates in a sliding metal tongue.
-      const strap = d.box(
-        [width * 0.31, 0.006, 0.043],
-        [x + sign * width * 0.23, sy + 0.006, sz - 0.095],
-        m.seatTrim,
-      );
-      strap.rotation.y = sign * 0.42;
-      d.box([0.042, 0.011, 0.048], [x + sign * width * 0.094, sy + 0.01, sz - 0.065], m.metal);
-    }
-    beveledBox(d, [width * 0.6, 0.2, 0.11], [x, sy + 0.82, bz - 0.06], cloth, 0.03);
-    for (const side of [-1, 1]) {
-      d.box([0.04, 0.03, 0.9], [x + side * 0.16, floor + 0.015, sz], m.metal);
-      if (consoleArmrest && side * x > 0) continue;
-      beveledBox(
-        d,
-        [0.07, 0.06, 0.36],
-        [x + side * (width / 2 + 0.03), sy + 0.21, sz - 0.05],
-        m.seatTrim,
-        0.015,
-      );
-      d.box([0.035, 0.18, 0.035], [x + side * (width / 2 + 0.03), sy + 0.1, sz - 0.2], m.seatTrim);
-    }
-    d.box(
-      [width * 0.7, sy - 0.11 - floor, 0.42],
-      [x, (sy - 0.11 + floor) / 2, sz - 0.03],
-      m.seatTrim,
-    );
-  }
+  const seatPalette = Object.fromEntries(
+    Object.entries({ cushion: '#4a4f52', trim: '#383c3f', shell: '#565c5f', ...style.seat }).map(
+      ([part, colour]) => [part, flat(`seat-${part}`, colour, { roughness: 0.93 })],
+    ),
+  );
+  /** A crew seat under an eye: the seat reference point is 0.78 m below it (cockpit-seats.mjs). */
+  const seat = (x, { z = eye[2] - 0.09, ...options } = {}) =>
+    crewSeat(cd, 'airline', {
+      at: [x, eye[1] - 0.78, z],
+      floor: eye[1] - 0.78 - floor,
+      palette: seatPalette,
+      ...options,
+    });
   /**
    * One hung airliner rudder pedal at its pad centre, by type. boeing: the parts library's broad
    * rounded plate and heel rest; airbus: a tapered pad, wider at the toe, under a raised toe-brake
@@ -1678,13 +1178,60 @@ export function flightDeck(ctx, style) {
     for (const s of [-1, 1])
       cd.box([0.03, 0.3, 0.05], [x + s * (spread + 0.04), shaftY + 0.13, shaftZ], m.grip);
   }
+  /** The housing between a pilot's pedals (their adjuster and the column's linkage): a grey box
+   * tapering up to the panel, wider and nearer at its foot, with a dark slot down its face. */
+  function pedalHousing(x, { top, zTop, foot = floor + 0.05, zFoot, wTop = 0.075, wFoot = 0.14 }) {
+    const at = (t, s, dx = 0) => [
+      x + s * (lerp(wTop, wFoot, t) / 2 - dx),
+      lerp(top, foot, t),
+      lerp(zTop, zFoot, t),
+    ];
+    grid(
+      cd,
+      [0, 0.5, 1].map((t) => [at(t, 1), at(t, -1)]),
+      m.console,
+      [0, 0, -1],
+    );
+    for (const s of [-1, 1])
+      sheet(
+        cd,
+        [at(0, s), at(1, s), [at(1, s)[0], foot, zTop + 0.05], [at(0, s)[0], top, zTop + 0.05]],
+        m.console,
+        [s, 0, 0],
+      );
+    sheet(
+      cd,
+      [0.1, 0.9].flatMap((t, i) => {
+        const p = [at(t, 1), at(t, -1)].map(([, y, z], k) => [
+          x + (k ? -0.012 : 0.012),
+          y,
+          z - 0.002,
+        ]);
+        return i ? p.reverse() : p;
+      }),
+      m.grip,
+      [0, 0, -1],
+    );
+    cd.add(disc(0.028, 0.012, [x, top - 0.03, zTop - 0.004], [PI / 2, 0, 0], 14), m.grip);
+  }
   /**
    * Control column and wheel. style 'boeing' (W wheel, floor column), 'ram' (ram's-horn wheel),
    * 'panel' (column from under the panel). wheel: [y, z] of the hub; pivot: [y, z] of the column foot.
+   * badge: the material of the roundel on a ram's-horn hub.
    */
   function yoke(
     x,
-    { wheel, pivot, style = 'ram', width = 0.36, tag = '', color, gripColor, hubColor },
+    {
+      wheel,
+      pivot,
+      style = 'ram',
+      width = 0.36,
+      tag = '',
+      color,
+      gripColor,
+      hubColor,
+      badge = parts.white,
+    },
   ) {
     const body = color ? flat(`yoke-${color.slice(1)}`, color) : m.grip,
       grips = gripColor ? flat(`grip-${gripColor.slice(1)}`, gripColor) : m.grip;
@@ -1727,7 +1274,7 @@ export function flightDeck(ctx, style) {
       ),
       body,
     );
-    cdk.box([0.17, 0.016, 0.24], [0, 0.008, 0], m.seatTrim);
+    cdk.box([0.17, 0.016, 0.24], [0, 0.008, 0], m.grip);
     cdk.finish();
     const w = group(col, n(`yoke${tag}-${side}`), hub),
       wd = detailKit(w, w.name),
@@ -1742,7 +1289,40 @@ export function flightDeck(ctx, style) {
         width,
         palette: { ...parts, grip: grips, steel: hubMaterial },
       });
-      wd.box([0.095, 0.12, 0.004], [0, 0.085, -0.03], parts.white).rotation.x = -0.12;
+      // The card: a black placard with the taxi and take-off checks in white (the photograph's).
+      controlPlate(w, `${w.name}-card`, {
+        at: [0, 0.085, -0.028],
+        rotation: [-0.12, 0, 0],
+        size: [0.092, 0.122],
+        depth: 0.004,
+        colour: '#191b1c',
+        ink: '#dcdcd4',
+        screws: false,
+        moving: true,
+        density: 1500,
+        items: [
+          (p) => {
+            p.rect(0, 0, 0.086, 0.116, 'none', { r: 0.002, stroke: '#dcdcd4', line: 0.0006 });
+            p.text('BEFORE TAXI', 0, 0.047, 0.0052);
+            for (const [i, [item, answer]] of [
+              ['GENERATORS', 'ON'],
+              ['PROBE HEAT', 'ON'],
+              ['ANTI-ICE', 'AS REQD'],
+              ['ISOLATION VALVE', 'AUTO'],
+              ['START SWITCHES', 'CONT'],
+              ['RECALL', 'CHECKED'],
+              ['AUTOBRAKE', 'RTO'],
+              ['START LEVERS', 'IDLE'],
+              ['FLT CONTROLS', 'CHECKED'],
+              ['GROUND EQUIP', 'CLEAR'],
+            ].entries()) {
+              const y = 0.036 - i * 0.0092;
+              p.text(item, -0.04, y, 0.0036, { anchor: 'start', max: 0.046 });
+              p.text(answer, 0.04, y, 0.0036, { anchor: 'end', max: 0.03 });
+            }
+          },
+        ],
+      });
       wd.add(bar([0.04, 0.142, -0.035], [-0.04, 0.142, -0.035], 0.0045, 12), parts.alloy);
       for (const t of [-0.032, 0.032]) wd.box([0.006, 0.05, 0.006], [t, 0.04, -0.03], parts.alloy);
     } else {
@@ -1790,37 +1370,29 @@ export function flightDeck(ctx, style) {
       wd.add(place(roundedBox([0.12, 0.075, 0.055], 0.014), [0, -0.028, 0]), hubMaterial);
       wd.add(place(roundedBox([0.07, 0.04, 0.004], 0.005), [0, -0.02, -0.029]), m.bezel);
       // The maker's roundel on the column's face.
-      wd.add(disc(0.018, 0.003, [0, -0.02, -0.031], [PI / 2, 0, 0], 18), parts.white);
+      wd.add(disc(0.018, 0.003, [0, -0.02, -0.031], [PI / 2, 0, 0], 18), badge);
     }
     wd.finish();
     bind({ node: col.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.11 });
     bind({ node: w.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.75 });
   }
-  /** Side-stick on the outboard console with its armrest behind. base: [y, z] of the gaiter. */
+  /** Side-stick in its stepped rubber boot on the outboard console. base: [y, z] of the boot. */
   function sideStick(x, { base, tag = '' }) {
     const side = x > 0 ? 'L' : 'R',
-      g = group(cabin, n(`side-stick${tag}-${side}`), [x, base[0], base[1]]),
+      g = group(cabin, n(`side-stick${tag}-${side}`), [x, base[0] + 0.03, base[1]]),
       d = detailKit(g, g.name);
     // The parts library's Airbus grip, raked a little forward on a short shaft out of its gaiter.
     stickGeometry(d, { style: 'airbus', height: 0.1, rake: 0.012, shaft: 0.011, palette: parts });
     d.finish();
-    // Fixed bezel ring the gaiter sits in.
-    cd.add(
-      place(
-        lathe(
-          [
-            [0.046, 0],
-            [0.064, 0],
-            [0.064, 0.006],
-            [0.056, 0.011],
-            [0.047, 0.011],
-          ],
-          24,
-        ),
-        [x, base[0], base[1]],
-      ),
-      m.face,
-    );
+    for (const [i, w] of [0.15, 0.125, 0.1].entries())
+      cd.add(
+        place(roundedBox([w, 0.014, w * 1.05], 0.005, 1, 1), [
+          x,
+          base[0] + 0.006 + i * 0.012,
+          base[1],
+        ]),
+        i % 2 ? m.console : m.panel,
+      );
     bind({ node: g.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.28 });
     bind({ node: g.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.32 });
   }
@@ -1828,59 +1400,47 @@ export function flightDeck(ctx, style) {
    * Thrust levers, live, one per engine, on a pedestal surface: pivots under the slots, forward is
    * +Y. `draw(kit, index, x)` draws a lever standing +Y from its pivot (a parts-library lever or
    * the type's own). Each lever follows its own engine's power, which falls back to the common
-   * throttle, and is that engine's cockpit control; `cover` is the quadrant housing the levers run
-   * in, which the crew takes as all the throttles together.
+   * throttle, and is that engine's cockpit control; `cover` { w, h, t, items } is the quadrant
+   * housing the levers run in, which the crew takes as all the throttles together.
    */
-  function thrustLevers(
-    S,
-    {
-      xs,
-      y = 0,
-      draw,
-      travel = 0.9,
-      rest = -0.45,
-      slot = 0.16,
-      engines = ['engine-1', 'engine-2'],
-      cover,
-    },
-  ) {
-    if (cover)
-      live(S.g, 'thrust-quadrant', [cover.x ?? 0, y + (cover.dy ?? 0), 0], {
-        draw: (d) => {
-          beveledBox(
-            d,
-            [cover.w, cover.h, cover.t ?? 0.016],
-            [0, 0, -(cover.t ?? 0.016) / 2],
-            cover.material ?? m.face,
-            0.005,
-          );
-          cover.draw?.(d);
+  function thrustLevers(S, { xs, y = 0, draw, travel = 0.9, rest = -0.45, slot = 0.16, cover }) {
+    const { w, h, t = 0.016, dy = 0, items = [], ...look } = cover,
+      hub = group(S.g, n('thrust-quadrant'), [0, y + dy, 0]);
+    // Its own mesh, not joined to the other panels: the crew's hand takes hold of it.
+    controlPlate(hub, `${hub.name}-cover`, {
+      size: [w, h],
+      depth: t,
+      colour: style.plate ?? style.panel,
+      ink: style.lettering ?? '#e9ebe4',
+      screws: false,
+      moving: true,
+      items: [
+        (p) => {
+          for (const x of xs) p.rect(-x, -dy, 0.012, slot, '#0e1011', { r: 0.004 });
         },
-        control: { action: 'power', motion: null },
-      });
-    const top = cover ? -(cover.t ?? 0.016) : 0;
-    return xs.map((lx, i) => {
-      if (slot) S.d.box([0.012, slot, 0.002], [lx, y, top - 0.001], m.black);
-      return live(S.g, `thrust-lever-${i + 1}`, [lx, y - 0.02, 0.06], {
+        ...items,
+      ],
+      ...look,
+    });
+    hub.userData.aircraftControl = { action: 'power' };
+    return xs.map((lx, i) =>
+      live(S.g, `thrust-lever-${i + 1}`, [lx, y - 0.02, 0.06], {
         rest: [rest, 0, 0],
         stand: true,
         draw: (d) => draw(d, i, lx),
         binding: {
-          source: `engines.${engines[i]}.power`,
+          source: `engines.${engineIds[i]}.power`,
           property: 'rotation',
           axis: 'x',
           scale: travel,
         },
-        control: { action: 'power', engine: engines[i], motion: null },
-      });
-    });
+        control: { action: 'power', engine: engineIds[i], motion: null },
+      }),
+    );
   }
-  /** Flap lever, live, in a detent gate with `marks` stops: forward for flaps up. */
-  function flapLever(
-    S,
-    { x, y = 0, rest = 0.35, travel = -0.7, slot = 0.14, marks = 5, gateWidth = 0.05, draw },
-  ) {
-    gate(S.d, x, y, { w: gateWidth, h: slot + 0.02, marks });
+  /** Flap lever, live, in a gate lettered with its `marks`: forward for flaps up. */
+  function flapLever(S, { x, y = 0, rest = 0.35, travel = -0.7, slot = 0.14, draw, ...plateOf }) {
+    gate(S, 'flap-gate', x, y, { w: 0.056, h: slot + 0.035, title: 'FLAPS', ...plateOf });
     return live(S.g, 'flap-lever-1', [x, y - 0.02, 0.06], {
       rest: [rest, 0, 0],
       stand: true,
@@ -1895,8 +1455,16 @@ export function flightDeck(ctx, style) {
     });
   }
   /** Speed brake lever, live: forward and down at rest, pulled aft to extend. */
-  function speedBrakeLever(S, { x, y = 0, rest = 0.3, travel = -0.6, slot = 0.12, draw }) {
-    S.d.box([0.012, slot, 0.002], [x, y, -0.001], m.black);
+  function speedBrakeLever(
+    S,
+    { x, y = 0, rest = 0.3, travel = -0.6, slot = 0.12, draw, ...plateOf },
+  ) {
+    gate(S, 'speedbrake-gate', x, y, {
+      w: 0.056,
+      h: slot + 0.035,
+      title: 'SPEED BRAKE',
+      ...plateOf,
+    });
     return live(S.g, 'speedbrake-1', [x, y - 0.02, 0.06], {
       rest: [rest, 0, 0],
       stand: true,
@@ -1971,45 +1539,39 @@ export function flightDeck(ctx, style) {
     floor,
     room,
     bind,
-    label,
     surface,
-    moving,
+    surfaceOn,
+    grid,
     panelSheet,
-    screen,
-    pfd,
-    nd,
-    mfd,
-    engines,
-    systems,
-    standby,
-    dial,
-    gearLamps,
-    flapScale,
-    controller,
-    lamp,
+    display,
+    cdu,
+    plate,
+    gearLights,
     gearLever,
-    clock,
-    knob,
-    guarded,
+    gate,
     palmRest,
     handle,
     trimWheel,
-    hud,
-    cdu,
-    switchField,
     glareshield,
+    sideReturns,
     lining,
     walls,
     roofAt,
     overhead,
     sideConsole,
+    sillLedge,
+    visors,
+    compass,
+    headZ,
     tiller,
-    fitToSkin,
     skinContour,
     footwell,
     floorPlate,
+    rearBulkhead,
+    jumpSeat,
     seat,
     pedals,
+    pedalHousing,
     yoke,
     sideStick,
     thrustLevers,

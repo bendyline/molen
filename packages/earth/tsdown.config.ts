@@ -53,6 +53,23 @@ export default defineConfig({
           name: 'audio',
           test: /[/\\]client[/\\](audio[a-z-]*|vehicle-audio|soundscape-catalog|birdsong)\.ts$/,
         },
+        // The sky over a view: its clock, climate, atmosphere, light and lightning.
+        {
+          name: 'sky',
+          test: /[/\\]client[/\\](sky-climate|sky-clock|atmosphere|look|strikes)\.ts$/,
+        },
+        // Airports: their catalog, graded ground, lights, and the aircraft on their stands.
+        { name: 'airports', test: /[/\\]client[/\\]airport[a-z-]*\.ts$/ },
+        // The ground a pack corrects or paints: roads and their signs, sites, water, land cover.
+        {
+          name: 'ground',
+          test: /[/\\]client[/\\](road-alignments|road-signs|site-grades|water-features|landcover-patches|ground-surface|regional-ground|regional-water)\.ts$/,
+        },
+        // What a view costs: quality levels, budgets and the resource report.
+        {
+          name: 'performance',
+          test: /[/\\]client[/\\](performance|detail-levels|resource-report)\.ts$/,
+        },
       ],
     },
   },

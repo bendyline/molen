@@ -2,7 +2,6 @@
  * Main wheel axle datum, +Z nose, +X pilot left. Composite shell and true window apertures.
  * POH 13772-007 three-view/cabin plan and 2020 factory cockpit photograph.
  */
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
   bar,
@@ -14,10 +13,31 @@ import {
   partPalette,
   place,
   roundedBox,
-  tube,
 } from './cockpit-parts.mjs';
-import { addG1000Readouts } from './g1000-panel.mjs';
-import { cabinHeadliner, cabinLiner, frameTrim, gaPedal } from './ga-cabin.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { finishCockpit } from './cockpit-surfaces.mjs';
+import { g1000Screens, g1000Sources } from './g1000-panel.mjs';
+import { cabinLiner, gaPedal } from './ga-cabin.mjs';
+import {
+  armrestDepth,
+  armrestRows,
+  coaming,
+  consoleBlock,
+  glassSurround,
+  graph,
+  headliner,
+  mapPocket,
+  panelStations,
+  roofStation,
+  rotaryKnobs,
+  smoothstep,
+  sunVisor,
+  surface,
+  ventOutlet,
+  wallPanel,
+  whiskyCompass,
+} from './ga-interior.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -117,18 +137,17 @@ export function buildCirrus(s) {
   for (const i of [2, 3])
     for (const j of roof)
       quad(d, p(i, j), p(i + 1, j), p(i + 1, (j + 1) % 20), p(i, (j + 1) % 20), glass, [0, 1, 1]);
-  outline(
-    d,
-    [
+  const windscreen = [
       p(2, 16),
       p(3, 16),
       ...[...roof, 4].map((j) => p(4, j)),
       p(3, 4),
       ...[...roof.slice(1), 4].reverse().map((j) => p(2, j)),
     ],
-    0.012,
-    paint,
-  );
+    windows = [];
+  outline(d, windscreen.slice(0, 13), 0.012, paint, false);
+  // The foot of the windscreen beds in black sealant; painted, it showed over the hood.
+  outline(d, [...windscreen.slice(12), windscreen[0]], 0.012, dark, false);
   // Skin half width at a station and height, so windows, doors and trim follow the curved side.
   const ringAt = (z) => {
     let i = rings.findIndex((r, n) => n < rings.length - 1 && z <= r.z && z >= rings[n + 1].z);
@@ -192,6 +211,7 @@ export function buildCirrus(s) {
       sheet(d, edge, paint, [side, 0, 0], [hole]);
       sheet(d, hole, glass, [side, 0, 0]);
       outline(d, hole, 0.007, dark);
+      windows.push({ side, loop: hole });
     }
     // Seams are subdivided in side view and lifted off the skin so they follow the curved side.
     const trace = (points) =>
@@ -207,19 +227,22 @@ export function buildCirrus(s) {
     outline(
       d,
       trace([
-        [0.72, 1.99],
+        [0.61, 1.985],
         [-0.16, 1.97],
         [-0.27, 1.12],
         [-0.15, 1.05],
         [0.88, 1.05],
         [1.04, 1.12],
         [1.27, 1.56],
+        // Up the post between the windscreen and the door's glass.
+        [1.26, 1.62],
+        [0.66, 1.918],
       ]),
       0.0023,
       metal,
     );
     d.box([0.018, 0.03, 0.12], point(-0.05, 1.16), metal);
-    for (const z of [0.71, 0.45])
+    for (const z of [0.55, 0.29])
       d.box([0.035, 0.015, 0.055], [side * (halfWidth(z, 1.99) + 0.004), 1.99, z], metal);
     if (side > 0) {
       const bag = trace(
@@ -260,7 +283,7 @@ export function buildCirrus(s) {
         metal,
       );
     for (let z = 2; z < 2.8; z += 0.12)
-      d.add(new T.SphereGeometry(0.003, 6, 4), metal, [side * halfWidth(z, 1.14), 1.14, z]);
+      d.add(new T.OctahedronGeometry(0.003), metal, [side * halfWidth(z, 1.14), 1.14, z]);
     // Round induction inlets either side of the spinner, with a rolled lip.
     d.ring(0.088, 0.022, [side * 0.29, 1.215, 2.775], paint);
     d.add(new T.CircleGeometry(0.085, 20), dark, [side * 0.29, 1.215, 2.768]);
@@ -274,7 +297,7 @@ export function buildCirrus(s) {
     wing(
       d,
       [
-        [side * 0.52, y(0.52), le(0.52), hinge(0.52), 0.1],
+        [side * 0.63, y(0.63), le(0.63), hinge(0.63), 0.1],
         [side * 3.28, y(3.28), le(3.28), hinge(3.28), 0.075],
         [side * 3.3, y(3.3), le(3.3), hinge(3.3), 0.075],
         [side * 5.49, y(5.49), le(5.49), hinge(5.49), 0.046],
@@ -577,7 +600,10 @@ export function buildCirrus(s) {
     metal,
     dark,
     halfWidth,
+    crownAt,
     rings,
+    windows,
+    windscreen,
   });
   cleanGeometry(root);
   return {
@@ -603,268 +629,344 @@ export function buildCirrus(s) {
 function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Cirrus-cabin'),
-    pt = panelTools(d),
     inst = instrumentGeometry(cabin, 'CirrusStandby'),
     { bindings, derived, ink, black, red } = inst;
-  const face = mat('Cirrus-panel', '#353c3e'),
-    leather = mat('Cirrus-upholstery', '#b5b3a8'),
-    // Molded gray side panels and a light headliner (N307A cockpit photograph).
-    sidewall = mat('Cirrus-sidewall', '#8f9293'),
-    headliner = mat('Cirrus-headliner', '#c9c8c0'),
-    insert = mat('Cirrus-seat-inserts', '#535b5d');
-  // Factory 2020 photograph: 180px active display width, 12-inch 4:3 diagonal.
-  const k = 0.24384 / 180,
-    px = (u) => (740 - u) * k,
-    py = (v) => 1.54 - (v - 167) * k,
+  // Cirrus's own photograph of the Perspective cockpit: one black leather bolster from door to
+  // door under the displays, brushed side pods, a deep stitched hood, and the keypads on a
+  // centre stack that runs back between the seats.
+  const pod = mat('Cirrus-panel', '#8f9293'),
+    hide = mat('Cirrus-bolster', '#33373a', { roughness: 0.75 }),
+    stack = mat('Cirrus-console', '#3a3e41', { roughness: 0.7 }),
+    stitch = mat('Cirrus-stitching', '#9a9b98', { roughness: 0.9 }),
+    bronze = mat('Cirrus-vent-rings', '#9a8a74', { metalness: 0.6, roughness: 0.35 }),
+    leather = mat('Cirrus-upholstery', '#b8a48a'),
+    piping = mat('Cirrus-seat-inserts', '#4a4540', { metalness: 0, roughness: 0.9 }),
+    sidewall = mat('Cirrus-sidewall', '#c8c4ba'),
+    band = mat('Cirrus-door-leather', '#a8967c'),
+    ceiling = mat('Cirrus-headliner', '#d4d1c8'),
+    carpet = mat('Cirrus-carpet', '#55524d', { roughness: 1 }),
+    belt = mat('Cirrus-belts', '#3b3d3e');
+  root.userData.cabinLining = {
+    frame: '#c8c4ba',
+    ceiling: '#d4d1c8',
+    wall: '#c8c4ba',
+    floor: '#55524d',
+  };
+  // Places read off that photograph: its 12-inch displays are 201 pixels wide, and the centre
+  // stack stands on the aircraft's centreline.
+  const k = 0.24384 / 201,
     z = 1.16,
-    at = (u, v, dz = 0) => [px(u), py(v), z + dz];
-  const rect = (x, y, w, h, zz = z) => [
-    [x - w / 2, y - h / 2, zz],
-    [x + w / 2, y - h / 2, zz],
-    [x + w / 2, y + h / 2, zz],
-    [x - w / 2, y + h / 2, zz],
-  ];
-  const edge = [
-    [300, 205],
-    [319, 124],
-    [350, 76],
-    [397, 56],
-    [500, 42],
-    [750, 40],
-    [917, 51],
-    [982, 75],
-    [1015, 124],
-    [1030, 244],
-    [1015, 271],
-    [399, 278],
-    [344, 263],
-  ];
-  const centers = [
-    [px(557), py(167)],
-    [px(812), py(167)],
-  ];
+    spot = (u, v) => [(481 - u) * k, 1.54 - (v - 149) * k],
+    photo = (u, v, at = z) => [...spot(u, v), at],
+    fit = ([x, y, zz], margin = 0.01) => {
+      const limit = m.halfWidth(zz, y) - margin;
+      return [Math.abs(x) > limit ? Math.sign(x) * limit : x, y, zz];
+    };
+  // The panel under the hood, symmetrical about the displays' middle.
+  const middle = spot(427, 0)[0],
+    half = [
+      [74, 250],
+      [72, 185],
+      [80, 130],
+      [102, 92],
+      [150, 66],
+      [250, 50],
+    ].map(([u, v]) => spot(u, v)),
+    arch = [...half, spot(427, 43), ...half.toReversed().map(([x, y]) => [2 * middle - x, y])];
   sheet(
     d,
-    edge.map((p) => at(...p)),
-    face,
+    arch.map(([x, y]) => [x, y, z]),
+    pod,
     [0, 0, -1],
-    centers.map(([x, y]) => rect(x, y, 0.246, 0.185)),
   );
-  sheet(
-    d,
-    edge.map((p) => at(...p, 0.065)),
-    m.dark,
-    [0, 0, 1],
-  );
-  const brow = edge.slice(0, 9).map((p) => at(...p, -0.006));
-  outline(d, brow, 0.016, m.dark, false);
-  for (let i = 0; i < brow.length - 1; i++) {
-    const a = brow[i],
-      b = brow[i + 1];
-    quad(d, a, b, [b[0] * 0.82, 1.58, 1.42], [a[0] * 0.82, 1.58, 1.42], m.dark, [0, 1, 0]);
-  }
-  for (const [n, [x, y]] of centers.entries()) {
-    sheet(
-      d,
-      rect(x - 0.008, y, 0.326, 0.222, z - 0.006),
-      black,
-      [0, 0, -1],
-      [rect(x, y, 0.24384, 0.18288, z - 0.006)],
-    );
-    for (let i = 0; i < 12; i++)
-      d.box([0.009, 0.005, 0.004], [x + 0.11 - i * 0.019, y - 0.105, z - 0.013], m.accent);
-    const column = n === 0 ? x - 0.143 : x + 0.145;
-    for (const yy of [-0.084, -0.045, 0.003, 0.05, 0.088])
-      pt.knob(column, y + yy, z - 0.015, 0.008);
-    for (let row = 0; row < 3; row++)
-      for (let col = 0; col < 2; col++)
-        d.box(
-          [0.009, 0.005, 0.004],
-          [column + col * 0.011 - 0.005, y - 0.057 - row * 0.01, z - 0.015],
-          m.accent,
-        );
-    d.text('GARMIN', [x, y + 0.103, z - 0.012], 0.0045, Math.PI, ink);
-  }
-  // Scale the adaptable PFD geometry uniformly to a 12-inch display; physical bezels remain type-specific.
-  const displays = group(cabin, 'Cirrus-displays', [0, 0, z]);
-  displays.scale.setScalar(12 / 10.4);
-  const dd = detailKit(displays, 'Cirrus-display-surfaces'),
-    di = instrumentGeometry(displays, 'Cirrus'),
-    q = 10.4 / 12;
-  const sources = addG1000Readouts({
-    cabin: displays,
-    d: dd,
-    instruments: di,
-    prefix: 'Cirrus',
-    pfd: centers[0].map((v) => v * q),
-    mfd: centers[1].map((v) => v * q),
-    z: 0,
-    maxRpm: 2500,
-    tapeMax: 240,
-    mfdReadouts: false,
+  // Black surround of the displays between the pods.
+  const inner = [
+    [150, 252],
+    [150, 68],
+    [250, 52],
+    [427, 45],
+    [604, 52],
+    [704, 68],
+    [704, 252],
+  ].map(([u, v]) => photo(u, v, z - 0.003));
+  sheet(d, inner, black, [0, 0, -1]);
+  const overhang = (_, y) => 0.03 + 0.045 * smoothstep(1.5, 1.64, y);
+  coaming(d, {
+    outline: arch,
+    z,
+    overhang,
+    thickness: 0.04,
+    fit,
+    material: hide,
+    middle: [middle, 1.5],
+    // The deck falls away to the foot of the windscreen, far ahead on the cowl.
+    sill: (x, y) => {
+      const reach = Math.sign(x) * Math.min(Math.abs(x), 0.5);
+      return [reach, Math.min(y, m.crownAt(1.575, Math.abs(reach)) - 0.006), 1.575];
+    },
   });
-  const [mx, my] = centers[1].map((v) => v * q);
-  sheet(dd, rect(mx, my, 0.211328, 0.158496, 0.003), di.black, [0, 0, -1]);
-  for (const [label, dy] of [
-    ['POWER --', 0.06],
-    ['RPM', 0.037],
-    ['MAN --', 0.005],
-    ['FF --', -0.015],
-    ['OIL --', -0.035],
-    ['FUEL --', -0.055],
-  ])
-    dd.text(label, [mx + 0.077, my + dy, -0.002], 0.0045, Math.PI, di.ink);
-  di.readout('MFD-rpm', [mx + 0.075, my + 0.023, -0.003], 'rpmDisplay', 4, 0.0075, di.ink);
-  dd.rod([mx + 0.045, my - 0.074, 0], [mx + 0.045, my + 0.074, 0], 0.0006, di.ink);
-  dd.text('MAP DATA', [mx - 0.025, my + 0.01, 0], 0.009, Math.PI, di.ink, 'display');
-  dd.text('UNAVAILABLE', [mx - 0.025, my - 0.006, 0], 0.007, Math.PI, di.ink, 'display');
-  dd.finish();
-  Object.assign(sources, { flapPosition: { component: 'aircraftState', path: ['flapPosition'] } });
-  // Switch bolster and center keypad, AFCS and audio panel. All unsupported selections stay unlit.
-  d.box([0.83, 0.04, 0.05], at(705, 278, 0.012), m.dark);
-  for (let i = 0; i < 12; i++) {
-    pt.knob(px(432 + i * 14), py(264), z - 0.025, 0.0045);
-    d.rod(at(432 + i * 14, 264, -0.026), at(432 + i * 14, 258, -0.04), 0.0022, m.metal);
-  }
-  for (const [u, v] of [
-    [406, 140],
-    [969, 140],
-    [632, 343],
-    [848, 342],
-  ])
-    pt.vent(px(u), py(v), z - 0.02, 'round', v > 300 ? 0.068 : 0.049);
-  // The ignition key is a control station (end of this function).
-  d.text('IGNITION', at(391, 193, -0.02), 0.005, Math.PI, ink);
-  for (const [u, v] of [
-    [982, 203],
-    [983, 241],
-  ])
-    pt.knob(px(u), py(v), z - 0.026, 0.018);
-  d.text('CABIN AIR', at(980, 174, -0.024), 0.005, Math.PI, ink);
-  const lowerEdge = [
-    [342, 279],
-    [640, 279],
-    [665, 294],
-    [812, 294],
-    [839, 280],
-    [1035, 279],
-    [1035, 394],
-    [820, 397],
-    [816, 450],
-    [671, 450],
-    [666, 396],
-    [359, 395],
-  ];
-  const md = [px(511), py(345)],
-    hw = 0.074,
-    hh = 0.041;
-  sheet(
+  // The stitch line round the hood's face.
+  outline(
     d,
-    lowerEdge.map((p) => at(...p, -0.03)),
-    face,
-    [0, 0, -1],
-    [
-      rect(md[0] + 0.034, md[1], 0.057, 0.043, z - 0.03),
-      rect(md[0] - 0.04, md[1], 0.059, 0.043, z - 0.03),
-    ],
-  );
-  // MD302 left attitude / right air-data windows, with real holes for the moving horizon.
-  sheet(
-    d,
-    rect(md[0], md[1], hw * 2, hh * 2, z - 0.034),
-    black,
-    [0, 0, -1],
-    [
-      rect(md[0] + 0.034, md[1], 0.057, 0.043, z - 0.034),
-      rect(md[0] - 0.04, md[1], 0.059, 0.043, z - 0.034),
-    ],
-  );
-  inst.horizon('MD302-horizon', [md[0] + 0.034, md[1], z - 0.025], 0.057, 0.043);
-  d.box([0.059, 0.043, 0.003], [md[0] - 0.04, md[1], z - 0.028], black);
-  inst.readout(
-    'MD302-speed',
-    [md[0] - 0.027, md[1] + 0.008, z - 0.036],
-    'knots',
-    3,
-    0.008,
-    ink,
+    arch
+      .slice(2, -2)
+      .map(([x, y]) => [middle + (x - middle) * 1.062, y + 0.021 * smoothstep(1.5, 1.6, y), 0])
+      .map(([x, y]) => [x, y, z - overhang(x, y) - 0.0165]),
+    0.0009,
+    stitch,
     false,
-    true,
   );
-  inst.readout(
-    'MD302-altitude',
-    [md[0] - 0.04, md[1] - 0.009, z - 0.036],
-    'feet',
-    5,
-    0.006,
-    ink,
-    true,
-    true,
+  const centers = [277.5, 558.5].map((u) => [spot(u, 0)[0], 1.54]);
+  g1000Screens(cabin, 'Cirrus', {
+    pfd: centers[0],
+    mfd: centers[1],
+    z: z - 0.004,
+    unit: 'perspective',
+  });
+  const sources = g1000Sources(derived, 2500);
+  Object.assign(sources, { flapPosition: { component: 'aircraftState', path: ['flapPosition'] } });
+  // Display backup button between the units.
+  d.add(
+    new T.CylinderGeometry(0.0062, 0.0068, 0.007, 14).rotateX(-Math.PI / 2),
+    red,
+    photo(418, 68, z - 0.008),
   );
-  d.text('TAS GEO', [md[0] - 0.04, md[1] + 0.019, z - 0.037], 0.0035, Math.PI, ink);
-  pt.knob(md[0] + 0.005, md[1] - 0.028, z - 0.043, 0.006);
-  const pedestal = group(cabin, 'Cirrus-console', [0, 1.05, 1.27]),
-    cd = detailKit(pedestal, pedestal.name);
-  beveledBox(cd, [0.19, 0.44, 0.16], [0, 0.18, 0], m.dark, 0.018);
-  cd.finish();
-  for (const [u, v, w, h] of [
-    [740, 337, 141, 126],
-    [741, 425, 141, 53],
-    [741, 473, 141, 31],
-  ]) {
-    beveledBox(d, [w * k, h * k, 0.016], at(u, v, -0.04), black, 0.005);
-  }
-  for (let row = 0; row < 3; row++)
-    for (let col = 0; col < 10; col++) {
-      const u = 691 + col * 11.7,
-        v = 352 + row * 16;
-      d.box([0.011, 0.01, 0.006], at(u, v, -0.052), m.accent);
-      d.text(
-        ['QWERTYUIOP', 'ASDFGHJKL ', 'ZXCVBNM   '][row][col],
-        at(u, v, -0.056),
-        0.005,
-        Math.PI,
-        ink,
-      );
-    }
-  for (const [u, v] of [
-    [694, 288],
-    [740, 288],
-    [793, 288],
-    [692, 415],
-    [793, 415],
+  // Pods: fresh-air outlets, placards, the ignition key (a control station) and cabin air knobs.
+  for (const u of [118, 730])
+    ventOutlet(d, {
+      at: photo(u, 122, z - 0.002),
+      radius: 0.022,
+      ring: bronze,
+      ball: black,
+      vane: m.dark,
+    });
+  for (const [text, u, v, h] of [
+    ['EMERGENCY EXIT: HAMMER IN ARMREST', 111, 84, 0.0026],
+    ['NORMAL CATEGORY AIRPLANE', 111, 152, 0.0032],
+    ['NO AEROBATIC MANEUVERS', 111, 158, 0.0032],
+    ['INCLUDING SPINS', 111, 164, 0.0032],
+    ['VO 140 KIAS', 111, 174, 0.0032],
+    ['IGNITION', 111, 186, 0.0038],
+    ['FASTEN SEATBELTS', 735, 152, 0.0032],
+    ['NO SMOKING', 735, 158, 0.0032],
   ])
-    pt.knob(px(u), py(v), z - 0.06, 0.009);
-  for (let row = 0; row < 3; row++)
-    for (let col = 0; col < 6; col++)
-      d.box([0.013, 0.008, 0.004], at(710 + col * 15, 285 + row * 15, -0.056), m.accent);
-  d.box([0.017, 0.012, 0.006], at(743, 419, -0.058), mat('Cirrus-level-button', '#398dba'));
-  d.text('LVL', at(743, 419, -0.062), 0.004, Math.PI, ink);
-  for (let row = 0; row < 2; row++)
-    for (let col = 0; col < 6; col++)
-      d.box([0.012, 0.006, 0.004], at(702 + col * 15, 465 + row * 12, -0.055), m.accent);
-  d.text('FMS / AFCS INOP', at(742, 398, -0.057), 0.004, Math.PI, ink);
-  // Live flap annunciators are based on measured travel, with a dark interval between detents.
-  const consoleFace = group(cabin, 'Cirrus-inclined-console', [0, 1.1, 0.87]),
-    consoleDetail = detailKit(consoleFace, consoleFace.name);
-  consoleFace.rotation.x = 1.2;
-  beveledBox(consoleDetail, [0.21, 0.56, 0.02], [0, 0, 0], face, 0.008);
-  for (const side of [-1, 1])
-    quad(
-      d,
-      [side * 0.105, 0.85, 0.61],
-      [side * 0.105, 0.85, 1.14],
-      [side * 0.105, 1.2, 1.14],
-      [side * 0.105, 1, 0.61],
-      face,
-      [side, 0, 0],
+    d.text(text, photo(u, v, z - 0.001), h, Math.PI, black);
+  d.add(place(roundedBox([0.062, 0.094, 0.006], 0.004, 1, 2), photo(735, 209, z - 0.002)), black);
+  rotaryKnobs(d, [spot(735, 190), spot(735, 228)], z - 0.005, {
+    knob: m.dark,
+    ink,
+    radius: 0.0145,
+    height: 0.016,
+  });
+  for (const [from, colour] of [
+    [0.35, inst.amber],
+    [1.7, mat('Cirrus-cold-arc', '#3d8fc0')],
+  ])
+    d.add(
+      new T.RingGeometry(0.0175, 0.02, 10, 1, from, 1.1).rotateY(Math.PI),
+      colour === inst.amber ? red : colour,
+      photo(735, 228, z - 0.0056),
     );
+
+  // One leather bolster from door to door: level under the displays, rising outside the hood's
+  // feet to the window sills and reaching aft round the side yokes.
+  const outside = (x) => smoothstep(0.425, 0.475, Math.abs(x - middle)),
+    rise = (x) => 1.4135 + 0.078 * outside(x),
+    front = (x) => 1.102 - 0.085 * smoothstep(0.38, 0.62, Math.abs(x)),
+    foot = 1.252;
+  surface(
+    d,
+    [
+      0.66, 0.62, 0.57, 0.53, 0.5, 0.45, 0.38, 0.28, 0.12, -0.04, -0.2, -0.32, -0.38, -0.42, -0.5,
+      -0.57, -0.62, -0.66,
+    ].map((x) => {
+      const y = rise(x),
+        zf = front(x);
+      return [
+        [y, 1.5],
+        [y, zf + 0.05],
+        [y - 0.009, zf + 0.018],
+        [y - 0.034, zf + 0.002],
+        [(y + foot) / 2, zf - 0.004],
+        [foot + 0.034, zf + 0.004],
+        [foot + 0.01, zf + 0.022],
+        [foot, zf + 0.05],
+        [foot + 0.008, 1.36],
+      ].map(([yy, zz]) => fit([x, yy, zz], 0.006));
+    }),
+    hide,
+    { toward: (_, y, zz) => [0, y - 1.33, zz > 1.3 ? 0 : -0.3], crease: 60 },
+  );
+  // Switch row on the ledge under the pilot's display, three dimmers at its inboard end.
+  d.add(
+    place(roundedBox([0.244, 0.021, 0.02], 0.004, 1, 2), photo(251, 257, front(0.28) + 0.004)),
+    black,
+  );
+  const keys = ['BAT1', 'BAT2', 'ALT1', 'ALT2', 'AVN', 'PUMP', 'NAV', 'STRB', 'LAND', 'PITOT'];
+  keys.forEach((text, i) => {
+    const [x, y] = spot(163 + i * 14.4, 258);
+    d.add(
+      place(roundedBox([0.0125, 0.0095, 0.006], 0.0015, 1, 1), [
+        x,
+        y - 0.0015,
+        front(0.28) - 0.008,
+      ]),
+      stack,
+    );
+    d.text(text, [x, y + 0.0062, front(0.28) - 0.0066], 0.0028, Math.PI, ink);
+  });
+  rotaryKnobs(
+    d,
+    [316, 329, 342].map((u) => spot(u, 256)),
+    front(0.28) - 0.006,
+    { knob: m.dark, ink, radius: 0.0062, height: 0.011 },
+  );
+  // MD302 standby suite in its plate, and the two large outlets either side of the stack.
+  const suite = spot(241, 326),
+    face = (x) => front(x) - 0.004;
+  d.add(
+    place(roundedBox([0.172, 0.088, 0.008], 0.006, 1, 2), [...suite, face(0.29) - 0.001]),
+    black,
+  );
+  glassScreen(cabin, 'Cirrus-MD302', {
+    at: [suite[0], suite[1], face(0.29) - 0.006],
+    size: [0.128, 0.043],
+    page: 'standby',
+    style: 'garmin',
+    bezel: { width: [0.01, 0.0195], depth: 0.01, colour: '#17191b' },
+  });
+  rotaryKnobs(d, [[suite[0] + 0.005, suite[1] - 0.031]], face(0.29) - 0.014, {
+    knob: m.dark,
+    ink,
+    radius: 0.0062,
+    height: 0.01,
+  });
+  for (const u of [375, 587])
+    ventOutlet(d, {
+      at: photo(u, 324, face(0.1) - 0.002),
+      radius: 0.029,
+      ring: bronze,
+      ball: black,
+      vane: m.dark,
+    });
+
+  // Centre stack and console: flight management keypad, autopilot and audio units, the maker's
+  // plate, then the engine controls, flap switch and fuel selector on the slope to the armrest.
+  const stackZ = 1.084,
+    top = graph([
+      [0.26, 1.048],
+      [0.62, 1.062],
+      [1.0, 1.1],
+      [1.05, 1.122],
+    ]);
+  consoleBlock(d, {
+    width: 0.178,
+    bevel: 0.007,
+    profile: [
+      [1.4, 1.415],
+      [stackZ, 1.415],
+      [stackZ, 1.172],
+      [1.05, 1.122],
+      [1.0, 1.1],
+      [0.62, 1.062],
+      [0.26, 1.048],
+      [0.25, 0.725],
+      [1.4, 0.725],
+    ],
+    material: stack,
+  });
+  const unit = (name, v, [w, h], buttons, knobs) =>
+    glassScreen(cabin, `Cirrus-${name}`, {
+      at: photo(481, v, stackZ - 0.001),
+      size: [0, 0],
+      bezel: {
+        around: { left: w / 2, right: w / 2, top: h / 2, bottom: h / 2 },
+        depth: 0.008,
+        colour: '#1d2022',
+        keyColour: '#4b5256',
+        buttons,
+        knobs,
+      },
+    });
+  const grid = (cols, rows, [x0, y0], [dx, dy], [w, h]) =>
+    Array.from({ length: cols * rows }, (_, i) => [
+      x0 + (i % cols) * dx,
+      y0 - Math.floor(i / cols) * dy,
+      w,
+      h,
+    ]);
+  unit(
+    'keypad',
+    304,
+    [0.166, 0.112],
+    [
+      ...grid(3, 2, [-0.044, 0.041], [0.0135, 0.0105], [0.0105, 0.006]),
+      ...grid(3, 2, [0.018, 0.041], [0.0135, 0.0105], [0.0105, 0.006]),
+      ...grid(7, 4, [-0.04, 0.008], [0.0113, 0.0128], [0.0088, 0.0088]),
+      ...grid(3, 4, [0.046, 0.008], [0.0118, 0.0128], [0.0096, 0.0096]),
+    ],
+    [
+      [-0.064, 0.036, 0.0085],
+      [-0.064, 0.002, 0.0085],
+      [-0.064, -0.03, 0.0085],
+      [0.001, 0.036, 0.0095],
+      [0.066, 0.036, 0.0085],
+    ],
+  );
+  unit(
+    'autopilot',
+    370,
+    [0.166, 0.044],
+    [
+      ...grid(5, 2, [-0.066, 0.008], [0.0165, 0.017], [0.0125, 0.0075]),
+      ...grid(4, 2, [0.026, 0.008], [0.0135, 0.017], [0.0105, 0.0075]),
+    ],
+    [],
+  );
+  unit(
+    'audio',
+    402,
+    [0.166, 0.029],
+    grid(9, 2, [-0.05, 0.0055], [0.0125, 0.011], [0.0098, 0.0062]),
+    [
+      [-0.07, 0, 0.006],
+      [0.07, 0, 0.0075],
+    ],
+  );
+  // The blue LEVEL key and the autopilot's pitch wheel.
+  d.add(
+    place(roundedBox([0.012, 0.008, 0.004], 0.0015, 1, 1), [
+      0.0005 + 0.0165 / 2,
+      spot(0, 363)[1],
+      stackZ - 0.012,
+    ]),
+    mat('Cirrus-level-button', '#398dba'),
+  );
+  d.add(
+    place(
+      new T.CylinderGeometry(0.012, 0.012, 0.006, 16),
+      [-0.016, spot(0, 370)[1], stackZ - 0.006],
+      [0, 0, Math.PI / 2],
+    ),
+    black,
+  );
+  const plate = photo(481, 431, stackZ - 0.002);
+  d.add(place(roundedBox([0.17, 0.033, 0.005], 0.002, 1, 1), plate), pod);
+  d.text('CIRRUS', [0, plate[1] + 0.004, plate[2] - 0.0032], 0.0135, Math.PI, black);
+  d.text('AIRCRAFT', [0, plate[1] - 0.0085, plate[2] - 0.0032], 0.0062, Math.PI, black);
+
+  // Console top, a face lying on the slope: local +Y runs forward, -Z up at the pilot.
+  const consoleFace = group(cabin, 'Cirrus-inclined-console', [0, top(0.84) + 0.0015, 0.84]),
+    consoleDetail = detailKit(consoleFace, consoleFace.name);
+  consoleFace.rotation.x = Math.PI / 2 - 0.1;
   // Flap selector: an airfoil-knob lever in a slotted gate (UP, 50%, 100%).
-  const flap = group(consoleFace, 'Cirrus-flap-selector', [-0.03, 0.08, -0.012]),
+  const flapX = -0.058,
+    flap = group(consoleFace, 'Cirrus-flap-selector', [flapX, 0.095, -0.004]),
     fd = detailKit(flap, flap.name);
-  flapSelectorGeometry(fd, { style: 'airfoil', scale: 1.15 });
+  flapSelectorGeometry(fd, { style: 'airfoil', scale: 1.1 });
   fd.finish();
-  consoleDetail.add(place(roundedBox([0.014, 0.09, 0.002], 0.002), [-0.03, 0.045, -0.0105]), black);
+  consoleDetail.add(place(roundedBox([0.05, 0.12, 0.002], 0.003), [-0.052, 0.062, 0]), black);
+  consoleDetail.add(place(roundedBox([0.012, 0.09, 0.002], 0.002), [flapX, 0.06, -0.0012]), m.dark);
   bindings.push({
     node: flap.name,
     source: 'flapPosition',
@@ -872,6 +974,7 @@ function cockpit(root, m) {
     axis: 'y',
     scale: -0.07,
   });
+  // Live flap annunciators are based on measured travel, with a dark interval between detents.
   for (const [i, label, target] of [
     [0, 'UP', 0],
     [1, '50', 0.5],
@@ -883,29 +986,36 @@ function cockpit(root, m) {
     derived[delta] = { op: 'subtract', args: ['flapPosition', target] };
     derived[abs] = { op: 'abs', args: [delta] };
     derived[on] = { op: 'less', args: [abs, 0.012] };
-    const pos = [-0.07, 0.105 - i * 0.035, -0.012],
+    const pos = [-0.034, 0.095 - i * 0.035, -0.0025],
       lamp = group(consoleFace, `Cirrus-flap-lamp-${i}`, pos),
       ld = detailKit(lamp, lamp.name);
-    ld.add(new T.CircleGeometry(0.005, 12).rotateY(Math.PI), i ? inst.amber : d.green);
+    ld.add(new T.CircleGeometry(0.0045, 12).rotateY(Math.PI), i ? inst.amber : d.green);
     ld.finish();
     bindings.push({ node: lamp.name, source: on, property: 'visible', scale: 1, missing: 'hide' });
-    consoleDetail.text(label, [pos[0] + 0.045, pos[1], pos[2] - 0.003], 0.006, Math.PI, ink);
+    consoleDetail.text(label, [pos[0], pos[1] - 0.012, -0.0025], 0.006, Math.PI, ink);
   }
+  consoleDetail.text('FLAPS', [-0.052, 0.114, -0.0025], 0.0055, Math.PI, ink);
+  for (const [text, x, y] of [
+    ['POWER', 0.028, -0.04],
+    ['MIXTURE', -0.036, -0.04],
+    ['LEFT', 0.05, -0.26],
+    ['RIGHT', -0.05, -0.26],
+  ])
+    consoleDetail.text(text, [x, y, -0.0005], 0.0055, Math.PI, ink);
   consoleDetail.finish();
-  beveledBox(d, [0.21, 0.24, 0.9], [0, 0.87, 0.43], face, 0.03);
-  beveledBox(d, [0.19, 0.07, 0.34], [0, 1.01, 0.06], leather, 0.025);
-  for (const [x, label, col] of [
-    [0.045, 'power', black],
-    [-0.045, 'mixture', red],
+  for (const [x, label] of [
+    [0.028, 'power'],
+    [-0.036, 'mixture'],
   ]) {
+    const at = [x, top(0.72) + 0.001, 0.72];
+    d.add(place(roundedBox([0.014, 0.11, 0.003], 0.003), at, [Math.PI / 2 - 0.1, 0, 0]), black);
     // Single power lever with the broad Cirrus grip; the red mixture lever beside it.
-    const g = group(cabin, `Cirrus-${label}`, [x, 1, 0.56]),
+    const g = group(cabin, `Cirrus-${label}`, [x, at[1] - 0.03, 0.72]),
       ld = detailKit(g, g.name);
-    void col;
     if (label === 'power') {
-      leverGeometry(ld, { style: 'throttle-t', height: 0.09, rake: 0.02, scale: 1.25 });
-      ld.add(place(roundedBox([0.066, 0.006, 0.026], 0.003), [0, 0.124, 0.02]), m.metal);
-    } else leverGeometry(ld, { style: 'mixture', height: 0.085, rake: 0.02, scale: 0.9 });
+      leverGeometry(ld, { style: 'throttle-t', height: 0.1, rake: 0.02, scale: 1.2 });
+      ld.add(place(roundedBox([0.062, 0.006, 0.026], 0.003), [0, 0.133, 0.02]), m.metal);
+    } else leverGeometry(ld, { style: 'mixture', height: 0.095, rake: 0.02, scale: 0.9 });
     ld.finish();
     if (label === 'power')
       bindings.push({
@@ -917,83 +1027,65 @@ function cockpit(root, m) {
         scale: 0.7,
       });
   }
-  d.ring(0.032, 0.004, [0, 1.005, 0.27], m.metal, 'y');
-  d.rod([0, 1.014, 0.27], [0.026, 1.014, 0.28], 0.007, red);
+  // Fuel selector, then the leather armrest over the storage box between the seats.
+  d.add(new T.CylinderGeometry(0.036, 0.038, 0.006, 24), black, [0, top(0.53) + 0.002, 0.53]);
+  d.add(place(roundedBox([0.016, 0.018, 0.072], 0.006, 1, 2), [0, top(0.53) + 0.013, 0.535]), red);
+  d.add(place(roundedBox([0.15, 0.05, 0.38], 0.018, 2, 3), [0, 1.068, 0.06]), leather);
+  beveledBox(d, [0.14, 0.32, 0.37], [0, 0.885, 0.06], stack, 0.012);
+
   for (const side of [-1, 1]) {
-    // A Cirrus side yoke translates for pitch and rotates about its shaft for roll.
-    // A fixed sleeve on the outboard ledge accepts the sliding shaft.
-    d.box([0.139, 0.094, 0.12], [side * 0.589, 1.25, 1.058], m.dark);
-    // Side yoke: a chrome tube sliding out of the side panel, ending in a swept handle that
-    // rises inboard to a switch head (trim hat, red autopilot disconnect).
-    const g = group(cabin, `Cirrus-side-yoke-${side}`, [side * 0.56, 1.25, 0.86]),
+    // Cirrus side yoke: a short leather handle out of the bolster that slides for pitch and
+    // turns about its shaft for roll, leaning inboard to a switch head.
+    const root = [side * 0.478, 1.337, front(0.478)],
+      g = group(cabin, `Cirrus-side-yoke-${side}`, [root[0], root[1], root[2] - 0.085]),
       yd = detailKit(g, g.name),
-      Y = partPalette();
-    yd.add(bar([0, 0, 0.13], [0, 0, -0.045], 0.016, 16), m.metal);
+      Y = partPalette(),
+      lean = [0, 0, side * 0.76],
+      grip = (y, rx, rz) => ({ y, points: contour(0, 0, rx, rz, 16, 2.6) });
+    yd.add(bar([0, 0, 0.12], [0, 0, 0.004], 0.0145, 14), m.metal);
     yd.add(
       place(
-        lathe(
-          [
-            [0.019, 0],
-            [0.021, 0.006],
-            [0.021, 0.03],
-            [0.017, 0.034],
-          ],
-          16,
+        loftUp([
+          grip(-0.088, 0.013, 0.015),
+          grip(-0.08, 0.019, 0.022),
+          grip(-0.03, 0.02, 0.024),
+          grip(0.03, 0.021, 0.024),
+          grip(0.066, 0.023, 0.026),
+          grip(0.08, 0.022, 0.024),
+          grip(0.086, 0.017, 0.018),
+        ]),
+        [0, 0, 0],
+        lean,
+      ),
+      hide,
+    );
+    for (const s of [-1, 1])
+      yd.add(
+        place(
+          bar([s * 0.0185, -0.076, -0.0145], [s * 0.0215, 0.07, -0.0165], 0.0008, 3),
+          [0, 0, 0],
+          lean,
         ),
-        [0, 0, -0.04],
-        [-Math.PI / 2, 0, 0],
-      ),
-      Y.grip,
-    );
-    yd.add(
-      tube(
-        [
-          [0, 0, -0.07],
-          [-side * 0.02, 0.012, -0.095],
-          [-side * 0.055, 0.045, -0.11],
-          [-side * 0.08, 0.085, -0.11],
-        ],
-        0.016,
-        14,
-      ),
-      Y.grip,
-    );
-    yd.add(
-      place(
-        loftUp(
-          [0, 0.022, 0.04, 0.048].map((yy, i) => ({
-            y: yy,
-            points: contour(
-              0,
-              0,
-              [0.017, 0.021, 0.02, 0.012][i],
-              [0.019, 0.024, 0.022, 0.014][i],
-              16,
-              2.4,
-            ),
-          })),
-        ),
-        [-side * 0.084, 0.085, -0.11],
-        [0, 0, side * 0.35],
-      ),
-      Y.grip,
-    );
-    yd.add(place(roundedBox([0.012, 0.007, 0.012], 0.002, 1), [-side * 0.1, 0.13, -0.11]), Y.black);
-    yd.add(place(roundedBox([0.012, 0.007, 0.009], 0.002, 1), [-side * 0.08, 0.127, -0.125]), red);
+        stitch,
+      );
+    const head = (geometry, at) => place(place(geometry, at), [0, 0, 0], lean);
+    yd.add(head(roundedBox([0.026, 0.004, 0.026], 0.004, 1, 2), [0, 0.087, 0]), Y.black);
+    yd.add(head(new T.CylinderGeometry(0.0058, 0.0062, 0.006, 12), [-0.004, 0.091, -0.006]), red);
+    yd.add(head(new T.CylinderGeometry(0.0045, 0.0055, 0.009, 10), [0.006, 0.092, 0.006]), Y.grip);
     yd.finish();
     d.add(
       place(
         lathe(
           [
-            [0.017, 0],
-            [0.034, 0],
+            [0.0155, -0.004],
+            [0.036, -0.004],
             [0.034, 0.006],
-            [0.02, 0.01],
-            [0.017, 0.01],
+            [0.025, 0.014],
+            [0.0155, 0.018],
           ],
           18,
         ),
-        [side * 0.56, 1.25, 1.0],
+        root,
         [-Math.PI / 2, 0, 0],
       ),
       m.dark,
@@ -1016,137 +1108,243 @@ function cockpit(root, m) {
         scale: -j * 0.04,
       });
     }
-    beveledBox(d, [0.035, 0.3, 1.4], [side * 0.61, 1.04, 0.13], leather, 0.01);
-    d.rod([side * 0.585, 1.16, -0.13], [side * 0.585, 1.16, 0.5], 0.025, m.dark);
-    d.box([0.02, 0.03, 0.14], [side * 0.578, 1.11, 0.27], m.metal);
-    // Sun visors stow flat against the headliner, behind the top of the windscreen.
-    d.box([0.24, 0.01, 0.23], [side * 0.3, 2, 0.54], m.dark);
-    d.rod([side * 0.4, 2, 0.56], [side * 0.405, 2.018, 0.56], 0.006, m.metal);
   }
+
   // Cabin floor trimmed to the rounded belly; a flat box cut through the skin fore and aft.
-  fittedFloor(d, m.rings, m.dark, { y: 0.7375, front: 1.46, back: -1.08, width: 1.2 });
-  // Five-seat cabin: two deeply bolstered front seats and a rear 60/40 bench with center belt.
-  for (const [n, x, zz, w] of [
-    [0, 0.31, 0.28, 0.48],
-    [1, -0.31, 0.28, 0.48],
-    [2, 0.345, -0.73, 0.4],
-    [3, 0, -0.73, 0.29],
-    [4, -0.345, -0.73, 0.4],
-  ]) {
-    const sg = group(cabin, `Cirrus-seat-${n}`, [x, 0.95, zz]),
-      sd = detailKit(sg, sg.name);
-    beveledBox(sd, [w, 0.13, 0.49], [0, 0, 0], leather, 0.04);
-    beveledBox(sd, [w * 0.72, 0.025, 0.38], [0, 0.075, 0.015], insert, 0.015);
-    const back = beveledBox(sd, [w, 0.56, 0.12], [0, 0.32, -0.2], leather, 0.04);
-    back.rotation.x = -0.12;
-    beveledBox(sd, [w * 0.65, 0.41, 0.025], [0, 0.34, -0.129], insert, 0.025);
-    if (n !== 3) beveledBox(sd, [w * 0.64, 0.18, 0.11], [0, 0.69, -0.25], leather, 0.03);
-    sd.rod([-w * 0.36, 0.09, -0.12], [w * 0.34, 0.09, 0.13], 0.012, m.dark);
-    sd.box([0.034, 0.014, 0.025], [0.02, 0.105, 0], m.metal);
-    if (n !== 3) sd.rod([-w * 0.35, 0.61, -0.13], [w * 0.29, 0.1, -0.09], 0.014, m.dark);
-    sd.finish();
-  }
-  // Baggage floor follows the tapering tail cone instead of standing out of it.
-  fittedFloor(d, m.rings, m.accent, {
+  const floor = 0.7375;
+  fittedFloor(d, m.rings, carpet, { y: floor, front: 1.46, back: -1.12, width: 1.26 });
+  const upholstery = {
+    cushion: leather,
+    trim: piping,
+    metal: m.metal,
+    strap: belt,
+    buckle: m.metal,
+  };
+  for (const x of [-0.32, 0.32])
+    crewSeat(d, 'light', {
+      at: [x, 1.045, 0.35],
+      width: 0.46,
+      floor: 1.045 - floor,
+      recline: 0.24,
+      armrests: 'none',
+      palette: upholstery,
+    });
+  // Rear bench for three.
+  crewSeat(d, 'bench', {
+    at: [0, 1.04, -0.68],
+    places: 3,
+    width: 0.375,
+    floor: 1.04 - floor,
+    palette: upholstery,
+  });
+  // Baggage floor follows the tapering tail cone, up a step behind the bench.
+  fittedFloor(d, m.rings, carpet, {
     y: 0.845,
-    front: -1.175,
-    back: -1.725,
+    front: -1.1,
+    back: -1.76,
     width: 0.98,
     thickness: 0.03,
   });
-  sheet(
-    d,
-    [0.84, 1.64].flatMap((y, n) => {
-      const x = m.halfWidth(-1.74, y) - 0.015;
-      return n
-        ? [
-            [x, y, -1.74],
-            [-x, y, -1.74],
-          ]
-        : [
-            [-x, y, -1.74],
-            [x, y, -1.74],
-          ];
-    }),
-    leather,
-    [0, 0, 1],
-  );
-  beveledBox(d, [0.15, 0.025, 0.2], [0, 2.015, 0.41], leather, 0.012);
-  d.box([0.075, 0.015, 0.06], [0, 1.997, 0.41], red);
-  d.text('CAPS', [0, 1.98, 0.35], 0.009, Math.PI, ink);
-  inst.headingDrum('compass', [0, 1.96, 0.65], 0.021, 'trueHeading');
-  d.rod([0, 1.98, 0.68], [0, 2.025, 0.65], 0.008, m.metal);
-  // Gray molded sidewalls from the floor round the door windows, a light headliner, and trim
-  // over the painted windscreen frame: from the seat the inside of the painted skin showed white.
+  cockpitBulkhead(d, root, {
+    z: -1.11,
+    yFrom: 0.72,
+    yTo: 0.85,
+    material: carpet,
+    steps: 3,
+    inset: 0.01,
+    normal: [0, 0, 1],
+  });
+  cockpitBulkhead(d, root, {
+    z: -1.75,
+    yFrom: 0.82,
+    yTo: 1.735,
+    material: band,
+    steps: 14,
+    inset: 0.01,
+    normal: [0, 0, 1],
+  });
+
+  // Side panels: a leather band under the sill, an armrest with the door lever ahead of it and
+  // a stitched pocket below.
+  const sill = 1.476,
+    base = floor - 0.004,
+    arm = 1.235,
+    rows = armrestRows(arm);
+  for (const side of [-1, 1]) {
+    const card = {
+      side,
+      wall: m.halfWidth,
+      inset: 0.008,
+      material: sidewall,
+      split: [11, band],
+    };
+    for (const [from, to, armrest, marks] of [
+      [1.09, -0.175, { y: arm, from: -0.05, to: 0.62, reach: 0.05 }, [0.6, 0.55, 0.05, 0]],
+      [-0.185, -1.09, { y: arm, from: -0.86, to: -0.3, reach: 0.036 }, [-0.34, -0.8]],
+    ])
+      wallPanel(d, {
+        ...card,
+        zs: panelStations(from, to, marks, 0.22),
+        ys: rows(base, sill),
+        depth: armrestDepth({ front: from, back: to, bottom: base, top: sill, armrest }),
+      });
+    mapPocket(d, {
+      side,
+      wall: m.halfWidth,
+      front: 0.8,
+      back: 0.36,
+      bottom: 0.84,
+      top: 1.05,
+      inset: 0.024,
+      material: band,
+      dark: m.dark,
+    });
+    const x = side * (m.halfWidth(0.72, 1.34) - 0.028);
+    d.add(place(roundedBox([0.008, 0.05, 0.15], 0.003, 1, 2), [x, 1.335, 0.74]), m.dark);
+    d.add(
+      place(roundedBox([0.013, 0.02, 0.115], 0.005, 1, 2), [x - side * 0.012, 1.335, 0.727]),
+      m.metal,
+    );
+  }
   // A firewall closes the footwell, which ran on into the white inside of the lower cowl.
-  cockpitBulkhead(d, root, { z: 1.47, yFrom: 0.68, yTo: 1.3, material: m.dark });
+  cockpitBulkhead(d, root, { z: 1.47, yFrom: 0.68, yTo: 1.4, material: m.dark });
   cabinLiner(d, root, {
     zFrom: 1.48,
-    zTo: -1.72,
+    zTo: 1.07,
     yFrom: 0.7,
     yTo: 1.5,
     material: sidewall,
-    zSteps: 14,
-    rows: 4,
+    zSteps: 2,
+    rows: 3,
+    reach: 0.74,
+  });
+  // Behind the foot of the door post, where the lining of the posts below leaves a hairline.
+  cabinLiner(d, root, {
+    zFrom: 1.27,
+    zTo: 1.17,
+    yFrom: 1.56,
+    yTo: 1.68,
+    from: 0.46,
+    material: sidewall,
+    zSteps: 1,
+    rows: 1,
+    depth: 2,
+    reach: 0.74,
+    inset: 0.011,
+  });
+  // The baggage bay's walls, and the posts between the windows; the headliner takes over above.
+  cabinLiner(d, root, {
+    zFrom: -1.07,
+    zTo: -1.755,
+    yFrom: 0.8,
+    yTo: 1.55,
+    material: sidewall,
+    zSteps: 4,
+    rows: 3,
+    from: 0.2,
     reach: 0.74,
   });
   cabinLiner(d, root, {
-    zFrom: 1.3,
-    zTo: -1.72,
-    yFrom: 1.48,
-    yTo: 1.96,
+    zFrom: 1.5,
+    zTo: -1.09,
+    yFrom: 1.38,
+    yTo: 1.93,
+    from: 0.46,
     material: sidewall,
-    zSteps: 16,
-    rows: 4,
+    zSteps: 11,
+    rows: 2,
+    depth: 4,
     reach: 0.74,
-    inset: 0.014,
+    // Behind the edges of the side panels and the headliner.
+    inset: 0.01,
   });
-  cabinHeadliner(d, root, {
-    zFrom: 0.64,
-    zTo: -1.72,
-    yFrom: 1.96,
-    material: headliner,
-    zSteps: 12,
-    margin: 0.002,
-  });
-  const ringPoint = (i, j) => [...m.rings[i].points[j], m.rings[i].z];
-  frameTrim(
+  const eaves = graph([
+    [-1.75, 1.52],
+    [-1.2, 1.62],
+    [-0.94, 1.705],
+    [-0.74, 1.785],
+    [-0.46, 1.856],
+    [-0.28, 1.885],
+    [-0.16, 1.93],
+    [0.7, 1.932],
+  ]);
+  headliner(
     d,
     [
-      ringPoint(2, 3),
-      ringPoint(3, 4),
-      ...[4, 3, 2, 1, 0, 19, 18, 17, 16].map((j) => ringPoint(4, j)),
-      ringPoint(3, 16),
-      ringPoint(2, 16),
-    ],
-    sidewall,
-    { center: 1.35 },
+      0.612, 0.607, 0.56, 0.45, 0.2, -0.05, -0.2, -0.32, -0.46, -0.6, -0.74, -0.86, -1, -1.2, -1.45,
+      -1.745,
+    ].map((zz) => {
+      // Its front edge laps over the windscreen's trim, whose corners it covers.
+      const lap = zz > 0.61 ? 0 : 0.018 * smoothstep(0.4, 0.58, zz);
+      return roofStation(zz, {
+        top: (x) => m.crownAt(zz, x) - 0.02 - lap,
+        wall: (y) => m.halfWidth(zz, y) - 0.022 - lap,
+        low: eaves(zz),
+      });
+    }),
+    ceiling,
   );
-  frameTrim(
-    d,
-    [3, 2, 1, 0, 19, 18, 17, 16].map((j) => ringPoint(2, j)),
-    m.dark,
-    { center: 1.35 },
-  );
+  // Moulded trim round every pane, over the seals and the liner's cut edges.
+  for (const { side, loop } of m.windows)
+    glassSurround(d, loop, sidewall, {
+      normal: [-side, 0, 0],
+      inset: 0.02,
+      lap: 0.004,
+      width: 0.034,
+    });
+  glassSurround(d, m.windscreen, sidewall, {
+    toward: [0, 1.4, 0.45],
+    inset: 0.03,
+    lap: 0.01,
+    width: 0.055,
+    // The foot of the windscreen is the hood's.
+    skip: (i) => m.windscreen[i][2] > 1.5 && m.windscreen[(i + 1) % m.windscreen.length][2] > 1.5,
+  });
+  for (const side of [-1, 1])
+    sunVisor(d, {
+      at: [side * 0.27, 1.955, 0.615],
+      size: [0.3, 0.14],
+      rotation: [-0.1, 0, side * -0.14],
+      material: band,
+      metal: m.metal,
+    });
+  // Overhead: map lights and the airframe parachute's red handle in its recess between the seats.
+  d.add(place(roundedBox([0.13, 0.014, 0.3], 0.006, 1, 2), [0, 2.024, 0.36]), sidewall);
+  d.add(place(roundedBox([0.092, 0.004, 0.13], 0.004, 1, 2), [0, 2.016, 0.32]), black);
+  d.add(place(roundedBox([0.07, 0.018, 0.022], 0.006, 1, 2), [0, 2.006, 0.33]), red);
+  d.add(new T.CylinderGeometry(0.007, 0.007, 0.02, 10), red, [0, 2.014, 0.33]);
+  for (const x of [-0.035, 0.035])
+    d.add(new T.CylinderGeometry(0.012, 0.014, 0.006, 14), ink, [x, 2.015, 0.47]);
+  const overhead = group(cabin, 'Cirrus-overhead-legends', [0, 2.0135, 0.28]);
+  overhead.rotation.x = -Math.PI / 2;
+  const od = detailKit(overhead, overhead.name);
+  od.text('CAPS', [0, 0, -0.0005], 0.013, Math.PI, ink);
+  od.finish();
+  whiskyCompass(cabin, 'CirrusStandby', inst, {
+    at: [0, 1.925, 0.86],
+    size: 0.023,
+    mount: [0, m.crownAt(0.84, 0) - 0.012, 0.885],
+  });
   d.finish();
-  // Ignition key at the left of the panel (where the IGNITION legend sits); the parking brake
-  // pull knob low on the left panel, inboard of the side yoke.
+  finishCockpit(cabin, (mesh) => {
+    // Surface preparation may clone materials; names remain stable through batching.
+    const name = mesh.material.name;
+    if ([hide, stack, leather, piping, band, ceiling, carpet].some((each) => each.name === name))
+      return 'vinyl';
+    if (name === pod.name) return 'brushed';
+  });
+  // Ignition key in the left pod, under its legend; the parking brake T-handle hangs under the
+  // bolster outboard of the pilot's knees.
   const stations = [
-    { action: 'engine', style: 'key', at: at(390, 222, -0.001) },
+    { action: 'engine', style: 'key', at: photo(104, 211, z - 0.001) },
     {
       action: 'brake',
       style: 'tee',
-      at: at(400, 372, -0.031),
+      at: [0.33, foot + 0.018, front(0.33) + 0.002],
       label: 'PARK BRAKE',
-      labelAt: [0, 0.022, -0.002],
+      labelAt: [0, 0.018, -0.001],
       labelHeight: 0.0045,
     },
   ];
-  return {
-    nodes: ['cockpit'],
-    sources,
-    derived: { ...di.derived, ...derived },
-    bindings: [...di.bindings, ...bindings],
-    stations,
-  };
+  return { nodes: ['cockpit'], sources, derived, bindings, stations };
 }

@@ -1,9 +1,14 @@
 import { readFile } from 'node:fs/promises';
-import { createAircraftInstrumentViews } from '@bendyline/molen-client/aircraft';
+import {
+  createAircraftInstrumentViews,
+  createAircraftVisual,
+} from '@bendyline/molen-client/aircraft';
 import type { AircraftSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+afterEach(() => vi.unstubAllGlobals());
 
 async function aircraft(slug: string) {
   const base = new URL('../../../content/entities/', import.meta.url);
@@ -36,8 +41,6 @@ describe('external aircraft instruments', () => {
   it.each([
     'p-51',
     'oh-6',
-    'cessna-172s',
-    'cirrus-sr22t',
     'beech-18',
   ])('finds both actual instruments in %s and keeps its authored materials', async (slug) => {
     const source = await aircraft(slug);
@@ -54,8 +57,28 @@ describe('external aircraft instruments', () => {
         expect(mesh.material).toBe(original.material);
       }
     }
-    if (slug === 'cirrus-sr22t' || slug === 'cessna-172s')
-      expect(views[0]?.node).toContain('PFD-speed');
+  });
+
+  it.each([
+    'cessna-172s',
+    'cirrus-sr22t',
+  ])("shows the live scales of %s's glass cockpit, which has no dials to crop", async (slug) => {
+    // A 2D context that accepts any call; only which views there are is under test.
+    const context = new Proxy({}, { get: () => () => ({ addColorStop: () => undefined }) });
+    vi.stubGlobal(
+      'OffscreenCanvas',
+      class {
+        getContext = () => context;
+      },
+    );
+    const { model, spec } = await aircraft(slug);
+    const { displays } = createAircraftVisual(model, spec);
+    if (!displays) throw new Error('Missing live displays');
+    const views = createAircraftInstrumentViews({ model, spec, displays });
+    expect(views.map(({ kind, node, unit }) => [kind, node, unit])).toEqual([
+      ['speed', 'aircraft-displays', 'kt'],
+      ['altitude', 'aircraft-displays', 'ft'],
+    ]);
   });
 
   it('follows live needles while ignoring aircraft pose and distance-based cabin hiding', async () => {

@@ -38,6 +38,7 @@ import {
   type AdaptiveQualityReason,
   type AssetProvider,
   applyEnvironment,
+  createMaterialLayers,
   createNightGlowMaterialAsync,
   createViewer,
   type EnvironmentData,
@@ -138,6 +139,7 @@ import {
   createTerrainSurfaceRenderer,
   createTerrainSurfaceWorkerPool,
   createTerrainWaterMaterialAsync,
+  createTerrainWaterTone,
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
@@ -168,6 +170,7 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import {
   BuildingDetailBudget,
+  createBuildingWeatheringAsync,
   createNightWindowMaterialAsync,
   createScatterMaterialAsync,
   createStreamingSignMaterial,
@@ -270,7 +273,7 @@ import {
   EarthLandmarkScenes,
 } from './dioramas';
 import { leaveDisposedShell } from './disposed-shell';
-import { createEarthFleet, type EarthFleetOptions } from './fleet';
+import { createEarthFleet, createEarthHarborFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
 import { EarthGroundSurface } from './ground-surface';
@@ -359,6 +362,7 @@ import {
 import { createEarthTilePreloader } from './preload';
 import { EarthRailNetwork } from './rail';
 import {
+  createRegionalBankColor,
   createRegionalGrass,
   createRegionalGroundColor,
   earthRegionalLook,
@@ -414,7 +418,7 @@ import {
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
-import { EarthViewEffects } from './view-effects';
+import { type EarthScreenEffects, EarthViewEffects, earthDrawsOffscreen } from './view-effects';
 import {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
@@ -429,6 +433,7 @@ import {
   withEarthShorelineRoadMask,
   withEarthWaterShorelines,
 } from './water-features';
+import { updateEarthWaterSky } from './water-sky';
 import { EarthWildlife, type EarthWildlifeStats } from './wildlife';
 import {
   type CreateEarthWorldgenOptions,
@@ -492,7 +497,11 @@ export interface EarthTrainRequest {
  * nearest suitable track to a place once that track has streamed (until then `spawn` answers
  * undefined, and a host asks again), and ridden in drive mode: as a passenger an engineer drives,
  * keeping to line speed, slowing for curves, stopping at stations and turning back at the end of
- * the line; as the driver the viewer's throttle and brake work it. Trains are not kept through a
+ * the line; as the driver the viewer's throttle and brake work it. Cars couple when they meet
+ * slowly, are pushed or thrown off the rails when they meet faster, and are let go with
+ * `uncouple` (C in drive mode). A train also leaves the rails in a curve taken too fast or off the
+ * end of a line (`status().hazard` warns of both). {@link EarthView.recover} (Backspace) puts
+ * derailed cars around the viewer's train back on the track. Trains are not kept through a
  * re-anchor of the view to a far place.
  */
 export interface EarthViewTrains {
@@ -503,12 +512,18 @@ export interface EarthViewTrains {
    * engineer drives, or `driver`, at the controls. False with {@link message} when there is no seat.
    */
   ride(id: string, options?: { role?: 'driver' | 'passenger' }): boolean;
+  /**
+   * Let go of the cars ahead of the locomotives of the train the viewer drives, or when there are
+   * none the cars behind them, standing or rolling. False with {@link message} when nothing is
+   * coupled there.
+   */
+  uncouple(): boolean;
   /** Take a train away (the viewer, aboard, steps off into walk mode). */
   remove(id: string): void;
   list(): EarthTrain[];
   /** The train the viewer rides, for a HUD. */
   status(): EarthTrainStatus | undefined;
-  /** Why the last `spawn` or `ride` did not work. */
+  /** Why the last `spawn`, `ride` or `uncouple` did not work. */
   readonly message: string;
 }
 
@@ -966,7 +981,9 @@ export interface EarthViewOptions {
   /**
    * Fit streets the map gives no width to between the buildings that line them (default true):
    * a basemap without widths draws every trunk road 12 m wide, and in a town of narrower streets
-   * the houses then stood in the road. `false` draws every street at its class width. See
+   * the houses then stood in the road. Where the buildings leave more room than that, streets
+   * are drawn as wide as surveyed ones with the same room, wider in North America than elsewhere,
+   * with cars parked along them. `false` draws every street at its class width. See
    * `createTerrainPackageSemanticLayers`' `streetFit`. Remount to change it.
    */
   streetFit?: boolean;
@@ -1021,6 +1038,15 @@ export interface EarthViewOptions {
    * `LENS_DEFAULTS`; omitted or `false`, no lens. Change it with `setCameraLens`.
    */
   cameraLens?: LensSettings | false;
+  /**
+   * Screen effects on WebGL, drawn at the High and Ultra performance levels and never with
+   * `lowMemory`: ambient occlusion, which takes the sky's light from corners, ledges and the feet
+   * of walls; contact shadows, short ones of the sun's that small and distant things stand in;
+   * bloom, a small glow round lamps, lit windows and the sun on water, stronger at night; and a
+   * gentle color grade, which a `cameraLens` replaces with its own. All by default;
+   * `{ bloom: false }` leaves one out, `false` all. Markers are drawn after them, as they are.
+   */
+  screenEffects?: EarthScreenEffects | false;
   style?: EarthViewStyle;
   /** Keyboard target (default the canvas, which should have `tabindex="0"`). */
   keyTarget?: NavigationKeyTarget;
@@ -2298,6 +2324,8 @@ interface EarthStack {
   wildlife: EarthWildlife | undefined;
   harbors: EarthHarbors | undefined;
   audioTerrain: EarthAudioTerrain;
+  /** The color water was seen to have near a world point, where the package ships it. */
+  waterTone: ((x: number, z: number) => string | undefined) | undefined;
   /** The ground a wheel rolls on, from the land-cover tiles, for cars and `groundAt`. */
   groundSurface: EarthGroundSurface;
   /** Streets and place labels from the feature tiles, for `locate`. */
@@ -2506,6 +2534,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     cameraNear: 1,
     cameraFar: 500_000,
     reverseDepthBuffer: true,
+    offscreenFrame: earthDrawsOffscreen(
+      automatic ? qualityCeiling : level,
+      lowMemory,
+      options.screenEffects,
+    ),
     releaseContextOnDispose: true,
     releaseUploadedGeometry: releaseUploads,
     autoWorldOrigin: { threshold: 1_000, gridSize: 250 },
@@ -2520,7 +2553,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldTier = tier;
   }
   // Wakes, the lamp-highlight cap and deferred tunnel fittings, as World Explorer has them.
-  const effects = new EarthViewEffects({ renderer, lowMemory, level });
+  const effects = new EarthViewEffects({
+    renderer,
+    lowMemory,
+    level,
+    ...(options.screenEffects !== undefined ? { screenEffects: options.screenEffects } : {}),
+  });
   const wakes = effects.wakes;
   const disposers: Array<() => void> = [() => viewer.dispose(), () => effects.dispose()];
   disposers.push(() => {
@@ -2713,9 +2751,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         skyObserverAt(options.camera.latitude, options.camera.longitude, 0),
       );
     }
+    // Rivers and canals, and ponds, in their own colors, unless the host gives all water one.
+    const stillWaterColor =
+      options.style?.water === undefined ? new THREE.Color(EARTH_WATER_COLOR) : undefined;
+    const pondWaterColor = stillWaterColor?.clone();
+    // Seen across, water is mostly sky: bluer and lighter than its own color (see water-sky.ts).
+    const waterSky = { horizon: new THREE.Color(0, 0, 0), zenith: new THREE.Color(0, 0, 0) };
     const water: TerrainWaterMaterial = await createTerrainWaterMaterialAsync(
       {
+        sky: waterSky,
         color: options.style?.water ?? EARTH_WATER_COLOR,
+        ...(stillWaterColor ? { stillColor: stillWaterColor } : {}),
+        ...(pondWaterColor ? { pondColor: pondWaterColor } : {}),
         swells: (options.water ?? EARTH_WATER_CONDITIONS).waves ?? [],
         ...(wakes ? { wakes } : {}),
         waveScale: 0.028,
@@ -2726,10 +2773,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     disposers.push(() => water.dispose());
     // Without a host color, water takes the region's under the camera (the regional catalog's
-    // `surface.water`): Puget Sound is near-black navy where the default teal reads as paint.
+    // `surface.water`, `.river` and `.pond`, and `waters`): Puget Sound is near-black navy and the
+    // Mississippi brown where the default teal reads as paint.
     const waterTint =
       options.style?.water === undefined
-        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR)
+        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR, {
+            ...(stillWaterColor ? { still: stillWaterColor } : {}),
+            ...(pondWaterColor ? { pond: pondWaterColor } : {}),
+          })
         : undefined;
     let waterTintAt = Number.NaN;
     // Both surfaces use world-space variation; only landcover carries crop-row attributes.
@@ -2759,6 +2810,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Trees, shrubs and props: leaf speckle and crown occlusion.
     const scatterMaterial = await createScatterMaterialAsync(renderer.backend);
     disposers.push(() => scatterMaterial.dispose());
+    // Generated buildings: facade tone drift, rain streaks and weathered roofs.
+    const buildingDecorator = await createBuildingWeatheringAsync(renderer.backend);
     // Lit windows: one material over the renderer's night uniforms, so the hour sets how many.
     const nightWindowMaterial = await createNightWindowMaterialAsync(
       renderer.backend,
@@ -2968,6 +3021,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
       const frame = { latitude: frameLatitude };
       const metersPerUnit = terrainPackageMetersPerUnit(pkg, frame);
+      // Asked only for water that takes its color from where it is.
+      const seenWater =
+        waterTint !== undefined &&
+        pkg.groundTone !== undefined &&
+        pkg.coordinateSpace.kind === 'geospatial' &&
+        pkg.tileMatrix.scheme === 'xyz'
+          ? createTerrainWaterTone(pkg.groundTone, selected.baseUrl)
+          : undefined;
+      const waterTone =
+        seenWater &&
+        ((x: number, z: number): string | undefined =>
+          seenWater.at(...worldToWgs84(metersPerUnit, x, z)));
       const landcoverPatches =
         pkg.coordinateSpace.kind === 'geospatial' && pkg.landcover?.encoding === 'mvt'
           ? content?.landcoverPatches
@@ -3055,6 +3120,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   ? { farLandcover: { material: farGroundMaterial } }
                   : {}),
                 modelMaterial: scatterMaterial,
+                buildingDecorator,
                 ...(signMaterial !== undefined ? { signMaterial } : {}),
                 nightWindowMaterial,
                 nightGlowMaterial,
@@ -3087,6 +3153,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   renderer.prepareObject(object, prepareSignal, parent),
                 prepareMaterialChange: (current, next) =>
                   renderer.prepareMaterialChange(current, next),
+                materialLayers: createMaterialLayers(renderer),
                 onMaterialFailures: (failures) =>
                   report(new Error([...failures.keys()].join(', ')), 'worldgen materials'),
               })
@@ -3147,6 +3214,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               });
         const waterFeatures = selectEarthWaterFeatures(content?.waterFeatures, options.viewingDate);
         const waterMesh = earthWaterMeshOptions(waterFeatures, pkg);
+        const bankColor = worldgen && createRegionalBankColor(worldgen.landColorsAt);
         parts.push(() => audioTerrain.clear());
         parts.push(() => groundSurface.clear());
         parts.push(() => locator.clear());
@@ -3240,7 +3308,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     }
                   : {}),
               },
-              ...(options.streetFit === false ? { streetFit: false } : {}),
+              ...(options.streetFit === false
+                ? { streetFit: false }
+                : roadSigns
+                  ? { streetFit: { widths: roadSigns.streetWidthsAt } }
+                  : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
               // roads; the layers build them again later themselves (detail-refresh.ts).
               onDetailMissing: (_address, error) => {
@@ -3277,6 +3349,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                       renderBuildings: false,
                       materials: { water },
                       waterOffset: 0.65,
+                      ...(bankColor !== undefined ? { bankColor } : {}),
                       ...waterMesh,
                       // Earth packages have a sea: harbors and coasts draw at one flat level.
                       ...(pkg.coordinateSpace.kind === 'geospatial' ||
@@ -3722,10 +3795,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         if (harborTiles !== undefined && ambientContent !== undefined) {
           const types = content?.types;
+          const boats = ambientContent.types.boat ?? [];
+          const harborFleet = content?.harborFleet
+            ? createEarthHarborFleet(content.harborFleet, boats, metersPerUnit)
+            : undefined;
           const created = new EarthHarbors({
             ...(wakes ? { wakes } : {}),
             parent: stream.object,
-            boats: ambientContent.types.boat ?? [],
+            boats,
+            ...(harborFleet ? { boatsAt: harborFleet.boatsAt } : {}),
             paints: (type) => {
               const livery = (types?.isLoaded(type) ? types.components(type).livery : undefined) as
                 | { variants?: { paints?: { body?: { color?: string } } }[] }
@@ -3774,6 +3852,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           wildlife,
           harbors,
           audioTerrain,
+          waterTone,
           groundSurface,
           locator,
           survey: siteSurvey,
@@ -7291,7 +7370,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): NavigationPose => {
       const vehicles = current.vehicles as EarthVehicles;
       if ((frameInput.recover ?? 0) > 0 && !recoverMounted(current))
-        emit('message', { text: 'Stop the damaged vehicle before repairing (Backspace)' });
+        emit('message', {
+          text:
+            current.trains?.trainOf(vehicles.mountedId) === undefined
+              ? 'Stop the damaged vehicle before repairing (Backspace)'
+              : 'No derailed cars at rest here to put back on the track',
+        });
+      // Any other vehicle has nothing to uncouple, and the key does nothing in it.
+      if (
+        (frameInput.uncouple ?? 0) > 0 &&
+        current.trains?.trainOf(vehicles.mountedId) !== undefined &&
+        !current.trains.uncouple()
+      )
+        emit('message', { text: current.trains.message });
       filmExterior(vehicles);
       stepVehicleView(vehicles, frameInput.view > 0);
       const zoom = zoomView(vehicles, frameInput.zoom);
@@ -7457,6 +7548,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
       }
       // Cars hold still; the shared world step runs the flight model.
+      current.trains?.update(dt);
       current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
       current.stepWorld(dt);
       current.vehicles?.render();
@@ -7525,8 +7617,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number };
     } => {
+      // Only WebGL draws the finer map in front of a camera near the ground.
+      const nested = renderer.backend === 'webgl';
       if (playback) {
         const [x, y, z] = current.position;
         const ground = groundHeight(x, z) ?? y;
@@ -7536,6 +7631,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           ground,
           Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+          nested,
         );
       }
       // A staged shot frames its subject, as a flown aircraft's camera does.
@@ -7548,14 +7644,24 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           groundHeight(x, z) ?? y,
           staged,
+          nested,
         );
       }
       if (mode === 'orbit' || pending !== undefined) {
         const state = orbit.state;
-        const radius = Math.min(2_500, Math.max(150, state.range * 1.2));
+        const framed = state.range * 1.2;
+        const radius = Math.min(2_500, Math.max(150, framed));
         return {
           center: [state.target[0], state.target[1], state.target[2]],
           radius,
+          ...(nested && framed * 3 <= radius
+            ? {
+                near: {
+                  center: [state.target[0], state.target[1], state.target[2]],
+                  radius: framed,
+                },
+              }
+            : {}),
           far: {
             center: [state.target[0], state.target[1], state.target[2]],
             radius: Math.min(6_000, Math.max(2_000, radius * 4)),
@@ -7572,6 +7678,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // High on a tower's deck, the walker's shadows are round the deck, not the street below.
         walking && walker.ready && walker.feet.y - ground > 20 ? walker.feet.y : ground,
         Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+        nested,
       );
     };
     // At a quality drawn without a frame rate to keep (`earthFixedFarShadow`: 'cinema', or
@@ -7583,6 +7690,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number; mapSize?: number };
     } => {
       const focus = viewShadowFocus(current, playback);
@@ -7745,12 +7853,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           pose.position[0],
           pose.position[2],
           seconds,
+          current?.waterTone,
         );
       }
+      updateEarthWaterSky(
+        renderer,
+        waterSky,
+        (options.style?.sky || undefined)?.lighting?.skyLightSaturation ??
+          EARTH_LIGHTING.skyLightSaturation,
+      );
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
       effects.updateWater(seconds, pose.position, origin, current?.vehicles);
+      effects.updateScreen();
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {
@@ -8453,6 +8569,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(current.vehicles?.trafficSolids() ?? []),
         ]);
         if (pending !== undefined || (mode !== 'drive' && mode !== 'fly')) {
+          current.trains?.update(dt);
           current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
           current.stepWorld(dt);
           current.vehicles?.render();
@@ -8933,6 +9050,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               if (mode === 'drive' && train.cars.includes(current.vehicles?.mountedId ?? ''))
                 setMode('walk', { force: true });
               current.trains.remove(train);
+            },
+            uncouple() {
+              const trains = stack?.trains;
+              const done = trains?.uncouple() ?? false;
+              trainMessage = done ? '' : (trains?.message ?? 'This view has no trains yet');
+              return done;
             },
             list() {
               return stack?.trains?.list() ?? [];
@@ -9419,6 +9542,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   canvas,
                   terrain: terrainMemory,
                   worldgenCacheBytes: stack?.worldgen?.stats().cache?.bytes,
+                  materialLayerBytes: stack?.worldgen?.materialLayerBytes(),
                   semanticCache: sharedWorkers?.semanticCache,
                   buildings: lodPolicy.buildings,
                 }),

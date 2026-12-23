@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { Vector3 } from 'three';
+import { Raycaster, Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import { createAircraftVisual } from '../../client/dist/aircraft.mjs';
 import {
@@ -39,13 +39,28 @@ it('Twin Otter displays and controls follow simulated state while fixed landing 
   }
   const live = { ...c, aircraftState: state, aircraftInput: input, transform: t },
     raw = read(live);
-  expect(raw.engine1).toBeGreaterThan(0.5);
-  expect(raw.engine2).toBeGreaterThan(0.5);
+  // Speed, height and both engines are read off the four large displays and the standby, which
+  // the client paints from the aircraft's own state.
+  for (const id of ['engine-1', 'engine-2']) expect(state.engines[id].rpm).toBeGreaterThan(0.5);
+  const pages = spec.visual.displays;
+  expect(pages.map((page) => page.page).sort()).toEqual([
+    'mfd',
+    'pfd',
+    'pfd',
+    'standby',
+    'systems',
+  ]);
+  for (const page of pages) {
+    expect(page.style).toBe('epic');
+    // Each one faces aft, toward the pilots, and stands clear of the cockpit in front of it.
+    expect(page.normal).toEqual([0, 0, -1]);
+    const centre = new Vector3(...page.center),
+      ahead = new Raycaster(centre.clone().add(new Vector3(0, 0, -0.05)), new Vector3(0, 0, 1));
+    const [glass] = ahead.intersectObject(root, true);
+    expect(glass.point.z).toBeGreaterThan(centre.z - 0.002);
+  }
   const sample = {
       ...raw,
-      trueAirspeed: (100 * 1852) / 3600,
-      altitude: 3048,
-      verticalSpeed: 5.08,
       yaw: Math.PI / 2,
       pitchInput: 0,
       rollInput: 0,
@@ -53,11 +68,9 @@ it('Twin Otter displays and controls follow simulated state while fixed landing 
       flapPosition: 0,
     },
     v = compileModelSignalExpressions(s.derived)(sample);
-  expect(v.knots).toBeCloseTo(100, 8);
-  expect(v.feet).toBeCloseTo(10000, 8);
-  expect(v.degreesTrue).toBeCloseTo(90, 8);
-  expect(v.verticalFpm).toBeCloseTo(1000, 8);
+  expect(v.trueHeading).toBeCloseTo(Math.PI / 2, 8);
   visual.update(sample, 0);
+  expect(node('compass-drum').rotation.y).toBeCloseTo(1.5 * Math.PI, 8);
   root.updateMatrixWorld(true);
   for (const [name, source, sign] of [
     ['flap-1', 'flapPosition', -1],
@@ -72,9 +85,13 @@ it('Twin Otter displays and controls follow simulated state while fixed landing 
     visual.update(sample, 20);
     root.updateMatrixWorld(true);
   }
-  visual.update({ ...sample, altitude: -30.48, engine1: undefined }, 30);
-  expect(node('PFD-0-altitude-minus').visible).toBe(true);
-  expect(node('engine-0-indicator').visible).toBe(false);
+  // The overhead power levers move together with the one throttle.
+  visual.update({ ...sample, power: 0 }, 30);
+  const idle = [0, 1].map((i) => node(`overhead-lever-${i}`).rotation.x);
+  visual.update({ ...sample, power: 1 }, 40);
+  const full = [0, 1].map((i) => node(`overhead-lever-${i}`).rotation.x);
+  expect(full[0]).not.toBeCloseTo(idle[0], 1);
+  expect(full[1] - idle[1]).toBeCloseTo(full[0] - idle[0], 8);
   for (const i of [0, 1, 2]) expect(node(`gear-${i}`).visible).toBe(true);
   const earth = await load(),
     ev = createAircraftVisual(earth, spec);

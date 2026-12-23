@@ -275,140 +275,302 @@
               "ailerons": [],
               "interior": {
                 "nodes": [
-                  "close-detail",
-                  "pedestal-slope",
-                  "pedestal-top",
-                  "power-lever-0",
-                  "power-lever-1",
-                  "trim-wheel-L",
-                  "trim-wheel-R",
-                  "main-panel",
-                  "control-column",
-                  "pedal-right",
-                  "pedal-left",
-                  "control-column-right",
-                  "pedal-right-right",
-                  "pedal-right-left",
-                  "overhead-panel"
+                  "cockpit"
                 ],
+                "sources": {
+                  "trueAirspeed": {
+                    "component": "aircraftState",
+                    "path": [
+                      "airspeed"
+                    ]
+                  },
+                  "altitude": {
+                    "component": "transform",
+                    "path": [
+                      "pos",
+                      1
+                    ]
+                  },
+                  "yaw": {
+                    "component": "aircraftState",
+                    "path": [
+                      "yaw"
+                    ]
+                  },
+                  "roll": {
+                    "component": "aircraftState",
+                    "path": [
+                      "roll"
+                    ]
+                  },
+                  "pitch": {
+                    "component": "aircraftState",
+                    "path": [
+                      "pitch"
+                    ]
+                  },
+                  "verticalSpeed": {
+                    "component": "aircraftState",
+                    "path": [
+                      "verticalSpeed"
+                    ]
+                  },
+                  "flapPosition": {
+                    "component": "aircraftState",
+                    "path": [
+                      "flapPosition"
+                    ]
+                  },
+                  "gearPosition": {
+                    "component": "aircraftState",
+                    "path": [
+                      "gearPosition"
+                    ]
+                  },
+                  "power": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "power"
+                    ]
+                  },
+                  "pitchInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "pitch"
+                    ]
+                  },
+                  "rollInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "roll"
+                    ]
+                  },
+                  "yawInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "yaw"
+                    ]
+                  },
+                  "engine1": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "left",
+                      "rpm"
+                    ]
+                  },
+                  "engines.left.power": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "engines",
+                      "left",
+                      "power"
+                    ]
+                  },
+                  "engine2": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "right",
+                      "rpm"
+                    ]
+                  },
+                  "engines.right.power": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "engines",
+                      "right",
+                      "power"
+                    ]
+                  }
+                },
+                "derived": {
+                  "knots": {
+                    "op": "multiply",
+                    "args": [
+                      "trueAirspeed",
+                      1.9438444924406046
+                    ]
+                  },
+                  "feet": {
+                    "op": "divide",
+                    "args": [
+                      "altitude",
+                      0.3048
+                    ]
+                  },
+                  "northYaw": {
+                    "op": "subtract",
+                    "args": [
+                      3.141592653589793,
+                      "yaw"
+                    ]
+                  },
+                  "trueHeading": {
+                    "op": "modulo",
+                    "args": [
+                      "northYaw",
+                      6.283185307179586
+                    ]
+                  },
+                  "degreesTrue": {
+                    "op": "multiply",
+                    "args": [
+                      "trueHeading",
+                      57.29577951308232
+                    ]
+                  },
+                  "verticalFpm": {
+                    "op": "multiply",
+                    "args": [
+                      "verticalSpeed",
+                      196.85039370078738
+                    ]
+                  },
+                  "gearDown": {
+                    "op": "greater",
+                    "args": [
+                      "gearPosition",
+                      0.98
+                    ]
+                  },
+                  "gearMoving": {
+                    "op": "and",
+                    "args": [
+                      "gearUnlocked",
+                      "gearExposed"
+                    ]
+                  },
+                  "gearUnlocked": {
+                    "op": "less",
+                    "args": [
+                      "gearPosition",
+                      0.98
+                    ]
+                  },
+                  "gearExposed": {
+                    "op": "greater",
+                    "args": [
+                      "gearPosition",
+                      0.02
+                    ]
+                  },
+                  "rpm1": {
+                    "op": "multiply",
+                    "args": [
+                      "engine1",
+                      100
+                    ]
+                  },
+                  "rpm2": {
+                    "op": "multiply",
+                    "args": [
+                      "engine2",
+                      100
+                    ]
+                  }
+                },
                 "bindings": [
                   {
-                    "node": "control-yoke",
+                    "node": "Bendy-gear-indicator",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Bendy-gear-indicator-transit",
+                    "source": "gearMoving",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Bendy-gear-lever",
+                    "source": "gearPosition",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.7,
+                    "offset": 0.35,
+                    "responseSeconds": 0.5
+                  },
+                  {
+                    "node": "Bendy-thrust-lever-1",
+                    "source": "engines.left.power",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.9
+                  },
+                  {
+                    "node": "Bendy-thrust-lever-2",
+                    "source": "engines.right.power",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.9
+                  },
+                  {
+                    "node": "Bendy-flap-lever-1",
+                    "source": "flapPosition",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.7,
+                    "responseSeconds": 0.4
+                  },
+                  {
+                    "node": "Bendy-yoke-column-L",
                     "source": "pitchInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 0.2
+                    "scale": -0.11
                   },
                   {
-                    "node": "control-yoke",
+                    "node": "Bendy-yoke-L",
                     "source": "rollInput",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.4
+                    "scale": 0.75
                   },
                   {
-                    "node": "control-column",
-                    "source": "pitchInput",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": -0.2
-                  },
-                  {
-                    "node": "pedal-left",
+                    "node": "Bendy-pedal-L-right",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": -0.035
+                    "scale": 0.05
                   },
                   {
-                    "node": "pedal-right",
+                    "node": "Bendy-pedal-L-left",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": 0.035
+                    "scale": -0.05
                   },
                   {
-                    "node": "control-yoke-right",
+                    "node": "Bendy-yoke-column-R",
                     "source": "pitchInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 0.2
+                    "scale": -0.11
                   },
                   {
-                    "node": "control-yoke-right",
+                    "node": "Bendy-yoke-R",
                     "source": "rollInput",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.4
+                    "scale": 0.75
                   },
                   {
-                    "node": "control-column-right",
-                    "source": "pitchInput",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": -0.2
-                  },
-                  {
-                    "node": "pedal-right-left",
+                    "node": "Bendy-pedal-R-right",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": -0.035
+                    "scale": 0.05
                   },
                   {
-                    "node": "pedal-right-right",
+                    "node": "Bendy-pedal-R-left",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": 0.035
-                  },
-                  {
-                    "node": "horizon-left",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1
-                  },
-                  {
-                    "node": "horizon-left",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.09,
-                    "min": -0.04,
-                    "max": 0.04
-                  },
-                  {
-                    "node": "horizon-right",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1
-                  },
-                  {
-                    "node": "horizon-right",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.09,
-                    "min": -0.04,
-                    "max": 0.04
-                  },
-                  {
-                    "node": "power-lever-0",
-                    "source": "power",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": 0.6,
-                    "offset": -0.3
-                  },
-                  {
-                    "node": "power-lever-1",
-                    "source": "power",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": 0.6,
-                    "offset": -0.3
+                    "scale": -0.05
                   }
                 ]
               },
@@ -568,7 +730,300 @@
                     ]
                   }
                 }
-              }
+              },
+              "displays": [
+                {
+                  "page": "nd",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "center": [
+                    0.338,
+                    4.19879,
+                    16.8756
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "pfd",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "center": [
+                    0.58,
+                    4.19879,
+                    16.8756
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "nd",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "center": [
+                    -0.338,
+                    4.19879,
+                    16.8756
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "pfd",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "center": [
+                    -0.58,
+                    4.19879,
+                    16.8756
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "engine",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "engine": "turbofan",
+                  "center": [
+                    0,
+                    4.19879,
+                    16.8756
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "standby",
+                  "style": "collins",
+                  "size": [
+                    0.07,
+                    0.07
+                  ],
+                  "center": [
+                    0.169,
+                    4.2477,
+                    16.88599
+                  ],
+                  "normal": [
+                    0,
+                    0.20791,
+                    -0.97815
+                  ],
+                  "up": [
+                    0,
+                    0.97815,
+                    0.20791
+                  ]
+                },
+                {
+                  "page": "systems",
+                  "style": "collins",
+                  "size": [
+                    0.215,
+                    0.165
+                  ],
+                  "title": "FUEL",
+                  "center": [
+                    0,
+                    3.99466,
+                    16.75681
+                  ],
+                  "normal": [
+                    0,
+                    0.84805,
+                    -0.52992
+                  ],
+                  "up": [
+                    0,
+                    0.52992,
+                    0.84805
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "collins",
+                  "size": [
+                    0.094,
+                    0.074
+                  ],
+                  "lines": [
+                    "ACTIVE ROUTE",
+                    "131  WPT 01  12NM",
+                    "250/ 10000",
+                    "128  WPT 02  24NM",
+                    "290/ FL240",
+                    "126  WPT 03  51NM",
+                    ".78/ FL350"
+                  ],
+                  "center": [
+                    0.198,
+                    4.00786,
+                    16.78453
+                  ],
+                  "normal": [
+                    0,
+                    0.84805,
+                    -0.52992
+                  ],
+                  "up": [
+                    0,
+                    0.52992,
+                    0.84805
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "collins",
+                  "size": [
+                    0.094,
+                    0.074
+                  ],
+                  "lines": [
+                    "ACTIVE ROUTE",
+                    "131  WPT 01  12NM",
+                    "250/ 10000",
+                    "128  WPT 02  24NM",
+                    "290/ FL240",
+                    "126  WPT 03  51NM",
+                    ".78/ FL350"
+                  ],
+                  "center": [
+                    -0.198,
+                    4.00786,
+                    16.78453
+                  ],
+                  "normal": [
+                    0,
+                    0.84805,
+                    -0.52992
+                  ],
+                  "up": [
+                    0,
+                    0.52992,
+                    0.84805
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "collins",
+                  "size": [
+                    0.13,
+                    0.185
+                  ],
+                  "lines": [
+                    "TAKEOFF DATA",
+                    "RUNWAY 16R DRY",
+                    "FLAPS 2  TRIM 4.8",
+                    "V1 138  VR 141",
+                    "V2 146  VREF 134",
+                    "ENG OUT ACC 1500",
+                    "CHECKLIST DONE"
+                  ],
+                  "center": [
+                    1.16675,
+                    4.18247,
+                    16.45811
+                  ],
+                  "normal": [
+                    -0.72323,
+                    0.54826,
+                    -0.41994
+                  ],
+                  "up": [
+                    0.47413,
+                    0.83631,
+                    0.2753
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "collins",
+                  "size": [
+                    0.13,
+                    0.185
+                  ],
+                  "lines": [
+                    "TAKEOFF DATA",
+                    "RUNWAY 16R DRY",
+                    "FLAPS 2  TRIM 4.8",
+                    "V1 138  VR 141",
+                    "V2 146  VREF 134",
+                    "ENG OUT ACC 1500",
+                    "CHECKLIST DONE"
+                  ],
+                  "center": [
+                    -1.16675,
+                    4.18247,
+                    16.45811
+                  ],
+                  "normal": [
+                    0.72323,
+                    0.54826,
+                    -0.41994
+                  ],
+                  "up": [
+                    -0.47413,
+                    0.83631,
+                    0.2753
+                  ]
+                }
+              ]
             },
             "collisionParts": [
               {
@@ -909,6 +1364,325 @@
             ]
           ],
           "reach": 4
+        },
+        "model.signals": {
+          "sources": {
+            "trueAirspeed": {
+              "component": "aircraftState",
+              "path": [
+                "airspeed"
+              ]
+            },
+            "altitude": {
+              "component": "transform",
+              "path": [
+                "pos",
+                1
+              ]
+            },
+            "yaw": {
+              "component": "aircraftState",
+              "path": [
+                "yaw"
+              ]
+            },
+            "roll": {
+              "component": "aircraftState",
+              "path": [
+                "roll"
+              ]
+            },
+            "pitch": {
+              "component": "aircraftState",
+              "path": [
+                "pitch"
+              ]
+            },
+            "verticalSpeed": {
+              "component": "aircraftState",
+              "path": [
+                "verticalSpeed"
+              ]
+            },
+            "flapPosition": {
+              "component": "aircraftState",
+              "path": [
+                "flapPosition"
+              ]
+            },
+            "gearPosition": {
+              "component": "aircraftState",
+              "path": [
+                "gearPosition"
+              ]
+            },
+            "power": {
+              "component": "aircraftInput",
+              "path": [
+                "power"
+              ]
+            },
+            "pitchInput": {
+              "component": "aircraftInput",
+              "path": [
+                "pitch"
+              ]
+            },
+            "rollInput": {
+              "component": "aircraftInput",
+              "path": [
+                "roll"
+              ]
+            },
+            "yawInput": {
+              "component": "aircraftInput",
+              "path": [
+                "yaw"
+              ]
+            },
+            "engine1": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "left",
+                "rpm"
+              ]
+            },
+            "engines.left.power": {
+              "component": "aircraftInput",
+              "path": [
+                "engines",
+                "left",
+                "power"
+              ]
+            },
+            "engine2": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "right",
+                "rpm"
+              ]
+            },
+            "engines.right.power": {
+              "component": "aircraftInput",
+              "path": [
+                "engines",
+                "right",
+                "power"
+              ]
+            },
+            "speedBrake": {
+              "component": "aircraftState",
+              "path": [
+                "actuators",
+                "speedBrake"
+              ]
+            }
+          },
+          "derived": {
+            "knots": {
+              "op": "multiply",
+              "args": [
+                "trueAirspeed",
+                1.9438444924406046
+              ]
+            },
+            "feet": {
+              "op": "divide",
+              "args": [
+                "altitude",
+                0.3048
+              ]
+            },
+            "northYaw": {
+              "op": "subtract",
+              "args": [
+                3.141592653589793,
+                "yaw"
+              ]
+            },
+            "trueHeading": {
+              "op": "modulo",
+              "args": [
+                "northYaw",
+                6.283185307179586
+              ]
+            },
+            "degreesTrue": {
+              "op": "multiply",
+              "args": [
+                "trueHeading",
+                57.29577951308232
+              ]
+            },
+            "verticalFpm": {
+              "op": "multiply",
+              "args": [
+                "verticalSpeed",
+                196.85039370078738
+              ]
+            },
+            "gearDown": {
+              "op": "greater",
+              "args": [
+                "gearPosition",
+                0.98
+              ]
+            },
+            "gearMoving": {
+              "op": "and",
+              "args": [
+                "gearUnlocked",
+                "gearExposed"
+              ]
+            },
+            "gearUnlocked": {
+              "op": "less",
+              "args": [
+                "gearPosition",
+                0.98
+              ]
+            },
+            "gearExposed": {
+              "op": "greater",
+              "args": [
+                "gearPosition",
+                0.02
+              ]
+            },
+            "rpm1": {
+              "op": "multiply",
+              "args": [
+                "engine1",
+                100
+              ]
+            },
+            "rpm2": {
+              "op": "multiply",
+              "args": [
+                "engine2",
+                100
+              ]
+            }
+          },
+          "bindings": [
+            {
+              "node": "Bendy-gear-indicator",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Bendy-gear-indicator-transit",
+              "source": "gearMoving",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Bendy-gear-lever",
+              "source": "gearPosition",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -0.7,
+              "offset": 0.35,
+              "responseSeconds": 0.5
+            },
+            {
+              "node": "Bendy-thrust-lever-1",
+              "source": "engines.left.power",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.9
+            },
+            {
+              "node": "Bendy-thrust-lever-2",
+              "source": "engines.right.power",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.9
+            },
+            {
+              "node": "Bendy-flap-lever-1",
+              "source": "flapPosition",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -0.7,
+              "responseSeconds": 0.4
+            },
+            {
+              "node": "Bendy-yoke-column-L",
+              "source": "pitchInput",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -0.11
+            },
+            {
+              "node": "Bendy-yoke-L",
+              "source": "rollInput",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.75
+            },
+            {
+              "node": "Bendy-pedal-L-right",
+              "source": "yawInput",
+              "property": "position",
+              "axis": "z",
+              "scale": 0.05
+            },
+            {
+              "node": "Bendy-pedal-L-left",
+              "source": "yawInput",
+              "property": "position",
+              "axis": "z",
+              "scale": -0.05
+            },
+            {
+              "node": "Bendy-yoke-column-R",
+              "source": "pitchInput",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -0.11
+            },
+            {
+              "node": "Bendy-yoke-R",
+              "source": "rollInput",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.75
+            },
+            {
+              "node": "Bendy-pedal-R-right",
+              "source": "yawInput",
+              "property": "position",
+              "axis": "z",
+              "scale": 0.05
+            },
+            {
+              "node": "Bendy-pedal-R-left",
+              "source": "yawInput",
+              "property": "position",
+              "axis": "z",
+              "scale": -0.05
+            },
+            {
+              "node": "speed-brake--1",
+              "source": "speedBrake",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.9
+            },
+            {
+              "node": "speed-brake-1",
+              "source": "speedBrake",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.9
+            }
+          ]
         }
       },
       "assets": [

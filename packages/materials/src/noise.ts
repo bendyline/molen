@@ -9,7 +9,8 @@ function hash2(ix: number, iy: number, seed: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-function hashUnit(ix: number, iy: number, seed: number): number {
+/** @internal Hash of a lattice point in [0,1). */
+export function hashUnit(ix: number, iy: number, seed: number): number {
   return hash2(ix, iy, seed) / 4294967296;
 }
 

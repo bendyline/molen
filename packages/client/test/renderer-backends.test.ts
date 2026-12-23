@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyEnvironment } from '../src/three/environment';
+import { BLOOM_DEFAULTS } from '../src/three/frame-effects';
 import { ReflectionProbe } from '../src/three/reflection-probe';
 import { Renderer, type RendererOptions } from '../src/three/renderer';
 
@@ -88,6 +89,7 @@ function fakeDriver() {
     shadowMap: { enabled: false, type: 0 },
     onDeviceLost: undefined as ((info: { message: string }) => void) | undefined,
     capabilities: { reversedDepthBuffer: true },
+    extensions: { has: () => false },
   };
 }
 
@@ -772,6 +774,51 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('leaves what an LOD within a child has pending for that LOD to hold back', async () => {
+    // A plant set with one batch hidden (drawn by another mesh from a distance) in a group that
+    // hides something of its own: the set's other batches were prepared, and are drawn.
+    const renderer = await Renderer.create({ admission: { schedule: () => {}, maxJobs: 1 } });
+    const batch = (): THREE.InstancedMesh =>
+      new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial(), 2);
+    const shown = batch(),
+      hidden = batch(),
+      other = batch();
+    const set = new THREE.LOD().add(shown, hidden);
+    set.update = () => {};
+    const group = new THREE.LOD().add(set, other);
+    group.update = () => {};
+    hidden.visible = false;
+    other.visible = false;
+    const tile = new THREE.Group();
+    renderer.worldRoot.add(tile);
+    const ready = renderer.prepareObject(group, new AbortController().signal, tile);
+    renderer.admission.flush();
+    await ready;
+    tile.add(group);
+    const update = (): void => {
+      group.update(renderer.camera);
+      if (set.visible) set.update(renderer.camera);
+    };
+    update();
+    expect([set.visible, shown.visible]).toEqual([true, true]);
+    // Wanted before it is prepared: that batch alone waits.
+    hidden.visible = true;
+    update();
+    expect([set.visible, shown.visible, hidden.visible]).toEqual([true, true, false]);
+    for (let i = 0; i < 4; i++) {
+      renderer.admission.flush();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    update();
+    expect(hidden.visible).toBe(true);
+    for (const mesh of [shown, hidden, other]) {
+      mesh.dispose();
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+    }
+    renderer.dispose();
+  });
+
   it('drops queued preparation once every caller waiting for it has aborted', async () => {
     const renderer = await Renderer.create({ admission: { schedule: () => {} } });
     const geometry = new THREE.BoxGeometry(),
@@ -1257,6 +1304,13 @@ describe('renderer backend selection', () => {
       renderer.setShadowFocus({
         center: [0, 0, 0],
         radius: 300,
+        near: { center: [0, 0, 0], radius: -1 },
+      }),
+    ).toThrow(RangeError);
+    expect(() =>
+      renderer.setShadowFocus({
+        center: [0, 0, 0],
+        radius: 300,
         far: { center: [0, 0, 0], radius: Number.NaN },
       }),
     ).toThrow(RangeError);
@@ -1459,12 +1513,19 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
-  it('keeps ambient occlusion to the WebGPU backend and draws WebGL frames directly', () => {
+  it('draws WebGL frames directly where it cannot draw effects', () => {
+    // This context has no float textures to draw into.
     const renderer = new Renderer();
     expect(renderer.backend).toBe('webgl');
+    expect(renderer.frameEffectsAvailable).toBe(false);
     renderer.setAmbientOcclusion(true, { radius: 2 });
+    renderer.setBloom({ strength: 0.3 });
+    expect(renderer.bloom).toEqual({ ...BLOOM_DEFAULTS, strength: 0.3 });
+    expect(() => renderer.setBloom({ strength: 2 })).toThrow(RangeError);
     expect(() => renderer.render()).not.toThrow();
     renderer.setAmbientOcclusion(false);
+    renderer.setBloom(undefined);
+    expect(renderer.bloom).toBeUndefined();
     renderer.dispose();
     expect(() => renderer.setAmbientOcclusion(true)).toThrow(/disposed/);
   });
@@ -1778,7 +1839,10 @@ describe('renderer backend selection', () => {
       transparent: [],
       push: vi.fn(),
     };
-    Object.assign(webgl, { renderLists: { get: () => list } });
+    Object.assign(webgl, {
+      renderLists: { get: () => list },
+      getDrawingBufferSize: (size: THREE.Vector2) => size.set(800, 600),
+    });
     const build = (options: RendererOptions = {}) => {
       const renderer = new Renderer(options);
       renderer.camera.position.set(0, 10, 0);

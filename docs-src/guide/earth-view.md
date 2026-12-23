@@ -101,18 +101,23 @@ the same regional water color. These visual effects leave tyre grip and wave phy
 Trees, shrubs and props take
 `createScatterMaterialAsync` (`@bendyline/molen-worldgen/client`) as `createEarthWorldgen`'s
 `modelMaterial`, and generated buildings `createBuildingWeatheringAsync` as its
-`buildingDecorator`. The [medium-fi style guide](medium-fi.md) explains the look and the rules
+`buildingDecorator`; `mountEarthView` passes both. The [medium-fi style guide](medium-fi.md) explains the look and the rules
 models follow inside it.
 
 `style` sets the look: `sky.sunElevation` and `sky.sunAzimuth` (degrees; the azimuth is a
 compass bearing, 0 north and clockwise) place the sun, and unless `environment.sun.direction` is
 given the sunlight comes from the same point, so lit faces agree with the glow in the sky. `fog`,
 `background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
-Without a `water` color, water takes the color of the region under the camera: the regional
-catalog's `surface.water`, measured from orthophotos (Puget Sound and the lakes of the Pacific
-Northwest read near-black navy), easing across a region boundary, and `EARTH_WATER_COLOR`, a deep
-teal, where the region names none. Water is one material, so all the water in view takes the
-camera's region. A `water` color applies everywhere instead.
+Without a `water` color, water takes the colors of the region under the camera, easing across a
+region boundary: the regional catalog's `surface.water` for lakes and the sea, and `surface.river`
+for still water between banks (rivers, canals, docks: water's calm near a bank decides),
+`surface.pond` for standing water up to 500 m across, and
+`EARTH_WATER_COLOR`, a deep teal, where the region names none. They are measured from satellite
+reflectance or orthophotos in every habitat. A catalog's named `waters` answer before the habitat
+beside their course, so the Mississippi is brown among dark olive rivers
+([Regional ground and water](regional-world.md#measured-ground-water-and-roofs)). Water is one
+material, so all the water in view takes the camera's region. A `water` color applies everywhere
+instead.
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a
@@ -135,7 +140,12 @@ the usual material. A palette written for lawns paints a pitch, a cemetery and a
 in Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) unmapped ground and residential yards
 are paving, field-sized pitches are school grounds of bare earth (`sports_turf`, the class molen's
 pitch layout gives a field) and cemeteries are stone, so that region fixes `open_ground`,
-`residential`, `sports_turf` and `cemetery`. Every other class stays the host's to restyle.
+`residential`, `sports_turf` and `cemetery`. Every habitat also fixes the wild and farmed ground
+measured for it from satellite reflectance (`scrub`, `grassland`, `meadow`, `farmland`, `crop`,
+`barren`): a host's one palette would paint the Sahel's red earth and Britain's pasture as the
+country it was tuned in. Lawns (`grass`, `park`, `garden`, `cemetery`, `pitch` and the like) are
+measured for each region too, but stay the host's to restyle, like every other class: a host that
+wants the region's own leaves them out of its palette.
 A region's ground seasons (`surface.seasons`, such as the straw of unwatered grass in a dry
 summer) hold the same way in their months, when the view is mounted with a `vegetationMonth`
 ([Seasonal appearance](regional-world.md#seasonal-appearance)).
@@ -169,13 +179,21 @@ parts taller than `EARTH_SHADOW_CASTER_HEIGHT` (3.5 m) cast: shrubs, brambles an
 out of the shadow pass, where their shadows would mostly fall inside the canopy's.
 
 In flight the shadow footprint widens with height above the local ground: its half-width is
-four times that height, capped at 5 km. Below 8 m the half-width is 24 m plus the height,
-preserving aircraft and contact-shadow detail on the runway. The renderer rounds coverage up
+four times that height, capped at 5 km. The renderer rounds coverage up
 to a stable size (and holds it through small changes). This pushes
 the shadow boundary farther into the distance in aerial views, trading some shadow sharpness
-for coverage at the same map resolution. Walking and driving keep their tighter footprints.
+for coverage at the same map resolution. Walking and driving keep their tighter footprints,
+160 and 280 m to each side.
 
-On WebGL a second, wider shadow map covers what lies past that footprint: around the camera
+Close to the ground WebGL nests a finer map in front of the camera (`near`; see the
+[sky guide](sky.md)): 20 m to each side on foot, 32 m at the wheel, and for a free or flying camera
+below about 30 m, 24 m plus its height or the distance to its aircraft. The footprint around it is
+then never narrower than a walker's. A custom host gets both from `earthShadowFocus` by passing
+`true` for its last argument, `nested`, where `renderer.backend` is `'webgl'`. Without it (WebGPU)
+a camera below 8 m has one map, 24 m plus its height to each side: sharp on the runway, and past it
+only what the far map below gives.
+
+On WebGL a wider shadow map covers what lies past that footprint: around the camera
 itself, four times the focused map's half-width and between 2 and 6 km. It is drawn from the
 terrain stream's scenery only, about once a second, and surfaces beyond the focused map read
 it, so buildings no longer gain their shadows in a ring around a low aircraft. Trees past
@@ -186,7 +204,7 @@ so from the air the ground carries tree shadows only around the aircraft: the LO
 host gets the far map from `earthShadowFocus` (its `far` square) and
 `renderer.setFarShadowCasters(stream.object)`.
 
-Also on WebGL, the car being driven and the aircraft being flown cast from a third, small map
+Also on WebGL, the car being driven and the aircraft being flown cast from a small map of their own
 that travels with them (`renderer.setShadowSubject(vehicles.shadowSubject)`, and
 `aircraft.shadowSubject` in flight), so a shadow on the ground and in its own cabin holds still
 at any speed; see the [sky guide](sky.md). The viewer's body casts into it with the vehicle where
@@ -203,8 +221,8 @@ everything, and `reflections: false` turns both off.
 
 Earth viewers reserve a 4096-pixel sun map before preparing materials. WebGPU retains that
 allocation across quality changes, so High really uses 4096 pixels even after starting at a
-lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground covers an
-80 m square, giving roughly 2 cm shadow texels on High for wings, propellers and landing gear.
+lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground has an 80 m square of
+roughly 2 cm shadow texels on High for wings, propellers and landing gear (the near map's on WebGL).
 Chase views also reserve at least the camera-to-aircraft distance as their half-width, keeping
 large airliners and their shadows inside the tighter runway footprint.
 
@@ -691,7 +709,17 @@ seat while the train's engineer drives at line speed, slowing for curves, stoppi
 turning back at the end of the line (a freight train's passenger rides in the lead cab);
 `ride(id, { role: 'driver' })` puts the viewer at the controls. The director films the train the
 viewer rides like any vehicle (`view.stage.film`), framed by its lead unit, and recordings keep
-every car. `remove(id)` takes a train away. Trains are not kept through a re-anchor of the view to a
+every car.
+
+Trains [couple, push and derail](vehicles.md#coupling-collisions-and-derailments). Touch cars at up
+to 3 m/s (7 mph) to couple to them. Faster, they are knocked along the track, and from 8 m/s (18 mph)
+cars leave the rails. So do trains that take a curve too fast or run off the end of a line at 5 m/s
+(11 mph) or more; `status().hazard` warns the driver of either. At the controls **C**, or `view.trains.uncouple()`, lets go of the cars the
+locomotives push, or when there are none the cars behind them. **Backspace**, or `view.recover()`,
+puts derailed cars around the train back on the track once they lie still. `status().event` says
+what just happened, for a HUD, and `message` events explain a key that did nothing.
+
+`remove(id)` takes a train away. Trains are not kept through a re-anchor of the view to a
 far place.
 
 ### Actors: companions and NPCs
@@ -1348,6 +1376,33 @@ walls, vehicles, the ground); points outside that neighbourhood read as clear. `
 undefined where the ground has not streamed. [Directed scenes](./earth-staging.md#directed-scenes)
 use both.
 
+## Screen effects
+
+At the High and Ultra levels, and never with `lowMemory`, the view draws four effects over the
+finished frame (WebGL):
+
+- **Ambient occlusion**: corners, ledges, window recesses and the feet of walls lose the sky's
+  light. The sun's is left alone.
+- **Contact shadows**: grass, curbs, ledges and distant cars stand in a short shadow of the sun's.
+- **Bloom**: the low sun, glints, and at night street lamps, signs and lit windows glow a little.
+  It follows the sky clock: faint by day, stronger after dark.
+- **Grade**: a little contrast, warmer light and cooler shade. A [camera lens](#camera-lens) brings a
+  stronger one, which then stands in for this.
+
+All are on by default. `screenEffects: { bloom: false }` at mount leaves one out (`occlusion`,
+`contactShadows`, `bloom`, `grade`), and `screenEffects: false` all. Markers are drawn after them, as
+they are. A custom host has the same effects through `EarthViewEffects`, or through
+[`Renderer.setAmbientOcclusion`](sky.md#ambient-occlusion),
+[`Renderer.setContactShadows`](sky.md#contact-shadows), [`Renderer.setBloom`](sky.md#bloom) and
+[`Renderer.setColorGrade`](sky.md#color-grade).
+
+A fifth is off unless asked for: `screenEffects: { reflections: true }` has water, wet streets and
+near windows reflect the buildings and lights in view
+([`Renderer.setScreenReflections`](sky.md#screen-reflections)). It is a prototype.
+
+At the same levels the sun's shadows blur with distance from what casts them
+(`Renderer.setShadowSoftness`, in the [sky guide](sky.md)).
+
 ## Camera lens
 
 `cameraLens` at mount, and `view.setCameraLens(settings | false)` afterwards, put a lens on the
@@ -1379,9 +1434,9 @@ view.setCameraLens(false); // off
 
 `view.cameraLens` reads the lens asked for, with the defaults filled in. A value out of range
 throws a RangeError and leaves the lens as it was. The lens runs after the world inside the
-frame's float depth target, so on a canvas whose own depth buffer is float (Apple GPUs,
-SwiftShader) it draws the frame's buffers a second time while it shows. A custom host has the
-same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
+frame's float depth target, as screen effects do, so on a canvas whose own depth buffer is float
+(Apple GPUs, SwiftShader) it draws the frame's buffers a second time while it shows. A custom host
+has the same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
 
 ## Frames and long trips
 
@@ -1848,6 +1903,12 @@ it. Holes carve only their own placement's masks. Use them where the enclosed gr
 buildings the model does not represent. A courtyard of the landmark's own building needs none for
 coverage, which already excludes that building's courtyards. On coarse tiles where the source
 has filled a small courtyard in, a hole keeps that fill as well.
+
+A map sometimes draws the ground a landmark stands on as a building part: the mound under Erbil's
+citadel is one, 13 ha and 21 m tall. A mapped `building_part` at least 80% inside a placement's
+`groundCutout`, and covering 60% of it, is the ground the model rebuilds: it is left out while the
+model is loaded, and holes that keep the houses on top still do. It stood as a windowed block over
+the modeled mound and every house on it.
 
 Most mapped buildings carry neither a height nor a storey count, and the generator then draws the
 district's usual. Beside a landmark that is often wrong: its neighbors are often its own small
@@ -2582,8 +2643,9 @@ bridges are stacked clear of what they cross. `mountEarthView` does both by defa
 turns both off. A host composing its own stream applies the road grading before the airport's
 with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
 [Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
-fitted between the buildings that line them, so a town of narrow streets does not have its
-houses standing in the road; `streetFit: false` draws every street at its class width (see
+fitted between the buildings that line them, narrower or wider, so a town of narrow streets does
+not have its houses standing in the road and a suburb's streets have room to park; the United
+States and Canada have a table of widths of their own. `streetFit: false` draws every street at its class width (see
 [Street widths](surface-rendering.md#street-widths)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing

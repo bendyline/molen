@@ -88,6 +88,14 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setHaze: () => {},
         setLens: () => {},
         setLensFocus: () => {},
+        setAmbientOcclusion: () => {},
+        setBloom: () => {},
+        setColorGrade: () => {},
+        setContactShadows: () => {},
+        setScreenReflections: () => {},
+        setShadowSoftness: () => {},
+        // As before a first frame: nothing is drawn, so there is no sky to mirror.
+        mirroredSky: () => false,
         setWeatherTimeOverride: () => {},
         drawAfterLens: () => () => {},
         setSize: (width: number, height: number) => {

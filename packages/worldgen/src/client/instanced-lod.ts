@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { PLACEMENT_STRIDE, type PlacementSet } from '../kernel/types';
 import { createInstancedPlacements } from './instanced-box';
 import type { PreparedModel } from './instanced-models';
+import { type MergeableBatch, MergedPlacements } from './merged-placements';
 import { SCATTER_SOLID_UV, scatterDistantShadowTerm } from './scatter-material';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from './screen-space-lod';
 
@@ -18,9 +19,16 @@ export interface InstancedPlacementLodOptions {
   /**
    * Bounds the cells to a grid from the set's own lowest corner, `cellsPerAxis` cells each way:
    * placements past the grid join its edge cells, so a set never yields more than
-   * `cellsPerAxis²` batches whatever frame its coordinates are in.
+   * `cellsPerAxis²` batches whatever frame its coordinates are in. Sets that stand on the same
+   * ground may start their grids at one `corner` (x, z) instead, so that their cells line up.
    */
-  cellGrid?: { cellsPerAxis: number };
+  cellGrid?: { cellsPerAxis: number; corner?: readonly [number, number] };
+  /**
+   * The point batches are placed at, their instances about it (default: each batch at the middle
+   * of its own bounds). Sets given the same one can be drawn together from a distance
+   * (`PlacementSetGroup.mergeDistant`). Choose it near them: instances are 32-bit offsets.
+   */
+  origin?: readonly [number, number, number];
   /** Distance from a cell's bounds before the medium/far model takes over. */
   distances?: [number, number];
   /** Projected-detail policy; when supplied it replaces fixed distance thresholds. */
@@ -365,6 +373,8 @@ class InstancedDetailSwitch extends THREE.LOD {
    */
   private parts: DetailCells | undefined;
   private partsBelow = 0;
+  /** Which of the two the last update asked for; undefined for neither. */
+  private asked: 'whole' | 'parts' | undefined;
   /** Eases the batch's widened plants as its host nears the handover (`handover`). */
   ease: HandoverEase | undefined;
   constructor(
@@ -429,6 +439,35 @@ class InstancedDetailSwitch extends THREE.LOD {
       reach = Math.min(reach, handover);
     }
     return reach;
+  }
+
+  /**
+   * This batch for drawing together with others of its cell (`MergedPlacements`), or undefined
+   * for one that is not at a distant level of the same material from some distance on.
+   */
+  mergeable(): MergeableBatch | undefined {
+    const from = this.distantFrom,
+      last = this.geometries.length - 1;
+    const distant = this.geometries[from],
+      horizon = this.geometries[last],
+      material = this.materials[from];
+    if (from < 1 || this.vanishPixels > 0) return undefined;
+    if (distant === undefined || horizon === undefined || material === undefined) return undefined;
+    if (this.materials[last] !== material) return undefined;
+    const { ease } = this;
+    return {
+      batch: this.mesh,
+      cell: this,
+      bounds: this.bounds,
+      material,
+      distant,
+      horizon,
+      distantError: this.errors[from] ?? 0,
+      horizonError: this.horizonLevel < 0 ? 0 : (this.errors[this.horizonLevel] ?? 0),
+      draws: () => this.draws,
+      choose: (camera) => this.update(camera),
+      ease: ease && ((): void => ease.update()),
+    };
   }
 
   override update(camera: THREE.Camera): void {
@@ -553,9 +592,13 @@ class InstancedDetailSwitch extends THREE.LOD {
     const visible = geometry !== undefined && !this.vanished;
     // At a level that draws leaf cards the parts stand in, each choosing its own level when three
     // comes to it after this (a level of detail is updated before its children are visited).
-    const divided = this.parts !== undefined && level < this.partsBelow;
-    this.mesh.visible = visible && !divided;
-    this.parts?.setDrawn(visible && divided);
+    if (this.parts === undefined) this.mesh.visible = visible;
+    else {
+      this.drawAs(this.parts, !visible ? undefined : level < this.partsBelow ? 'parts' : 'whole');
+      // Giving way to its parts, the batch stays as it was: every plant in it at their level is
+      // what they are there to avoid.
+      if (this.asked === 'parts' && this.mesh.visible) return;
+    }
     if (geometry !== undefined && (this.mesh.sourceGeometry ?? this.mesh.geometry) !== geometry)
       this.mesh.geometry = geometry;
     // Through the fade the batch may be drawn by (a streamed layer dissolving in or out): its twin
@@ -573,6 +616,24 @@ class InstancedDetailSwitch extends THREE.LOD {
     // of its fragments still paid for the map's soft lookups across a whole distant tree line. A
     // shadow-free material skips them itself and the host's flag stays, as shaders are built for it.
     if (!this.shadowFreeDistant) this.mesh.receiveShadow = level < this.distantFrom;
+  }
+
+  /**
+   * Draw the batch whole or as its parts. One gives way to the other only once that has stayed
+   * shown for a frame: a renderer still preparing it hides it again after this has shown it, and
+   * the plants near a walker or a landing aircraft were gone until it was done, up to a second.
+   */
+  private drawAs(parts: DetailCells, wanted: 'whole' | 'parts' | undefined): void {
+    const { mesh, asked } = this;
+    const settled =
+      wanted === undefined ||
+      asked === undefined ||
+      (asked === wanted && (wanted === 'parts' ? parts : mesh).visible);
+    if (wanted !== 'whole' && settled) mesh.visible = false;
+    if (wanted !== 'parts' && settled) parts.setDrawn(false);
+    if (wanted === 'whole') mesh.visible = true;
+    if (wanted === 'parts') parts.setDrawn(true);
+    this.asked = wanted;
   }
 
   /**
@@ -673,7 +734,9 @@ class DetailCells extends THREE.Group {
  * own 15% hysteresis) before any of them would draw. What is drawn is the same either way.
  */
 class InstancedSetSwitch extends THREE.LOD {
-  private readonly cells: InstancedDetailSwitch[] = [];
+  /** The batches, and the place in the set's grid each one is for. */
+  readonly cells: InstancedDetailSwitch[] = [];
+  readonly keys: string[] = [];
   /** Every batch's bounds, in the set's own frame. */
   private readonly bounds = new THREE.Box3();
   private pruned = false;
@@ -697,9 +760,10 @@ class InstancedSetSwitch extends THREE.LOD {
   }
 
   /** Add a batch, already placed in the set's frame. */
-  addCell(cell: InstancedDetailSwitch): void {
+  addCell(cell: InstancedDetailSwitch, key: string): void {
     this.add(cell);
     this.cells.push(cell);
+    this.keys.push(key);
     this.bounds.union(setBox.copy(cell.bounds).translate(cell.position));
     this.error = Number.NaN;
   }
@@ -861,13 +925,83 @@ class InstancedSetSwitch extends THREE.LOD {
  * set on its own stays in the walk to decide (see `InstancedSetSwitch`), which in the view
  * described there was still 1,250 objects visited a frame to find that out. Sets are found among
  * the group's own children.
+ *
+ * It also draws sets together from a distance, once its host has asked for that
+ * (`mergeDistant`).
  */
 export class PlacementSetGroup extends THREE.LOD {
+  private merged: MergedPlacements[] = [];
+  /** The sets some of whose batches a merged one may draw: hidden once it draws all of them. */
+  private merging: InstancedSetSwitch[] = [];
+  private perspectiveAt = Number.NEGATIVE_INFINITY;
+
+  /**
+   * Draw the group's sets together from a distance: the batches of a cell of whatever species, in
+   * one draw, once the camera is far enough for each one's distant level
+   * (`ScreenSpaceLodPolicy.mergeDistant`). Call it once, when the sets are in the group and before
+   * it is first drawn; it adds one batch a cell to the group. For sets built with one `origin` (and
+   * one `cellGrid`), on WebGL with the scatter material; any others stay as they are.
+   */
+  mergeDistant(name = `${this.name}:distant`): void {
+    if (this.merged.length > 0) return;
+    const cells = new Map<string, MergeableBatch[]>();
+    const sets = new Set<InstancedSetSwitch>();
+    for (const child of this.children) {
+      if (!(child instanceof InstancedSetSwitch)) continue;
+      child.cells.forEach((cell, index) => {
+        const batch = cell.mergeable();
+        if (batch === undefined) return;
+        const key = child.keys[index] as string;
+        const held = cells.get(key);
+        if (held === undefined) cells.set(key, [batch]);
+        else held.push(batch);
+        sets.add(child);
+      });
+    }
+    for (const [key, batches] of cells) {
+      const merged = MergedPlacements.of(batches, `${name}:${key}`);
+      if (merged === undefined) continue;
+      this.merged.push(merged);
+      this.add(merged.mesh);
+    }
+    if (this.merged.length > 0) this.merging = [...sets];
+  }
+
   override update(camera: THREE.Camera): void {
     const children = this.children;
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
       if (child instanceof InstancedSetSwitch) child.settle(camera, this);
+    }
+    if (this.merged.length > 0) this.drawTogether(camera);
+  }
+
+  private drawTogether(camera: THREE.Camera): void {
+    if (keepsViewLevels(camera)) return;
+    const policy = (this.merging[0] as InstancedSetSwitch).policy;
+    const perspective = camera as THREE.PerspectiveCamera;
+    const now = performance.now();
+    if (perspective.isPerspectiveCamera) this.perspectiveAt = now;
+    // A sun-shadow projection between two frames of the view is not the view.
+    else if (now - this.perspectiveAt < 250) return;
+    const apart = policy.mergeDistant === false || policy.distantShadows === true;
+    const error = Math.max(0.1, policy.maxPixelError);
+    const view = {
+      camera,
+      // An orthographic view chooses by scale, not distance: each set for itself.
+      focal:
+        perspective.isPerspectiveCamera && !apart
+          ? focalLength(perspective.fov, Math.max(1, policy.viewportHeight)) * perspective.zoom
+          : undefined,
+      error,
+      horizonError: Math.max(0.1, policy.horizonPixelError ?? policy.maxPixelError),
+    };
+    for (const merged of this.merged) merged.update(view);
+    // A set all of whose batches are drawn that way leaves the walk with them.
+    for (const set of this.merging) {
+      let shown = false;
+      for (const cell of set.cells) if (cell.visible) shown = true;
+      set.visible = shown;
     }
   }
 }
@@ -1022,8 +1156,8 @@ export function createInstancedPlacementLod(
   }
   const cells = new Map<string, number[]>();
   const grid = options.cellGrid;
-  const corner = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
-  if (grid !== undefined)
+  const corner = [...(grid?.corner ?? [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY])];
+  if (grid !== undefined && grid.corner === undefined)
     for (let i = 0; i < set.count; i++) {
       const offset = i * PLACEMENT_STRIDE;
       corner[0] = Math.min(corner[0] as number, set.data[offset] as number);
@@ -1075,7 +1209,9 @@ export function createInstancedPlacementLod(
       models[0].material,
       `${name}:${key}:near`,
     );
-    const center = (first.boundingBox as THREE.Box3).getCenter(new THREE.Vector3());
+    const middle = (first.boundingBox as THREE.Box3).getCenter(new THREE.Vector3());
+    const center =
+      options.origin === undefined ? middle : new THREE.Vector3().fromArray(options.origin);
     // Localize the instances around the LOD origin so floating-origin rebasing is automatic.
     for (let i = 0; i < indices.length; i++) {
       const offset = i * 16;
@@ -1108,8 +1244,8 @@ export function createInstancedPlacementLod(
       // Hash the unrebased position once. The same factor applies to all
       // levels of a cell, including its hysteresis and conservative reach.
       const seed =
-        Math.imul(Math.floor(center.x * 8), 73856093) ^
-        Math.imul(Math.floor(center.z * 8), 19349663);
+        Math.imul(Math.floor(middle.x * 8), 73856093) ^
+        Math.imul(Math.floor(middle.z * 8), 19349663);
       const stagger =
         1 +
         Math.min(0.1, Math.max(0, options.stagger ?? 0)) *
@@ -1216,7 +1352,7 @@ export function createInstancedPlacementLod(
       }
       if (options.handover !== undefined && finer !== undefined)
         lod.ease = new HandoverEase(options.handover, first, finer, parts);
-      if (switched !== undefined) switched.addCell(lod);
+      if (switched !== undefined) switched.addCell(lod, key);
       else group.add(lod);
       lod.traverse((object) => {
         object.updateMatrix();

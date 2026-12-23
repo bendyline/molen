@@ -30,11 +30,14 @@ import {
 } from '@bendyline/molen-terrain/client';
 import {
   type BuildingMaterialDecorator,
+  createLayeredMaterialSet,
   createResolvedMaterialSet,
   ModelLibrary,
   NightWindowLighting,
   OperatingStructureClock,
   prepareWindStructure,
+  type ResolvedMaterialSet,
+  type ResolvedMaterialSetOptions,
   routeStructureModels,
   type ScreenSpaceLodPolicy,
   StructureLodStreamer,
@@ -44,6 +47,7 @@ import {
   type StructureStreamingOptions,
   type StructureStreamingStats,
   type StructureStreamingView,
+  type SurfaceTextureLayers,
   structureStreamingBudget,
   structureStreamingMobile,
   type TurfOptions,
@@ -109,6 +113,8 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
   prepareMaterials(): Promise<void>;
   updateStructures(view: StructureStreamingView, operatingSeconds?: number): void;
   structureStats(): StructureStreamingStats | undefined;
+  /** GPU bytes of the texture arrays building surfaces share, 0 where they have none. */
+  materialLayerBytes(): number;
   /** Landmark models still to load within `radius` meters of the view. */
   structuresPending(radius: number): number;
   /**
@@ -179,6 +185,13 @@ export interface CreateEarthWorldgenOptions {
    * usually the renderer's `prepareMaterialChange`.
    */
   prepareMaterialChange?: (current: THREE.Material, next: THREE.Material) => Promise<void>;
+  /**
+   * Texture arrays for building surfaces, `createMaterialLayers(renderer)` from
+   * `@bendyline/molen-client`: buildings then draw with two shared materials, their textures
+   * twice as sharp for the same memory. Undefined, as that is for WebGPU and for phones, each
+   * surface has a material of its own. The worldgen disposes them.
+   */
+  materialLayers?: SurfaceTextureLayers | undefined;
   /** Called with material failures after baking (ref → reason). */
   onMaterialFailures?: (failures: ReadonlyMap<string, string>) => void;
   /** Generate building interiors near the walker (default true). */
@@ -350,7 +363,8 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       : withBakedMaterialStore(pool ?? inThreadBaker, options.materialStore);
   const streamingOptions = options.landmarkStreaming || {};
   const mobile = streamingOptions.mobile ?? structureStreamingMobile();
-  const materials = createResolvedMaterialSet(new MaterialResolver(options.assets, baker), {
+  const resolver = new MaterialResolver(options.assets, baker);
+  const materialOptions: ResolvedMaterialSetOptions = {
     progressive: true,
     prepareOnUse: true,
     concurrency: 2,
@@ -360,7 +374,15 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       : {}),
     maxTextureBytes:
       streamingOptions.budget?.maxTextureBytes ?? structureStreamingBudget(mobile).maxTextureBytes,
-  });
+  };
+  const layered =
+    options.materialLayers !== undefined
+      ? createLayeredMaterialSet(resolver, options.materialLayers, materialOptions)
+      : undefined;
+  const materials: ResolvedMaterialSet =
+    layered ?? createResolvedMaterialSet(resolver, materialOptions);
+  // Landmarks bring plain colors: close by they take the same grain the generated walls have.
+  const finishSurface = layered !== undefined ? { finishSurface: layered.grainModel } : {};
   const nightWindows = new NightWindowLighting({
     ...(options.nightWindowMaterial !== undefined ? { material: options.nightWindowMaterial } : {}),
     ...(options.night !== undefined ? { uniforms: options.night } : {}),
@@ -376,6 +398,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     ownsImageBitmaps: (scene) => ownedImageScenes.has(scene),
     resolveSurface: ({ ref, slot }) =>
       sharedRefs.has(ref) ? materials.materialFor(slot, ref) : undefined,
+    ...finishSurface,
   };
   const parseCatalogStructure = async (
     ref: string,
@@ -476,6 +499,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
             ownsImageBitmaps: (scene) => ownedImageScenes.has(scene),
             resolveSurface: ({ ref, slot }) =>
               sharedRefs.has(ref) ? materials.materialFor(slot, ref) : undefined,
+            ...finishSurface,
           },
         );
   // The streamer knows only the style pack's landmarks; a plain library beside it loads the rest.
@@ -630,6 +654,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
         ? streamingStructures.levelOf(ref)
         : 'closeup',
     structuresPending: (radius) => streamingStructures?.pendingNear(radius) ?? 0,
+    materialLayerBytes: () => {
+      const layers = options.materialLayers;
+      return layers === undefined ? 0 : layers.color.bytes + layers.normal.bytes;
+    },
     structureStats: () =>
       streamingStructures
         ? { ...streamingStructures.stats(), sharedTextureBytes: materials.textureBytes ?? 0 }

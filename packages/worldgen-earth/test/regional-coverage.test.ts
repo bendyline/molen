@@ -39,7 +39,9 @@ describe('shipped global ecological coverage', () => {
     expect(crown?.crownBase).toBeGreaterThan(0.5);
     const inside = environment.scatterAt(insideX, insideZ);
     expect(inside?.rules.find((rule) => rule.id === 'forest')?.populations[0]?.model).toBe(model);
-    expect(environment.scatterAt(outsideX, outsideZ)?.id).toBe('molen.ecology.scatter.temperate');
+    expect(environment.scatterAt(outsideX, outsideZ)?.id).toBe(
+      'molen.ecology.scatter.temperate.european_broadleaf',
+    );
     const mixed = environment.scatter([outsideX - 1, outsideZ - 100, insideX + 1, insideZ + 100]);
     const pine = mixed?.doc.rules.find((rule) => rule.populations[0]?.model === model);
     if (pine === undefined || mixed?.acceptsRule === undefined)
@@ -340,14 +342,26 @@ describe('shipped global ecological coverage', () => {
     // 2.59 MB from 2026-12-03, when the shore scatters (46 KB) and the Woodland Cemetery habitat
     // (40 KB, a copy of the temperate rules) arrived together in one merge. 2.65 MB from
     // 2026-12-14 with the South Asian monsoon habitat (58 KB) and the mangrove habitat's inland
-    // forest (5 KB).
-    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(2_700_000);
+    // forest (5 KB). 2.79 MB from 2026-12-22 with seven regions that replant another habitat
+    // (RegionalProfile.rules): 5 to 30 KB each, where a scatter of their own is about 58.
+    // 2.86 MB from the same day with street and open-ground trees in every habitat's towns, sown at
+    // measured densities (canopy-shares.mjs): 1 to 3 KB a habitat.
+    // 3.00 MB from the same day with `observed_trees` in every habitat (about 1.5 KB each) and the
+    // open-ground, woodland and residential trees deserts and grasslands now carry too, planted
+    // only where a canopy map shows them. 3.02 MB with every habitat's pond, lawn and yard colors.
+    // 3.03 MB with open ground's shrubs tied to them too.
+    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(3_040_000);
     // 119 KB before the garden and street-level forms (83 of them, and eleven planting rules a
     // habitat); 207 KB with them, 217 KB with the shores and the Woodland Cemetery, 221 KB with
     // the South Asian monsoon habitat (raised 2026-12-14 without sharing lists). Habitats
     // repeat their region's lists further apart than gzip looks back, so the next large addition
-    // should share lists between habitats, not grow this.
-    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(224_000);
+    // should share lists between habitats, not grow this. 229 KB with the seven replanted regions
+    // of 2026-12-22, which do; 231 KB with measured ground colors and town trees everywhere.
+    // 239 KB from 2026-12-22 with the trees that follow a canopy map and every plant's leaves toned
+    // to what satellites read (leaf-tones.mjs): colors that no longer repeat between plants.
+    // 246 KB with each habitat's own ponds, lawns and yards (water-colors.mjs, ground-colors.mjs).
+    // 248.5 KB with how tall each rule's trees stand (`standHeight`).
+    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(250_000);
   });
 
   it('distinguishes representative regions without exporting iconic species to the wrong realm', () => {
@@ -366,6 +380,15 @@ describe('shipped global ecological coverage', () => {
       ['Perth', 115.8, -31.9, 'australian_heath'],
       ['Sicily', 15, 37.5, 'mediterranean_basin'],
       // The spiny thicket on the Linta River, and the Avenue of the Baobabs near Morondava.
+      ['St. Louis', -90.19, 38.62, 'prairie_parkland'],
+      ['Dallas', -96.8, 32.78, 'prairie_parkland'],
+      ['Cape Hatteras', -75.53, 35.25, 'southeastern_pine'],
+      ['Split Rock', -91.37, 47.2, 'northwoods'],
+      ['Buenos Aires', -58.42, -34.6, 'pampas'],
+      ['Salem', -123.03, 44.94, 'willamette'],
+      ['Caracas', -66.91, 10.5, 'caribbean_dry_forest'],
+      ['Bagerhat', 89.75, 22.67, 'bengal_delta'],
+      ['Odesa', 30.75, 46.45, 'steppe'],
       ['Androka', 44.16, -24.98, 'madagascar_spiny'],
       ['Morondava', 44.42, -20.25, 'madagascar_spiny'],
     ];
@@ -381,6 +404,12 @@ describe('shipped global ecological coverage', () => {
       if (!['Nearctic', 'Neotropic'].includes(ecoregion.realm))
         expect(
           plants.some((p) => /saguaro|cactus|prickly_pear|agave/.test(p)),
+          name,
+        ).toBe(false);
+      // The eastern grasslands stand under oak, pine and planted shade, not columns of poplar.
+      if (name === 'St. Louis' || name === 'Cape Hatteras')
+        expect(
+          plants.some((p) => /poplar|dry_scrub/.test(p)),
           name,
         ).toBe(false);
       if (name === 'Auckland') expect(plants.some((p) => /eucalyptus|mallee/.test(p))).toBe(false);
@@ -404,7 +433,7 @@ describe('shipped global ecological coverage', () => {
       ['Kinshasa', 15.31, -4.32, 'african_savanna', 'african_savanna', '#755e4f'],
       ['Nairobi', 36.82, -1.29, 'african_savanna', 'african_savanna', '#755e4f'],
       ['Lagos', 3.37, 6.5, 'african_mangrove', 'mangrove', '#6a574a'],
-      ['Bamako', -8, 12.64, 'sahelian_savanna', 'african_savanna', '#936b57'],
+      ['Tahoua', 5.26, 14.89, 'sahelian_savanna', 'african_savanna', '#936b57'],
     ];
     for (const [name, lon, lat, profile, habitat, paved] of sites) {
       const ecoregion = geography.at(lon, lat);
@@ -463,7 +492,7 @@ describe('shipped global ecological coverage', () => {
     }
   });
 
-  it('plants clustered groves on open ground in temperate and wet habitats, never in deserts', () => {
+  it('plants clustered groves on open ground in temperate and wet habitats, not in deserts', () => {
     const groves = (lon: number, lat: number) => {
       const ecoregion = geography.at(lon, lat);
       if (ecoregion === undefined) throw new Error(`No geography at ${lon}, ${lat}`);
@@ -473,7 +502,39 @@ describe('shipped global ecological coverage', () => {
     expect(seattle?.classes).toEqual(['open_ground']);
     expect(seattle?.layer).toBe('canopy');
     expect(seattle?.clustering).toBeDefined();
-    expect(groves(-111.05, 32.25)).toBeUndefined();
-    expect(groves(12, 24)).toBeUndefined();
+    // A desert's stand only where a canopy map shows trees (Tucson's washes, the Sahara's oases).
+    for (const [lon, lat] of [
+      [-111.05, 32.25],
+      [12, 24],
+    ] as const)
+      expect(groves(lon, lat)?.canopy?.unknown ?? 0, `${lon}, ${lat}`).toBeLessThan(0.1);
+  });
+});
+
+describe('measured tree cover', () => {
+  it('plants every town habitat, and Europe thinner than the eastern United States', () => {
+    const rule = (lon: number, lat: number, id: string) => {
+      const ecoregion = geography.at(lon, lat);
+      return library.select({ ecoregion }).scatter?.rules.find((r) => r.id === id);
+    };
+    // What is planted where no canopy map says: the habitat's average.
+    const density = (lon: number, lat: number, id: string) => {
+      const found = rule(lon, lat, id);
+      return (found?.densityPerHectare ?? 0) * (found?.canopy?.unknown ?? 1);
+    };
+    // Washington, then Hanover.
+    expect(density(-77.04, 38.9, 'residential_trees')).toBeGreaterThan(
+      density(9.73, 52.37, 'residential_trees') * 1.5,
+    );
+    // Hanover, Delhi, Buenos Aires, Christchurch, Melbourne: parks were sown at 19 a hectare
+    // everywhere, a twentieth of their ground.
+    for (const [lon, lat] of [
+      [9.73, 52.37],
+      [77.23, 28.61],
+      [-58.45, -34.6],
+      [172.6, -43.53],
+      [144.96, -37.8],
+    ] as const)
+      expect(density(lon, lat, 'park'), `${lon}, ${lat}`).toBeGreaterThan(19);
   });
 });

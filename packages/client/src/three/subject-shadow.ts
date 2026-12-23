@@ -27,6 +27,7 @@
 
 import * as THREE from 'three';
 import { isGlass } from '../vehicle-glass';
+import { DIRECTIONAL_SHADOW_CALL, noShadowMap } from './sun-shadow';
 
 /** One moving object with a sun shadow map of its own; see `Renderer.setShadowSubject`. */
 export interface ShadowSubject {
@@ -54,7 +55,7 @@ export interface SubjectShadowInfo {
 }
 
 export interface SubjectShadowUniforms {
-  /** The subject map, or a one-texel stand-in while there is none: never null (see far-shadow.ts). */
+  /** The subject map, or a one-texel stand-in while there is none: never null (see noShadowMap). */
   molenSubjectShadowMap: { value: THREE.Texture };
   /**
    * Scene position to the subject map's coordinates. `w` is how far past the subject the light
@@ -142,17 +143,9 @@ const PARS_FRAGMENT = /* glsl */ `
 #endif
 `;
 
-const CALL =
-  'getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )';
-
 export function createSubjectShadowUniforms(): SubjectShadowUniforms {
-  // As for the far map: a shadow sampler must always have a depth texture with a comparison.
-  const none = new THREE.DepthTexture(1, 1);
-  none.name = 'molen:subject-shadow-none';
-  none.compareFunction = THREE.LessEqualCompare;
-  none.needsUpdate = true;
   return {
-    molenSubjectShadowMap: { value: none },
+    molenSubjectShadowMap: { value: noShadowMap('molen:subject-shadow-none') },
     molenSubjectShadowMatrix: { value: new THREE.Matrix4() },
     molenSubjectShadow: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
@@ -161,7 +154,7 @@ export function createSubjectShadowUniforms(): SubjectShadowUniforms {
 /**
  * Give a WebGL shader built from three's lighting chunks the subject shadow map; false if it has
  * none of them (an unlit or hand-written shader), which is then left as it was. Call before
- * `injectFarShadow`: the subject's shadow goes around the handover between the sun's other maps.
+ * `injectSunShadow`: the subject's shadow goes around the choice between the sun's other maps.
  */
 export function injectSubjectShadow(
   shader: THREE.WebGLProgramParametersWithUniforms,
@@ -179,7 +172,7 @@ export function injectSubjectShadow(
     !shader.vertexShader.includes(parsVertex) ||
     !shader.vertexShader.includes(vertex) ||
     !fragment.includes(parsFragment) ||
-    !fragment.includes(CALL)
+    !fragment.includes(DIRECTIONAL_SHADOW_CALL)
   )
     return false;
   shader.vertexShader = shader.vertexShader
@@ -187,7 +180,10 @@ export function injectSubjectShadow(
     .replace(vertex, `${vertex}\n${VERTEX}`);
   shader.fragmentShader = fragment
     .replace(parsFragment, `${parsFragment}\n${PARS_FRAGMENT}`)
-    .replace(CALL, `molenSubjectShadowed( UNROLLED_LOOP_INDEX, ${CALL} )`);
+    .replace(
+      DIRECTIONAL_SHADOW_CALL,
+      `molenSubjectShadowed( UNROLLED_LOOP_INDEX, ${DIRECTIONAL_SHADOW_CALL} )`,
+    );
   Object.assign(shader.uniforms, uniforms);
   return true;
 }

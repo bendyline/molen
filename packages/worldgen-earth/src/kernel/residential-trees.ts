@@ -1,8 +1,10 @@
 /** Inferred yard canopy from homes, independent of whether building meshes are requested. */
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  clipPolygonToBox,
   polygonArea,
   polygonBounds,
+  type TerrainSemanticPolygon,
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -43,6 +45,65 @@ const HOMES = new Set([
 // farmland, sand, barren ground, etc. must never be converted into an inferred yard.
 const YARD_COVER = new Set(['residential', 'urban_area', 'grass', 'grassland', 'meadow']);
 const INFILL_LABEL = 'home_canopy';
+/** The most a yard reaches from its home's center along x and z, m. */
+const YARD_REACH = 40;
+/** The squares protected land is cut to before any yard is cut out of it, m. */
+const PROTECTED_CELL = 160;
+
+/**
+ * The mapped land no yard may take, in the box round a place: `(x, z, rx, rz)` in meters gives the
+ * pieces of it there as rings in meters.
+ *
+ * Land cover comes as outlines that cross the whole tile with thousands of corners, and cutting a
+ * 35 m yard with one costs polygon-clipping all of them: a tile of Washington's suburbs spent 40 s
+ * on its yards. Only what lies near a yard can cut it, so an outline is cut once to each square
+ * that has a home (with the reach of a yard round it), and each yard sees the piece of that
+ * inside its own box. The boxes stand a meter off the yard, so their edges never cut it.
+ */
+function protectedLandNear(
+  tile: TerrainSemanticTile,
+  size: number,
+): (x: number, z: number, rx: number, rz: number) => Polygon[] {
+  const all = tile.landcover
+    .filter(
+      (feature) =>
+        !isPlaceOutline(feature) &&
+        !landcoverLabel(feature)
+          .split(/\s+/)
+          .every((label) => YARD_COVER.has(label)),
+    )
+    .flatMap((feature) =>
+      feature.polygons.map((polygon) => ({ polygon, bounds: polygonBounds(polygon) })),
+    );
+  type Land = (typeof all)[number];
+  const cut = (land: readonly Land[], x: number, z: number, rx: number, rz: number): Land[] => {
+    const box = [(x - rx) / size, (z - rz) / size, (x + rx) / size, (z + rz) / size] as const;
+    return land
+      .filter(
+        ({ bounds: b }) => b[0] <= box[2] && b[2] >= box[0] && b[1] <= box[3] && b[3] >= box[1],
+      )
+      .flatMap(({ polygon }) => clipPolygonToBox(polygon, box))
+      .map((polygon) => ({ polygon, bounds: polygonBounds(polygon) }));
+  };
+  const cells = new Map<string, Land[]>();
+  const meters = (ring: TerrainSemanticPolygon['outer']): Vec2[] =>
+    ring.map(([x, z]) => [x * size, z * size]);
+  return (x, z, rx, rz) => {
+    const column = Math.floor(x / PROTECTED_CELL);
+    const row = Math.floor(z / PROTECTED_CELL);
+    const key = `${column}/${row}`;
+    let near = cells.get(key);
+    if (near === undefined) {
+      const half = PROTECTED_CELL / 2 + YARD_REACH + 2;
+      near = cut(all, (column + 0.5) * PROTECTED_CELL, (row + 0.5) * PROTECTED_CELL, half, half);
+      cells.set(key, near);
+    }
+    return cut(near, x, z, rx + 1, rz + 1).map(({ polygon }) => [
+      meters(polygon.outer),
+      ...(polygon.holes ?? []).map(meters),
+    ]);
+  };
+}
 
 export function residentialTreePolygons(
   tile: TerrainSemanticTile,
@@ -53,23 +114,7 @@ export function residentialTreePolygons(
   if (atlas === undefined || tile.buildingsGeneralized) return [];
   const toMeters = (ring: readonly Vec2[]): Vec2[] =>
     ring.map(([x, z]) => [x * geom.size, z * geom.size]);
-  const protectedLand = tile.landcover
-    .filter(
-      (feature) =>
-        !isPlaceOutline(feature) &&
-        !landcoverLabel(feature)
-          .split(/\s+/)
-          .every((label) => YARD_COVER.has(label)),
-    )
-    .flatMap((feature) =>
-      feature.polygons.map((polygon) => {
-        const outer = toMeters(polygon.outer);
-        return {
-          bounds: polygonBounds({ outer }),
-          polygon: [outer, ...(polygon.holes ?? []).map(toMeters)] as Polygon,
-        };
-      }),
-    );
+  const protectedLand = protectedLandNear(tile, geom.size);
   const patches: Array<{ identity: string; polygons: ScatterPolygon[] }> = [];
   const seen = new Set<string>();
   // On ground no map polygon covers, a guessed yard is as open as that ground is painted: where
@@ -164,19 +209,14 @@ export function residentialTreePolygons(
       if (open <= 0) continue;
       // A bounded, irregular patch reaches roughly 18–26 m beyond the home, not its whole block.
       const reach = 18 + unit01(seed, 0) * 8;
-      const rx = Math.min(40, (maxX - minX) / 2 + reach);
-      const rz = Math.min(40, (maxZ - minZ) / 2 + reach);
+      const rx = Math.min(YARD_REACH, (maxX - minX) / 2 + reach);
+      const rz = Math.min(YARD_REACH, (maxZ - minZ) / 2 + reach);
       const ring = Array.from({ length: 16 }, (_, i): Vec2 => {
         const angle = (i * dmath.TAU) / 16;
         const r = 0.85 + unit01(seed, i + 2) * 0.15;
         return [cx + dmath.cos(angle) * rx * r, cz + dmath.sin(angle) * rz * r];
       });
-      const cuts = protectedLand
-        .filter(
-          ({ bounds: b }) =>
-            b[0] <= cx + rx && b[2] >= cx - rx && b[1] <= cz + rz && b[3] >= cz - rz,
-        )
-        .map((entry) => entry.polygon);
+      const cuts = protectedLand(cx, cz, rx, rz);
       try {
         const shapes = cuts.length === 0 ? [[ring]] : polygonClipping.difference([ring], ...cuts);
         patches.push({

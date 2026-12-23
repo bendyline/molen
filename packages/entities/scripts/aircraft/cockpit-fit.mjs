@@ -6,6 +6,7 @@
  */
 import '../../../worldgen/scripts/install-deterministic-math.mjs';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { readsAsTrim } from './cabin-shell.mjs';
 import { loft, quad, sheet, T } from './mesh-kit.mjs';
 
 const a = new T.Vector3(),
@@ -260,13 +261,8 @@ export function lineSeatFrames(
       count = index ? index.count : position.count;
     const read = (i, v) =>
       v.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(matrix);
-    // Dark parts (rubber seals, black frames) already read as trim; only paint is lined. A dark
-    // colour that is paint, not trim (a Bell 407's wine red), is marked `userData.paint`.
-    const color = mesh.material.color,
-      dark =
-        color && !mesh.material.userData?.paint
-          ? 0.2126 * color.r + 0.7152 * color.g + 0.0722 * color.b < 0.08
-          : false;
+    // Dark parts (rubber seals, black frames) already read as trim; only paint is lined.
+    const dark = !glassy(mesh.material) && readsAsTrim(mesh);
     const glass = glassy(mesh.material),
       lineable = !glass && !dark && !skip(mesh),
       doubleSided = mesh.material.side === T.DoubleSide;

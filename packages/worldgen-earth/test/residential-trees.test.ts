@@ -5,11 +5,13 @@
 import {
   createEmptyTerrainSemanticTile,
   pointInPolygon,
+  polygonArea,
   type TerrainSemanticTile,
   webMercatorScaleAtLatitude,
   wgs84ToWebMercator,
 } from '@bendyline/molen-terrain/kernel';
 import { FLAT_GROUND, generateWorldgenBatch, type Vec2 } from '@bendyline/molen-worldgen/kernel';
+import polygonClipping, { type Polygon } from 'polygon-clipping';
 import { describe, expect, it } from 'vitest';
 import { MAP_OVERRIDE_COVER_CLASS, MAP_OVERRIDE_TAG } from '../src/kernel/map-override-tags';
 import { createRegionResolver } from '../src/kernel/region';
@@ -117,6 +119,51 @@ describe('residential tree infill', () => {
     for (const patch of phoenix ?? []) expect(patch.density).toBeLessThanOrEqual(0.3);
     tile.buildingsGeneralized = true;
     expect(trees(tile, pleasanton)).toEqual([]);
+  });
+
+  it('cuts yards with only the woodland near them, to the same outlines', () => {
+    const tile = neighborhood();
+    const yards = (cover: TerrainSemanticTile['landcover']) => {
+      tile.landcover = cover;
+      return (batch(tile).scatter?.polygons ?? [])
+        .filter((p) => p.label === 'home_canopy')
+        .map((p): Polygon => [p.ring as Vec2[], ...((p.holes ?? []) as Vec2[][])]);
+    };
+    // Two woods whose ragged edges wander through the yards, one with a clearing among them.
+    const ragged = (from: number, to: number, base: number): Vec2[] =>
+      Array.from({ length: 5000 }, (_, i): Vec2 => {
+        const t = i / 4999;
+        return [
+          from + (to - from) * t,
+          base + 0.03 * Math.sin(t * 61) + 0.004 * Math.sin(t * 9000),
+        ];
+      });
+    const north: Vec2[] = [...ragged(0, 1, 0.3), [1, 0], [0, 0]];
+    const south: Vec2[] = [...ragged(0, 1, 0.62), [1, 1], [0, 1]];
+    const clearing: Vec2[] = Array.from({ length: 400 }, (_, i): Vec2 => {
+      const a = (-i / 400) * Math.PI * 2;
+      return [0.46 + 0.12 * Math.cos(a), 0.78 + 0.1 * Math.sin(a)];
+    });
+    const cuts: Polygon[] = [[north], [south, clearing]].map((polygon) =>
+      polygon.map((ring) => ring.map(([x, z]): Vec2 => [x * 200, z * 200])),
+    );
+    const area = (polygons: readonly Polygon[]) =>
+      polygons.reduce(
+        (sum, [outer, ...holes]) =>
+          sum + polygonArea({ outer: outer as Vec2[], holes: holes as Vec2[][] }),
+        0,
+      );
+    const whole = yards([]);
+    const expected = whole.flatMap((yard) => polygonClipping.difference(yard, ...cuts));
+    const found = yards([
+      { class: 'wood', polygons: [{ outer: north }] },
+      { class: 'wood', polygons: [{ outer: south, holes: [clearing] }] },
+    ]);
+    expect(whole).toHaveLength(9);
+    expect(area(expected)).toBeLessThan(area(whole) * 0.8);
+    expect(found).toHaveLength(expected.length);
+    for (const [index, yard] of expected.entries())
+      expect(area(polygonClipping.xor(found[index] as Polygon, yard))).toBeLessThan(1e-3);
   });
 
   it('uses the house identity and keeps thinning nested without moving surviving trees', () => {

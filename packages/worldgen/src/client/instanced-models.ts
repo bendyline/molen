@@ -12,7 +12,7 @@ import type { LandmarkDefinitions, LandmarkLamp } from '../kernel/landmark-types
 import { isSoftPlant, type PlantPreset } from '../kernel/plant-types';
 import { packedColorAttribute } from './color-attribute';
 import { createPlantModel } from './plant-geometry';
-import { createScatterMaterial, setScatterCanopy } from './scatter-material';
+import { createScatterMaterial, setScatterCanopy, setScatterFinish } from './scatter-material';
 import { createVegetationGeometry } from './vegetation';
 
 /**
@@ -152,6 +152,12 @@ export function mergeSceneGeometry(root: THREE.Object3D): THREE.BufferGeometry |
         geometry.deleteAttribute(name);
     }
     if (geometry.getAttribute('normal') === undefined) geometry.computeVertexNormals();
+    // Its texture maps are left behind with its uv; its finish travels in its vertices.
+    const finish = first as Partial<THREE.MeshStandardMaterial> | undefined;
+    setScatterFinish(geometry, {
+      roughness: finish?.roughness ?? 1,
+      metalness: finish?.metalness ?? 0,
+    });
     if (geometry.index !== null) {
       parts.push(bakeColor(geometry.toNonIndexed(), tint));
       geometry.dispose();
@@ -168,6 +174,9 @@ export function mergeSceneGeometry(root: THREE.Object3D): THREE.BufferGeometry |
   merged.computeBoundingSphere();
   return merged;
 }
+
+/** Street furniture built of boxes (lamp posts, benches, racks, chargers) is painted metal. */
+const PAINTED = { roughness: 0.5, metalness: 0.1 };
 
 function builtinGeometry(
   name: string,
@@ -187,6 +196,7 @@ function builtinGeometry(
     geometry.setAttribute('normal', new THREE.BufferAttribute(landmark.normals, 3));
     geometry.setAttribute('color', packedColorAttribute(landmark.colors));
     geometry.setIndex(new THREE.BufferAttribute(landmark.indices, 1));
+    setScatterFinish(geometry, PAINTED);
     return geometry;
   }
   if (name.startsWith('tree.mapped.')) {

@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { generateWorldgenBatch } from '../../src/kernel/batch';
 import { dilate, RasterGrid, rasterizePolygon, rasterizePolyline } from '../../src/kernel/raster';
 import {
+  SCATTER_PATH_CLEARANCE,
   type ScatterSample,
   samplePlacements,
   sampleScatter,
+  scatterCanopyShare,
   TREELINE_FADE,
 } from '../../src/kernel/scatter';
 import type { ScatterDoc } from '../../src/kernel/scatter-types';
@@ -310,6 +312,51 @@ describe('scatter sampling', () => {
     expect(steep).toHaveLength(0);
   });
 
+  it('lets trees overhang a footpath they would keep back from as a road', () => {
+    const nearest = (kind: 'roads' | 'paths'): number => {
+      const line = [
+        [50, 0],
+        [50, 1600],
+      ] as [number, number][];
+      const sets = sample(
+        request([0, 0, 100, 1600], {
+          polygons: [{ label: 'forest', ring: rect(0, 0, 100, 1600) }],
+          exclusions: [{ polyline: line, width: 2, radius: 4, kind }],
+        }),
+      );
+      return Math.min(
+        ...positions(sets).map((key) =>
+          Math.abs(Number(key.slice(key.lastIndexOf(':') + 1).split(',')[0]) - 50),
+        ),
+      );
+    };
+    expect(nearest('roads')).toBeGreaterThan(1 + SCATTER_PATH_CLEARANCE + 1);
+    expect(nearest('paths')).toBeLessThan(1 + SCATTER_PATH_CLEARANCE + 1);
+    expect(nearest('paths')).toBeGreaterThan(1.5);
+  });
+
+  it('keeps trees farther from a landmark than from a house, and none on its ground', () => {
+    const nearest = (kind: 'buildings' | 'landmarks'): number => {
+      const sets = sample(
+        request([0, 0, 200, 200], {
+          polygons: [{ label: 'forest', ring: rect(0, 0, 200, 200) }],
+          exclusions: [{ ring: rect(80, 80, 120, 120), radius: 0, kind }],
+        }),
+      );
+      return Math.min(
+        ...positions(sets).map((key) => {
+          const [x, z] = key
+            .slice(key.lastIndexOf(':') + 1)
+            .split(',')
+            .map(Number) as [number, number];
+          return Math.max(Math.abs(x - 100), Math.abs(z - 100)) - 20;
+        }),
+      );
+    };
+    expect(nearest('buildings')).toBeGreaterThan(0);
+    expect(nearest('landmarks')).toBeGreaterThan(nearest('buildings') * 1.5);
+  });
+
   it('keeps a tighter rule cap a subset of a looser one, without sampling ground it drops', () => {
     let samples = 0;
     const counted = {
@@ -337,6 +384,141 @@ describe('scatter sampling', () => {
     for (const key of tight.keys) expect(loose.has(key)).toBe(true);
     // Once a rule is past its cap, a candidate whose draw cannot make the cut stops early.
     expect(tight.samples).toBeLessThan(open.samples / 2);
+  });
+
+  it('stands trees as tall as they were seen to, a low stand closer together', () => {
+    const trees = doc.rules.find((rule) => (rule.layer ?? 'canopy') === 'canopy');
+    if (trees === undefined) throw new Error('the test pack plants no trees');
+    const { clustering: _, lod: _lod, ...even } = trees;
+    const stand = (standHeight?: number): ScatterDoc => ({
+      ...doc,
+      rules: [
+        {
+          ...even,
+          densityPerHectare: 400,
+          minSpacing: 1,
+          canopy: { full: 0.9, unknown: 1 },
+          ...(standHeight === undefined ? {} : { standHeight }),
+        },
+      ],
+    });
+    const measure = (standHeight: number | undefined, height: number | undefined, share = 0.3) => {
+      const sets = samplePlacements({
+        request: request([0, 0, 400, 400]),
+        doc: stand(standHeight),
+        pack: identity,
+        ground: FLAT_GROUND,
+        canopyAt: () => share,
+        canopyHeightAt: () => height,
+        budget,
+        tier: 0,
+      });
+      let count = 0;
+      let crowns = 0;
+      let heights = 0;
+      for (const set of sets)
+        for (let i = 0; i < set.count; i++) {
+          count++;
+          crowns += (set.data[i * PLACEMENT_STRIDE + 4] as number) ** 2;
+          heights += set.data[i * PLACEMENT_STRIDE + 5] as number;
+        }
+      return { count, crowns, height: heights / count };
+    };
+    const full = measure(20, 20);
+    const low = measure(20, 8);
+    expect(low.height / full.height).toBeCloseTo(0.4, 1);
+    expect(low.count / full.count).toBeGreaterThan(2.2);
+    expect(low.crowns / full.crowns).toBeGreaterThan(0.9);
+    expect(low.crowns / full.crowns).toBeLessThan(1.1);
+    // Taller trees stand wider apart, and no taller than the most the fit allows.
+    const tall = measure(20, 60);
+    expect(tall.height / full.height).toBeCloseTo(1.35, 1);
+    expect(tall.count).toBeLessThan(full.count);
+    // Brush under a tree's height still gives trees of three tenths, never seedlings.
+    expect(measure(20, 1).height / full.height).toBeCloseTo(0.3, 1);
+    // A stand at the rule's density has no room to close up.
+    expect(measure(20, 8, 0.95).count).toBe(measure(20, 20, 0.95).count);
+    // Without a height, observed or authored, nothing changes.
+    expect(measure(20, undefined)).toEqual(full);
+    expect(measure(undefined, 8)).toEqual(full);
+  });
+
+  it('widens a stand thinned by its cap where it was thinned, to the cover it had', () => {
+    // One rule planting to observed cover: woods in the west half, scattered trees in the east.
+    const trees = doc.rules.find((rule) => (rule.layer ?? 'canopy') === 'canopy');
+    if (trees === undefined) throw new Error('the test pack plants no trees');
+    const { clustering: _, ...even } = trees;
+    const stand: ScatterDoc = {
+      ...doc,
+      defaults: {
+        ...doc.defaults,
+        lod: { ...doc.defaults.lod, keepByTier: [1, 1, 1], coverGrowth: 3 },
+      },
+      rules: [{ ...even, density: 300, canopy: { full: 0.9, unknown: 1 } }],
+    };
+    const cover = (
+      bounds: [number, number, number, number],
+      cap: number,
+      tier = 0,
+      finer = cap,
+      scattered = 0.05,
+    ) =>
+      samplePlacements({
+        request: request(bounds),
+        doc: stand,
+        pack: identity,
+        ground: FLAT_GROUND,
+        canopyAt: (x) => (x < 200 ? 0.9 : scattered),
+        budget: { ...budget, maxInstancesPerRule: cap, finerInstancesPerRule: finer },
+        tier,
+      });
+    const tally = (sets: PlacementSet[], from: number, to: number) => {
+      let count = 0;
+      let crowns = 0;
+      for (const set of sets)
+        for (let i = 0; i < set.count; i++) {
+          const x = set.data[i * PLACEMENT_STRIDE] as number;
+          if (x < from || x >= to) continue;
+          count++;
+          crowns += (set.data[i * PLACEMENT_STRIDE + 4] as number) ** 2;
+        }
+      return { count, crowns };
+    };
+    const area: [number, number, number, number] = [0, 0, 400, 400];
+    const whole = cover(area, 100_000);
+    const half = cover(area, Math.round(tally(whole, 0, 400).count / 2));
+    const woods = [tally(whole, 0, 200), tally(half, 0, 200)] as const;
+    const open = [tally(whole, 200, 400), tally(half, 200, 400)] as const;
+    expect(woods[1].count).toBeLessThan(woods[0].count * 0.6);
+    expect(woods[1].crowns / woods[0].crowns).toBeGreaterThan(0.9);
+    expect(woods[1].crowns / woods[0].crowns).toBeLessThan(1.1);
+    // The cap turned no one away among the scattered trees, and none of them grew.
+    expect(open[1]).toEqual(open[0]);
+
+    // A coarser tier knows the size the finer one's cap gives each plant of an even wood: a
+    // quarter of the ground, cut half as deep.
+    const quarter: [number, number, number, number] = [0, 0, 200, 200];
+    const coarse = cover(area, 800, 1, 400, 0.9);
+    const fine = new Map(
+      cover(quarter, 400).flatMap((set) =>
+        Array.from({ length: set.count }, (_unused, i) => [
+          positions([{ ...set, count: 1, data: set.data.slice(i * PLACEMENT_STRIDE) }])[0],
+          set.data[i * PLACEMENT_STRIDE + 4] as number,
+        ]),
+      ) as [string, number][],
+    );
+    let met = 0;
+    for (const set of coarse)
+      for (let i = 0; i < set.count; i++) {
+        const data = set.data.slice(i * PLACEMENT_STRIDE);
+        const there = fine.get(positions([{ ...set, count: 1, data }])[0] as string);
+        if (there === undefined) continue;
+        met++;
+        const eased = (data[4] as number) * (set.finer?.[i] ?? 1);
+        expect(eased / there).toBeGreaterThan(0.85);
+        expect(eased / there).toBeLessThan(1.18);
+      }
+    expect(met).toBeGreaterThan(100);
   });
 
   it('caps instances uniformly and orders output by cell', () => {
@@ -908,4 +1090,201 @@ it('stands a fitted plant on each painted crown, kept whole and apart from its l
       crowns,
     }),
   ).toEqual(sample.placements);
+});
+
+describe('canopy rules', () => {
+  const rule = (canopy: { full: number; unknown: number } | undefined): ScatterDoc => {
+    const first = doc.rules[0];
+    if (first === undefined) throw new Error('expected a rule');
+    return {
+      ...doc,
+      rules: [
+        {
+          ...first,
+          classes: ['forest'],
+          densityPerHectare: 60,
+          clustering: undefined,
+          rows: undefined,
+          ...(canopy ? { canopy } : {}),
+        },
+      ],
+    };
+  };
+  const count = (
+    canopy: { full: number; unknown: number } | undefined,
+    canopyAt?: (x: number, z: number) => number | undefined,
+  ): number =>
+    samplePlacements({
+      request: request([0, 0, 300, 300]),
+      doc: rule(canopy),
+      pack: identity,
+      ground: FLAT_GROUND,
+      budget,
+      tier: 0,
+      ...(canopyAt ? { canopyAt } : {}),
+    }).reduce((sum, set) => sum + set.count, 0);
+
+  it('covers the share it was told of, crowns overlapping', () => {
+    const canopy = { full: 0.5, unknown: 0.4 };
+    expect(scatterCanopyShare(canopy, 0)).toBe(0);
+    expect(scatterCanopyShare(canopy, 0.5)).toBe(1);
+    expect(scatterCanopyShare(canopy, 0.8)).toBe(1);
+    // Half the crowns cover 1 - sqrt(1 - 0.5) = 29% of the ground, not 25%.
+    expect(scatterCanopyShare(canopy, 0.2929)).toBeCloseTo(0.5, 3);
+    expect(scatterCanopyShare(canopy, undefined)).toBe(0.4);
+  });
+
+  it('plants none where none was seen, all at full cover, and its average unseen', () => {
+    const canopy = { full: 0.5, unknown: 0.4 };
+    const all = count(undefined);
+    expect(all).toBeGreaterThan(200);
+    expect(count(canopy, () => 0)).toBe(0);
+    expect(count(canopy, () => 0.5)).toBe(all);
+    expect(count(canopy)).toBeGreaterThan(all * 0.3);
+    expect(count(canopy)).toBeLessThan(all * 0.5);
+    // A host that looked at half the area only.
+    const half = count(canopy, (x) => (x < 150 ? 0 : 0.5));
+    expect(half).toBeGreaterThan(all * 0.4);
+    expect(half).toBeLessThan(all * 0.6);
+  });
+
+  // A block of houses 14 m across on a 30 m grid, or landmarks standing there.
+  const block = (
+    kind: 'buildings' | 'landmarks',
+    height?: number,
+    seen = 0.1,
+  ): Array<{ x: number; z: number; wall: number }> => {
+    const base = rule({ full: 0.6, unknown: 0.4 });
+    const houses = Array.from({ length: 100 }, (_, i): [number, number] => [
+      8 + (i % 10) * 30,
+      8 + Math.floor(i / 10) * 30,
+    ]);
+    return samplePlacements({
+      request: request([0, 0, 300, 300], {
+        exclusions: houses.map(([x, z]) => ({
+          kind,
+          ring: rect(x, z, x + 14, z + 14),
+          radius: 0,
+        })),
+      }),
+      doc: {
+        ...base,
+        rules: base.rules.map((each) => ({
+          ...each,
+          standHeight: 20,
+          avoid: { roads: 0, buildings: 6, water: 0 },
+        })),
+      },
+      pack: identity,
+      ground: FLAT_GROUND,
+      budget,
+      tier: 0,
+      canopyAt: () => seen,
+      ...(height === undefined ? {} : { canopyHeightAt: () => height }),
+    }).flatMap((set) =>
+      Array.from({ length: set.count }, (_, i) => {
+        const x = set.data[i * PLACEMENT_STRIDE] ?? 0;
+        const z = set.data[i * PLACEMENT_STRIDE + 2] ?? 0;
+        const wall = Math.min(
+          ...houses.map(([hx, hz]) =>
+            Math.hypot(Math.max(hx - x, 0, x - hx - 14), Math.max(hz - z, 0, z - hz - 14)),
+          ),
+        );
+        return { x, z, wall };
+      }),
+    );
+  };
+
+  it('stands the trees seen over a built block in the ground between its buildings', () => {
+    // A tenth of the block was seen under trees, roofs and all; a third of it is open to them.
+    const field = count({ full: 0.6, unknown: 0.4 }, () => 0.1);
+    const between = block('buildings');
+    expect(Math.min(...between.map((plant) => plant.wall))).toBeGreaterThan(5);
+    expect(between.length).toBeGreaterThan(field * 0.75);
+    expect(between.length).toBeLessThan(field * 1.3);
+  });
+
+  it('moves trees in between the houses where the open ground cannot hold those seen', () => {
+    // At 6 m from every wall a quarter of the block is open: too little for a cover of a third.
+    const few = block('buildings', 20, 0.1);
+    const many = block('buildings', 20, 0.33);
+    expect(many.length).toBeGreaterThan(few.length * 2.5);
+    const nearest = Math.min(...many.map((plant) => plant.wall));
+    expect(nearest).toBeLessThan(4);
+    expect(nearest).toBeGreaterThan(1.7);
+    // A landmark's ground is kept open whatever was seen on it.
+    expect(Math.min(...block('landmarks', 20, 0.33).map((plant) => plant.wall))).toBeGreaterThan(7);
+  });
+
+  it('lets low trees nearer a house than grown ones, but not nearer a landmark', () => {
+    const nearest = (plants: ReturnType<typeof block>): number =>
+      Math.min(...plants.map((plant) => plant.wall));
+    expect(nearest(block('buildings', 20))).toBeGreaterThan(5);
+    expect(nearest(block('buildings', 9))).toBeLessThan(4);
+    expect(nearest(block('buildings', 9))).toBeGreaterThan(1.7);
+    expect(nearest(block('landmarks', 9))).toBeGreaterThan(7);
+  });
+});
+
+it('gathers a rule along the edge of its own ground, as hedgerow trees stand round a field', () => {
+  const first = doc.rules[0];
+  if (first === undefined) throw new Error('expected a rule');
+  const bounds: [number, number, number, number] = [0, 0, 400, 400];
+  // One field wholly inside the request, and one running past its western side.
+  const square = (x0: number, z0: number, x1: number, z1: number): Array<[number, number]> => [
+    [x0, z0],
+    [x1, z0],
+    [x1, z1],
+    [x0, z1],
+  ];
+  const plants = (edges: ScatterDoc['rules'][number]['edges'], canopyAt?: () => number) =>
+    samplePlacements({
+      request: {
+        ...request(bounds),
+        polygons: [
+          { label: 'field', ring: square(150, 50, 350, 350) },
+          { label: 'field', ring: square(0, 50, 100, 350) },
+        ],
+      },
+      doc: {
+        ...doc,
+        rules: [
+          {
+            ...first,
+            classes: ['field'],
+            densityPerHectare: 120,
+            clustering: undefined,
+            rows: undefined,
+            ...(canopyAt ? { canopy: { full: 0.5, unknown: 0 } } : {}),
+            ...(edges ? { edges } : {}),
+          },
+        ],
+      },
+      pack: identity,
+      ground: FLAT_GROUND,
+      budget: { ...budget, maxInstances: 100_000, maxInstancesPerRule: 100_000 },
+      tier: 0,
+      ...(canopyAt ? { canopyAt } : {}),
+    }).flatMap((set) =>
+      Array.from({ length: set.count }, (_, i): [number, number] => [
+        set.data[i * PLACEMENT_STRIDE] ?? 0,
+        set.data[i * PLACEMENT_STRIDE + 2] ?? 0,
+      ]),
+    );
+  const all = plants(undefined);
+  const hedged = plants({ within: 10, gain: 1, inside: 0 });
+  // The clipped side at x = 0 is the request's, not the field's.
+  const edge = ([x, z]: [number, number]): boolean =>
+    z < 60 || z > 340 || (x < 200 ? x > 90 && x < 160 : x > 340);
+  expect(hedged).toEqual(all.filter(edge));
+  expect(hedged.length).toBeGreaterThan(80);
+  // A tenth of the ground seen under trees: they all stand at the edge, as many as were seen.
+  const seen = plants(undefined, () => 0.1);
+  const gathered = plants({ within: 10, gain: 4, inside: 0 }, () => 0.1);
+  expect(gathered.every(edge)).toBe(true);
+  expect(gathered.length).toBeGreaterThan(seen.length * 0.5);
+  expect(plants({ within: 10, gain: 4, inside: 0 }, () => 0)).toEqual([]);
+  // Ground of other classes is planted evenly.
+  expect(plants({ within: 10, gain: 4, inside: 0, classes: ['farmland'] })).toEqual(all);
+  expect(plants({ within: 10, gain: 1, inside: 0, classes: ['field'] })).toEqual(hedged);
 });

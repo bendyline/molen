@@ -6,6 +6,7 @@ import { sampleTerrainLine } from '../src/linear-features';
 import { TERRAIN_PAVING_TONE } from '../src/paving-tone';
 import { pointInPolygon } from '../src/polygon';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
+import { DEFAULT_ROAD_SIGN_PROFILE } from '../src/road-sign-styles';
 import {
   createEmptyTerrainSemanticTile,
   type TerrainSemanticTile,
@@ -101,6 +102,27 @@ it.each([
   expect(hits(object, 'surface:edges', 20.1, 55.15).length).toBeGreaterThan(0);
   expect(hits(object, 'surface:edges', 20.1, 50.1)).toHaveLength(0);
   disposeTerrainSurfaceObject(object);
+});
+
+it('draws a main road’s bridge as bare concrete in the United States, as its road elsewhere', () => {
+  const lightest = (countries: string[], bridge: boolean, subclass = 'primary'): number => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation = [
+      { ...street, class: 'major_road', subclass, name: 'Main Street', bridge },
+    ];
+    const object = createTerrainSurfaceObject(tile, context(), {
+      signProfile: { ...DEFAULT_ROAD_SIGN_PROFILE, countries },
+    });
+    // Beside the center line and clear of the curbs: the wearing surface alone.
+    const [top] = hits(object, 'semantic:transportation', 50.3, 52.1);
+    if (!top) throw Error('Missing road');
+    const tone = color(top).g / new THREE.Color(resolveTerrainSurfaceStyle().road).g;
+    disposeTerrainSurfaceObject(object);
+    return tone;
+  };
+  expect(lightest(['US'], true)).toBeGreaterThan(1.5);
+  expect(lightest(['DE'], true)).toBeCloseTo(lightest(['DE'], false), 5);
+  expect(lightest(['US'], false)).toBeCloseTo(lightest(['DE'], false), 5);
 });
 
 it.each([

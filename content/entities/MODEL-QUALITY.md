@@ -6,6 +6,163 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The ground, water and rail review of 2026-12-22
+
+All 167 vehicles that do not fly were reviewed against openly licensed photographs, outside and
+in: 129 road vehicles, 13 cycles and boards, 9 boats, 14 rail vehicles, the bus and the tram.
+The owner's complaint was that the cars still looked alike. They shared one body section, one roof
+arc, one window shape and one dashboard, and the recipes could only scale them.
+
+**Each road vehicle now draws its own body.** 127 of the 129 have a module of their own in
+`packages/entities/scripts/road/cars/`; the auto rickshaw and the snowmobile keep generators of
+their own. A module gives the curves that make the car recognisable (hood, belt, roof, plan,
+section, nose, tail and window outline), leaves out standard parts, and draws its own lamps,
+grille, intakes and creases on the finished skin. The shared builder still makes everything that
+must work the same way everywhere: glass, arches, opening panels, wheels, collision, plates and
+liveries. [The module guide](../../packages/entities/scripts/road/README.md) lists the curves and
+fittings. `coachwork.test.mjs` fails a road vehicle without a module and two vehicles with the same
+lines.
+
+**Cabins are chosen from families** (`CABIN_FORMS` in `road/cabin.mjs`, `WHEEL_FORMS` in
+`cabin-parts.mjs`): nine dashboard bodies, five instrument hoods, nine front seats, seven door
+cards, seven consoles, and steering wheels put together from rim, hub, spokes and trim. A module
+picks from them and sets its own colours, screen and vents. The same test keeps any one family from
+taking over.
+
+**The other families**
+
+| Family | What changed |
+| --- | --- |
+| Motorhomes, box truck | Cutaway cabs in three faces (`road/cutaway-cab.mjs`), own graphics and coach fronts |
+| Cycles, boards, skis | Auto rickshaw, snowmobile and electric moped redrawn; switch cables follow the handlebar |
+| Boats | All nine reworked, hulls, houses and helms |
+| Bus, tram | New fronts, seats and cabs; the bus's axles moved to their real 5.9 m spacing |
+| Rail | Cabs and noses of the four driving types, body framing of the freight cars, coach window and door rows, outline lettering ([RAIL.md](RAIL.md)) |
+
+**Faults found on the way**
+
+| Fault | Vehicles | Now |
+| --- | --- | --- |
+| Rear doors opened from the wrong edge | BMW i3, Honda Element, 1999 Ram | `coachDoors` hinges them at the rear |
+| Tailgate opened without the spare wheel on it, and took part of the bumper | Off-roaders, stepped tailgates | Cut from the bumper shelf up, spare included |
+| Cargo vans had a lifting tailgate | Transit, Sprinter | A pair of side-hinged doors |
+| Lamps in the wing tops rose with the hood and never lit | Corvette, 911, Ford GT, Solstice | `wingLamp`, and `form.hoodHalf` for a narrower hood |
+| Body-colour dash and door panels kept the default paint in every livery and traffic colour | 29 cars, the SSR, taxi and Fiat 500 among them | The panels carry the paint's material name |
+| A second pair of stripes hidden under the hood | Ford GT | The shared stripe stops where a module draws the hood |
+| A livery graphic that drew a motorhome maker's "W" mark | Bendy Class A compact | Overlay graphics are gone from all six motorhomes; their liveries recolor the coach's own stripes |
+| Wheel-arch edges torn or flickering | Cars without flares | The dark well starts behind the painted rim |
+| Daylight through the floor and beside the door glass | Most cars | Floor runs to the bumper inside the body; glass runs on under its frame |
+| Seats and eye points outside, or facing, the wrong thing | Container ship, passenger ferry, bus, tram, Polo | Moved, checked from the seat |
+
+**Sources.** 41 READMEs gained photographs from Wikimedia Commons, each with author and licence:
+public domain, CC0, CC BY or CC BY-SA. Three carry Commons' plain "Attribution" licence (one of the
+370Z, two of the Saab). Links to press photographs were removed from the MDX, Traverse, Explorer and
+Grand Cherokee: they are not openly licensed, and the new bodies were drawn without them, though
+some recipe measurements date from that earlier pass. No badge, wordmark, model lettering or maker's
+lamp signature is drawn ([NOTICE.md](NOTICE.md)).
+
+**Cost.** Imported triangles went from 3.06 to 3.13 million for the 129 road vehicles, with draws
+about level (13,021 to 13,116), and from 107 to 127 MB on disk. One cap now holds for every
+full-size car, 30,000 triangles; the US and regional cars had 26,000. The bus and tram grew from
+about 12,000 to 18,000 triangles while their draws fell from 141 to 105 together.
+
+**Known gaps**
+
+- No open side view was found for the Octavia Combi, Outback, Corolla, Colorado, Maverick, D-MAX,
+  Hilux and Tacoma; their profiles come from three-quarter photographs. The Ford GT and 370Z
+  profiles are estimates too, and the Saab's comes from the related 9-3X.
+- The i3's front photographs show the 2018 facelift.
+- Many pickup cabin colours, and the Accord's and Altima's seats, are plain estimates.
+- The IONIQ 5 has no console, and the Prius's rear door handles are not drawn.
+- The skateboards were judged good and left alone. The tank car was compared with an ordinary tank
+  car, not a DOT-117 in full side view.
+- The BiLevel's truck spacing (18.3 m) is unchecked.
+
+## The cockpit rebuild of 2026-12-22
+
+A review of all 55 aircraft against licensed photographs found the cockpits to be the weakest part
+of the fleet: gauges were drawn discs, screens were a few painted strokes, walls stopped short of
+the frames so outside paint showed from the seat, and the interiors went nearly black by day. The
+54 enclosed cockpits were rebuilt by family on shared parts (Santa's sleigh stays open).
+
+**What every cockpit now has**
+
+- **A closed interior.** From the pilot's eye every ray ends on glass, a cockpit part or the
+  aircraft's own lining. `cabin-shell.mjs` lines what a builder leaves open, last;
+  `cabinCoverage` measures what the eye sees as shares of the whole sphere of view.
+  `aircraft-cabin-view.test.mjs` holds the fleet to under 0.5 % outside paint and 0.05 % holes.
+- **Printed gauges.** `gauge-faces.mjs` draws a dial from its scale (arcs, ticks, numerals, limits,
+  caption) into one atlas per aircraft (`gauge-atlas.mjs`), and `instrument-geometry.mjs` adds the
+  case, the needle and its binding. Numerals that would touch are shrunk, not dropped.
+- **Live screens.** `glassScreen` tags a screen with its page and display family;
+  `declareDisplays` writes them to `spec.visual.displays`, which molen-client's
+  `aircraft-displays.ts` paints from telemetry while someone is in the seat. Elsewhere a still
+  picture of the page shows. `engines` states the count for a twin whose flight model joins its
+  engines in one.
+- **A lit cabin.** `aircraft-cabin-fill.ts` adds the daylight a cabin gets through its glass and a
+  floor of light at night, on the interior's own copies of the materials.
+- **Seats and units that repeat.** `crewSeat` (airline, light, bench, bucket, armoured, vintage, ACES,
+  Martin-Baker) and `avionicsUnit` (audio panel, GNS 430, transponder and others) are shared.
+
+**Kits by family** (`packages/entities/scripts/aircraft/`)
+
+| Kit | Used by |
+| --- | --- |
+| `flight-deck-kit.mjs` | A320neo, 737-800, E175, the generic airliner |
+| `transport-deck.mjs` | A220, CJ4, Q400, G650, ATR 72 |
+| `heavy-deck.mjs` | C-17A, C-130J, C-5M, A400M, An-124; its walls and lids also in `transport-deck.mjs`, King Air and PC-12 |
+| `us-fighter-kit.mjs` | F-14D, F-15C, F-16B, F/A-18C, F-22A, F-35A, AV-8B; its dials also in the MiG-29A and OV-10 |
+| `fighter-tub.mjs` | Gripen, Rafale, Typhoon, OV-10 |
+| `heli-cockpit.mjs`, `light-heli-cabin.mjs` | Every helicopter but the OH-6, which has its own generator; the MV-22B |
+| `ga-interior.mjs` | Seats, trim, pedals and yokes of the light aircraft, helicopters and twins |
+| `g1000-panel.mjs`, `beech-cabin.mjs` | The eight G1000 aircraft; the Baron and Bonanza cabin |
+| `utility-cabin.mjs` | Beaver, Twin Otter, Porter, Caravan |
+| `turboprop-cabin.mjs`, `classic-twin.mjs` | King Air and PC-12; DC-3 and Beech 18 |
+| `console-panels.mjs`, `control-plates.mjs` | Printed switch panels: fighters, heavies and twins; airliners |
+| `cabin-sides.mjs`, `cabin-mounts.mjs` | The older generic door and desk trim, now on twelve types only |
+
+**What is not simulated.** Engine temperatures, oil, fuel pressure and flow, hydraulics, suction and
+electrical load are approximations: an engine page, or a gauge given `reads`, follows engine speed
+along a stated curve. The owner chose to keep them, and [the interiors
+guide](../../docs-src/guide/vehicle-interiors.md#reusable-instrument-wiring) allows them for aircraft.
+Fuel on board and radar height are simulated and must be read (`fuelSignals` in
+`instrument-geometry.mjs`; `aircraft-tank-gauges.test.mjs` checks). Live pages draw no route,
+waypoint, deviation or engaged autopilot mode, and no autopilot button is lit. Radio frequencies are
+fixed examples, and keypad units print a sample flight plan. Switch groupings and legends on
+overheads and consoles are often generic where no licensed photograph shows them.
+
+**Faults the checks found on the way**
+
+| Fault | Aircraft | Guard |
+| --- | --- | --- |
+| Rudders reversed | MV-22B | `aircraft-surfaces.test.mjs` |
+| Ailerons reversed | DC-3, Beech 18, MiG-29 | `aircraft-surfaces.test.mjs` |
+| Crew boarded at the side without the crew door | MV-22B | `boards: -1` in its frame |
+| Tail rotor on the wrong side of the fin | Bell 412EP, AW139 | The daylight list's stations |
+| Gear lights printed alight, gear up or down | A220, CJ4, Q400, G650, ATR 72 | `live: 'lit'` rows in `console-panels.mjs`, bound by `gearPlate` |
+| Fuel quantity dials fixed at one amount | UH-1H, Bell 206B, Bell 412EP, PA-28, F-15C, F-16B, DHC-2 | `aircraft-tank-gauges.test.mjs` |
+| Fuel fixed at 62 to 72 % on every live screen: the renderer never passed it on | All glass cockpits | `aircraft-displays.test.ts` in the client |
+| Radar altimeter held at its stop | F-14D, F/A-18C | `aircraft-tank-gauges.test.mjs` |
+| Every turboprop's propeller speed read against 1,700 rpm | ATR 72, Q400 | The page now gives NP in percent |
+
+`aircraft-part-names.test.mjs` also holds that no two separate parts share a name a binding drives:
+a cockpit gauge once named like the F-15's exhausts turned and hid them.
+
+**Cost.** Every aircraft was measured before and after from its `source.glb`. The fleet went from
+20,076 meshes to 7,694 (whole aircraft had 96 to 837, now 92 to 210), from 3.03 to 2.82 million
+triangles and from 277 to 270 MB. The largest growth is the Bell 407 (+11,500 triangles, to 37,800);
+the largest saving the A320neo (−25,400, to 57,200). Fifteen types have more triangles than before.
+Still above 70,000: the C-130J, C-5M, OH-6, C-17A, An-124 and the generic airliner. In a phone-size
+seat view of the UH-60M, A320neo, Cessna 172S and F-22A the new models take 10 to 33 % fewer draw
+calls than the old ones, and about the same texture upload for live screens as the one moving map
+took before (16 to 23 MB/s).
+
+**Known gaps.** The OV-10 canopy is flatter than the aircraft's. The DC-3's side windows look tall
+from outside. The Beech 18's "C-55" marking crosses a cabin window. The Twin Otter's nose, windscreen
+and gear keep their older shapes. No open photograph shows some consoles and overheads, so their
+switch groupings follow the family. Preview pictures show the screens at rest: only a live aircraft
+paints them.
+
 ## Number plate holders (2026-12-08)
 
 Plates were baked into every model: a light face with fixed outline lettering (`MLN <yy>` on the
@@ -354,9 +511,9 @@ Left for later:
     for trim in the frame lining; `material.userData.paint` now marks it as paint to line.
   - **A320neo:** the panel moved from grey toward the Airbus blue-grey of its reference.
   - **Fighters:** displays that showed only an amber INOP (F-14D, F-15C, F-16B, F-22A, F-35A,
-    F/A-18C) now show their green format, blank (`mfd-page.mjs`: radar scope frame, threat or
-    tactical rings, stores planform, navigation rose). No contact, threat, range or heading is
-    drawn, so the rule that unsimulated quantities are never invented still holds. Small "NAV
+    F/A-18C) now show their green format, blank (radar scope frame, threat or tactical rings,
+    stores planform, navigation rose; live pages since 2026-12-22). No contact, threat, range or
+    heading is drawn, so the rule that unsimulated quantities are never invented still holds. Small "NAV
     INOP" and "SENSORS INOP" sub-labels on otherwise live displays stay.
   - **Golf GTI:** the stack trim darkened to the Mk7's gloss black.
   - **Bell 412EP:** the light grey panel face (from the copyright N7506M photograph) became
@@ -776,6 +933,27 @@ the wing's surface and its swept hinge line. They still rise with roll input.
 
 The seat and exterior leak scans are unchanged under the baseline's conditions.
 
+### F-14D glove, overwing fairings and second gray (2026-12-22)
+
+The owner said the swing-wing gloves beside the intakes looked detached and off color.
+
+**Detached.** The upper glove was a closed airfoil slab lying on the deck. It stood 2 to 11 cm proud,
+with a step along the fuselage and across its trailing edge at z 0.82, and it overhung the intake lip.
+- One skin now runs from the intake's upper lip, over the nacelle and deck, to the leading edge.
+- Aft of the seam at z 0.82 the same skin goes on as the overwing fairings of the SAC plan view, down
+  onto the nacelles at z -1.86. The model had none, so the wing root was open from above.
+- The wing's trailing edge now runs inboard of the flaps to the fairing. This closed the two
+  wing-root slits on the daylight list.
+- The notch between the intake lip and the fuselage is real (SAC plan view) and is listed as intended.
+
+The wing stays under the skin at every sweep, except the fairing's last 0.5 m: at 68 degrees the flap
+rides up to 7 cm through its outer corner, where the real fairing rests on the wing.
+
+**Off color.** The gloves, spoilers, chin pods and ventral fins use the F14-upper material, and no
+livery painted those slots, so they kept the base gray under every scheme. The gloves are now body
+paint and the livery module paints the rest. The spoilers show by the gap lines around them. The
+ventral fins are black for VF-103 and orange for VF-2, as in the referenced photographs.
+
 ### UH-1H shading and nose (2026-11-26)
 
 The owner said the UH-1H looked a little boxy and its nose was not quite right. Against the TM
@@ -836,7 +1014,8 @@ contact and daylight checks find nothing on the DA42.
 The owner asked for the speed, altitude, heading and ground on the H145's flight display to work.
 The display was a printed picture: sky and ground that never moved, "100" and "1200" on blank
 tapes, "HDG 000", and a compass rose that never turned. Only a separate amber line turned with
-roll. The same page (`glassDisplay(…, 'attitude')` in `glass-display.mjs`) is on 15 screens: the
+roll. The same page (then `glassDisplay(…, 'attitude')` in `glass-display.mjs`; painted by the client since
+2026-12-22) is on 15 screens: the
 H125, H145, AW139, Bell 407, CH-47F and UH-60M flight displays and their standbys.
 
 The page is now a live flight display. It reads the client's built-in telemetry, so it needs no
@@ -1169,7 +1348,7 @@ Per-model references, scores, changes and remaining gaps are in
 | Fighters | Boxy aft nacelles ending in small rings (F-14, F-15), squashed oval nozzles (MiG-29), needle radomes (F-14, F-16, AV-8B), zero-thickness fins (F-22, F-35). | Round engine bays and nozzles, ogive radomes, fins with thickness, nozzle spacing from rear photographs. |
 | Transports and airliners | Gear at fixed fractions of fuselage length; wings, nacelles and tails 2–4 m out of place; untapered tail cones; tailplanes without dihedral. | Per-type gear, wing, nacelle and tail stations from three-views; upswept tail cones, kinked trailing edges, tailplane dihedral; the C-130J ramp upsweep and beaver tail; the An-124 anhedral. |
 | General aviation | Greenhouses and wings a hand-width too tall (Cessnas); faceted wedge or pyramid noses (Baron, DA42, King Air, Twin Otter, SR22T). | Lowered roofs and wings; rounded noses joined to the windshield section; tail cones ending under the rudder. |
-| Helicopters | Wrong-side tail rotor (AW139), wedge tail cone (UH-60), V-wedge cabin (R44), oversized egg (OH-6), pointed noses. | Rebuilt noses, booms and cabins against three-views. |
+| Helicopters | Wedge tail cone (UH-60), V-wedge cabin (R44), oversized egg (OH-6), pointed noses. | Rebuilt noses, booms and cabins against three-views. (This review also moved the AW139's tail rotor to the port side of the fin, which was wrong: photos from both sides show it to starboard, where it now is, as on the Bell 412.) |
 | Cycles and boats | Road bike bars above the saddle, cruiser footpegs behind the seat, cargo bike on a city-bike layout; slab hulls with generic superstructures. | Cycle builder rewritten around measured frame geometry with real steering axes; hulls and superstructures per vessel type. |
 
 New road-vehicle form keys (defaults keep older recipes valid): `beltRise`, `deck` (tail or bed
@@ -1340,7 +1519,8 @@ front axle; a long-hooded profile with the base at 0.25 L or more reads as a 198
   sidecar's triangle count can hide a drawn-triangle saving or cost.
 - **Identity features are data.** Species and vehicle variants differ by named details
   (`palmate`, `straight-horns`, `mane`; `roofSign`, `spare`, `cargoVan`), not by a model-name
-  switch inside a generator.
+  switch inside a generator. What makes one car itself goes in its own module
+  (`scripts/road/cars/<slug>.mjs`), never in the shared builder.
 - **Stripes and liveries belong in the surface.** Build stripes into the mesh's own bands or
   vertex colors; never stack proud rings around a faceted body.
 - **No pure white or black on a large surface.** Use off-whites and let liveries color.
@@ -1384,7 +1564,6 @@ Worth adding next:
 
 ## Backlog
 
-- Aircraft draw calls: consolidate static detail by material in the per-aircraft builders.
 - Flaps and ailerons built with `wing()` (Cessna 172S and others) close both the structure and
   the moving surface to a knife edge at the hinge, which reads as a groove along the trailing
   edge, and a flat cap ends the tip. The PA-28-180 moved to `airfoil()` and `skin()` in
@@ -1405,17 +1584,8 @@ Worth adding next:
   such a body would be rejected for. Model sheets bake the bind pose under their own lighting,
   which makes the dog's and cat's necks look flatter than they do posed in a scene; judge necks
   in a scene render.
-- Cars do not yet reach 96 on look. The likeness pass of 2026-12-07 built plate recesses, shaped
-  grille outlines, fender-set lamps, pontoon fenders and roadster fairings. Still missing:
-  - a hood-to-grille edge and per-corner fascia lean, so noses stop reading as upright slabs
-    under a soft hood, including a shark-nose rake in `leanEnds`;
-  - a shoulder crease across tailgates, and rear haunches or hips in the body section;
-  - the cabin interior showing through the tinted glass;
-  - stepped roofs (Element, Defender);
-  - a roof-edge radius on boxy bodies;
-  - different body shells for crossovers whose faces now differ.
-
-  Then have fresh, independent graders grade the cars.
+- Cars: the per-car bodies of 2026-12-22 have not been graded by anyone independent. Have fresh
+  graders grade them. The gaps known so far are listed under that review.
 - Aircraft that still fail an independent grade: A400M nose (pointed drooping ogive, larger
   windscreen), H145 nose cap, C-17A windscreen, CH-47F aft pylon and nose length, MV-22B
   nacelles, R44 fin sweep; re-grade the AV-8B and Bell 412EP (fixed after grading) and grade the
@@ -1434,8 +1604,8 @@ Worth adding next:
 - Budgets: the look work kept plain road-vehicle builds within about +1.5k triangles each
   (most 20–27k source triangles), cycles at most 14k, boats at most 14.5k, aircraft at most
   about 90k. The articulation layer (`road-articulation.mjs`, `aircraft-articulation.mjs`)
-  adds 6–9k triangles to every road vehicle, which takes many past the 22k runtime caps in the
-  fleet tests; measure look changes with `articulate: false`.
+  adds 6–9k triangles to every road vehicle; a finished car may have 30,000 (45,000 for a
+  motorhome). Measure look changes with `articulate: false`.
 - The tracked Bendy `source.glb` masters (compact, sedan, SUV, pickup, van) are no longer read
   by any generator and can be deleted.
 - The smock windmill's skyline level shows dark, inverted-looking facets from automatic reduction.

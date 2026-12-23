@@ -216,10 +216,7 @@
       "palette": "siding",
       "tint": "multiply",
       "uv": "meters",
-      "uvScale": [
-        3,
-        2.4
-      ],
+      "uvScale": [3, 2.4],
       "uvOffset": "meters",
       "uvMirror": true
     },
@@ -233,18 +230,16 @@
       "palette": "roof",
       "tint": "multiply",
       "uv": "meters",
-      "uvScale": [
-        2,
-        2
-      ],
+      "uvScale": [2, 2],
       "uvOffset": "meters",
       "uvMirror": false
     },
     "flatRoof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
-          "weight": 2
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
         },
         {
           "ref": "matgraph:molen.worldgen.material.gravel",
@@ -254,10 +249,7 @@
       "palette": "flatRoof",
       "tint": "multiply",
       "uv": "meters",
-      "uvScale": [
-        4,
-        4
-      ],
+      "uvScale": [4, 4],
       "uvOffset": "meters",
       "uvMirror": false
     },
@@ -284,10 +276,7 @@
       "palette": "foundation",
       "tint": "multiply",
       "uv": "meters",
-      "uvScale": [
-        2,
-        2
-      ],
+      "uvScale": [2, 2],
       "uvOffset": "meters",
       "uvMirror": false
     },
@@ -305,6 +294,39 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        {
+          "color": "#f1f6fb",
+          "weight": 4
+        },
+        {
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
+          "weight": 3
+        },
+        {
+          "color": "#595d63",
+          "weight": 2
+        },
+        {
+          "color": "#867f70",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.004,
+        "saturation": 0.02,
+        "lightness": 0.04
+      }
+    },
     "siding": {
       "entries": [
         {
@@ -377,27 +399,27 @@
     "roof": {
       "entries": [
         {
-          "color": "#575c62",
+          "color": "#767c84",
           "weight": 4,
           "name": "charcoal shingle"
         },
         {
-          "color": "#725c49",
+          "color": "#917c71",
           "weight": 1,
           "name": "brown shingle"
         },
         {
-          "color": "#5a6d55",
+          "color": "#768e7e",
           "weight": 1,
           "name": "moss green"
         },
         {
-          "color": "#66717c",
+          "color": "#87929e",
           "weight": 3,
           "name": "slate grey"
         },
         {
-          "color": "#6b665f",
+          "color": "#888788",
           "weight": 1,
           "name": "weathered grey"
         }

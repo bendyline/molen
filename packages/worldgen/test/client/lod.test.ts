@@ -768,10 +768,21 @@ describe('camera-distance instance LOD', () => {
       camera.updateMatrixWorld();
       lod.update(camera);
       expect(lod.getCurrentLevel()).toBe(0);
-      expect(mesh.visible).toBe(false);
       expect(holder.visible).toBe(true);
       expect(walk).toHaveBeenCalledOnce();
       walk.mockRestore();
+      // The batch gives way only to cells that stay shown: a renderer still preparing them hides
+      // them again after the update. Until then it is drawn as it was, not at their level.
+      for (let frame = 0; frame < 3; frame++) {
+        expect(mesh.visible).toBe(true);
+        expect(shown(mesh)).toBe(models[2].geometry);
+        holder.visible = false;
+        lod.update(camera);
+        expect(holder.visible).toBe(true);
+      }
+      lod.update(camera);
+      expect(mesh.visible).toBe(false);
+      expect(holder.visible).toBe(true);
       for (const part of parts) part.update(camera);
       const levels = parts.map((part) => part.getCurrentLevel());
       const plantsAt = (level: number): number =>

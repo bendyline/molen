@@ -663,6 +663,304 @@ describe('mapped tunnels', () => {
     expect(highestNear(root, 100, 100, 14)).toBeLessThan(10.32 + 6.5 + 0.5);
   });
 
+  it('builds a branch that ends partway along another tunnel, where they share no vertex', async () => {
+    // Forty centimeters off the main line's one segment: what is left of a shared vertex that a
+    // tile's simplified lines dropped.
+    const root = await buildForked(
+      [
+        [
+          [0.1, 0.5],
+          [0.9, 0.5],
+        ],
+        [
+          [0.5, 0.502],
+          [0.9, 0.8],
+        ],
+      ],
+      roads,
+    );
+    expect(sampleTerrainTunnel(root, 60, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 130.12)?.floor).toBeCloseTo(10.32);
+  });
+
+  it('puts a fork at one floor in both tiles, though a branch passes only one of them', async () => {
+    // The main line crosses the seam at x 200, 20 m short of a fork; the branch there climbs to
+    // a portal 60 m on that stands 25 m higher, and holds the fork's floor up.
+    const main: TerrainTransportationFeature = {
+      class: 'highway',
+      tunnel: true,
+      width: 12,
+      lines: [],
+    };
+    const left = createEmptyTerrainSemanticTile(),
+      right = createEmptyTerrainSemanticTile();
+    left.transportation.push(
+      {
+        ...main,
+        lines: [
+          [
+            [0.1, 0.5],
+            [1.02, 0.5],
+          ],
+        ],
+      },
+      {
+        class: 'highway',
+        width: 12,
+        lines: [
+          [
+            [0, 0.5],
+            [0.1, 0.5],
+          ],
+        ],
+      },
+    );
+    right.transportation.push(
+      {
+        ...main,
+        lines: [
+          [
+            [-0.02, 0.5],
+            [0.1, 0.5],
+          ],
+          [
+            [0.1, 0.5],
+            [0.9, 0.5],
+          ],
+          [
+            [0.1, 0.5],
+            [0.1, 0.8],
+          ],
+        ],
+      },
+      {
+        class: 'highway',
+        width: 12,
+        lines: [
+          [
+            [0.9, 0.5],
+            [1, 0.5],
+          ],
+          [
+            [0.1, 0.8],
+            [0.1, 1],
+          ],
+        ],
+      },
+    );
+    // Level at 10 m but for the hill, and for a shelf at 35 m where the branch comes out.
+    const shape = (x: number) => (lx: number) => {
+      const at = x * 200 + lx;
+      if (at > 215 && at < 225) return 35;
+      return 10 + 70 * Math.max(0, Math.min(1, Math.min(at - 20, 380 - at) / 5));
+    };
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      {
+        load: async ({ x, z }) => (z ? undefined : x === 0 ? left : x === 1 ? right : undefined),
+      },
+      { load: async ({ x }) => context(x, 10, shape(x)).heightfield },
+      2,
+    );
+    const floors: number[] = [];
+    for (const x of [0, 1]) {
+      const ctx = context(x, 10, shape(x));
+      const built = await renderer.createTile(x ? right : left, ctx);
+      if (!built) throw new Error('missing tunnel');
+      built.position.set(ctx.origin[0], 0, ctx.origin[1]);
+      const root = new THREE.Group().add(built);
+      floors.push(sampleTerrainTunnelFloor(root, 200, 100) as number);
+      renderer.disposeTile?.(built);
+    }
+    expect(floors[0]).toBeCloseTo(floors[1] as number, 5);
+    // Held up by the branch, well over the straight grade between the main line's portals.
+    expect(floors[0]).toBeGreaterThan(15);
+  });
+
+  it('draws each way of a tunnel at its own width, along one floor', async () => {
+    const result = createEmptyTerrainSemanticTile();
+    const way = (
+      width: number,
+      line: [number, number][],
+      bored = true,
+    ): TerrainTransportationFeature => ({
+      class: 'highway',
+      width,
+      ...(bored ? { tunnel: true } : {}),
+      lines: [line],
+    });
+    result.transportation.push(
+      way(12, [
+        [0.1, 0.5],
+        [0.5, 0.5],
+      ]),
+      way(6, [
+        [0.5, 0.5],
+        [0.9, 0.5],
+      ]),
+      way(
+        12,
+        [
+          [0, 0.5],
+          [0.1, 0.5],
+        ],
+        false,
+      ),
+      way(
+        6,
+        [
+          [0.9, 0.5],
+          [1, 0.5],
+        ],
+        false,
+      ),
+    );
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      { load: async () => undefined },
+      { load: async () => undefined },
+      2,
+    );
+    const built = await renderer.createTile(result, context(0, 10, plateau(10, 20, 180)));
+    if (!built) throw new Error('missing tunnel');
+    const root = new THREE.Group().add(built);
+    for (const x of [60, 140])
+      expect(sampleTerrainTunnel(root, x, 12, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 60, 12, 104.5)).toBeDefined();
+    expect(sampleTerrainTunnel(root, 140, 12, 102.5)).toBeDefined();
+    expect(sampleTerrainTunnel(root, 140, 12, 104.5)).toBeUndefined();
+  });
+
+  it('builds a trough whose road ends in it', async () => {
+    const result = tile(0.3, 0.9);
+    const bored = result.transportation[0] as TerrainTransportationFeature;
+    result.transportation.push({
+      ...bored,
+      tunnelOpen: true,
+      lines: [
+        [
+          [0.2, 0.5],
+          [0.3, 0.5],
+        ],
+      ],
+    });
+    surfacing(result, [0.9, 1]);
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      { load: async () => undefined },
+      { load: async () => undefined },
+      2,
+    );
+    const built = await renderer.createTile(result, context(0, 10, plateau(10, 60, 180)));
+    if (!built) throw new Error('missing tunnel');
+    const root = new THREE.Group().add(built);
+    expect(sampleTerrainTunnelFloor(root, 50, 100)).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnelFloor(root, 100, 100)).toBeCloseTo(10.32);
+  });
+
+  /** The ground a tile draws where road grading has moved it off the map's, on a 5 m grid. */
+  function graded(shape: (x: number, z: number) => number): TerrainPyramidTileLayerContext {
+    const side = 41;
+    const samples = new Float32Array(side * side);
+    for (let row = 0; row < side; row++)
+      for (let column = 0; column < side; column++)
+        samples[row * side + column] = shape(column * 5, row * 5) / 100;
+    return {
+      ...context(),
+      heightfield: new Heightfield(samples, side, side, {
+        origin: [0, 0],
+        worldSize: [200, 200],
+        height: { min: 0, max: 100 },
+      }),
+    };
+  }
+  const mapped = plateau(10);
+  const built = (
+    source: ReturnType<typeof tile>,
+    drawn: (x: number, z: number) => number,
+    options: Parameters<typeof createTerrainTunnelObject>[3] = {},
+  ): ((x: number, z?: number) => number) => {
+    const root = new THREE.Group().add(
+      createTerrainTunnelObject(source, graded(drawn), (x) => mapped(x), options),
+    );
+    return (x, z = 100) => sampleTerrainTunnelFloor(root, x, z) as number;
+  };
+
+  it('lands a bore on the road drawn at its mouth, and eases onto its own floor inside', () => {
+    // The tile draws the ground a meter over the map's at the western portal, at x 10.
+    const floor = built(tile(), (x) => mapped(x) + (x < 100 ? 1 : 0));
+    expect(floor(10.01)).toBeCloseTo(11.32, 1);
+    expect(floor(20)).toBeCloseTo(10.82, 1);
+    expect(floor(40)).toBeCloseTo(10.32);
+    expect(floor(189.99)).toBeCloseTo(10.32, 1);
+    // Ground eight meters off was never graded to the bore: it keeps its own floor.
+    const cliff = built(tile(), (x) => mapped(x) + (x < 100 ? 8 : 0));
+    expect(cliff(10.01)).toBeCloseTo(10.32);
+  });
+
+  it('falls across at its mouth as the pavement does, but not as a hillside', () => {
+    const across = (slope: number) => (x: number, z: number) => mapped(x) + (z - 100) * slope;
+    const road = built(tile(), across(0.05));
+    expect(road(10.01, 104) - road(10.01, 96)).toBeCloseTo(0.4, 1);
+    expect(road(100, 104)).toBeCloseTo(road(100, 96));
+    const hillside = built(tile(), across(0.4));
+    expect(hillside(10.01, 104)).toBeCloseTo(hillside(10.01, 96));
+    // A track is laid level across.
+    const track = tile();
+    Object.assign(track.transportation[0] as TerrainTransportationFeature, {
+      class: 'rail',
+      width: 6,
+    });
+    const rail = built(track, across(0.05));
+    expect(rail(10.01, 102)).toBeCloseTo(rail(10.01, 98));
+  });
+
+  it('carries a landing on through a trough too short for it, into the bore behind', () => {
+    const source = tile();
+    const bored = source.transportation[0] as TerrainTransportationFeature;
+    source.transportation.push({
+      ...bored,
+      tunnelOpen: true,
+      lines: [
+        [
+          [0.035, 0.5],
+          [0.05, 0.5],
+        ],
+      ],
+    });
+    const floor = built(source, (x) => mapped(x) + (x < 100 ? 1 : 0), {
+      portalGround: () => 10,
+    });
+    expect(floor(7.01)).toBeGreaterThan(11);
+    // Over the trough's three meters and the bore's first, never a step.
+    let steepest = 0;
+    for (let x = 7.1; x < 50; x += 0.25)
+      steepest = Math.max(steepest, Math.abs(floor(x + 0.25) - floor(x)));
+    expect(steepest).toBeLessThan(0.25 * 0.2);
+    expect(floor(60)).toBeCloseTo(10.32, 1);
+  });
+
+  it("lands on its own road's climb to a bridge, not on one that passes beside it", () => {
+    const climbing = (z: number, height: number): TerrainTransportationFeature => ({
+      class: 'highway',
+      width: 12,
+      lines: [
+        [
+          [0, z],
+          [0.05, z],
+        ],
+      ],
+      bridgeApproachProfile: [
+        { point: [0, z], elevation: height, flatness: 1 },
+        { point: [0.05, z], elevation: height, flatness: 1 },
+      ],
+    });
+    const own = built(tile(), (x) => mapped(x), { crossings: [climbing(0.5, 12)] });
+    expect(own(10.01)).toBeCloseTo(12, 1);
+    const beside = built(tile(), (x) => mapped(x), { crossings: [climbing(0.506, 12)] });
+    expect(beside(10.01)).toBeCloseTo(10.32, 1);
+  });
+
   it('omits an authored surface passage only when the renderer supplies its exact map ID', async () => {
     const id = 35185020923307;
     const input = surfacing(tile(0.1, 0.9), [0, 0.1], [0.9, 1]);

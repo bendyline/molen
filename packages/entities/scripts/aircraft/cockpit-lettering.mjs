@@ -76,6 +76,13 @@ export function cockpitFontTexture(id) {
   return entry.png;
 }
 
+/** The outlines behind a cockpit font, for artwork that draws text itself (`gauge-atlas.mjs`). */
+export function cockpitFont(id) {
+  const entry = fonts.get(id);
+  if (!entry) throw Error(`Unknown cockpit font: ${id}`);
+  return { font: entry.font, em, capHeight: entry.capHeight };
+}
+
 /** Replace authored labels inside a selected cabin; keep each animated batch's parent intact. */
 export function textureCockpitLettering(cabin, profile) {
   replaceDetailText(cabin, (holder, runs, material) => {

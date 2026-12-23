@@ -11,10 +11,13 @@ import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 const base = new URL('../../../content/entities/', import.meta.url);
 const cases = [
-  // The ATR's main panel group carries its coaming; the overhead hangs under the roof.
+  // The ATR has its own flight deck under its own names; the overhead hangs under the roof.
   // The ATR's nose is its own station-table build (atr-72.mjs), not the atr72Nose profile, so
   // only the enclosure applies here; the profile's panes no longer describe its glazing.
-  ['atr-72-600', ['ATR72-main-panel', 'ATR72-overhead']],
+  [
+    'atr-72-600',
+    ['cockpit-fixed-instrument-panel', 'cockpit-fixed-coaming-padding', 'cockpit-overhead-face'],
+  ],
   ['bell-412ep', ['412-instrument-panel']],
   // The transport kit builds these noses. The 737 and E175 carry their own flight decks; the
   // Dash 8 and G650 the shared deck with its padded hood, all behind the kit's coaming. Pane counts

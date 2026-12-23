@@ -4,7 +4,7 @@
 
 GT fastback; coupe. Reference interpretation for Molen, with polygonal bodywork, wheel openings, lamp assemblies, cabin furniture and steering controls.
 
-Authoring envelope: 4.811 × 1.915 × 1.398 m (body, excluding mirrors); wheelbase 2.72 m. Rounded visual targets, not a certified engineering reconstruction. The recipe records the selected year/body and editable proportions. Trim details and dashboard graphics are simplified; handling is gameplay tuning, not manufacturer performance data.
+Authoring envelope: 4.811 × 1.915 × 1.398 m (body, excluding mirrors); wheelbase 2.72 m. Rounded visual targets, not a certified engineering reconstruction. The recipe records the selected year/body and editable proportions; the lines of the body, its lamps and openings, and the cabin's furniture are drawn in packages/entities/scripts/road/cars/ford-mustang-2024.mjs. Trim details and dashboard graphics are simplified; handling is gameplay tuning, not manufacturer performance data.
 
 Generate: `node packages/entities/scripts/generate-fleet.mjs --ids=ford-mustang-2024`. Import using the source manifest's asset ID, then capture using `packages/entities/scripts/capture-fleet.mjs --ids=ford-mustang-2024`. The shared generator is `packages/entities/scripts/road-vehicle-geometry.mjs`. No bitmap textures or downloaded geometry.
 
@@ -29,3 +29,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2025 Ford Mustang GT 5.0 rear](https://commons.wikimedia.org/wiki/File:2025_Ford_Mustang_GT_5.0_rear.jpg) — LuvsMG481, CC BY-SA 4.0 (rear three-quarter, near profile)
 - [Potsdam 20261016 Ford Mustang VII 03](https://commons.wikimedia.org/wiki/File:Potsdam_20261016_Ford_Mustang_VII_03.jpg) — NutzerAusBerlin, CC0 (front three-quarter, face)
 - [Potsdam 20261016 Ford Mustang VII 04](https://commons.wikimedia.org/wiki/File:Potsdam_20261016_Ford_Mustang_VII_04.jpg) — NutzerAusBerlin, CC0 (rear)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/ford-mustang-2024.mjs` draws the long hood with its outlet, slim lamps beside a deep six-sided grille, kinked corner ducts, the fold rising over the rear hips, the fastback window line and a dark recess across the tail. The cabin joins the gauges and the centre screen under one blade-shaped hood. The three-part running lights and tail lamps that mark the real car are replaced: one light line in front, one deep red lens split by a clear strip behind, and a plain ring for the badge.

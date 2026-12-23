@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2023 Chevrolet Colorado ZR2.jpg](https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Colorado_ZR2.jpg) — 42-BRT, CC BY-SA 4.0 (front three-quarter, side)
 - [2024 Chevrolet Colorado ZR2, rear right, 07-18-2024.jpg](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Colorado_ZR2,_rear_right,_07-18-2024.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
 - [2024 Chevrolet Colorado interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Colorado_interior.jpg) — Deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/chevrolet-colorado-2025.mjs`: a low hood with two soft ridges, slim lamps with a second lamp lower down, a level-barred dark grille between them, squared arches, a painted post between the side windows and a bright rear bumper. The grille and lamps are plain shapes without the maker's emblem. No side-on photo was at hand, so the side creases and window line are estimated from the three-quarter photos. The cabin has a black dash with a satin panel, wide joined screens and grey seat centres; its colours are estimated.

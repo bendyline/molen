@@ -8,7 +8,7 @@ Configuration: left-hand drive regional configuration. Authoring body target 4.7
 
 Reference: [manufacturer material](https://www.geely.com/en/models/monjaro). Sources inform shape and identity; model-year trim, upholstery, fittings and handling are simplified. Original geometry, no manufacturer CAD, downloaded meshes or bitmap textures. Display graphics are illustrative.
 
-Geometry: hollow cabin, transparent glazing, individual seats, door cards, belts, vents, controls, pedal boxes, wipers, mirror faces, tire sidewalls, wheel spokes, fixed brakes, grille and lamp optics. Named wheel and steering pivots support gameplay. Doors remain static. Budget: 32,000 triangles and 2 MiB per imported GLB.
+Geometry: hollow cabin, transparent glazing, individual seats, door cards, belts, vents, controls, pedal boxes, wipers, mirror faces, tire sidewalls, wheel spokes, fixed brakes, grille and lamp optics. Named wheel and steering pivots support gameplay. Doors, hood and tailgate are separate hinged parts. Budget: 30,000 triangles and 2 MiB per imported GLB.
 
 Build: node packages/entities/scripts/generate-fleet.mjs --ids=geely-monjaro-2024
 Import: molen asset import source/vehicles/geely-monjaro-2024/models/source.glb --id molen.entities.vehicle.geely_monjaro_2024 --project content/entities/project.json
@@ -23,3 +23,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Moscow, Geely Monjaro, June 2025 11](https://commons.wikimedia.org/wiki/File:Moscow,_Geely_Monjaro,_June_2025_11.jpg) — Retired electrician, CC0 (side profile)
 - [2021 Geely Xingyue L (front)](https://commons.wikimedia.org/wiki/File:2021_Geely_Xingyue_L_(front).jpg) — User3204, CC BY-SA 4.0 (front three-quarter, same body sold in China)
 - [2021 Geely Xingyue L (rear)](https://commons.wikimedia.org/wiki/File:2021_Geely_Xingyue_L_(rear).jpg) — User3204, CC BY-SA 4.0 (rear three-quarter)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/geely-monjaro-2024.mjs`: a broad rounded nose with a grille of upright flutes, swept lamps with a light strip along the foot, bright hooks round the corner vents, a window line that narrows to a point, and a red bar across the tail. The cabin has a low wide dash with joined screens. The badge is a plain ring and the flutes are evenly spaced plain blades. No photograph of the cabin was used, so its layout and the seats are estimated.

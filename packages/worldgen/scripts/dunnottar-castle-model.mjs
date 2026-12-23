@@ -20,7 +20,7 @@ const palette = {
   trim: '#ded0b7',
   rock: '#b6aba0',
   paving: '#bdb5a1',
-  grass: '#79a557',
+  grass: '#5f7148',
   water: '#286d83',
 };
 const colors = Object.fromEntries(

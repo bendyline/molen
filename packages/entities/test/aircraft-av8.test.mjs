@@ -69,6 +69,9 @@ it('drives all four Harrier nozzles and the cockpit from real simulated state, i
   for (const [j, position] of [0, 0.5, 1].entries()) {
     v.update({ ...sample, thrustVector: position }, j * 10 + 10);
     scene.updateMatrixWorld(true);
+    // The nozzle gauge reads 0 to 90 degrees with them.
+    const pointer = node('nozzle-indicator').rotation.z;
+    expect(pointer).toBeCloseTo(-Math.PI / 2 + (position * 90 * (Math.PI + 0.52)) / 120, 6);
     for (const side of [-1, 1])
       for (const i of [0, 1]) {
         const nozzle = node(`nozzle-${side}-${i}`),
@@ -104,8 +107,10 @@ it('drives all four Harrier nozzles and the cockpit from real simulated state, i
       8,
     );
   v.update({ ...sample, altitude: -30.48, engine1: undefined, thrustVector: undefined }, 70);
-  expect(node('MPCD-altitude-minus').visible).toBe(true);
+  // Below sea level the altimeter's long hand turns back past zero.
+  expect(Math.sin(node('altimeter-0').rotation.z)).toBeLessThan(-0.1);
   expect(node('rpm-0-0').visible).toBe(false);
+  expect(node('nozzle-indicator').visible).toBe(false);
   expect(node('nozzle-1-0').visible).toBe(true);
   const earth = await load(),
     ev = createAircraftVisual(earth, spec),

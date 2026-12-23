@@ -9,8 +9,16 @@
  * once a bore is found along it: where the terrain draws none (a tile too coarse for bores, a
  * tunnel it could not follow to both portals) a train stops at the portal as at the end of the
  * line, rather than run on over the hill above or through it.
+ *
+ * A train that runs too fast off the end of a line leaves the rails there, so the network tells an
+ * end the map has (a siding's buffer stop) from one it only has so far (`endsAt`): the edge of the
+ * streamed tiles, a coarse tile's shortened copy, a tunnel with no bore yet, a gap in the mapping.
  */
-import { type TrackLineInput, TrackNetwork } from '@bendyline/molen-kernel/vehicles';
+import {
+  type TrackLineInput,
+  TrackNetwork,
+  type TrackPose,
+} from '@bendyline/molen-kernel/vehicles';
 import type {
   TerrainPyramidTileLayerContext,
   TerrainSemanticTile,
@@ -88,6 +96,13 @@ export function isTunnelTrack(tags: Readonly<Record<string, string>>): boolean {
 /** Fractions along a tunnel line where a bore is looked for, before the line joins the network. */
 const BORE_PROBES = [0.2, 0.4, 0.6, 0.8] as const;
 
+/** An end of track this near its tile's edge (share of the tile) is where the tile was cut. */
+const TILE_EDGE = 0.004;
+/** Track that carries on within this of an end, straight ahead, is the same line mapped with a gap. */
+const MAP_GAPS = [4, 9, 15] as const;
+/** A tunnel line starting this near an end of track carries it on, meters. */
+const PORTAL = 12;
+
 /** A running line (not a yard, siding, spur or crossover). */
 export function isRunningTrack(tags: Readonly<Record<string, string>>): boolean {
   return !tags.service;
@@ -101,6 +116,8 @@ export class EarthRailNetwork implements SemanticTileObserver {
   readonly network: TrackNetwork & {
     readonly railTop: number;
     elevation(x: number, z: number): number | undefined;
+    endsAt(pose: TrackPose): boolean;
+    captive(x: number, z: number): boolean;
   };
   /** The guideways monorail trains run on, when the host draws them. */
   guideways: EarthRailGuideways | undefined;
@@ -108,6 +125,8 @@ export class EarthRailNetwork implements SemanticTileObserver {
   private floorAt: ((x: number, z: number) => number | undefined) | undefined;
   private readonly groups = new Map<THREE.Object3D, string>();
   private readonly stops = new Map<string, EarthRailStop[]>();
+  /** Where each group's tile lies. */
+  private readonly tiles = new Map<string, { x: number; z: number; size: number; level: number }>();
   /** Each group's tunnel lines not yet found to run in a drawn bore. */
   private readonly unbored = new Map<string, TrackLineInput[]>();
   /** Each group's tunnel lines that do, kept in a network group of their own. */
@@ -132,7 +151,38 @@ export class EarthRailNetwork implements SemanticTileObserver {
         if (!guideways || !isMonorailTrack(near.tags)) return undefined;
         return guideways.topAt(x, z) ?? Number.NaN;
       },
+      endsAt: (pose: TrackPose): boolean => this.endsAt(pose),
+      // A monorail straddles its beam.
+      captive: (x: number, z: number): boolean => {
+        const near = network.nearest(x, z, 1.5);
+        return near !== undefined && isMonorailTrack(near.tags);
+      },
     });
+  }
+
+  /** Whether the map's track ends at `pose`, looking on past it, rather than what has streamed in. */
+  private endsAt(pose: TrackPose): boolean {
+    if (this.tiles.size > 0) {
+      // Only a tile about as fine as they come has every siding, and to its end.
+      let finest = Number.NEGATIVE_INFINITY;
+      for (const tile of this.tiles.values()) finest = Math.max(finest, tile.level);
+      const mapped = [...this.tiles.values()].some((tile) => {
+        const u = (pose.x - tile.x) / tile.size,
+          v = (pose.z - tile.z) / tile.size;
+        return tile.level >= finest - 1 && Math.min(u, v, 1 - u, 1 - v) > TILE_EDGE;
+      });
+      if (!mapped) return false;
+    }
+    const fx = Math.sin(pose.yaw),
+      fz = Math.cos(pose.yaw);
+    for (const d of MAP_GAPS)
+      if (this.network.snap({ x: pose.x + fx * d, z: pose.z + fz * d, yaw: pose.yaw }, 2))
+        return false;
+    for (const lines of this.unbored.values())
+      for (const { points } of lines)
+        for (const point of [points[0], points[points.length - 1]])
+          if (point && Math.hypot(point[0] - pose.x, point[1] - pose.z) < PORTAL) return false;
+    return true;
   }
 
   /** Run monorail trains on these guideways' beams. */
@@ -185,6 +235,7 @@ export class EarthRailNetwork implements SemanticTileObserver {
     this.groups.set(object, group);
     const [ox, oz] = context.origin;
     const size = context.tileSize;
+    this.tiles.set(group, { x: ox, z: oz, size, level: context.address.level });
     const lines: TrackLineInput[] = [];
     const tunnels: TrackLineInput[] = [];
     for (const feature of tile.transportation) {
@@ -245,6 +296,7 @@ export class EarthRailNetwork implements SemanticTileObserver {
     const group = this.groups.get(object);
     if (group === undefined) return;
     this.groups.delete(object);
+    this.tiles.delete(group);
     this.network.delete(group);
     this.network.delete(`${group}:bored`);
     this.unbored.delete(group);
@@ -266,6 +318,7 @@ export class EarthRailNetwork implements SemanticTileObserver {
   clear(): void {
     this.network.clear();
     this.stops.clear();
+    this.tiles.clear();
     this.groups.clear();
     this.unbored.clear();
     this.bored.clear();

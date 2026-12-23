@@ -42,9 +42,8 @@ export const EARTH_SKY_DOME: { brightness: number; nightBrightness: number } = {
 
 /**
  * A strong sun over a moderate sky fill: lit faces sit near their authored color, and the sky
- * gives level ground a quarter of the light the same ground gets in sun, which the tone curve
- * shows at about 40% of its value (pale paving at half); a cast shadow keeps less of it (see
- * `circumsolar` below). Slopes, cast shadows and darks read with
+ * gives level ground a third of the light the same ground gets in sun, which the tone curve
+ * shows at about half its value; a cast shadow keeps less of it (see `circumsolar` below). Slopes, cast shadows and darks read with
  * photographic contrast without swallowing the shaded side of a street seen against the sun. The
  * fill is cool but far less saturated than the zenith it comes from, as real skylight is: lit by
  * the dome colors themselves, a roof turned from the sun rendered navy whatever its palette.
@@ -60,18 +59,20 @@ export const EARTH_SKY_DOME: { brightness: number; nightBrightness: number } = {
  *
  * A clear sky does not light evenly: much of its light comes from the bright sky around the sun,
  * and whatever stands between a point and the sun hides that sky from it too. `circumsolar` casts
- * half the day's fill with the sunlight (molen-client's `lighting.circumsolar`, after Hay and
- * Davies' split of clear-sky light into a circumsolar and an even part), so level ground in sun
- * keeps its light while ground in a building's shadow keeps half the fill: about an eighth of the
- * sunlit ground's light at the reference elevation and a twelfth with the sun 50° up. Faces turned
- * from the sun keep the light from sunlit ground below them. The reflection map carries the even
- * half, so glass and water reflect the sky away from the sun half as bright as before. With
- * the whole fill even, a building's shadow got the whole sky and from the air read as mid grey
- * where aerial photographs of the same streets show near black: Seattle's downtown shadows, on the
- * same ground under the photograph's own sun, rendered at L* 25–31 against 7–12 in the August 2017
- * NAIP survey (Qualla's area review, December 2026). Photographs differ here: Japan's GSI mosaics
- * show Tokyo's shadows near L* 33, which is why the share is half, not the two thirds a very clear
- * sky can send from around the sun.
+ * a fifth of the day's fill with the sunlight (molen-client's `lighting.circumsolar`, after Hay
+ * and Davies' split of clear-sky light into a circumsolar and an even part), so level ground in sun
+ * keeps its light while ground in a building's shadow keeps the rest: about a quarter of the
+ * sunlit ground's light at the reference elevation. Faces turned from the sun keep
+ * the light from sunlit ground below them, and the reflection map carries the even part, so glass
+ * and water reflect the sky away from the sun a fifth less bright.
+ *
+ * How dark a shadow is differs by survey more than by place. Half the fill cast with the sun
+ * (December 2026) was fitted to one of them, Seattle's NAIP flight of August 2017, whose downtown
+ * shadows are near black (L* 7–12). Over 70 landmark sites in 16 areas from Washington to Nara
+ * (NAIP, Flanders' and Japan's orthophotos; Qualla's area review), the darkest twentieth of the
+ * picture has a median L* of 23 in the photographs, and under Antwerp's streets and Nara's eaves the
+ * rig drew the darkest fiftieth at L* 7–13 where they show 22–26: from the air at a slant, crowns
+ * and north walls were holes. The shares here draw it at about 13–19.
  *
  * Night keeps its shapes (the medium-fi guide). `nightAmbient` alone put level ground at 1/5000 of
  * day, about 30 times under the darkest value ACES shows as anything but black, so a moonless
@@ -94,9 +95,9 @@ export const EARTH_LIGHTING: {
   referenceElevation: number;
   circumsolar: number;
 } = {
-  sunIntensity: 4.9,
+  sunIntensity: 4.5,
   moonIntensity: 0.25,
-  dayAmbient: 1.4,
+  dayAmbient: 1.7,
   nightAmbient: 0.05,
   nightFill: 0.2,
   nightFillColor: '#5a78b4',
@@ -105,7 +106,7 @@ export const EARTH_LIGHTING: {
   glowFill: 0.05,
   skyLightSaturation: 0.3,
   referenceElevation: 26,
-  circumsolar: 0.5,
+  circumsolar: 0.2,
 };
 
 /**
@@ -145,8 +146,9 @@ export function earthNightFactor(sunAltitudeDeg: number): number {
 
 /**
  * Layer meshes taller than this many meters cast sun shadows: buildings, trees and landmarks.
- * Shrubs, brambles and saplings (up to 3.4 m) stay out of the shadow pass, where they drew
- * about a sixth of its triangles for shadows lost under the canopy's.
+ * Shrubs, brambles and saplings (up to 3.4 m) stay out of the shadow pass over the whole map,
+ * where they drew about a sixth of its triangles for shadows lost under the canopy's. On WebGL
+ * those near the camera cast all the same (`SMALL_CASTER`).
  */
 export const EARTH_SHADOW_CASTER_HEIGHT = 3.5;
 
@@ -187,6 +189,11 @@ export function earthHazeColor(
   return acesToneMap(out, exposure);
 }
 
+/** Half-width of the focused shadow map around a walker: 8 cm texels on a 4096 map. */
+const WALK_SHADOW_RADIUS = 160;
+/** Widest near map: a free camera's from 30 m up. Past it the focused map is as fine by itself. */
+const NEAR_SHADOW_REACH = WALK_SHADOW_RADIUS / 3;
+
 /**
  * The square the sun's shadow map covers for a free camera: a little ahead of the walker, car or
  * aircraft, where most of the frame is, and wider the higher a flying camera is. Cast shadows are
@@ -195,6 +202,10 @@ export function earthHazeColor(
  * (`Renderer.setFarShadowCasters`): around the camera itself, so turning does not move it, and at
  * least 2 km out. Low over a town the focused map is 60 to 400 m across, and without the far
  * one buildings gained their shadows in a ring around the aircraft.
+ *
+ * `nested` (a WebGL renderer, which can draw one) adds `near`, the finer map in front of a camera
+ * close to the ground. The focused map then keeps a street's width down to eye level, where a
+ * free camera's used to shrink to 60 m and left everything past that to the far map's 2 m texels.
  */
 export function earthShadowFocus(
   mode: 'walk' | 'drive' | 'fly',
@@ -203,30 +214,43 @@ export function earthShadowFocus(
   ground: number,
   /** Distance to the followed aircraft; zero for a free camera. */
   subjectDistance = 0,
+  nested = false,
 ): {
   center: [number, number, number];
   radius: number;
+  near?: { center: [number, number, number]; radius: number };
   far: { center: [number, number, number]; radius: number };
 } {
   const [x, y, z] = position;
   const height = Math.max(0, y - ground);
-  // Keep runway and close aircraft views sharp: about 1.3 cm texels at eye level on a 4096 map.
-  // A chase camera 10 m up covers an 80 m square (2 cm texels), enough for the aircraft and its
-  // surroundings without spreading the map over the previous 136 m square. Above
-  // rooftop height cover four times the altitude: the previous 2x footprint ended in the
+  // What a camera close to the ground looks at: 24 m around it at eye level, more with height or
+  // to take in the aircraft it follows.
+  const close = Math.max(24 + height, subjectDistance);
+  // Above rooftop height cover four times the altitude: the previous 2x footprint ended in the
   // middle of an aircraft's view, leaving a conspicuous boundary across sunlit neighborhoods.
   // Keep the same map resolution; the broader aerial coverage trades texel detail for range.
   const radius =
     mode === 'walk'
-      ? 160
+      ? WALK_SHADOW_RADIUS
       : mode === 'drive'
         ? 280
-        : Math.min(5_000, Math.max(height * 4, 24 + height, subjectDistance));
+        : nested && close <= NEAR_SHADOW_REACH
+          ? WALK_SHADOW_RADIUS
+          : Math.min(5_000, Math.max(height * 4, close));
+  // Texels of 1 to 3 cm on its 3072 map: the shadow of a railing, a ledge, a branch. From higher
+  // up the focused map alone is as fine as the screen can show.
+  const nearRadius = mode === 'walk' ? 20 : mode === 'drive' ? 32 : close;
+  const near = nested && nearRadius <= NEAR_SHADOW_REACH ? nearRadius : undefined;
   const forward = Math.hypot(direction[0], direction[2]) || 1;
-  const reach = radius * 0.5;
+  const ahead = (reach: number): [number, number, number] => [
+    x + (direction[0] / forward) * reach,
+    ground,
+    z + (direction[2] / forward) * reach,
+  ];
   return {
-    center: [x + (direction[0] / forward) * reach, ground, z + (direction[2] / forward) * reach],
+    center: ahead(radius * 0.5),
     radius,
+    ...(near !== undefined ? { near: { center: ahead(near * 0.6), radius: near } } : {}),
     // Texels of 2 to 6 m on its 2048 map: a house's shadow, not a chimney's.
     far: { center: [x, ground, z], radius: Math.min(6_000, Math.max(2_000, radius * 4)) },
   };

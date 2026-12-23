@@ -4,6 +4,7 @@ import {
   CURB_PARKING_LANE,
   CURB_TRAFFIC_LANE,
   curbCarsNear,
+  curbParkingCurbs,
   curbParkingEdgeSide,
   curbParkingLineSide,
   curbParkingReserve,
@@ -50,6 +51,36 @@ describe('curb parking rules', () => {
       { subclass: 'service' },
     ])
       expect(curbParkingReserve(residential(extra), 8)).toBe(0);
+  });
+
+  it('parks along both curbs where the lanes still fit between them, painted or not', () => {
+    const both = 2 * CURB_PARKING_LANE + 2 * CURB_TRAFFIC_LANE;
+    expect(curbParkingCurbs(residential(), both)).toBe(2);
+    expect(curbParkingCurbs(residential(), both - 0.1)).toBe(1);
+    expect(curbParkingCurbs(residential(), 6)).toBe(0);
+    expect(curbParkingCurbs(residential({ oneway: true }), 7)).toBe(2);
+    expect(curbParkingCurbs(residential({ oneway: true }), 6)).toBe(1);
+    // Two painted lanes keep their center line between two rows; a third lane has no room.
+    for (const subclass of ['residential', 'unclassified', 'tertiary']) {
+      expect(curbParkingCurbs(residential({ subclass, lanes: 2 }), 10)).toBe(2);
+      expect(curbParkingCurbs(residential({ subclass, lanes: 3 }), 12)).toBe(0);
+    }
+    // Two lanes one way need more than one does.
+    expect(curbParkingCurbs(residential({ oneway: true, lanes: 2 }), 7)).toBe(0);
+    expect(curbParkingCurbs(residential({ oneway: true, lanes: 2 }), 9.5)).toBe(2);
+    // One row only where no center line is painted.
+    for (const subclass of ['unclassified', 'tertiary'])
+      expect(curbParkingCurbs(residential({ subclass }), 8)).toBe(0);
+    // Arterials, and streets with no room or no curb.
+    for (const extra of [
+      { subclass: 'secondary' },
+      { subclass: 'primary' },
+      { subclass: 'service' },
+      { surface: 'gravel' },
+      { bridge: true },
+      { tunnel: true },
+    ])
+      expect(curbParkingCurbs(residential(extra), 12)).toBe(0);
   });
 
   it('picks the same world curb whichever way a line runs, and none near the axis', () => {
@@ -260,6 +291,33 @@ describe('curbside parked cars', () => {
       expect((xs[i]?.x ?? 0) - (xs[i - 1]?.x ?? 0)).toBeGreaterThan(
         (xs[i]?.half ?? 0) + (xs[i - 1]?.half ?? 0),
       );
+  });
+
+  it('lines both curbs of a wide street, each row facing the traffic beside it', () => {
+    for (const lanes of [undefined, 2]) {
+      const width = 10;
+      const { curb } = park(
+        tile({ street: { width, ...(lanes ? { lanes, subclass: 'tertiary' } : {}) } }),
+        { curbParkingOccupancy: 1 },
+      );
+      const along = curb.filter((car) => Math.abs(car.position[2] - 2000 - STREET_Z) < 5);
+      const south = along.filter((car) => car.position[2] - 2000 > STREET_Z);
+      const north = along.filter((car) => car.position[2] - 2000 < STREET_Z);
+      expect(south.length).toBeGreaterThan(6);
+      expect(north.length).toBeGreaterThan(6);
+      for (const [row, way] of [
+        [south, 1],
+        [north, -1],
+      ] as const)
+        for (const car of row) {
+          expect(Math.abs(car.position[2] - 2000 - STREET_Z)).toBeCloseTo(
+            width / 2 - 0.2 - car.spec.width / 2,
+            1,
+          );
+          // Keeping right: eastbound along the south curb, westbound along the north one.
+          expect(Math.sin(car.yaw)).toBeCloseTo(way, 1);
+        }
+    }
   });
 
   it('faces against the line at the other curb where traffic keeps left', () => {

@@ -34,6 +34,17 @@ const roads = (): TerrainTransportationFeature[] => [
     bridgeConnections: [{ point: [0.1, 0.2], elevation: 4, radius: 9 }],
     bridgeApproachProfile: [
       { point: [0.1, 0], elevation: 3.25, flatness: 1, ground: 0, anchor: 0.5 },
+      {
+        point: [0.15, 0],
+        elevation: 3,
+        flatness: 1,
+        ground: 0,
+        anchor: 0.5,
+        bankX: 0.05,
+        bankZ: -0.02,
+        anchorX: -12,
+        anchorZ: 1 / 3,
+      },
       { point: [0.2, 0.1], elevation: 1 / 7, flatness: 0 },
     ],
   },

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { circumsolarShare, SkyVisual } from '../src/sky/visual';
 import {
   luminance,
+  mirroredSky,
   reflectionStateFromLights,
   type SkyReflectionState,
   SkyReflections,
@@ -59,6 +60,39 @@ function setup() {
 }
 
 describe('shared sky reflections', () => {
+  it('gives a level mirror the light the sky casts, gray under cloud', () => {
+    const { reflections, sky } = setup();
+    const horizon = new THREE.Color();
+    const zenith = new THREE.Color();
+    const state = sky.reflectionState;
+    mirroredSky({ ...state, clouds: 0 }, horizon, zenith);
+    expect(horizon.toArray()).toEqual([...state.horizon]);
+    expect(zenith.toArray()).toEqual([...state.zenith]);
+    expect(zenith.b).toBeGreaterThan(zenith.r * 1.5);
+    mirroredSky({ ...state, clouds: 1 }, horizon, zenith);
+    for (const color of [horizon, zenith]) {
+      expect(color.r).toBeCloseTo(color.b, 6);
+      expect(luminance(color)).toBeGreaterThan(0);
+    }
+    reflections.dispose();
+    sky.dispose();
+  });
+
+  it("leaves a rig's night fill out of the sky a mirror shows", () => {
+    const midnight = { mode: 'custom', sunBody: { direction: [0, -1, 0] } } as const;
+    const dark = new SkyVisual({ ...midnight, lighting: { nightFill: 0 } });
+    const filled = new SkyVisual({ ...midnight, lighting: { nightFill: 0.6 } });
+    const seen = [dark, filled].map((sky) => {
+      const zenith = new THREE.Color();
+      mirroredSky(sky.reflectionState, new THREE.Color(), zenith);
+      return luminance(zenith);
+    }) as [number, number];
+    expect(filled.reflectionState.zenith[2]).toBeGreaterThan(dark.reflectionState.zenith[2] * 3);
+    expect(seen[1]).toBeCloseTo(seen[0], 6);
+    dark.dispose();
+    filled.dispose();
+  });
+
   it('uploads linear half-float radiance with ground below and sky above', () => {
     const { reflections, sky, scene, output } = setup();
     reflections.update(sky.reflectionState);

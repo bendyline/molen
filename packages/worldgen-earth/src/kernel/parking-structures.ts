@@ -90,11 +90,15 @@ export function associateParkingStructures(
   const found = new Map<BuildingPiece, ParkingStructure>();
   const pois = tile.pois ?? [];
   const parking = pois.filter((poi) => poi.class === 'parking');
-  if (parking.length === 0) return found;
+  // The map's own word for the building (`building=parking`, a multi-storey car park).
+  const named = pieces.filter(
+    (piece) => piece.feature.subclass === 'parking' || piece.feature.class === 'parking',
+  );
+  if (parking.length === 0 && named.length === 0) return found;
   const candidates = pieces
     .filter((piece) => eligible(piece, tileSize))
     .map((piece) => ({ piece, bounds: polygonBounds(piece.polygon) }));
-  const add = (piece: BuildingPiece, poi: TerrainPoiFeature): void => {
+  const add = (piece: BuildingPiece, poi: Pick<TerrainPoiFeature, 'name'>): void => {
     if (!found.has(piece))
       found.set(piece, {
         levels: parkingLevels(piece.feature.height, piece.feature.levels),
@@ -102,6 +106,7 @@ export function associateParkingStructures(
         ...(poi.name !== undefined ? { name: poi.name } : {}),
       });
   };
+  for (const piece of named) if (eligible(piece, tileSize)) add(piece, piece.feature);
   for (const poi of parking) {
     const direct = candidates.filter(
       ({ piece }) => poi.id !== undefined && piece.feature.id === poi.id,

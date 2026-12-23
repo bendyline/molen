@@ -20,6 +20,15 @@
     },
     "heightFallback": [
       {
+        "when": {
+          "areaMax": 60
+        },
+        "height": {
+          "min": 2.4,
+          "max": 3.1
+        }
+      },
+      {
         "levels": {
           "min": 1,
           "max": 1
@@ -132,7 +141,7 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
           "weight": 1
         }
       ],
@@ -190,6 +199,39 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        {
+          "color": "#f1f6fb",
+          "weight": 4
+        },
+        {
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
+          "weight": 3
+        },
+        {
+          "color": "#595d63",
+          "weight": 2
+        },
+        {
+          "color": "#867f70",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.004,
+        "saturation": 0.02,
+        "lightness": 0.04
+      }
+    },
     "wall": {
       "entries": [
         {
@@ -206,7 +248,7 @@
     "roof": {
       "entries": [
         {
-          "color": "#c9c6bf",
+          "color": "#cdcfd1",
           "weight": 1,
           "name": "white membrane"
         }
@@ -250,6 +292,10 @@
     "regional_wall": {
       "entries": [
         {
+          "color": "#f2f3f2",
+          "weight": 4
+        },
+        {
           "color": "#d2cec5",
           "weight": 5
         },
@@ -291,23 +337,23 @@
     "regional_roof": {
       "entries": [
         {
-          "color": "#a8987c",
+          "color": "#7b6f5a",
           "weight": 3
         },
         {
-          "color": "#988a73",
+          "color": "#6f6553",
           "weight": 3
         },
         {
-          "color": "#b8a88d",
+          "color": "#887b67",
           "weight": 2
         },
         {
-          "color": "#82786a",
+          "color": "#625d59",
           "weight": 1
         },
         {
-          "color": "#c6b79c",
+          "color": "#9c907a",
           "weight": 1
         }
       ],

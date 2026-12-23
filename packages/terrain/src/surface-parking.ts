@@ -120,11 +120,17 @@ interface Aisle {
   length: number;
   tagged: boolean;
 }
+/** A lot to pave, with the middles of the two aisles it was read from, where it was. */
+interface LotPart {
+  polygon: Polygon;
+  aisles?: readonly [TerrainSemanticPoint, TerrainSemanticPoint];
+}
 interface Strip {
   a: number;
   b: number;
   polygon: Polygon;
   supported: boolean;
+  aisles?: LotPart['aisles'];
   /** Offset of run `b` across run `a`, and the overlap along `a`, in metres. */
   separation: number;
   start: number;
@@ -134,6 +140,12 @@ interface Strip {
 /** Pairings per tile, and strips per site: bounds for pathological source, far above real lots. */
 const MAX_PAIRINGS = 50_000;
 const MAX_STRIPS = 1_024;
+
+/**
+ * Aisles this close across one row of parked cars or two are laid out as a car park (a double row
+ * and an aisle are 18 m), whatever area they lie in: see `greenAround`.
+ */
+const TIGHT_AISLES = 26;
 
 /** Collapse almost-straight source vertices into aisle runs; curves remain separate runs. */
 function aisleRuns(network: SurfaceNetwork): Aisle[] {
@@ -225,18 +237,28 @@ export function inferTerrainParkingAreas(
     },
     mapped: false,
   });
+  const kindOf = (f: TerrainLandcoverFeature): string => `${f.class} ${f.subclass ?? ''}`;
+  // `cleared` is ground a host replaced (a map override): no lot is inferred across it.
+  const taken =
+    /aerodrome|airport|apron|runway|taxiway|parking|car_park|playground|pitch|wetland|cleared/;
+  const green = /grass|garden|wood|forest|park|scrub|village_green|recreation_ground/;
   const exclusions = [
     ...tile.buildings.flatMap((f) => f.polygons),
     ...tile.water.flatMap((f) => f.polygons ?? []),
-    ...tile.landcover
-      .filter((f) =>
-        // `cleared` is ground a host replaced (a map override): no lot is inferred across it.
-        /aerodrome|airport|apron|runway|taxiway|parking|car_park|grass|garden|wood|forest|park|playground|pitch|wetland|scrub|village_green|recreation_ground|cleared/.test(
-          `${f.class} ${f.subclass ?? ''}`,
-        ),
-      )
-      .flatMap((f) => f.polygons),
+    ...tile.landcover.filter((f) => taken.test(kindOf(f))).flatMap((f) => f.polygons),
   ];
+  const greens = tile.landcover
+    .filter((f) => !taken.test(kindOf(f)) && green.test(kindOf(f)))
+    .flatMap((f) => f.polygons)
+    .map((polygon) => ({ polygon, bounds: polygonBounds(polygon) }));
+  /**
+   * Whether a green area is only what lies round a lot. The planting between two lots, or the
+   * wood a lot stops at, has no aisle in it. A park with the lot's own aisles running through it
+   * says nothing about the ground they serve: the visitors' car parks of East Potomac Park in
+   * Washington were combs of service road across a lawn.
+   */
+  const greenAround = (polygon: TerrainSemanticPolygon, parts: readonly LotPart[]): boolean =>
+    parts.some(({ aisles }) => aisles?.every((middle) => pointInPolygon(middle, polygon)));
   const buildings = parkingBuildings(tile, tileSize);
   const streets = network.roads.filter(
     (r) =>
@@ -263,7 +285,7 @@ export function inferTerrainParkingAreas(
       }),
     );
   const append = (
-    polygons: Polygon[],
+    parts: LotPart[],
     boundary: TerrainSemanticPolygon,
     extraCuts: TerrainSemanticPolygon[] = [],
   ): void => {
@@ -274,13 +296,18 @@ export function inferTerrainParkingAreas(
     const lots: TerrainSemanticPolygon[] = [];
     // Lots whose bounds never touch are clipped apart: one lot the sweep cannot resolve costs
     // only itself, not every other lot in the tile.
-    for (const { members, bounds } of clusters(polygons)) {
-      const cuts = others
-        .filter(
-          ({ bounds: b }) =>
-            b[0] < bounds[2] && b[2] > bounds[0] && b[1] < bounds[3] && b[3] > bounds[1],
-        )
-        .map((c) => coordinates(c.polygon));
+    const partOf = new Map(parts.map((part) => [part.polygon, part]));
+    for (const { members, bounds } of clusters(parts.map((part) => part.polygon))) {
+      const touches = ({ bounds: b }: { bounds: readonly number[] }): boolean =>
+        (b[0] as number) < bounds[2] &&
+        (b[2] as number) > bounds[0] &&
+        (b[1] as number) < bounds[3] &&
+        (b[3] as number) > bounds[1];
+      const lot = members.map((member) => partOf.get(member) as LotPart);
+      const cuts = [
+        ...others.filter(touches),
+        ...greens.filter((g) => touches(g) && !greenAround(g.polygon, lot)),
+      ].map((c) => coordinates(c.polygon));
       for (const { lattice, oneByOne } of ATTEMPTS) {
         try {
           let clipped = polygonClipping.intersection(
@@ -370,7 +397,12 @@ export function inferTerrainParkingAreas(
         if (v0 * v1 < -1e-6 || Math.max(Math.abs(v0), Math.abs(v1)) > 65) continue;
         if (crossesStreet(point((start + end) / 2, 0), point((start + end) / 2, (v0 + v1) / 2)))
           continue;
+        const middle = (run: Aisle): TerrainSemanticPoint => [
+          (run.a[0] + run.b[0]) / (2 * tileSize),
+          (run.a[1] + run.b[1]) / (2 * tileSize),
+        ];
         strips.push({
+          ...(Math.abs(separation) <= TIGHT_AISLES ? { aisles: [middle(a), middle(b)] } : {}),
           a: i,
           b: j,
           supported,
@@ -430,12 +462,14 @@ export function inferTerrainParkingAreas(
       return false;
     };
     append(
-      accepted.filter((s) => !spanned(s)).map((s) => s.polygon),
+      accepted.filter((s) => !spanned(s)),
       polygon,
     );
   }
   append(
-    parkingLoops(tile, network, tileSize, buildings).map(coordinates),
+    parkingLoops(tile, network, tileSize, buildings).map((loop) => ({
+      polygon: coordinates(loop),
+    })),
     (sites.at(-1) as { polygon: TerrainSemanticPolygon }).polygon,
     tile.landcover
       .filter((f) => /residential/.test(`${f.class} ${f.subclass ?? ''}`))

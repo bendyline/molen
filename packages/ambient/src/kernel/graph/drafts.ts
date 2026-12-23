@@ -7,6 +7,7 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  curbParkingCurbs,
   curbParkingLineSide,
   curbParkingReserve,
   groupTransportationFeatures,
@@ -42,12 +43,14 @@ export interface EdgeDraft {
   speed?: number;
   name?: string;
   /**
-   * Metres along one curb kept for parked cars (molen-terrain's `curbParkingReserve`): the
+   * Metres along each parking curb kept for cars (molen-terrain's `curbParkingReserve`): the
    * painter parks there, and the road's lanes keep to the rest of the carriageway.
    */
   parkingReserve?: number;
   /** The curb `parkingReserve` runs along, relative to the points (documents give it). */
   parkingSide?: 1 | -1;
+  /** Cars stand along both curbs, each `parkingReserve` wide: the lanes stay centred. */
+  parkingBoth?: boolean;
   deckElevation?: number;
   bridgeConnections?: { point: Point2; elevation: number; radius: number }[];
   bridgeApproachProfile?: {
@@ -57,6 +60,10 @@ export interface EdgeDraft {
     /** See the terrain package's `TerrainBridgeProfileSample`. */
     ground?: number;
     anchor?: number;
+    bankX?: number;
+    bankZ?: number;
+    anchorX?: number;
+    anchorZ?: number;
   }[];
 }
 
@@ -394,7 +401,12 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       tunnel: feature.tunnel === true,
       link: isTransportLink(feature),
       ...(feature.name !== undefined ? { name: feature.name } : {}),
-      ...(parkingReserve > 0 ? { parkingReserve } : {}),
+      ...(parkingReserve > 0
+        ? {
+            parkingReserve,
+            ...(curbParkingCurbs(feature, width) === 2 ? { parkingBoth: true } : {}),
+          }
+        : {}),
       ...(feature.deckElevation !== undefined ? { deckElevation: feature.deckElevation } : {}),
     };
     if (feature.bridgeConnections !== undefined && feature.bridgeConnections.length > 0)
@@ -516,6 +528,7 @@ export function featureDrafts(input: TileDraftInput, options: FeatureDraftOption
       let lineDraft = draft;
       if (
         draft.parkingReserve !== undefined &&
+        draft.parkingBoth !== true &&
         !painterParks(feature, line, reaching.length === source.length, tileSize)
       ) {
         lineDraft = { ...draft };

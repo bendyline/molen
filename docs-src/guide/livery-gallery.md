@@ -275,22 +275,22 @@ Type: `molen.entities.aircraft.king_air_350i`.
 
 Type: `molen.entities.aircraft.beech_18`.
 
-[![Beechcraft Model 18 livery comparison: US Navy SNB-1 Kansan C-55, Royal Canadian Navy Expeditor 2312, USAAF C-45F olive drab, Executive D18S white and yellow (N7618B)](https://molen.dev/guide-media/liveries/beech_18.png)](https://molen.dev/guide-media/liveries/beech_18.png)
+[![Beechcraft Model 18 livery comparison: Executive D18S white and yellow (N7618B), US Navy SNB-1 Kansan C-55, Royal Canadian Navy Expeditor 2312, USAAF C-45F olive drab](https://molen.dev/guide-media/liveries/beech_18.png)](https://molen.dev/guide-media/liveries/beech_18.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
+| `executive-white-and-yellow` | Executive D18S white and yellow (N7618B) | [Photo](https://commons.wikimedia.org/wiki/File:Beechcraft_D18S_Twin_Beech_-_DPLA_-_90ef321242ce1c6d7ab221d9774b3412_(page_18).jpg) |
 | `us-navy-snb-1` | US Navy SNB-1 Kansan C-55 | [Photo](https://commons.wikimedia.org/wiki/File:N145SC_(Bu51025)_Beech_SNB-1_Kansan_(US_Navy)_PAE_02AUG13_(9424635997).jpg) |
 | `royal-canadian-navy-expeditor` | Royal Canadian Navy Expeditor 2312 | [Photo](https://commons.wikimedia.org/wiki/File:CF-SEB_RCAF_2312_Beech_3NM_Expeditor_Shearwater_Aviation_Museum_NS_18.6.25_(54626170478).jpg) |
 | `usaaf-c-45f-olive-drab` | USAAF C-45F olive drab | [Photo](https://commons.wikimedia.org/wiki/File:Barksdale_Global_Power_Museum_September_2015_18_(Beechcraft_C-45F_Expeditor).jpg) |
-| `executive-white-and-yellow` | Executive D18S white and yellow (N7618B) | [Photo](https://commons.wikimedia.org/wiki/File:Beechcraft_D18S_Twin_Beech_-_DPLA_-_90ef321242ce1c6d7ab221d9774b3412_(page_18).jpg) |
+
+**Executive D18S white and yellow (N7618B).** D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.
 
 **US Navy SNB-1 Kansan C-55.** SNB-1 Kansan Bu 51025 in 1942-43 Navy trainer markings as preserved: aluminum lacquer overall, the star-in-disc insignia on the rear fuselage, upper left and lower right wing, U.S. NAVY aft and the C-55 station code ahead of it, SNB-1 and 51025 high on the fins. Colors approximate.
 
 **Royal Canadian Navy Expeditor 2312.** Expeditor 3NM 2312 of the Royal Canadian Navy, Shearwater, as preserved: natural metal, ROYAL CANADIAN NAVY above the cabin windows, the maple-leaf roundel on the rear fuselage and wings, a blue-white-red fin flash with the serial above it on both fins. Colors approximate; small stencils omitted.
 
 **USAAF C-45F olive drab.** C-45F Expeditor in the USAAF olive drab over neutral gray of the referenced museum aircraft, the demarcation low on the fuselage and nacelles, with 1943 star-and-bar insignia on the rear fuselage, upper left and lower right wing. Serial and unit markings not visible in the photograph are omitted; colors approximate.
-
-**Executive D18S white and yellow (N7618B).** D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.
 
 ### Bell 206B JetRanger
 
@@ -842,11 +842,11 @@ Type: `molen.entities.aircraft.f_14d`.
 | `vf-2-bounty-hunters` | VF-2 Bounty Hunters CAG, 2002 | [Photo](https://commons.wikimedia.org/wiki/File:F-14D_VF-2_Bounty_Hunters_in_flight_2002.JPG) |
 | `vf-213-black-lions` | VF-213 Black Lions, 2003 | [Photo](https://commons.wikimedia.org/wiki/File:US_Navy_030226-N-4965F-507_An_F-14D_%22Tomcat%22_assigned_to_the_%22Black_Lions%22_of_Fighter_Squadron_Two_One_Three_(VF-213).jpg) |
 
-**VF-103 Jolly Rogers, 2002.** VF-103 F-14B scheme from the referenced US Navy photograph, applied to the F-14D model: FS 36375 light ghost gray airframe, gloss black fins and rudders with a yellow cap, the white skull and crossbones redrawn as original vector art and centred on fin and rudder, white 03 under the cap, the black sash with yellow edges across the forward fuselage carrying the full-color national insignia, NAVY titles and modex 103. The ship name on the fin, the VF-103 ventral titles and the striped tanks are omitted. Colors and marking sizes are approximations.
+**VF-103 Jolly Rogers, 2002.** VF-103 F-14B scheme from the referenced US Navy photograph, applied to the F-14D model: FS 36375 light ghost gray airframe, gloss black fins, rudders and ventral fins with a yellow fin cap, the white skull and crossbones redrawn as original vector art and centred on fin and rudder, white 03 under the cap, the black sash with yellow edges across the forward fuselage carrying the full-color national insignia, NAVY titles and modex 103. The ship name on the fin, the VF-103 titles and yellow edge of the ventral fins and the striped tanks are omitted. Colors and marking sizes are approximations.
 
 **VF-84 Jolly Rogers, 1986.** VF-84 F-14A tactical paint scheme from the referenced 1986 US Navy photograph, applied to the F-14D model: FS 36320/36375 ghost grays, the skull and crossbones in dark low-visibility gray (original vector art) with the AJ tail code above it, modex 205, low-visibility national insignia and NAVY titles. The VF-84 lettering and the ship name are omitted. Approximate colors and sizes.
 
-**VF-2 Bounty Hunters CAG, 2002.** VF-2 F-14D commander's aircraft from the referenced 2002 US Navy photograph: ghost gray airframe, orange fin cap, and the band of blue, white and red that fans across fins and rudders from the leading-edge root to the trailing edge, with white stars in the blue and red, the black italic NE tail code and the squadron skull (original vector art) at its forward end; maroon 00 under the cap, the blue-white-red sash with the full-color national insignia under the front cockpit, modex 100 and NAVY titles. The orange ventral fins and the striped tanks are omitted. Approximate colors; band edges measured from the photograph.
+**VF-2 Bounty Hunters CAG, 2002.** VF-2 F-14D commander's aircraft from the referenced 2002 US Navy photograph: ghost gray airframe, orange fin cap and ventral fins, and the band of blue, white and red that fans across fins and rudders from the leading-edge root to the trailing edge, with white stars in the blue and red, the black italic NE tail code and the squadron skull (original vector art) at its forward end; maroon 00 under the cap, the blue-white-red sash with the full-color national insignia under the front cockpit, modex 100 and NAVY titles. The black band and lettering on the ventral fins and the striped tanks are omitted. Approximate colors; band edges measured from the photograph.
 
 **VF-213 Black Lions, 2003.** VF-213 F-14D tactical scheme from the referenced 2003 US Navy photograph: FS 36375 light ghost gray overall, AJ tail code in a darker gray, modex 111, low-visibility national insignia and NAVY titles. The squadron's lion emblem is omitted. Approximate colors.
 
@@ -1867,16 +1867,16 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.winnebago_view_2022`.
 
-[![2022 Winnebago View 24D livery comparison: Bay Mist II study, Silver and charcoal study](https://molen.dev/guide-media/liveries/rv.png)](https://molen.dev/guide-media/liveries/rv.png)
+[![2022 Winnebago View 24D livery comparison: White and taupe, Pale grey and charcoal](https://molen.dev/guide-media/liveries/rv.png)](https://molen.dev/guide-media/liveries/rv.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `bay-mist-ii-study` | Bay Mist II study | [Photo](https://www.cflrv.com/2022-winnebago-view-24d-used-miscellaneous-apopka-fl-32703-i4152488) |
-| `silver-and-charcoal-study` | Silver and charcoal study | [Photo](https://www.motorhomesoftexas.com/inventory/2022-winnebago-view-p1457) |
+| `white-and-taupe` | White and taupe | [Photo](https://commons.wikimedia.org/wiki/File:2019_Leisure_Travel_Vans_Unity_Twin_Bed_on_Mercedes-Benz_Sprinter_3500_in_White_Suede,_Front_Right,_06-15-2023.jpg) |
+| `pale-grey-and-charcoal` | Pale grey and charcoal | [Photo](https://commons.wikimedia.org/wiki/File:1988_Winnebago_LeSharo_2.2_gasoline,_front_left.jpg) |
 
-**Bay Mist II study.** Exterior paint and broad graphic layout studied from 2022 Winnebago View 24D, Bay Mist II, stock 5511. The photographed View 24D graphic is adapted to this View body. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White and taupe.** Exterior paint studied from 2019 Leisure Travel Vans Unity Twin Bed on Mercedes-Benz Sprinter 3500 in White Suede, Front Right, 06-15-2023.jpg. The photographed coach is not this model: only its colors are taken, as visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**Silver and charcoal study.** Exterior paint and broad graphic layout studied from 2022 Winnebago View, stock P1457, exterior photograph. The photographed View 24D graphic is adapted to this View body. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Pale grey and charcoal.** Exterior paint studied from 1988 Winnebago LeSharo 2.2 gasoline, front left.jpg. The photographed coach is not this model: only its colors are taken, as visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### 2023 Land Rover Defender 90
 
@@ -2805,9 +2805,9 @@ Type: `molen.entities.vehicle.bendy_class_a_compact`.
 | `cream-and-gray` | Cream and gray | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Motorhome_2.jpg) |
 | `cream-and-burgundy` | Cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1974_Winnebago_Brave_in_Off_White,_Front_Left,_07-15-2022.jpg) |
 
-**Cream and gray.** Exterior paint and broad graphic layout studied from Winnebago Motorhome 2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and gray.** Exterior paint studied from Winnebago Motorhome 2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**Cream and burgundy.** Exterior paint and broad graphic layout studied from 1974 Winnebago Brave in Off White, Front Left, 07-15-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and burgundy.** Exterior paint studied from 1974 Winnebago Brave in Off White, Front Left, 07-15-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### Bendy Class A Grand
 
@@ -2820,9 +2820,9 @@ Type: `molen.entities.vehicle.bendy_class_a_grand`.
 | `blue-and-silver` | Blue and silver | [Photo](https://commons.wikimedia.org/wiki/File:Azalea_Festival_2026_14.jpg) |
 | `cream-and-burgundy` | Cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1990_Chevrolet_P30_Tiffin_Allegro_Motorhome,_Front_Left,_08-06-2022.jpg) |
 
-**Blue and silver.** Exterior paint and broad graphic layout studied from Azalea Festival 2026 14.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Blue and silver.** Exterior paint studied from Azalea Festival 2026 14.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**Cream and burgundy.** Exterior paint and broad graphic layout studied from 1990 Chevrolet P30 Tiffin Allegro Motorhome, Front Left, 08-06-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and burgundy.** Exterior paint studied from 1990 Chevrolet P30 Tiffin Allegro Motorhome, Front Left, 08-06-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### Bendy Class A Touring
 
@@ -2835,9 +2835,9 @@ Type: `molen.entities.vehicle.bendy_class_a_touring`.
 | `cream-and-blue` | Cream and blue | [Photo](https://commons.wikimedia.org/wiki/File:1995_Winnebago_Adventurer_For_Sale-2.jpg) |
 | `white-and-green` | White and green | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago-Adventurer.jpg) |
 
-**Cream and blue.** Exterior paint and broad graphic layout studied from 1995 Winnebago Adventurer For Sale-2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and blue.** Exterior paint studied from 1995 Winnebago Adventurer For Sale-2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**White and green.** Exterior paint and broad graphic layout studied from Winnebago-Adventurer.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White and green.** Exterior paint studied from Winnebago-Adventurer.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### Bendy Class B Camper
 
@@ -2850,9 +2850,9 @@ Type: `molen.entities.vehicle.bendy_class_b_camper`.
 | `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Travato_(52877555311).jpg) |
 | `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:2018_Winnebago_Travato_(Ram_ProMaster),_rear_left.jpg) |
 
-**Red.** Exterior paint and broad graphic layout studied from Winnebago Travato (52877555311).jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Red.** Exterior paint studied from Winnebago Travato (52877555311).jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**White.** Exterior paint and broad graphic layout studied from 2018 Winnebago Travato (Ram ProMaster), rear left.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White.** Exterior paint studied from 2018 Winnebago Travato (Ram ProMaster), rear left.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### Bendy Class C Family
 
@@ -2865,9 +2865,9 @@ Type: `molen.entities.vehicle.bendy_class_c_family`.
 | `cream-and-brown` | Cream and brown | [Photo](https://commons.wikimedia.org/wiki/File:1992_Ford_E-350_Winnebago_Minnie_Winnie_motorhome,_front_left,_08-08-2022.jpg) |
 | `white-and-teal` | White and teal | [Photo](https://commons.wikimedia.org/wiki/File:1997_Winnebago_Minnie_Winnie_DL_on_Ford_E-Super_Duty_in_Oxford_White,_Front_Right,_09-26-2022.jpg) |
 
-**Cream and brown.** Exterior paint and broad graphic layout studied from 1992 Ford E-350 Winnebago Minnie Winnie motorhome, front left, 08-08-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and brown.** Exterior paint studied from 1992 Ford E-350 Winnebago Minnie Winnie motorhome, front left, 08-08-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
-**White and teal.** Exterior paint and broad graphic layout studied from 1997 Winnebago Minnie Winnie DL on Ford E-Super Duty in Oxford White, Front Right, 09-26-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White and teal.** Exterior paint studied from 1997 Winnebago Minnie Winnie DL on Ford E-Super Duty in Oxford White, Front Right, 09-26-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors are visual approximations. The coach keeps its own graphics: none of the photographed vehicle’s stripes, lettering or emblems are drawn.
 
 ### Bendy Compact
 

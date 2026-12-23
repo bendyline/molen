@@ -3,9 +3,12 @@ import { terrainBuiltUpCovers, withTerrainBuiltUp } from '../src/built-up-grid';
 import { createCanopyTileEnricher } from '../src/canopy-client';
 import {
   decodeCanopyGrid,
+  decodeCanopyHeights,
+  interpolateTerrainCanopyHeight,
   sampleTerrainCanopy,
   type TerrainCanopyGrid,
   terrainCanopyCoverage,
+  terrainCanopyHeights,
   withTerrainCanopy,
 } from '../src/canopy-grid';
 import {
@@ -71,6 +74,38 @@ describe('canopy grid', () => {
     ).toThrow('canopy must be a grid of shares');
   });
 
+  it('says how tall the trees stand, on a coarser grid of its own', () => {
+    // 20 m in the north, no trees in the south-west, 6 m in the south-east.
+    const tall: TerrainCanopyGrid = {
+      ...grid(),
+      heights: { resolution: 2, runs: [2, 20, 1, 0, 1, 6] },
+    };
+    expect(terrainCanopyHeights(address, grid())).toBeUndefined();
+    expect([...(decodeCanopyHeights(tall) ?? [])]).toEqual([20, 20, 0, 6]);
+    expect(terrainCanopyHeights({ level: 11, x: 489, z: 761 }, tall)?.values).toEqual([6]);
+    const shares = terrainCanopyCoverage(address, tall);
+    const heights = terrainCanopyHeights(address, tall);
+    if (shares === undefined || heights === undefined) throw new Error('no coverage');
+    const coverage = { ...shares, heights };
+    expect(interpolateTerrainCanopyHeight(coverage, 0.25, 0.25)).toBeCloseTo(20);
+    expect(interpolateTerrainCanopyHeight(coverage, 0.75, 0.5)).toBeCloseTo(13);
+    // A cell without trees says nothing of its neighbours' height, and alone nothing at all.
+    expect(interpolateTerrainCanopyHeight(coverage, 0.4, 0.75)).toBeCloseTo(6);
+    expect(interpolateTerrainCanopyHeight(coverage, 0.1, 0.9)).toBeUndefined();
+    expect(interpolateTerrainCanopyHeight(shares, 0.25, 0.25)).toBeUndefined();
+    const tile = withTerrainCanopy(createEmptyTerrainSemanticTile(), coverage);
+    expect(() => assertTerrainSemanticTile(tile)).not.toThrow();
+    expect(() =>
+      assertTerrainSemanticTile({
+        ...tile,
+        canopy: { ...coverage, heights: { ...heights, values: [1] } },
+      }),
+    ).toThrow('canopy.heights must be a grid of meters');
+    expect(() =>
+      decodeCanopyHeights({ ...tall, heights: { resolution: 2, runs: [2, 20] } }),
+    ).toThrow('Incomplete canopy height RLE');
+  });
+
   it('rides on the packet beside built-up evidence', () => {
     const tile = createEmptyTerrainSemanticTile();
     const packet = packTerrainSemanticTile(tile);
@@ -133,6 +168,18 @@ describe('canopy tile enricher', () => {
     expect(enriched && terrainSemanticTileContentHash(enriched)).toBe(
       'base|canopy:canopy-fixture@2024:10/244/380>10/244/380',
     );
+  });
+
+  it('gives a tile the heights a document carries', async () => {
+    const enrich = createCanopyTileEnricher(source, undefined, {
+      fetch: (async () =>
+        new Response(
+          JSON.stringify({ ...grid(), heights: { resolution: 1, runs: [1, 14] } }),
+        )) as typeof fetch,
+    });
+    const base = { load: async () => createEmptyTerrainSemanticTile() };
+    const enriched = await enrich(base).load({ level: 12, x: 977, z: 1520 }, signal);
+    expect(enriched?.canopy?.heights?.values).toEqual([14]);
   });
 
   it('reads a missing document as no canopy inside its areas, and nothing outside them', async () => {

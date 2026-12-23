@@ -41,6 +41,12 @@ export interface EarthPerformanceTier {
    */
   lens: boolean;
   /**
+   * Whether the screen effects are drawn on WebGL, and the sun's shadows blur with distance
+   * (`EarthViewEffects`): High and Ultra only. The effects are full-screen passes over a frame that
+   * must then be drawn off the canvas, and the blur is some forty shadow lookups along an edge.
+   */
+  screenEffects: boolean;
+  /**
    * The forms night light takes (`earthNightBudget`): points of light at every tier, reaching
    * farther from Balanced up and farthest at High and Ultra. Lights step down to a cheaper form;
    * they never go out.
@@ -111,8 +117,8 @@ const AMBIENT = [
  * while it still filled a good part of the screen, from a car's own seat or a chase camera; High
  * and Ultra make the change farther off. Traffic's models are merged (molen-ambient's
  * car-merge.ts), some 45 draws each and one for the shadow. A parked car can be boarded, so it keeps
- * its model's hundred and twenty meshes, every one drawn again for its shadow: eight of them cost
- * what a downtown's buildings do, and only Ultra reaches for them past where Balanced does.
+ * its model's hundred and twenty meshes, and casts its shadow from some 17 (vehicles.ts,
+ * `castInParts`): only Ultra reaches for them past where Balanced does.
  */
 const CAR_MODEL_REACH = [45, 45, 45, 45, 70, 100] as const;
 const PARKED_CAR_REACH = [45, 45, 45, 45, 45, 100] as const;
@@ -160,6 +166,11 @@ const HIGH_CPU_COST = 1.3;
 const HIGH_TRIANGLES = 2;
 const HIGH_GROUND = 2;
 const PIXEL_SHARE = 0.7;
+/**
+ * High's screen effects (`screenEffects`), which Balanced has not, as a share of Balanced's frame
+ * at the same pixels: some 2.5 ms at High beside a Balanced frame of 6 over a city (M5 Max).
+ */
+const HIGH_EFFECTS = 0.2;
 
 /**
  * What the level above `level` is expected to cost a view of this size, as multiples of the work
@@ -182,7 +193,7 @@ export function earthUpgradeCost(
   const pixels = (ratio(level + 1) / ratio(level)) ** 2;
   return {
     cpu: HIGH_CPU_COST,
-    gpu: (1 - PIXEL_SHARE) * HIGH_TRIANGLES + PIXEL_SHARE * pixels,
+    gpu: (1 - PIXEL_SHARE) * HIGH_TRIANGLES + (PIXEL_SHARE + HIGH_EFFECTS) * pixels,
   };
 }
 
@@ -344,10 +355,11 @@ export function earthCoveredAdmission(backend: 'auto' | 'webgl' | 'webgpu' | und
 /**
  * The shadow map to reserve before any shader is built: it stays resident even on tiers that park
  * shadows. WebGL builds it again at a new size, so a page short of memory starts at Low (1024
- * squared, 8 MiB). WebGPU keeps its first allocation for good, so it reserves the most the view
- * will draw, `maxShadows` (the shadows of its highest level; default High): Medium (2048 squared,
- * 32 MiB) where that is Medium or none, rather than High's 4096 squared and 128 MiB. A WebGPU view
- * then draws no finer shadows than it reserved (`earthShadowCeiling`).
+ * squared, 4 MiB of depth). WebGPU, whose maps have a color buffer beside their depth, keeps its
+ * first allocation for good, so it reserves the most the view will draw, `maxShadows` (the shadows
+ * of its highest level; default High): Medium (2048 squared, 32 MiB) where that is Medium or none,
+ * rather than High's 4096 squared and 128 MiB. A WebGPU view then draws no finer shadows than it
+ * reserved (`earthShadowCeiling`).
  */
 export function earthShadowReservation(
   backend: 'webgl' | 'webgpu',
@@ -474,6 +486,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     lampHighlights: index < 2 ? 0 : index === 5 ? 6 : index,
     reflections: index >= 3 ? 'surroundings' : 'sky',
     lens: index >= 4,
+    screenEffects: index >= 4,
     nightLights: index >= 4 ? 'full' : index >= 2 ? 'spill' : 'glow',
     railFootprint: index >= 4 ? 0.08 : 0.05,
   };
@@ -952,8 +965,8 @@ export function earthFixedObjectPixelError(quality: EarthFixedQuality): number {
  * at 8192 texels (about 6 m each). The view's own far map is 2 to 6 km across at 2048 texels:
  * past it nothing casts, so in a film buildings, trees and ridges gained their shadows as the
  * camera came within a few kilometers, a ring of shadow travelling with it. Drawn this wide, every
- * shadow a viewer can make out is there from the first frame. The map takes about 256 MB of
- * graphics memory, and each redraw draws all the scenery within 24 km.
+ * shadow a viewer can make out is there from the first frame. The map takes 256 MB of graphics
+ * memory, and each redraw draws all the scenery within 24 km.
  */
 export const EARTH_WIDE_FAR_SHADOW = { radius: 24_000, mapSize: 8_192 } as const;
 

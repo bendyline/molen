@@ -244,6 +244,8 @@ export interface EarthContent {
   railCars: TerrainParkedVehicle[];
   /** Compact regional road mixtures; reading these never loads model geometry. */
   fleet?: EarthFleetContent;
+  /** Which boats moor and sail where (the packs' `harbor-fleet` catalogs): `createEarthHarborFleet`. */
+  harborFleet?: EarthFleetContent;
   /** Country sign appearances and dedicated country geometry, independent of worldgen. */
   roadSigns?: EarthRoadSignContent;
   /**
@@ -783,13 +785,15 @@ export async function loadEarthContent(
       return { worldgenError: `Style pack "${styleId}" unavailable: ${(error as Error).message}` };
     }
   })();
-  const fleetRead = Promise.all(
-    opened.flatMap((pack) =>
-      (pack.manifest.provides.fleet ?? []).map(async (path) =>
-        parseIgnoringUnknownKeys(fleetCatalogSchema, await pack.readJson(path)),
+  const readFleets = (role: string) =>
+    Promise.all(
+      opened.flatMap((pack) =>
+        (pack.manifest.provides[role] ?? []).map(async (path) =>
+          parseIgnoringUnknownKeys(fleetCatalogSchema, await pack.readJson(path)),
+        ),
       ),
-    ),
-  );
+    );
+  const fleetRead = Promise.all([readFleets('fleet'), readFleets('harbor-fleet')]);
   const airportPath = earthPack?.manifest.provides.airports?.[0];
   const airportsRead =
     earthPack && airportPath
@@ -877,7 +881,7 @@ export async function loadEarthContent(
   const fonts = value(fontsResult);
   const { worldgen, worldgenError } = value(worldgenResult);
   if (worldgen !== undefined && fonts) worldgen.fonts = fonts;
-  const fleetCatalogs = value(fleetResult);
+  const [fleetCatalogs, harborCatalogs] = value(fleetResult);
   const airports = value(airportsResult);
   const roadSigns = value(roadSignsResult);
   const waterFeatures = value(waterFeaturesResult);
@@ -894,7 +898,7 @@ export async function loadEarthContent(
   };
   let stars: Promise<SkyStar[]> | undefined;
   const fleetAtlas =
-    fleetCatalogs.length && earthPack
+    fleetCatalogs.length + harborCatalogs.length && earthPack
       ? (worldgen?.atlas ??
         (await earthPack.readJson<RegionAtlasDoc>(
           earthPack.manifest.provides.atlas?.[0] ?? 'world.atlas.json',
@@ -922,6 +926,9 @@ export async function loadEarthContent(
     ...(types !== undefined ? { types } : {}),
     ...(fleetCatalogs.length
       ? { fleet: { catalogs: fleetCatalogs, ...(fleetAtlas ? { atlas: fleetAtlas } : {}) } }
+      : {}),
+    ...(harborCatalogs.length
+      ? { harborFleet: { catalogs: harborCatalogs, ...(fleetAtlas ? { atlas: fleetAtlas } : {}) } }
       : {}),
     parkedVehicles,
     fleetParkedVehicles,

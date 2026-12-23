@@ -973,6 +973,7 @@ function heldInput(frameInput: NavigationInput): NavigationInput {
     view: 0,
     ...(frameInput.boost !== undefined ? { boost: 0 } : {}),
     ...(frameInput.recover !== undefined ? { recover: 0 } : {}),
+    ...(frameInput.uncouple !== undefined ? { uncouple: 0 } : {}),
     ...(frameInput.pilot !== undefined
       ? { pilot: { ...frameInput.pilot, yaw: 0, recover: 0 } }
       : {}),

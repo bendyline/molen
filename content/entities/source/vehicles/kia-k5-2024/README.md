@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2021 Kia K5 white front.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_white_front.jpg) — Throwawayacc222, CC0 (front three-quarter)
 - [File:2021 Kia K5 white side.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_white_side.jpg) — Throwawayacc222, CC0 (side)
 - [File:2024 Kia K5 interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Kia_K5_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/kia-k5-2024.mjs`: a wide low nose, a roof line that runs on past the rear glass, windows that taper to a point behind the rear door, leaning black slots at the front corners and one red band across the tail. A thin bright line follows the roof from the windshield to the deck, and the lower bumper is black. The cabin has one long dark panel for cluster and screen, a flat-bottomed wheel and brown trim. The lamps are a straight light line over three lenses, not the maker's zigzag, and the grille is a plain studded band. The slots, rear valance and section shapes are estimated.

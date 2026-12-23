@@ -2,7 +2,8 @@
  * Tandem hub spacing, 60-foot rotors and ramp/sponson contours are authored here.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { avionicsUnit } from './avionics-units.mjs';
+import { cockpitBulkhead, skinSection } from './cockpit-fit.mjs';
 import {
   contour,
   lathe,
@@ -13,10 +14,12 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
-import { glassDisplay } from './glass-display.mjs';
-import { partBatch, skinBacking } from './huey.mjs';
+import { crewSeat, cushion } from './cockpit-seats.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { breakers, cabinFrames, centreConsole, slingSeat, switchPanel } from './heli-cockpit.mjs';
+import { partBatch } from './huey.mjs';
+import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
-  beveledBox,
   cleanGeometry,
   detailKit,
   fittedFloor,
@@ -29,6 +32,9 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+
+/** Flat gray of the cockpit's walls, roof and posts. */
+const LINING = '#626964';
 export const ch47Frame = () => ({
   heli: true,
   fighter: false,
@@ -120,7 +126,7 @@ export function buildCH47(s) {
     ((i === 1 || i === 2) && (chin(j) || shield(j)));
   loft(d, rings, paint, { skip });
   noseDome(d, rings[0].points, 7.45, 7.625, 1.47, paint, 0.3);
-  const lining = mat('CH47-cockpit-lining', '#666e69', { side: T.DoubleSide });
+  const lining = mat('CH47-cockpit-lining', LINING, { side: T.DoubleSide, roughness: 0.93 });
   const inset = (q) => [q[0] * 0.987, 1.8 + (q[1] - 1.8) * 0.987, q[2]];
   loft(
     d,
@@ -259,18 +265,18 @@ export function buildCH47(s) {
       k = side * (SIDE_TOP + 1);
     const windows = [
       [
-        [7.03, 1.73],
-        [6.76, 1.85],
-        [6.68, 1.9],
-        [6.68, 1.34],
+        // Upper corners 4 to 6 cm inside the side panel's sloping edge, clear of the pillar.
+        [7.03, 1.71],
+        [6.745, 1.725],
+        [6.745, 1.34],
         [6.88, 1.35],
       ],
       [
-        [6.6, 2.04],
-        [6.02, 2.69],
+        [6.5, 2.035],
+        [6.05, 2.66],
         [5.55, 2.84],
         [5.55, 2.02],
-        [6.6, 1.99],
+        [6.5, 1.99],
       ],
       [
         [6.6, 1.9],
@@ -852,17 +858,19 @@ function cockpit(root, m, rings) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'CH47-cockpit'),
     bindings = [],
-    derived = {},
-    face = mat('CH47-panel', '#51564f'),
-    seat = mat('CH47-seat', '#4f564a'),
-    belt = mat('CH47-harness', '#b5b5a2'),
+    face = mat('CH47-panel', '#30363a'),
+    shell = mat('CH47-console', '#373d3e', { roughness: 0.85 }),
+    deck = mat('CH47-deck', '#565c5a', { roughness: 0.94 }),
+    wall = mat('CH47-bulkhead', LINING, { roughness: 0.93, side: T.DoubleSide }),
+    seat = mat('CH47-seat', '#33383a', { roughness: 0.94 }),
+    canvas = mat('CH47-troop-seat', '#54584a', { roughness: 0.96 }),
+    belt = mat('CH47-harness', '#504f41'),
     z = 6.72,
     k = 0.1524 / 104,
     px = (u) => (887 - u) * k,
     // The glareshield meets the windscreen sill, as the Army photograph shows: no skin between them.
     py = (v) => 2.03 - (v - 800) * k,
     at = (u, v, dz = 0) => [px(u), py(v), z + dz],
-    pt = panelTools(d),
     // Windscreen sill height at x: ring 3's crown, from the centre line out to the flat side.
     crown = rings[3].points.slice(0, SIDE_TOP + 1),
     sill = (x) => {
@@ -876,20 +884,14 @@ function cockpit(root, m, rings) {
         [x1, y1] = crown[i];
       return y0 + ((y1 - y0) * (ax - x0)) / (x1 - x0 || 1);
     };
-  // Line the olive skin round the cockpit in flat dark gray: the walls and doors below and between
-  // the windows, the posts, the roof and the nose round the chin windows, where the painted
-  // skin's back faces showed beside and under the panel.
-  {
-    const lining = mat('CH47-cockpit-lining', '#363c3b', { roughness: 0.93 }),
-      ld = detailKit(cabin, 'CH47-lining');
-    skinBacking(ld, root, {
-      materials: [m.paint],
-      inside: ([x, y, zz]) => zz > 5.0 && zz < 7.6 && y > 1.0 && y < 3.2 && Math.abs(x) < 1.3,
-      lining: () => lining,
-      toward: ([, , zz]) => [0, 2.0, Math.min(zz, 6.5)],
-    });
-    ld.finish();
-  }
+  // Posts, headers and door frames in the lining's own gray.
+  root.userData.cabinLining = {
+    frame: LINING,
+    ceiling: LINING,
+    wall: LINING,
+    floor: '#575e5a',
+    sill: '#545b58',
+  };
   // Central MFD scale uses Collins' 6x8-inch active display; outer banks retain photo perspective.
   const contour = [
     [370, 817],
@@ -936,74 +938,58 @@ function cockpit(root, m, rings) {
     quad(d, a, b, [b[0], b[1] - 0.17, z + 0.24], [a[0], a[1] - 0.17, z + 0.24], m.trim, [0, 1, 0]);
   }
   outline(d, brow, 0.022, m.trim, false);
-  for (const [u, v, kind] of [
-    [508, 899, 'attitude'],
-    [644, 894, 'map'],
-    [887, 919, 'engine'],
-    [1109, 895, 'map'],
-    [1259, 901, 'attitude'],
-  ]) {
-    const x = px(u),
-      y = py(v),
-      w = 0.1524,
-      h = 0.2032;
-    if (kind === 'engine') {
-      d.box([w + 0.045, h + 0.055, 0.027], [x, y, z - 0.015], m.trim);
-      d.box([w, h, 0.008], [x, y, z - 0.032], d.dark);
-      for (let i = 0; i < 6; i++) {
-        const a = x + (i - 2.5) * w * 0.12;
-        d.box([0.002, 0.088, 0.002], [a, y + 0.018, z - 0.04], d.ivory);
-        d.box([0.004, 0.051, 0.002], [a, y + 0.001, z - 0.043], d.green);
-      }
-      for (let r = 0; r < 3; r++)
-        for (const s of [-1, 1]) {
-          d.box([0.05, 0.018, 0.003], [x + s * 0.034, y - 0.05 - r * 0.02, z - 0.04], face);
-          d.text(
-            String(85 + r * 3),
-            [x + s * 0.034, y - 0.05 - r * 0.02, z - 0.046],
-            0.008,
-            Math.PI,
-            d.ivory,
-          );
-        }
-    } else
-      glassDisplay(
-        d,
-        x,
-        y,
-        z - 0.023,
-        w,
-        h,
-        kind,
-        kind === 'attitude'
-          ? { parent: cabin, name: `CH47-pfd-${u}`, bindings, derived }
-          : undefined,
-      );
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 8; i++)
-        d.box(
-          [0.01, 0.012, 0.012],
-          [x + side * (w / 2 + 0.015), y + h * (0.45 - i * 0.128), z - 0.046],
-          face,
-        );
-      for (let i = 0; i < 6; i++)
-        d.box(
-          [0.01, 0.009, 0.01],
-          [x + w * (0.43 - i * 0.172), y + side * (h / 2 + 0.018), z - 0.046],
-          face,
-        );
-    }
-    pt.knob(x - w * 0.55, y - h * 0.57, z - 0.053, 0.012);
-  }
-  for (const u of [786, 979])
-    glassDisplay(d, px(u), py(850), z - 0.026, 0.058, 0.06, 'attitude', {
-      parent: cabin,
-      name: `CH47-standby-${u}`,
-      bindings,
-      derived,
+  // Five 6 by 8 in displays: the map beside each pilot's flight page, the engines between them.
+  for (const [name, u, v, page, title] of [
+    ['CH47-pilot-map', 1109, 895, 'nd'],
+    ['CH47-pilot-pfd', 1259, 901, 'pfd'],
+    ['CH47-engine-display', 887, 919, 'engine', 'ENGINE'],
+    ['CH47-copilot-map', 644, 894, 'nd'],
+    ['CH47-copilot-pfd', 508, 899, 'pfd'],
+  ])
+    glassScreen(cabin, name, {
+      at: at(u, v, -0.014),
+      size: [0.1524, 0.2032],
+      page,
+      title,
+      style: 'collins',
+      engine: 'turboshaft',
+      engines: 2,
+      bezel: {
+        width: [0.019, 0.02],
+        depth: 0.022,
+        colour: '#202528',
+        keyColour: '#454c50',
+        keys: { top: 6, bottom: 6, left: 8, right: 8 },
+        knobs: [[-0.083, -0.112, 0.0075]],
+      },
     });
-  pt.gauge(px(979), py(916), z - 0.02, 0.034, undefined, false);
-  pt.knob(px(979), py(980), z - 0.04, 0.014);
+  // A standby display each side of the engine page, a clock under one and the display dimmers
+  // under both.
+  const ins = instrumentGeometry(cabin, 'CH47', { style: 'military', flange: true });
+  for (const [i, u] of [786, 979].entries()) {
+    glassScreen(cabin, `CH47-standby-${i}`, {
+      at: at(u, 850, -0.012),
+      size: [0.056, 0.058],
+      page: 'standby',
+      style: 'collins',
+      bezel: { width: 0.01, depth: 0.018, knobs: [[0.03, -0.034, 0.0045]] },
+    });
+    switchPanel(cabin, `CH47-display-dim-${i}`, {
+      at: at(u, 976, -0.004),
+      size: [0.074, 0.05],
+      rows: i ? [['k BRT', 'T MSTR LT']] : [['k BRT', 'T NVG']],
+      detail: 0.5,
+      screws: false,
+    });
+  }
+  ins.clock('clock', at(979, 921, -0.004), 0.024, 9.4);
+  switchPanel(cabin, 'CH47-radar-altimeter-set', {
+    at: at(786, 921, -0.004),
+    size: [0.074, 0.05],
+    rows: [['k LO SET', 'k HI SET']],
+    detail: 0.5,
+    screws: false,
+  });
   // Engine fire T-handles at the head of the centre panel (Army cockpit photograph): a plate in a
   // yellow-and-black hatched border, the ENG 1 (left) and ENG 2 handles side by side and the
   // discharge button between them. It sits below the hood's rounded lip (down to 2.05 m), which
@@ -1039,78 +1025,133 @@ function cockpit(root, m, rings) {
       z - 0.013,
     ]);
   }
-  // Two CDU keypads descend into a broad inclined pedestal, matching the Army photo.
-  const pg = group(cabin, 'CH47-pedestal', [0, 1.73, 6.7]);
-  pg.rotation.x = 0.8;
-  const pd = detailKit(pg, 'pedestal'),
-    pp = panelTools(pd);
-  // Shortened so its lower end stays inside the nose belly below the lowered panel.
-  beveledBox(pd, [0.57, 0.82, 0.18], [0, -0.375, 0.04], m.trim, 0.015);
-  for (const x of [-0.16, 0.16]) {
-    pd.box([0.19, 0.12, 0.012], [x, -0.19, -0.063], pd.dark);
-    for (let row = 0; row < 5; row++)
-      pd.text(
-        ['FMS', 'POS 000', 'ALT 1200', 'GS 120', 'ROUTE'][row],
-        [x, -0.15 - row * 0.02, -0.072],
-        0.008,
-        Math.PI,
-        pd.green,
-      );
-    for (let row = 0; row < 6; row++)
-      for (let col = 0; col < 5; col++) {
-        pd.box([0.021, 0.021, 0.01], [x + (col - 2) * 0.027, -0.3 - row * 0.029, -0.067], face);
-        pd.text(
-          String((row * 5 + col) % 10),
-          [x + (col - 2) * 0.027, -0.3 - row * 0.029, -0.075],
-          0.007,
-          Math.PI,
-          pd.ivory,
-        );
-      }
+  // The canted console under the engine page carries the two keypad units; the centre console
+  // runs on aft between the seats with the radio and system panels.
+  const [[canted, cantedLong], [console, consoleLong]] = centreConsole(
+      d,
+      cabin,
+      'CH47-pedestal',
+      [
+        [1.735, 6.735],
+        [1.545, 6.53],
+        [1.42, 5.72],
+      ],
+      { half: 0.243, floor: 1.155, front: [1.6, 6.9], material: shell },
+    ),
+    cantedHalf = cantedLong / 2,
+    head = consoleLong / 2;
+  for (const s of [-1, 1]) {
+    avionicsUnit(canted, `CH47-cdu-${s}`, 'cdu', {
+      at: [s * 0.162, cantedHalf - 0.139, -0.006],
+      style: 'collins',
+      lines: [
+        '  CAAS FPN 01',
+        'WPT  BRG  DIST',
+        '03  047   8.4',
+        '04  051  12.6',
+        'GS   ETE',
+        '118  06:24',
+      ],
+      colour: '#24292c',
+      keyColour: '#4a5155',
+    });
+    avionicsUnit(console, `CH47-radio-${s}`, 'tuner', {
+      at: [s * 0.162, head - 0.062, -0.006],
+      style: 'collins',
+      lines: ['UHF 251.00 243.00'],
+      colour: '#24292c',
+    });
+    switchPanel(console, `CH47-ics-${s}`, {
+      at: [s * 0.162, head - 0.178, -0.004],
+      size: [0.146, 0.142],
+      title: s > 0 ? 'CPLT ICS' : 'PLT ICS',
+      rows: [
+        ['T 1', 'T 2', 'T 3', 'D 4', 'D 5'],
+        ['K VOL', 'T AUX', 'T NAV', 'K MODE'],
+      ],
+      detail: 0.42,
+    });
   }
-  for (let row = 0; row < 3; row++)
-    for (const x of [-0.19, -0.06, 0.06, 0.19]) {
-      pp.knob(x, -0.61 - row * 0.08, -0.065, 0.013);
-      pd.text(
-        ['COM', 'NAV', 'ADF'][row],
-        [x, -0.59 - row * 0.08, -0.072],
-        0.007,
-        Math.PI,
-        pd.ivory,
-      );
-    }
-  pd.finish();
+  switchPanel(canted, 'CH47-caution-panel', {
+    at: [0, cantedHalf - 0.139, -0.004],
+    size: [0.146, 0.22],
+    title: 'CAUTION',
+    rows: [
+      ['A !ENG 1 FAIL', 'A !ENG 2 FAIL'],
+      ['A XMSN OIL', 'A XMSN CHIP'],
+      ['A HYD 1', 'A HYD 2'],
+      ['A GEN 1', 'A GEN 2'],
+      ['A FUEL LOW', 'A PARK BRK'],
+      ['B TEST', 'B RESET'],
+    ],
+    detail: 0.42,
+  });
+  switchPanel(console, 'CH47-flight-control-panel', {
+    at: [0, head - 0.112, -0.004],
+    size: [0.146, 0.19],
+    title: 'DAFCS',
+    rows: [
+      ['K AFCS', 'A *1 ON', 'A *2 ON'],
+      ['T HDG', 'T ALT', 'T HOVER'],
+      ['G CYCLIC TRIM', 'k FWD', 'k AFT'],
+    ],
+    detail: 0.42,
+  });
+  switchPanel(console, 'CH47-cargo-hook', {
+    at: [0, head - 0.29, -0.004],
+    size: [0.146, 0.15],
+    title: 'CARGO HOOK',
+    rows: [
+      ['K SEL', 'T MSTR'],
+      ['G EMER REL ALL', 'T RAMP'],
+    ],
+    detail: 0.42,
+  });
+  switchPanel(console, 'CH47-steering', {
+    at: [0, head - 0.45, -0.004],
+    size: [0.146, 0.15],
+    rows: [['P PARKING BRAKE'], ['H'], ['T SWIVEL', 'K STEER']],
+    weights: [0.35, 0.8, 1],
+    detail: 0.42,
+  });
+  for (const s of [-1, 1]) {
+    switchPanel(console, `CH47-transponder-${s}`, {
+      at: [s * 0.162, head - 0.32, -0.004],
+      size: [0.146, 0.125],
+      title: s > 0 ? 'IFF' : 'CMWS',
+      rows:
+        s > 0
+          ? [
+              ['N 1200', 'K MODE'],
+              ['T M1', 'T M2', 'T M3', 'T M4'],
+            ]
+          : [
+              ['A *READY', 'K SELECT'],
+              ['G ARM', 'T AUDIO', 'B TEST'],
+            ],
+      detail: 0.42,
+    });
+    // Padded wrist rests at the aft end.
+    d.add(
+      place(
+        cushion([0.15, 0.045, 0.24], { radius: 0.02, across: 4, along: 5 }),
+        [s * 0.162, 1.468, 5.89],
+        [-0.153, 0, 0],
+      ),
+      seat,
+    );
+  }
   // The cockpit deck is a step above the cargo floor, which sits level with the door sills
   // (about 1.0 m in the right-side photos); the deck's deep aft face closes the step.
-  fittedFloor(d, rings, m.trim, { y: 1.155, front: 7.1, back: 5.0, width: 2.22, thickness: 0.2 });
-  fittedFloor(d, rings, m.trim, { y: 0.98, front: 5.0, back: -4.8, width: 2.22, thickness: 0.05 });
-  const addSeat = (parent, x, y, z, armored = false) => {
-    const sd = detailKit(parent, 'CH47-seat');
-    beveledBox(sd, [0.5, 0.13, 0.5], [x, y, z], seat);
-    beveledBox(sd, [0.5, 0.64, 0.14], [x, y + 0.36, z - 0.23], seat);
-    beveledBox(sd, [0.28, 0.19, 0.15], [x, y + 0.76, z - 0.23], seat);
-    for (const s of [-1, 1]) {
-      sd.rod([x + s * 0.19, y - 0.29, z - 0.15], [x + s * 0.19, y - 0.06, z - 0.15], 0.02, m.metal);
-      sheet(
-        sd,
-        [
-          [x + s * 0.18, y + 0.64, z - 0.14],
-          [x + s * 0.13, y + 0.64, z - 0.14],
-          [x - s * 0.02, y + 0.09, z + 0.18],
-          [x + s * 0.02, y + 0.09, z + 0.18],
-        ],
-        belt,
-        [0, 0, 1],
-      );
-      if (armored)
-        beveledBox(sd, [0.025, 0.66, 0.5], [x + s * 0.265, y + 0.28, z - 0.06], m.paint, 0.008);
-    }
-    sd.box([0.07, 0.035, 0.02], [x, y + 0.1, z + 0.2], m.metal);
-    sd.finish();
-  };
+  fittedFloor(d, rings, deck, { y: 1.155, front: 7.1, back: 5.0, width: 2.22, thickness: 0.2 });
+  fittedFloor(d, rings, deck, { y: 0.98, front: 5.0, back: -4.8, width: 2.22, thickness: 0.05 });
   for (const side of [-1, 1]) {
     const x = side * 0.57;
-    addSeat(cabin, x, 1.43, 5.96, true);
+    crewSeat(d, 'armoured', {
+      at: [x, 1.52, 6.0],
+      floor: 0.365,
+      palette: { cushion: seat, trim: seat, shell, strap: belt },
+    });
     // Deck-mounted cyclic jogged aft, the Chinook grip on top (Army CH-47F cockpit photos).
     const cg = group(cabin, `CH47-cyclic-${side}`, [x, 1.16, 6.27]),
       cd = detailKit(cg, 'cyclic');
@@ -1157,28 +1198,87 @@ function cockpit(root, m, rings) {
       });
     }
   }
-  // Cargo cabin uses the observed inward-facing troop benches and exposed ribs.
-  for (const z of [4.3, 2.8, 1.3, -0.2, -1.7, -3.2, -4.7]) {
+  // The bulkhead behind the crew, with the companionway through it to the cargo cabin.
+  cockpitBulkhead(d, root, {
+    z: 4.78,
+    yFrom: 1.0,
+    yTo: 3.18,
+    material: wall,
+    normal: [0, 0, 1],
+    holes: [
+      [
+        [-0.42, 1.03],
+        [0.42, 1.03],
+        [0.42, 2.72],
+        [0.3, 2.86],
+        [-0.3, 2.86],
+        [-0.42, 2.72],
+      ],
+    ],
+  });
+  outline(
+    d,
+    [
+      [-0.42, 1.03, 4.79],
+      [-0.42, 2.72, 4.79],
+      [-0.3, 2.86, 4.79],
+      [0.3, 2.86, 4.79],
+      [0.42, 2.72, 4.79],
+      [0.42, 1.03, 4.79],
+    ],
+    0.022,
+    shell,
+    false,
+  );
+  // Avionics shelves fill the bulkhead's forward face beside the companionway.
+  const rack = group(cabin, 'CH47-avionics-rack', [0, 0, 4.98]);
+  rack.rotation.y = Math.PI;
+  for (const s of [-1, 1]) {
+    d.box([0.5, 1.5, 0.2], [s * 0.74, 1.93, 4.885], shell);
+    for (const [i, y] of [1.42, 1.78, 2.14, 2.5].entries())
+      switchPanel(rack, `CH47-avionics-${s}-${i}`, {
+        at: [-s * 0.74, y, -0.006],
+        size: [0.44, 0.3],
+        title: ['GPU', 'DCU', 'IBS', 'CVR/FDR'][i],
+        rows: [['P', 'C PWR', 'A *OK', 'P'], ['-']],
+        detail: 0.16,
+      });
+  }
+  cabinFrames(d, (zz) => skinSection(root, zz), shell, {
+    at: [5.485],
+    centre: [0, 2.0],
+    width: 0.07,
+    deep: 0.035,
+    down: 2.0,
+  });
+  // The cargo cabin's frames, and its troop seats along both walls facing inward.
+  for (const zz of [4.3, 2.8, 1.3, -0.2, -1.7, -3.2, -4.7]) {
     outline(
       d,
       [
-        [-1.12, 1.03, z],
-        [-1.12, 2.7, z],
-        [-0.8, 3.02, z],
-        [0, 3.12, z],
-        [0.8, 3.02, z],
-        [1.12, 2.7, z],
-        [1.12, 1.03, z],
+        [-1.12, 1.03, zz],
+        [-1.12, 2.7, zz],
+        [-0.8, 3.02, zz],
+        [0, 3.12, zz],
+        [0.8, 3.02, zz],
+        [1.12, 2.7, zz],
+        [1.12, 1.03, zz],
       ],
       0.025,
-      face,
+      shell,
       false,
     );
-    for (const side of [-1, 1]) {
-      const g = group(cabin, `CH47-troop-seat-${side}-${z}`, [side * 0.95, 0, z]);
-      g.rotation.y = (side * Math.PI) / 2;
-      addSeat(g, 0, 1.305, 0);
-    }
+    if (zz > 4) continue;
+    for (const side of [-1, 1])
+      slingSeat(d, {
+        at: [side * 1.06, 1.42, zz + 0.75],
+        rotation: [0, (-side * Math.PI) / 2, 0],
+        floor: 0.42,
+        width: 1.42,
+        plain: true,
+        canvas,
+        tube: m.metal,
+      });
   }
   // A deep overhead console fills the roof between the pilots (Army cockpit photograph looking
   // forward): its top follows the roof lining 1-2 cm under it (probed), and a narrower nose runs
@@ -1227,50 +1327,126 @@ function cockpit(root, m, rings) {
     ],
     0.3,
   );
-  // A black switch panel on an underside whose face is at local y = face: toggles tipped forward.
-  const switchPanel = (k, x, zz, face, red = false) => {
-    k.box([0.13, 0.009, 0.12], [x, face - 0.0045, zz], od.dark);
-    for (const dz of [-0.025, 0.025]) {
-      k.add(new T.CylinderGeometry(0.004, 0.004, 0.006, 8), m.metal, [x, face - 0.012, zz + dz]);
-      k.add(new T.CylinderGeometry(0.0024, 0.0015, 0.017, 8), red ? od.red : m.metal, [
-        x,
-        face - 0.0225,
-        zz + dz + 0.003,
-      ]).rotation.x = 0.35;
-    }
-  };
-  for (let r = 0; r < 5; r++)
-    for (const x of [-0.24, -0.08, 0.08, 0.24])
-      switchPanel(od, x, -0.38 + r * 0.15, -0.0325, r === 3);
+  // Panels under the console and down its sloping nose. Each page's top is aft, as it reads with
+  // the head tipped back.
+  const up = group(og, 'CH47-overhead-panels', [0, -0.0335, 0]);
+  up.rotation.x = -Math.PI / 2;
+  const names = ['ENG 1', 'AFCS', 'HYD', 'FUEL', 'LTG', 'ICS', 'XMSN', 'NAV', 'APU', 'HTR'];
+  for (const [title, col, row, rows] of [
+    ['NO 1 DC BUS', 1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 6, names)],
+    [
+      'HYD',
+      0,
+      0,
+      [
+        ['T PWR XFER 1', 'T PWR XFER 2'],
+        ['G FLT CONTR', 'T STEER'],
+        ['T MAINT', 'T RAMP PWR'],
+      ],
+    ],
+    ['NO 2 DC BUS', -1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 6, names)],
+    [
+      'EXT LTG',
+      1,
+      1,
+      [
+        ['K FORM', 'T POSN', 'T ANTI COL'],
+        ['T SLT', 'T LDG', 'K NVG'],
+      ],
+    ],
+    [
+      'ELECT',
+      0,
+      1,
+      [
+        ['T GEN 1', 'T GEN 2', 'T APU GEN'],
+        ['T BATT', 'T EMER', 'T UTIL'],
+      ],
+    ],
+    [
+      'ANTI-ICE',
+      -1,
+      1,
+      [
+        ['T PITOT', 'T W/S CPLT', 'T W/S PLT'],
+        ['T CTR', 'K WIPER', 'T HTR'],
+      ],
+    ],
+    [
+      'CPLT LTG',
+      1,
+      2,
+      [
+        ['K FLT INST', 'K CTR INST'],
+        ['K CONSOLE', 'K FLOOD'],
+      ],
+    ],
+    [
+      'ENGINE',
+      0,
+      2,
+      [
+        ['T FADEC 1', 'K NR %', 'T FADEC 2'],
+        ['T LOAD', 'G OSPD TEST', 'T START'],
+      ],
+    ],
+    [
+      'PLT LTG',
+      -1,
+      2,
+      [
+        ['K FLT INST', 'K CTR INST'],
+        ['K CONSOLE', 'K FLOOD'],
+      ],
+    ],
+  ])
+    switchPanel(up, `CH47-overhead-${title.toLowerCase().replaceAll(/[ /]/g, '-')}`, {
+      at: [col * 0.228, 0.345 - row * 0.255, 0],
+      size: [0.22, 0.245],
+      title,
+      rows,
+      detail: 0.34,
+    });
   // The nose's sloping underside, from the console's foot at 5.955 m to 2.69 m at the header.
   const fg = group(cabin, 'CH47-overhead-nose', [0, (2.9175 + 2.69) / 2, (5.955 + 6.25) / 2]);
-  fg.rotation.x = Math.atan2(2.9175 - 2.69, 6.25 - 5.955);
-  const fd = detailKit(fg, 'overhead-nose');
-  for (const zz of [-0.085, 0.085])
-    for (const x of [-0.16, 0, 0.16]) switchPanel(fd, x, zz, 0, zz > 0 && x === 0);
-  fd.finish();
+  fg.rotation.x = -Math.atan2(6.25 - 5.955, 2.9175 - 2.69);
+  for (const [title, x, rows] of [
+    ['APU', 0.196, [['T APU START'], ['G FIRE EXT'], ['T HOIST', 'T DOME']]],
+    [
+      'FUEL CONTR',
+      0,
+      [
+        ['K XFEED', 'T REFUEL'],
+        ['T L MAIN', 'T R MAIN'],
+        ['T L AUX', 'T R AUX'],
+      ],
+    ],
+    ['TROOP WARN', -0.196, [['A *GREEN', 'A !RED'], ['T ALARM', 'T LT'], ['K TEST']]],
+  ])
+    switchPanel(fg, `CH47-nose-${title.toLowerCase().replaceAll(' ', '-')}`, {
+      at: [x, 0, -0.001],
+      size: [0.19, 0.34],
+      title,
+      rows,
+      detail: 0.34,
+    });
   // Engine control quadrant at the forward end: slots and detents for the two condition levers.
-  od.box([0.42, 0.02, 0.17], [0, -0.0425, 0.41], od.dark);
-  for (const x of [-0.15, 0.15]) {
-    od.box([0.012, 0.004, 0.13], [x, -0.0535, 0.41], parts.black);
-    // Facing down, read with the nose up the page.
-    for (const [zz, label] of [
-      [0.36, 'STOP'],
-      [0.41, 'GND'],
-      [0.46, 'FLT'],
-    ])
-      od.text(label, [x + 0.03, -0.054, zz], 0.0065, 0, od.ivory).rotation.set(Math.PI / 2, 0, 0);
-    od.text(x > 0 ? 'ENG 1' : 'ENG 2', [x, -0.054, 0.335], 0.008, 0, od.ivory).rotation.set(
-      Math.PI / 2,
-      0,
-      0,
-    );
-  }
+  switchPanel(up, 'CH47-engine-quadrant', {
+    at: [0, -0.39, 0],
+    size: [0.62, 0.155],
+    rows: [
+      ['P ENG 1', 'P STOP', 'P ENG COND', 'P STOP', 'P ENG 2'],
+      ['-', 'P GND', '-', 'P GND', '-'],
+      ['-', 'P FLT', '-', 'P FLT', '-'],
+    ],
+    detail: 0.34,
+  });
+  for (const x of [-0.15, 0.15]) od.box([0.012, 0.004, 0.13], [x, -0.0345, 0.4], parts.black);
   od.finish();
   // ENG 1 and ENG 2 condition levers (STOP / GROUND / FLIGHT), moving together as the engine
   // master: forward is FLIGHT. They hang from the quadrant, so their rest pose is upside down.
   for (const x of [0.15, -0.15]) {
-    const lever = group(og, `CH47-condition-lever-${x > 0 ? 1 : 2}`, [x, -0.053, 0.41]);
+    const lever = group(og, `CH47-condition-lever-${x > 0 ? 1 : 2}`, [x, -0.033, 0.4]);
     lever.rotation.x = Math.PI;
     const lk = detailKit(lever, lever.name);
     conditionLever(lk, parts, 0.075);
@@ -1281,7 +1457,11 @@ function cockpit(root, m, rings) {
     };
   }
   d.finish();
-  return { nodes: ['cockpit'], bindings, derived };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...bindings, ...ins.bindings],
+    derived: ins.derived,
+  };
 }
 
 /** Index of the +X side's upper corner in `section` rings (its mirror is ring length - 5). */

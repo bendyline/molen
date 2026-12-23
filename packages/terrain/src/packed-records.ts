@@ -21,7 +21,7 @@
  * Gotchas: the text means nothing without its points, and nothing outside this module reads it.
  * It is a format between threads of one page, never stored.
  */
-import { packBridgeProfile, unpackBridgeProfile } from './kept-features';
+import { packBridgeProfile, SAMPLE_STRIDE, unpackBridgeProfile } from './kept-features';
 import type { TerrainBridgeProfileSample } from './semantic-types';
 
 /** A line of `n` points: the next in the buffer. */
@@ -93,7 +93,17 @@ function isPoint(value: unknown): value is [number, number] {
   );
 }
 
-const SAMPLE_KEYS = new Set(['point', 'elevation', 'flatness', 'ground', 'anchor']);
+const SAMPLE_KEYS = new Set([
+  'point',
+  'elevation',
+  'flatness',
+  'ground',
+  'anchor',
+  'bankX',
+  'bankZ',
+  'anchorX',
+  'anchorZ',
+]);
 /** Whether an array is a bridge profile that `packBridgeProfile` carries exactly. */
 function isProfile(value: readonly unknown[]): value is TerrainBridgeProfileSample[] {
   if (value.length === 0) return false;
@@ -105,7 +115,7 @@ function isProfile(value: readonly unknown[]): value is TerrainBridgeProfileSamp
     for (const key in entry) {
       if (!SAMPLE_KEYS.has(key)) return false;
       const part = (entry as Record<string, unknown>)[key];
-      // An absent ground or anchor crosses as NaN, so one that is NaN cannot.
+      // What a sample leaves out crosses as NaN, so a value that is NaN cannot.
       if (key !== 'point' && (typeof part !== 'number' || Number.isNaN(part))) return false;
     }
   }
@@ -466,7 +476,7 @@ class Unpacker {
     }
     if (typeof record[PROFILE] === 'number') {
       const samples = unpackBridgeProfile(this.points, this.at, record[PROFILE]);
-      this.at += record[PROFILE] * 6;
+      this.at += record[PROFILE] * SAMPLE_STRIDE;
       return samples;
     }
     for (const key of Object.keys(record)) record[key] = this.unpack(record[key]);

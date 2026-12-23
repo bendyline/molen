@@ -52,7 +52,7 @@ with `registerComponent(name, zodSchema, meta)` from `@bendyline/molen-schema`. 
 | `collider` | kernel/kinematics | 2.5D kinematic collider (circle or XZ AABB) with layer/mask bitmasks. |
 | `collider3d` | physics-rapier | 3D collider (ball/cuboid/capsule/hull/trimesh/asset/heightfield) with layer/mask, sensor, and material params. Static without a rigidbody. |
 | `controller` | kernel/gameplay | Bind declared commands (move { dir: [x, y] }, jump { held }) to this entity: kinematicBody.vel, platformIntent, or moveIntent. |
-| `coupled` | kernel/vehicles | A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. |
+| `coupled` | kernel/vehicles | A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail. |
 | `cues` | kernel/gameplay | Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. |
 | `environment` | client | Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. |
 | `figure` | figures | The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure". |
@@ -7381,6 +7381,131 @@ Required: `kind`, `spec`
                 "additionalProperties": false
               }
             },
+            "displays": {
+              "description": "Screens of a glass cockpit the client paints live while someone is in the seat.",
+              "maxItems": 16,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "enum": [
+                      "pfd",
+                      "nd",
+                      "mfd",
+                      "engine",
+                      "systems",
+                      "standby",
+                      "text",
+                      "hsd",
+                      "radar",
+                      "status"
+                    ],
+                    "description": "What it shows: flight, navigation, engine-and-map, engine, systems or standby instruments, printed lines, or a fighter format."
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "garmin",
+                      "airbus",
+                      "boeing",
+                      "epic",
+                      "collins",
+                      "efis",
+                      "fighter",
+                      "mono"
+                    ],
+                    "description": "The display family whose layout and colours it is drawn in."
+                  },
+                  "center": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Middle of the glass, model coordinates (m)."
+                  },
+                  "normal": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Out of the glass toward its reader."
+                  },
+                  "up": {
+                    "description": "Up the glass; default model up.",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "size": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1.5
+                      },
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1.5
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Width and height of the lit area (m)."
+                  },
+                  "engine": {
+                    "description": "Kind of engine whose readings an engine or mfd page shows.",
+                    "type": "string",
+                    "enum": [
+                      "piston",
+                      "turboprop",
+                      "turbofan",
+                      "turboshaft",
+                      "fighter"
+                    ]
+                  },
+                  "engines": {
+                    "description": "Engines shown there when the flight model joins them in one, as on a twin helicopter; default those declared.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "title": {
+                    "description": "Heading of a systems, mfd or status page.",
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "lines": {
+                    "description": "Lines of a text page.",
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 32
+                    }
+                  }
+                },
+                "required": [
+                  "page",
+                  "style",
+                  "center",
+                  "normal",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            },
             "hud": {
               "description": "Collimated head-up display the client draws for the pilot: flight symbology at optical infinity, seen through the combiner glass or on a helmet visor.",
               "type": "object",
@@ -13145,7 +13270,7 @@ Required: `vel`, `slide`
 
 ### `coupled`
 
-A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes.
+A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail.
 
 Required: `leader`, `offset`
 
@@ -15477,6 +15602,14 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
         "ref": {
           "description": "The host track guide's reference for the piece of track under the head.",
           "type": "string"
+        },
+        "turned": {
+          "description": "The leader itself faces the rear of the train: its yaw is half a turn round from the way its trail runs.",
+          "type": "boolean"
+        },
+        "emergency": {
+          "description": "The brakes are on in emergency until the train stands: cars of it derailed.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -15484,6 +15617,24 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
         "prefer"
       ],
       "additionalProperties": false
+    },
+    "derailed": {
+      "description": "Rail vehicles: off the rails, thrown by a collision, a curve taken too fast or the end of its track. It slides to rest and lies there until it is re-railed.",
+      "type": "object",
+      "properties": {
+        "lean": {
+          "type": "number",
+          "description": "Roll the car settles to where it lies, radians, right side down positive."
+        }
+      },
+      "required": [
+        "lean"
+      ],
+      "additionalProperties": false
+    },
+    "uncoupledFrom": {
+      "description": "Rail vehicles: the car its coupler was just opened from. The two push each other without coupling until they have drawn apart.",
+      "type": "string"
     }
   },
   "required": [
@@ -16612,6 +16763,94 @@ Required: `style`, `outline`
         "trim": {
           "type": "string",
           "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "roofType": {
+          "description": "The roof this building is known to have, whatever its style would choose.",
+          "type": "string",
+          "enum": [
+            "flat",
+            "gable",
+            "hip",
+            "half-hip",
+            "gablet",
+            "pyramid",
+            "shed",
+            "mansard",
+            "gambrel"
+          ]
+        },
+        "known": {
+          "description": "What its walls and roof are known to be made of, or their color.",
+          "type": "object",
+          "properties": {
+            "wall": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "description": "The color the surface shows; its texture is allowed for.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "material": {
+                  "description": "Material reference in place of the style's choices.",
+                  "type": "string",
+                  "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                },
+                "uvScale": {
+                  "description": "Meters per repeat of `material`.",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false
+            },
+            "roof": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "description": "The color the surface shows; its texture is allowed for.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "material": {
+                  "description": "Material reference in place of the style's choices.",
+                  "type": "string",
+                  "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                },
+                "uvScale": {
+                  "description": "Meters per repeat of `material`.",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

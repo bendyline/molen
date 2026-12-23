@@ -22,12 +22,49 @@ type Water = {
 };
 
 /**
- * Banks in earth tones; a beach's face is the beach's sand (the ecology palette's `beach`), a
- * little darker at its foot. Wet sand is laid over it (see WaterShore.wetSand).
+ * Banks in earth tones, or as `TerrainBankColor` paints them; a beach's face is the beach's sand
+ * (the ecology palette's `beach`), a little darker at its foot. Wet sand is laid over it (see WaterShore.wetSand).
  */
 const BANK_COLOR = new THREE.Color('#77725b');
 const BEACH_DRY = new THREE.Color('#dac99e');
 const BEACH_WET = new THREE.Color('#c7b48a');
+
+/**
+ * What a shore's face is: the `beach` its sand or shingle runs down, a `bank` low enough to hold
+ * soil, or a `cliff` (see `CLIFF_SEA`), which is rock whatever grows on top of it.
+ */
+export type TerrainBankKind = 'bank' | 'beach' | 'cliff';
+
+/**
+ * What a shore's face at a tile-local point is covered with, from its top to the water: grass and
+ * brush on open land, so a river valley is green to its water; a beach's sand or shingle; a
+ * cliff's rock. Undefined for the bare earth and stone of a built shore. It may reuse one color
+ * between calls.
+ */
+export type TerrainBankColor = (
+  x: number,
+  z: number,
+  kind: TerrainBankKind,
+) => THREE.Color | undefined;
+
+/**
+ * Meters above the water from which a shore's face is a cliff. The sea keeps its shores washed
+ * bare well above the tide; a river or lake undercuts only its tallest ones.
+ */
+const CLIFF_SEA = 4;
+const CLIFF_INLAND = 12;
+
+/** What is left of a grown bank's color at the water, where it is wet and in its own shade. */
+const BANK_FOOT = 0.72;
+
+/** What is left of a beach's color where its face runs into the water. */
+const BEACH_FOOT = 0.81;
+
+/**
+ * How far a grown bank's light is that of level ground: grass and brush scatter the sun much as
+ * the meadow over them does, where a bare plane facing it stood out of a valley as a bright strip.
+ */
+const BANK_LEVEL = 0.75;
 
 /**
  * Where the shore is higher than the water, a bank from the ground down to it: a wall, or on a
@@ -42,6 +79,7 @@ export function buildTerrainWaterBanks(
   context: TerrainPyramidTileLayerContext,
   groundOffset: number,
   shore?: WaterShore,
+  bankColor?: TerrainBankColor,
 ): THREE.BufferGeometry | undefined {
   const size = context.tileSize;
   const spacing = size / Math.max(1, (context.surfaceResolution ?? context.heightfield.cols) - 1);
@@ -73,6 +111,8 @@ export function buildTerrainWaterBanks(
     positions[written++] = y;
     positions[written++] = z;
   };
+  // Where each grown quad starts, and the side of its winding that faces the water: +1 or -1.
+  const grownQuads: number[] = [];
   const cuts: number[] = [];
   // The current segment's parameter range over the tile (see tileSpan).
   const span = new Float64Array(2);
@@ -90,6 +130,8 @@ export function buildTerrainWaterBanks(
   // bottom lies (a beach's face).
   const p = { top: 0, bottom: 0, inset: 0, beach: false };
   const q = { top: 0, bottom: 0, inset: 0, beach: false };
+  const bankTop = new THREE.Color();
+  const bankFoot = new THREE.Color();
   for (const [body, { polygon, height, fixedStage, sea }] of waters.entries()) {
     // Where a walker's bed starts: just under the surface (see water-depth.ts).
     const bottom = height - TERRAIN_WATER_BED_LIP;
@@ -112,11 +154,12 @@ export function buildTerrainWaterBanks(
     };
     const sameStage = joined.get(height);
     for (const [ringIndex, ring] of [polygon.outer, ...(polygon.holes ?? [])].entries()) {
-      const waterOnLeft = sameStage && ringSignedArea(ring) > 0 === (ringIndex === 0);
+      const wetLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
+      const waterOnLeft = sameStage && wetLeft;
       // Where a beach's face runs into the water: at each corner along the miter of the two
       // edges' normals, so neighbouring faces meet instead of leaving a wedge of water between
       // their feet, and between corners blended from one end's miter to the other's.
-      const miters = shore ? ringMiters(ring, ringSignedArea(ring) > 0 === (ringIndex === 0)) : [];
+      const miters = shore ? ringMiters(ring, wetLeft) : [];
       for (let i = 0; i < ring.length; i++) {
         const a = ring[i] as readonly [number, number];
         const b = ring[(i + 1) % ring.length] as readonly [number, number];
@@ -172,8 +215,19 @@ export function buildTerrainWaterBanks(
             qnz = az0 + (az1 - az0) * t;
           rim(sample(ox + qx, oz + qz) + groundOffset, beach, q);
           const face = p.beach || q.beach;
-          const top = face ? BEACH_DRY : BANK_COLOR,
-            foot = face ? BEACH_WET : BANK_COLOR;
+          const kind = face
+            ? 'beach'
+            : (p.top + q.top) / 2 - height > (sea === true ? CLIFF_SEA : CLIFF_INLAND)
+              ? 'cliff'
+              : 'bank';
+          const cover = bankColor?.((px + qx) / 2, (pz + qz) / 2, kind);
+          if (cover !== undefined) {
+            bankTop.copy(cover);
+            bankFoot.copy(cover).multiplyScalar(face ? BEACH_FOOT : BANK_FOOT);
+            if (kind === 'bank') grownQuads.push(written, wetLeft ? 1 : -1);
+          }
+          const top = cover !== undefined ? bankTop : face ? BEACH_DRY : BANK_COLOR,
+            foot = cover !== undefined ? bankFoot : face ? BEACH_WET : BANK_COLOR;
           const pbx = px + pnx * p.inset,
             pbz = pz + pnz * p.inset,
             qbx = qx + qnx * q.inset,
@@ -202,6 +256,22 @@ export function buildTerrainWaterBanks(
   geometry.setAttribute('position', new THREE.BufferAttribute(positions.slice(0, written), 3));
   geometry.setAttribute('color', new THREE.BufferAttribute(colors.slice(0, written), 3));
   geometry.computeVertexNormals();
+  // Two-sided faces turn their normal to whoever looks, so "up" is up only on the side of the
+  // winding that is seen: from over the water.
+  const normals = geometry.getAttribute('normal').array;
+  for (let i = 0; i < grownQuads.length; i += 2) {
+    const start = grownQuads[i] as number;
+    const up = (grownQuads[i + 1] as number) * BANK_LEVEL;
+    for (let v = start; v < start + 18; v += 3) {
+      const x = (normals[v] as number) * (1 - BANK_LEVEL);
+      const y = (normals[v + 1] as number) * (1 - BANK_LEVEL) + up;
+      const z = (normals[v + 2] as number) * (1 - BANK_LEVEL);
+      const length = Math.hypot(x, y, z) || 1;
+      normals[v] = x / length;
+      normals[v + 1] = y / length;
+      normals[v + 2] = z / length;
+    }
+  }
   return geometry;
 }
 

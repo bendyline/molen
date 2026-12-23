@@ -28,6 +28,7 @@ import { identityFor, streetIdentityFor } from './building-identity';
 import { applyDeclaredBuildingUse } from './building-use';
 import { buildingLabels, contextLabelAt } from './labels';
 import { isMapOverrideFeature } from './map-override-tags';
+import { mappedAppearance } from './mapped-appearance';
 import { type RegionResolver, regionStyleRules } from './region';
 import type { RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
@@ -305,13 +306,20 @@ export function distantBuildingLooks(
       height,
       levels,
     );
+    const drawn = pack.archstyles[styleId] !== undefined ? styleId : fallback;
     // Storeys pick the roof (some are pitched only so high): a mapped height counts too.
-    return lookOf(
-      pack.archstyles[styleId] !== undefined ? styleId : fallback,
-      area,
-      levels ?? (height !== undefined ? Math.max(1, Math.round(height / 3.2)) : undefined),
-      unit01(hashString(`distant|${street ?? id}`), 0),
-    );
+    const storeys =
+      levels ?? (height !== undefined ? Math.max(1, Math.round(height / 3.2)) : undefined);
+    const pick = unit01(hashString(`distant|${street ?? id}`), 0);
+    const style = pack.archstyles[drawn];
+    const appearance = mappedAppearance(feature.appearance, style, pack.materials, id);
+    // Known surfaces are this building's own, so no other shares its look.
+    if (appearance !== undefined && style !== undefined)
+      return distantBuildingLook(style, identity, {
+        ...sampleRequest(area, storeys, Math.floor(pick * SAMPLES)),
+        appearance,
+      });
+    return lookOf(drawn, area, storeys, pick);
   };
 }
 

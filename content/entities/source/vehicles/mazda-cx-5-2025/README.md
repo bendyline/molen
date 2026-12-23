@@ -20,3 +20,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2022 Mazda CX-5 Preferred (facelift), rear 6.21.22.jpg](https://commons.wikimedia.org/wiki/File:2022_Mazda_CX-5_Preferred_(facelift),_rear_6.21.22.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
 - [File:Mazda CX-5 XD Field Journey (3DA-KF2P) (3).jpg](https://commons.wikimedia.org/wiki/File:Mazda_CX-5_XD_Field_Journey_(3DA-KF2P)_(3).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile)
 - [File:2025 Mazda CX-5 2.5 AWD Turbo interior.jpg](https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-5_2.5_AWD_Turbo_interior.jpg) — Ethan Llamas, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/mazda-cx-5-2025.mjs` draws a long hood with the cab set back, soft flanks without a crease, a quarter window that ends in a point, slim lamps, and narrow tail lamps in a rounded tail. The cabin has its own low twin-level dash with round dials and a sport console. The grille is a plain rounded mesh opening with a bright line under it, not the maker's shield and wing outline. Section shapes were matched by eye to the photos listed above.

@@ -4,11 +4,24 @@ import * as T from 'three';
 import catalog from '../../../content/entities/source/interiors.json' with { type: 'json' };
 import { switchGeometry } from './aircraft/cockpit-parts.mjs';
 import { carPedal, carVent, shifterGeometry, steeringWheelGeometry } from './cabin-parts.mjs';
+import {
+  cabinForm,
+  clusterHood,
+  consoleBody,
+  consoleFormFor,
+  dashBody,
+  dashFormFor,
+  doorCard,
+  doorCardFor,
+} from './road/cabin.mjs';
+import { carModule } from './road/coachwork.mjs';
 
 export function interiorProfile(id) {
   const profile = catalog.profiles[id];
   if (!profile) throw new Error(`Missing authored interior profile: ${id}`);
-  return profile;
+  // A car module (road/cars/<slug>.mjs) may set its cabin beside its body.
+  const own = profile.category === 'vehicles' ? carModule(id)?.interior : undefined;
+  return own ? { ...profile, ...own } : profile;
 }
 
 const inSet = (value, list) => list.split(' ').includes(value);
@@ -318,14 +331,15 @@ export function panelTools(d, palette = {}) {
  */
 export function addCabinLiner(
   root,
-  { paints, meshes = [], color, zFront, zRear, beltAt, halfWidth },
+  { paints, meshes = [], color, zFront, zRear, beltAt, halfWidth, panels = [] },
 ) {
   root.updateMatrixWorld(true);
   const inverse = root.matrixWorld.clone().invert();
   const targets = new Set(paints.map((m) => m.name));
   // `meshes` names further meshes to line whatever their material (a black roof's shell).
   const named = new Set(meshes);
-  const middle = (zFront + zRear) / 2;
+  const middle = (zFront + zRear) / 2,
+    belt0 = beltAt(middle);
   const positions = [];
   const a = new T.Vector3(),
     b = new T.Vector3(),
@@ -361,7 +375,10 @@ export function addCabinLiner(
       n.normalize();
       // Which way is the cabin: toward head height on the centre line, mid-cabin. A face
       // authored outward is flipped and set in; one already facing in is set in as it is.
-      e.set(-cx, belt + 0.25 - cy, middle - cz).normalize();
+      // A side face is judged across the car: where a quarter widens behind the glass it looks
+      // partly forward, and mid-cabin would then lie on its outer side.
+      const along = Math.abs(n.x) > 0.3 ? 0.2 : 1;
+      e.set(-cx, belt + 0.25 - cy, (middle - cz) * along).normalize();
       const inward = n.dot(e);
       if (Math.abs(inward) < 0.12) continue;
       const s = Math.sign(inward) * 0.008;
@@ -369,6 +386,14 @@ export function addCabinLiner(
       for (const v of corners) positions.push(v.x + n.x * s, v.y + n.y * s, v.z + n.z * s);
     }
   });
+  // Ready-made trim quads in the same cloth, each turned to face the cabin.
+  for (const quad of panels) {
+    const [p, q, r, s] = quad.map((v) => new T.Vector3(...v));
+    n.subVectors(q, p).cross(e.subVectors(r, p));
+    e.set(-p.x, belt0 + 0.25 - p.y, middle - p.z);
+    for (const v of n.dot(e) > 0 ? [p, q, r, p, r, s] : [p, r, q, p, s, r])
+      positions.push(v.x, v.y, v.z);
+  }
   if (!positions.length) return undefined;
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
@@ -595,7 +620,10 @@ export function addRoadDashboard(root, s, frame, makeKit) {
     P.bezel = p.ventTrim === 'metal' ? metal : material('cabin-vent-trim', p.ventTrim, 0.45, 0.4);
   // A profile's `stack` colors the center stack apart from the accent band (light band, black stack).
   // `stack` or `band` set to "body" take the paint colour (the SSR console, a Fiat 500 dash band).
-  const bodyPanel = () => material('cabin-body-panel', s.color ?? p.trim, 0.3, 0.4);
+  let painted;
+  // It carries the paint's own name, which liveries and traffic colours repaint by.
+  const bodyPanel = () =>
+    (painted ??= material('vehicle-paint-and-trim', s.color ?? p.trim, 0.3, 0.4));
   const stackTrim =
     p.stack === 'body'
       ? bodyPanel()
@@ -717,18 +745,19 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   const centerVents = p.centerVents ?? (family ? 'rail' : undefined),
     railWidth = p.railWidth ?? (family ? W * 0.62 : undefined);
   const cy = high ? eye[1] - 0.205 : Math.max(y + 0.055, eye[1] - 0.235);
-  // A stepped shell gives the fascia depth; the rear edge stays below the driver's sightline.
-  d.box(
-    [W * 0.85, 0.14, frame.shallowDash ? 0.12 : 0.32],
-    [0, y - 0.035, dashZ - (frame.shallowDash ? 0.1 : 0)],
+  // The dashboard's body in its family's shape (`dashForm`, road/cabin.mjs); its rear edge stays
+  // below the driver's sightline.
+  dashBody(d, dashFormFor(p), {
+    W,
+    y,
+    z,
+    dashZ,
+    dx,
+    shallow: frame.shallowDash,
     dark,
-  );
-  d.box(
-    [W * 0.84, 0.048, frame.shallowDash ? 0.06 : 0.2],
-    [0, y + 0.04, dashZ + (frame.shallowDash ? -0.075 : 0.035)],
     // `dashTop` colours the upper pad apart from the fascia (an N-Box's grey pad over ivory).
-    p.dashTop ? material('cabin-dash-top', p.dashTop, 0.03, 0.82) : dark,
-  );
+    pad: p.dashTop ? material('cabin-dash-top', p.dashTop, 0.03, 0.82) : dark,
+  });
   // `lowerDash` colours the fascia below the accent band apart from the hood and bezels (a
   // Genesis's or Palisade's cream lower dash under a dark top).
   if (p.lowerDash)
@@ -1038,11 +1067,29 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       // A small rounded pod on the dash top, its screen set in its face.
       d.add(roundedPod(0.29, 0.135, 0.085), dark, [dx, cy + 0.008, z + 0.036]);
     else if (!floating && !thinCluster && layout !== 'lucid')
-      d.box(
-        [layout === 'porsche' ? 0.37 : 0.3, 0.11, 0.09],
-        [dx, cy + 0.022, z + 0.045],
-        // `clusterHood: 'body'` paints it in the body colour (a PT Cruiser).
-        p.clusterHood === 'body' ? bodyPanel() : dark,
+      // `clusterForm` picks the hood's shape (road/cabin.mjs).
+      clusterHood(
+        d,
+        cabinForm(
+          p,
+          'clusterForm',
+          layout === 'fiat' || layout === 'smart'
+            ? 'round'
+            : inSet(layout, 'f150 ram gm-wide worktruck wrangler defender hilux e-series')
+              ? 'box'
+              : inSet(layout, 'miata muscle retro-triple cts acura-old')
+                ? 'twin'
+                : 'visor',
+        ),
+        {
+          x: dx,
+          y: cy - 0.052,
+          z: z - 0.001,
+          w: layout === 'porsche' ? 0.39 : 0.33,
+          h: 0.138,
+          // `clusterHood: 'body'` paints it in the body colour (a PT Cruiser).
+          material: p.clusterHood === 'body' ? bodyPanel() : dark,
+        },
       );
     else if (thinCluster) d.box([0.25, 0.1, 0.012], [dx, cy, z + 0.012], dark);
     if (digital) {
@@ -1482,19 +1529,23 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       0.011,
       metal,
     );
-  if (!open) {
-    d.box([0.235, 0.15, 0.55], [0, tunnelY, eye[2]], consoleSide);
-    d.box([0.22, 0.017, 0.48], [0, tunnelY + 0.08, eye[2] + 0.01], consoleTop);
-    for (const cupZ of [eye[2] - 0.05, eye[2] + 0.085]) {
-      d.add(new T.CircleGeometry(0.036, 16).rotateX(-Math.PI / 2), dark, [0, tunnelY + 0.09, cupZ]);
-      d.add(new T.TorusGeometry(0.037, 0.003, 4, 16).rotateX(Math.PI / 2), metal, [
-        0,
-        tunnelY + 0.091,
-        cupZ,
-      ]);
-    }
-    d.box([0.2, 0.05, 0.18], [0, tunnelY + 0.075, eye[2] - 0.23], consoleTop);
-  }
+  // The console between the seats in its family's shape (`consoleForm`, road/cabin.mjs).
+  if (!open)
+    consoleBody(d, consoleFormFor(p, s), {
+      eye,
+      y: tunnelY,
+      seatY,
+      floor: floorY,
+      dash: y,
+      z,
+      W,
+      passenger,
+      side: consoleSide,
+      top: consoleTop,
+      black: P.black,
+      metal,
+      seat: frame.upholstery,
+    });
   const gz = p.selector === 'dash' ? z - 0.09 : eye[2] + 0.22;
   const gy = p.selector === 'dash' ? y - 0.2 : tunnelY + 0.12;
   if (p.selector === 'lever' || p.selector === 'dash') {
@@ -1556,62 +1607,32 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       [x, (top + floorY) / 2, (frontZ + rearZ) / 2],
       dark,
     );
-    const at = (inset, down, along) => [x - side * inset, top - down, eye[2] + along];
-    const run = frontZ - rearZ;
-    const middle = (rearZ + frontZ) / 2 - eye[2];
-    // Window scraper, upper insert following the fascia, then a rounded elbow rest.
-    d.box([0.021, 0.014, run], at(0.013, 0.005, middle), P.black);
-    d.box([0.01, 0.067, run - 0.03], at(0.02, 0.054, middle), bandTrim);
-    d.add(
-      shelfBand(0.487, 0.053, 0.092, 0.009, 4).rotateY((side * Math.PI) / 2),
+    // What lies on the card is its family's (`doorCard`, road/cabin.mjs). Some families put the
+    // window rockers in the centre stack.
+    doorCard(d, doorCardFor(p, s), {
+      side,
+      x,
+      top,
+      floor: floorY,
+      front: frontZ,
+      rear: rearZ,
+      eye,
+      seatY,
+      P,
       trim,
-      at(0.059, 0.181, 0.046),
-    );
-    d.box([0.057, 0.113, 0.393], at(0.042, 0.233, 0.062), dark);
-    // The grip bridges the finger well. The electric release is at its upper end.
-    d.box([0.009, 0.071, 0.174], at(0.028, 0.065, 0.221), P.black);
-    d.path(
-      [
-        at(0.021, 0.163, 0.043),
-        at(0.069, 0.146, 0.063),
-        at(0.069, 0.078, 0.142),
-        at(0.03, 0.067, 0.16),
-      ],
-      0.014,
-      trim,
-    );
-    if (centerOnly) {
-      d.box([0.029, 0.019, 0.029], at(0.068, 0.065, 0.145), P.black);
-      d.box([0.012, 0.001, 0.005], at(0.068, 0.055, 0.145), ink);
-    } else {
-      d.box([0.016, 0.015, 0.119], at(0.044, 0.054, 0.229), metal).rotation.y = side * 0.14;
-      d.box([0.024, 0.029, 0.028], at(0.037, 0.057, 0.278), metal);
-    }
-    // Some families put the window rockers in the centre stack.
-    if (!inSet(layout, 'mini-r56 mini-r60 wrangler bronco fiat jimny')) {
-      const driver = side * dx > 0;
-      const pairs = inSet(layout, 'miata brz z34 gt solstice tt smart corvette mustang') ? 1 : 2;
-      const count = driver ? 2 * pairs : 1;
-      d.box([0.063, 0.012, 0.106], at(0.059, 0.151, 0.181), P.black);
-      for (let i = 0; i < count; i++) {
-        const u = driver ? (i % 2 ? 0.073 : 0.046) : 0.059;
-        const v = count === 4 ? (i < 2 ? 0.208 : 0.163) : 0.185;
-        d.box([0.021, 0.012, 0.032], at(u, 0.142, v), d.dark).rotation.x = 0.14;
-        d.box([0.015, 0.002, 0.004], at(u, 0.134, v + 0.012), metal);
-      }
-    }
-    // Map pocket with an open lip and a flush slotted speaker ahead of it.
-    const pocket = Math.min(0.34, top - floorY - 0.054);
-    d.box([0.041, 0.091, 0.37], at(0.036, pocket, 0.012), dark);
-    d.box([0.032, 0.004, 0.342], at(0.036, pocket - 0.045, 0.012), P.black);
-    d.box([0.006, 0.014, 0.37], at(0.056, pocket - 0.044, 0.012), trim);
-    d.box([0.008, 0.102, 0.128], at(0.02, pocket - 0.027, 0.316), P.black);
-    for (let i = -2; i <= 2; i++)
-      d.box(
-        [0.004, 0.005, 0.102 - 0.009 * i * i],
-        at(0.025, pocket - 0.027 + i * 0.016, 0.316),
-        d.dark,
-      );
+      band: bandTrim,
+      dark,
+      metal,
+      body: bodyPanel(),
+      black: P.black,
+      rockers: inSet(layout, 'mini-r56 mini-r60 wrangler bronco fiat jimny')
+        ? 0
+        : side * dx > 0
+          ? inSet(layout, 'miata brz z34 gt solstice tt smart corvette mustang')
+            ? 2
+            : 4
+          : 1,
+    });
   }
   const wheelRoot = new T.Group();
   wheelRoot.name = 'steering-wheel';
@@ -1674,6 +1695,127 @@ export function addRoadDashboard(root, s, frame, makeKit) {
 }
 
 /**
+ * What stands round a wheelhouse behind its helm, by class: a merchant bridge's chart table island,
+ * cabinets and clock; a ferry's low lockers and crew bench; a fishing boat's galley counter with a
+ * kettle under a shelf; a tug's after winch-control desk and settee. `room` is measured by the
+ * hull builder: half its width, its after wall's z and the window sill's height (m).
+ */
+function marineFurniture(d, a, s, layout, body, upholstery, floorY) {
+  const { half, aft, sill } = s.helmRoom,
+    [x, ey, ez] = s.driverEye,
+    wall = aft + 0.09;
+  // A run of cupboards against the after wall: a dark top, plinth and door joints.
+  const cupboards = (cx, width, height, depth, doors) => {
+    const z = wall + depth / 2;
+    d.box([width, height - 0.08, depth], [cx, floorY + 0.08 + (height - 0.08) / 2, z], body);
+    d.box([width - 0.06, 0.08, depth - 0.06], [cx, floorY + 0.04, z], d.dark);
+    d.box([width + 0.03, 0.03, depth + 0.03], [cx, floorY + height + 0.015, z], d.dark);
+    for (let i = 0; i < doors; i++) {
+      const at = cx - width / 2 + (width * (i + 0.5)) / doors;
+      if (i)
+        d.box(
+          [0.012, height - 0.12, 0.006],
+          [at - width / doors / 2, floorY + 0.06 + height / 2, z + depth / 2],
+          d.dark,
+        );
+      d.box([0.14, 0.018, 0.03], [at, floorY + height - 0.1, z + depth / 2 + 0.01], d.metal);
+    }
+    return [floorY + height + 0.03, z];
+  };
+  const settee = (cx, width) => {
+    d.box([width, 0.3, 0.55], [cx, floorY + 0.15, wall + 0.28], body);
+    d.box([width, 0.12, 0.55], [cx, floorY + 0.36, wall + 0.29], upholstery);
+    d.box([width, 0.4, 0.1], [cx, floorY + 0.64, wall + 0.06], upholstery);
+  };
+  const clock = (cx, y) => {
+    d.add(new T.CylinderGeometry(0.15, 0.15, 0.04, 12).rotateX(Math.PI / 2), d.metal, [
+      cx,
+      y,
+      wall,
+    ]);
+    d.add(new T.CircleGeometry(0.125, 12), d.ivory, [cx, y, wall + 0.022]);
+    d.box([0.012, 0.09, 0.004], [cx, y + 0.04, wall + 0.025], d.dark);
+    d.box([0.07, 0.012, 0.004], [cx + 0.03, y, wall + 0.025], d.dark);
+  };
+  if (layout === 'container-ship' || layout === 'bulk-carrier') {
+    // Chart table: an island of drawers with a chart, a lamp on an arm and parallel rules.
+    const table = [-x * 0.3, floorY + 0.92, (ez + aft) / 2 - 0.6];
+    d.box([2.1, 0.8, 1.05], [table[0], floorY + 0.48, table[2]], body);
+    d.box([2.2, 0.04, 1.15], [table[0], table[1], table[2]], d.dark);
+    d.box([1.3, 0.004, 0.9], [table[0] - 0.2, table[1] + 0.023, table[2]], d.ivory);
+    d.box([0.5, 0.008, 0.05], [table[0] - 0.1, table[1] + 0.029, table[2] + 0.1], d.dark);
+    for (let i = 0; i < 4; i++)
+      d.box([1.7, 0.02, 0.02], [table[0], floorY + 0.26 + i * 0.16, table[2] + 0.53], d.metal);
+    d.rod([table[0] + 0.95, table[1], table[2]], [table[0] + 0.6, table[1] + 0.5, table[2]], 0.012);
+    d.box([0.16, 0.06, 0.12], [table[0] + 0.55, table[1] + 0.5, table[2]], d.dark);
+    const [top, z] = cupboards(half * 0.36, half * 0.9, 0.9, 0.5, 6);
+    // Radio desk faces above the cupboards on a bulk carrier; a flag locker on a container ship.
+    if (layout === 'bulk-carrier') {
+      d.box([1.5, 0.5, 0.3], [half * 0.36, top + 0.25, z - 0.08], d.dark);
+      for (const f of [-0.45, 0, 0.45])
+        d.box([0.36, 0.3, 0.02], [half * 0.36 + f, top + 0.27, z + 0.08], d.metal);
+      // Repeaters over the windows ahead of the helm, faced down at the helmsman.
+      d.box([1.1, 0.2, 0.12], [x, ey + 0.95, ez + 0.98], body);
+      const dials = panelTools(d, { screen: a.screen });
+      for (const gx of [-0.34, 0, 0.34]) dials.gauge(x + gx, ey + 0.95, ez + 0.915, 0.075, d.ivory);
+    } else {
+      for (let row = 0; row < 2; row++)
+        for (let i = 0; i < 6; i++)
+          d.box(
+            [0.19, 0.17, 0.02],
+            [half * 0.3 + i * 0.22, top + 0.14 + row * 0.21, z - 0.02],
+            [d.ivory, d.red, d.amber, d.metal][(i * 3 + row) % 4],
+          );
+      d.box([1.42, 0.48, 0.24], [half * 0.3 + 0.55, top + 0.24, z - 0.15], body);
+    }
+    settee(-half * 0.55, 2.4);
+    clock(-half * 0.2, floorY + 2.1);
+  } else if (layout === 'car-ferry') {
+    // The pilothouse looks both ways: low lockers under its after windows and a crew bench.
+    const height = Math.min(0.8, sill - floorY - 0.06);
+    cupboards(half * 0.45, half * 0.8, height, 0.45, 5);
+    settee(-half * 0.45, 2.6);
+  } else if (layout === 'passenger-ferry') {
+    settee(half * 0.4, 1.7);
+    const [top, z] = cupboards(-half * 0.42, 1.9, 0.9, 0.45, 3);
+    // A public-address set and the lifejacket locker's stencilled lid.
+    d.box([0.5, 0.16, 0.26], [-half * 0.5, top + 0.08, z], d.dark);
+    d.box([0.07, 0.03, 0.1], [-half * 0.42, top + 0.18, z + 0.05], d.metal);
+    clock(0, floorY + 1.75);
+  } else if (layout === 'fishing-boat') {
+    // Galley counter: a two-ring hob with a kettle, mugs on a shelf over it.
+    const [top, z] = cupboards(x * 0.45, 1.2, 0.86, 0.42, 3);
+    const hob = x * 0.45 - 0.3;
+    d.box([0.42, 0.03, 0.3], [hob, top + 0.015, z], d.metal);
+    d.add(new T.CylinderGeometry(0.06, 0.085, 0.13, 10), d.metal, [hob - 0.08, top + 0.095, z]);
+    d.rod([hob - 0.02, top + 0.1, z], [hob + 0.07, top + 0.15, z], 0.012, d.metal);
+    d.box([0.02, 0.05, 0.1], [hob - 0.08, top + 0.19, z], d.dark);
+    d.box([0.7, 0.03, 0.14], [x * 0.45 + 0.2, top + 0.22, wall + 0.07], body);
+    for (const [i, tint] of [d.ivory, d.red, d.ivory].entries())
+      d.add(new T.CylinderGeometry(0.035, 0.03, 0.08, 8), tint, [
+        x * 0.45 + 0.02 + i * 0.16,
+        top + 0.275,
+        wall + 0.07,
+      ]);
+    // Fish-finder and radio rack slung under the deckhead ahead of the helm.
+    d.box([0.62, 0.17, 0.16], [x, ey + 0.72, ez + 0.95], d.dark);
+    a.display(x - 0.14, ey + 0.72, ez + 0.865, 0.26, 0.13, 'radar');
+    a.display(x + 0.16, ey + 0.72, ez + 0.865, 0.2, 0.09, 'radio');
+  } else if (layout === 'tugboat') {
+    // After desk for watching the tow: winch levers and two dials beneath the stern windows.
+    const height = Math.min(0.85, sill - floorY - 0.06);
+    const [top, z] = cupboards(half * 0.36, 1.7, height, 0.5, 3);
+    for (let i = 0; i < 3; i++) {
+      const lx = half * 0.36 - 0.5 + i * 0.16;
+      d.box([0.09, 0.04, 0.16], [lx, top + 0.02, z], d.dark);
+      d.rod([lx, top + 0.02, z], [lx, top + 0.18, z + 0.03], 0.009);
+      d.box([0.035, 0.05, 0.035], [lx, top + 0.19, z + 0.035], i === 1 ? d.red : d.dark);
+    }
+    settee(-half * 0.42, 1.8);
+  }
+}
+
+/**
  * The eight Bendy boats have purpose-specific stations rather than a car dashboard at sea. Each
  * class follows public photographs of its kind (cited in interior-references.json, or listed in
  * the 2026-11-27 class check): merchant bridges (container ship, bulk carrier, ro-ro ferry) stand
@@ -1681,7 +1823,7 @@ export function addRoadDashboard(root, s, frame, makeKit) {
  * small wheel; a catamaran passenger ferry has a dark console; a fishing wheelhouse a varnished
  * wood console and a spoked wooden wheel; a harbour tug a wood console round a black panel with
  * azimuth-drive heads; a sport boat a black dash set in white moulding, white-faced gauges and a
- * chartplotter; a sailboat a slim pedestal with binnacle compass and guard rail.
+ * chartplotter; a sailboat twin wheels on slim pedestals, each with a compass and guard rail.
  */
 export function addMarineDashboard(root, s, makeKit) {
   const { layout } = interiorProfile(s.id);
@@ -1741,7 +1883,9 @@ export function addMarineDashboard(root, s, makeKit) {
         : launch
           ? material('marine-panel-wood', '#4f311c', 0, 0.5)
           : body;
-  const upholstery = small ? d.ivory : material('marine-seat', launch ? '#2d3c5a' : '#3f4549');
+  // Seats by class: a tug's in brown leathercloth, a passenger ferry's in blue, others charcoal.
+  const seatColor = tug ? '#5b4436' : passenger ? '#33475e' : launch ? '#2d3c5a' : '#3f4549';
+  const upholstery = material('marine-seat', seatColor);
   const floorY = s.helmFloor ?? s.freeboard;
   const panelZ = z - 0.197;
   // A child frame of the helm kit, tilted back about X through `pivot`: panel parts drawn in it lie
@@ -1787,6 +1931,25 @@ export function addMarineDashboard(root, s, makeKit) {
     d.box([0.04, 0.11, 0.11], [cx, y - 0.1, pz], d.dark);
     d.rod([cx - 0.02, y - 0.1, pz], [cx - 0.06, y - 0.02, pz - 0.05], 0.008, d.metal);
     d.box([0.03, 0.025, 0.045], [cx - 0.065, y - 0.012, pz - 0.055], d.dark);
+    // The twin wheel on the other side: its own slim pedestal, compass and guard loop.
+    const wx = -x,
+      hub = [wx, y - 0.03, ez + 0.3];
+    d.add(new T.CylinderGeometry(0.065, 0.08, top - floorY, 12), body, [
+      wx,
+      (top + floorY) / 2,
+      pz,
+    ]);
+    d.add(new T.CylinderGeometry(0.12, 0.13, 0.025, 12), body, [wx, floorY + 0.0125, pz]);
+    d.add(new T.CylinderGeometry(0.06, 0.08, 0.08, 12), d.dark, [wx, top + 0.035, pz]);
+    for (const side of [-1, 1])
+      d.rod([wx + side * 0.17, floorY + 0.06, pz], [wx + side * 0.17, barY, gz], 0.013, d.metal);
+    d.rod([wx - 0.17, barY, gz], [wx + 0.17, barY, gz], 0.013, d.metal);
+    d.rod(hub, [wx, y - 0.03, pz], 0.025, d.metal);
+    d.ring(0.3, 0.012, hub, d.metal);
+    for (let i = 0; i < 3; i++) {
+      const [c, sn] = [Math.cos((i * Math.PI) / 3) * 0.3, Math.sin((i * Math.PI) / 3) * 0.3];
+      d.rod([wx - c, hub[1] - sn, hub[2]], [wx + c, hub[1] + sn, hub[2]], 0.008, d.metal);
+    }
   } else {
     // Lower console with a vertical front, and the sloped desk above it carrying the panel.
     const deskY = y - 0.07,
@@ -1982,30 +2145,35 @@ export function addMarineDashboard(root, s, makeKit) {
       Math.PI,
     );
     const seatBottom = ey - 0.71;
-    if (seatBottom > floorY)
-      d.add(new T.CylinderGeometry(0.045, 0.075, seatBottom - floorY, 12), d.metal, [
-        x,
-        (seatBottom + floorY) / 2,
-        ez - 0.05,
-      ]);
-    d.box([0.54, 0.1, 0.48], [x, ey - 0.66, ez - 0.05], upholstery);
-    // A launch's helm seat is a cushion on the side bench with a low back.
-    if (launch) d.box([0.54, 0.22, 0.08], [x, ey - 0.51, ez - 0.27], upholstery);
-    else d.box([0.54, 0.38, 0.08], [x, ey - 0.43, ez - 0.27], upholstery);
-    for (const side of [-1, 1])
-      d.add(shelfBand(0.35, 0.046, 0.072, 0, 1).rotateY((side * Math.PI) / 2), upholstery, [
-        x + side * 0.28,
-        ey - 0.428,
-        ez - 0.04,
-      ]);
-    for (const side of [-1, 1])
-      d.rod(
-        [x + side * 0.28, ey - 0.62, ez - 0.12],
-        [x + side * 0.28, ey - 0.44, ez + 0.03],
-        0.018,
-        d.metal,
-      );
+    // A wheelhouse has a chair for the mate as well as the helmsman's; a sport boat's bucket seats
+    // belong to its cockpit (fleet-geometry.mjs).
+    for (const cx of small ? [] : launch ? [x] : [x, -x]) {
+      if (seatBottom > floorY)
+        d.add(new T.CylinderGeometry(0.045, 0.075, seatBottom - floorY, 12), d.metal, [
+          cx,
+          (seatBottom + floorY) / 2,
+          ez - 0.05,
+        ]);
+      d.box([0.54, 0.1, 0.48], [cx, ey - 0.66, ez - 0.05], upholstery);
+      // A launch's helm seat is a cushion on the side bench with a low back.
+      if (launch) d.box([0.54, 0.22, 0.08], [cx, ey - 0.51, ez - 0.27], upholstery);
+      else d.box([0.54, 0.38, 0.08], [cx, ey - 0.43, ez - 0.27], upholstery);
+      for (const side of [-1, 1])
+        d.add(shelfBand(0.35, 0.046, 0.072, 0, 1).rotateY((side * Math.PI) / 2), upholstery, [
+          cx + side * 0.28,
+          ey - 0.428,
+          ez - 0.04,
+        ]);
+      for (const side of [-1, 1])
+        d.rod(
+          [cx + side * 0.28, ey - 0.62, ez - 0.12],
+          [cx + side * 0.28, ey - 0.44, ez + 0.03],
+          0.018,
+          d.metal,
+        );
+    }
   }
+  if (s.helmRoom) marineFurniture(d, a, s, layout, body, upholstery, floorY);
   if (layout === 'car-ferry') {
     // Repeater dials hung at the window head ahead of the helm: rudder angle, the two engines'
     // revolutions and speed, faced down at the helmsman, as in the Seikan ferries' wheelhouses

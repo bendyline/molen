@@ -1,4 +1,4 @@
-import type { TerrainSurfaceColor } from '@bendyline/molen-terrain/client';
+import type { TerrainBankKind, TerrainSurfaceColor } from '@bendyline/molen-terrain/client';
 import { paintsGrass, type RegionalEnvironment } from '@bendyline/molen-worldgen-earth/kernel';
 import { Color } from 'three';
 
@@ -56,6 +56,31 @@ export function createRegionalGrass(
     }
     if (palette === null) return undefined;
     return paintsGrass(palette[appearance] ?? palette.open_ground);
+  };
+}
+
+/**
+ * What the shores are covered with at a point (terrain's `bankColor`), as the region's ground is
+ * painted there: its grassland on a bank, so the bank is the meadow over it carried down to the
+ * water (in a desert, the dry ground that stands for one), its beach on a beach's face, and its
+ * rock on a cliff. One palette per cell, as `createRegionalGrass`.
+ */
+export function createRegionalBankColor(
+  landColorsAt: (x: number, z: number) => Readonly<Record<string, string>> | undefined,
+): (x: number, z: number, kind: TerrainBankKind) => string | undefined {
+  const cells = new Map<string, Readonly<Record<string, string>> | undefined>();
+  return (x, z, kind) => {
+    const cx = Math.floor(x / GRASS_CELL);
+    const cz = Math.floor(z / GRASS_CELL);
+    const key = `${cx},${cz}`;
+    if (!cells.has(key)) {
+      if (cells.size >= 1024) cells.clear();
+      cells.set(key, landColorsAt((cx + 0.5) * GRASS_CELL, (cz + 0.5) * GRASS_CELL));
+    }
+    const colors = cells.get(key);
+    if (kind === 'beach') return colors?.beach;
+    if (kind === 'cliff') return colors?.bare_rock ?? colors?.barren;
+    return colors?.grassland ?? colors?.open_ground;
   };
 }
 

@@ -135,6 +135,8 @@ function foil(d, ribs, material) {
 const angle = (12.283 * Math.PI) / 180,
   offset = -0.613,
   ppm = 1380 / 10.41;
+/** Half the width of the flat centre pane. */
+const POST = 0.16;
 const pose = (p) =>
   new T.Vector3(...p)
     .applyAxisAngle(new T.Vector3(1, 0, 0), -angle)
@@ -375,7 +377,10 @@ export function buildBeech18(s) {
   }
   for (const j of [0, 1, 12, 13])
     quad(d, p(3, j), p(4, j), p(4, (j + 1) % 14), p(3, (j + 1) % 14), glass, [0, 1, 1]);
-  for (const j of [0, 2, 12]) d.rod(p(3, j), p(4, j), 0.009, m.blue);
+  // Two posts frame the flat centre pane (D18S cockpit photo), a third stands at each corner.
+  for (const j of [2, 12]) d.rod(p(3, j), p(4, j), 0.009, m.blue);
+  for (const x of [-POST, POST])
+    d.rod([x, ...p(3, 0).slice(1)], [x, ...p(4, 0).slice(1)], 0.009, m.blue);
   for (const i of [3, 4])
     outline(d, [p(i, 12), p(i, 13), p(i, 0), p(i, 1), p(i, 2)], 0.008, m.white, false);
   const sample = (z, k) => {
@@ -413,19 +418,28 @@ export function buildBeech18(s) {
     ];
   };
   const skinX = (z, y) => onBand(1, z, toV(z, y))[0];
+  // A point of the skin moved `by` towards the middle of its section.
+  const inside = ([x, y, z], by) => {
+    const reach = Math.hypot(x, y - 2);
+    return [x - (x / reach) * by, y - ((y - 2) / reach) * by, z];
+  };
   // The side band (columns 2-3: roof corner to the widest line, rings 3-9) around convex (z, v)
   // window apertures, by vertical decomposition, so every pane is a true opening in the loft's
   // own facets. It replaces one non-planar sheet whose long triangles crossed the cockpit
-  // windows on the inside.
-  const band = (side, windows) => {
-    const parts = [],
+  // windows on the inside. `lining` draws the same surface as trim inside the skin:
+  // { kit, material, at, front, back }.
+  const band = (side, windows, lining) => {
+    const { kit = d, material = m.white, at = onBand, front = 99, back = -99 } = lining ?? {},
+      facing = lining ? -side : side,
+      parts = [],
       skin = { add: (geometry) => parts.push(geometry) },
       edges = windows.flatMap((w) => w.map((a, n) => [a, w[(n + 1) % w.length]]));
     for (let i = 3; i <= 8; i++)
       for (let k = 2; k <= 3; k++) {
-        const z0 = rings[i + 1].z,
-          z1 = rings[i].z,
+        const z0 = Math.max(back, rings[i + 1].z),
+          z1 = Math.min(front, rings[i].z),
           cuts = [z0, z1];
+        if (z1 - z0 < 1e-6) continue;
         for (const [[sa, va], [sb, vb]] of edges) {
           if (sa > z0 && sa < z1) cuts.push(sa);
           for (const level of [k, k + 1])
@@ -463,12 +477,12 @@ export function buildBeech18(s) {
                 hi = clamp(f);
               quad(
                 skin,
-                onBand(side, sa, lo(sa)),
-                onBand(side, sb, lo(sb)),
-                onBand(side, sb, hi(sb)),
-                onBand(side, sa, hi(sa)),
-                m.white,
-                [side, 0, 0],
+                at(side, sa, lo(sa)),
+                at(side, sb, lo(sb)),
+                at(side, sb, hi(sb)),
+                at(side, sa, hi(sa)),
+                material,
+                [facing, 0, 0],
               );
             }
             if (g(sm) > low(sm)) low = g;
@@ -476,7 +490,7 @@ export function buildBeech18(s) {
         }
       }
     const merged = mergeGeometries(parts);
-    d.add(smoothSurface(merged), m.white);
+    kit.add(smoothSurface(merged), material);
     merged.dispose();
     for (const geometry of parts) geometry.dispose();
   };
@@ -521,7 +535,9 @@ export function buildBeech18(s) {
     window(zz(815), yy(950), 0.49, 0.25),
     window(zz(911), yy(952), 0.23, 0.23),
     window(zz(1018), yy(944), 0.21, 0.21),
-  ].map((w) => w.map(([z, y]) => [z, toV(z, y)]));
+    // No higher than the roof corner, where the opening in the skin ends: the cockpit panes ran on
+    // over the closed roof.
+  ].map((w) => w.map(([z, y]) => [z, Math.max(2, toV(z, y))]));
   for (const side of [-1, 1]) {
     const pt = (z, y, off = 0) => [side * (skinX(z, y) + off), y, z];
     band(side, apertures);
@@ -545,21 +561,21 @@ export function buildBeech18(s) {
         [side, 0, 0],
       );
     }
-    const doorEdge = [
-      [zz(458), 2.8],
-      [zz(538), 2.8],
-      [zz(538), 1.3],
-      [zz(458), 1.3],
-    ];
+    // The crew door, its top edge under the roof corner. Drawn at one height, that edge left the
+    // skin and crossed the cabin ceiling as loose black strips.
+    const [front, rear] = [zz(458), zz(538)],
+      doorEdge = [
+        ...Array.from({ length: 5 }, (_, k) => [front + ((rear - front) * k) / 4, 1.8]),
+        [rear, 2],
+        [rear, 2.5],
+        ...[2.6, 2.4, 2.2, 1.98, 1.8, 1.6, 1.45, 1.3].map((y) => [rear, toV(rear, y)]),
+        ...[1.3, 1.45, 1.6, 1.8, 1.98, 2.2, 2.4, 2.55].map((y) => [front, toV(front, y)]),
+        [front, 2.5],
+        [front, 2],
+      ];
     outline(
       d,
-      doorEdge.flatMap(([za, ya], n) => {
-        const [zb, yb] = doorEdge[(n + 1) % 4],
-          steps = Math.max(1, Math.ceil(Math.abs(yb - ya) / 0.08));
-        return Array.from({ length: steps }, (_, k) =>
-          pt(za + ((zb - za) * k) / steps, ya + ((yb - ya) * k) / steps, 0.003),
-        );
-      }),
+      doorEdge.map(([z, v]) => inside(onBand(side, z, v), -0.003)),
       0.0022,
       m.dark,
     );
@@ -856,10 +872,9 @@ export function buildBeech18(s) {
   d.rod([0, 3.1, 2.75], [0, 3.1, 2.3], 0.008, m.dark);
   d.rod([0, 2.76, -0.9], [0, 2.98, -1], 0.01, m.metal);
   d.rod([0, 2.98, -1], [0, 2.52, -4.1], 0.0018, m.dark);
-  // Wiper arm and blade at wiper scale (1 cm); at 1.6-1.8 cm they read as frame bars from the seat.
-  // Each lies on its flat windscreen pane (rings 3 to 4, roof line to the corner), the arm from a
-  // pivot at the pane's foot over the blade. They hung 3 to 8 cm above the glass, the blade's
-  // outer end beyond the pane, so the wiper is parked a little more upright to stay on it.
+  // Wiper arm and blade at wiper scale (1 cm); at 1.6-1.8 cm they read as frame bars from the
+  // seat. Each lies on its flat windscreen pane (rings 3 to 4, roof line to the corner), the arm
+  // from a pivot at the foot of the centre post, parked low and outboard under the pilot's view.
   const paneRun = Math.hypot(rings[3].z - rings[4].z, stations[4][3] - stations[3][3]),
     onPane = (x, z, lift) => [
       x,
@@ -867,27 +882,40 @@ export function buildBeech18(s) {
       z + (lift * (stations[4][3] - stations[3][3])) / paneRun,
     ];
   for (const side of [-1, 1]) {
-    d.rod(onPane(side * 0.03, 3.86, 0.004), onPane(side * 0.3, 3.444, 0.012), 0.005, m.dark);
-    d.rod(onPane(side * 0.203, 3.593, 0.0045), onPane(side * 0.397, 3.295, 0.0045), 0.0055, m.dark);
+    d.rod(onPane(side * 0.2, 3.862, 0.004), onPane(side * 0.352, 3.74, 0.012), 0.005, m.dark);
+    d.rod(onPane(side * 0.29, 3.862, 0.0045), onPane(side * 0.405, 3.63, 0.0045), 0.0055, m.dark);
   }
   d.finish();
-  // The cockpit group sits 0.55 m up and forward (below); its cabin reads the skin in its frame.
-  const {
-    stations: cabinStations,
-    fit,
-    ...interior
-  } = beech18Cockpit(body, {
+  // The cockpit group sits 0.55 m up and forward (below); it reads the skin in its own frame.
+  const UP = 0.55,
+    shifted = ([x, y, z]) => [x, y - UP, z - UP];
+  const { stations: cabinStations, ...interior } = beech18Cockpit(body, {
     ...m,
-    // Lower windscreen ring, just inside the frame, in the cockpit's local coordinates.
-    sill: [3, 2, 1, 0, 13, 12, 11].map((j) => {
-      const [x, y] = rings[3].points[j];
-      return [x * 0.985, y - 0.55 - 0.008, rings[3].z - 0.55 - 0.008];
-    }),
-    skin: (z, y) => skinX(z + 0.55, y + 0.55),
+    skin: (z, y) => skinX(z + UP, y + UP),
+    // The skin at station z, `v` profile points down from the crown, `by` inside it.
+    trim: (side, z, v, by) => shifted(inside(onBand(side, z + UP, v), by)),
+    // Windscreen base and header, crown to the corner post; the foot of the centre post.
+    screen: [3, 4].map((i) => [0, 1, 2, 3].map((j) => shifted(p(i, j)))),
+    post: POST,
+    panes: (side) => apertures.slice(0, 2).map((w) => aperture(side, w).map(shifted)),
+    sideLining: (kit, side, material, by, [from, to]) =>
+      band(side, apertures, {
+        kit,
+        material,
+        front: from + UP,
+        back: to + UP,
+        at: (...point) => shifted(inside(onBand(...point), by)),
+      }),
   });
   const cabin = body.getObjectByName('cockpit');
-  cabin.position.set(0, 0.55, 0.55);
-  fit(body);
+  cabin.position.set(0, UP, UP);
+  // What the shell pass lines beyond the cockpit's own walls takes the same trim.
+  root.userData.cabinLining = {
+    frame: '#3e514c',
+    ceiling: '#857a5c',
+    wall: '#46564b',
+    floor: '#30383b',
+  };
   const controlStations = cockpitFrameStations(root, cabin, cabinStations);
   cleanGeometry(root);
   return {

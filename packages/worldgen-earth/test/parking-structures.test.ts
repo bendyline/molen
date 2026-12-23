@@ -264,3 +264,40 @@ describe('Bellevue Square garages', () => {
     expect(fewer?.every((car) => ids.has(car.id))).toBe(true);
   });
 });
+
+describe('car parks a map names as buildings', () => {
+  const half = 15 / 800;
+  const pieceOf = (extra: Record<string, unknown>) => {
+    const tile = {
+      landcover: [],
+      transportation: [],
+      water: [],
+      buildings: [
+        {
+          id: 'a',
+          class: 'building',
+          polygons: [
+            {
+              outer: [
+                [0.5 - half, 0.5 - half],
+                [0.5 + half, 0.5 - half],
+                [0.5 + half, 0.5 + half],
+                [0.5 - half, 0.5 + half],
+              ],
+            },
+          ],
+          ...extra,
+        },
+      ],
+    } as unknown as TerrainSemanticTile;
+    return associateParkingStructures(tile, buildingPieces(tile.buildings), 800);
+  };
+  it('needs no point of interest where the building itself is a car park', () => {
+    expect([...pieceOf({ subclass: 'parking', levels: 5 }).values()]).toEqual([
+      expect.objectContaining({ levels: 5, entrances: [] }),
+    ]);
+    expect(pieceOf({ subclass: 'retail', levels: 5 }).size).toBe(0);
+    // A tower with parking under it is not one.
+    expect(pieceOf({ subclass: 'parking', height: 90 }).size).toBe(0);
+  });
+});

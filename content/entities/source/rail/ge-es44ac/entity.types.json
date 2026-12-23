@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.rail.ge_es44ac": {
-      "doc": "GE ES44AC (Evolution Series): six-axle AC road freight locomotive with a wide-nose safety cab, C-C Hi-Ad trucks with 42 in wheels, dynamic-brake housing behind the cab and the flared radiator section at the rear, in a generic two-tone livery. Full cab interior (desktop console, live throttle and automatic brake handles, engineer and conductor seats). Drives on track: steering is locked, power at the rail limits tractive effort above starting speed.",
+      "doc": "GE ES44AC (Evolution Series): six-axle AC road freight locomotive with a wide-nose safety cab, C-C trucks with 42 in wheels, dynamic-brake housing behind the cab and the flared radiator section at the rear, in a generic two-tone livery. Full cab interior (three-screen console and a control pedestal with live throttle and automatic brake handles, engineer and conductor seats). Drives on track: steering is locked, power at the rail limits tractive effort above starting speed.",
       "components": {
         "transform": {
           "pos": [
@@ -53,8 +53,8 @@
             "maxSteer": 0,
             "grip": 3,
             "driverEye": [
-              -0.72,
-              3.22,
+              -0.85,
+              3.5,
               7.85
             ],
             "steeringRate": 1,
@@ -74,7 +74,19 @@
               "power": 3100000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [
+              [
+                1.26,
+                1.82,
+                10.71
+              ],
+              [
+                -1.26,
+                1.82,
+                10.71
+              ]
+            ]
           },
           "visual": {
             "wheelNodes": [
@@ -110,8 +122,8 @@
                   "node": "brake-handle",
                   "source": "brake",
                   "property": "rotation",
-                  "axis": "y",
-                  "scale": -0.7,
+                  "axis": "x",
+                  "scale": -0.45,
                   "responseSeconds": 0.3
                 }
               ]
@@ -140,8 +152,8 @@
               "id": "driver",
               "role": "driver",
               "position": [
-                -0.72,
-                3.22,
+                -0.85,
+                3.5,
                 7.85
               ]
             },
@@ -149,8 +161,8 @@
               "id": "conductor",
               "role": "passenger",
               "position": [
-                0.72,
-                3.22,
+                0.85,
+                3.5,
                 7.85
               ]
             }
@@ -159,24 +171,24 @@
             [
               1.81,
               0.45,
-              10.28
+              10.34
             ],
             [
               -1.81,
               0.45,
-              10.28
+              10.34
             ]
           ],
           "exits": [
             [
               2.46,
               0,
-              10.28
+              10.34
             ],
             [
               -2.46,
               0,
-              10.28
+              10.34
             ]
           ],
           "reach": 3

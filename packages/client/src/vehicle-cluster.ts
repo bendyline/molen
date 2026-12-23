@@ -45,6 +45,7 @@
 import type { VehiclePowertrainSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { type SpeedometerUnit, speedometerAngle, speedometerScale } from './speedometer';
+import { isShadowOnly } from './three/shadow-only';
 import {
   CAR_DISPLAY,
   collectFaces,
@@ -151,14 +152,14 @@ function underNamed(object: THREE.Object3D, name: string): boolean {
   return false;
 }
 
-/** Each triangle of `mesh` in the model's frame. */
+/** Each triangle of `mesh` in the model's frame; none of a shape that only casts a shadow. */
 function eachTriangle(
   mesh: THREE.Mesh,
   toModel: THREE.Matrix4,
   visit: (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => void,
 ): void {
   const position = mesh.geometry.getAttribute('position');
-  if (position === undefined) return;
+  if (position === undefined || isShadowOnly(mesh)) return;
   const index = mesh.geometry.getIndex();
   const count = index ? index.count : position.count;
   const matrix = new THREE.Matrix4().multiplyMatrices(toModel, mesh.matrixWorld);

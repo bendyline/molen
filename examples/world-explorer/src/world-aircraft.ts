@@ -215,7 +215,11 @@ export class WorldAircraft {
     const kind = this.mountedKind;
     const visual = kind ? this.visuals.get(kind) : undefined;
     return kind && visual
-      ? { model: visual.object, spec: this.aircraftData(this.typeId(kind)).spec }
+      ? {
+          model: visual.object,
+          spec: this.aircraftData(this.typeId(kind)).spec,
+          ...(visual.displays ? { displays: visual.displays } : {}),
+        }
       : undefined;
   }
   /** Height of an aircraft entity's cockpit floor in its own frame, once its model has loaded. */

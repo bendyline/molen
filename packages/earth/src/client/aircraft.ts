@@ -6,7 +6,7 @@
 // loaded; a host boarding the pilot at once `stage`s the model first and spawns when it is ready,
 // so nobody flies an aircraft that is not there yet.
 
-import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
+import { MOVING_CASTERS, readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
   type AircraftCockpitSession,
@@ -520,6 +520,7 @@ export class EarthAircraft {
         : new EarthMapScreen(options.map, { zoom: 'air', street: false });
     if (options.pilotMotion !== undefined) this.pilotMotion.configure(options.pilotMotion);
     this.object.name = 'earth:aircraft';
+    this.object.userData[MOVING_CASTERS] = true;
     // It never moves: recomposed every frame, it marked every aircraft under it to be recomputed.
     this.object.matrixAutoUpdate = false;
     this.root.add(this.object);
@@ -856,7 +857,11 @@ export class EarthAircraft {
     if (visual === undefined || spec === undefined) return undefined;
     let views = this.instrumentViews.get(visual);
     if (views === undefined) {
-      views = createAircraftInstrumentViews({ model: visual.object, spec });
+      views = createAircraftInstrumentViews({
+        model: visual.object,
+        spec,
+        ...(visual.displays ? { displays: visual.displays } : {}),
+      });
       this.instrumentViews.set(visual, views);
     }
     return views;
@@ -1797,10 +1802,13 @@ export class EarthAircraft {
       (model) =>
         spec === undefined
           ? undefined
-          : findCockpitMapDisplay(model, {
-              eye: spec.pilotEye,
-              bindings: spec.visual.interior?.bindings ?? [],
-            }),
+          : // A glass cockpit's own live page carries the map under its symbols.
+            visual?.displays !== undefined
+            ? visual.displays.mapScreen()
+            : findCockpitMapDisplay(model, {
+                eye: spec.pilotEye,
+                bindings: spec.visual.interior?.bindings ?? [],
+              }),
       t !== undefined && state !== undefined
         ? {
             x: t.pos[0],

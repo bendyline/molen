@@ -99,11 +99,12 @@ it; ground in a cast shadow and faces turned from the Sun keep `1 - circumsolar`
 light, while light from the sunlit ground below (the hemisphere's ground half, and the reflection
 map's) is kept as it was. The share is full from a sun 20° up, fades out below that to none at 8°,
 and shrinks as cloud dims the beam, since an overcast sky lights evenly. Clear skies send roughly
-half to two thirds of their light from around the Sun. The Earth look uses 0.5: a building's
-shadow on level ground gets about an eighth of the sunlit ground's light (a twelfth under a sun
-50° up), where 0 left it a quarter, which read as mid grey from the air where aerial photographs
-show near black. The reflection map carries only the even part, so glass and water reflect the sky
-away from the Sun darker by the same share, as a clear sky away from the Sun is.
+half to two thirds of their light from around the Sun. The Earth look uses 0.2: a building's
+shadow on level ground gets about a quarter of the sunlit ground's light, dark with its detail
+readable, as most aerial photographs show it (0.5, fitted to one survey with near-black shadows, left
+crowns and shaded walls black at a slant). The reflection map carries only the even part, so glass
+and water reflect the sky away from the Sun darker by the same share, as a clear sky away from the
+Sun is.
 
 `nightAmbient` is the dark dome palette's own light, and under filmic tone mapping it renders
 near black. `sky.lighting.nightFill` adds a night fill beside it, in `nightFillColor` (normalized
@@ -130,14 +131,39 @@ map resolution without rebuilding the environment, and `renderer.setShadowFocus(
 radius })` aims them at a point in absolute world coordinates covering ±`radius` meters — for a
 large world, what the camera frames rather than the camera itself. The box moves in whole
 shadow-map texels so edges do not shimmer; `setShadowFocus(undefined)` restores the default.
+On WebGL a focus can nest two more maps, a finer one inside it and a wider one around it. Each is
+read from its middle out to 0.8 of its half-width and fades into the next.
+`near: { center, radius }` is the finer one, for what is right in front of a camera close to the
+ground. At 1 to 2 cm a texel it keeps the shadow of a railing, a ledge or a branch, which a map of
+the whole street loses in its 8 cm texels. Everything that casts into the focused map casts into
+it, standing or moving, and it is drawn every frame the focus names it: in a Seattle alley at High,
+70 draws and 0.3 million triangles more. It has three quarters of the focused map's texels across
+(3072 at `'high'`, 36 MB), lets them go after ten seconds unused, and is left out where it would be
+hardly finer than the focused map. `renderer.nearShadowInfo` reports its radius, texel size and
+how often it was drawn.
+Small things that come in thousands (lamp posts, signals, shrubs, bike racks) are better kept out
+of the maps as they stand: a district's posts are one batch, and WebGL draws all of a batch or none
+of it. Leave `castShadow` off and set `mesh.userData[SMALL_CASTER] = true` on the mesh, inside a
+group from `renderer.createRenderGroup()`. Those near the camera then cast on WebGL, copied into
+batches that only the near and the focused map draw: each as far off as 80 times its height, where
+it is at least a texel wide, and while the map's texels are 16 cm or finer (a walking or driving
+view). What is lower than 25 cm casts nothing. For a batch whose instances stand still, or a mesh
+of a few thousand triangles: the copies are made again as the camera moves on and at most four
+times a second for what changed. `renderer.smallCastersInfo` counts what each map was given.
+A thing of many meshes can cast from one plain shape instead: `castOnly(mesh)` puts a mesh in
+render layer 30 (`SHADOW_ONLY_LAYER`), which a `Renderer`'s shadow maps draw on both backends and
+views and raycasts pass over. Turn `castShadow` off on the meshes it stands for.
 A focused map sized for what is close ends close: over a city it stops a few hundred meters
-out, and buildings gain their shadows as it reaches them. On WebGL a focus can name a second,
-wider square, `far: { center, radius }`, drawn from the scenery a host passes to
+out, and buildings gain their shadows as it reaches them. `far: { center, radius }` is the wider
+square, drawn from the scenery a host passes to
 `renderer.setFarShadowCasters(root)` (a terrain stream's object: ground, buildings, trees).
 Surfaces past the focused map then read the far one, which fades out toward its own edge. Only
 what is under `root` casts into it, because it is not drawn every frame: it is redrawn when its
 center has moved an eighth of its radius, when the sun has moved, and once a second for scenery
-that has arrived, so a moving caster would leave its shadow behind. It is at most 2048 texels
+that has arrived, so a moving caster would leave its shadow behind. Where things that move hang
+under `root` too, set `group.userData[MOVING_CASTERS] = true` on the group that holds them, a direct
+child of `root`, and the far map leaves it out; the ambient renderers and the Earth view mark their
+own. It is at most 2048 texels
 across (meters a texel: a house's shadow, not a chimney's) and costs under a millisecond of
 main thread each time it is drawn. `renderer.farShadowInfo` reports its radius, how often it has
 been drawn and how long the last drawing took.
@@ -148,14 +174,16 @@ texels are over 0.3 m (a flying view above about 150 m at the high quality) stan
 drawings, longer the coarser it is, up to a quarter of a second from 1.2 m texels; and a map whose
 sun gives no light stands all night. A standing map keeps the box it was drawn for, so lookups go
 on matching it, and it is drawn again at once when the focus has left the middle of the box, when
-the sun or the world origin has moved, and when a new kind of caster arrives. Walking and driving
-views are unchanged (their texels are 4 to 14 cm), and a moving subject keeps its own map, below.
+the sun or the world origin has moved, and when a new kind of caster arrives. A car at 50 km/h is
+several meters past its own shadow by then: for an instanced batch of movers call `castMoving(mesh)`
+in place of setting `castShadow`, and it casts into the maps drawn every frame and no other. Walking
+and driving views are unchanged (their texels are 4 to 14 cm), and a moving subject keeps its own map, below.
 `holdShadows: false` on the viewer draws the map every frame, and `renderer.shadowHoldInfo` counts
 the frames it could have stood and the drawings among them.
 A focused map is fixed to the ground, so a moving object is drawn into different texels every
 frame. Texels of a driving view are 0.14 to 0.56 m, and a car's shadow on the road changed
 outline each frame. On WebGL `renderer.setShadowSubject({ object, center, radius })` gives one
-moving subject (the driven car, the flown aircraft) a third map that travels with it and holds
+moving subject (the driven car, the flown aircraft) a map of its own that travels with it and holds
 nothing else: its shadow keeps its shape on the ground and on itself. The map is 1024 texels
 across the subject's sphere, about 5 mm each around a car and 13 mm around a helicopter; a
 larger subject's grows toward 1.5 cm texels, up to the focused map's size and at most 2048.
@@ -174,6 +202,23 @@ radius, texel size and how often it was drawn.
 while sun shadows are off), for hosts that keep a subject the map cannot resolve out of the
 shadow pass (see `AircraftVisual.updateShadows` in the aircraft guide and
 `VehicleVisual.updateShadows` in the vehicles guide).
+On WebGL the sun's maps are read through a smooth filter three texels across, not three.js's own
+(five taps turned by a noise): where the sun runs almost along a wall, that one ended a ledge's
+shadow in a comb of stretched texels. A light with `shadow.radius` over 1 keeps three.js's own,
+softer filter.
+
+`renderer.setShadowSoftness(amount)` lets the sun's shadows blur with distance from what casts them,
+as they do outdoors (WebGL). The shadow of a curb or a railing keeps its sharp edge, a tree's crown
+softens and a tower's edge is a hand or two wide. `amount` is how wide the sun is against the real
+one's half a degree: 1 is as outdoors, 0 (the default) gives every shadow the same edge. The blur
+starts 3 to 6 m from the caster, stops growing at 60 m, and needs a focused map with texels of
+some 20 cm or less, which is a walker's or a driver's; from the air shadows stay as they were. It
+rebuilds no shader and takes no memory. Along a soft edge it takes some forty lookups, and a few in
+the rest of a lit surface: under 0.2 ms on a suburban street, and about 1 ms in an alley mostly in
+shade, at 2528 × 1463 (M5 Max). The Earth view sets 1.5 at High and Ultra.
+
+WebGL shadow maps hold depth alone: three.js gives each a color
+texture beside it that nothing reads, 64 MB for a 4096-texel map.
 `sun.visible`/`moon.visible` control the disks independently of lighting. Use the corresponding
 light intensity to disable illumination. `sun.size` and `moon.size` are visual multipliers;
 the default 1 preserves real angular size. Larger values help stylized scenes and small displays.
@@ -182,13 +227,39 @@ and `sun.size` apply to it as well.
 
 ## Ambient occlusion
 
-`renderer.setAmbientOcclusion(true, { radius, strength, reach })` adds screen-space ambient occlusion
-(three's GTAO) on the WebGPU backend; on WebGL it does nothing. Creases, corners, window recesses
-and the ground around building and tree bases darken where indirect light would not reach. The
-frame then draws into an offscreen multisampled target exactly as it would to the canvas (the sky
-scene, then the world, which also writes view normals packed in 8 bits); occlusion is computed
-from that target's depth and normals at half resolution with eight samples, denoised at half
-resolution too by a depth-aware 5×5 box (nine bilinear taps; it cancels GTAO's 5×5 rotation
+`renderer.setAmbientOcclusion(true, { radius, strength, reach })` darkens creases, corners, window
+recesses, and the ground at the foot of buildings and trees, where light from all round cannot
+reach. The two backends work differently.
+
+### On WebGL
+
+Occlusion takes away the sky's light only. A sunlit wall keeps its sun, and flat ground and open
+walls are left exactly as they were drawn. It is computed from the drawn frame at half resolution,
+so it adds no shader and no draw of the scene; every lit material leaves the sky's share of its
+light in the frame's alpha channel, which nothing else reads. A material whose alpha is its
+coverage (`alphaToCoverage`, `transparent`) has none to spare and takes no occlusion: leaf cards
+are drawn that way, streets and sidewalks are not. Neither does a surface that mostly shines by
+itself, such as a signal's lens. If you write a solid material with `alphaToCoverage`, let it add its
+alpha to the frame's (`blending: CustomBlending`, `blendSrc: OneFactor`, `blendDst: ZeroFactor`,
+`blendDstAlpha: OneFactor`), or its cut edges read as sunlit and
+[contact shadows](#contact-shadows) outline them.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `radius` | 8 m | How far away something may stand and still occlude. At a distance it is at least 2% of that distance, so a far street keeps its depth |
+| `strength` | 1 | Share of the occlusion applied, 0 to 1 |
+| `reach` | 2,000 m | View distance past which there is none; it fades out over the last third |
+
+It needs what [bloom](#bloom) needs (`renderer.frameEffectsAvailable`). Where that is false, frames
+are drawn without it. `renderer.suspendAmbientOcclusion(true)` leaves it out for a while and keeps
+its buffers.
+
+### On WebGPU
+
+The frame draws into an offscreen multisampled target exactly as it would to the canvas (the sky
+scene, then the world, which also writes view normals packed in 8 bits). Occlusion (three's GTAO)
+is computed from that target's depth and normals at half resolution with eight samples, denoised at
+half resolution too by a depth-aware 5×5 box (nine bilinear taps; it cancels GTAO's 5×5 rotation
 pattern at a fraction of three's sixteen-tap denoiser), and multiplied into the image, with tone
 mapping applied once at the end. Sky pixels (the far plane, with either depth convention) are left
 untouched, and GTAO skips them: with a reversed depth buffer the sky reads as depth 1, the value
@@ -196,8 +267,8 @@ GTAO skips, rather than its stored 0. Anything farther than `reach` (default 250
 distance) is skipped the same way, and the occlusion fades out over the last third of it: past
 that its creases are under a pixel, and skipping them is most of an aerial view. `radius`
 (default 3 m) is the world-space sampling radius and `strength` (0–1, default 0.85) the share
-applied, since the
-multiply also dims direct light. Frames draw directly while the pipeline compiles.
+applied, since the multiply also dims direct light. Frames draw directly while the pipeline
+compiles.
 
 Every object's shaders are built for the target it draws into, and the occlusion target (it writes
 normals beside color) is a different one from the canvas. With occlusion on, `prepareObject`
@@ -213,9 +284,98 @@ a 44 ms rooftop frame on an Apple M2 at High).
 > With occlusion on, World Explorer's nearby buildings draw without their facade textures (blank
 > walls, no windows) while their shaders are warmed through `prepareObject` and
 > `prepareMaterialChange`; with occlusion off, or without the warm-up, they draw as they should.
-> The cause is not found. The explorer keeps occlusion off unless `?ao=1` asks for it. Before
+> The cause is not found. On WebGPU the explorer keeps occlusion off unless `?ao=1` asks for it. Before
 > turning it on in a host that warms shaders, look at materials that gain their textures after
 > they are first drawn.
+
+## Contact shadows
+
+`renderer.setContactShadows({ strength, length, growth, reach })` gives small and distant things a
+short shadow of the sun's (WebGL): grass on its lawn, a curb on the road, the ledge of a storefront,
+a car 150 m off. Shadow maps are too coarse for those, or leave them out. Each point of the drawn
+frame looks a short way toward the sun for something in the way. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `strength` | 0.9 | Share of the sun's light that something in the way takes, 0 to 1 |
+| `length` | 0.4 m | How far toward the sun each point looks |
+| `growth` | 0.02 | At a distance it looks at least this share of it, up to 3 m |
+| `reach` | 250 m | View distance past which there are none; they fade out over the last part of it |
+
+They take the sun's light and leave the sky's, so they are no darker than a cast shadow, and where a
+shadow map has put a shadow already they change nothing. What rises less than 4 to 8 cm over a
+surface casts none, so road paint is not outlined. There are none at night, and they show only what
+the picture shows: something outside the frame, or hidden behind something else, casts none.
+
+They come from the same passes as [ambient occlusion](#on-webgl), so with occlusion on they add no
+pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [bloom](#bloom) needs, and
+`suspendAmbientOcclusion` suspends them too.
+
+## Screen reflections
+
+`renderer.setScreenReflections({ strength, reach, roughness })` has water, wet streets and glass
+reflect the buildings and lights in the picture (WebGL), where they otherwise reflect the sky alone.
+It is a prototype, and off until a host sets it. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `strength` | 1 | Share of the picture's reflection that replaces the sky's, 0 to 1 |
+| `reach` | 6,000 m | How far a reflection is followed |
+| `roughness` | 0.6 | Surfaces this rough show none; they fade out from two thirds of it |
+
+The water, pavement and window materials of the terrain and worldgen packages take part. Mark a
+lit material of your own with `enableScreenReflections(material)` before it is first drawn. Its shader
+needs two free texture slots.
+
+Each reflecting pixel looks through the last frame, so there is no extra pass, and the memory is a
+third of one frame's color (5 MB at 2560 × 1440). Only what the picture shows is reflected:
+something outside the frame, or hidden behind something nearer, is not, and what moves is a frame
+late. They need what [bloom](#bloom) needs, and `suspendAmbientOcclusion` suspends them too.
+
+## Color grade
+
+`renderer.setColorGrade({ saturation, vibrance, contrast, splitTone })` grades the finished frame
+(WebGL), in the pass that ends the effects. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `saturation` | 1 | 1 for none |
+| `vibrance` | 0.08 | Extra saturation for muted colors only |
+| `contrast` | 1.04 | An S-curve, 1 for none |
+| `splitTone` | 0.3 | Warm light and cool shade, 0 to 1 |
+
+The defaults move a color by a few steps of 255: light and shade stand a little farther apart, and a
+palette stays what it is. Deep shade is left as it is, so it never turns blue. While a [camera lens](earth-view.md#camera-lens) shows, its stronger grade
+stands in for this one, so a frame is never graded twice.
+
+## Bloom
+
+`renderer.setBloom({ strength, threshold, spread })` lets what is much brighter than the rest of
+the picture glow a little into what is round it (WebGL): a street lamp, a lit window at night, the
+low sun and its path on water. `undefined` turns it off.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `threshold` | 1.1 | Light a surface must send before any of it spreads, where 1 is about a white card in full sun. It fades in from half of it |
+| `strength` | 0.12 | Share of the light over the threshold that spreads, 0 to 1 |
+| `spread` | 0.6 | How far the glow reaches, 0 to 1 |
+
+What spreads leaves where it came from, so the middle of a bright wall stays as it was drawn and
+only what is beside it brightens. With the defaults almost nothing glows by day. A lit window at
+night is far below that threshold: lower it as night falls, which costs nothing to change from frame
+to frame. The Earth view does this itself (`earthBloom`).
+
+Bloom, contact shadows, the grade and WebGL's ambient occlusion need reversed depth (`reverseDepthBuffer: true`), a context that
+can draw into float textures, sRGB output, and a tone mapping of `none`, `aces`, `agx` or `neutral`:
+they turn the drawn picture back into the light it stands for, so each needs a curve that can be
+undone. `renderer.frameEffectsAvailable` says whether all of that holds.
+
+A frame with effects is drawn into a target of the renderer's own, whichever canvas it ends on. If
+nearly every frame will have them, create the viewer with `offscreenFrame: true`: the canvas is then
+made without samples of its own, which would sit unused (about 90 MB at 2560 × 1440).
+
+Pins and labels registered with `renderer.drawAfterLens(object)` are drawn after the effects, and
+neither glow nor darken.
 
 ## Reflections
 

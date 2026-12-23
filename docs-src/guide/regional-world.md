@@ -98,6 +98,87 @@ rainforest's plants in Africa's moist forest ecoregions, the mangrove's on the G
 African, East African and Madagascar coasts and the African savanna's in the Sudanian and Sahelian
 savannas, each on the laterite earth Sentinel-2 shows round the houses, `fixed` against a host's
 lawn and grey paving (the African savanna's own scatter carries its earth palette directly).
+
+A profile's `rules` replant its `scatter` in the same way: each planting rule replaces the
+scatter's rule of the same `id`, a new id is added after them, and `omitRules` leaves some out. A
+region with its own trees and a habitat's shrubs, beds and ground cover costs only the rules that
+differ. The bundled catalog's prairie parkland, southeastern pine, north woods, Pampas, Willamette,
+Caribbean dry forest and Bengal delta are planted this way.
+
+### Measured ground, water and roofs
+
+The bundled catalog's colors and densities are measured, not guessed, in its authoring sources
+(`content/ecology/source`), and a habitat matched to photographs by hand keeps its own numbers:
+
+| Source | Holds | From |
+| --- | --- | --- |
+| `canopy-shares.mjs` | The share of parks, residential land and unmapped ground under trees, which `build-catalog.mjs` turns into trees a hectare for the habitat's own crown sizes | ESA WorldCover over OpenStreetMap land use |
+| `canopy-shares.mjs` (`woodsClosure`) | How closed each habitat's woods stand, which sets the least density of its `forest` rule | Hansen Global Forest Change over WorldCover's tree class |
+| `ground-colors.mjs` | Scrub, grassland, cropland, bare soil, beaches and town lawns, lifted a little to palette colors. Places mostly under trees are left out: a mapped wetland is often a swamp wood, and its color is its crowns' | Sentinel-2 surface reflectance |
+| `leaf-tones.mjs` | How far each plant's leaves move for its woods to read as they do from above | The same, over woodland |
+| `water-colors.mjs` | Each habitat's rivers, open water and ponds, and the named waters | The same, over water |
+| `roof-tones.mjs` | What a roof's color loses in its material and gains in sunlight | About 25,000 roofs, orthophotos beside rendered frames |
+
+Sunlight yellows what it falls on, and the paler a surface the more: about b* 4 on leaves, 6 on grass
+and 8 on dry pasture, in the bundled catalog's own light. A color measured as reflectance would be
+drawn that much too warm, so the sources take it off first (`SUNLIGHT` in `ground-colors.mjs`, and
+the ground tone grid's `TERRAIN_GROUND_TONE.sunlight`).
+
+A catalog's `waters` name rivers, lakes and bays whose color is not their habitat's. Each has a
+`path` of `[longitude, latitude]` points, a `reach` in meters to either side of it, and a `water`
+color, a `river` color or both. The nearest path within its reach answers, as a share of that reach,
+and what it leaves out stays the habitat's. A path is a corridor, not an outline: a pond inside it
+takes the river's color. The bundled catalog's courses are in `water-courses.mjs`.
+
+### Density, spacing and closed woods
+
+A rule plants one candidate in each jittered cell of a grid, and `minSpacing` keeps neighbors
+apart, so a rule can hold no more than about `900 / minSpacing²` plants a hectare however high its
+`densityPerHectare`: 278 at 1.8 m, 625 at 1.2 m. A rule asking for more than its spacing allows
+raises a `spacing_infeasible` notice. `clustering` thins further: with a `threshold` above zero, the
+ground under it is bare, which suits a savanna and leaves holes in a closed wood. The bundled
+habitats whose woods stand at least half closed use a threshold of zero for that reason.
+
+A tile keeps no more than its tier's cap of one rule's plants (12,000 at High on the finest
+level). The plants kept grow wider where the cap thinned them, up to 2.2 times, each by how much was
+cut around it, so a wood far from the camera covers the ground it covers up close.
+
+`edges` gathers a rule along the mapped edge of its own ground: within `within` meters it plants for
+`gain` times the cover, and away from the edge for `inside` times. Hedgerow trees stand round a field
+this way, and not in it. With `canopy`, the share gathered is the tree cover the host observed
+there, so a hedged county and an open one differ without a rule for either.
+
+`canopy` rules follow the terrain package's canopy grid ([terrain](terrain.md)): parks, homes and
+unmapped ground, and also fields, scrub, heath and mapped wetland, where the map says nothing of
+trees and trees are planted only where they were seen. Mapped woods read it too, but only to open:
+a wood stands as dense as its habitat's wherever a third of the ground or more was seen under trees,
+and a clearing the map draws as wood (round a lighthouse, over a bare cliff top) stays clear.
+
+What a canopy grid saw is a share of all the ground, roofs and streets with it, and the trees stand
+in what is between them, their crowns over the rest. So a rule plants as many trees as cover the
+share seen, in the share of the ground left open to it within 24 m (0.12 at the least), and a built
+block shows about as many as were seen over it. Two things make room for them between houses:
+
+- Trees up to 0.6 of their full height may stand at 0.45 of the rule's distance from an ordinary
+  building or a road (never under 2 m from a road), since that distance is a grown crown's. A
+  landmark keeps its own.
+- Where the trees seen would cover more than 0.6 of the ground open at the rule's own distances,
+  trees of any height stand at those nearer ones, no larger than 0.7 of their size: a tight block's
+  trees are in its side yards, against its fences and on its verges.
+
+`densityPerHectare` is what a rule may plant in the gaps, so a rule that follows a canopy grid
+needs far more than its habitat's average. `build-catalog.mjs` gives town and park rules 150 to 260
+trees a hectare, with `full` and `unknown` to match. At the 76 of its woods, Hollywood's narrow
+lots, an eighth of their ground under trees, could hold a fiftieth.
+
+`standHeight` is how tall a rule's taller plants stand as authored, in meters. Where the canopy grid
+measured the height of the trees (`heights`), the rule's plants scale by the ratio, from 0.3 to 1.35
+of their size, mapped woods included: wind-cut thicket on a dune, a young plantation and an old
+forest are then three heights of the same species. A crown narrows by the square root of the ratio,
+as a stunted tree's does, and a low stand is planted closer to cover as much, up to the rule's
+density. `build-catalog.mjs` sets it from the species of each tree rule (the height under which
+four fifths of the crowns' area stands); crops, orchards and shrubs have none.
+
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
@@ -425,6 +506,16 @@ colors. Snow on the ground is the weather's `snowCover`,
 set and changed without a remount and independent of the month; it dusts every plant above its
 snow line, leafless or not ([Snow cover](snow.md)).
 
+### Undergrowth on a wood's floor
+
+Shrubs and saplings under trees stand near the camera only. Past them the ground of a wood
+(`forestClasses`) is painted with undergrowth: leafy masses a few meters across over browner gaps
+of litter, with relief the sun lights, settling to one tone where a pixel covers more than a
+couple of meters. In `landcoverDetail` it is the second component below zero, minus how thick it
+stands: -1 where a wood is given no detail of its own. A profile that wants a bare or a thin floor
+names the class in its surface `detail`. Like all ground detail it blends across the boundary of
+two classes with their color.
+
 ### Alpine tree line
 
 Mountain forest gives out with height. The Earth tile adapter gives scatter a tree line by
@@ -438,9 +529,10 @@ tree line at sea level comes from the ecological atlas's tundra, not from this. 
 own `altitude` limits still apply; pass `treeline` to the worldgen kernel's scatter sampler to
 use the mechanism elsewhere.
 
-The ordinary architectural catalog supplies 741 recipes across 39 construction families and nine
+The ordinary architectural catalog supplies 820 recipes across 43 construction families and nine
 uses: detached homes, attached homes, apartments, commercial, towers, civic, industrial, farm
-buildings, and places of worship. Mapped use wins over neighborhood inference. Taller measured
+buildings, and places of worship. Three families (Japan; China, Korea and Taiwan; mainland
+Southeast Asia) add a tenth, the halls of their temples. Mapped use wins over neighborhood inference. Taller measured
 residential buildings select compatible apartment recipes; source footprint, height, and levels
 still control the generated geometry. Named precedents from the 120-entry structure library
 remain available explicitly. Without evidence of age, the ordinary catalog does not randomly
@@ -569,6 +661,11 @@ profiles include cane and plantation forms. These mixtures are authored visual p
 acreage statistics or a claim about this year's crop. The current Protomaps basemap collapses
 some agricultural classes to farmland and does not generally retain crop tags, so inference
 remains important even where field outlines are mapped.
+
+Where the terrain package carries a land cover grid, a field most of whose ground was classified as
+grass draws from the mixture's pastures, and one classified as cropland from its other crops, so a
+Welsh hillside is grazed and the plain below it plowed. `pasture` in a profile's agriculture is the
+region's own pasture color, in place of the crop's one color for the world.
 
 The pure `prepareAgricultureTile` adapter derives matching surface and scatter parameters in
 workers and the renderer. It retains holes, rejects roads/buildings/water and steep slopes,

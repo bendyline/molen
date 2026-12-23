@@ -129,7 +129,9 @@ export interface AmbientHandle {
   setPolicy(policy: DeepPartial<AmbientPolicy>): void;
   /** Host budget: caps and ring size (not recorded; hosts reapply after a restore). */
   setBudget(budget: AmbientBudget): void;
-  /** Extra solids cars yield to (e.g. the walking player). */
+  /**
+   * Extra solids cars yield to (e.g. the walking player); those marked `rail` stop trains too.
+   */
   setSolids(solids: readonly AmbientSolid[]): void;
   policy(): AmbientPolicy;
   stats(): AmbientStats;

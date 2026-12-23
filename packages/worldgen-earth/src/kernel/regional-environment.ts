@@ -18,6 +18,7 @@ import {
   type RegionalLibrary,
   type RegionalSelection,
 } from './regional-content';
+import { createRegionalWaters, type RegionalWaterColors } from './regional-waters';
 import { alpineTreeline } from './treeline';
 import {
   createWildlifeRangeResolver,
@@ -50,6 +51,11 @@ export interface RegionalEnvironment {
    * `vegetationMonth` its `surface` is the ground in that month (`ground`), as from `at`.
    */
   scatterAt(x: number, z: number): ScatterDoc | undefined;
+  /**
+   * The colors of water seen from above at a point: a named water's where one is near (a catalog's
+   * `waters`), else the habitat's `surface.water`, `.river` and `.pond`; absent where neither names one.
+   */
+  waterAt(x: number, z: number): RegionalWaterColors;
   /**
    * A rule set's ground at `z` in this environment's month: its season's colors when one holds
    * there (`surfaceInMonth`, the hemisphere from `z`), else `surface` itself. For callers that
@@ -157,6 +163,16 @@ export function createRegionalEnvironment(
   );
   const at = (x: number, z: number) => selectAt(x, z, true);
   const scatterAt = (x: number, z: number) => selectAt(x, z, scatterRegions.size > 0).scatter;
+  const namedWaterAt = createRegionalWaters([...library.waters.values()], metersPerUnit);
+  const waterAt = (x: number, z: number): RegionalWaterColors => {
+    const surface = scatterAt(x, z)?.surface;
+    return {
+      ...(surface?.water !== undefined ? { water: surface.water } : {}),
+      ...(surface?.river !== undefined ? { river: surface.river } : {}),
+      ...(surface?.pond !== undefined ? { pond: surface.pond } : {}),
+      ...namedWaterAt(x, z),
+    };
+  };
   const shoreAt = (x: number, z: number) => selectAt(x, z, shoreUsesRegions).shore;
   const agricultureUsesRegions = library.profiles.some(
     (profile) => profile.agriculture !== undefined && profile.match.regions !== undefined,
@@ -169,6 +185,7 @@ export function createRegionalEnvironment(
     wildlifeRanges,
     at,
     scatterAt,
+    waterAt,
     agricultureAt: (x, z) => selectAt(x, z, agricultureUsesRegions),
     modelAt,
     seasonAt,
@@ -245,7 +262,7 @@ export function createRegionalEnvironment(
         defaults: first?.defaults ?? {
           avoid: { roads: 5, buildings: 3, water: 1.5 },
           slopeMax: 0.75,
-          lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 9000 },
+          lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 12_000 },
         },
         rules: sources.flatMap((source) =>
           source.rules.map((rule) => {

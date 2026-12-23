@@ -223,12 +223,24 @@ for (const [id, title] of additionalArchitectureRegions)
 const subnational = [
   // Brick rows and clapboard from the Chesapeake to the Maritimes and the lower Great Lakes.
   ['us.northeast', 'Northeastern North America', [-80.6, 38.8, -66.9, 47.5], 'north_america', 9],
+  // The Mall, the Federal Triangle and the Southwest Federal Center: limestone, not brick.
+  [
+    'us.federal_core',
+    'Washington monumental core',
+    [-77.052, 38.88, -77.003, 38.9005],
+    'north_america',
+    12,
+  ],
   // The Cyclades: whitewashed flat-roofed houses, unlike the tiled mainland.
   ['gr.aegean', 'Aegean islands', [24.2, 36.2, 26.4, 37.98], 'greece', 12],
   // Provence, Languedoc, Roussillon and Corsica: render and Roman tile, not slate.
   ['fr.midi', 'Mediterranean France', [1.6, 41.3, 9.7, 44.4], 'france', 10],
   // Bath and the Cotswolds: oolitic limestone in every wall, not brick.
   ['gb.limestone', 'English limestone belt', [-2.75, 51.2, -1.45, 52.15], 'britain', 9],
+  // Scotland and north Northumberland: sandstone and harl under slate.
+  ['gb.scotland', 'Scotland', [-8.7, 55.05, -0.7, 60.9], 'britain', 9],
+  // Wales: render and dark stone under slate. Stops short of Merseyside and Somerset.
+  ['gb.wales', 'Wales', [-5.4, 51.36, -2.98, 53.36], 'britain', 8],
   // Tuscany, Umbria and the Marche: hill towns of bare stone and brick.
   ['it.central', 'Central Italy', [10.0, 42.3, 13.4, 44.1], 'italy', 9],
   // The Rif: limewashed and blue-washed towns, half of them tiled.

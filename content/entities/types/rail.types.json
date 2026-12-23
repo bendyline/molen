@@ -5,7 +5,7 @@
   "doc": "North American locomotives, passenger cars and freight cars for track-guided consists, and the Alweg straddle-beam monorail.",
   "types": {
     "molen.entities.rail.ge_es44ac": {
-      "doc": "GE ES44AC (Evolution Series): six-axle AC road freight locomotive with a wide-nose safety cab, C-C Hi-Ad trucks with 42 in wheels, dynamic-brake housing behind the cab and the flared radiator section at the rear, in a generic two-tone livery. Full cab interior (desktop console, live throttle and automatic brake handles, engineer and conductor seats). Drives on track: steering is locked, power at the rail limits tractive effort above starting speed.",
+      "doc": "GE ES44AC (Evolution Series): six-axle AC road freight locomotive with a wide-nose safety cab, C-C trucks with 42 in wheels, dynamic-brake housing behind the cab and the flared radiator section at the rear, in a generic two-tone livery. Full cab interior (three-screen console and a control pedestal with live throttle and automatic brake handles, engineer and conductor seats). Drives on track: steering is locked, power at the rail limits tractive effort above starting speed.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -40,7 +40,7 @@
             "brakeDeceleration": 0.6,
             "maxSteer": 0,
             "grip": 3,
-            "driverEye": [-0.72, 3.22, 7.85],
+            "driverEye": [-0.85, 3.5, 7.85],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
             "rollingResistance": 0.012,
@@ -58,7 +58,8 @@
               "power": 3100000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [[1.26, 1.82, 10.71], [-1.26, 1.82, 10.71]]
           },
           "visual": {
             "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4", "axle-5", "axle-6"],
@@ -81,8 +82,8 @@
                   "node": "brake-handle",
                   "source": "brake",
                   "property": "rotation",
-                  "axis": "y",
-                  "scale": -0.7,
+                  "axis": "x",
+                  "scale": -0.45,
                   "responseSeconds": 0.3
                 }
               ]
@@ -110,16 +111,16 @@
             {
               "id": "driver",
               "role": "driver",
-              "position": [-0.72, 3.22, 7.85]
+              "position": [-0.85, 3.5, 7.85]
             },
             {
               "id": "conductor",
               "role": "passenger",
-              "position": [0.72, 3.22, 7.85]
+              "position": [0.85, 3.5, 7.85]
             }
           ],
-          "entries": [[1.81, 0.45, 10.28], [-1.81, 0.45, 10.28]],
-          "exits": [[2.46, 0, 10.28], [-2.46, 0, 10.28]],
+          "entries": [[1.81, 0.45, 10.34], [-1.81, 0.45, 10.34]],
+          "exits": [[2.46, 0, 10.34], [-2.46, 0, 10.34]],
           "reach": 3
         },
         "ambientRole": {
@@ -191,7 +192,7 @@
       "assets": ["molen.entities.rail.ge_es44ac"]
     },
     "molen.entities.rail.emd_gp38_2": {
-      "doc": "EMD GP38-2: four-axle road switcher for yards and locals, with a low short hood, standard cab, Blomberg B trucks with 40 in wheels, dynamic-brake blister and two radiator fans, in a generic two-tone livery. Full cab interior (AAR control stand, 26L brake stand, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
+      "doc": "EMD GP38-2: four-axle road switcher for yards and locals, with a low short hood, standard cab, Blomberg B trucks with 40 in wheels, dynamic-brake blister and two radiator fans, in a generic two-tone livery. Full cab interior (upright AAR control stand with live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -226,7 +227,7 @@
             "brakeDeceleration": 0.6,
             "maxSteer": 0,
             "grip": 3,
-            "driverEye": [-0.72, 3.07, 5.4],
+            "driverEye": [-0.92, 3.3, 5.4],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
             "rollingResistance": 0.012,
@@ -244,7 +245,8 @@
               "power": 1400000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [[1.265, 1.69, 8.66], [-1.265, 1.69, 8.66]]
           },
           "visual": {
             "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
@@ -257,8 +259,8 @@
                   "node": "throttle-handle",
                   "source": "throttle",
                   "property": "rotation",
-                  "axis": "x",
-                  "scale": -0.45,
+                  "axis": "y",
+                  "scale": 0.5,
                   "min": -0.5,
                   "max": 0.5,
                   "responseSeconds": 0.2
@@ -268,7 +270,7 @@
                   "source": "brake",
                   "property": "rotation",
                   "axis": "y",
-                  "scale": -0.7,
+                  "scale": 0.7,
                   "responseSeconds": 0.3
                 }
               ]
@@ -296,12 +298,12 @@
             {
               "id": "driver",
               "role": "driver",
-              "position": [-0.72, 3.07, 5.4]
+              "position": [-0.92, 3.3, 5.4]
             },
             {
               "id": "conductor",
               "role": "passenger",
-              "position": [0.72, 3.07, 5.4]
+              "position": [0.92, 3.3, 5.4]
             }
           ],
           "entries": [[1.815, 0.45, 8.25], [-1.815, 0.45, 8.25]],
@@ -367,7 +369,7 @@
       "assets": ["molen.entities.rail.emd_gp38_2"]
     },
     "molen.entities.rail.mpi_mp36ph_3c": {
-      "doc": "MPI MP36PH-3C: cab-forward commuter passenger locomotive with a full-width cowl carbody, raked windscreen, head-end-power compartment behind the cab, Blomberg B trucks with 40 in wheels, in a generic commuter livery (rail-livery-stripe band, rail-livery-accent pinstripe). Full cab interior (desktop console, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
+      "doc": "MPI MP36PH-3C: cab-forward commuter passenger locomotive with a full-width cowl carbody, a rounded nose with a swept-back windscreen, head-end-power compartment behind the cab, Blomberg B trucks with 40 in wheels, in a generic commuter livery (rail-livery-stripe band, rail-livery-accent pinstripe). Full cab interior (full-width desk, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -402,7 +404,7 @@
             "brakeDeceleration": 0.6,
             "maxSteer": 0,
             "grip": 3,
-            "driverEye": [-0.72, 3.25, 8.05],
+            "driverEye": [-0.75, 3.3, 7.4],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
             "rollingResistance": 0.012,
@@ -420,7 +422,8 @@
               "power": 2200000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [[1.26, 1.662, 9.383], [-1.26, 1.662, 9.383]]
           },
           "visual": {
             "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
@@ -472,16 +475,16 @@
             {
               "id": "driver",
               "role": "driver",
-              "position": [-0.72, 3.25, 8.05]
+              "position": [-0.75, 3.3, 7.4]
             },
             {
               "id": "conductor",
               "role": "passenger",
-              "position": [0.72, 3.25, 8.05]
+              "position": [0.75, 3.3, 7.4]
             }
           ],
-          "entries": [[1.8, 0.45, 7.35], [-1.8, 0.45, 7.35]],
-          "exits": [[2.5, 0, 7.35], [-2.5, 0, 7.35]],
+          "entries": [[1.8, 0.45, 5.075], [-1.8, 0.45, 5.075]],
+          "exits": [[2.5, 0, 5.075], [-2.5, 0, 5.075]],
           "reach": 3
         },
         "ambientRole": {
@@ -521,7 +524,7 @@
       "assets": ["molen.entities.rail.mpi_mp36ph_3c"]
     },
     "molen.entities.rail.bombardier_bilevel_coach": {
-      "doc": "Bombardier BiLevel commuter coach: low-floor lower level between the trucks, upper level under the characteristic sloping upper sides, intermediate-level vestibules over the trucks with side doors, seats on both levels, stairs, luggage racks and ceiling lights. Unpowered car for track-guided consists; passengers board through the passenger seats.",
+      "doc": "Bombardier BiLevel commuter coach: low-floor lower level between the trucks with two double doors a side, upper level under the characteristic sloping upper sides, intermediate levels over the trucks under a roof that falls toward the ends, seats on both levels, stairs, luggage racks and ceiling lights. Unpowered car for track-guided consists; passengers board through the passenger seats.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -647,23 +650,23 @@
             {
               "id": "vestibule",
               "role": "passenger",
-              "position": [0, 2.9, -10.35]
+              "position": [0, 2.22, -5.5]
             }
           ],
           "entries": [
-            [1.785, 0.55, 10.35],
-            [-1.785, 0.55, 10.35],
-            [1.785, 0.55, -10.35],
-            [-1.785, 0.55, -10.35]
+            [1.785, 0.55, 5.5],
+            [-1.785, 0.55, 5.5],
+            [1.785, 0.55, -5.5],
+            [-1.785, 0.55, -5.5]
           ],
-          "exits": [[2.385, 0, 10.35], [-2.385, 0, 10.35], [2.385, 0, -10.35], [-2.385, 0, -10.35]],
+          "exits": [[2.385, 0, 5.5], [-2.385, 0, 5.5], [2.385, 0, -5.5], [-2.385, 0, -5.5]],
           "reach": 3
         }
       },
       "assets": ["molen.entities.rail.bombardier_bilevel_coach"]
     },
     "molen.entities.rail.bombardier_bilevel_cab_car": {
-      "doc": "Bombardier BiLevel commuter cab car: the BiLevel coach with an operating cab at the front (+Z) end (windscreen, headlights, ditch lights, horn, driver desk and seat with live throttle and brake handles) for push-pull service. Unpowered: it leads a consist pushed by a locomotive; passengers board through the passenger seats.",
+      "doc": "Bombardier BiLevel commuter cab car: the BiLevel coach with an operating cab at the front (+Z) end (two windscreens beside the end door, headlights, ditch lights, horn, a corner control stand and seat with live throttle and brake handles) for push-pull service. Unpowered: it leads a consist pushed by a locomotive; passengers board through the passenger seats.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -698,7 +701,7 @@
             "brakeDeceleration": 0.9,
             "maxSteer": 0,
             "grip": 3,
-            "driverEye": [-0.7, 3, 11.65],
+            "driverEye": [-0.88, 2.8, 11.6],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
             "rollingResistance": 0.012,
@@ -716,7 +719,8 @@
               "power": 0,
               "gauge": 1.435,
               "profile": "coach"
-            }
+            },
+            "headlamps": [[0.14, 3.88, 12.8], [-0.14, 3.88, 12.8]]
           },
           "visual": {
             "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
@@ -768,7 +772,7 @@
             {
               "id": "driver",
               "role": "driver",
-              "position": [-0.7, 3, 11.65]
+              "position": [-0.88, 2.8, 11.6]
             },
             {
               "id": "upper-left-1",
@@ -813,16 +817,16 @@
             {
               "id": "vestibule",
               "role": "passenger",
-              "position": [0, 2.9, -10.35]
+              "position": [0, 2.22, -5.5]
             }
           ],
           "entries": [
-            [1.785, 0.55, 10.35],
-            [-1.785, 0.55, 10.35],
-            [1.785, 0.55, -10.35],
-            [-1.785, 0.55, -10.35]
+            [1.785, 0.55, 5.5],
+            [-1.785, 0.55, 5.5],
+            [1.785, 0.55, -5.5],
+            [-1.785, 0.55, -5.5]
           ],
-          "exits": [[2.385, 0, 10.35], [-2.385, 0, 10.35], [2.385, 0, -10.35], [-2.385, 0, -10.35]],
+          "exits": [[2.385, 0, 5.5], [-2.385, 0, 5.5], [2.385, 0, -5.5], [-2.385, 0, -5.5]],
           "reach": 3
         }
       },
@@ -910,7 +914,7 @@
       "assets": ["molen.entities.rail.boxcar_50ft"]
     },
     "molen.entities.rail.covered_hopper": {
-      "doc": "Three-bay 5,161 cu ft covered hopper for grain and plastics: exterior-post sides, sloped end sheets over end platforms, three hopper bays with outlet gates, continuous roof trough hatch. Unpowered car for track-guided consists; vehicle.color repaints the carbody.",
+      "doc": "Three-bay 5,161 cu ft covered hopper for grain and plastics: smooth bowed sides on a full-length side sill, sloped end sheets on open end frames over platforms, three hopper bays with outlet gates, continuous roof trough hatch between running boards. Unpowered car for track-guided consists; vehicle.color repaints the carbody.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -1153,7 +1157,7 @@
       "assets": ["molen.entities.rail.well_car_double_stack"]
     },
     "molen.entities.rail.autorack_enclosed": {
-      "doc": "89 ft enclosed bi-level autorack: flatcar with a fishbelly centre sill under a fully enclosed rack of perforated side panels, arched roof and two-leaf end doors. Unpowered car for track-guided consists; vehicle.color repaints the rack frame, posts and fascia.",
+      "doc": "89 ft enclosed bi-level autorack: flatcar with a fishbelly centre sill under a fully enclosed rack of galvanised side panels between painted posts, a ribbed galvanised roof and solid two-leaf end doors. Unpowered car for track-guided consists; vehicle.color repaints the rack frame, posts, end doors and flatcar.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -1169,7 +1173,7 @@
         },
         "vehicle": {
           "kind": "molen.entities.rail.autorack_enclosed",
-          "color": "#c9c7be",
+          "color": "#c39c48",
           "spec": {
             "label": "89 ft enclosed bi-level autorack",
             "bodyStyle": "freight-car",
@@ -1315,7 +1319,7 @@
       "assets": ["molen.entities.rail.gondola_52ft"]
     },
     "molen.entities.rail.centerbeam_flatcar": {
-      "doc": "73 ft centerbeam flatcar: open lattice centre partition between end bulkheads over a fishbelly centre sill, loaded with wrapped lumber bundles leaning on the beam and strapped to side-sill winches (node load). Unpowered car for track-guided consists; vehicle.color repaints the car.",
+      "doc": "73 ft centerbeam flatcar: open lattice centre partition between end bulkheads over a fishbelly centre sill, loaded with wrapped and bare lumber bundles leaning on the beam and strapped to side-sill winches (node load). Unpowered car for track-guided consists; vehicle.color repaints the car.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -1396,7 +1400,7 @@
       "assets": ["molen.entities.rail.centerbeam_flatcar"]
     },
     "molen.entities.rail.alweg_monorail_cab": {
-      "doc": "Alweg straddle-beam monorail cab car, after the 1962 Seattle Center trains: a streamlined nose at the front (+Z) with a wraparound windscreen, low headlights and a driver's desk with live throttle and brake handles, the window band and roof in aluminium over a livery-coloured lower body (vehicle.color) with a sill stripe, two sliding double doors a side, back-to-back benches on the wheel-housing hump over the rear truck, transverse seat pairs and a dark gangway bellows at the articulated rear end. A train is cab + car + car + cab, the rear cab coupled turned round. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide (1.24 m beyond the trucks) rising to y = +0.30, and the floor is at y = +0.95, platform height. Powered (electric traction on both trucks); passengers board through the side doors from the platform.",
+      "doc": "Alweg straddle-beam monorail cab car, after the 1962 Seattle Center trains: a streamlined nose at the front (+Z) with a wraparound windscreen, round headlights and a driver's desk with live throttle and brake handles, the window band and roof in aluminium with skylights along the roof edges, a livery-coloured lower side and seat trim (vehicle.color) with a sill stripe over a fluted aluminium skirt, two sliding double doors a side, back-to-back benches on the wheel-housing hump over the rear truck, transverse seat pairs and a dark gangway bellows at the articulated rear end. A train is cab + car + car + cab, the rear cab coupled turned round. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide (1.24 m beyond the trucks) rising to y = +0.30, and the floor is at y = +0.95, platform height. Powered (electric traction on both trucks); passengers board through the side doors from the platform.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],
@@ -1450,7 +1454,7 @@
               "gauge": 1.435,
               "profile": "coach"
             },
-            "headlamps": [[0.787, 0.549, 5.108], [-0.787, 0.549, 5.108]]
+            "headlamps": [[0.788, 0.821, 5.099], [-0.788, 0.821, 5.099]]
           },
           "visual": {
             "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
@@ -1543,7 +1547,7 @@
       "assets": ["molen.entities.rail.alweg_monorail_cab"]
     },
     "molen.entities.rail.alweg_monorail_car": {
-      "doc": "Alweg straddle-beam monorail intermediate car, after the 1962 Seattle Center trains: the window band and roof in aluminium over a livery-coloured lower body (vehicle.color) with a sill stripe, two sliding double doors a side over the trucks, back-to-back benches on the wheel-housing humps, a bay of transverse seat pairs between them, and dark gangway bellows at both articulated ends. A train is cab + car + car + cab. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide rising to y = +0.30, and the floor is at y = +0.95, platform height. Unpowered: the cab cars drive the train; passengers board through the side doors from the platform.",
+      "doc": "Alweg straddle-beam monorail intermediate car, after the 1962 Seattle Center trains: the window band and roof in aluminium with skylights along the roof edges, a livery-coloured lower side and seat trim (vehicle.color) with a sill stripe over a fluted aluminium skirt, two sliding double doors a side over the trucks, back-to-back benches on the wheel-housing humps, a bay of transverse seat pairs between them, and dark gangway bellows at both articulated ends. A train is cab + car + car + cab. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide rising to y = +0.30, and the floor is at y = +0.95, platform height. Unpowered: the cab cars drive the train; passengers board through the side doors from the platform.",
       "components": {
         "transform": {
           "pos": [0, 0, 0],

@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Honda N-BOX (6BA-JF5) rear](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(6BA-JF5)_rear.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (rear three-quarter)
 - [3rd generation Honda N-BOX Custom](https://commons.wikimedia.org/wiki/File:3rd_generation_Honda_N-BOX_Custom.jpg) — TTTNIS, CC0 (side, shallow angle; proportion reference)
 - [Honda N-BOX (3rd generation)](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(3rd_generation).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/honda-n-box-2024.mjs`: a tall flat-sided box on small wheels with black windscreen posts, slim upright tail lamps and the sliding door's track along the rear quarter. The body-colour panel between the ringed lamps is pierced with a field of small dark holes; there are far fewer of them than on the real panel and they are drawn on the surface, not cut through it. The badge is a blank ring. The cabin is pale, with a high instrument screen seen over the wheel rim.

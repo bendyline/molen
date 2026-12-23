@@ -346,6 +346,23 @@ export class SkyVisual {
   }
 
   /**
+   * The sky as the dome draws it, clear: the horizon's color into `horizon` and the zenith's into
+   * `zenith`, between which it goes by the sine of the elevation to the power 0.45. Returns the
+   * share of it that clouds cover.
+   */
+  drawnSky(horizon: THREE.Color, zenith: THREE.Color): number {
+    const { daylight } = this.currentFrame;
+    const brightness = this.data.dome?.brightness ?? 1;
+    this.horizonColor(horizon).multiplyScalar(brightness);
+    zenith
+      .copy(this.palette.nightZenith)
+      .multiplyScalar(this.lift)
+      .lerp(this.palette.dayZenith, daylight)
+      .multiplyScalar(brightness);
+    return this.currentReflections?.clouds ?? 0;
+  }
+
+  /**
    * This frame's horizon palette color before the dome's drawn brightness: the night horizon
    * (lifted at night by `dome.nightBrightness` and the Moon) toward the day horizon by daylight.
    * Hosts that fog toward the drawn horizon start from it, so hazed ground meets the sky at night.
@@ -726,6 +743,7 @@ export class SkyVisual {
       zenith: add(state.zenith, radiance),
       horizon: add(state.horizon, radiance),
       ground: add(state.ground, radiance * NIGHT_GROUND_ALBEDO),
+      fill: [color.r * radiance, color.g * radiance, color.b * radiance],
     };
     this.currentFrame.nightSky = [color.r * radiance, color.g * radiance, color.b * radiance];
   }

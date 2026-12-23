@@ -136,6 +136,7 @@ const SIDEWALK_LIFT = 0.14;
 function edgeParking(draft: EdgeDraft, path: TerrainLinePath): number {
   const reserve = draft.parkingReserve ?? 0;
   if (draft.class !== 'road' || !(reserve > 0)) return 0;
+  if (draft.parkingBoth === true) return reserve;
   return (draft.parkingSide ?? curbParkingEdgeSide(path.points, draft.name)) * reserve;
 }
 const SIDEWALK_KINDS: ReadonlySet<string> = new Set([
@@ -601,6 +602,7 @@ export class TransportNetwork implements GraphStore {
         lanes: [],
         ...(draft.name !== undefined ? { name: draft.name } : {}),
         ...(parking !== 0 ? { parking } : {}),
+        ...(parking !== 0 && draft.parkingBoth === true ? { parkingBoth: true as const } : {}),
       };
       const inferSidewalks =
         walkSegments !== undefined &&
@@ -689,16 +691,16 @@ export class TransportNetwork implements GraphStore {
       counts[cls] = (counts[cls] ?? 0) + 1;
     };
     if (draft.class === 'road') {
-      // A residential street's parking curb (TransportEdge.parking), where the painter parks
-      // cars: the lanes keep to the rest of the carriageway. `curb` is 1 for the curb right of
-      // the path, -1 for the left one; `shift` moves the lanes away from it (+ is right).
+      // A street's parking curb (TransportEdge.parking), where the painter parks cars: the lanes
+      // keep to the rest of the carriageway. `parking` is positive for the curb right of the
+      // path, negative for the left one; `shift` moves the lanes away from it (+ is right).
+      // Between two rows of parked cars they stay where they are.
       const parking = edge.parking ?? 0;
-      const curb = dmath.sign(parking);
-      const reserve = dmath.abs(parking);
-      const carriage = draft.width - reserve;
-      const shift = -parking / 2;
+      const both = edge.parkingBoth === true;
+      const carriage = draft.width - dmath.abs(parking) * (both ? 2 : 1);
+      const shift = both ? 0 : -parking / 2;
       const total =
-        curb === 0
+        parking === 0
           ? draft.lanes
           : dmath.min(draft.lanes, roadLanes({ oneway: draft.oneway }, carriage).total);
       const width = carriage / total;

@@ -64,6 +64,8 @@ export interface EarthHarborBoatType {
   cruise?: number;
   /** Ferries keep to their mapped routes and never moor here. */
   waterway?: 'ferry' | 'channel';
+  /** How common it is among boats of its size and rig (default 1); 0 leaves it out. */
+  weight?: number;
 }
 
 export interface EarthHarborsOptions {
@@ -71,6 +73,12 @@ export interface EarthHarborsOptions {
   wakes?: { disturb(x: number, z: number, strength: number): void };
   parent: THREE.Object3D;
   boats: readonly EarthHarborBoatType[];
+  /**
+   * The boats found at absolute X/Z, weighted for that place (`EarthHarborFleet.boatsAt`): what a
+   * tile moors and what sets out near the camera. The same array for the same mixture; without it,
+   * `boats` everywhere.
+   */
+  boatsAt?: (x: number, z: number) => readonly EarthHarborBoatType[];
   /** Hull paints of a type (its livery variants' body colors). */
   paints?: (type: string) => readonly string[];
   loadModel(type: string, signal?: AbortSignal): Promise<THREE.Object3D | undefined>;
@@ -224,15 +232,27 @@ const MARINA = /^(marina|yacht_club|harbour|harbor)$/;
 const BOATING =
   /^(boat_rental|boat|boat_sales|boat_storage|boat_repair|slipway|sailmaker|ship_chandler)$/;
 
+/** Whether harbors draw a boat type at all: ferries keep to their routes, ships to deep water. */
+function inHarbors(boat: EarthHarborBoatType): boolean {
+  return boat.waterway !== 'ferry' && boat.length <= 30;
+}
+
+/** The kinds that moor and the kinds under way. */
+export interface EarthHarborKinds {
+  moored: HarborBoatKind[];
+  cruising: HarborCruisingKind[];
+}
+
 /** Kinds that moor and kinds under way, from the content's ambient vessel types. */
 export function earthHarborKinds(
   boats: readonly EarthHarborBoatType[],
   paints: (type: string) => readonly string[] = () => [],
-): { moored: HarborBoatKind[]; cruising: HarborCruisingKind[] } {
+): EarthHarborKinds {
   const moored: HarborBoatKind[] = [];
   const cruising: HarborCruisingKind[] = [];
   for (const boat of boats) {
-    if (boat.waterway === 'ferry' || boat.length > 30) continue;
+    const share = boat.weight ?? 1;
+    if (!inHarbors(boat) || !(share > 0)) continue;
     const sails = (boat.height ?? 0) > boat.length * 0.8;
     const small = boat.length < 9;
     const big = boat.length >= 14;
@@ -242,11 +262,11 @@ export function earthHarborKinds(
       length: boat.length,
       width: boat.width,
       weights: big
-        ? { marina: 0.04, private: 0, commercial: 1 }
+        ? { marina: 0.04 * share, private: 0, commercial: share }
         : {
-            marina: sails ? 1.3 : small ? 0.9 : 0.55,
-            private: sails ? 0.35 : small ? 1 : 0.3,
-            commercial: sails ? 0.1 : small ? 0.2 : 0.8,
+            marina: (sails ? 1.3 : small ? 0.9 : 0.55) * share,
+            private: (sails ? 0.35 : small ? 1 : 0.3) * share,
+            commercial: (sails ? 0.1 : small ? 0.2 : 0.8) * share,
           },
       paints: colors,
     });
@@ -257,7 +277,7 @@ export function earthHarborKinds(
       cruise: Math.max(2, Math.min(13, boat.cruise ?? 5)),
       turnRate: big ? 0.1 : sails ? 0.2 : small ? 0.4 : 0.16,
       clearance: Math.max(10, boat.length * 1.3),
-      weight: big ? 0.15 : sails ? 0.9 : small ? 1 : 0.45,
+      weight: (big ? 0.15 : sails ? 0.9 : small ? 1 : 0.45) * share,
       sails,
       planing: small && !sails,
       paints: colors,
@@ -286,8 +306,8 @@ export class EarthHarbors implements SemanticTileObserver {
   private readonly anchorGroup = new THREE.Group();
   private readonly tiles = new Map<THREE.Object3D, HarborTile>();
   private readonly pending: Pending[] = [];
-  private readonly moored: HarborBoatKind[];
-  private readonly cruisingKinds: HarborCruisingKind[];
+  /** The kinds of each boat list {@link EarthHarborsOptions.boatsAt} has given (or `boats`). */
+  private readonly kinds = new Map<readonly EarthHarborBoatType[], EarthHarborKinds>();
   private readonly cruising: HarborCruising;
   private readonly sizes = new Map<string, { length: number; width: number; height: number }>();
   private readonly models = new Map<string, ModelParts | null>();
@@ -331,10 +351,7 @@ export class EarthHarbors implements SemanticTileObserver {
     this.anchorGroup.name = 'harbors:anchor';
     this.object.add(this.anchorGroup);
     options.parent.add(this.object);
-    const kinds = earthHarborKinds(options.boats, options.paints);
-    this.moored = kinds.moored;
-    this.cruisingKinds = kinds.cruising;
-    this.cruising = new HarborCruising(this.cruisingKinds);
+    this.cruising = new HarborCruising((x, z) => this.kindsAt(x, z).cruising);
     for (const boat of options.boats)
       this.sizes.set(boat.id, {
         length: boat.length,
@@ -355,7 +372,18 @@ export class EarthHarbors implements SemanticTileObserver {
 
   /** Whether there is anything to moor or sail (no vessel types: the harbors stay empty). */
   get active(): boolean {
-    return this.moored.length > 0 || this.cruisingKinds.length > 0;
+    return this.options.boats.some(inHarbors);
+  }
+
+  /** The kinds that moor and sail at X/Z. */
+  private kindsAt(x: number, z: number): EarthHarborKinds {
+    const boats = this.options.boatsAt?.(x, z) ?? this.options.boats;
+    let kinds = this.kinds.get(boats);
+    if (kinds === undefined) {
+      kinds = earthHarborKinds(boats, this.options.paints);
+      this.kinds.set(boats, kinds);
+    }
+    return kinds;
   }
 
   // --- SemanticTileObserver ---
@@ -774,7 +802,9 @@ export class EarthHarbors implements SemanticTileObserver {
       solids,
       anchors,
     };
-    entry.moorings = yield* placeHarborMoorings(shapes, this.moored);
+    // One mixture a tile, as parked cars have.
+    const kinds = this.kindsAt(ox + size / 2, oz + size / 2);
+    entry.moorings = yield* placeHarborMoorings(shapes, kinds.moored);
     yield* this.rasterize(entry, shapes);
     yield;
     entry.decks = dockDecks(docks, water, ox, oz);

@@ -10,16 +10,17 @@ import {
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import {
+  CELL_VERTEX_STRIDE,
   cellNightSeed,
   type PreparedBuildingCell,
   prepareBuildingCells,
   QUANTIZED_MAX,
 } from '../kernel/building-cells';
-import type { MeshBuffers } from '../kernel/types';
-import { paddedVec3Attribute } from './color-attribute';
+import type { MaterialSlot, MeshBuffers } from '../kernel/types';
+import { paddedVec3Attribute, textureCoordinateAttribute } from './color-attribute';
 import { bindMaterialGroups } from './material-groups';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from './screen-space-lod';
-import type { WorldgenMaterialSet } from './upload';
+import type { NumberedSurfaces, WorldgenMaterialSet } from './upload';
 
 /**
  * The set's materials for vertices colored with their surface means, as prepared cells are: a
@@ -28,6 +29,34 @@ import type { WorldgenMaterialSet } from './upload';
 function meanColoredMaterials(materials: WorldgenMaterialSet): WorldgenMaterialSet {
   const mean = materials.meanColoredMaterialFor?.bind(materials);
   return mean === undefined ? materials : { materialFor: mean, generatedMaterialFor: mean };
+}
+
+/** Normals whose surface bytes are numbers of `NumberedSurfaces`, not places in their cell. */
+const numberedNormals = new WeakSet<Int8Array>();
+
+/**
+ * Number a cell's vertices for materials shared across surfaces: `materials.numbered`'s number in
+ * place of each vertex's group. A cell drawn again, by whichever set, keeps its numbers.
+ */
+function numberSurfaces(cell: PreparedBuildingCell, surfaces: NumberedSurfaces): void {
+  const numbers = cell.groups.map(({ slot, materialRef }) => surfaces.numberOf(slot, materialRef));
+  if (numberedNormals.has(cell.normals)) return;
+  numberedNormals.add(cell.normals);
+  const { normals } = cell;
+  for (let at = 3; at < normals.length; at += CELL_VERTEX_STRIDE)
+    normals[at] = (numbers[(normals[at] as number) + 128] ?? 0) - 128;
+}
+
+/** The cell's materials: those shared across surfaces first, one for each surface that has none. */
+function sharedMaterials(
+  surfaces: NumberedSurfaces,
+  others: WorldgenMaterialSet,
+): WorldgenMaterialSet {
+  const materialFor = (slot: MaterialSlot, ref: string): THREE.Material =>
+    surfaces.numberOf(slot, ref) === undefined
+      ? others.materialFor(slot, ref)
+      : surfaces.materialFor(slot);
+  return { materialFor, generatedMaterialFor: materialFor };
 }
 
 /**
@@ -82,12 +111,18 @@ export function createBuildingCellLod(
   const attributes = {
     position: paddedVec3Attribute(cell.positions),
     normal: paddedVec3Attribute(cell.normals),
-    uv: new THREE.BufferAttribute(cell.uvs, 2),
+    uv: textureCoordinateAttribute(cell.uvs),
     color: paddedVec3Attribute(cell.colors),
   };
   const fullIndex = new THREE.BufferAttribute(cell.indices, 1);
   // The cell's vertex colors carry each surface's mean (`PreparedBuildingCell.colors`).
-  const meanColored = meanColoredMaterials(materials);
+  // More groups than a byte counts, and some vertices could not say which is theirs.
+  const surfaces = cell.groups.length <= 256 ? materials.numbered : undefined;
+  if (surfaces !== undefined) numberSurfaces(cell, surfaces);
+  const meanColored =
+    surfaces === undefined
+      ? meanColoredMaterials(materials)
+      : sharedMaterials(surfaces, meanColoredMaterials(materials));
   const lod = new ScreenSpaceLod(policy, radius);
   lod.name = `${name}:${cell.key}`;
   // The full index preserves doorway openings, steps and balconies even when a
@@ -102,6 +137,11 @@ export function createBuildingCellLod(
   for (let detail = 0; detail < 3; detail++) {
     const geometry = new THREE.BufferGeometry();
     for (const [key, value] of Object.entries(attributes)) geometry.setAttribute(key, value);
+    if (detail === 0 && surfaces !== undefined)
+      geometry.setAttribute(
+        'surface',
+        new THREE.InterleavedBufferAttribute(attributes.normal.data, 1, 3, false),
+      );
     geometry.setIndex(
       detail === 2 ? new THREE.BufferAttribute(cell.structuralIndices, 1) : fullIndex,
     );
@@ -127,7 +167,8 @@ export function createBuildingCellLod(
   // the indices of the levels nothing collides with for good, the rest while nothing near reads
   // it. Collision reads positions and level 1's index; window lights built again, all but normals.
   for (const [detail, { geometry }] of levels.entries()) {
-    markUploadOnly(geometry, ['normal']);
+    // The surface numbers are the normals' fourth byte.
+    markUploadOnly(geometry, ['normal', 'surface']);
     if (geometry.index !== fullIndex) markIndexUploadOnly(geometry);
     if (detail === 1) markRecoverable(geometry);
   }

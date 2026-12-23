@@ -544,6 +544,32 @@ describe('EarthHarbors', () => {
     expect(parent.children).toHaveLength(0);
   });
 
+  it('moors and sends out the boats of the place, weighted for it', () => {
+    const boat = { length: 6.6, width: 2.6, height: 1.45, cruise: 12 };
+    const here = [
+      { ...boat, id: 'local' },
+      { ...boat, id: 'elsewhere', weight: 0 },
+    ];
+    const asked: [number, number][] = [];
+    const harbors = new EarthHarbors({
+      parent: new THREE.Group(),
+      boats: here.map(({ weight: _, ...type }) => type),
+      boatsAt: (x, z) => {
+        asked.push([x, z]);
+        return here;
+      },
+      loadModel: async () => undefined,
+    });
+    harbors.setBudget({ cruisingBoats: 1 });
+    harbors.added(new THREE.Group(), tile(), context());
+    for (let i = 0; i < 300; i++) harbors.update(1 / 60, [160, 40, 220]);
+    expect(harbors.stats().moorings).toBeGreaterThan(10);
+    expect(asked.length).toBeGreaterThan(0);
+    const types = new Set(harbors.mooredNear(150, 201.5, 200).map((b) => b.type));
+    expect([...types]).toEqual(['local']);
+    harbors.dispose();
+  });
+
   it('offers a boat under way once it has hove to for a swimmer, holds it while boarded and lets it go', () => {
     const parent = new THREE.Group();
     const harbors = new EarthHarbors({

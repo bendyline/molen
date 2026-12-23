@@ -52,15 +52,23 @@ function quadrantLever(k, P, ink, label, { arm = 0.2, condition = false } = {}) 
  * plate; FMS units and the engine control panel on the pedestal's forward slope, then the drum
  * quadrant: park brake and trim left, power levers 1-2, condition levers 1-2, flap lever right. */
 const q400Deck = {
+  style: 'efis',
   colors: {
     panel: '#69737e',
-    console: '#6e7884',
+    console: '#646e79',
     glare: '#272b30',
-    lining: '#b6bbbf',
+    lining: '#aab0b3',
+    ceiling: '#c3c6c3',
+    overhead: '#5d6771',
+    partition: '#a6acae',
+    door: '#99a0a3',
     floor: '#4a4f53',
-    seat: '#87909a',
-    bezel: '#3d444c',
+    bezel: '#343a41',
   },
+  look: { face: '#59636d', ink: '#eceee8', edge: '#454e57' },
+  seat: { palette: { cushion: '#7f8994', trim: '#6c7680', shell: '#b4b9bb', pad: '#7d8995' } },
+  overhead: { length: 0.72, width: 0.7 },
+  partition: { behind: 1.25, door: { half: 0.28, height: 1.72 } },
   pedals: { style: 'airliner', scale: 1.05, lean: 0.3 },
   leverSpacing: 0.07,
   control(c, { P }) {
@@ -80,24 +88,50 @@ const q400Deck = {
     quadrantLever(k, P, d.ivory, index ? '1' : '2');
   },
   build(c) {
-    const { d, m, P, sy, sz, floor, overhead: o } = c,
+    const { d, m, P, sy, floor, overhead: o, fascia } = c,
       [ex, ey, ez] = c.eye,
-      z = sz;
+      z = c.boardZ,
+      face = z - 0.005;
+    // Five portrait displays: PFD, MFD, engine display, MFD, PFD.
     const W = 0.175,
       H = 0.225,
-      Y = sy + 0.035;
-    c.screen(d, 0.5, Y, z, W, H, 'pfd', { horizon: 'horizon-0' });
-    c.screen(d, 0.29, Y, z, W, H, 'map');
-    c.screen(d, 0, Y, z, W, H, 'eicas');
-    c.screen(d, -0.29, Y, z, W, H, 'synoptic');
-    c.screen(d, -0.5, Y, z, W, H, 'pfd', { horizon: 'horizon-4' });
-    // Left centre strip: the standby over a blank plate. Right: landing gear and hydraulics.
-    c.standby(d, 0.145, sy + 0.1, z, 0.066);
-    d.box([0.07, 0.1, 0.004], [0.145, sy - 0.03, z - 0.002], m.bezel);
-    d.box([0.078, 0.15, 0.005], [-0.145, sy + 0.045, z - 0.0025], m.bezel);
-    for (const x of [-0.165, -0.145, -0.125])
-      d.box([0.012, 0.01, 0.004], [x, sy + 0.105, z - 0.006], m.green);
-    c.text(d, 'LANDING GEAR', [-0.145, sy + 0.125, z - 0.006], 0.0055);
+      Y = sy + 0.04;
+    for (const [i, x] of [0.297, -0.297].entries())
+      c.screen(`q400-mfd-${i}`, { at: [x, Y, face], size: [W, H], page: i ? 'systems' : 'nd' });
+    c.screen('q400-engine', {
+      at: [0, Y, face],
+      size: [W, H],
+      page: 'engine',
+      engine: 'turboprop',
+    });
+    for (const [i, x] of [0.503, -0.503].entries())
+      c.screen(`q400-pfd-${i}`, { at: [x, Y, face], size: [W, H], page: 'pfd' });
+    // Left centre strip: the standby over its switches. Right: landing gear and hydraulics.
+    c.screen('q400-standby', {
+      at: [0.148, sy + 0.115, face],
+      size: [0.066, 0.066],
+      page: 'standby',
+    });
+    c.plate('q400-standby-switches', {
+      at: [0.148, sy - 0.02, z],
+      size: [0.084, 0.13],
+      rows: ['b:PTT b:STD', 't:ANTI_SKID', 'k:BRT'],
+    });
+    c.gearPlate('q400-gear-plate', {
+      at: [-0.148, sy + 0.05, z],
+      size: [0.084, 0.19],
+      title: 'LANDING GEAR',
+      rows: [
+        { row: 'c:L/green c:N/green c:R/green', h: 0.6, live: 'lit' },
+        { row: 'x', h: 3 },
+      ],
+    });
+    c.plate('q400-hydraulic', {
+      at: [-0.148, sy - 0.085, z],
+      size: [0.084, 0.07],
+      title: 'HYD CONTROL',
+      rows: ['t t t'],
+    });
     const gear = c.control('cockpit-gear', [-0.145, sy + 0.045, z - 0.006], [0, 0, 0], {
       action: 'gear',
       motion: rot('x', -0.7, 0.35),
@@ -105,36 +139,27 @@ const q400Deck = {
     stamp(gear, [0, 0, 0], [0, 0, 0], (t) =>
       gearHandleGeometry(t, { style: 'jet', scale: 0.75, palette: P }),
     );
-    for (let i = 0; i < 3; i++) c.tools.knob(-0.125 - i * 0.02, sy - 0.06, z - 0.004, 0.006);
-    c.text(d, 'HYDRAULIC CONTROL', [-0.145, sy - 0.035, z - 0.004], 0.005);
     for (const side of [-1, 1])
-      for (let i = 0; i < 3; i++) c.tools.knob(side * 0.655, sy + 0.08 - i * 0.06, z - 0.004, 0.01);
-    // Glareshield panel: a grey box standing well out from the displays up to the hood's rolled
-    // lip, across the full width (402Q photograph). Flight guidance panel in the middle with the
-    // four powered-flight-control shutoffs over its mode buttons and the course/heading knobs at
-    // its ends; either side the clock, stick-pusher shutoffs and master warning/caution.
-    const span = Math.min(1.5, c.panelWidth - 0.14),
-      gy = sy + 0.199,
-      gz = z - 0.07;
-    d.box([span, 0.082, 0.07], [0, gy, z - 0.035], m.panel);
-    d.box([0.42, 0.07, 0.004], [0, gy, gz - 0.002], m.bezel);
-    for (let q = 0; q < 4; q++)
-      d.box([0.024, 0.014, 0.004], [(q - 1.5) * 0.032, gy + 0.021, gz - 0.006], d.dark);
-    for (const row of [-0.002, -0.02])
-      for (let q = 0; q < 6; q++)
-        d.box([0.022, 0.011, 0.004], [(q - 2.5) * 0.03, gy + row, gz - 0.006], d.dark);
-    c.text(d, 'PWR FLT CTRL SHUTOFFS', [0, gy + 0.031, gz - 0.0045], 0.0042);
+      c.plate(`q400-dimmers-${side}`, {
+        at: [side * 0.65, sy + 0.03, z],
+        size: [0.07, 0.2],
+        rows: ['k:PFD', 'k:MFD', 'k:PANEL'],
+      });
+    // Glareshield panel (402Q photograph): the flight guidance panel in the middle under the four
+    // powered-flight-control shutoffs, its course and heading knobs at the ends; either side the
+    // stick pusher shutoff, the warning lights and the clock.
+    const strip = (name, x, wide, rows, options) =>
+      c.plate(name, { at: [x, fascia.y, fascia.z], size: [wide, fascia.h], rows, ...options });
     for (const side of [-1, 1]) {
-      c.tools.knob(side * 0.17, gy + 0.012, gz - 0.0105, 0.011);
-      c.tools.knob(side * 0.17, gy - 0.018, gz - 0.0105, 0.009);
-      c.tools.gauge(side * 0.5, gy, gz - 0.014, 0.026, d.dark, true);
-      for (const dy of [0.012, -0.014])
-        d.box([0.022, 0.016, 0.006], [side * 0.42, gy + dy, gz - 0.003], d.dark);
-      c.text(d, 'STICK PUSHER', [side * 0.42, gy + 0.031, gz - 0.0005], 0.0042);
-      d.box([0.022, 0.016, 0.006], [side * 0.36, gy - 0.014, gz - 0.003], d.dark);
-      d.box([0.03, 0.022, 0.006], [side * 0.3, gy + 0.008, gz - 0.003], m.amber);
-      d.box([0.03, 0.022, 0.006], [side * 0.255, gy + 0.008, gz - 0.003], d.red);
-      c.tools.knob(side * 0.64, gy, gz - 0.0065, 0.009);
+      strip(`q400-guidance-${side}`, side * 0.115, 0.226, [
+        'b*2 b:HDG b:NAV b:APPR',
+        side > 0 ? 'k:CRS1 b:VS b:IAS b:ALT b:PITCH' : 'b:VNAV b:BC b:STBY b:AP k:CRS2',
+      ]);
+      strip(`q400-warning-${side}`, side * 0.31, 0.156, ['c:WARN c:CAUT', 'b:PUSHER t:RESET']);
+      strip(`q400-clock-${side}`, side * 0.44, 0.096, [{ row: 'w:10:24', h: 1 }, 'b b b'], {
+        title: 'CHRONO',
+      });
+      strip(`q400-lights-${side}`, side * 0.54, 0.096, ['k:FLOOD', 'c:FD c:AP']);
     }
     // Pedestal: forward slope with the FMS units and engine control panel, the drum quadrant,
     // and the radio heads on the aft top.
@@ -165,21 +190,35 @@ const q400Deck = {
         [0, (slopeFoot[1] + slopeTop[1]) / 2 + 0.001, (slopeFoot[0] + slopeTop[0]) / 2],
         [Math.PI / 2 - lean, 0, 0],
       );
-    for (const x of [0.12, -0.12]) {
-      slope.box([0.13, 0.22, 0.012], [x, 0, -0.006], m.bezel);
-      c.screen(slope, x, 0.055, -0.013, 0.1, 0.06, 'cdu', { bezel: m.bezel });
-      for (let r = 0; r < 4; r++)
-        for (let q = 0; q < 5; q++)
-          slope.box(
-            [0.016, 0.013, 0.005],
-            [x + (q - 2) * 0.022, -0.02 - r * 0.021, -0.014],
-            d.dark,
-          );
+    for (const [i, x] of [0.137, -0.137].entries()) {
+      c.keypad(
+        `q400-fms-${i}`,
+        {
+          at: [x, 0, 0],
+          size: [0.136, 0.22],
+          screen: [0.104, 0.078],
+          lines: ['ACT RTE    1/2', 'CYYZ  RWY 23', 'YOW    FL250', 'YUL    FL250', 'DIST 186 NM'],
+        },
+        slope.root.parent,
+      );
     }
-    c.text(slope, 'ENGINE CONTROL', [0, 0.07, -0.002], 0.006);
+    c.plate(
+      'q400-engine-control',
+      {
+        at: [0, -0.02, 0],
+        size: [0.13, 0.18],
+        thick: 0.0015,
+        rows: [
+          { row: 'x:FUEL_OFF', h: 0.8 },
+          { row: 'x:START_1 x:START_2', h: 1.6 },
+          'b:MTOP b:MCL b:MCR',
+          't:IGN_1 t:IGN_2',
+        ],
+      },
+      slope.root.parent,
+    );
     // The two yellow-and-black striped fuel-off handles at the top, between the FMS units
     // (crop-quadrant photo), each a T-bar on a short stem.
-    c.text(slope, 'FUEL CONTROL', [0, 0.086, -0.002], 0.005);
     for (const x of [0.045, -0.045]) {
       slope.add(bar([x, 0.1, 0], [x, 0.1, -0.028], 0.004, 8), P.alloy);
       slope.add(place(roundedBox([0.044, 0.016, 0.016], 0.005), [x, 0.1, -0.036]), P.yellow);
@@ -190,7 +229,6 @@ const q400Deck = {
         );
     }
     for (const [i, x] of [0.025, -0.025].entries()) {
-      c.text(slope, `START ${i + 1}`, [x, 0.035, -0.002], 0.0055);
       const start = c.control(
         `cockpit-engine-${i}`,
         [x, 0.005, -0.002],
@@ -268,13 +306,29 @@ const q400Deck = {
       [0, slopeFoot[1] - 0.019, ez - 0.13],
       [Math.PI / 2, 0, 0],
     );
-    for (const x of [0.11, -0.11]) {
-      aft.box([0.16, 0.3, 0.01], [x, 0, -0.005], m.bezel);
-      aft.box([0.09, 0.06, 0.002], [x, 0.09, -0.011], m.green);
-      for (let r = 0; r < 4; r++)
-        for (let q = 0; q < 3; q++)
-          aft.box([0.02, 0.016, 0.006], [x + (q - 1) * 0.04, 0.02 - r * 0.045, -0.012], d.dark);
+    for (const [i, x] of [0.133, -0.133].entries()) {
+      c.keypad(
+        `q400-radio-${i}`,
+        {
+          at: [x, 0, 0],
+          size: [0.128, 0.28],
+          screen: [0.096, 0.07],
+          lines: ['VHF1 118.700', 'VOR1 112.60', 'ATC1 2000', 'ADF1  236'],
+          keys: ['b:COM b:NAV b:ADF', 'b b K:TUNE', 'k k K', 'k k k'],
+        },
+        aft.root.parent,
+      );
     }
+    c.plate(
+      'q400-trim',
+      {
+        at: [0, 0, 0],
+        size: [0.132, 0.28],
+        title: 'TRIM',
+        rows: ['K:AILERON K:RUDDER', 't:PITCH t:STBY', 'b:GUST b:ELEV b:TEST', 'k:VOL k:PA'],
+      },
+      aft.root.parent,
+    );
     // Outboard consoles and the captain's tiller.
     for (const side of [-1, 1]) {
       const inner = Math.abs(ex) + 0.28,
@@ -312,29 +366,46 @@ const q400Deck = {
       ),
       P.grip,
     );
-    // Overhead: system panels, the main battery switch aft on the centre line.
-    const roof = c.face('q400-overhead', [0, o.y - 0.028, o.z], [-Math.PI / 2, 0, Math.PI]);
-    for (let r = 0; r < 5; r++)
-      for (let q = 0; q < 10; q++)
-        if ((r * 3 + q) % 4)
-          roof.box(
-            [0.014, 0.022, 0.012],
-            [(q - 4.5) * (o.w / 11), -0.16 + r * 0.085, -0.006],
-            d.dark,
-          );
-    for (const x of [-0.2, 0.2]) roof.box([0.16, 0.1, 0.004], [x, 0.2, -0.002], m.bezel);
-    c.text(roof, 'MAIN BATT', [0, -0.215, -0.002], 0.008);
+    // Overhead: four columns of system panels, toggles in rows, the main battery switch at the aft
+    // end on the left of the DC panel.
+    const panels = [
+      ['DC CONTROL', 'x t:GEN1 t:GEN2', 't:BUS t:EXT t:AUX'],
+      ['AC CONTROL', 't:GEN1 t:GEN2', 't:EXT t:BUS_TIE'],
+      ['FIRE', 'g:ENG1 g:ENG2', 'b:TEST g:APU'],
+      ['APU', 'b:PWR b:START', 'b:GEN t:BLEED'],
+      ['FUEL', 't:TANK1 t:TANK2', 'K:TRANSFER'],
+      ['ICE PROT', 'K:AIRFRAME', 't:PROP t:PITOT'],
+      ['WINDSHIELD', 'K:WIPER', 't:HEAT t:SIDE'],
+      ['PRESSN', 'K:MODE k:RATE', 'w:1500 g:DUMP'],
+      ['EXT LTS', 't:POS t:A_COL t:WING', 't:LOGO t:TAXI t:FLARE'],
+      ['LANDING', 't:APPR t:FLARE', 't:LEFT t:RIGHT'],
+      ['AIR COND', 't:BLD1 t:BLD2', 'k:FLT k:CABIN'],
+      ['SIGNS', 't:BELTS t:SMOKE', 'k:DOME k:STORM'],
+    ];
+    const cw = (o.w - 0.05) / 4,
+      cl = (o.l - 0.06) / 3;
+    for (const [i, [title, ...rows]] of panels.entries())
+      c.plate(
+        `q400-overhead-${i}`,
+        {
+          at: [(1.5 - (i % 4)) * cw, o.l / 2 - 0.03 - (Math.floor(i / 4) + 0.5) * cl, 0],
+          size: [cw - 0.004, cl - 0.004],
+          title,
+          rows,
+          legend: 5,
+          density: 0.3,
+        },
+        o.face,
+      );
     const batt = c.control(
       'cockpit-engine-common',
-      [0, o.y - 0.03, o.z - 0.25],
-      [-Math.PI / 2, 0, 0],
-      {
-        action: 'engine',
-        motion: rot('x', 0.7, -0.7),
-      },
+      [1.5 * cw + cw / 3, o.l / 2 - 0.03 - 0.34 * cl, -0.004],
+      [0, 0, 0],
+      { action: 'engine', motion: rot('x', 0.7, -0.7) },
+      o.face,
     );
     stamp(batt, [0, 0, 0], [0, 0, 0], (t) =>
-      switchGeometry(t, { style: 'paddle', scale: 1.5, palette: P }),
+      switchGeometry(t, { style: 'toggle', scale: 1.4, palette: P }),
     );
   },
 };

@@ -312,6 +312,94 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "trim": {
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "roofType": {
+                "description": "The roof this building is known to have, whatever its style would choose.",
+                "type": "string",
+                "enum": [
+                  "flat",
+                  "gable",
+                  "hip",
+                  "half-hip",
+                  "gablet",
+                  "pyramid",
+                  "shed",
+                  "mansard",
+                  "gambrel"
+                ]
+              },
+              "known": {
+                "description": "What its walls and roof are known to be made of, or their color.",
+                "type": "object",
+                "properties": {
+                  "wall": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "description": "The color the surface shows; its texture is allowed for.",
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "material": {
+                        "description": "Material reference in place of the style's choices.",
+                        "type": "string",
+                        "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                      },
+                      "uvScale": {
+                        "description": "Meters per repeat of `material`.",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "roof": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "description": "The color the surface shows; its texture is allowed for.",
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "material": {
+                        "description": "Material reference in place of the style's choices.",
+                        "type": "string",
+                        "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                      },
+                      "uvScale": {
+                        "description": "Meters per repeat of `material`.",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false
@@ -1016,7 +1104,9 @@ A serialized generation request: labeled building outlines, optional labeled pol
                 "type": "string",
                 "enum": [
                   "roads",
+                  "paths",
                   "buildings",
+                  "landmarks",
                   "water"
                 ]
               }
@@ -1211,7 +1301,9 @@ A serialized generation request: labeled building outlines, optional labeled pol
                     "type": "string",
                     "enum": [
                       "roads",
+                      "paths",
                       "buildings",
+                      "landmarks",
                       "water"
                     ]
                   }

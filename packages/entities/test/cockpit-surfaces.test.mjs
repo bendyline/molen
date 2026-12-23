@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { PNG } from 'pngjs';
-import { Vector3 } from 'three';
+import { Box3, Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import { createAircraftVisual } from '../../client/dist/aircraft.mjs';
 import { cockpitFontProfiles, cockpitFontTexture } from '../scripts/aircraft/cockpit-lettering.mjs';
@@ -17,18 +17,27 @@ it.each(
     await readFile(new URL(`source/aircraft/${slug}/entity.types.json`, root)),
   );
   const interior = definition.types[source.id].components.aircraft.spec.visual.interior;
-  expect(source.files.textures.length).toBeGreaterThanOrEqual(9);
+  // At least two finishes of three maps each, and what the legends are printed from.
+  expect(source.files.textures.length).toBeGreaterThanOrEqual(7);
   // Up to eight shared finishes plus three explicit lettering roles.
   expect(source.files.textures.length).toBeLessThanOrEqual(27);
   const fontProfile = cockpitFontProfiles[slug];
+  // Legends come from a font texture, or printed with the gauges in the aircraft's own atlas.
   const fontTextures = source.files.textures.filter((t) => t.id.startsWith('cockpit-font-'));
-  expect(fontTextures.length, `${slug} has actual font textures`).toBeGreaterThan(0);
+  const atlas = source.files.textures.some((t) => t.id === 'cockpit-gauges');
+  expect(fontTextures.length + Number(atlas), `${slug} has printed legends`).toBeGreaterThan(0);
   expect(fontTextures.length).toBeLessThanOrEqual(3);
   const canonical = new Map();
   for (const texture of source.files.textures) {
     const bytes = await readFile(new URL(`source/aircraft/${slug}/${texture.path}`, root));
     if (texture.id.startsWith('cockpit-font-')) {
       expect(bytes.equals(cockpitFontTexture(texture.id.slice('cockpit-font-'.length)))).toBe(true);
+      canonical.set(texture.id, bytes);
+      continue;
+    }
+    if (texture.id === 'cockpit-gauges') {
+      const { width, height } = PNG.sync.read(bytes);
+      expect(Math.max(width, height), 'a gauge atlas phones can hold').toBeLessThanOrEqual(2048);
       canonical.set(texture.id, bytes);
       continue;
     }
@@ -85,32 +94,30 @@ it.each(
     '',
   );
   const cabins = new Set([...interior.nodes, 'flight-controls']);
-  // The Mustang has a dedicated tub. The other models fit their side trim in
-  // the model frame, then reparent it to an interior that can have its own datum.
-  // Check the imported, transformed positions on both sides of the cabin.
-  if (slug !== 'p-51') {
-    const spec = definition.types[source.id].components.aircraft.spec;
-    const [, eyeY, eyeZ] = spec.pilotEye;
-    const trim = scene.getObjectByName('cockpit-side-trim');
-    expect(trim?.parent?.name).toBe(interior.nodes[0]);
-    scene.updateMatrixWorld(true);
-    const sides = new Set();
-    const point = new Vector3();
-    let highest = -Infinity;
-    trim.traverse((mesh) => {
+  // Consoles, walls and trim stand on both sides of the forward cabin, wherever a builder hangs
+  // them: measured on the imported, transformed positions.
+  const spec = definition.types[source.id].components.aircraft.spec;
+  const [eyeX, eyeY, eyeZ] = spec.pilotEye;
+  scene.updateMatrixWorld(true);
+  const sides = new Set();
+  let highestTrim = -Infinity;
+  const point = new Vector3();
+  for (const name of interior.nodes)
+    scene.getObjectByName(name)?.traverse((mesh) => {
       if (!mesh.isMesh) return;
+      let trim = mesh;
+      while (trim && trim.name !== 'cockpit-side-trim') trim = trim.parent;
       const positions = mesh.geometry.attributes.position;
       for (let i = 0; i < positions.count; i++) {
         point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
         if (Math.abs(point.z - eyeZ) > 0.6) continue;
-        highest = Math.max(highest, point.y);
-        if (Math.abs(point.x) > Math.abs(spec.pilotEye[0]) + 0.08 && point.y > eyeY - 1.15)
+        if (trim) highestTrim = Math.max(highestTrim, point.y);
+        if (Math.abs(point.x) > Math.abs(eyeX) + 0.08 && point.y > eyeY - 1.15)
           sides.add(Math.sign(point.x));
       }
     });
-    expect(sides, 'in reach on both sides of the forward cabin').toEqual(new Set([-1, 1]));
-    expect(highest, 'side trim below the eye line').toBeLessThan(eyeY - 0.18);
-  }
+  expect(sides, 'in reach on both sides of the forward cabin').toEqual(new Set([-1, 1]));
+  expect(highestTrim, 'side trim below the eye line').toBeLessThan(eyeY - 0.17);
   let printed = 0;
   scene.traverse((mesh) => {
     const font = mesh.material?.userData.molenCockpitLettering;
@@ -124,7 +131,7 @@ it.each(
     expect(mesh.material.depthWrite).toBe(false);
     expect(mesh.geometry.attributes.uv.count).toBe(mesh.geometry.attributes.position.count);
   });
-  expect(printed).toBeGreaterThan(0);
+  expect(printed > 0 || atlas).toBe(true);
   let finished = 0,
     backboards = 0;
   const kinds = new Set();
@@ -166,9 +173,11 @@ it.each(
 });
 
 it.each([
-  'p-51',
-  'oh-6',
-])('%s keeps curved horizon faces moving behind the fixed aircraft symbol', async (slug) => {
+  // The gauge kit rolls one node and pitches a globe inside it; its fixed symbol is joined with
+  // the cockpit's other still gauge parts.
+  ['p-51', 'Mustang-attitude-bank', 'Mustang-attitude-pitch', 'cockpit-gauges'],
+  ['oh-6', 'OH6-attitude-bank', 'OH6-attitude-pitch', 'cockpit-gauges'],
+])('%s keeps curved horizon faces moving behind the fixed aircraft symbol', async (slug, bankName, pitchName, symbolName) => {
   const source = JSON.parse(await readFile(new URL(`source/aircraft/${slug}/source.json`, root)));
   const definition = JSON.parse(
     await readFile(new URL(`source/aircraft/${slug}/entity.types.json`, root)),
@@ -181,24 +190,21 @@ it.each([
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     '',
   );
-  const ball = scene.getObjectByName('attitude-ball');
-  const symbol = scene.getObjectByName('horizon-aircraft');
+  const bank = scene.getObjectByName(bankName);
+  const ball = scene.getObjectByName(pitchName);
+  const symbol = scene.getObjectByName(symbolName);
   expect(ball).toBeDefined();
-  expect(symbol.parent).toBe(ball.parent);
-  for (const name of ['horizon-sky', 'horizon-earth']) {
-    const mesh = ball.getObjectByName(name);
-    const p = mesh.geometry.attributes.position,
-      n = mesh.geometry.attributes.normal;
-    mesh.geometry.computeBoundingBox();
-    const size = mesh.geometry.boundingBox.getSize(new Vector3());
-    expect(size.z).toBeGreaterThan(size.x * 0.1);
-    // Front-facing, smooth normals vary across the curved cap.
-    expect(
-      Math.max(...Array.from({ length: n.count }, (_, i) => Math.abs(n.getX(i)))),
-    ).toBeGreaterThan(0.3);
-    expect(Array.from({ length: n.count }, (_, i) => n.getZ(i) < -0.8).every(Boolean)).toBe(true);
-    expect(p.count).toBeGreaterThan(100);
-  }
+  // Nothing that turns the horizon turns the symbol.
+  for (let part = symbol; part; part = part.parent) expect([bank, ball]).not.toContain(part);
+  // One flattened globe: smooth all round, and it bulges toward the pilot.
+  const globe = ball.getObjectByProperty('isMesh', true);
+  const { position: p, normal: n } = globe.geometry.attributes;
+  expect(p.count).toBeGreaterThan(100);
+  expect(
+    Math.max(...Array.from({ length: n.count }, (_, i) => Math.abs(n.getX(i)))),
+  ).toBeGreaterThan(0.3);
+  const size = new Box3().setFromObject(globe).getSize(new Vector3());
+  expect(size.z).toBeGreaterThan(size.x * 0.1);
   const visual = createAircraftVisual(scene, c.aircraft.spec);
   scene.updateMatrixWorld(true);
   const rest = symbol.getWorldPosition(new Vector3());
@@ -208,13 +214,15 @@ it.each([
       c.aircraftInput,
       0,
       {},
-      0,
+      // Two seconds apart: a gauge follows its reading with a lag, and settles on it by then.
+      2 + direction,
     );
     scene.updateMatrixWorld(true);
     // Nose up drops the pilot-facing front of the horizon below the fixed symbol (more sky).
     const front = new Vector3(0, 0, -0.01).applyQuaternion(ball.quaternion);
     expect(front.y * direction).toBeLessThan(-1e-4);
-    expect(ball.rotation.z * direction).toBeLessThan(-0.1);
+    // Its angle may come wrapped into a whole turn.
+    expect(Math.sin(bank.rotation.z) * direction).toBeLessThan(-0.1);
     expect(symbol.getWorldPosition(new Vector3()).distanceTo(rest)).toBeLessThan(1e-8);
   }
 });

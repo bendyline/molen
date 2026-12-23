@@ -77,6 +77,21 @@ describe('semantic overzoom', () => {
     expect(bottomRight.pois?.[0]?.point[1]).toBeCloseTo(0.6, 9);
   });
 
+  it('brings a cliff just past the edge, whose face reaches into the tile', () => {
+    const tile = sample();
+    tile.cliffs = [
+      [
+        [0.52, 0.1],
+        [0.52, 0.4],
+      ],
+    ];
+    const at = (dx: number, dz: number) =>
+      overzoomTerrainSemanticTile(tile, parent, child(dx, dz)).cliffs;
+    expect(at(0, 0)?.[0]?.[0]?.[0]).toBeCloseTo(1.04, 9);
+    expect(at(1, 0)?.[0]?.[0]?.[0]).toBeCloseTo(0.04, 9);
+    expect(at(0, 1)).toBeUndefined();
+  });
+
   it('gives a place label to the one descendant holding its point', () => {
     expect(overzoomTerrainSemanticTile(sample(), parent, child(0, 0)).places).toBeUndefined();
     expect(overzoomTerrainSemanticTile(sample(), parent, child(1, 1)).places).toBeUndefined();

@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.rail.bombardier_bilevel_cab_car": {
-      "doc": "Bombardier BiLevel commuter cab car: the BiLevel coach with an operating cab at the front (+Z) end (windscreen, headlights, ditch lights, horn, driver desk and seat with live throttle and brake handles) for push-pull service. Unpowered: it leads a consist pushed by a locomotive; passengers board through the passenger seats.",
+      "doc": "Bombardier BiLevel commuter cab car: the BiLevel coach with an operating cab at the front (+Z) end (two windscreens beside the end door, headlights, ditch lights, horn, a corner control stand and seat with live throttle and brake handles) for push-pull service. Unpowered: it leads a consist pushed by a locomotive; passengers board through the passenger seats.",
       "components": {
         "transform": {
           "pos": [
@@ -53,9 +53,9 @@
             "maxSteer": 0,
             "grip": 3,
             "driverEye": [
-              -0.7,
-              3,
-              11.65
+              -0.88,
+              2.8,
+              11.6
             ],
             "steeringRate": 1,
             "steeringFadeSpeed": 18,
@@ -74,7 +74,19 @@
               "power": 0,
               "gauge": 1.435,
               "profile": "coach"
-            }
+            },
+            "headlamps": [
+              [
+                0.14,
+                3.88,
+                12.8
+              ],
+              [
+                -0.14,
+                3.88,
+                12.8
+              ]
+            ]
           },
           "visual": {
             "wheelNodes": [
@@ -138,9 +150,9 @@
               "id": "driver",
               "role": "driver",
               "position": [
-                -0.7,
-                3,
-                11.65
+                -0.88,
+                2.8,
+                11.6
               ]
             },
             {
@@ -220,8 +232,8 @@
               "role": "passenger",
               "position": [
                 0,
-                2.9,
-                -10.35
+                2.22,
+                -5.5
               ]
             }
           ],
@@ -229,44 +241,44 @@
             [
               1.785,
               0.55,
-              10.35
+              5.5
             ],
             [
               -1.785,
               0.55,
-              10.35
+              5.5
             ],
             [
               1.785,
               0.55,
-              -10.35
+              -5.5
             ],
             [
               -1.785,
               0.55,
-              -10.35
+              -5.5
             ]
           ],
           "exits": [
             [
               2.385,
               0,
-              10.35
+              5.5
             ],
             [
               -2.385,
               0,
-              10.35
+              5.5
             ],
             [
               2.385,
               0,
-              -10.35
+              -5.5
             ],
             [
               -2.385,
               0,
-              -10.35
+              -5.5
             ]
           ],
           "reach": 3

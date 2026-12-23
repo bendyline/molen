@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Ford Escape ST-Line PHEV (2023) (53488853122)](https://commons.wikimedia.org/wiki/File:Ford_Escape_ST-Line_PHEV_(2023)_(53488853122).jpg) — Charles from Port Chester, New York, CC BY 2.0 (high rear three-quarter)
 - [2020-2022 Ford Escape OVI](https://commons.wikimedia.org/wiki/File:2020-2022_Ford_Escape_OVI.png) — Bull-Doser, public domain (side profile, same body before the facelift)
 - [2024 Ford Escape Plug-in Hybrid interior](https://commons.wikimedia.org/wiki/File:2024_Ford_Escape_Plug-in_Hybrid_interior.jpg) — Deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/ford-escape-2025.mjs`: a round-shouldered, car-like body whose nose falls away under a high cowl, a window line that climbs to a sharp point, long wedge headlamps, a rounded mouth with rows of short dashes, and large tail lamps lying across the corners. The cabin has a tall tablet, a hooded instrument screen and a rotary selector. The badge is a plain ring. The side was fitted to the 2020-2022 body and the ends to 2023 photographs, since both share this body.

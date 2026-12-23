@@ -18,6 +18,8 @@ import {
   setTerrainSemanticTileContentHash,
   type TerrainBuildingFeature,
   type TerrainBuiltUpCoverage,
+  type TerrainCanopyCoverage,
+  type TerrainGroundTone,
   type TerrainLandcoverFeature,
   type TerrainPoiFeature,
   type TerrainSemanticTile,
@@ -50,7 +52,9 @@ export interface TerrainSemanticTilePacket {
   /** Built-up evidence attached after the tile was packed (see deriveBuiltUpTerrainSemanticTilePacket). */
   builtUp?: TerrainBuiltUpCoverage;
   /** Canopy evidence attached after the tile was packed, the same way (canopy-grid.ts). */
-  canopy?: TerrainBuiltUpCoverage;
+  canopy?: TerrainCanopyCoverage;
+  /** Ground tone evidence attached after the tile was packed, the same way (ground-tone-grid.ts). */
+  groundTone?: TerrainGroundTone;
 }
 
 /**
@@ -254,6 +258,7 @@ function readPacket(
   if (packet.landcover !== undefined) {
     const land = readPacket(packet.landcover, base);
     tile.landcover = land.landcover;
+    if (land.cliffs !== undefined) tile.cliffs = land.cliffs;
     if (packet.landcoverPois && tile.pois === undefined && land.pois !== undefined)
       tile.pois = land.pois;
   }
@@ -293,6 +298,7 @@ function readPacket(
   }
   if (packet.builtUp !== undefined) tile.builtUp = packet.builtUp;
   if (packet.canopy !== undefined) tile.canopy = packet.canopy;
+  if (packet.groundTone !== undefined) tile.groundTone = packet.groundTone;
   return tile;
 }
 
@@ -384,10 +390,13 @@ export function deriveOverzoomTerrainSemanticTilePacket(
     );
 }
 
+/** What a package's evidence grids attach to a tile already packed. */
+const EVIDENCE: ReadonlySet<string> = new Set(['builtUp', 'canopy', 'groundTone']);
+
 /**
  * Remember a packet for `derived`, which is `base` with evidence attached
- * (`TerrainSemanticTile.builtUp`, `canopy`): `base`'s packet and the evidence, a few dozen
- * numbers each. Without it every tile of a package with an evidence grid would be cloned whole to
+ * (`TerrainSemanticTile.builtUp`, `canopy`, `groundTone`): `base`'s packet and the evidence, a few
+ * dozen numbers each. Without it every tile of a package with an evidence grid would be cloned whole to
  * each worker. Nothing is remembered when `base` has no packet or anything else differs.
  */
 export function deriveBuiltUpTerrainSemanticTilePacket(
@@ -396,7 +405,9 @@ export function deriveBuiltUpTerrainSemanticTilePacket(
 ): void {
   if (
     derived === base ||
-    (derived.builtUp === undefined && derived.canopy === undefined) ||
+    (derived.builtUp === undefined &&
+      derived.canopy === undefined &&
+      derived.groundTone === undefined) ||
     packets.has(derived)
   )
     return;
@@ -405,11 +416,12 @@ export function deriveBuiltUpTerrainSemanticTilePacket(
   const before = base as unknown as Record<string, unknown>;
   const after = derived as unknown as Record<string, unknown>;
   for (const key of new Set([...Object.keys(before), ...Object.keys(after)]))
-    if (key !== 'builtUp' && key !== 'canopy' && before[key] !== after[key]) return;
+    if (!EVIDENCE.has(key) && before[key] !== after[key]) return;
   packets.set(derived, {
     ...packet,
     ...(derived.builtUp !== undefined ? { builtUp: derived.builtUp } : {}),
     ...(derived.canopy !== undefined ? { canopy: derived.canopy } : {}),
+    ...(derived.groundTone !== undefined ? { groundTone: derived.groundTone } : {}),
   });
 }
 
@@ -529,6 +541,7 @@ export function composeTerrainSemanticTile(
   const tile: TerrainSemanticTile = {
     ...features,
     landcover: land.landcover,
+    ...(land.cliffs !== undefined ? { cliffs: land.cliffs } : {}),
     ...(options.pois && features.pois === undefined && land.pois !== undefined
       ? { pois: land.pois }
       : {}),

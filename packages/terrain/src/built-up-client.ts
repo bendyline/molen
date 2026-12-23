@@ -33,6 +33,7 @@ import {
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+import type { TerrainPyramidTileAddress } from './pyramid-types';
 import type { TerrainSemanticTileSource } from './semantic-client';
 import {
   setTerrainSemanticTileContentHash,
@@ -47,8 +48,8 @@ interface LoadedGrid {
 
 /**
  * What one kind of share grid needs from the shared enricher: how to name it in errors and
- * content hashes, decode a document, and attach a coverage to a tile (canopy-client.ts is the
- * other kind). A covered area with no document reads as `emptyTerrainBuiltUpCoverage`: a zero
+ * content hashes, decode a document, and attach a coverage to a tile (canopy-client.ts and
+ * cover-client.ts are the other kinds). A covered area with no document reads as `emptyTerrainBuiltUpCoverage`: a zero
  * share everywhere.
  */
 export interface TerrainShareGridKind {
@@ -57,7 +58,25 @@ export interface TerrainShareGridKind {
   /** The content-hash key, e.g. `builtUp`. */
   hashKey: string;
   decode(grid: TerrainShareGrid): Uint8Array;
-  attach(tile: TerrainSemanticTile, coverage: TerrainBuiltUpCoverage): TerrainSemanticTile;
+  /**
+   * Give a tile the part of the grid over it. `from` is the document it came from, for a format
+   * that carries more than shares (canopy heights); absent where the area has no document.
+   */
+  attach?(
+    tile: TerrainSemanticTile,
+    coverage: TerrainBuiltUpCoverage,
+    from?: { address: TerrainPyramidTileAddress; grid: TerrainShareGrid },
+  ): TerrainSemanticTile;
+  /**
+   * In place of `attach`, derive the tile from its whole document (cover-client.ts, whose outlines
+   * read cells past the tile's edge). A tile with no document is left as it is.
+   */
+  join?(
+    tile: TerrainSemanticTile,
+    address: TerrainPyramidTileAddress,
+    grid: TerrainShareGrid,
+    cells: Uint8Array,
+  ): TerrainSemanticTile;
 }
 
 export function createBuiltUpTileEnricher(
@@ -70,7 +89,7 @@ export function createBuiltUpTileEnricher(
       label: 'built-up',
       hashKey: 'builtUp',
       decode: (grid) => decodeBuiltUpGrid(grid as TerrainBuiltUpGrid),
-      attach: withTerrainBuiltUp,
+      attach: (tile, coverage) => withTerrainBuiltUp(tile, coverage),
     },
     source,
     baseUrl,
@@ -78,16 +97,22 @@ export function createBuiltUpTileEnricher(
   );
 }
 
+/** A source's documents by grid tile: `undefined` where it has none, `null` after a failed download. */
+export type TerrainShareGridDocuments = (
+  x: number,
+  z: number,
+) => Promise<LoadedGrid | undefined | null>;
+
 /**
- * The enricher behind every share grid (built-up and canopy evidence): bounded, shared downloads
- * of a source's documents and the part of each over a tile, attached with `kind.attach`.
+ * Bounded, shared downloads of a share grid's documents, the last 32 kept: what the enricher below
+ * reads tiles' evidence from, and `createTerrainWaterTone` (water-tone.ts) the water's color.
  */
-export function createTerrainShareGridTileEnricher(
-  kind: TerrainShareGridKind,
+export function createTerrainShareGridDocuments(
+  kind: Pick<TerrainShareGridKind, 'label' | 'decode'>,
   source: TerrainBuiltUpSource,
   baseUrl?: string | URL,
   options: { fetch?: typeof fetch; onError?: (error: Error) => void } = {},
-): (base: TerrainSemanticTileSource) => TerrainSemanticTileSource {
+): TerrainShareGridDocuments {
   if (
     !Number.isInteger(source.level) ||
     source.level < 0 ||
@@ -168,6 +193,43 @@ export function createTerrainShareGridTileEnricher(
       throw new Error(`${kind.label} tile identity/provenance mismatch`);
     return { grid, cells };
   };
+  return (x, z) => {
+    const key = `${source.level}/${x}/${z}`;
+    let request = cache.get(key);
+    if ((retryAfter.get(key) ?? Number.POSITIVE_INFINITY) <= Date.now()) {
+      cache.delete(key);
+      retryAfter.delete(key);
+      request = undefined;
+    }
+    if (!request) {
+      request = download(key, x, z).catch((error: unknown) => {
+        // One cooldown for every reader of the document: an outage must not retry per tile.
+        if (cache.has(key)) retryAfter.set(key, Date.now() + 30_000);
+        options.onError?.(error instanceof Error ? error : new Error(String(error)));
+        return null;
+      });
+      cache.set(key, request);
+      while (cache.size > 32) {
+        const oldest = cache.keys().next().value as string;
+        cache.delete(oldest);
+        retryAfter.delete(oldest);
+      }
+    }
+    return request;
+  };
+}
+
+/**
+ * The enricher behind every share grid (built-up and canopy evidence): bounded, shared downloads
+ * of a source's documents and the part of each over a tile, attached with `kind.attach`.
+ */
+export function createTerrainShareGridTileEnricher(
+  kind: TerrainShareGridKind,
+  source: TerrainBuiltUpSource,
+  baseUrl?: string | URL,
+  options: { fetch?: typeof fetch; onError?: (error: Error) => void } = {},
+): (base: TerrainSemanticTileSource) => TerrainSemanticTileSource {
+  const documents = createTerrainShareGridDocuments(kind, source, baseUrl, options);
   // One enriched tile per base tile: readers ask again and some keep what they derived by tile.
   const enrichedTiles = new WeakMap<TerrainSemanticTile, TerrainSemanticTile>();
   return (base) => ({
@@ -177,38 +239,24 @@ export function createTerrainShareGridTileEnricher(
       const factor = 2 ** (address.level - source.level),
         x = Math.floor(address.x / factor),
         z = Math.floor(address.z / factor);
-      const key = `${source.level}/${x}/${z}`;
-      let request = cache.get(key);
-      if ((retryAfter.get(key) ?? Number.POSITIVE_INFINITY) <= Date.now()) {
-        cache.delete(key);
-        retryAfter.delete(key);
-        request = undefined;
-      }
-      if (!request) {
-        request = download(key, x, z).catch((error: unknown) => {
-          // One cooldown for every tile under the document: an outage must not retry per tile.
-          if (cache.has(key)) retryAfter.set(key, Date.now() + 30_000);
-          options.onError?.(error instanceof Error ? error : new Error(String(error)));
-          return null;
-        });
-        cache.set(key, request);
-        while (cache.size > 32) {
-          const oldest = cache.keys().next().value as string;
-          cache.delete(oldest);
-          retryAfter.delete(oldest);
-        }
-      }
+      const request = documents(x, z);
       const [tile, loaded] = await Promise.all([base.load(address, signal), request]);
       if (signal.aborted) return undefined;
       if (!tile || loaded === null) return tile;
       const known = enrichedTiles.get(tile);
       if (known !== undefined) return known;
-      const coverage =
-        loaded === undefined
-          ? emptyTerrainBuiltUpCoverage(source)
-          : terrainBuiltUpCoverage(address, loaded.grid, loaded.cells);
-      if (coverage === undefined) return tile;
-      const enriched = kind.attach(tile, coverage);
+      let enriched = tile;
+      if (kind.join !== undefined) {
+        if (loaded !== undefined) enriched = kind.join(tile, address, loaded.grid, loaded.cells);
+      } else {
+        const coverage =
+          loaded === undefined
+            ? emptyTerrainBuiltUpCoverage(source)
+            : terrainBuiltUpCoverage(address, loaded.grid, loaded.cells);
+        const from = loaded === undefined ? undefined : { address, grid: loaded.grid };
+        if (coverage !== undefined) enriched = kind.attach?.(tile, coverage, from) ?? tile;
+      }
+      if (enriched === tile) return tile;
       enrichedTiles.set(tile, enriched);
       // Keyed by the base tile's content and the grid's checked identity, as agriculture is.
       const hash = terrainSemanticTileContentHash(tile);

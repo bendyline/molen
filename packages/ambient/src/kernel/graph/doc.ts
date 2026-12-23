@@ -34,6 +34,8 @@ export interface TransportNetworkWay {
    * the points' direction, negative the left. The lanes share the rest (TransportEdge.parking).
    */
   parking?: number;
+  /** Cars stand along both curbs, each `parking` metres wide (TransportEdge.parkingBoth). */
+  parkingBoth?: boolean;
 }
 
 export interface TransportNetworkStation {
@@ -157,7 +159,11 @@ export function wayDraft(way: TransportNetworkWay): EdgeDraft | undefined {
     lanes,
     oneway: way.oneway === true,
     ...(parking !== 0
-      ? { parkingReserve: dmath.abs(parking), parkingSide: parking > 0 ? 1 : -1 }
+      ? {
+          parkingReserve: dmath.abs(parking),
+          parkingSide: parking > 0 ? (1 as const) : (-1 as const),
+          ...(way.parkingBoth === true ? { parkingBoth: true } : {}),
+        }
       : {}),
   };
 }

@@ -2,11 +2,14 @@ import {
   type BakedMaterial,
   bakeMatGraph,
   bakePixelGrid,
+  bakeSurface,
+  isSurfaceGraph,
   type MaterialBaker,
   type MatGraphDoc,
   type PixelGridDoc,
   type RGBAImage,
   registerMaterialSchemas,
+  type SurfaceBake,
 } from '@bendyline/molen-materials';
 import { validateByKind } from '@bendyline/molen-schema';
 import * as THREE from 'three';
@@ -238,14 +241,37 @@ export class MaterialResolver {
     this.keyOf.set(material, key);
   }
 
-  private async bake(materialRef: string): Promise<THREE.Material> {
+  /**
+   * Bake a `matgraph:` ref, or a graph itself, at `size` pixels for a layer of a texture array
+   * (`TextureLayers`), or resolve undefined for one that needs a material of its own: a cutout,
+   * pixel art, anything `isSurfaceGraph` refuses. The caller keeps the result; nothing here is
+   * cached or counted.
+   */
+  async bakeSurface(source: string | MatGraphDoc, size: number): Promise<SurfaceBake | undefined> {
+    if (this.disposed) throw new Error('material resolver is disposed');
+    if (typeof source === 'string' && !source.startsWith('matgraph:')) return undefined;
+    const parsed = validateByKind(
+      'matgraph',
+      typeof source === 'string' ? await this.loadDoc(source) : source,
+    );
+    if (!parsed.ok) throw new Error(parsed.formatted);
+    const doc = parsed.value as MatGraphDoc;
+    if (!isSurfaceGraph(doc)) return undefined;
+    return this.baker?.bakeSurface?.(doc, size) ?? bakeSurface(doc, size);
+  }
+
+  private async loadDoc(materialRef: string): Promise<unknown> {
     if (this.provider === undefined) {
       throw new Error('no asset provider configured (ClientOptions.assets)');
     }
-    const sep = materialRef.indexOf(':');
-    const kind = materialRef.slice(0, sep);
-    const ref = materialRef.slice(sep + 1);
-    const doc = JSON.parse(await this.provider.loadText(ref)) as unknown;
+    return JSON.parse(
+      await this.provider.loadText(materialRef.slice(materialRef.indexOf(':') + 1)),
+    );
+  }
+
+  private async bake(materialRef: string): Promise<THREE.Material> {
+    const kind = materialRef.slice(0, materialRef.indexOf(':'));
+    const doc = await this.loadDoc(materialRef);
     if (kind === 'matgraph') {
       const parsed = validateByKind('matgraph', doc);
       if (!parsed.ok) throw new Error(parsed.formatted);

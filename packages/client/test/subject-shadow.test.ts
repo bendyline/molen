@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { FarShadow, injectFarShadow } from '../src/three/far-shadow';
+import { createFarShadowUniforms } from '../src/three/far-shadow';
+import { createNearShadowUniforms } from '../src/three/near-shadow';
 import {
   injectSubjectShadow,
   measureShadowSubject,
   SubjectShadow,
   type SubjectShadowView,
 } from '../src/three/subject-shadow';
+import { injectSunShadow } from '../src/three/sun-shadow';
 
 const litShader = (): THREE.WebGLProgramParametersWithUniforms =>
   ({
@@ -117,19 +119,18 @@ const fadeAt = (
   ).applyMatrix4(shadow.uniforms.molenSubjectShadowMatrix.value).w;
 
 describe('the subject shadow map', () => {
-  it('adds itself to lit shaders only, around the far map', () => {
+  it('adds itself to lit shaders only, around the sun’s other maps', () => {
     const { model } = car();
     const { renderer } = fakeRenderer(model);
     const subject = new SubjectShadow(renderer);
-    const far = new FarShadow(renderer);
     const lit = litShader();
     // Guards three upgrades: the chunks and the shadow lookup it wraps must still exist.
     expect(injectSubjectShadow(lit, subject.uniforms)).toBe(true);
-    expect(injectFarShadow(lit, far.uniforms)).toBe(true);
+    expect(injectSunShadow(lit, createNearShadowUniforms(), createFarShadowUniforms())).toBe(true);
     expect(lit.vertexShader).toContain('vMolenSubjectShadowCoord = molenSubjectShadowMatrix');
     // The subject's shadow is taken after the sun's other maps have handed over between them.
     expect(lit.fragmentShader).toContain(
-      'molenSubjectShadowed( UNROLLED_LOOP_INDEX, molenSunShadow( UNROLLED_LOOP_INDEX, getShadow( directionalShadowMap[ i ]',
+      'molenSubjectShadowed( UNROLLED_LOOP_INDEX, molenSunShadow( UNROLLED_LOOP_INDEX, directionalShadowMap[ i ]',
     );
     expect(lit.uniforms.molenSubjectShadowMap).toBe(subject.uniforms.molenSubjectShadowMap);
 
@@ -141,7 +142,6 @@ describe('the subject shadow map', () => {
     expect(injectSubjectShadow(unlit, subject.uniforms)).toBe(false);
     expect(unlit.fragmentShader).toBe(THREE.ShaderLib.basic.fragmentShader);
     expect(unlit.uniforms).toEqual({});
-    far.dispose();
     subject.dispose();
   });
 

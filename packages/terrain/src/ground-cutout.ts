@@ -3,12 +3,15 @@ import {
   deriveRecoverable,
   discardGeometry,
   isRecoverableFromGpu,
+  partsOf,
   type RecoverableRelease,
+  type RenderParts,
   recoverGeometry,
   releaseRecoverable,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
-import { isCompactAttribute } from './compact-attributes';
+import { compactScale, isCompactAttribute } from './compact-attributes';
+import { setTerrainMeshParts } from './mesh-levels';
 
 type Point = readonly [number, number];
 export type TerrainGroundOutline = readonly Point[];
@@ -569,6 +572,8 @@ export interface TerrainGroundCutRequest {
   index: THREE.TypedArray | undefined;
   groups: CutGroup[];
   drawRange: { start: number; count: number };
+  /** The source's parts and their coarser versions (mesh-levels.ts), each of which is cut. */
+  parts?: RenderParts;
   /** The source's bounds where it has them (box min and max, sphere center and radius). */
   bounds: number[] | undefined;
   outlines: TerrainGroundOutline[];
@@ -581,6 +586,7 @@ export interface TerrainGroundCutResult {
   attributes: TerrainGroundCutAttribute[];
   index: THREE.TypedArray | undefined;
   groups: CutGroup[];
+  parts?: RenderParts;
   bounds: number[] | undefined;
 }
 
@@ -621,6 +627,7 @@ function geometryFrom(
   index: THREE.TypedArray | undefined,
   groups: readonly CutGroup[],
   bounds: readonly number[] | undefined,
+  parts: RenderParts | undefined,
 ): THREE.BufferGeometry {
   const geometry = new THREE.BufferGeometry();
   // In the order given: a cut lays its vertices out by it.
@@ -636,6 +643,7 @@ function geometryFrom(
     );
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(n[6], n[7], n[8]), n[9]);
   }
+  if (parts !== undefined) setTerrainMeshParts(geometry, parts);
   return geometry;
 }
 
@@ -652,11 +660,13 @@ export function terrainGroundCutRequest(
   const attributes = plainAttributes(source);
   if (attributes === undefined || Object.keys(source.morphAttributes).length > 0) return undefined;
   if (source.index !== null && !ArrayBuffer.isView(source.index.array)) return undefined;
+  const parts = partsOf(source);
   return {
     attributes,
     index: source.index === null ? undefined : source.index.array,
     groups: source.groups.map((group) => ({ ...group })),
     drawRange: { start: source.drawRange.start, count: source.drawRange.count },
+    ...(parts === undefined ? {} : { parts }),
     bounds: plainBounds(source),
     outlines: [...outlines],
     maxHeights: [...maxHeights],
@@ -673,7 +683,13 @@ export function cutTerrainGroundRequest(request: TerrainGroundCutRequest): {
   result: TerrainGroundCutResult;
   transfer: ArrayBufferLike[];
 } {
-  const source = geometryFrom(request.attributes, request.index, request.groups, request.bounds);
+  const source = geometryFrom(
+    request.attributes,
+    request.index,
+    request.groups,
+    request.bounds,
+    request.parts,
+  );
   source.setDrawRange(request.drawRange.start, request.drawRange.count);
   const cut = subtractTerrainGroundGeometry(
     source,
@@ -683,6 +699,7 @@ export function cutTerrainGroundRequest(request: TerrainGroundCutRequest): {
   );
   const attributes = plainAttributes(cut) as TerrainGroundCutAttribute[];
   const index = cut.index === null ? undefined : cut.index.array;
+  const parts = partsOf(cut);
   const transfer = new Set<ArrayBufferLike>(attributes.map(({ array }) => array.buffer));
   if (index !== undefined) transfer.add(index.buffer);
   return {
@@ -690,6 +707,7 @@ export function cutTerrainGroundRequest(request: TerrainGroundCutRequest): {
       attributes,
       index,
       groups: cut.groups.map((group) => ({ ...group })),
+      ...(parts === undefined ? {} : { parts }),
       bounds: plainBounds(cut),
     },
     transfer: [...transfer],
@@ -828,7 +846,34 @@ function* terrainGroundCutSteps(
   };
   const index = source.index;
   const count = index?.count ?? source.getAttribute('position').count;
-  const groups = source.groups.length ? source.groups : [{ start: 0, count, materialIndex: 0 }];
+  // A mesh in parts is cut part by part, and so is every coarser version of them, which lie past
+  // its draw range (mesh-levels.ts), and each version for shadow maps, which is one run: the cut
+  // then has the same parts, wherever they landed.
+  const whole = partsOf(source);
+  const ranges: { start: number; end: number; materialIndex?: number }[] =
+    whole === undefined
+      ? (source.groups.length ? source.groups : [{ start: 0, count, materialIndex: 0 }]).map(
+          (group) => ({
+            start: Math.max(group.start, source.drawRange.start),
+            end: Math.min(
+              count,
+              group.start + group.count,
+              source.drawRange.start + source.drawRange.count,
+            ),
+            ...(group.materialIndex === undefined ? {} : { materialIndex: group.materialIndex }),
+          }),
+        )
+      : [
+          ...partVersions(whole).flatMap((starts) =>
+            Array.from({ length: starts.length - 1 }, (_, part) => ({
+              start: starts[part] as number,
+              end: starts[part + 1] as number,
+            })),
+          ),
+          ...(whole.shadow ?? []).map(({ start, count }) => ({ start, end: start + count })),
+        ];
+  /** Where each range's triangles begin in the cut. */
+  const landed: number[] = [];
   const result = new THREE.BufferGeometry();
   // Indexed output over a copy of every source vertex: triangles away from all openings keep their
   // own indices, and only clipped pieces add vertices. A tile with one small opening is then a
@@ -952,13 +997,9 @@ function* terrainGroundCutSteps(
   let normalOffset = 0;
   for (let k = 0; k < normalIndex; k++)
     normalOffset += (attrs[k] as THREE.BufferAttribute).itemSize;
-  for (const group of groups) {
+  for (const { start: first, end, materialIndex } of ranges) {
     const start = indexed;
-    const end = Math.min(
-      count,
-      group.start + group.count,
-      source.drawRange.start + source.drawRange.count,
-    );
+    landed.push(start);
     const position = attrs[0] as THREE.BufferAttribute;
     // Read plain float positions and the index straight from their arrays: the accessors cost a
     // tile with a single opening most of its cut.
@@ -970,7 +1011,7 @@ function* terrainGroundCutSteps(
         : undefined;
     const stride = position.itemSize;
     const order = index?.array;
-    for (let i = Math.max(group.start, source.drawRange.start); i + 2 < end; i += 3) {
+    for (let i = first; i + 2 < end; i += 3) {
       if (++work >= SLICE_CHECK) {
         work = 0;
         if (performance.now() - slice > SLICE_MS) {
@@ -1143,8 +1184,9 @@ function* terrainGroundCutSteps(
       }
     }
     const emitted = indexed - start;
-    if (emitted) result.addGroup(start, emitted, group.materialIndex);
+    if (emitted && whole === undefined) result.addGroup(start, emitted, materialIndex);
   }
+  landed.push(indexed);
   // Copying a large tile's attributes out is a slice of its own.
   if (performance.now() - slice > SLICE_MS) yield;
   names.forEach((name, k) => {
@@ -1154,18 +1196,18 @@ function* terrainGroundCutSteps(
     // few vertices made on clipped edges packed again. As floats, a cut tile's land cover
     // came back at its old size.
     if (attribute instanceof THREE.BufferAttribute && isCompactAttribute(attribute)) {
-      const signed = attribute.array instanceof Int8Array;
-      const packedOutput = signed ? new Int8Array(written * size) : new Uint8Array(written * size);
-      packedOutput.set(
-        (attribute.array as Int8Array | Uint8Array).subarray(0, sourceVertices * size),
+      const source = attribute.array as Int8Array | Uint8Array | Int16Array;
+      const scale = compactScale(source);
+      const least = source instanceof Uint8Array ? 0 : -1;
+      const packedOutput = new (source.constructor as new (length: number) => typeof source)(
+        written * size,
       );
+      packedOutput.set(source.subarray(0, sourceVertices * size));
       const extra = (added[k] as Float32Array).subarray(0, (written - sourceVertices) * size);
       const offset = sourceVertices * size;
       for (let i = 0; i < extra.length; i++) {
         const value = extra[i] as number;
-        packedOutput[offset + i] = signed
-          ? Math.round(Math.max(-1, Math.min(1, value)) * 127)
-          : Math.round(Math.max(0, Math.min(1, value)) * 255);
+        packedOutput[offset + i] = Math.round(Math.max(least, Math.min(1, value)) * scale);
       }
       result.setAttribute(name, new THREE.BufferAttribute(packedOutput, size, true));
       return;
@@ -1221,7 +1263,49 @@ function* terrainGroundCutSteps(
       result.boundingBox.getBoundingSphere(result.boundingSphere);
     }
   }
+  if (whole !== undefined) setTerrainMeshParts(result, cutParts(whole, landed, minHeights));
   return result;
+}
+
+/** Where the parts of a mesh begin, as built and then in each coarser version. */
+function partVersions(parts: RenderParts): Uint32Array[] {
+  return [parts.starts, ...(parts.levels ?? []).map(({ starts }) => starts)];
+}
+
+/** `parts` in a cut: where each begins now, under boxes that hold the floors left in openings. */
+function cutParts(
+  parts: RenderParts,
+  landed: readonly number[],
+  minHeights: readonly (number | undefined)[],
+): RenderParts {
+  const count = parts.starts.length - 1;
+  const versionAt = (version: number): Uint32Array =>
+    Uint32Array.from(landed.slice(version * count, (version + 1) * count + 1));
+  const lowest = minHeights.reduce<number>(
+    (least, floor) => (floor === undefined ? least : Math.min(least, floor)),
+    Number.POSITIVE_INFINITY,
+  );
+  const boxes = parts.boxes.slice();
+  for (let b = 1; b < boxes.length; b += 6) boxes[b] = Math.min(boxes[b] as number, lowest);
+  /** Where the runs for shadow maps landed, after the parts of every version. */
+  const runs = landed.slice(partVersions(parts).length * count);
+  return {
+    boxes,
+    starts: versionAt(0),
+    ...(parts.levels === undefined
+      ? {}
+      : {
+          levels: parts.levels.map(({ error }, level) => ({ error, starts: versionAt(level + 1) })),
+        }),
+    ...(parts.shadow === undefined
+      ? {}
+      : {
+          shadow: parts.shadow.map(({ error }, run) => {
+            const start = runs[run] as number;
+            return { error, start, count: (runs[run + 1] as number) - start };
+          }),
+        }),
+  };
 }
 
 interface Cutter {
@@ -1576,6 +1660,7 @@ export class TerrainGroundCutoutController {
             result.index,
             result.groups,
             result.bounds,
+            result.parts,
           );
         landed();
       },

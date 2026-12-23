@@ -103,15 +103,28 @@ const STILL_WATER: ReadonlySet<string> = new Set([
   'reflecting_pool',
   'wastewater',
 ]);
+/** Ponds by class or finer class, whatever their size (see waterPond). */
+const POND_WATER: ReadonlySet<string> = new Set([
+  'pond',
+  'basin',
+  'moat',
+  'reflecting_pool',
+  'wastewater',
+]);
+/** Standing water no wider than this, in metres, is a pond whatever the map calls it. */
+const POND_SPAN = 500;
 /**
  * Metres from bank to bank: water this narrow is still whatever its class, and from this wide it
  * is as exposed as its class makes it.
  */
 const CALM_WIDTH = [25, 60] as const;
+/** Two waters within this many metres of one height are one surface. */
+const CO_LEVEL = 0.1;
 /**
  * Still water, one float a vertex: 1 where water carries no swell, no surf and no lapping (a
  * canal, river or dock, or water narrower than CALM_WIDTH bank to bank), 0 where it is as exposed
- * as its class. Geometry without the attribute reads 0: open water, as before.
+ * as its class. Geometry without the attribute reads 0: open water, as before. A pond (see
+ * waterPond) is still too, too small for the sea's swell, and reads -1 so its color can be its own.
  */
 export const WATER_CALM_ATTRIBUTE = 'waterCalm';
 
@@ -129,6 +142,25 @@ export function waterShoreOpenSea(
 /** Whether a body is still by its class or finer class, however wide (see STILL_WATER). */
 export function waterStill(body: Pick<WaterShoreBody, 'class' | 'subclass'>): boolean {
   return STILL_WATER.has(body.class ?? '') || STILL_WATER.has(body.subclass ?? '');
+}
+
+/**
+ * Whether a body is a pond: by its class, or standing water no wider than POND_SPAN. Ponds are
+ * neither the river's silt nor the lake's depth: a village tank is dark green beside a brown
+ * river. How wide it is comes from the whole body where it was read whole (`span`), else from the
+ * tile's piece where the tile holds all of it: the corner of a great lake is small in the tile it
+ * crosses into, and without a span water running past the tile is judged by its class alone.
+ */
+export function waterPond(
+  body: Pick<WaterShoreBody, 'polygon' | 'class' | 'subclass' | 'span'>,
+  tileSize: number,
+): boolean {
+  if (POND_WATER.has(body.class ?? '') || POND_WATER.has(body.subclass ?? '')) return true;
+  if (body.class === undefined || OPEN_SEA_WATER.has(body.class) || waterStill(body)) return false;
+  if (body.span !== undefined) return body.span <= POND_SPAN;
+  const [minX, minZ, maxX, maxZ] = polygonBounds(body.polygon);
+  if (minX <= 0 || minZ <= 0 || maxX >= 1 || maxZ >= 1) return false;
+  return Math.max(maxX - minX, maxZ - minZ) * tileSize <= POND_SPAN;
 }
 
 /** How still water this wide from bank to bank is: 1 when narrow, 0 when wide (CALM_WIDTH). */
@@ -150,6 +182,51 @@ const WET_ALPHA = 0.72;
 const WET_FACE_TOP = 0.39;
 /** Tiles with shore cells wider than this are seen from too far for wet sand to show. */
 const WET_SAND_MAX_CELL = 40;
+/**
+ * The bare strip along a natural shore with no beach: waves, ice and floods keep plants off it, and
+ * what is left is rock, shingle or silt. How far up the shore it reaches on average (open water,
+ * then a river's bank), its color wet at the water and dry above, and its opacity there.
+ */
+const BARE_SHORE_WIDTH = { open: 7, river: 3.5 } as const;
+const BARE_SHORE = { wet: new THREE.Color('#5a564c'), dry: new THREE.Color('#8f897b') } as const;
+const BARE_SHORE_ALPHA = 0.88;
+/** Meters between the stations its ragged edge is drawn from. */
+const BARE_SHORE_STEP = 5;
+/** A river narrower than this keeps its banks green to the water. */
+const BARE_SHORE_RIVER = 60;
+/** Land somebody keeps, or that is wet itself: no bare strip on its shore. */
+const KEPT_SHORE: ReadonlySet<string> = new Set([
+  'park',
+  'garden',
+  'grass',
+  'golf_course',
+  'pitch',
+  'cemetery',
+  'village_green',
+  'recreation_ground',
+  'playground',
+  'zoo',
+  'residential',
+  'commercial',
+  'retail',
+  'civic',
+  'industrial',
+  'urban_area',
+  'pedestrian',
+  'pavement',
+  'parking',
+  'pier',
+  'dock',
+  'harbour',
+  'aerodrome',
+  'airport',
+  'apron',
+  'wetland',
+  'marsh',
+  'mangrove',
+  'glacier',
+  'snow',
+]);
 /** A shore is tested for water on its land side in at most this many pieces (see `shores`). */
 const SHORE_WET_PIECES = 16;
 /** Cells along a side of the grid a tile's waters are found in for its shores (`shores`). */
@@ -166,6 +243,8 @@ export interface WaterShoreBody {
   /** The mapped feature's class and finer class (`TerrainWaterFeature`), for its depth. */
   class?: string;
   subclass?: string;
+  /** How far the whole body reaches, in meters, where it was read whole (`TerrainWaterStage`). */
+  span?: number;
 }
 
 export const waterEdgeKey = (a: readonly [number, number], b: readonly [number, number]): string =>
@@ -261,6 +340,8 @@ interface ShoreSegment {
   body: number;
   beach: boolean;
   surf: number;
+  /** Open to waves or floods, with land nobody keeps behind it (see `bareShore`). */
+  bare: boolean;
 }
 
 /**
@@ -270,6 +351,8 @@ interface ShoreSegment {
  */
 export class WaterShore {
   readonly size: number;
+  /** The tile's corner in world X/Z: a shore's raggedness is the same in both tiles it crosses. */
+  private readonly origin: readonly [number, number];
   /** Rendered ground plus the land cover's lift, at tile metres. */
   readonly ground: (x: number, z: number) => number;
   private readonly segments: ShoreSegment[] = [];
@@ -282,8 +365,12 @@ export class WaterShore {
   private readonly lists: (number[] | undefined)[];
   /** Cells within the shore band of some shore. */
   private readonly near: Uint8Array;
-  /** Per body, 1 where it is still by its class (see waterStill), else 0. */
+  /** Per body: -1 a pond (see waterPond), 1 still by its class (see waterStill), else 0. */
   private readonly still: readonly number[];
+  /** Per body still by its class: the open waters it may lie in (see `calmAt`). */
+  private readonly openAround: readonly (readonly number[])[];
+  /** Each water's point test, made when it is first asked (see `inBody`). */
+  private readonly tests: ((point: [number, number]) => boolean)[] = [];
   private readonly hit = { d: 0, segment: -1, t: 0, x: 0, z: 0 };
 
   constructor(
@@ -291,9 +378,12 @@ export class WaterShore {
     context: TerrainPyramidTileLayerContext,
     groundOffset: number,
     landcover: readonly TerrainLandcoverFeature[] = [],
+    /** The share of the ground built at a point of the tile, where the host knows it. */
+    built: (u: number, v: number) => number = () => 0,
   ) {
     const size = context.tileSize;
     this.size = size;
+    this.origin = context.origin;
     const [ox, oz] = context.origin;
     const sample = renderedGroundSampler(
       context.heightfield,
@@ -316,7 +406,41 @@ export class WaterShore {
     this.stride = cells + 2;
     this.lists = new Array(this.stride * this.stride);
     this.near = new Uint8Array(this.stride * this.stride);
-    this.still = bodies.map((body) => (waterStill(body) ? 1 : 0));
+    this.still = bodies.map((body) => (waterPond(body, size) ? -1 : waterStill(body) ? 1 : 0));
+    const boxes = bodies.map(({ polygon }) => polygonBounds(polygon));
+    this.openAround = bodies.map((_, body) => {
+      if (this.still[body] !== 1) return [];
+      const a = boxes[body] as readonly number[];
+      return boxes.flatMap((b, other) =>
+        this.still[other] === 0 &&
+        (a[0] as number) < b[2] &&
+        (a[2] as number) > b[0] &&
+        (a[1] as number) < b[3] &&
+        (a[3] as number) > b[1]
+          ? [other]
+          : [],
+      );
+    });
+    const stillIn: number[][] = bodies.map(() => []);
+    for (const [body, open] of this.openAround.entries())
+      for (const other of open) (stillIn[other] as number[]).push(body);
+    // Whether open water and a channel mapped through it are both wet beyond this edge of one of
+    // them: a dredged canal's side in the middle of a lagoon, or the lagoon's shore across the
+    // canal's mouth. Neither is a shore.
+    const wetBeyond = (body: number, a: Point, b: Point, nx: number, nz: number): boolean =>
+      [...(this.openAround[body] as readonly number[]), ...(stillIn[body] as number[])].some(
+        (other) =>
+          Math.abs(
+            (bodies[other] as WaterShoreBody).height - (bodies[body] as WaterShoreBody).height,
+          ) < CO_LEVEL &&
+          [0.1, 0.5, 0.9].every((t) =>
+            this.inBody(
+              other,
+              a[0] + (b[0] - a[0]) * t - nx / size,
+              a[1] + (b[1] - a[1]) * t - nz / size,
+            ),
+          ),
+      );
     const beaches = landcover
       .filter((feature) => WATER_BEACH_CLASSES.has(feature.class))
       .flatMap((feature) =>
@@ -331,6 +455,27 @@ export class WaterShore {
           v <= bounds[3] &&
           pointInPolygon([u, v], polygon),
       );
+    const kept = landcover
+      .filter((feature) => KEPT_SHORE.has(feature.class))
+      .flatMap((feature) =>
+        feature.polygons.map((polygon) => ({ polygon, bounds: polygonBounds(polygon) })),
+      );
+    const isKept = (u: number, v: number): boolean =>
+      built(u, v) > 0.12 ||
+      kept.some(
+        ({ polygon, bounds }) =>
+          u >= bounds[0] &&
+          u <= bounds[2] &&
+          v >= bounds[1] &&
+          v <= bounds[3] &&
+          pointInPolygon([u, v], polygon),
+      );
+    // Ponds, canals, docks and pools have made edges.
+    const wild = bodies.map(
+      (body, i) =>
+        this.still[i] === 0 ||
+        ((body.class === 'river' || body.subclass === 'river') && this.still[i] === 1),
+    );
     const joined = coLevelWaterEdges(bodies);
     const outside = (value: number): boolean => value <= 1e-7 || value >= 1 - 1e-7;
     this.edges = bodies.map((water, body) => {
@@ -362,6 +507,7 @@ export class WaterShore {
           const side = waterOnLeft ? 1 : -1;
           const nx = (side * -dz) / length,
             nz = (side * dx) / length;
+          if (wetBeyond(body, a, b, nx, nz)) return -1;
           // Sand on the dry side, a few metres up the shore or further, makes it a beach.
           const mu = (a[0] + b[0]) / 2,
             mv = (a[1] + b[1]) / 2;
@@ -384,6 +530,8 @@ export class WaterShore {
             body,
             beach,
             surf: surf[beach ? 1 : 0] as number,
+            bare:
+              !beach && wild[body] === true && !isKept(mu - (nx * 6) / size, mv - (nz * 6) / size),
           });
           return this.segments.length - 1;
         });
@@ -469,17 +617,6 @@ export class WaterShore {
         for (let i = cellOf(box[0] as number); i <= cellOf(box[2] as number); i++)
           (waters[j * grid + i] as number[]).push(other);
     }
-    // Each water's point test, made when it is first asked (polygonPointTest: a canal network is
-    // one polygon of thousands of points).
-    const tests: ((point: [number, number]) => boolean)[] = [];
-    const inside = (other: number, u: number, v: number): boolean => {
-      let test = tests[other];
-      if (test === undefined) {
-        test = polygonPointTest((this.bodies[other] as WaterShoreBody).polygon);
-        tests[other] = test;
-      }
-      return test([u, v]);
-    };
     // Whether the land side of a shore's point at t lies in another of the tile's waters.
     const wetAt = (s: ShoreSegment, t: number): boolean => {
       // A metre onto the land side.
@@ -495,7 +632,7 @@ export class WaterShore {
           u <= (box[2] as number) &&
           v >= (box[1] as number) &&
           v <= (box[3] as number) &&
-          inside(other, u, v)
+          this.inBody(other, u, v)
         )
           return true;
       }
@@ -708,9 +845,113 @@ export class WaterShore {
     return geometry;
   }
 
-  /** How still a vertex of body `body` is where no shore is in reach: by its class alone. */
-  calmOf(body: number): number {
-    return this.still[body] ?? 0;
+  /**
+   * The bare strip along the tile's natural shores that are not beaches: rock and shingle on the
+   * sea and lakes, silt on a wide river's bank, wet at the water and ragged where plants take
+   * over. RGBA vertex colors for a transparent overlay, as `wetSand`. Its raggedness is the
+   * world's, so two tiles' strips meet.
+   */
+  bareShore(lift = 0.05): THREE.BufferGeometry | undefined {
+    if (this.cell > WET_SAND_MAX_CELL) return undefined;
+    const positions: number[] = [];
+    const colors: number[] = [];
+    const span = new Float64Array(2);
+    const [ox, oz] = this.origin;
+    // Two waves of noise: coves and points some 40 m long, and the boulders on them.
+    const rough = (x: number, z: number): number =>
+      0.65 * shoreNoise((ox + x) / 21, (oz + z) / 21) +
+      0.35 * shoreNoise((ox + x) / 6, (oz + z) / 6);
+    const vertex = (at: readonly number[]): void => {
+      positions.push(at[0] as number, at[1] as number, at[2] as number);
+      colors.push(at[3] as number, at[4] as number, at[5] as number, at[6] as number);
+    };
+    for (const [index, s] of this.segments.entries()) {
+      if (!s.bare) continue;
+      const river = this.still[s.body] === 1;
+      span[0] = 0;
+      span[1] = 1;
+      if (!clipSpan(s, this.size, span)) continue;
+      const [t0, t1] = [span[0] as number, span[1] as number];
+      const length = Math.sqrt(s.length2) * (t1 - t0);
+      if (river) {
+        const [mx, mz] = [s.ax + s.dx / 2, s.az + s.dz / 2];
+        if (this.across(mx, mz, index, s.nx, s.nz) < BARE_SHORE_RIVER) continue;
+      }
+      const steps = Math.max(1, Math.ceil(length / BARE_SHORE_STEP));
+      let previous: number[][] | undefined;
+      for (let k = 0; k <= steps; k++) {
+        const t = t0 + ((t1 - t0) * k) / steps;
+        const px = s.ax + s.dx * t,
+          pz = s.az + s.dz * t;
+        const mx = s.mx0 + (s.mx1 - s.mx0) * t,
+          mz = s.mz0 + (s.mz1 - s.mz0) * t;
+        const n = rough(px, pz);
+        const width = (river ? BARE_SHORE_WIDTH.river : BARE_SHORE_WIDTH.open) * (0.25 + 1.5 * n);
+        const tone = 0.8 + 0.4 * shoreNoise((ox + px) / 4 + 31, (oz + pz) / 4);
+        const section = [0, 0.3, 0.7, 1].map((share) => {
+          const x = px - mx * width * share,
+            z = pz - mz * width * share;
+          const dry = Math.min(1, share / 0.3);
+          const channel = (key: 'r' | 'g' | 'b'): number =>
+            (BARE_SHORE.wet[key] + (BARE_SHORE.dry[key] - BARE_SHORE.wet[key]) * dry) * tone;
+          return [
+            x,
+            this.ground(x, z) + lift,
+            z,
+            channel('r'),
+            channel('g'),
+            channel('b'),
+            share === 1 ? 0 : BARE_SHORE_ALPHA,
+          ];
+        });
+        if (previous)
+          for (let i = 0; i + 1 < section.length; i++) {
+            const [a, b] = [previous[i] as number[], section[i] as number[]];
+            const [c, d] = [previous[i + 1] as number[], section[i + 1] as number[]];
+            for (const corner of [a, b, c, c, b, d]) vertex(corner);
+          }
+        previous = section;
+      }
+    }
+    if (positions.length === 0) return undefined;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  /**
+   * Whether a body holds a point of the tile, 0–1. Its test is made when it is first asked: a
+   * canal network is one polygon of thousands of points (polygonPointTest).
+   */
+  private inBody(body: number, u: number, v: number): boolean {
+    let test = this.tests[body];
+    if (test === undefined) {
+      test = polygonPointTest((this.bodies[body] as WaterShoreBody).polygon);
+      this.tests[body] = test;
+    }
+    return test([u, v]);
+  }
+
+  /**
+   * The calm attribute of body `body` at tile metres (x, z) where no shore is in reach: by its
+   * class and size alone, but a channel is as open as the water it is mapped through. Venice's
+   * dredged canals are drawn over its lagoon: still, they lay as gray strips on green water,
+   * their edges flickering where the two surfaces are one height.
+   */
+  calmAt(body: number, x: number, z: number): number {
+    const still = this.still[body] ?? 0;
+    if (still !== 1) return still;
+    const [u, v] = [x / this.size, z / this.size];
+    return (this.openAround[body] as readonly number[]).some((other) => this.inBody(other, u, v))
+      ? 0
+      : 1;
+  }
+
+  /** Whether `calmAt` may differ over a body, so its open water needs a vertex to each cell. */
+  calmVaries(body: number): boolean {
+    return (this.openAround[body]?.length ?? 0) > 0;
   }
 
   /**
@@ -724,7 +965,7 @@ export class WaterShore {
     out[2] = 0;
     out[3] = 0;
     out[4] = 0;
-    out[5] = this.calmOf(body);
+    out[5] = this.calmAt(body, x, z);
     const hit = this.nearest(x, z);
     if (!hit) return;
     const s = this.segments[hit.segment] as ShoreSegment;
@@ -752,15 +993,12 @@ export class WaterShore {
     }
     // Still by the class of the shore's water, as the surf is, so two co-level waters agree on a
     // vertex they share; and still where the far bank is near, whatever the class.
-    const still = this.calmOf(s.body);
+    const still = this.calmAt(s.body, x, z);
     out[5] =
-      still >= 1
+      still !== 0
         ? still
-        : Math.max(
-            still,
-            waterCalmByWidth(
-              hit.d + this.across(x, z, hit.segment, out[3] as number, out[4] as number),
-            ),
+        : waterCalmByWidth(
+            hit.d + this.across(x, z, hit.segment, out[3] as number, out[4] as number),
           );
   }
 }
@@ -787,6 +1025,22 @@ function clipSpan(
     side(-s.dz, s.az) &&
     side(s.dz, size - s.az) &&
     (span[1] as number) > (span[0] as number)
+  );
+}
+
+/** Smooth noise in [0, 1] over a unit lattice. */
+function shoreNoise(x: number, z: number): number {
+  const [i, j] = [Math.floor(x), Math.floor(z)];
+  const [fx, fz] = [x - i, z - j];
+  const [sx, sz] = [fx * fx * (3 - 2 * fx), fz * fz * (3 - 2 * fz)];
+  const at = (a: number, b: number): number => {
+    let h = Math.imul(a, 0x27d4eb2d) ^ Math.imul(b, 0x165667b1);
+    h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+    return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+  };
+  return (
+    (at(i, j) * (1 - sx) + at(i + 1, j) * sx) * (1 - sz) +
+    (at(i, j + 1) * (1 - sx) + at(i + 1, j + 1) * sx) * sz
   );
 }
 
@@ -875,7 +1129,8 @@ export class WaterShoreSurfaceBuilder {
           continue;
         }
         let end = ix;
-        while (end < last && !this.water.isNear(end + 1, iz)) end++;
+        const varies = this.water.calmVaries(body);
+        while (!varies && end < last && !this.water.isNear(end + 1, iz)) end++;
         const span =
           ix === first && end === last
             ? row
@@ -904,7 +1159,7 @@ export class WaterShoreSurfaceBuilder {
       if (near) this.water.vertex(x, z, body, out);
       else {
         out[0] = (this.water.bodies[body] as WaterShoreBody).height;
-        out[5] = this.water.calmOf(body);
+        out[5] = this.water.calmAt(body, x, z);
       }
       if ((out[0] as number) < (this.lowest[body] as number)) this.lowest[body] = out[0] as number;
       return out;

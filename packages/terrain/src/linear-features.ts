@@ -1,6 +1,7 @@
 /** Shared, metric line construction for roads, tracks, fences and utility corridors. */
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
+import { createFixtureMaterial } from './fixture-material';
 import { markTerrainGroundSurface, markTerrainPavementSurface } from './ground-cutout';
 import { hypot2, hypot3 } from './hypot';
 import {
@@ -103,7 +104,7 @@ export interface TerrainPaintBeneath {
 export const TERRAIN_PAINT_ON_PARKING = 262_144;
 
 /** The modern style's road; paint with nothing said about its surface lies on that. */
-const DEFAULT_PAINT_BENEATH: TerrainPaintBeneath = { color: '#646766' };
+const DEFAULT_PAINT_BENEATH: TerrainPaintBeneath = { color: '#7b7c7b' };
 let defaultPaintBeneath: number | undefined;
 
 /**
@@ -919,6 +920,12 @@ function insideAt(lines: Float64Array, at: number, x: number, z: number): number
   );
 }
 
+/** How far a point lies from one line toward another, 0 to 1, by its distances from the two. */
+function shareOf(from: number, to: number): number {
+  const sum = from + to;
+  return sum > 1e-6 ? Math.max(0, Math.min(1, from / sum)) : 0.5;
+}
+
 /**
  * Append one profile band, preserving source bends and arc-length dash spacing. Returns the
  * number of quads drawn: dash gaps and spans the filter or clip removes cost nothing.
@@ -1000,9 +1007,11 @@ export function appendTerrainLineBand(
       b = insideAt(lines, FROM_PLUS, x, z),
       s = insideAt(lines, FROM_START, x, z),
       e = insideAt(lines, FROM_END, x, z);
-    // One pair for the band, refilled for each vertex: surfaceSince reads it at once.
-    at[0] = quadStart + ((quadEnd - quadStart) * s) / Math.max(1e-9, s + e);
-    at[1] = (band.width * a) / Math.max(1e-9, a + b);
+    // One pair for the band, refilled for each vertex: surfaceSince reads it at once. A share is
+    // of the way through the quad: where a tight bend crosses its rungs or its sides, their
+    // distances cancel, and the coordinates ran to hundreds of thousands of kilometers.
+    at[0] = quadStart + (quadEnd - quadStart) * shareOf(s, e);
+    at[1] = band.width * shareOf(a, b);
     return at;
   };
   let vertex = 1;
@@ -1146,7 +1155,7 @@ export function appendTerrainWire(
 }
 
 const BOX = new THREE.BoxGeometry(1, 1, 1);
-const FIXTURE_MATERIAL = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+const FIXTURE_MATERIAL = createFixtureMaterial();
 
 /** One draw for a collection of colored fixture parts; geometry/material are shared. */
 export function createTerrainBoxInstances(

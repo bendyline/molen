@@ -3,9 +3,11 @@ import {
   type BakedMaterial,
   type BakedMaterialStore,
   bakeMatGraph,
+  bakeSurface,
   type MaterialBaker,
   type MatGraphDoc,
   materialBakerFingerprint,
+  type SurfaceBake,
   withBakedMaterialStore,
 } from '../src/index';
 
@@ -17,8 +19,8 @@ const DOC: MatGraphDoc = {
   outputs: { baseColor: 'c' },
 };
 
-function memoryStore(): BakedMaterialStore & { entries: Map<string, BakedMaterial> } {
-  const entries = new Map<string, BakedMaterial>();
+function memoryStore(): BakedMaterialStore & { entries: Map<string, BakedMaterial | SurfaceBake> } {
+  const entries = new Map<string, BakedMaterial | SurfaceBake>();
   return {
     entries,
     get: async (key) => entries.get(key),
@@ -66,6 +68,33 @@ describe('baked material store', () => {
     const other = await withBakedMaterialStore(later, store).bake('matgraph', { ...DOC, seed: 4 });
     expect(later.calls).toBe(1);
     expect(other.slots.baseColor?.width).toBe(4);
+  });
+
+  it('keeps surfaces beside materials, each size its own, and bakes a damaged one again', async () => {
+    const store = memoryStore();
+    let calls = 0;
+    const baker: MaterialBaker = {
+      ...countingBaker(),
+      bakeSurface: async (doc, size) => {
+        calls++;
+        return bakeSurface(doc, size);
+      },
+    };
+    const kept = withBakedMaterialStore(baker, store);
+    const first = await kept.bakeSurface?.(DOC, 8);
+    expect(await kept.bakeSurface?.(DOC, 8)).toEqual(first);
+    expect(calls).toBe(1);
+    expect((await kept.bakeSurface?.(DOC, 16))?.size).toBe(16);
+    expect(calls).toBe(2);
+
+    const [key] = store.entries.keys();
+    store.entries.set(key as string, { ...(first as SurfaceBake), color: new Uint8Array(3) });
+    expect(await kept.bakeSurface?.(DOC, 8)).toEqual(first);
+    expect(calls).toBe(3);
+
+    // A baker of a host's own that knows only materials: the surface is baked in this thread.
+    const plain = withBakedMaterialStore(countingBaker(), memoryStore());
+    expect(await plain.bakeSurface?.(DOC, 8)).toEqual(first);
   });
 
   it('prunes other bakers’ entries and ignores store failures and corrupt records', async () => {

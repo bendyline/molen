@@ -23,3 +23,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2021 Toyota RAV4 XLE AWD, rear right, 05-24-2026.jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_XLE_AWD,_rear_right,_05-24-2026.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
 - [File:Moscow, Toyota RAV4 pearl-white, July 2026 03.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_Toyota_RAV4_pearl-white,_July_2026_03.jpg) — Retired electrician, CC0 (side profile)
 - [File:The interior of Toyota RAV4 Adventure (6BA-MXAA54-ANXVB).jpg](https://commons.wikimedia.org/wiki/File:The_interior_of_Toyota_RAV4_Adventure_(6BA-MXAA54-ANXVB).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/toyota-rav4-2025.mjs` draws eight-sided wheel arches, a chamfered nose, a thick painted rear pillar with a black wedge under the roof, and tail lamps joined by a bright bar. The cabin has its own plank dash with a standing screen, bucket seats and square-cut door cards. The grille is a plain dark panel of level bars and the lamps are plain blocks. Section shapes were matched by eye to the photos listed above.

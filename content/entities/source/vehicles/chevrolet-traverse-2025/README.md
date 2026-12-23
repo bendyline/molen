@@ -18,9 +18,11 @@ Bulk current renders belong in ignored `shots/`; batch validation is recorded in
 
 Photo references (visual research only; no pixels are used in the model):
 - [2025 Chevrolet Traverse LT, front 4.4.25](https://commons.wikimedia.org/wiki/File:2025_Chevrolet_Traverse_LT,_front_4.4.25.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter, LT in Lakeshore Blue)
-- [2024 Chevrolet Traverse RS front three-quarters](https://hips.hearstapps.com/mtg-prod/65a1ff5298dc08000809102c/023-2024-chevrolet-traverse-rs-front-three-quarters.jpg) — MotorTrend, press photo, visual research only (front three-quarter)
-- [2024 Chevrolet Traverse RS rear view](https://hips.hearstapps.com/mtg-prod/65a1ff6655a55900081d05b0/011-2024-chevrolet-traverse-rs-rear-view.jpg) — MotorTrend, press photo, visual research only (rear)
-- [2025 Chevrolet Traverse RS (liftgate open)](https://hips.hearstapps.com/mtg-prod/66ff05e901d13b0008a98499/3-2025-chevrolet-traverse-rs-front-view.jpg) — MotorTrend, press photo, visual research only (rear quarter and D pillar)
-- [2024 Chevrolet Traverse Z71 (GM press release image)](https://news.gm.com/home.detail.html/Pages/news/us/en/2023/jul/0717-traverse.html) — General Motors, press photo, visual research only (front three-quarter)
 - [2025 Chevrolet Traverse High Country in Lakeshore Blue Metallic, rear left](https://commons.wikimedia.org/wiki/File:2025_Chevrolet_Traverse_High_Country_in_Lakeshore_Blue_Metallic,_rear_left.jpg) — Mr.choppers, CC BY-SA 4.0 (side and paint, from the 2026-10-29 proportion review)
-- [2024 Chevrolet Traverse Z71 interior overview](https://hips.hearstapps.com/mtg-prod/65a2312f212535000842b9f4/039-2024-chevrolet-traverse-z71-interior-overview.jpg) — MotorTrend, press photo, visual research only (dashboard)
+
+That pass also looked at five press photos. They are not openly licensed, so they are no longer references:
+the coachwork below was drawn without them. Some measurements in the recipe date from that pass.
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/chevrolet-traverse-2025.mjs`: a long square body with an almost level roof, a grille in two storeys under a bright beam, lamp pods in bright brackets, tail lamps with a leg raked down and in, and a bright kick in the window line behind the rear doors with dark glass running on to the tail. The cabin has captain's chairs in the second row and a wide screen on an arched dash. It was fitted to the two openly licensed photographs above (the LT front and the High Country rear); the badge is a plain ring. No openly licensed photograph of the cabin was found, so the dash is a generic reading of the layout.

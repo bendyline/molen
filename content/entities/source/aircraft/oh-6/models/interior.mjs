@@ -1,25 +1,47 @@
 /**
- * OH-6A cabin: a small rounded panel on a center post, J-shaped cyclics from the center console,
- * collectives beside each seat, and tube seats hung on the canted station 78.50 bulkhead.
+ * OH-6A cabin: a black binnacle under a deep hood on a wide console, J-shaped cyclics out of the
+ * console, collectives beside each seat, olive seats on their box structure and a troop bench.
  * Authored in the station frame (STA, WL in inches), so the whole cabin takes the airframe's
- * attitude on its skids from one group.
+ * attitude on its skids from one group. The instruments are the fleet's military gauge kit.
  */
 import * as T from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { avionicsUnit } from '../../../../../../packages/entities/scripts/aircraft/avionics-units.mjs';
 import {
   bar,
   contour,
   lathe,
   loftUp,
-  pedalGeometry,
   place,
   pushPullGeometry,
   roundedBox,
   stickGeometry,
+  tube,
 } from '../../../../../../packages/entities/scripts/aircraft/cockpit-parts.mjs';
+import { crewSeat } from '../../../../../../packages/entities/scripts/aircraft/cockpit-seats.mjs';
 import { finishCockpit } from '../../../../../../packages/entities/scripts/aircraft/cockpit-surfaces.mjs';
+import {
+  consoleBlock,
+  smoothstep,
+  surface,
+  whiskyCompass,
+} from '../../../../../../packages/entities/scripts/aircraft/ga-interior.mjs';
+import { switchPanel } from '../../../../../../packages/entities/scripts/aircraft/heli-cockpit.mjs';
+import { instrumentGeometry } from '../../../../../../packages/entities/scripts/aircraft/instrument-geometry.mjs';
+import {
+  collectiveMount,
+  crewControl,
+  doorFittings,
+  evenly,
+  filleted,
+  footPedals,
+  heliDials,
+  heliSignals,
+  instrumentCase,
+  placard,
+  postTrim,
+  shrunk,
+} from '../../../../../../packages/entities/scripts/aircraft/light-heli-cabin.mjs';
 import { detailKit } from '../../../../../../packages/entities/scripts/aircraft/mesh-kit.mjs';
-import { instrumentParts } from './instruments.mjs';
 
 const IN = 0.0254;
 /** A view of detail kit `d` whose additions land in a posed sub-group of its root. */
@@ -32,244 +54,487 @@ const posed = (d, at = [0, 0, 0], rotation = [0, 0, 0]) => {
 };
 /** Station frame to the cockpit group's local metres; x is already metres. */
 const P = (sta, wl, x = 0) => [x, wl * IN, (100 - sta) * IN];
+const paint = (name, color, roughness, metalness = 0) =>
+  new T.MeshStandardMaterial({ name, color, roughness, metalness });
 
+/**
+ * Build the cabin under `parent` and return its `visual.interior`: the nodes, and the bindings,
+ * derived readings and world sources that move them. `frame` poses the station frame,
+ * `wall(sta, wl)` is the skin's half breadth, `crown(sta)` its top and `onSkin(sta, wl, side,
+ * lift)` a point on it in the airframe's metres; `windows` are the side windows' outlines.
+ */
 export function addInterior(parent, layout, api) {
-  const { group, box, rod, mesh, silver, dark, green, rubber, red, frame, wall } = api;
-  const { gauge, plate, screw, text, placard, toggle } = instrumentParts(api);
+  const { group, mesh, silver, dark, green, rubber, red, yellow, frame, wall, windows } = api;
   const cabin = group(parent, layout.root, frame.position);
   cabin.rotation.x = -frame.pitch;
-  const gray = new T.MeshStandardMaterial({
-    name: 'cabin-gray-enamel',
-    color: '#4c514f',
-    metalness: 0.15,
-    roughness: 0.68,
-  });
-  const floorPaint = new T.MeshStandardMaterial({
-    name: 'cabin-floor-paint',
-    color: '#34382f',
-    roughness: 0.85,
-  });
-  const fabric = new T.MeshStandardMaterial({
-    name: 'seat-olive-fabric',
-    color: '#4a513d',
-    roughness: 0.97,
-  });
-  const webbing = new T.MeshStandardMaterial({
-    name: 'harness-webbing',
-    color: '#7d7a5e',
-    roughness: 0.9,
-  });
-  // The cabin's inner skin, window frames and posts are black in the Hughes 500M cockpit
-  // photograph, not the airframe's interior green. The airframe builds that lining (and the frame
-  // reveals) as one `cabin-interior` mesh before the cabin is added; repaint it here.
-  const lining = parent.getObjectByName('cabin-interior');
-  if (lining)
-    lining.material = new T.MeshStandardMaterial({
-      name: 'cabin-lining-black',
-      color: '#1c1f1e',
-      metalness: 0.08,
-      roughness: 0.6,
-    });
-  // The panel plate leans back a little on its post. Its children are in panel-local metres.
+  cabin.updateMatrix();
+  const toCabin = cabin.matrix.clone().invert(),
+    onSkin = (sta, wl, side, lift) =>
+      new T.Vector3(...api.onSkin(sta, wl, side, lift)).applyMatrix4(toCabin).toArray(),
+    // Pilot's eye in the cabin's frame: what the trim is turned toward.
+    eye = new T.Vector3(...layout.eye).applyMatrix4(toCabin).toArray(),
+    middle = [0, eye[1] - 0.1, eye[2]];
+  // The Hughes 500M's panel, console, posts and inner skin are all black in the cockpit
+  // photograph. A dark gray that still takes shading keeps the cabin's form.
+  const LINING = '#3a3f41';
+  const face = paint('cabin-gray-enamel', '#2d3133', 0.68, 0.1),
+    lining = paint('cabin-lining-black', LINING, 0.75, 0.05),
+    floorPaint = paint('cabin-floor-paint', '#33382f', 0.85),
+    fabric = paint('seat-olive-fabric', '#474d39', 0.97),
+    edge = paint('seat-olive-edge', '#3a4030', 0.97),
+    webbing = paint('harness-webbing', '#7d7a5e', 0.9);
+  parent.userData.cabinLining = { frame: LINING, ceiling: LINING, wall: LINING, floor: LINING };
+  // The airframe builds the inner skin with its window reveals, and the transmission's cover under
+  // the roof, before the cabin.
+  for (const name of ['cabin-interior', 'cabin-interior-transmission-cover'])
+    parent.getObjectByName(name).material = lining;
+  const bindings = [];
+
+  // Rolled frames round the side windows and a padded cover down the windshield's center post:
+  // over the smooth lining they give the posts their thickness.
+  let d = detailKit(cabin, 'cabin-frames');
+  for (const loop of windows)
+    for (const side of [-1, 1])
+      surface(
+        d,
+        [
+          [-0.35, 0],
+          [-0.3, 0.021],
+          [0.75, 0.023],
+          [1, 0.012],
+        ].map(([out, deep]) => {
+          const rail = shrunk(loop, -out);
+          return loop.map(([sta, wl], i) => {
+            // It thins to the lining's own depth beside the crew's heads, where the shell comes
+            // closest: a helmet needs the room.
+            const k = 1 - smoothstep(44, 50, wl);
+            return onSkin(
+              sta + (rail[i][0] - sta) * (out < 0 ? k : 1),
+              wl + (rail[i][1] - wl) * (out < 0 ? k : 1),
+              side,
+              -Math.min(deep, 0.0155 + (deep - 0.0155) * k),
+            );
+          });
+        }),
+        dark,
+        { toward: middle, closed: true, crease: 50 },
+      );
+  postTrim(
+    d,
+    [30.4, 33.8, 37.3, 40.8, 44.3, 47.8, 51.5, 55.5, 62, 70, 79, 89].map((sta) =>
+      P(sta, api.crown(sta)),
+    ),
+    middle,
+    dark,
+    { width: 0.052, depth: 0.03 },
+  );
+  d.finish();
+
+  // The binnacle leans back a little on its console. Its children are in panel-local metres.
   const panel = group(cabin, 'instrument-cluster', P(...layout.panelStation));
   panel.rotation.x = layout.panelTilt;
-  plate(panel, 'instrument-panel', layout.panelOutline, layout.panelZ, gray);
-  for (const spec of layout.gauges) gauge(panel, spec);
-  for (const [i, [x, y]] of layout.panelOutline.entries())
-    screw(panel, `panel-fastener-${i}`, x * 0.94, y * 0.94, layout.panelZ - 0.0065);
-  // The binnacle hood over the instruments (Hughes 500M cockpit photograph): a deep black box
-  // shroud over the top edge, its sides running down the plate's upper flanks. It was a 10 cm lip
-  // so the top row of dials stayed clear. Each pilot eye, 0.38 m to the side, looks across the hood
-  // top almost edge-on, so an 18 cm top that still rises toward the eyes and steep cheeks hide no
-  // dial from either seat (the near cheek covers only the plate's outer centimetre); a head raised
-  // about 15 cm above the eye point starts to lose the top row's upper rims. Both windings, so it
-  // reads from inside and outside.
-  {
-    const rim = [
-        [-0.28, -0.05, 0],
-        [-0.28, 0.05, 0.08],
-        [-0.28, 0.125, 0.15],
-        [-0.25, 0.155, 0.17],
-        [0, 0.155, 0.18],
-        [0.25, 0.155, 0.17],
-        [0.28, 0.125, 0.15],
-        [0.28, 0.05, 0.08],
-        [0.28, -0.05, 0],
-      ],
-      lip = rim.map(([x, y, deep]) => [
-        x * (1 + deep * 0.25),
-        y + deep * 0.15,
-        layout.panelZ - deep,
-      ]),
-      edge = rim.map(([x, y]) => [x * 1.012, y + (y > 0.14 ? 0.004 : 0), layout.panelZ]),
-      positions = [],
-      index = [];
-    for (let i = 0; i < rim.length - 1; i++) {
-      const base = positions.length / 3;
-      positions.push(...edge[i], ...edge[i + 1], ...lip[i + 1], ...lip[i]);
-      index.push(base, base + 1, base + 2, base, base + 2, base + 3);
-      index.push(base, base + 2, base + 1, base, base + 3, base + 2);
-    }
-    const hood = new T.BufferGeometry();
-    hood.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-    hood.setIndex(index);
-    mesh(panel, 'instrument-hood', hood.toNonIndexed(), dark).geometry.computeVertexNormals();
-    const curve = new T.CatmullRomCurve3(lip.map((p) => new T.Vector3(...p)));
-    mesh(panel, 'instrument-hood-lip', new T.TubeGeometry(curve, 18, 0.006, 6, false), dark);
-  }
-  // Annunciator block on the left of the plate, caution lamps and placards beneath it.
-  box(panel, 'annunciator-block', [0.112, 0.082, 0.006], [0.2, 0.09, -0.008], dark);
-  for (let i = 0; i < 5; i++) {
-    box(panel, `annunciator-${i}`, [0.04, 0.012, 0.003], [0.2, 0.122 - i * 0.016, -0.012], rubber);
-    text(
-      panel,
-      `annunciator-print-${i}`,
-      ['GEN', 'OIL', 'FUEL', 'RPM', 'TEMP'][i],
-      0.2,
-      0.122 - i * 0.016,
-      -0.0138,
-      0.0009,
-    );
-  }
-  box(panel, 'caution-panel', [0.13, 0.062, 0.006], [0.2, 0.012, -0.008], dark);
-  for (let i = 0; i < 3; i++)
-    for (let j = 0; j < 3; j++)
-      box(
-        panel,
-        `caution-lamp-${i}-${j}`,
-        [0.036, 0.014, 0.003],
-        [0.245 - i * 0.045, 0.031 - j * 0.019, -0.012],
-        i === 0 && j === 0 ? api.yellow : rubber,
-      );
-  placard(panel, 'rotor-limit-placard', 'ROTOR 400 RPM', [0.195, -0.06, -0.006], 0.13, 0.0012);
-  box(panel, 'radio-face', [0.15, 0.062, 0.015], [0, -0.215, -0.01], dark);
-  text(panel, 'radio-frequency', 'FM 34.50', 0, -0.205, -0.0185, 0.0018);
-  for (const x of [-0.055, 0.055])
-    mesh(
-      panel,
-      `radio-knob-${x}`,
-      new T.CylinderGeometry(0.01, 0.01, 0.012, 16).rotateX(Math.PI / 2),
-      rubber,
-      [x, -0.228, -0.02],
-    );
-  for (let i = 0; i < 4; i++)
-    toggle(panel, `pedestal-switch-${i}`, [0.054 - i * 0.036, -0.27, -0.006]);
-  for (const x of [-0.067, 0.067])
-    for (const y of [-0.192, -0.238]) screw(panel, `radio-mount-${x}-${y}`, x, y, -0.0185);
-  box(panel, 'radio-microphone', [0.03, 0.058, 0.024], [-0.16, -0.098, -0.014], rubber);
-  for (let i = 0; i < 4; i++)
-    box(
-      panel,
-      `microphone-grille-${i}`,
-      [0.022, 0.003, 0.002],
-      [-0.16, -0.084 - i * 0.008, -0.027],
-      silver,
-    );
-  for (let i = 0; i < 7; i++) {
-    const ring = mesh(
-      panel,
-      `microphone-cord-${i}`,
-      new T.TorusGeometry(0.008, 0.002, 4, 10),
-      rubber,
-      [-0.16, -0.135 - i * 0.011, -0.014],
-    );
-    ring.rotation.x = Math.PI / 2;
-  }
-  // The post, the pedestal foot and the console that carries the cyclics.
-  const [post, foot] = [P(...layout.panelStation), P(54, 15)];
-  rod(
-    cabin,
-    'panel-post',
-    [0, post[1] - 0.18, post[2] + 0.04],
-    [0, foot[1], foot[2]],
-    0.05,
-    gray,
-    0.07,
-  );
-  box(cabin, 'pedestal-body', [0.2, 0.17, 0.3], P(55, 18.5), floorPaint);
-  box(cabin, 'center-console', [0.2, 0.16, 0.56], P(70, 18), floorPaint);
-  // The fuel shutoff valve control on the console (TM 55-1520-214-23: the electrical control
-  // console carries the fuel shutoff valve control): a red T-handle, pushed in to open and pulled
-  // up to shut the engine down. It is the engine master.
-  const valveMount = group(cabin, 'fuel-valve-mount', [0, 18 * IN + 0.08, (100 - 70) * IN]);
-  valveMount.rotation.x = Math.PI / 2;
-  const valve = group(valveMount, 'fuel-valve');
-  valve.userData.aircraftControl = {
-    action: 'engine',
-    motion: { property: 'position', axis: 'z', scale: 0.04, offset: -0.04 },
+  const ins = instrumentGeometry(panel, 'OH6', { style: 'military' }),
+    { derived } = ins;
+  binnacle();
+  dials();
+  radioConsole();
+  seats();
+  controls();
+  doors();
+  bulkhead('aft-bulkhead', 121.5, lining);
+  deck('floor', 14, 43.5, 122, floorPaint);
+
+  finishCockpit(cabin, (part) => {
+    const { material } = part;
+    if (material === face) return 'panel';
+    if (material === fabric || material === edge) return 'canvas';
+    if (material === webbing) return 'webbing';
+    if (material === floorPaint) return 'paint';
+  });
+  return {
+    nodes: [layout.root],
+    bindings: [...ins.bindings, ...bindings],
+    derived,
+    // Fuel is read from the world; the rest is the renderer's built-in telemetry.
+    sources: {
+      'OH6.fuelKg': { component: 'aircraftState', path: ['fuel'] },
+      'OH6.fuelCapacity': { component: 'aircraft', path: ['spec', 'fuel', 'capacity'] },
+    },
   };
-  const valveKit = detailKit(valve, 'fuel-valve-handle');
-  pushPullGeometry(valveKit, { kind: 'tee', reach: 0.022, palette: { grip: red } });
-  valveKit.finish();
-  placard(valveMount, 'fuel-valve-placard', 'FUEL VALVE', [0, -0.04, -0.0016], 0.07, 0.0011);
-  for (let i = 0; i < 4; i++)
-    toggle(cabin, `console-switch-${i}`, [0.075 - i * 0.05, 21.2 * IN, (100 - 63) * IN]);
-  deck(cabin, 'floor', 14, 43.5, 122, floorPaint);
-  for (const side of [-1, 1]) {
-    // Seat bottoms sit on the seat structure and the backs hang from the canted bulkhead.
-    const x = side * 0.38;
-    const seat = group(cabin, `front-seat-${side}`);
-    box(seat, 'seat-base', [0.44, 0.17, 0.5], [x, 17.6 * IN, (100 - 76) * IN], floorPaint);
-    box(seat, 'seat-pan', [0.43, 0.022, 0.46], [x, 20.9 * IN, (100 - 76) * IN], gray);
-    mesh(seat, 'seat-cushion', new RoundedBoxGeometry(0.4, 0.075, 0.44, 2, 0.018), fabric, [
-      x,
-      23 * IN,
-      (100 - 76) * IN,
-    ]);
-    const lean = -0.31,
-      backHeight = 0.62,
-      back = mesh(
-        seat,
-        'seat-back',
-        new RoundedBoxGeometry(0.38, backHeight, 0.06, 2, 0.014),
-        fabric,
-        [x, 38.5 * IN, (100 - 85) * IN],
-      );
-    back.rotation.x = lean;
-    for (const dx of [-0.19, 0.19]) {
-      rod(
-        seat,
-        `seat-back-frame-${dx}`,
-        [x + dx, 25.5 * IN, (100 - 81.4) * IN],
-        [x + dx, 51 * IN, (100 - 89.6) * IN],
-        0.0115,
-        silver,
-      );
-    }
-    rod(
-      seat,
-      'seat-upper-rail',
-      [x - 0.19, 51 * IN, (100 - 89.6) * IN],
-      [x + 0.19, 51 * IN, (100 - 89.6) * IN],
-      0.0115,
-      silver,
+
+  /** The case, its hood and what is not a dial on its face. The hood stands 18 cm aft over the top
+   * row and dies away down the cheeks, as on the photographed 500M; from either seat the near cheek
+   * hides no dial. */
+  function binnacle() {
+    d = detailKit(panel, 'instrument-panel');
+    const top = filleted(
+      [
+        [0.258, -0.152],
+        [0.274, -0.02],
+        [0.268, 0.168],
+        [0, 0.176],
+        [-0.268, 0.168],
+        [-0.274, -0.02],
+        [-0.258, -0.152],
+      ],
+      0.07,
+      3,
     );
-    for (const dx of [-0.095, 0.095]) {
-      const strap = box(
-        seat,
-        `shoulder-harness-${dx}`,
-        [0.036, 0.5, 0.008],
-        [x + dx, 40 * IN, (100 - 83.9) * IN],
-        webbing,
+    instrumentCase(d, {
+      outline: [[0.258, -0.152], ...top.slice(4, -4), [-0.258, -0.152]],
+      z: 0,
+      deep: 0.17,
+      back: 0.84,
+      thickness: 0.011,
+      face,
+      hood: dark,
+      over: (_x, y) => 0.012 + 0.165 * smoothstep(-0.13, 0.15, y),
+    });
+    for (const side of [-1, 1]) {
+      for (const [x, y] of [
+        [0.256, 0.13],
+        [0.262, 0],
+        [0.248, -0.138],
+        [0.09, -0.142],
+      ])
+        d.add(new T.CircleGeometry(0.004, 8).rotateY(Math.PI), silver, [side * x, y, -0.0012]);
+    }
+    d.finish();
+    switchPanel(panel, 'OH6-cautions', {
+      at: [0.194, 0.092, -0.001],
+      size: [0.112, 0.066],
+      rows: [
+        ['A !ENG OUT', 'A XMSN OIL'],
+        ['A FUEL LOW', 'A GEN'],
+        ['A ENG CHIP', 'A XMSN CHIP'],
+      ],
+      colour: '#24282a',
+      depth: 0.004,
+    });
+    avionicsUnit(panel, 'OH6-fm-radio', 'tuner', {
+      at: [0.194, 0.019, -0.001],
+      size: [0.118, 0.062],
+      lines: ['FM  34.50'],
+    });
+    placard(panel, 'OH6-limits', [0.194, -0.042, -0.0012], 0.112, 0.036, {
+      face: '#24282a',
+      ink: '#24282a',
+      lines: [
+        ['ROTOR 400 - 514 RPM', 5, -8, '#dfe0d8'],
+        ['MAX 130 KNOTS', 5, 1, '#dfe0d8'],
+        ['NO SMOKING', 5, 10, '#dfe0d8'],
+      ],
+      detail: 0.8,
+    });
+  }
+
+  /** Flight instruments before the pilot on the right, engine beside them, small dials below. */
+  function dials() {
+    const signals = heliSignals('OH6', derived),
+      gauge = heliDials(ins, signals),
+      at = (x, y) => [x, y, -0.003],
+      [big, small] = [0.04, 0.03];
+    Object.assign(derived, {
+      'OH6.fuelOnBoard': { op: 'coalesce', args: ['OH6.fuelKg', 'OH6.fuelCapacity'] },
+      'OH6.fuelPounds': { op: 'multiply', args: ['OH6.fuelOnBoard', 0.0220462] },
+    });
+    ins.altimeter('altimeter', at(-0.21, 0.085), big, signals.feet);
+    ins.attitude('attitude', at(-0.118, 0.085), big);
+    gauge.airspeed('airspeed', at(-0.026, 0.085), big);
+    ins.dial(
+      'torque',
+      at(0.066, 0.085),
+      big,
+      'power',
+      evenly(0, 100),
+      [0, 20, 40, 60, 80, 100],
+      'TORQUE PSI',
+      {
+        minorStep: 5,
+        bands: [
+          [0, 64, '#3d9552'],
+          [64, 80, '#d8bb37'],
+        ],
+        marks: [[80, '#d74437']],
+        reads: [
+          [0, 0],
+          [0.08, 11],
+          [1, 74],
+        ],
+        responseSeconds: 0.4,
+      },
+    );
+    gauge.climb('climb', at(-0.21, -0.01), big);
+    ins.directional('heading', at(-0.118, -0.01), big, signals.trueHeading);
+    gauge.dualTach('tachometer', at(-0.026, -0.01), big);
+    gauge.temperature('turbine-temperature', at(0.066, -0.01), big);
+    ins.turnAndSlip('turn', at(-0.21, -0.101), small, {
+      turn: signals.rightYawRate,
+      slip: 'sideslip',
+      coordinator: false,
+    });
+    ins.dial(
+      'fuel',
+      at(-0.139, -0.101),
+      small,
+      'OH6.fuelPounds',
+      evenly(0, 4),
+      [0, 1, 2, 3, 4],
+      'FUEL LB X100',
+      { minorStep: 0.5, marks: [[0.35, '#d74437']], responseSeconds: 1 },
+    );
+    gauge.oil('oil', at(-0.068, -0.101), small);
+    gauge.gasProducer('gas-producer', at(0.003, -0.101), small);
+    ins.clock('clock', at(0.074, -0.101), small);
+  }
+
+  /** The console under the binnacle: radios, switches and breakers on its steep face, then a low
+   * deck between the seats with the cyclics' boots and the fuel shutoff. */
+  function radioConsole() {
+    d = detailKit(cabin, 'pedestal-body');
+    const deckTop = 14 * IN + 0.03,
+      toe = [1.085, 0.592],
+      head = [1.222, 0.838];
+    consoleBlock(d, {
+      profile: [
+        [0.5, deckTop - 0.008],
+        [0.5, 0.515],
+        [1.03, 0.557],
+        toe,
+        head,
+        [1.34, 0.838],
+        [1.41, deckTop - 0.008],
+      ],
+      width: 0.262,
+      bevel: 0.007,
+      material: face,
+    });
+    // Lightening holes through the flanks, and cables from the binnacle down its left side.
+    for (const side of [-1, 1])
+      for (const [z, y, r] of [
+        [1.27, 0.7, 0.034],
+        [1.22, 0.54, 0.028],
+      ])
+        d.add(new T.CircleGeometry(r, 16).rotateY((side * Math.PI) / 2).scale(1, 1.25, 1), rubber, [
+          side * 0.1316,
+          y,
+          z,
+        ]);
+    d.add(
+      tube(
+        [
+          [0.225, 0.9, 1.33],
+          [0.236, 0.8, 1.31],
+          [0.2, 0.7, 1.29],
+          [0.15, 0.62, 1.29],
+          [0.125, 0.58, 1.3],
+        ],
+        0.007,
+        6,
+      ),
+      rubber,
+    );
+    d.finish();
+    const slope = group(cabin, 'OH6-console-face', [
+      0,
+      (toe[1] + head[1]) / 2,
+      (toe[0] + head[0]) / 2,
+    ]);
+    slope.rotation.x = Math.atan2(head[0] - toe[0], head[1] - toe[1]);
+    const printed = { colour: '#24282a', detail: 0.5, depth: 0.006 };
+    avionicsUnit(slope, 'OH6-intercom', 'audio', { at: [0, 0.112, -0.001] });
+    avionicsUnit(slope, 'OH6-vhf-radio', 'tuner', {
+      at: [0, 0.054, -0.001],
+      size: [0.146, 0.07],
+      lines: ['VHF 122.90'],
+    });
+    switchPanel(slope, 'OH6-switches', {
+      at: [0, -0.014, -0.001],
+      size: [0.226, 0.054],
+      rows: [['T BATTERY', 'T GEN', 'T INVERTER', 'G START PUMP', 'T ANTI-COLL', 'T PITOT HT']],
+      ...printed,
+    });
+    switchPanel(slope, 'OH6-breakers', {
+      at: [0, -0.083, -0.001],
+      size: [0.226, 0.074],
+      rows: [
+        ['C ENG', 'C INST', 'C FUEL', 'C ICS', 'C FM', 'C VHF'],
+        ['C LDG', 'C POS', 'C PANEL', 'C HEAT', 'C TRIM', 'C XPDR'],
+      ],
+      ...printed,
+    });
+    // The fuel shutoff valve control (TM 55-1520-214-23: the electrical control console carries
+    // it): a red T-handle, pushed in to open and pulled up to shut the engine down. It is the
+    // engine master.
+    const valveMount = group(cabin, 'fuel-valve-mount', [0, 0.5375, 0.775]);
+    valveMount.rotation.x = Math.PI / 2 - Math.atan2(0.042, 0.53);
+    const valve = group(valveMount, 'fuel-valve');
+    valve.userData.aircraftControl = {
+      action: 'engine',
+      motion: { property: 'position', axis: 'z', scale: 0.04, offset: -0.04 },
+    };
+    const kit = detailKit(valve, 'fuel-valve-handle');
+    pushPullGeometry(kit, { kind: 'tee', reach: 0.022, palette: { grip: red } });
+    kit.finish();
+    placard(valveMount, 'OH6-fuel-valve-placard', [0, -0.046, -0.0014], 0.09, 0.022, {
+      face: '#24282a',
+      ink: '#24282a',
+      lines: [
+        ['FUEL SHUTOFF', 6, -3.5, '#dfe0d8'],
+        ['PULL OFF', 5, 4.5, '#d8ae42'],
+      ],
+    });
+    whiskyCompass(cabin, 'OH6', ins, {
+      at: [0, 1.395, 1.2],
+      size: 0.026,
+      mount: [0, 59.4 * IN - 0.028, (100 - 51) * IN],
+      source: 'OH6.trueHeading',
+    });
+  }
+
+  /** Two crew seats on their box structure, and the folding troop bench on the station 124 frame. */
+  function seats() {
+    const hide = { cushion: fabric, trim: edge, shell: face, strap: webbing },
+      deckTop = 14 * IN + 0.03;
+    d = detailKit(cabin, 'cabin-seats');
+    for (const side of [-1, 1]) {
+      crewSeat(d, 'bench', {
+        at: [side * 0.38, 0.625, 0.53],
+        floor: 0.625 - deckTop,
+        width: 0.41,
+        depth: 0.42,
+        back: 0.6,
+        recline: 0.27,
+        rake: 0.07,
+        headrest: false,
+        palette: hide,
+      });
+      d.box([0.4, 0.13, 0.42], [side * 0.38, deckTop + 0.063, 0.69], floorPaint);
+    }
+    crewSeat(d, 'bench', {
+      at: [0, 0.68, -0.4],
+      floor: 0.68 - deckTop,
+      places: 2,
+      width: 0.46,
+      depth: 0.4,
+      back: 0.5,
+      recline: 0.12,
+      headrest: false,
+      palette: hide,
+    });
+    d.box([0.98, 0.19, 0.36], [0, deckTop + 0.093, -0.27], floorPaint);
+    d.finish();
+  }
+
+  /** Cyclics, collectives and pedals for both seats. */
+  function controls() {
+    d = detailKit(cabin, 'collective-mounts');
+    for (const side of [-1, 1]) {
+      const x = side * 0.38,
+        // Clear of the left wall, and of the console on the right.
+        hinge = [x + (side < 0 ? 0.235 : 0.218), 24 * IN, (100 - 84) * IN];
+      crewControl(
+        cabin,
+        bindings,
+        'cyclic',
+        `OH6-cyclic-${side}`,
+        [side * 0.085, 22 * IN, (100 - 62) * IN],
+        (kit) => cyclicGeometry(kit, side),
       );
-      strap.rotation.x = lean;
-      box(
-        seat,
-        `harness-adjuster-${dx}`,
-        [0.045, 0.027, 0.012],
-        [x + dx, 44 * IN, (100 - 84.6) * IN],
-        silver,
+      crewControl(cabin, bindings, 'collective', `OH6-collective-${side}`, hinge, (kit) =>
+        collectiveGeometry(posed(kit, [0, 0, 0], [Math.atan2(0.42, 0.15), 0, 0])),
+      );
+      collectiveMount(d, hinge, 14 * IN + 0.03, silver, 0.056);
+      // Green-painted paddle pedals on posts from the floor, as in the cockpit photographs.
+      footPedals(
+        cabin,
+        bindings,
+        (k) => `OH6-pedal-${side}-${k}`,
+        [x, 21 * IN, (100 - 47) * IN],
+        0.092,
+        { drop: 0.095, palette: { steel: green } },
       );
     }
-    box(seat, 'lap-belt', [0.34, 0.024, 0.012], [x, 25.6 * IN, (100 - 79.5) * IN], webbing);
-    box(seat, 'harness-buckle', [0.038, 0.032, 0.016], [x, 25.8 * IN, (100 - 79.3) * IN], silver);
-    // J-shaped cyclic: out of the console, sweeping up and outward to the pilot's lap.
-    const stick = group(cabin, side === -1 ? 'control-stick' : 'control-stick_1', [
-      side * 0.085,
-      22 * IN,
-      (100 - 62) * IN,
-    ]);
-    const boot = new T.Mesh(
+    d.finish();
+  }
+
+  /** What is fixed to the doors and side walls, and the extinguisher by the console. */
+  function doors() {
+    d = detailKit(cabin, 'cockpit-side-trim');
+    const flank = (z, y) => wall(100 - z / IN, y / IN);
+    for (const side of [-1, 1]) {
+      doorFittings(d, {
+        side,
+        wall: flank,
+        inset: 0.014,
+        pull: [
+          [26 * IN, 30 * IN],
+          [20.5 * IN, 30 * IN],
+        ],
+        latch: [17.5 * IN, 27.5 * IN, -0.07],
+        metal: silver,
+        dark,
+        handle: yellow,
+      });
+      // Bonded flat on the wall, which curves in under it.
+      const [z, y, w] = [17.4 * IN, 32.5 * IN, flank(17.4 * IN, 32.5 * IN)],
+        inward = new T.Vector3(
+          -side,
+          (flank(z, y + 0.02) - flank(z, y - 0.02)) / 0.04,
+          (flank(z + 0.03, y) - flank(z - 0.03, y)) / 0.06,
+        ).normalize(),
+        across = new T.Vector3(0, 1, 0).cross(inward).negate().normalize(),
+        turn = new T.Euler().setFromRotationMatrix(
+          new T.Matrix4().makeBasis(
+            across,
+            inward.clone().negate().cross(across),
+            inward.clone().negate(),
+          ),
+        );
+      placard(
+        cabin,
+        `OH6-door-placard-${side}`,
+        new T.Vector3(side * w, y, z).addScaledVector(inward, 0.0185).toArray(),
+        0.064,
+        0.034,
+        {
+          face: LINING,
+          ink: LINING,
+          lines: [
+            ['OPEN', 11, -8, '#d8ae42'],
+            ['CLOSE', 11, 8, '#d8ae42'],
+          ],
+          rotation: turn.toArray().slice(0, 3),
+        },
+      );
+    }
+    const deckTop = 14 * IN + 0.03;
+    d.add(
+      lathe(
+        [
+          [0, 0],
+          [0.031, 0],
+          [0.034, 0.006],
+          [0.034, 0.185],
+          [0.028, 0.206],
+          [0.013, 0.218],
+          [0, 0.218],
+        ],
+        16,
+      ).translate(0.168, deckTop, 1.0),
+      red,
+    );
+    d.add(
+      place(roundedBox([0.026, 0.036, 0.07], 0.006, 1, 2), [0.168, deckTop + 0.236, 0.99]),
+      dark,
+    );
+    d.box([0.076, 0.018, 0.074], [0.166, deckTop + 0.12, 1.0], dark);
+    d.finish();
+  }
+
+  /** The J-shaped cyclic: out of the console, sweeping up and outward to the pilot's lap. */
+  function cyclicGeometry(kit, side) {
+    kit.add(
       lathe(
         [
           [0, -0.012],
@@ -285,8 +550,6 @@ export function addInterior(parent, layout, api) {
       ),
       rubber,
     );
-    boot.name = 'cyclic-boot';
-    stick.add(boot);
     const curve = new T.CatmullRomCurve3(
       [
         [0, 0, 0],
@@ -296,102 +559,24 @@ export function addInterior(parent, layout, api) {
         [side * 0.295, 0.33, -0.075],
       ].map((p) => new T.Vector3(...p)),
     );
-    mesh(stick, 'cyclic-shaft', new T.TubeGeometry(curve, 16, 0.0125, 10, false), silver);
-    // The molded cyclic grip: trim and radio switches on its cocked head, trigger in front.
-    const gripKit = detailKit(stick, 'cyclic-grip');
-    stickGeometry(posed(gripKit, [side * 0.295, 0.33, -0.075]), {
+    kit.add(new T.TubeGeometry(curve, 14, 0.0125, 8, false), dark);
+    // The molded grip: trim and radio switches on its cocked head, trigger in front.
+    stickGeometry(posed(kit, [side * 0.295, 0.33, -0.075]), {
       style: 'cyclic',
       height: 0.012,
       boot: false,
       shaft: 0.0125,
     });
-    gripKit.finish();
-    const collective = group(cabin, side === -1 ? 'collective' : 'collective_1', [
-      x + 0.235,
-      24 * IN,
-      (100 - 84) * IN,
-    ]);
-    // Collective: a tube from its hinge to the ribbed twist-grip throttle and the switch box on
-    // the end (starter trigger, idle release, landing light).
-    const lever = detailKit(collective, 'collective-lever');
-    collectiveGeometry(posed(lever, [0, 0, 0], [Math.atan2(0.42, 0.15), 0, 0]), {
-      dark,
-      rubber,
-      silver,
-      red,
-    });
-    lever.finish();
-    for (const dx of [-0.092, 0.092]) {
-      // Green-painted paddle pedals on posts from the floor, as in the cockpit photographs.
-      const pedal = group(cabin, `rudder-control-${side}-${dx}`);
-      const pad = detailKit(pedal, `rudder-pedal-${side}-${dx}`);
-      pedalGeometry(posed(pad, [x + dx, 21 * IN, (100 - 47) * IN]), {
-        style: 'heli',
-        side: Math.sign(dx),
-        drop: 0.095,
-        palette: { steel: green },
-      });
-      pad.finish();
-      pedal.userData.aircraftControl = {
-        action: 'yaw',
-        // Right rudder pushes the right pedal (-X) forward.
-        motion: { property: 'position', axis: 'z', scale: -Math.sign(dx) * 0.035 },
-      };
-    }
-    for (const station of [74, 79.5])
-      rod(
-        cabin,
-        `door-grip-return-${side}-${station}`,
-        [side * (wall(78, 30) - 0.05), 30 * IN, (100 - station) * IN],
-        [side * (wall(station, 30) - 0.008), 30 * IN, (100 - station) * IN],
-        0.01,
-        dark,
-      );
-    rod(
-      cabin,
-      `door-inner-handle-${side}`,
-      [side * (wall(78, 30) - 0.05), 30 * IN, (100 - 74) * IN],
-      [side * (wall(78, 30) - 0.05), 30 * IN, (100 - 79.5) * IN],
-      0.011,
-      dark,
-    );
-    box(
-      cabin,
-      `door-map-pocket-${side}`,
-      [0.03, 0.15, 0.2],
-      [side * (wall(66, 21) - 0.06), 21 * IN, (100 - 66) * IN],
-      rubber,
-    );
   }
-  // Fold-down troop seats on the station 124 bulkhead, and the bulkhead itself.
-  box(cabin, 'aft-seat-bench', [0.98, 0.075, 0.38], P(109, 25.5), fabric);
-  box(cabin, 'aft-seat-base', [1.02, 0.25, 0.5], P(110, 19), floorPaint);
-  const aftBack = box(cabin, 'aft-seat-back', [0.98, 0.5, 0.06], P(118.2, 38), fabric);
-  aftBack.rotation.x = -0.13;
-  for (const x of [-0.26, 0.26])
-    box(
-      cabin,
-      `aft-seat-belt-${x}`,
-      [0.036, 0.42, 0.008],
-      [x, 38.5 * IN, (100 - 117) * IN],
-      webbing,
-    );
-  bulkhead(cabin, 'aft-bulkhead', 121.5, floorPaint);
-  finishCockpit(cabin, (mesh) => {
-    if (['instrument-panel', 'pedestal-body', 'center-console'].includes(mesh.name)) return 'panel';
-    if (mesh.material === fabric) return 'canvas';
-    if (mesh.material === webbing) return 'webbing';
-    if (mesh.material === gray || mesh.material === floorPaint) return 'paint';
-    if (/^(cyclic-boot|door-map-pocket-)/.test(mesh.name)) return 'vinyl';
-  });
 
-  /** The OH-6 collective along +Y from its hinge: tube, twist grip and end switch box. */
-  function collectiveGeometry(d, m) {
+  /** The collective along +Y from its hinge: tube, ribbed twist-grip throttle behind its light
+   * collar and the switch box on the end (starter trigger, idle release, landing light). */
+  function collectiveGeometry(kit) {
     const parts = [
-      [m.dark, place(roundedBox([0.04, 0.045, 0.05], 0.008), [0, 0.006, 0])],
-      [m.dark, bar([0, 0.02, 0], [0, 0.4, 0], 0.0135, 12)],
+      [dark, place(roundedBox([0.04, 0.045, 0.05], 0.008), [0, 0.006, 0])],
+      [dark, bar([0, 0.02, 0], [0, 0.4, 0], 0.0135, 12)],
       [
-        m.silver,
+        silver,
         lathe(
           [
             [0.0135, 0],
@@ -403,7 +588,7 @@ export function addInterior(parent, layout, api) {
         ).translate(0, 0.39, 0),
       ],
       [
-        m.rubber,
+        rubber,
         loftUp(
           [
             [0.403, 0.017],
@@ -413,32 +598,33 @@ export function addInterior(parent, layout, api) {
           ].map(([y, r]) => ({ y, points: contour(0, 0, r, r, 12, 2) })),
         ),
       ],
-      [m.dark, place(roundedBox([0.046, 0.04, 0.05], 0.008), [0, 0.52, -0.004], [-0.2, 0, 0])],
+      [dark, place(roundedBox([0.046, 0.04, 0.05], 0.008), [0, 0.52, -0.004], [-0.2, 0, 0])],
       [
-        m.red,
+        red,
         place(
           new T.CylinderGeometry(0.0055, 0.0055, 0.006, 12),
           [0.01, 0.535, -0.03],
           [Math.PI / 2 - 0.2, 0, 0],
         ),
       ],
-      [m.silver, bar([-0.01, 0.53, -0.026], [-0.01, 0.537, -0.042], 0.0022, 8)],
-      [m.rubber, place(roundedBox([0.012, 0.016, 0.01], 0.003), [0, 0.508, 0.028], [-0.2, 0, 0])],
+      [silver, bar([-0.01, 0.53, -0.026], [-0.01, 0.537, -0.042], 0.0022, 8)],
+      [rubber, place(roundedBox([0.012, 0.016, 0.01], 0.003), [0, 0.508, 0.028], [-0.2, 0, 0])],
     ];
     for (const y of [0.43, 0.455, 0.48])
       parts.push([
-        m.dark,
+        dark,
         place(new T.TorusGeometry(0.0207, 0.0012, 3, 12), [0, y, 0], [Math.PI / 2, 0, 0]),
       ]);
     for (const [material, geometry] of parts) {
       const g = geometry.index ? geometry.toNonIndexed() : geometry;
       g.deleteAttribute('uv');
       if (!g.getAttribute('normal')) g.computeVertexNormals();
-      d.add(g, material);
+      kit.add(g, material);
     }
   }
+
   /** A flat deck following the shell at one waterline. */
-  function deck(owner, name, wl, from, to, material) {
+  function deck(name, wl, from, to, material) {
     const count = 14,
       stations = Array.from({ length: count + 1 }, (_, i) => from + ((to - from) * i) / count),
       shape = new T.Shape();
@@ -450,10 +636,10 @@ export function addInterior(parent, layout, api) {
     shape.closePath();
     const geometry = new T.ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: false, steps: 1 });
     geometry.rotateX(Math.PI / 2);
-    return mesh(owner, name, geometry, material, [0, wl * IN + 0.03, 0]);
+    return mesh(cabin, name, geometry, material, [0, wl * IN + 0.03, 0]);
   }
   /** A flat bulkhead closing the shell at one station. */
-  function bulkhead(owner, name, sta, material) {
+  function bulkhead(name, sta, material) {
     const shape = new T.Shape(),
       top = 60,
       low = 4;
@@ -469,9 +655,6 @@ export function addInterior(parent, layout, api) {
       shape.lineTo(-(wall(sta, wl) - 0.012), wl * IN);
     }
     shape.closePath();
-    const geometry = new T.ShapeGeometry(shape);
-    const object = mesh(owner, name, geometry, material, [0, 0, (100 - sta) * IN]);
-    object.material.side = T.DoubleSide;
-    return object;
+    return mesh(cabin, name, new T.ShapeGeometry(shape), material, [0, 0, (100 - sta) * IN]);
   }
 }

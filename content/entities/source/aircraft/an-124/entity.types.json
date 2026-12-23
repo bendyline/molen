@@ -473,37 +473,6 @@
                       "flapPosition"
                     ]
                   },
-                  "altitude": {
-                    "component": "transform",
-                    "path": [
-                      "pos",
-                      1
-                    ]
-                  },
-                  "pitchInput": {
-                    "component": "aircraftInput",
-                    "path": [
-                      "pitch"
-                    ]
-                  },
-                  "rollInput": {
-                    "component": "aircraftInput",
-                    "path": [
-                      "roll"
-                    ]
-                  },
-                  "yawInput": {
-                    "component": "aircraftInput",
-                    "path": [
-                      "yaw"
-                    ]
-                  },
-                  "power": {
-                    "component": "aircraftInput",
-                    "path": [
-                      "power"
-                    ]
-                  },
                   "engine1": {
                     "component": "aircraftState",
                     "path": [
@@ -534,6 +503,37 @@
                       "engines",
                       "engine-4",
                       "rpm"
+                    ]
+                  },
+                  "altitude": {
+                    "component": "transform",
+                    "path": [
+                      "pos",
+                      1
+                    ]
+                  },
+                  "pitchInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "pitch"
+                    ]
+                  },
+                  "rollInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "roll"
+                    ]
+                  },
+                  "yawInput": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "yaw"
+                    ]
+                  },
+                  "power": {
+                    "component": "aircraftInput",
+                    "path": [
+                      "power"
                     ]
                   }
                 },
@@ -601,31 +601,31 @@
                       0.02
                     ]
                   },
-                  "AN124-pilot.attitude-bank.availableValue": {
+                  "AN124.pilot-attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "roll",
                       -100000000000000000000
                     ]
                   },
-                  "AN124-pilot.attitude-bank.available": {
+                  "AN124.pilot-attitude-bank.available": {
                     "op": "greater",
                     "args": [
-                      "AN124-pilot.attitude-bank.availableValue",
+                      "AN124.pilot-attitude-bank.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "AN124-pilot.attitude-pitch.availableValue": {
+                  "AN124.pilot-attitude-pitch.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "pitch",
                       -100000000000000000000
                     ]
                   },
-                  "AN124-pilot.attitude-pitch.available": {
+                  "AN124.pilot-attitude-pitch.available": {
                     "op": "greater",
                     "args": [
-                      "AN124-pilot.attitude-pitch.availableValue",
+                      "AN124.pilot-attitude-pitch.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -657,20 +657,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "AN124.pilot-vsi.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "verticalSpeed",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.pilot-vsi.available": {
-                    "op": "greater",
-                    "args": [
-                      "AN124.pilot-vsi.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
                   "AN124.pilot-heading.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -685,87 +671,31 @@
                       -100000000000000000000
                     ]
                   },
-                  "AN124-copilot.attitude-bank.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "roll",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124-copilot.attitude-bank.available": {
-                    "op": "greater",
-                    "args": [
-                      "AN124-copilot.attitude-bank.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124-copilot.attitude-pitch.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "pitch",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124-copilot.attitude-pitch.available": {
-                    "op": "greater",
-                    "args": [
-                      "AN124-copilot.attitude-pitch.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.copilot-speed.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "kmh",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.copilot-speed.available": {
-                    "op": "greater",
-                    "args": [
-                      "AN124.copilot-speed.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.copilot-altitude.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "altitude",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.copilot-altitude.available": {
-                    "op": "greater",
-                    "args": [
-                      "AN124.copilot-altitude.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "AN124.copilot-vsi.availableValue": {
+                  "AN124.pilot-vsi.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "verticalSpeed",
                       -100000000000000000000
                     ]
                   },
-                  "AN124.copilot-vsi.available": {
+                  "AN124.pilot-vsi.available": {
                     "op": "greater",
                     "args": [
-                      "AN124.copilot-vsi.availableValue",
+                      "AN124.pilot-vsi.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "AN124.copilot-heading.availableValue": {
+                  "AN124.pilot-mach.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "kmh",
                       -100000000000000000000
                     ]
                   },
-                  "AN124.copilot-heading.available": {
+                  "AN124.pilot-mach.available": {
                     "op": "greater",
                     "args": [
-                      "AN124.copilot-heading.availableValue",
+                      "AN124.pilot-mach.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -797,13 +727,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "enginePercent1": {
-                    "op": "multiply",
-                    "args": [
-                      "engine1",
-                      100
-                    ]
-                  },
                   "AN124.rpm-1.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -816,13 +739,6 @@
                     "args": [
                       "AN124.rpm-1.availableValue",
                       -100000000000000000000
-                    ]
-                  },
-                  "enginePercent2": {
-                    "op": "multiply",
-                    "args": [
-                      "engine2",
-                      100
                     ]
                   },
                   "AN124.rpm-2.availableValue": {
@@ -839,13 +755,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "enginePercent3": {
-                    "op": "multiply",
-                    "args": [
-                      "engine3",
-                      100
-                    ]
-                  },
                   "AN124.rpm-3.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -860,13 +769,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "enginePercent4": {
-                    "op": "multiply",
-                    "args": [
-                      "engine4",
-                      100
-                    ]
-                  },
                   "AN124.rpm-4.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -878,6 +780,20 @@
                     "op": "greater",
                     "args": [
                       "AN124.rpm-4.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "AN124.flaps.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "flapPosition",
+                      -100000000000000000000
+                    ]
+                  },
+                  "AN124.flaps.available": {
+                    "op": "greater",
+                    "args": [
+                      "AN124.flaps.availableValue",
                       -100000000000000000000
                     ]
                   }
@@ -895,23 +811,22 @@
                   {
                     "node": "AN124-pilot-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.189,
-                    "min": -0.054,
-                    "max": 0.054,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
                     "node": "AN124-pilot-attitude-bank",
-                    "source": "AN124-pilot.attitude-bank.available",
+                    "source": "AN124.pilot-attitude-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
                     "node": "AN124-pilot-attitude-pitch",
-                    "source": "AN124-pilot.attitude-pitch.available",
+                    "source": "AN124.pilot-attitude-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -975,6 +890,22 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "AN124-pilot-heading-card",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "AN124-pilot-heading-card",
+                    "source": "AN124.pilot-heading.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "AN124-pilot-vsi",
                     "source": "verticalSpeed",
                     "property": "rotation",
@@ -982,15 +913,15 @@
                     "keys": [
                       [
                         -30,
-                        -2.4
+                        -4.170796326794896
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         30,
-                        2.4
+                        1.0292036732051035
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1004,17 +935,26 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "AN124-pilot-heading",
-                    "source": "trueHeading",
+                    "node": "AN124-pilot-mach",
+                    "source": "kmh",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
+                    "keys": [
+                      [
+                        0,
+                        -2.35
+                      ],
+                      [
+                        1080,
+                        2.2
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
                   },
                   {
-                    "node": "AN124-pilot-heading",
-                    "source": "AN124.pilot-heading.available",
+                    "node": "AN124-pilot-mach",
+                    "source": "AN124.pilot-mach.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1031,23 +971,22 @@
                   {
                     "node": "AN124-copilot-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.189,
-                    "min": -0.054,
-                    "max": 0.054,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
                     "node": "AN124-copilot-attitude-bank",
-                    "source": "AN124-copilot.attitude-bank.available",
+                    "source": "AN124.pilot-attitude-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
                     "node": "AN124-copilot-attitude-pitch",
-                    "source": "AN124-copilot.attitude-pitch.available",
+                    "source": "AN124.pilot-attitude-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1080,7 +1019,7 @@
                   },
                   {
                     "node": "AN124-copilot-speed",
-                    "source": "AN124.copilot-speed.available",
+                    "source": "AN124.pilot-speed.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1105,7 +1044,23 @@
                   },
                   {
                     "node": "AN124-copilot-altitude",
-                    "source": "AN124.copilot-altitude.available",
+                    "source": "AN124.pilot-altitude.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "AN124-copilot-heading-card",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "AN124-copilot-heading-card",
+                    "source": "AN124.pilot-heading.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1118,15 +1073,15 @@
                     "keys": [
                       [
                         -30,
-                        -2.4
+                        -4.170796326794896
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         30,
-                        2.4
+                        1.0292036732051035
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1134,23 +1089,32 @@
                   },
                   {
                     "node": "AN124-copilot-vsi",
-                    "source": "AN124.copilot-vsi.available",
+                    "source": "AN124.pilot-vsi.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "AN124-copilot-heading",
-                    "source": "trueHeading",
+                    "node": "AN124-copilot-mach",
+                    "source": "kmh",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
+                    "keys": [
+                      [
+                        0,
+                        -2.35
+                      ],
+                      [
+                        1080,
+                        2.2
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
                   },
                   {
-                    "node": "AN124-copilot-heading",
-                    "source": "AN124.copilot-heading.available",
+                    "node": "AN124-copilot-mach",
+                    "source": "AN124.pilot-mach.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1167,11 +1131,10 @@
                   {
                     "node": "AN124-standby-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.126,
-                    "min": -0.036,
-                    "max": 0.036,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -1249,6 +1212,31 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "AN124-flaps",
+                    "source": "flapPosition",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.75
+                      ],
+                      [
+                        1,
+                        1.75
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "AN124-flaps",
+                    "source": "AN124.flaps.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "AN124-gear-down",
                     "source": "gearDown",
                     "property": "visible",
@@ -1261,7 +1249,7 @@
                     "property": "rotation",
                     "axis": "x",
                     "scale": 0.7,
-                    "offset": -0.15
+                    "offset": -0.3
                   },
                   {
                     "node": "AN124-throttle-2",
@@ -1269,7 +1257,7 @@
                     "property": "rotation",
                     "axis": "x",
                     "scale": 0.7,
-                    "offset": -0.15
+                    "offset": -0.3
                   },
                   {
                     "node": "AN124-throttle-3",
@@ -1277,7 +1265,7 @@
                     "property": "rotation",
                     "axis": "x",
                     "scale": 0.7,
-                    "offset": -0.15
+                    "offset": -0.3
                   },
                   {
                     "node": "AN124-throttle-4",
@@ -1285,14 +1273,15 @@
                     "property": "rotation",
                     "axis": "x",
                     "scale": 0.7,
-                    "offset": -0.15
+                    "offset": -0.3
                   },
                   {
                     "node": "AN124-flap-lever",
                     "source": "flapPosition",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": -0.55
+                    "scale": -0.55,
+                    "offset": 0.1
                   },
                   {
                     "node": "AN124-column--1",
@@ -1351,7 +1340,89 @@
                     "scale": -0.055
                   }
                 ]
-              }
+              },
+              "displays": [
+                {
+                  "page": "hsd",
+                  "style": "mono",
+                  "size": [
+                    0.24,
+                    0.17
+                  ],
+                  "title": "RADAR",
+                  "center": [
+                    0.165,
+                    8.505,
+                    28.194
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.24,
+                    0.17
+                  ],
+                  "title": "NAV",
+                  "lines": [
+                    "UUMU-UNNT",
+                    "WPT 04  212KM",
+                    "TRK 081  DR 2"
+                  ],
+                  "center": [
+                    -0.165,
+                    8.505,
+                    28.194
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.36,
+                    0.055
+                  ],
+                  "title": "VHF",
+                  "lines": [
+                    "126.500   118.150"
+                  ],
+                  "center": [
+                    -0.36,
+                    9.2,
+                    28.016
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                }
+              ]
             },
             "airplane": {
               "wingPosition": [
@@ -1845,37 +1916,6 @@
                 "flapPosition"
               ]
             },
-            "altitude": {
-              "component": "transform",
-              "path": [
-                "pos",
-                1
-              ]
-            },
-            "pitchInput": {
-              "component": "aircraftInput",
-              "path": [
-                "pitch"
-              ]
-            },
-            "rollInput": {
-              "component": "aircraftInput",
-              "path": [
-                "roll"
-              ]
-            },
-            "yawInput": {
-              "component": "aircraftInput",
-              "path": [
-                "yaw"
-              ]
-            },
-            "power": {
-              "component": "aircraftInput",
-              "path": [
-                "power"
-              ]
-            },
             "engine1": {
               "component": "aircraftState",
               "path": [
@@ -1906,6 +1946,37 @@
                 "engines",
                 "engine-4",
                 "rpm"
+              ]
+            },
+            "altitude": {
+              "component": "transform",
+              "path": [
+                "pos",
+                1
+              ]
+            },
+            "pitchInput": {
+              "component": "aircraftInput",
+              "path": [
+                "pitch"
+              ]
+            },
+            "rollInput": {
+              "component": "aircraftInput",
+              "path": [
+                "roll"
+              ]
+            },
+            "yawInput": {
+              "component": "aircraftInput",
+              "path": [
+                "yaw"
+              ]
+            },
+            "power": {
+              "component": "aircraftInput",
+              "path": [
+                "power"
               ]
             },
             "speedBrake": {
@@ -1980,31 +2051,31 @@
                 0.02
               ]
             },
-            "AN124-pilot.attitude-bank.availableValue": {
+            "AN124.pilot-attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
                 "roll",
                 -100000000000000000000
               ]
             },
-            "AN124-pilot.attitude-bank.available": {
+            "AN124.pilot-attitude-bank.available": {
               "op": "greater",
               "args": [
-                "AN124-pilot.attitude-bank.availableValue",
+                "AN124.pilot-attitude-bank.availableValue",
                 -100000000000000000000
               ]
             },
-            "AN124-pilot.attitude-pitch.availableValue": {
+            "AN124.pilot-attitude-pitch.availableValue": {
               "op": "coalesce",
               "args": [
                 "pitch",
                 -100000000000000000000
               ]
             },
-            "AN124-pilot.attitude-pitch.available": {
+            "AN124.pilot-attitude-pitch.available": {
               "op": "greater",
               "args": [
-                "AN124-pilot.attitude-pitch.availableValue",
+                "AN124.pilot-attitude-pitch.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2036,20 +2107,6 @@
                 -100000000000000000000
               ]
             },
-            "AN124.pilot-vsi.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "verticalSpeed",
-                -100000000000000000000
-              ]
-            },
-            "AN124.pilot-vsi.available": {
-              "op": "greater",
-              "args": [
-                "AN124.pilot-vsi.availableValue",
-                -100000000000000000000
-              ]
-            },
             "AN124.pilot-heading.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2064,87 +2121,31 @@
                 -100000000000000000000
               ]
             },
-            "AN124-copilot.attitude-bank.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "roll",
-                -100000000000000000000
-              ]
-            },
-            "AN124-copilot.attitude-bank.available": {
-              "op": "greater",
-              "args": [
-                "AN124-copilot.attitude-bank.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "AN124-copilot.attitude-pitch.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "pitch",
-                -100000000000000000000
-              ]
-            },
-            "AN124-copilot.attitude-pitch.available": {
-              "op": "greater",
-              "args": [
-                "AN124-copilot.attitude-pitch.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "AN124.copilot-speed.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "kmh",
-                -100000000000000000000
-              ]
-            },
-            "AN124.copilot-speed.available": {
-              "op": "greater",
-              "args": [
-                "AN124.copilot-speed.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "AN124.copilot-altitude.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "altitude",
-                -100000000000000000000
-              ]
-            },
-            "AN124.copilot-altitude.available": {
-              "op": "greater",
-              "args": [
-                "AN124.copilot-altitude.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "AN124.copilot-vsi.availableValue": {
+            "AN124.pilot-vsi.availableValue": {
               "op": "coalesce",
               "args": [
                 "verticalSpeed",
                 -100000000000000000000
               ]
             },
-            "AN124.copilot-vsi.available": {
+            "AN124.pilot-vsi.available": {
               "op": "greater",
               "args": [
-                "AN124.copilot-vsi.availableValue",
+                "AN124.pilot-vsi.availableValue",
                 -100000000000000000000
               ]
             },
-            "AN124.copilot-heading.availableValue": {
+            "AN124.pilot-mach.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "kmh",
                 -100000000000000000000
               ]
             },
-            "AN124.copilot-heading.available": {
+            "AN124.pilot-mach.available": {
               "op": "greater",
               "args": [
-                "AN124.copilot-heading.availableValue",
+                "AN124.pilot-mach.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2176,13 +2177,6 @@
                 -100000000000000000000
               ]
             },
-            "enginePercent1": {
-              "op": "multiply",
-              "args": [
-                "engine1",
-                100
-              ]
-            },
             "AN124.rpm-1.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2195,13 +2189,6 @@
               "args": [
                 "AN124.rpm-1.availableValue",
                 -100000000000000000000
-              ]
-            },
-            "enginePercent2": {
-              "op": "multiply",
-              "args": [
-                "engine2",
-                100
               ]
             },
             "AN124.rpm-2.availableValue": {
@@ -2218,13 +2205,6 @@
                 -100000000000000000000
               ]
             },
-            "enginePercent3": {
-              "op": "multiply",
-              "args": [
-                "engine3",
-                100
-              ]
-            },
             "AN124.rpm-3.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2239,13 +2219,6 @@
                 -100000000000000000000
               ]
             },
-            "enginePercent4": {
-              "op": "multiply",
-              "args": [
-                "engine4",
-                100
-              ]
-            },
             "AN124.rpm-4.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2257,6 +2230,20 @@
               "op": "greater",
               "args": [
                 "AN124.rpm-4.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "AN124.flaps.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "flapPosition",
+                -100000000000000000000
+              ]
+            },
+            "AN124.flaps.available": {
+              "op": "greater",
+              "args": [
+                "AN124.flaps.availableValue",
                 -100000000000000000000
               ]
             }
@@ -2274,23 +2261,22 @@
             {
               "node": "AN124-pilot-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.189,
-              "min": -0.054,
-              "max": 0.054,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
               "node": "AN124-pilot-attitude-bank",
-              "source": "AN124-pilot.attitude-bank.available",
+              "source": "AN124.pilot-attitude-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
               "node": "AN124-pilot-attitude-pitch",
-              "source": "AN124-pilot.attitude-pitch.available",
+              "source": "AN124.pilot-attitude-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2354,6 +2340,22 @@
               "missing": "hide"
             },
             {
+              "node": "AN124-pilot-heading-card",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "AN124-pilot-heading-card",
+              "source": "AN124.pilot-heading.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "AN124-pilot-vsi",
               "source": "verticalSpeed",
               "property": "rotation",
@@ -2361,15 +2363,15 @@
               "keys": [
                 [
                   -30,
-                  -2.4
+                  -4.170796326794896
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   30,
-                  2.4
+                  1.0292036732051035
                 ]
               ],
               "responseSeconds": 0,
@@ -2383,17 +2385,26 @@
               "missing": "hide"
             },
             {
-              "node": "AN124-pilot-heading",
-              "source": "trueHeading",
+              "node": "AN124-pilot-mach",
+              "source": "kmh",
               "property": "rotation",
               "axis": "z",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
+              "keys": [
+                [
+                  0,
+                  -2.35
+                ],
+                [
+                  1080,
+                  2.2
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
             },
             {
-              "node": "AN124-pilot-heading",
-              "source": "AN124.pilot-heading.available",
+              "node": "AN124-pilot-mach",
+              "source": "AN124.pilot-mach.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2410,23 +2421,22 @@
             {
               "node": "AN124-copilot-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.189,
-              "min": -0.054,
-              "max": 0.054,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
               "node": "AN124-copilot-attitude-bank",
-              "source": "AN124-copilot.attitude-bank.available",
+              "source": "AN124.pilot-attitude-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
               "node": "AN124-copilot-attitude-pitch",
-              "source": "AN124-copilot.attitude-pitch.available",
+              "source": "AN124.pilot-attitude-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2459,7 +2469,7 @@
             },
             {
               "node": "AN124-copilot-speed",
-              "source": "AN124.copilot-speed.available",
+              "source": "AN124.pilot-speed.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2484,7 +2494,23 @@
             },
             {
               "node": "AN124-copilot-altitude",
-              "source": "AN124.copilot-altitude.available",
+              "source": "AN124.pilot-altitude.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "AN124-copilot-heading-card",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "AN124-copilot-heading-card",
+              "source": "AN124.pilot-heading.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2497,15 +2523,15 @@
               "keys": [
                 [
                   -30,
-                  -2.4
+                  -4.170796326794896
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   30,
-                  2.4
+                  1.0292036732051035
                 ]
               ],
               "responseSeconds": 0,
@@ -2513,23 +2539,32 @@
             },
             {
               "node": "AN124-copilot-vsi",
-              "source": "AN124.copilot-vsi.available",
+              "source": "AN124.pilot-vsi.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "AN124-copilot-heading",
-              "source": "trueHeading",
+              "node": "AN124-copilot-mach",
+              "source": "kmh",
               "property": "rotation",
               "axis": "z",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
+              "keys": [
+                [
+                  0,
+                  -2.35
+                ],
+                [
+                  1080,
+                  2.2
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
             },
             {
-              "node": "AN124-copilot-heading",
-              "source": "AN124.copilot-heading.available",
+              "node": "AN124-copilot-mach",
+              "source": "AN124.pilot-mach.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2546,11 +2581,10 @@
             {
               "node": "AN124-standby-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.126,
-              "min": -0.036,
-              "max": 0.036,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -2628,6 +2662,31 @@
               "missing": "hide"
             },
             {
+              "node": "AN124-flaps",
+              "source": "flapPosition",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.75
+                ],
+                [
+                  1,
+                  1.75
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "AN124-flaps",
+              "source": "AN124.flaps.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "AN124-gear-down",
               "source": "gearDown",
               "property": "visible",
@@ -2640,7 +2699,7 @@
               "property": "rotation",
               "axis": "x",
               "scale": 0.7,
-              "offset": -0.15
+              "offset": -0.3
             },
             {
               "node": "AN124-throttle-2",
@@ -2648,7 +2707,7 @@
               "property": "rotation",
               "axis": "x",
               "scale": 0.7,
-              "offset": -0.15
+              "offset": -0.3
             },
             {
               "node": "AN124-throttle-3",
@@ -2656,7 +2715,7 @@
               "property": "rotation",
               "axis": "x",
               "scale": 0.7,
-              "offset": -0.15
+              "offset": -0.3
             },
             {
               "node": "AN124-throttle-4",
@@ -2664,14 +2723,15 @@
               "property": "rotation",
               "axis": "x",
               "scale": 0.7,
-              "offset": -0.15
+              "offset": -0.3
             },
             {
               "node": "AN124-flap-lever",
               "source": "flapPosition",
               "property": "rotation",
               "axis": "x",
-              "scale": -0.55
+              "scale": -0.55,
+              "offset": 0.1
             },
             {
               "node": "AN124-column--1",

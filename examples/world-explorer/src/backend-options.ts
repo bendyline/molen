@@ -1,3 +1,5 @@
+import type { EarthScreenEffects } from '@bendyline/molen-earth/client';
+
 /** Streamed worlds default to WebGL, matching EarthView; explicit backend comparisons remain. */
 export function selectedRendererBackend(params: URLSearchParams): 'auto' | 'webgpu' | 'webgl' {
   // WebGPU currently builds node state for every new instanced mesh. At jet speeds this
@@ -7,18 +9,38 @@ export function selectedRendererBackend(params: URLSearchParams): 'auto' | 'webg
   throw new Error(`invalid ?backend=${value}; expected auto, webgpu, or webgl`);
 }
 
+/** `?name=0` or `1`; undefined where the address does not say. */
+function flag(params: URLSearchParams, name: string): boolean | undefined {
+  const value = params.get(name);
+  if (value === null) return undefined;
+  if (value === '0' || value === '1') return value === '1';
+  throw new Error(`invalid ?${name}=${value}; expected 0 or 1`);
+}
+
 /**
- * Screen-space ambient occlusion (WebGPU; it does nothing on WebGL) is off unless `?ao=1` asks
+ * On WebGL, `?ao=0`, `?contact=0`, `?bloom=0` and `?grade=0` leave out ambient occlusion, contact
+ * shadows, bloom and the color grade, for comparison. `?reflect=1` has water, wet streets and near
+ * windows reflect what the picture shows, which is off without it.
+ */
+export function selectedScreenEffects(params: URLSearchParams): Required<EarthScreenEffects> {
+  return {
+    occlusion: flag(params, 'ao') !== false,
+    contactShadows: flag(params, 'contact') !== false,
+    bloom: flag(params, 'bloom') !== false,
+    grade: flag(params, 'grade') !== false,
+    reflections: flag(params, 'reflect') === true,
+  };
+}
+
+/**
+ * Ambient occlusion on WebGPU (screen-space, a pass of its own there) is off unless `?ao=1` asks
  * for it. With it on beside shader warm-up, nearby buildings draw without their facade textures
  * for as long as the page lives: blank walls and no windows, where the same view with occlusion
  * off (or with `?warmup=0`) draws them. No contact shading reads better than that. Seen low over
  * downtown Bellevue (lat 47.6135, lon -122.212, 230 m) at Balanced; the cause is not found.
  */
-export function selectedAmbientOcclusion(params: URLSearchParams): boolean {
-  const value = params.get('ao');
-  if (value === null || value === '0') return false;
-  if (value === '1') return true;
-  throw new Error(`invalid ?ao=${value}; expected 0 or 1`);
+export function selectedWebGpuOcclusion(params: URLSearchParams): boolean {
+  return flag(params, 'ao') === true;
 }
 
 /** Live rendering uses multisampling; allow an explicit opt-out for controlled comparisons. */

@@ -17,3 +17,7 @@ original boxy `models/source.glb` is kept only as the archived legacy master; no
 ## Likeness pass (2026-12-07)
 
 No photo references: an original house design; real compact crew-cab pickups were used only for proportion sanity.
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/pickup.mjs`: the house design: square lamps with one round lens and an amber corner, a low toothed grille between them, a tail lamp band across the top of the tailgate, two pinstripes on the bed sides, a cream roof and dial wheels. It copies no maker's face and keeps the house wordmark. The cabin has a body-colour dash band, a round binnacle and tan seats with cream centres.

@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:Honda Element rear 20080320.jpg](https://commons.wikimedia.org/wiki/File:Honda_Element_rear_20080320.jpg) — Rudolf Stricker, CC BY-SA 3.0 (rear three-quarter, pre-facelift)
 - [File:Honda Element front 20080320.jpg](https://commons.wikimedia.org/wiki/File:Honda_Element_front_20080320.jpg) — Rudolf Stricker, CC BY-SA 3.0 (front three-quarter, pre-facelift)
 - [File:2008HondaElement DoorsAjar.jpg](https://commons.wikimedia.org/wiki/File:2008HondaElement_DoorsAjar.jpg) — Slungsolow, CC BY-SA 3.0 (cabin and clamshell doors)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/honda-element-2008.mjs`: an upright box whose roof steps up over the cargo bay, a grey cap with its own leading edge that runs down to the head of the quarter window. Bumpers, sills and roof are drawn in unpainted grey; the fenders are body colour, as on the 2008 EX in the photos (many earlier cars had grey ones). The height of the step is estimated from the side photo. The rear photo shows an earlier car, so the body-colour lower tailgate is an assumption, and the doors do not open.

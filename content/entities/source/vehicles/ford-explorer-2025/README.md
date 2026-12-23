@@ -17,8 +17,16 @@ Bulk current renders belong in ignored `shots/`; batch validation is recorded in
 ## Likeness pass (2026-12-07)
 
 Photo references (visual research only; no pixels are used in the model):
-- [2025 Ford Explorer ST-Line front view](https://hips.hearstapps.com/mtg-prod/65f7f24571431700086d3ccc/013-2025-ford-explorer-st-line-front-view.jpg) — MotorTrend, press photo, visual research only (front)
-- [2025 Ford Explorer Platinum front three-quarters](https://hips.hearstapps.com/mtg-prod/65f7f23cf2fb0600083ac3ff/022-2025-ford-explorer-platmium-front-three-quarters-view.jpg) — MotorTrend, press photo, visual research only (front three-quarter)
-- [2025 Ford Explorer ST-Line rear view](https://hips.hearstapps.com/mtg-prod/65f7f255db48d40008fcc04b/004-2025-ford-explorer-st-line-rear-view.jpg) — MotorTrend, press photo, visual research only (rear three-quarter detail)
 - [Ford Explorer XLT 2024](https://commons.wikimedia.org/wiki/File:Ford_Explorer_XLT_2024.jpg) — RL GNZLZ, CC BY-SA 4.0 (side, from the 2026-10-29 proportion review)
-- [2025 Ford Explorer ST-Line front dashboard](https://hips.hearstapps.com/mtg-prod/65f7f24d1539850008c4b3e2/027-2025-ford-explorer-st-line-front-dashabord.jpg) — MotorTrend, press photo, visual research only (dashboard)
+
+That pass also looked at four press photos. They are not openly licensed, so they are no longer references:
+the coachwork below was drawn without them. Some measurements in the recipe date from that pass.
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/ford-explorer-2025.mjs`: a long, level, square-shouldered body, a broad painted pillar leaning forward behind the rear doors, a long third-row window that runs into the tailgate glass, a tall grille with rows of short dashes and tail lamps square on the corners. The cabin has a shelf-like dash, a tall tablet, a rotary selector and captain's chairs. The only openly licensed photograph found is the side view of a 2024 car, so the nose, the lamps and the tail are generic estimates of the 2025 face rather than a fit to it. The badge is a plain ring.
+
+Photo references added (visual research only):
+- [2025 Ford Explorer Active (facelift), front 12.20.24](https://commons.wikimedia.org/wiki/File:2025_Ford_Explorer_Active_(facelift),_front_12.20.24.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [2025 Ford Explorer Active (facelift), rear 12.20.24](https://commons.wikimedia.org/wiki/File:2025_Ford_Explorer_Active_(facelift),_rear_12.20.24.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [Ford Explorer 2.3L EcoBoost 4WD Platinum U625 FL Agate Black Metallic (2)](https://commons.wikimedia.org/wiki/File:Ford_Explorer_2.3L_EcoBoost_4WD_Platinum_U625_FL_Agate_Black_Metallic_(2).jpg) — Damian B Oh, CC BY-SA 4.0 (front)

@@ -33,16 +33,31 @@ import { type ComponentType, defineComponent, Transform, type TransformData } fr
 import { dmath as m } from './dmath';
 import { applyGlassCrash, type GlassCrashLoad, installGlass } from './glass';
 import { approach, quatNormalize, quatRotateVec3, yawOf } from './math3d';
+import { type RailEnvironment, stepConsist, stepRailContacts } from './rail-consists';
 import {
   type ConsistCar,
   Coupled,
   consistsOf,
-  railTrackState,
-  refreshTrailHeights,
-  stepRailVehicle,
+  type RailStepInput,
   type TrackGuide,
   type VehicleTrackState,
 } from './rail-vehicles';
+
+export {
+  RAIL_COUPLING_SPEED,
+  RAIL_DERAIL_SPEED,
+  type RailHazard,
+  railCarTurned,
+  railConsist,
+  railCurveSpeed,
+  railEnd,
+  railHazard,
+  railSpeedLimit,
+  refreshRailHeights,
+  rerailVehicles,
+  settleRailConsist,
+  uncoupleRail,
+} from './rail-consists';
 
 export {
   type ConsistCar,
@@ -51,6 +66,7 @@ export {
   carOnTrail,
   consistOffsets,
   consistTrailLength,
+  RAIL_END_SPEED,
   railTrackState,
   stepRailVehicle,
   TRAIL_STEP,
@@ -60,6 +76,8 @@ export {
   type TrackRoute,
   trailAt,
   trailLength,
+  trailSpeed,
+  trailYaw,
   type VehicleTrackState,
 } from './rail-vehicles';
 export { type TrackLineInput, TrackNetwork, type TrackNetworkPose } from './track-network';
@@ -75,6 +93,7 @@ import {
   stepCarBody,
 } from './vehicle-body';
 import { type PowertrainState, stepPowertrain } from './vehicle-powertrain';
+import { vehicleRotation } from './vehicle-rotation';
 import {
   initialWheelsState,
   restOnStops,
@@ -90,6 +109,7 @@ export {
   powertrainWheelForce,
   stepPowertrain,
 } from './vehicle-powertrain';
+export { vehicleRotation } from './vehicle-rotation';
 
 import { weatherOf } from './weather';
 import { windField } from './wind';
@@ -227,6 +247,17 @@ export interface VehicleStateData extends VehicleDamageState {
   held?: number;
   /** Track-guided vehicles: the rails under it and the route chosen at the next switch. */
   track?: VehicleTrackState;
+  /**
+   * Rail vehicles: thrown off the rails by a collision, leaning toward `lean` radians (as `roll`).
+   * It slides and slews to rest (`speed`, `lateralSpeed`, `yawRate`) and stays where it lies until
+   * {@link rerailVehicles} puts it back.
+   */
+  derailed?: { lean: number };
+  /**
+   * Rail vehicles: the car its coupler was just opened from ({@link uncoupleRail}). The two push
+   * each other without catching until they have drawn apart.
+   */
+  uncoupledFrom?: string;
 }
 export interface SeatData extends JsonObject {
   id: string;
@@ -551,24 +582,6 @@ export interface VehicleEnvironment {
    * them). Without one a rail vehicle drives straight with locked steering.
    */
   track?: TrackGuide;
-}
-export function vehicleRotation(
-  yaw: number,
-  pitch = 0,
-  roll = 0,
-): [number, number, number, number] {
-  const c1 = m.cos(pitch / 2),
-    c2 = m.cos(yaw / 2),
-    c3 = m.cos(roll / 2);
-  const s1 = m.sin(pitch / 2),
-    s2 = m.sin(yaw / 2),
-    s3 = m.sin(roll / 2);
-  return [
-    s1 * c2 * c3 + c1 * s2 * s3,
-    c1 * s2 * c3 - s1 * c2 * s3,
-    c1 * c2 * s3 - s1 * s2 * c3,
-    c1 * c2 * c3 + s1 * s2 * s3,
-  ];
 }
 export function vehicleLocalPoint(
   t: TransformData,
@@ -2662,19 +2675,21 @@ export function unmountEntity(
   const spec = world.get(mounted.vehicle, Vehicle)?.spec;
   const boat = world.has(mounted.vehicle, { name: 'boat' });
   // Cars, trucks and cycles: not a boat, a rail car or an aircraft, whose exits are their rules.
+  // A rail car lying beside its track is a wreck like any other.
+  const derailed = state?.derailed !== undefined;
   const road =
     spec !== undefined &&
     !boat &&
-    spec.rail === undefined &&
+    (spec.rail === undefined || derailed) &&
     !world.has(mounted.vehicle, { name: 'aircraft' });
   const wreck = road && options.wreck === true;
   if (!t || !mount || (!wreck && groundSpeed(state) > 0.7)) return false;
   // A car lying on its side or roof is left beside where it lies, not through its floor.
-  const overturned = state?.freeBody !== undefined || wreck;
+  const overturned = state?.freeBody !== undefined || derailed || wreck;
   const beside: TransformData = overturned ? { ...t, rot: vehicleRotation(yawOf(t.rot)) } : t;
   // A rail car's doors open at its floor, which may stand above the rails (a monorail's over its
   // beam, at the platform): the ground beside a door is looked for, and judged, at the door.
-  const rail = spec?.rail !== undefined;
+  const rail = spec?.rail !== undefined && !derailed;
   for (const offset of mount.exits) {
     const pos = vehicleLocalPoint(beside, offset);
     const ground = env.groundHeight(pos[0], pos[2], rail ? pos[1] : t.pos[1]);
@@ -2867,16 +2882,24 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
       const currentBoosted = { ...current, boostMode: true };
       // Coupled rail cars ride their leader's trail; the leader's step places them.
       const consists = consistsOf(w, (id) => w.get(id, Vehicle)?.spec);
+      const cabs = current.track === undefined ? undefined : drivenCabs(w, driven);
+      const rails: string[] = [];
       // Ids, then components by lookup: a town's parked cars are thousands of dormant vehicles,
       // and building a query row for each one every tick only to skip it cost milliseconds a frame.
       for (const id of w.query(Transform, Vehicle, VehicleState).ids()) {
         const state = w.get(id, VehicleState);
         const vehicle = w.get(id, Vehicle);
         if (state === undefined || vehicle === undefined) continue;
-        if (current.track !== undefined && w.has(id, Coupled)) continue;
+        if (current.track !== undefined) {
+          if (vehicle.spec.rail !== undefined) rails.push(id);
+          // Off the rails: moved with the others it lies among, below.
+          if (state.derailed !== undefined) continue;
+          if (w.has(id, Coupled) && w.has(w.get(id, Coupled)?.leader ?? '', VehicleState)) continue;
+        }
+        const manned = driven.has(id) || cabs?.has(id) === true;
         if (
           dormant.get(state) === vehicle &&
-          !driven.has(id) &&
+          !manned &&
           !state.debris?.length &&
           actuatorsSettled(
             vehicle.spec.actuators,
@@ -2889,7 +2912,7 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
         if (t === undefined) continue;
         // Dormant parked vehicles cost no physics work. Their placement already includes support.
         if (
-          !driven.has(id) &&
+          !manned &&
           !state.debris?.length &&
           actuatorsSettled(
             vehicle.spec.actuators,
@@ -2929,17 +2952,22 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
               m.max(4, vehicle.spec.width),
             ) !== undefined)
         ) {
-          const track = current.track;
-          stepRail(
+          const cars = consists.get(id) ?? [];
+          const cab = cabs?.get(id);
+          stepConsist(
             w,
             id,
             t,
             state,
-            input,
+            railInput(w, state, vehicle.spec, cars, cab),
             vehicle.spec,
             ctx.dt,
-            { ...here, track },
-            consists.get(id) ?? [],
+            {
+              ...railEnvironment(current, current.track),
+              boostMode:
+                boosted === undefined ? current.boostMode : cab !== undefined && boosted.has(cab),
+            },
+            cars,
           );
           continue;
         }
@@ -2954,114 +2982,68 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
             speed: result.impact,
           });
       }
+      if (current.track !== undefined && rails.length > 0)
+        stepRailContacts(w, rails, ctx.dt, railEnvironment(current, current.track));
     },
     { phase: 'physics', name: 'vehicles' },
   );
   installMountedSeats(world);
 }
 
-/** One rail step for a consist's leader: writes the leader and every coupled car. */
-function stepRail(
-  w: World,
-  id: string,
-  t: TransformData,
-  state: VehicleStateData,
-  input: VehicleInputData,
-  spec: VehicleSpec,
-  dt: number,
-  env: VehicleEnvironment & { track: TrackGuide },
-  cars: readonly ConsistCar[],
-): void {
-  const result = stepRailVehicle(
-    t,
-    state,
-    input,
-    spec,
-    dt,
-    { ...env, adhesion: 0.75 + 0.25 * weatherGrip(env.weather) },
-    cars,
-  );
-  w.set(id, Transform, result.transform);
-  w.set(id, VehicleState, {
-    ...result.state,
-    steer: 0,
-    roll: 0,
-    vy: 0,
-    grounded: true,
-    waitingForTerrain: result.state.waitingForTerrain,
-  });
-  // The leader's wheel turn this step, unwrapped across the revolution.
-  let turned = result.state.wheelAngle - state.wheelAngle;
-  if (turned > m.PI) turned -= m.TAU;
-  else if (turned < -m.PI) turned += m.TAU;
-  for (const car of result.cars) {
-    const carState = w.get(car.id, VehicleState);
-    const carSpec = w.get(car.id, Vehicle)?.spec;
-    w.set(car.id, Transform, car.transform);
-    // A turned car runs backward along its own front: its speed and wheels the other way.
-    const sense = car.turned ? -1 : 1;
-    if (carState && carSpec)
-      w.set(car.id, VehicleState, {
-        ...carState,
-        speed: result.state.speed * sense,
-        boosted: result.state.boosted ?? false,
-        yaw: car.yaw,
-        pitch: car.pitch,
-        roll: 0,
-        grounded: true,
-        waitingForTerrain: result.state.waitingForTerrain,
-        wheelAngle:
-          (carState.wheelAngle + sense * turned * (spec.wheelRadius / carSpec.wheelRadius)) % m.TAU,
-      });
-  }
-  if (result.impact >= 1.5)
-    w.emit(result.impact >= 5 ? 'vehicle-impact' : 'vehicle-bump', {
-      entity: id,
-      speed: result.impact,
-    });
-}
-
-/**
- * Put a track-guided leader and its coupled cars on the rails: snap the leader to the track
- * under it, lay its trail and stand each car at its offset. Call after spawning a consist (or
- * moving one); returns false when the environment has no track guide or no track is there.
- */
-export function settleRailConsist(world: World, leader: string, env: VehicleEnvironment): boolean {
-  const track = env.track;
-  const t = world.get(leader, Transform);
-  const state = world.get(leader, VehicleState);
-  const spec = world.get(leader, Vehicle)?.spec;
-  if (!track || !t || !state || !spec?.rail) return false;
-  const cars = consistsOf(world, (id) => world.get(id, Vehicle)?.spec).get(leader) ?? [];
-  const env2 = { track, groundHeight: env.groundHeight.bind(env) };
-  const laid = railTrackState(t.pos, state.yaw, spec, cars, env2, state.track?.prefer ?? 0);
-  if (!laid) return false;
-  // Settle with a zero step so the leader's trucks and every car take their places.
-  const settled = { ...state, speed: 0, track: laid };
-  stepRail(world, leader, t, settled, IDLE_VEHICLE_INPUT, spec, 0, { ...env, track }, cars);
-  return true;
-}
-
-/**
- * Read the rail heights under a consist again and stand its cars on them: map heights refine as
- * finer terrain streams in, and a trail laid on coarse heights leaves cars floating or sunk.
- * Returns whether anything moved.
- */
-export function refreshRailHeights(world: World, leader: string, env: VehicleEnvironment): boolean {
-  const track = env.track;
-  const t = world.get(leader, Transform);
-  const state = world.get(leader, VehicleState);
-  const spec = world.get(leader, Vehicle)?.spec;
-  if (!track || !t || !state?.track || !spec?.rail) return false;
-  const trail = refreshTrailHeights(state.track.trail, {
+/** The host as the rail steps see it. */
+function railEnvironment(env: VehicleEnvironment, track: TrackGuide): RailEnvironment {
+  return {
     track,
     groundHeight: env.groundHeight.bind(env),
-  });
-  if (!trail) return false;
-  const cars = consistsOf(world, (id) => world.get(id, Vehicle)?.spec).get(leader) ?? [];
-  const refreshed = { ...state, track: { ...state.track, trail } };
-  stepRail(world, leader, t, refreshed, IDLE_VEHICLE_INPUT, spec, 0, { ...env, track }, cars);
-  return true;
+    adhesion: 0.75 + 0.25 * weatherGrip(env.weather),
+  };
+}
+
+/**
+ * The driven car of every consist that has one, by the consist's leader: a train is driven from
+ * whichever of its cars its driver sits in. The leader's own driver comes first, then the driver
+ * nearest it.
+ */
+function drivenCabs(w: World, driven: ReadonlySet<string>): Map<string, string> {
+  const cabs = new Map<string, string>();
+  const offset = (id: string): number => w.get(id, Coupled)?.offset ?? 0;
+  for (const id of driven) {
+    if (w.get(id, Vehicle)?.spec.rail === undefined) continue;
+    const leader = w.get(id, Coupled)?.leader ?? id;
+    const other = cabs.get(leader);
+    if (other === undefined || offset(id) < offset(other)) cabs.set(leader, id);
+  }
+  return cabs;
+}
+
+/**
+ * The controls of a consist, along its trail. Driven from `cab`, throttle runs the way that car
+ * faces. With nobody driving, a train with a locomotive is held by its brakes, and cars without
+ * one roll until their hand brakes stop them.
+ */
+function railInput(
+  w: World,
+  state: VehicleStateData,
+  spec: VehicleSpec,
+  cars: readonly ConsistCar[],
+  cab: string | undefined,
+): RailStepInput {
+  if (cab === undefined) {
+    const powered = [spec, ...cars.map((car) => car.spec)].some((s) => (s.rail?.power ?? 0) > 0);
+    return powered ? IDLE_VEHICLE_INPUT : { throttle: 0, steering: 0, brake: false, loose: true };
+  }
+  const input = w.get(cab, VehicleInput) ?? IDLE_VEHICLE_INPUT;
+  const coupled = w.get(cab, Coupled);
+  const turned = coupled ? coupled.turned === true : state.track?.turned === true;
+  const own = w.get(cab, Vehicle)?.spec ?? spec;
+  return {
+    throttle: turned ? -input.throttle : input.throttle,
+    steering: input.steering,
+    brake: input.brake,
+    limits: turned
+      ? { ahead: own.reverseSpeed, back: own.maxSpeed }
+      : { ahead: own.maxSpeed, back: own.reverseSpeed },
+  };
 }
 
 const mountedWorlds = new WeakSet<World>();

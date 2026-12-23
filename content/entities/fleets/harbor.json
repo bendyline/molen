@@ -1,0 +1,31 @@
+{
+  "format": "molen/fleet-catalog@1",
+  "id": "molen.entities.harbor-fleets",
+  "version": 1,
+  "description": "Relative prevalence of the boats moored in harbors and under way near them, on top of what their size and rig suit each dock to. Illustrative, not registration statistics. The Dutch canal launch (sloep) belongs to the Low Countries; everywhere else gets the global mixture.",
+  "fallback": "global",
+  "regions": {
+    "library.low_countries": "low-countries"
+  },
+  "profiles": [
+    {
+      "id": "global",
+      "title": "Global fallback",
+      "weights": {
+        "molen.entities.watercraft.speedboat": 1,
+        "molen.entities.watercraft.sailboat": 1,
+        "molen.entities.watercraft.fishing_boat": 1,
+        "molen.entities.watercraft.tugboat": 1
+      }
+    },
+    {
+      "id": "low-countries",
+      "title": "Netherlands and Belgium",
+      "extends": "global",
+      "weights": {
+        "molen.entities.watercraft.canal_launch": 2.5,
+        "molen.entities.watercraft.speedboat": 0.5
+      }
+    }
+  ]
+}

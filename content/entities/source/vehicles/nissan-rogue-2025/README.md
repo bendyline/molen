@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:24 Nissan Rogue SV.jpg](https://commons.wikimedia.org/wiki/File:24_Nissan_Rogue_SV.jpg) — HJUdall, CC0 (exterior)
 - [File:2021 Nissan Rogue Platinum.jpg](https://commons.wikimedia.org/wiki/File:2021_Nissan_Rogue_Platinum.jpg) — DestinationFearFan, CC BY-SA 4.0 (side, shallow angle)
 - [File:2025 Nissan Rogue interior.jpg](https://commons.wikimedia.org/wiki/File:2025_Nissan_Rogue_interior.jpg) — Deathpallie325, CC BY 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/nissan-rogue-2025.mjs` draws a blunt nose with lamps on two levels, a bright upper window line over a last side pane that turns up sharply, a painted rear pillar, and sill cladding that steps up ahead of the rear wheel. The cabin has its own arched dash with a standing centre screen and a bridge console. The grille is a plain tapering panel of level bright bars, not the maker's V-shaped frame. No true side view was available, so side proportions are estimated from three-quarter and shallow-angle photos.

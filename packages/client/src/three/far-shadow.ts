@@ -2,18 +2,20 @@
 // not move. The focused map (shadow-focus.ts) keeps its texels for what is close, so over a
 // city it ended a few hundred meters out and buildings gained their shadows as it reached them:
 // a ring of shadow travelling with an aircraft. Past the focused map's edge every lit surface
-// reads this one instead, and it fades out toward its own edge.
+// reads this one instead (sun-shadow.ts), and it fades out toward its own edge.
 //
 // It is drawn by three's own shadow pass, for a light that is not in the scene, from the
-// host's static root only: a moving caster would leave its shadow behind between redraws. It is
-// redrawn when the camera has left its middle, when the sun has moved, and about once a second
+// host's static root only, less the groups under it that move (moving-casters.ts): a moving caster
+// would leave its shadow behind between redraws. It is redrawn when the camera has left its middle, when the sun has moved, and about once a second
 // for scenery that streamed in, not every frame.
 
 import * as THREE from 'three';
+import { MOVING_CASTERS } from './moving-casters';
 import { focusDirectionalShadow } from './shadow-focus';
+import { HANDOVER, noShadowMap } from './sun-shadow';
 
 export interface FarShadowUniforms {
-  /** The far map, or a one-texel stand-in while there is none: never null (see below). */
+  /** The far map, or a one-texel stand-in while there is none: never null (see noShadowMap). */
   molenFarShadowMap: { value: THREE.Texture };
   /** Scene position to the far map's coordinates, as of its last drawing. */
   molenFarShadowMatrix: { value: THREE.Matrix4 };
@@ -24,8 +26,6 @@ export interface FarShadowUniforms {
   molenFarShadow: { value: THREE.Vector4 };
 }
 
-/** Where the focused map starts handing over to the far one, as a share of its half-width. */
-const HANDOVER = 0.8;
 /** Redraw once the wanted center is this share of the radius from the drawn one. */
 const DRIFT = 0.125;
 /** Redraw for scenery that arrived since, ms. */
@@ -33,108 +33,12 @@ const REFRESH_MS = 1_000;
 /** Redraw once the sun has moved this far, radians (0.2 degrees). */
 const SUN_TURN = 0.0035;
 
-const PARS_VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-	uniform mat4 molenFarShadowMatrix;
-	uniform vec4 molenFarShadow;
-	varying vec4 vMolenFarShadowCoord;
-#endif
-`;
-
-const VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-	vMolenFarShadowCoord = molenFarShadowMatrix * ( worldPosition + vec4( shadowWorldNormal * molenFarShadow.z, 0.0 ) );
-#endif
-`;
-
-const PARS_FRAGMENT = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-	uniform vec4 molenFarShadow;
-	varying vec4 vMolenFarShadowCoord;
-	#if defined( SHADOWMAP_TYPE_PCF )
-	uniform sampler2DShadow molenFarShadowMap;
-	// Sunlight reaching this fragment by the far map: 1 outside it, fading in from its edge.
-	float molenFarShadowAt() {
-		vec3 coord = vMolenFarShadowCoord.xyz / vMolenFarShadowCoord.w;
-		coord.z += molenFarShadow.y;
-		vec2 fromCenter = abs( coord.xy - 0.5 ) * 2.0;
-		float edge = max( fromCenter.x, fromCenter.y );
-		if ( edge >= 1.0 || coord.z > 1.0 ) return 1.0;
-		vec2 texel = vec2( 0.5 ) / vec2( textureSize( molenFarShadowMap, 0 ) );
-		float lit = 0.25 * (
-			texture( molenFarShadowMap, vec3( coord.xy + vec2( - texel.x, - texel.y ), coord.z ) ) +
-			texture( molenFarShadowMap, vec3( coord.xy + vec2( texel.x, - texel.y ), coord.z ) ) +
-			texture( molenFarShadowMap, vec3( coord.xy + vec2( - texel.x, texel.y ), coord.z ) ) +
-			texture( molenFarShadowMap, vec3( coord.xy + vec2( texel.x, texel.y ), coord.z ) )
-		);
-		return mix( 1.0, lit, molenFarShadow.x * ( 1.0 - smoothstep( 0.8, 1.0, edge ) ) );
-	}
-	#endif
-	// The first directional light's shadow: the focused map's, handing over to the far map
-	// toward the focused map's edge and beyond it.
-	float molenSunShadow( int index, float near, vec4 nearCoord ) {
-		#if defined( SHADOWMAP_TYPE_PCF )
-		if ( index != 0 || molenFarShadow.x <= 0.0 ) return near;
-		vec2 fromCenter = abs( nearCoord.xy / nearCoord.w - 0.5 ) * 2.0;
-		float handover = smoothstep( molenFarShadow.w, 1.0, max( fromCenter.x, fromCenter.y ) );
-		if ( handover <= 0.0 ) return near;
-		return mix( near, molenFarShadowAt(), handover );
-		#else
-		return near;
-		#endif
-	}
-#endif
-`;
-
-const CALL =
-  'getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )';
-
 export function createFarShadowUniforms(): FarShadowUniforms {
-  // A shadow sampler must always have a depth texture with a comparison to read, drawn from or
-  // not: three's own stand-in for a null value is never uploaded, the unit then holds a color
-  // texture, and the driver rejects every draw of every lit shader.
-  const none = new THREE.DepthTexture(1, 1);
-  none.name = 'molen:far-shadow-none';
-  none.compareFunction = THREE.LessEqualCompare;
-  none.needsUpdate = true;
   return {
-    molenFarShadowMap: { value: none },
+    molenFarShadowMap: { value: noShadowMap('molen:far-shadow-none') },
     molenFarShadowMatrix: { value: new THREE.Matrix4() },
     molenFarShadow: { value: new THREE.Vector4(0, 0, 0, HANDOVER) },
   };
-}
-
-/**
- * Give a WebGL shader built from three's lighting chunks the far shadow map; false if it has
- * none of them (an unlit or hand-written shader), which is then left as it was.
- */
-export function injectFarShadow(
-  shader: THREE.WebGLProgramParametersWithUniforms,
-  uniforms: FarShadowUniforms,
-): boolean {
-  const parsVertex = '#include <shadowmap_pars_vertex>';
-  const vertex = '#include <shadowmap_vertex>';
-  const parsFragment = '#include <shadowmap_pars_fragment>';
-  const lights = '#include <lights_fragment_begin>';
-  let fragment = shader.fragmentShader;
-  // The cloud shadow has already written the lighting chunk out in full; do so otherwise.
-  if (fragment.includes(lights))
-    fragment = fragment.replace(lights, THREE.ShaderChunk.lights_fragment_begin);
-  if (
-    !shader.vertexShader.includes(parsVertex) ||
-    !shader.vertexShader.includes(vertex) ||
-    !fragment.includes(parsFragment) ||
-    !fragment.includes(CALL)
-  )
-    return false;
-  shader.vertexShader = shader.vertexShader
-    .replace(parsVertex, `${parsVertex}\n${PARS_VERTEX}`)
-    .replace(vertex, `${vertex}\n${VERTEX}`);
-  shader.fragmentShader = fragment
-    .replace(parsFragment, `${parsFragment}\n${PARS_FRAGMENT}`)
-    .replace(CALL, `molenSunShadow( UNROLLED_LOOP_INDEX, ${CALL}, vDirectionalShadowCoord[ i ] )`);
-  Object.assign(shader.uniforms, uniforms);
-  return true;
 }
 
 export interface FarShadowView {
@@ -215,7 +119,15 @@ export class FarShadow {
       this.pending = false;
       const started = performance.now();
       this.light.shadow.needsUpdate = true;
-      render.call(shadowMap, [this.light], this.casters, camera);
+      const moving = this.casters.children.filter(
+        (child) => child.visible && child.userData[MOVING_CASTERS] === true,
+      );
+      for (const child of moving) child.visible = false;
+      try {
+        render.call(shadowMap, [this.light], this.casters, camera);
+      } finally {
+        for (const child of moving) child.visible = true;
+      }
       this.lastDrawMs = performance.now() - started;
       const map = this.light.shadow.map;
       const depth = map?.depthTexture;

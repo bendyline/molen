@@ -19,3 +19,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Saab 9-3 SportCombi II 2.0t BioPower Aero Facelift rear 20100824](https://commons.wikimedia.org/wiki/File:Saab_9-3_SportCombi_II_2.0t_BioPower_Aero_Facelift_rear_20100824.jpg) — M 93, Attribution (rear three-quarter)
 - [Saab 9-3X (side)](https://commons.wikimedia.org/wiki/File:Saab_9-3X_(side).JPG) — Overlaet, CC BY-SA 3.0 (side profile, raised 9-3X on the same body)
 - [Saab 9-3 Convertible (2008) interior](https://commons.wikimedia.org/wiki/File:Saab_9-3_Convertible_(2008)_interior.jpg) — Magnus Bäck, Public domain (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/saab-9-3-sportcombi-2011.mjs`: a clamshell hood whose edge runs along the flank, a rising window line, and clear lamp columns beside a leaning tailgate. The three grille openings are plain ports with level bars, and the badge a blank ring. The profile is read from a photo of the raised 9-3X, which shares the body. The cabin has the dash turned toward the driver and parchment seats; its small switches are simplified.

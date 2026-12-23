@@ -5,7 +5,11 @@
   "doc": "Enclosed shopping mall envelope with measured outline, height and levels taking precedence. Shared tenant signs remain local to their frontage.",
   "version": 1,
   "applicability": {
-    "classes": ["mall", "shopping_centre", "shopping_center"]
+    "classes": [
+      "mall",
+      "shopping_centre",
+      "shopping_center"
+    ]
   },
   "massing": {
     "floorHeight": {
@@ -116,8 +120,9 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
-          "weight": 2
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
         },
         {
           "ref": "matgraph:molen.worldgen.material.gravel",
@@ -172,6 +177,39 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        {
+          "color": "#f1f6fb",
+          "weight": 4
+        },
+        {
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
+          "weight": 3
+        },
+        {
+          "color": "#595d63",
+          "weight": 2
+        },
+        {
+          "color": "#867f70",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.004,
+        "saturation": 0.02,
+        "lightness": 0.04
+      }
+    },
     "wall": {
       "entries": [
         {
@@ -188,7 +226,7 @@
     "roof": {
       "entries": [
         {
-          "color": "#c9c6bf",
+          "color": "#cdcfd1",
           "weight": 1,
           "name": "white membrane"
         }
@@ -224,7 +262,9 @@
         "max": 10
       },
       "perAreaM2": 200,
-      "roof": ["flat"],
+      "roof": [
+        "flat"
+      ],
       "spacing": 8,
       "margin": 4,
       "scale": {
@@ -239,11 +279,20 @@
     "tiers": [
       {
         "minTier": 0,
-        "keep": ["roof-shape", "roof-features", "facade-texture", "facade-bands", "props"]
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
       },
       {
         "minTier": 1,
-        "keep": ["roof-shape", "facade-texture"]
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
       }
     ]
   }

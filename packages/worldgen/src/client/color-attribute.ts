@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { CellTextureCoordinates } from '../kernel/building-cells';
 import { SRGB_TO_LINEAR_BYTE } from '../kernel/schema-common';
 
 /**
@@ -10,6 +11,22 @@ export function paddedVec3Attribute(
   padded: Int16Array | Int8Array | Uint8Array,
 ): THREE.InterleavedBufferAttribute {
   return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(padded, 4), 3, 0, true);
+}
+
+/**
+ * Wraps a cell's (u, v) pairs, half floats or floats, without copying: three.js uploads a
+ * `Float16Array` at its own width on both backends. As an interleaved buffer of one attribute,
+ * because on WebGPU three.js tells pipelines apart by an attribute's stride and not by its number
+ * type: plain, a material drawing both widths would read one of them wrong.
+ */
+export function textureCoordinateAttribute(
+  uvs: CellTextureCoordinates,
+): THREE.InterleavedBufferAttribute {
+  return new THREE.InterleavedBufferAttribute(
+    new THREE.InterleavedBuffer(uvs as unknown as THREE.TypedArray, 2),
+    2,
+    0,
+  );
 }
 
 /**

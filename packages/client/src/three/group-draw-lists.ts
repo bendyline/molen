@@ -360,15 +360,20 @@ export class GroupDrawLists {
     this.count.draws = draws;
   }
 
-  /** After three has drawn the scene: keep the lists of the groups it walked. */
-  finish(): void {
+  /**
+   * After three has drawn the scene: keep the lists of the groups it walked. `leftOut` is what was
+   * taken out of three's list before it drew (hidden-culling.ts), as uploaded as the rest.
+   */
+  finish(
+    leftOut: readonly { object: THREE.Object3D; geometry: THREE.BufferGeometry }[] = [],
+  ): void {
     this.armed = false;
     this.listing.length = 0;
     const keeping = this.keeping;
     if (keeping.length > 0 && this.camera !== undefined) {
       // What three listed this frame it has uploaded.
       const list = (this.renderer as unknown as ListedRenderer).renderLists.get(this.scene, 0);
-      for (const source of [list.opaque, list.transmissive, list.transparent])
+      for (const source of [list.opaque, list.transmissive, list.transparent, leftOut])
         for (const item of source) {
           if (item.geometry === null) continue;
           this.drawnWith.set(item.object, item.geometry);

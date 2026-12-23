@@ -249,6 +249,45 @@ describe('composable regional content', () => {
     ).toThrow();
   });
 
+  it('replants part of a habitat with its own rules by id, sharing the rest', () => {
+    const doc = catalog();
+    const base = doc.scatters.find((entry) => entry.id === 'test.trees');
+    const first = base?.rules[0];
+    if (first === undefined) throw new Error('fixture has no rule');
+    const own = { ...first, densityPerHectare: 77 };
+    const added = { ...first, id: 'avenue', densityPerHectare: 5 };
+    const profile: RegionalCatalogDoc['profiles'][number] = {
+      id: 'test.parkland',
+      title: 'Parkland',
+      priority: 20,
+      match: { ecoregions: [7] },
+      scatter: 'test.trees',
+      rules: [own, added],
+    };
+    doc.profiles.push(profile);
+    const at = (id: number) =>
+      createRegionalLibrary([regionalCatalogSchema.parse(doc)]).select({
+        ecoregion: { id, biome: 4, name: 'Forest', realm: 'Palearctic' },
+      }).scatter;
+    expect(at(1)?.rules).toHaveLength(base?.rules.length ?? 0);
+    expect(at(1)?.rules[0]?.densityPerHectare).toBe(first.densityPerHectare);
+    expect(at(7)?.id).toBe('test.trees.parkland');
+    expect(at(7)?.surface).toEqual(base?.surface);
+    expect(at(7)?.rules.map((rule) => rule.id)).toEqual([
+      ...(base?.rules.map((rule) => rule.id) ?? []),
+      'avenue',
+    ]);
+    expect(at(7)?.rules[0]?.densityPerHectare).toBe(77);
+    profile.rules = [added];
+    profile.omitRules = [first.id];
+    expect(at(7)?.rules.some((rule) => rule.id === first.id)).toBe(false);
+    profile.omitRules = ['nothing'];
+    expect(() => createRegionalLibrary([doc])).toThrow(/omits a rule/);
+    profile.omitRules = undefined;
+    profile.rules = [own, own];
+    expect(() => createRegionalLibrary([doc])).toThrow(/twice/);
+  });
+
   it('rejects competing channels and missing scatter references before generation', () => {
     const doc = catalog();
     doc.profiles.push({

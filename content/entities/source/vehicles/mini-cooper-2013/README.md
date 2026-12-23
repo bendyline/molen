@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Mini R56 Hatch Cooper Nightfire Red (5)](https://commons.wikimedia.org/wiki/File:Mini_R56_Hatch_Cooper_Nightfire_Red_(5).jpg) — Damian B Oh, CC BY-SA 4.0 (rear)
 - [2008 MINI Cooper -- NHTSA test 6290 - left side](https://commons.wikimedia.org/wiki/File:2008_MINI_Cooper_--_NHTSA_test_6290_-_left_side.jpg) — National Highway Traffic Safety Administration, public domain (side profile)
 - [Mini John Cooper Works interior](https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_interior.jpg) — TTTNIS, public domain (dashboard, R56)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/mini-cooper-2013.mjs`: short overhangs, a domed hood, big round lamps in bright rims, an upright cab glazed all round under a white roof and black wheel-arch lips. The grille is a wide mouth with rounded ends, not the maker's six-sided outline, and the badges are blank rings. The lamps and hood are drawn in flat facets, so they are less round than on the car. Heights and curves are read from the photos above, not measured.

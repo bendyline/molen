@@ -211,7 +211,7 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up (orbit: zoom), Z/C straight down/up, Shift sprint | left stick move, right stick look, bumpers up/down, triggers straight down/up |
-| `walk`, `drive` | WASD/arrows move ([progressive](#progressive-keys)), Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `walk`, `drive` | WASD/arrows move ([progressive](#progressive-keys)), Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers, C uncouples a train's cars and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
 | `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder (all [progressive](#progressive-keys)), Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, X [autopilot](autopilot.md), Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 
 The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
@@ -230,8 +230,8 @@ While mapped hardware is connected, `pilot` also carries absolute levers (`power
 positions switches commanded since the last frame (`gearCommand`, `engineCommand`,
 `parkingBrakeCommand`, `flapSteps`); see [Levers and switches](controllers.md#levers-and-switches).
 
-In the `drive` profile a held Q or E adds `lean` (-1..1, right positive) and Backspace adds
-`recover` presses. The lean is for ridden machines, where the steering asks for a lean:
+In the `drive` profile a held Q or E adds `lean` (-1..1, right positive), Backspace adds
+`recover` presses and C adds `uncouple` presses, which only [trains](earth-view.md#trains) use. The lean is for ridden machines, where the steering asks for a lean:
 `EarthVehicles.update(dt, input, lean)` adds it to the steering of a cycle or a board and ignores
 it in a car, and the Earth view passes it through. A mapped brake pedal adds `brakePedal` (0..1).
 
@@ -246,16 +246,15 @@ with `input.map.defineProfile(name, profile)`. The action names are exported as
 
 ### Progressive keys
 
-Movement keys push their axis to the stop and let it spring back to centre on release. With Caps
-Lock on, or Shift held in an aircraft, they work their control the way a hand does instead, on
-foot, driving and flying. Such a held key moves its axis gradually (`PROGRESSIVE_KEY_RATE`, 0.8
-of full travel a second) and the axis stays where the key lets go. Such a tap, a press shorter
-than `PROGRESSIVE_TAP_MS` (200 ms) on either key of an axis, eases it back to centre
-(`PROGRESSIVE_RECENTER_RATE`, 1 a second).
+Movement keys push their axis to the stop and let it spring back to centre on release. With Shift
+held in an aircraft, they work their control the way a hand does instead. Such a held key moves
+its axis gradually (`PROGRESSIVE_KEY_RATE`, 0.8 of full travel a second) and the axis stays where
+the key lets go. Such a tap, a press shorter than `PROGRESSIVE_TAP_MS` (200 ms) on either key of
+an axis, eases it back to centre (`PROGRESSIVE_RECENTER_RATE`, 1 a second).
 
 Shift counts only where the profile binds it to nothing (`PROGRESSIVE_MODIFIER_KEYS`): in an
 aircraft, not on foot, where it runs, or in a vehicle, where it is the handbrake. A host or player
-that unbinds Shift in one of those gets it there too. Each press keeps its kind until it is let
+that unbinds Shift in one of those gets progressive keys there too. Each press keeps its kind until it is let
 go, so Shift and the key can come up in either order, and Shift pressed after the key changes
 nothing until the next press. A plain press on an axis the keys have left off centre pushes it to
 the stop and then lets it go back to centre, so a plain tap also centres it, after a brief push.
@@ -281,8 +280,8 @@ progressive presses hold their axes (`axes`) and which one is moving (`held`), p
 is off centre, for a host that shows the stick or wheel they move (the
 [vehicle console](vehicle-console.md#without-touch) does). A plain press is not in it.
 
-Progressive keys are on by default. Pass `progressiveKeys: false`, so that Caps Lock and Shift
-change nothing (and `progressiveTuning` for other rates or tap length), to
+Progressive keys are on by default. Pass `progressiveKeys: false`, so that Shift changes nothing
+(and `progressiveTuning` for other rates or tap length), to
 `NavigationInputSource`, or call `input.setProgressiveKeys(on)`; the
 player's choice is saved with their controls (`keyboard.progressive` in
 [`molen/input-settings@1`](../schemas/input-settings.md)), which a controls model applies when

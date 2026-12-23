@@ -7,6 +7,7 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { ArchStyleDoc } from './archstyle-types';
 import { buildBuildingAccess } from './building-access';
 import { buildingSigns } from './building-signs';
+import { type BuildingSolid, clearHeight } from './building-solids';
 import { buildYardFence } from './building-yard';
 import { buildCrowns } from './crowns';
 import {
@@ -148,6 +149,8 @@ export interface BuildingResult {
   /** Named storefront signs, with `namedSigns`. */
   signs?: SignPlacement[];
   facade?: FacadeStats;
+  /** What of it nothing can be seen through (building-solids.ts); empty for boxes. */
+  solids?: BuildingSolid[];
 }
 
 const SKIRT_SPACING = 8;
@@ -1308,9 +1311,42 @@ function generateBuildingGeometry(
     recipe,
     record,
     props,
+    ...(garage
+      ? {}
+      : {
+          solids: buildingSolids(
+            outline,
+            foundationSkirt ? Math.min(base, groundFit(outline, ground).minGround) : wallBottom,
+            podiumTop ?? (typeof topAt === 'number' ? topAt : Math.min(...outline.map(topAt))),
+            site?.openings ?? [],
+            holes.length > 0,
+            stages === undefined
+              ? []
+              : stages.rings.slice(1).map((ring, stage) => ({
+                  ring,
+                  bottom: stageHeights[stage] as number,
+                  top: stageHeights[stage + 1] ?? eave,
+                })),
+          ),
+        }),
     ...(signs !== undefined && signs.length > 0 ? { signs } : {}),
     ...(facade !== undefined ? { facade } : {}),
   };
+}
+
+/** The outline from the foot of its walls to its eaves or first setback, then each stage above. */
+function buildingSolids(
+  ring: readonly Vec2[],
+  bottom: number,
+  top: number,
+  openings: readonly BuildingOpening[],
+  courtyard: boolean,
+  stages: readonly { ring: readonly Vec2[]; bottom: number; top: number }[],
+): BuildingSolid[] {
+  return [
+    { ring, bottom, top, clear: clearHeight(openings, bottom), courtyard },
+    ...stages.map((stage) => ({ ...stage, clear: stage.bottom })),
+  ];
 }
 
 /**

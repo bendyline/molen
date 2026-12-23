@@ -42,10 +42,10 @@ function value(image: RGBAImage, u: number, v: number): number {
 }
 
 describe('canonical construction material library', () => {
-  it('ships 80 shared square materials with independently usable surface response', async () => {
+  it('ships 81 shared square materials with independently usable surface response', async () => {
     const files = (await readdir(materialDir)).filter((name) => name.endsWith('.matgraph.json'));
-    // 73 that authored models may bind, and 7 that only generated buildings draw.
-    expect(files.length).toBe(80);
+    // 73 that authored models may bind, and 8 that only generated buildings draw.
+    expect(files.length).toBe(81);
     const style = JSON.parse(await readFile(resolve(materialDir, '../stylepack.json'), 'utf8'));
     expect(Object.values(style.materials).sort()).toEqual(
       files.map((name) => `materials/${name}`).sort(),

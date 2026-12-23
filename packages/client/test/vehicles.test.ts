@@ -175,6 +175,8 @@ describe('vehicle visuals', () => {
       { id: 'car', kind: DATA.kind, color: '#aa2222', spec: SPEC, position: [0, 0, 0], yaw: 0 },
     ]);
     const mesh = batch.children[0] as THREE.Mesh;
+    // It casts wherever it stands, a street's group that casts nothing included.
+    expect([mesh.castShadow, mesh.userData.shadowCaster]).toEqual([true, true]);
     const position = mesh.geometry.getAttribute('position');
     const colors = mesh.geometry.getAttribute('color');
     const templateColors = geometry.getAttribute('color');

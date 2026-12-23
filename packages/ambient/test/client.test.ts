@@ -5,7 +5,12 @@ import { componentHandle, World } from '@bendyline/molen-kernel/world';
 import type { VehicleData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { createAmbientRenderer, OccupantBatches, ProxyBatches } from '../src/client';
+import {
+  createAmbientRenderer,
+  OccupantBatches,
+  ProxyBatches,
+  type ProxyShape,
+} from '../src/client';
 import { carOccupants, installAmbient } from '../src/kernel';
 import { gridDocument } from './helpers';
 
@@ -98,9 +103,64 @@ describe('proxy batches', () => {
     add(0);
     add(1); // Outgrows the first batch: its successor shares its shaders.
     batches.end();
-    const grown = batches.group.children[0] as THREE.InstancedMesh;
+    const grown = batches.group.children.find(
+      ({ name }) => name === first.name,
+    ) as THREE.InstancedMesh;
     expect(grown).not.toBe(first);
     expect(grown.visible).toBe(true);
+    // As its shadow does, which waited for shaders of its own.
+    const shadows = batches.group.children.filter(({ name }) => /shadow/.test(name));
+    expect(shadows.map((mesh) => [mesh.visible, (mesh as THREE.InstancedMesh).count])).toEqual([
+      [true, 2],
+    ]);
+  });
+  it('casts the shadows of every size of car from a batch an outline, each to its own size', () => {
+    const batches = new ProxyBatches();
+    const add = (shape: ProxyShape, size: [number, number, number], x: number, scale = 1): void =>
+      batches.add({
+        shape,
+        dims: { length: size[0], width: size[1], height: size[2] },
+        pos: [x, 0, 0],
+        rot: [0, Math.SQRT1_2, 0, Math.SQRT1_2],
+        scale,
+        color: new THREE.Color(1, 1, 1),
+      });
+    batches.begin([0, 0, 0]);
+    add('car', [4.8, 1.8, 1.45], 0);
+    add('car', [5.9, 2.3, 1.9], 20);
+    add('car', [4.6, 1.8, 1.4], 40, 0.5);
+    add('car', [4, 2, 1.6], 60);
+    add('bus', [12, 2.55, 3.1], 80);
+    add('aircraft', [40, 36, 12], 100);
+    batches.end();
+    const drawn = batches.group.children as THREE.InstancedMesh[];
+    const casters = drawn.filter((mesh) => mesh.castShadow);
+    expect(casters.map(({ name, count }) => [name, count])).toEqual([
+      ['ambient:shadow:car:saloon', 3],
+      ['ambient:shadow:car:hatch', 1],
+      ['ambient:shadow:bus:12:2.6:3.1', 1],
+    ]);
+    expect(batches.meshCount).toBe(6);
+    // Nothing of them shows in the view.
+    const view = new THREE.PerspectiveCamera();
+    for (const mesh of drawn) expect(mesh.layers.test(view.layers)).toBe(!mesh.castShadow);
+    /** Where instance `i` of a batch stands, corner to corner. */
+    const box = (mesh: THREE.InstancedMesh, i: number): THREE.Box3 => {
+      const matrix = new THREE.Matrix4();
+      mesh.getMatrixAt(i, matrix);
+      return new THREE.Box3()
+        .setFromBufferAttribute(mesh.geometry.getAttribute('position') as THREE.BufferAttribute)
+        .applyMatrix4(matrix);
+    };
+    const saloons = drawn.filter(({ name }) => /^ambient:car:(4.8|5.9|4.6):/.test(name));
+    expect(saloons).toHaveLength(3);
+    saloons.forEach((car, i) => {
+      const [cast, seen] = [box(casters[0] as THREE.InstancedMesh, i), box(car, 0)];
+      expect(cast.min.distanceTo(seen.min)).toBeLessThan(0.03);
+      expect(cast.max.distanceTo(seen.max)).toBeLessThan(0.03);
+    });
+    batches.dispose();
+    expect(batches.group.children).toHaveLength(0);
   });
 });
 

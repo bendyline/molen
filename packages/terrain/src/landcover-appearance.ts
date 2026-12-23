@@ -21,7 +21,6 @@ const ALIASES: Readonly<Record<string, string>> = {
   plant_nursery: 'farmland',
   farm: 'farmland',
   courtyard: 'gravel',
-  bare_rock: 'barren',
   construction: 'barren',
   square: 'pedestrian',
   paved: 'pavement',

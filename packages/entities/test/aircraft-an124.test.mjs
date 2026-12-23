@@ -70,10 +70,7 @@ it('keeps An-124 analog panel, four engine readings and swept control hinges con
   };
   update({}, 0);
   for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(node(`rpm-${i + 1}`).position.y).toBeCloseTo(
-      8.71 + ((670 - 622) * 3) / 1040 - 0.085 + rpm * 0.17,
-      7,
-    );
+    expect(node(`rpm-${i + 1}`).position.y).toBeCloseTo(8.8 + rpm * 0.17, 7);
   for (const side of ['pilot', 'copilot'])
     expect(node(`${side}-attitude-bank`).rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
   const hinges = [

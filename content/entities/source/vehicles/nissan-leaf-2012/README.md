@@ -17,3 +17,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Red Nissan Leaf in Norway (side)](https://commons.wikimedia.org/wiki/File:Red_Nissan_Leaf_in_Norway_(side).jpg) — Fiver, der Hellseher, CC BY-SA 4.0 (side profile)
 - [Nissan Leaf rent‐a‐car Rear-Left](https://commons.wikimedia.org/wiki/File:Nissan_Leaf_rent%E2%80%90a%E2%80%90car_Rear-Left.JPG) — Tsukuba2000, CC BY-SA 3.0 (rear three-quarter)
 - [Dashboard-Nissan-Leaf](https://commons.wikimedia.org/wiki/File:Dashboard-Nissan-Leaf.jpg) — Gereon Meyer, CC BY-SA 3.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/nissan-leaf-2012.mjs`: a long arched cab, clear headlamps laid back along the wings, a plain nose with a charge lid and tall pale tail lamps that continue up beside the rear glass. The charge lid carries a blank ring in place of the badge. The headlamps lie nearly flush, where the car's stand up as ridges. The front overhang (0.92 m) is estimated from the side photo above.

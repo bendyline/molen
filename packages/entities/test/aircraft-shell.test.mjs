@@ -166,21 +166,27 @@ describe.each(['source', 'imported'])('reference aircraft details (%s)', (versio
     const cayuse = await load('oh6', version);
     expect(mustang.getObjectByName('k14-gunsight')).toBeDefined();
     expect(mustang.getObjectByName('throttle-quadrant')).toBeDefined();
-    expect(mustang.getObjectByName('manifold-instrument')).toBeDefined();
+    expect(mustang.getObjectByName('Mustang-manifold')).toBeDefined();
     expect(cayuse.getObjectByName('pedestal-body')).toBeDefined();
-    expect(cayuse.getObjectByName('torque-instrument')).toBeDefined();
-    expect(cayuse.getObjectByName('control-stick_1')).toBeDefined();
+    expect(cayuse.getObjectByName('OH6-torque')).toBeDefined();
+    expect(cayuse.getObjectByName('OH6-cyclic-1')).toBeDefined();
     // Gauges face the pilot, rather than being hidden behind the panel's back face.
-    for (const [scene, eye, gaugeId] of [
-      [mustang, MUSTANG_EYE, 'airspeed-instrument'],
-      [cayuse, [-0.38, 1.82, 0.3], 'airspeed-instrument'],
+    for (const [scene, eye, gaugeId, part] of [
+      // The still faces are one printed mesh, so the place of the hit tells which dial it is.
+      [mustang, MUSTANG_EYE, 'Mustang-airspeed', /^cockpit-gauges|Mustang-airspeed$/],
+      [cayuse, [-0.38, 1.82, 0.3], 'OH6-airspeed', /^cockpit-gauges|OH6-airspeed$/],
     ]) {
       const gauge = scene.getObjectByName(gaugeId);
       const target = new Vector3();
       gauge.getWorldPosition(target);
+      const center = target.clone();
       const origin = new Vector3(...eye);
       const surface = hit(scene, eye, target.sub(origin).toArray());
-      expect(surface.object.name).toMatch(/airspeed-(cover|hub|pointer|dial)/);
+      // A needle's own mesh is unnamed; the part it belongs to is not.
+      expect([surface.object.name, surface.object.parent.name].some((n) => part.test(n))).toBe(
+        true,
+      );
+      expect(surface.point.distanceTo(center)).toBeLessThan(0.03);
       expect(surface.object.name).not.toBe('instrument-panel');
     }
   });

@@ -6,6 +6,7 @@
  * geographic adapter and a dungeon generator hand the same shapes to the same functions.
  */
 
+import type { ArchRoofType } from './archstyle-types';
 import type { InteriorSite } from './interior-types';
 import type { SignEffect, SignHours, SignLight } from './sign-night';
 
@@ -185,9 +186,26 @@ export interface TurfRequest {
   clear: ScatterExclusion[];
 }
 
+/** What a surface of one real building is known to be (`BuildingAppearance.known`). */
+export interface KnownSurface {
+  /** The color it shows, `#rrggbb`: its texture is allowed for, unlike a style's tints. */
+  color?: string;
+  /** A material reference (`matgraph:<id>`) in place of the style's choices. */
+  material?: string;
+  /** Meters per repeat of `material` (default the style's own). */
+  uvScale?: [number, number];
+}
+
 export interface BuildingAppearance {
   wall?: string;
   trim?: string;
+  /**
+   * The roof the building is known to have: drawn whatever its style would choose, at the style's
+   * pitch where it has one. A plan too wide for a ridge takes slopes up to a deck.
+   */
+  roofType?: ArchRoofType;
+  /** What its walls and roof are known to be made of, or their color. */
+  known?: { wall?: KnownSurface; roof?: KnownSurface };
 }
 /**
  * A name set on a storefront's sign from a glyph atlas, in place of its sign model's own text.
@@ -588,8 +606,12 @@ export interface ScatterExclusion {
   width?: number;
   /** Extra clearance in meters around the ring or polyline. */
   radius: number;
-  /** Which avoidance radius from the scatter rules applies (`roads`, `buildings`, `water`). */
-  kind?: 'roads' | 'buildings' | 'water';
+  /**
+   * Which avoidance radius from the scatter rules applies (`roads`, `buildings`, `water`);
+   * `paths` take the roads', at most `SCATTER_PATH_CLEARANCE`, and `landmarks` the buildings',
+   * `SCATTER_LANDMARK_CLEARANCE` times over.
+   */
+  kind?: 'roads' | 'paths' | 'buildings' | 'landmarks' | 'water';
 }
 
 export interface ScatterFrame {
@@ -629,6 +651,11 @@ export interface WorldgenBudgets {
   detailedCount: number;
   /** Instances one scatter rule may emit per batch. */
   maxInstancesPerRule: number;
+  /**
+   * What one rule may emit in each of the four batches of the next finer level over this one's
+   * ground, so a plant here knows how wide it will stand there; omitted at the finest.
+   */
+  finerInstancesPerRule?: number;
   /** Non-building instances per batch: signs, mapped props, roof props, then scatter; 0 disables them. */
   maxInstances: number;
   /**

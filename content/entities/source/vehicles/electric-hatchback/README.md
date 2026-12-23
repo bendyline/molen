@@ -14,3 +14,7 @@ Uses the existing driving solver.
 
 Photo references (visual research only; no pixels are used in the model):
 - [Chevrolet Bolt EV SIDE](https://commons.wikimedia.org/wiki/File:Chevrolet_Bolt_EV_SIDE.jpg) — Benespit, CC BY-SA 4.0 (side profile; class proportions only, from the 2026-10-29 fit)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/electric-hatchback.mjs`: one long arc from nose to tail, leaf-shaped side glass under a black roof, a thread of light across the nose with the main lamps below it, two red threads across the tail and dark sills that rise to the rear wheels. The design is the house brand's own and copies no real car's face. It keeps the house badge and lettering.

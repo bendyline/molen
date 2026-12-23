@@ -567,8 +567,64 @@ export interface AircraftHudSpec extends JsonObject {
   center?: number;
 }
 
+/** The look a cockpit display is drawn in: the family of its layout, colours and scales. */
+export type AircraftDisplayStyle =
+  | 'garmin'
+  | 'airbus'
+  | 'boeing'
+  | 'epic'
+  | 'collins'
+  | 'efis'
+  | 'fighter'
+  | 'mono';
+/** What a cockpit display shows. */
+export type AircraftDisplayPage =
+  | 'pfd'
+  | 'nd'
+  | 'mfd'
+  | 'engine'
+  | 'systems'
+  | 'standby'
+  | 'text'
+  | 'hsd'
+  | 'radar'
+  | 'status';
+/** The engine readings a display shows. */
+export type AircraftDisplayEngine = 'piston' | 'turboprop' | 'turbofan' | 'turboshaft' | 'fighter';
+
+/**
+ * One screen of a glass cockpit, painted live by the client (`aircraft-displays.ts`) from the
+ * aircraft's telemetry while someone is in the seat. The model carries the bezel and the glass.
+ * Model coordinates (+Z forward, +X left), meters.
+ */
+export interface AircraftDisplaySpec extends JsonObject {
+  page: AircraftDisplayPage;
+  style: AircraftDisplayStyle;
+  /** Middle of the glass. */
+  center: [number, number, number];
+  /** Out of the glass toward its reader. */
+  normal: [number, number, number];
+  /** Up the glass; default model up. */
+  up?: [number, number, number];
+  /** Width and height of the lit area. */
+  size: [number, number];
+  /** Kind of engine on `engine` and `mfd` pages; default a turbofan's, or a piston's on an `mfd`. */
+  engine?: AircraftDisplayEngine;
+  /**
+   * Engines shown on those pages, where the flight model joins them in one: a twin helicopter's
+   * engines read alike. Default the engines the aircraft declares.
+   */
+  engines?: number;
+  /** Heading of a `systems`, `mfd` or `status` page. */
+  title?: string;
+  /** Lines of a `text` page. */
+  lines?: string[];
+}
+
 export interface AircraftVisualSpec extends JsonObject {
   rotors: AircraftRotorBinding[];
+  /** Screens the client paints live; omit for round gauges or displays built as geometry. */
+  displays?: AircraftDisplaySpec[];
   /** Collimated head-up display drawn for the pilot; omit for none. */
   hud?: AircraftHudSpec;
   /** Jet nozzle exits for the afterburner flame and tailpipe glow; omit for none. */

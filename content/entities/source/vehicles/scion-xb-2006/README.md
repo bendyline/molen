@@ -16,3 +16,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2004 Scion xB in Camouflage, front left, 09-20-2025.jpg](https://commons.wikimedia.org/wiki/File:2004_Scion_xB_in_Camouflage,_front_left,_09-20-2025.jpg) — Cutlass, CC0 (front three-quarter)
 - [File:2004 Scion xB in Camouflage, rear left, 09-20-2025.jpg](https://commons.wikimedia.org/wiki/File:2004_Scion_xB_in_Camouflage,_rear_left,_09-20-2025.jpg) — Cutlass, CC0 (rear three-quarter)
 - [File:XB.jpg](https://commons.wikimedia.org/wiki/File:XB.jpg) — Accord14, CC BY-SA 4.0 (side profile)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/scion-xb-2006.mjs`: slab sides under a level window line, a nearly flat roof ending square, and a blunt nose with lamps and bars in one shallow band above the bumper shelf. The bumper's two slots, the tall lamps on the rear corners and the wheel covers are drawn as plain shapes, and the badge is a blank ring. The cabin puts its one round gauge pod at the middle of the dash. The paint is an approximation of the grey-green car in the photos, and the cabin is a simplified reading of the layout, as none of the photos below shows it.

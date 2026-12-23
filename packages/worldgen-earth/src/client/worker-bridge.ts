@@ -32,6 +32,8 @@ import type {
 export interface WorldgenGenerateRequest {
   buildingInfill?: SemanticAdapterOptions['buildingInfill'];
   buildingInfillExclusions?: SemanticAdapterOptions['buildingInfillExclusions'];
+  /** The ground placed landmarks stand on, for a scatter request (see SemanticAdapterOptions). */
+  landmarkGround?: SemanticAdapterOptions['landmarkGround'];
   /** Renderer requests compact cells instead of retaining a second canonical vertex copy. */
   renderCellsOnly?: boolean;
   tile: TerrainSemanticTile;
@@ -261,6 +263,7 @@ export function createWorldgenWorkerBridge(
         ...(request.keep !== undefined ? { keep: request.keep } : {}),
         ...(request.focus !== undefined ? { focus: request.focus } : {}),
         ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
+        ...(request.landmarkGround !== undefined ? { landmarkGround: request.landmarkGround } : {}),
       };
       return new Promise((resolve, reject) => {
         const onAbort = (): void => {

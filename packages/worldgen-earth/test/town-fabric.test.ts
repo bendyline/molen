@@ -136,6 +136,8 @@ describe('a building is its region’s before it is anything else', () => {
     ['gr.aegean', 'aegean', 'flat'],
     ['library.south_asia', 'south_asian', 'flat'],
     ['library.britain', 'atlantic', 'pitched'],
+    ['gb.scotland', 'scottish', 'pitched'],
+    ['gb.wales', 'welsh', 'pitched'],
     ['library.brazil', 'brazilian', 'pitched'],
   ] as const)('untyped footprints on unlabelled land in %s are %s', (regionId, family, roof) => {
     const tile = createEmptyTerrainSemanticTile();
@@ -228,7 +230,10 @@ describe('a building is its region’s before it is anything else', () => {
     expect(cyclades.floors).toBe(3);
     const naples = hotelAt('library.italy');
     expect(naples.request.fallbackLevelsMax).toBe(5);
-    expect(naples.floors).toBe(5);
+    // An Italian town roofs its blocks with slopes, so its hotel is one of its own buildings.
+    expect(naples.request.style).toMatch(/^molen\.worldgen\.regional\./);
+    expect(naples.floors).toBeGreaterThanOrEqual(3);
+    expect(naples.floors).toBeLessThanOrEqual(5);
     // A mapped height or level count is the building's own, and no ceiling is put on it.
     const measured = hotelAt('gr.aegean', { height: 31 });
     expect(measured.request.fallbackLevelsMax).toBeUndefined();
@@ -462,6 +467,7 @@ describe('invented streets follow the region', () => {
 
   it.each([
     ['library.britain', 'atlantic'],
+    ['gb.scotland', 'scottish'],
     ['library.mainland_southeast_asia', 'southeast_asian'],
     ['library.mexico', 'latin'],
     ['it.central', 'tuscan'],
