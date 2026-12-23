@@ -1,6 +1,7 @@
 import { enableSnowCover, snowCoverAmount } from '@bendyline/molen-client/snow';
 import * as THREE from 'three';
 import type { GlbSharedSurface } from '../kernel/glb';
+import { knownTextureMean, tintHueOnce } from '../kernel/material-means';
 import type { ModelNight } from '../kernel/model-night';
 import type { ModelLoader } from './instanced-models';
 import type { NightWindowLighting } from './night-windows';
@@ -36,6 +37,69 @@ function finishSurfaces(
       enableSnowCover(standard);
     }
   });
+}
+
+type VertexColors = THREE.BufferAttribute | THREE.InterleavedBufferAttribute;
+
+/**
+ * A mesh's vertex colors as its shared texture should be tinted: the texture's hue counts once,
+ * not once in the texture and again in the tint (see {@link tintHueOnce}). Always a copy, since
+ * meshes of other materials may share the attribute. A model's colors are few, so each distinct
+ * one is worked out once.
+ */
+function hueOnce(colors: VertexColors, mean: readonly [number, number, number]): VertexColors {
+  const result = colors.clone() as VertexColors;
+  const known = new Map<number, readonly [number, number, number]>();
+  for (let i = 0; i < colors.count; i++) {
+    const r = colors.getX(i);
+    const g = colors.getY(i);
+    const b = colors.getZ(i);
+    const key = Math.round(r * 1023) * 1048576 + Math.round(g * 1023) * 1024 + Math.round(b * 1023);
+    let tint = known.get(key);
+    if (tint === undefined) {
+      const once = tintHueOnce([r, g, b], mean);
+      // Normalized integers hold nothing past one.
+      tint = [Math.min(once[0], 1), Math.min(once[1], 1), Math.min(once[2], 1)];
+      known.set(key, tint);
+    }
+    result.setXYZ(i, tint[0], tint[1], tint[2]);
+  }
+  return result;
+}
+
+/**
+ * Tint the meshes that took a shared texture so its hue counts once. A geometry drawn with two
+ * different textures gets a copy for the second, sharing everything but its colors.
+ */
+function settleTints(meshes: ReadonlyMap<THREE.Mesh, string>): void {
+  const tinted = new Map<THREE.BufferGeometry, Map<string, THREE.BufferGeometry>>();
+  for (const [mesh, ref] of meshes) {
+    const mean = knownTextureMean(ref);
+    const source = mesh.geometry;
+    const colors = source.getAttribute('color') as VertexColors | undefined;
+    if (mean === undefined || colors === undefined) continue;
+    let byRef = tinted.get(source);
+    if (byRef === undefined) {
+      byRef = new Map();
+      tinted.set(source, byRef);
+    }
+    let geometry = byRef.get(ref);
+    if (geometry === undefined) {
+      geometry = new THREE.BufferGeometry();
+      geometry.name = source.name;
+      geometry.setIndex(source.index);
+      for (const [name, attribute] of Object.entries(source.attributes))
+        geometry.setAttribute(name, attribute);
+      for (const group of source.groups)
+        geometry.addGroup(group.start, group.count, group.materialIndex);
+      geometry.boundingBox = source.boundingBox;
+      geometry.boundingSphere = source.boundingSphere;
+      geometry.userData = source.userData;
+      geometry.setAttribute('color', hueOnce(colors, mean));
+      byRef.set(ref, geometry);
+    }
+    mesh.geometry = geometry;
+  }
 }
 
 export interface StructureModelLibraryOptions {
@@ -233,6 +297,8 @@ export class StructureModelLibrary {
     // Also preserve borrowed aliases if a later surface resolver fails before assignment.
     this.borrowed.set(scene, borrowed);
     const resolved = new Map<THREE.Material, THREE.Material>();
+    // Glass is drawn untinted once its texture is ready, so only the other slots' tints settle.
+    const tinted = new Map<THREE.Mesh, string>();
     const assignments: Array<{ mesh: THREE.Mesh; material: THREE.Material | THREE.Material[] }> =
       [];
     scene.traverse((object) => {
@@ -257,6 +323,8 @@ export class StructureModelLibrary {
           }
         }
         const result = replacement ?? material;
+        if (replacement && surface && surface.slot !== 'window' && !Array.isArray(mesh.material))
+          tinted.set(mesh, surface.ref);
         retained.add(result);
         return result;
       };
@@ -281,6 +349,7 @@ export class StructureModelLibrary {
       }
       mesh.material = material;
     }
+    settleTints(tinted);
     this.releaseImages(scene, disposeMaterials(original, retained));
   }
 

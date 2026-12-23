@@ -9,6 +9,7 @@
       "house",
       "detached",
       "semidetached",
+      "semidetached_house",
       "residential",
       "bungalow",
       "cabin",
@@ -228,7 +229,7 @@
     "flatRoof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
           "weight": 1
         }
       ],
@@ -286,6 +287,39 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        {
+          "color": "#f1f6fb",
+          "weight": 4
+        },
+        {
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
+          "weight": 3
+        },
+        {
+          "color": "#595d63",
+          "weight": 2
+        },
+        {
+          "color": "#867f70",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.004,
+        "saturation": 0.02,
+        "lightness": 0.04
+      }
+    },
     "wall": {
       "entries": [
         {
@@ -342,17 +376,17 @@
     "roof": {
       "entries": [
         {
-          "color": "#595b5f",
+          "color": "#777b83",
           "weight": 4,
           "name": "dark slate"
         },
         {
-          "color": "#7a5f4b",
+          "color": "#9a8073",
           "weight": 2,
           "name": "brown tile"
         },
         {
-          "color": "#586b78",
+          "color": "#788c9a",
           "weight": 1,
           "name": "blue slate"
         }
@@ -457,31 +491,31 @@
     "wall_stucco": {
       "entries": [
         {
-          "color": "#d9c39a",
+          "color": "#d5c3a2",
           "weight": 1
         },
         {
-          "color": "#d6b7a3",
+          "color": "#d2b7ac",
           "weight": 1
         },
         {
-          "color": "#c4caba",
+          "color": "#c0cac4",
           "weight": 1
         },
         {
-          "color": "#e6dccb",
+          "color": "#e1dcd5",
           "weight": 1
         },
         {
-          "color": "#c9a98a",
+          "color": "#c5a991",
           "weight": 1
         },
         {
-          "color": "#c3cbd0",
+          "color": "#bfcbdb",
           "weight": 1
         },
         {
-          "color": "#e0d6bd",
+          "color": "#dbd6c7",
           "weight": 1
         }
       ],
@@ -494,15 +528,15 @@
     "wall_earth_adobe": {
       "entries": [
         {
-          "color": "#b58a6a",
+          "color": "#aa8b7e",
           "weight": 1
         },
         {
-          "color": "#c9a784",
+          "color": "#bda89c",
           "weight": 1
         },
         {
-          "color": "#bf9a78",
+          "color": "#b39b8e",
           "weight": 1
         }
       ],
@@ -515,43 +549,43 @@
     "regional_wall": {
       "entries": [
         {
-          "color": "#d9c39a",
+          "color": "#d5c3a2",
           "weight": 10.7
         },
         {
-          "color": "#d6b7a3",
+          "color": "#d2b7ac",
           "weight": 10.7
         },
         {
-          "color": "#c4caba",
+          "color": "#c0cac4",
           "weight": 10.7
         },
         {
-          "color": "#e6dccb",
+          "color": "#e1dcd5",
           "weight": 10.7
         },
         {
-          "color": "#c9a98a",
+          "color": "#c5a991",
           "weight": 10.7
         },
         {
-          "color": "#c3cbd0",
+          "color": "#bfcbdb",
           "weight": 10.7
         },
         {
-          "color": "#bf9a78",
+          "color": "#b39b8e",
           "weight": 8.3
         },
         {
-          "color": "#b58a6a",
+          "color": "#aa8b7e",
           "weight": 8.3
         },
         {
-          "color": "#c9a784",
+          "color": "#bda89c",
           "weight": 8.3
         },
         {
-          "color": "#e0d6bd",
+          "color": "#dbd6c7",
           "weight": 10.7
         }
       ],
@@ -564,31 +598,39 @@
     "roof_metal_corrugated": {
       "entries": [
         {
-          "color": "#868c8c",
+          "color": "#8c979e",
           "weight": 1
         },
         {
-          "color": "#8e4f44",
+          "color": "#a0aab1",
           "weight": 1
         },
         {
-          "color": "#8a5a48",
+          "color": "#959fa5",
           "weight": 1
         },
         {
-          "color": "#5f7a66",
+          "color": "#788188",
           "weight": 1
         },
         {
-          "color": "#5f7791",
+          "color": "#845850",
           "weight": 1
         },
         {
-          "color": "#70777b",
+          "color": "#846053",
           "weight": 1
         },
         {
-          "color": "#7b8387",
+          "color": "#667a69",
+          "weight": 1
+        },
+        {
+          "color": "#64768a",
+          "weight": 1
+        },
+        {
+          "color": "#848d95",
           "weight": 1
         }
       ],
@@ -601,32 +643,40 @@
     "regional_roof": {
       "entries": [
         {
-          "color": "#868c8c",
-          "weight": 14.3
+          "color": "#8c979e",
+          "weight": 11.1
         },
         {
-          "color": "#8e4f44",
-          "weight": 14.3
+          "color": "#a0aab1",
+          "weight": 11.1
         },
         {
-          "color": "#8a5a48",
-          "weight": 14.3
+          "color": "#959fa5",
+          "weight": 11.1
         },
         {
-          "color": "#5f7a66",
-          "weight": 14.3
+          "color": "#788188",
+          "weight": 11.1
         },
         {
-          "color": "#5f7791",
-          "weight": 14.3
+          "color": "#845850",
+          "weight": 11.1
         },
         {
-          "color": "#70777b",
-          "weight": 14.3
+          "color": "#846053",
+          "weight": 11.1
         },
         {
-          "color": "#7b8387",
-          "weight": 14.3
+          "color": "#667a69",
+          "weight": 11.1
+        },
+        {
+          "color": "#64768a",
+          "weight": 11.1
+        },
+        {
+          "color": "#848d95",
+          "weight": 11.1
         }
       ],
       "jitter": {
@@ -638,27 +688,27 @@
     "regional_flat_roof": {
       "entries": [
         {
-          "color": "#ecece8",
-          "weight": 7
-        },
-        {
-          "color": "#dadbd7",
+          "color": "#eff4f9",
           "weight": 4
         },
         {
-          "color": "#c0c1bd",
+          "color": "#d9dfe4",
+          "weight": 5
+        },
+        {
+          "color": "#a9aeb3",
+          "weight": 4
+        },
+        {
+          "color": "#75797f",
           "weight": 3
         },
         {
-          "color": "#9b9d9d",
+          "color": "#585c63",
           "weight": 2
         },
         {
-          "color": "#74777b",
-          "weight": 1
-        },
-        {
-          "color": "#b5ab98",
+          "color": "#857e6f",
           "weight": 1
         }
       ],

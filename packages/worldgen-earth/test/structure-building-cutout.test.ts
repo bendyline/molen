@@ -15,6 +15,7 @@ import {
   structureBuildingCutout,
   structureBuildingCutoutMask,
   structureBuildingCutouts,
+  structureGroundMask,
   withoutBuildingCutouts,
 } from '../src/client/structure-building-cutout';
 import type { WorldgenGenerateRequest } from '../src/client/worker-bridge';
@@ -51,6 +52,44 @@ const tile = () => ({
     { id: 'part', height: 35, polygons: [{ outer: rect(0.23, 0.28, 0.27, 0.32) }] },
     { id: 'neighbor', height: 14, polygons: [{ outer: rect(0.7, 0.1, 0.8, 0.2) }] },
   ],
+});
+
+describe('ground a model rebuilds', () => {
+  const mound = structureGroundMask(
+    {
+      ...entry,
+      groundCutout: { outline: rect(-60, -60, 170, 170), basis: 'Modeled mound' },
+    },
+    1,
+  );
+  const part = (id: string, outer: [number, number][], kind = 'building_part') => ({
+    id,
+    class: kind,
+    height: 21,
+    polygons: [{ outer }],
+  });
+
+  it('takes the place of the mapped volume of that ground, by what each tile holds of it', () => {
+    // The mound runs past the tile: its mapped part is cut at the tile's edge as the mask is.
+    const source = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [
+        part('mound', rect(0, 0.02, 0.98, 1)),
+        part('house', rect(0.4, 0.4, 0.5, 0.5), 'house'),
+        part('gate', rect(0.1, 0.1, 0.2, 0.2)),
+        part('hall', rect(0, 0, 1, 1), 'building'),
+      ],
+    };
+    const ids = (generalized: boolean) =>
+      withoutBuildingCutouts(
+        { ...source, buildingsGeneralized: generalized },
+        context,
+        [],
+        mound ? [mound] : [],
+      ).buildings.map(({ id }) => id);
+    expect(ids(false)).toEqual(['house', 'gate', 'hall']);
+    expect(ids(true)).toEqual(['house', 'gate', 'hall']);
+  });
 });
 
 describe('explicit landmark building cutouts', () => {

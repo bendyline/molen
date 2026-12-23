@@ -222,7 +222,7 @@ const scatterExclusion = z.strictObject({
   label: z.string().min(1).optional(),
   width: z.number().nonnegative().describe('Polyline width, meters.').optional(),
   radius: z.number().nonnegative().describe('Clearance around the shape, meters.'),
-  kind: z.enum(['roads', 'buildings', 'water']).optional(),
+  kind: z.enum(['roads', 'paths', 'buildings', 'landmarks', 'water']).optional(),
 });
 
 const turfRequest = z.strictObject({

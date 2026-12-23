@@ -43,7 +43,7 @@ describe('the shared Earth look', () => {
     expect(env.background).toBe(EARTH_SKY_PALETTE.dayZenith);
   });
 
-  it('keeps open shade at a quarter of sunlit ground, under the light its palettes were matched in', () => {
+  it('keeps open shade at a third of sunlit ground, under the light its palettes were matched in', () => {
     const color = new Color(EARTH_SKY_PALETTE.dayHorizon);
     const fill =
       EARTH_LIGHTING.dayAmbient * (color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722);
@@ -52,16 +52,16 @@ describe('the shared Earth look', () => {
     // Level ground in sun: what the orthophoto comparisons were made under. Change the balance,
     // not the total, or every ground and roof palette moves.
     expect(fill + sun).toBeCloseTo(2.97, 1);
-    expect(fill / (fill + sun)).toBeGreaterThan(0.23);
-    expect(fill / (fill + sun)).toBeLessThan(0.32);
+    expect(fill / (fill + sun)).toBeGreaterThan(0.28);
+    expect(fill / (fill + sun)).toBeLessThan(0.38);
     // A cast shadow also hides the bright sky around the sun: it keeps 1 - circumsolar of the
-    // fill, about an eighth of sunlit ground at this elevation. Clear skies send half to two thirds
-    // of their light from around the sun; aerial photographs show building shadows near black.
+    // fill, about a quarter of sunlit ground at this elevation: dark, with its detail readable, as
+    // most aerial photographs show it (one survey's near-black shadows are not the rule).
     const shadow = ((1 - EARTH_LIGHTING.circumsolar) * fill) / (fill + sun);
-    expect(EARTH_LIGHTING.circumsolar).toBeGreaterThanOrEqual(0.4);
-    expect(EARTH_LIGHTING.circumsolar).toBeLessThanOrEqual(0.7);
-    expect(shadow).toBeGreaterThan(0.07);
-    expect(shadow).toBeLessThan(0.15);
+    expect(EARTH_LIGHTING.circumsolar).toBeGreaterThanOrEqual(0.1);
+    expect(EARTH_LIGHTING.circumsolar).toBeLessThanOrEqual(0.4);
+    expect(shadow).toBeGreaterThan(0.2);
+    expect(shadow).toBeLessThan(0.3);
   });
 
   it('keeps a moonless night readable, dark blue and under the street lamps', () => {

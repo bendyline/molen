@@ -140,8 +140,8 @@ exported from `@bendyline/molen-earth/client` as `EARTH_SKY_PALETTE`, `EARTH_LIG
 
 | Element | Value | What it means for an asset |
 | --- | --- | --- |
-| Sun | Near-neutral white `#fff8f0`, intensity 4.9, `referenceElevation` 26° | Sunlit horizontal faces render near their authored color at any time of day: above 26° the rig adapts as a camera's exposure would, so midday is not brighter than the palette |
-| Sky fill | `dayAmbient` 1.4 from the sky dome at `skyLightSaturation` 0.3, warm ground bounce `#9a8f70` that brightens with the sun on the ground; `circumsolar`: half of it cast with the sun | Level ground in open shade gets a quarter of the light of the same ground in sun and shows at about 40% of its value (pale paving at half), gently cool rather than blue. A cast shadow also hides the bright sky around the sun: ground in a building's shadow gets about an eighth of the light in sun, near black from the air as in aerial photographs, while faces turned from the sun keep the light from sunlit ground, so no face goes black |
+| Sun | Near-neutral white `#fff8f0`, intensity 4.5, `referenceElevation` 26° | Sunlit horizontal faces render near their authored color at any time of day: above 26° the rig adapts as a camera's exposure would, so midday is not brighter than the palette |
+| Sky fill | `dayAmbient` 1.7 from the sky dome at `skyLightSaturation` 0.3, warm ground bounce `#9a8f70` that brightens with the sun on the ground; `circumsolar`: a fifth of it cast with the sun | Level ground in open shade gets a third of the light of the same ground in sun and shows at about half its value, gently cool rather than blue. A cast shadow also hides the bright sky around the sun: ground in a building's shadow gets about a quarter of the light in sun, dark with its detail readable, while faces turned from the sun keep the light from sunlit ground, so no face goes black |
 | Tone mapping | ACES filmic, exposure 1.05 | Authored colors keep their hue with a little mid-tone contrast; shade reads cool grey, not navy |
 | Cast shadows | On from the Medium tier up, in shadow maps that follow the camera, finest in front of it. At High and Ultra (WebGL) they blur with distance from the caster: a railing's stays sharp, a tower's edge is a hand or two wide | Do not bake shadows or ambient occlusion into colors or textures |
 | Sky | Saturated zenith `#2a6cc4` over a pale horizon `#b2cde4`, both lifted by ACES on screen | Large pure-white surfaces outshine it; prefer off-whites and creams |
@@ -151,7 +151,7 @@ exported from `@bendyline/molen-earth/client` as `EARTH_SKY_PALETTE`, `EARTH_LIG
 | Grade | At High and Ultra (WebGL): a few steps of 255 more contrast, warmer light and cooler shade, without added saturation | Paint a palette as it should read: the grade does not repair one |
 | Lens | None unless the host asks for one (`cameraLens`): depth of field around the orbit target at rest, a slight vignette and a gentle grade, at High and Ultra | Never author blur, vignettes or grading into textures; every frame must stand without the lens |
 | Level changes | Terrain layers and building levels dissolve into each other over about 0.4 s (WebGL; `fadeMilliseconds`, 0 for a cut). Instanced trees still switch level at once | A fade shows only what differs between levels: keep every level's average color and outline the same, trees most closely of all |
-| Far ground | Roofs in a distant roof palette (mean about `#75736c`, each building keeping its color), roads in the asphalt's mean `#646766`, woods as a clumped canopy with a gentle relief shade | Far ground stands in for the models until they arrive: keep a roof, a road or a stand of trees near these averages, or it changes value as it loads |
+| Far ground | Roofs in a distant roof palette (mean about `#75736c`, each building keeping its color), roads in the asphalt's mean `#7b7c7b`, woods as a clumped canopy with a gentle relief shade | Far ground stands in for the models until they arrive: keep a roof, a road or a stand of trees near these averages, or it changes value as it loads |
 | Water | Deep teal `#1b4450` with a soft sky reflection; hosts may tint it per region (Puget Sound near-black navy, Sydney Harbour green-teal) | Water absorbs most light: from above it is far darker than land. Keep ripples legible nearby; fade small wave detail at airplane distance |
 
 Three consequences matter for authoring:
@@ -209,10 +209,10 @@ where real buildings have it. Avoid both grey-on-grey and candy color.
 | Trim and frames | 85–95% or 22–30% | 0–30% | white `#f4f1ea`, dark frame `#3b3e42` |
 | Untextured window glass | 55–65% | 20–30% | blue-grey pane `#8099b5`, drawn at `TEXTURED_SURFACE_MEAN` like every flat surface: the pane's on-screen average, the sky in it included |
 | Glazed facade, as seen in sun | 40–60% | 10–30% | takes the sky: pale blue-grey by day, gold at sunset |
-| Lawn and residential ground | 45–55% | 25–35% | lawn `#8aa065`, grass `#7fa258`, park `#6c9a55` |
+| Lawn and residential ground | 35–50% | 15–28% | a landmark's lawn `#5f7148`, sports turf `#667c49`; the country round it takes its region's measured greens ([regional ecology](regional-world.md)), beside which the older `#8aa065` and `#7fa258` glow |
 | Paved and commercial ground | 60–70% | 5–12% | paving `#aaa59a`; sidewalks in this band, curbs up to 75% |
 | Forest floor and conifers | 30–40% | 25–35% | forest `#3c6a3f`, fir `#3e7052` |
-| Asphalt | 35–42% | 0–10% | road `#646766` (near neutral and weathered: from the air streets read mid grey; a bluer gray turns navy in shade, a darker one crushes to black), with markings `#eee9d4` and `#e8bd57` |
+| Asphalt | 45–55% | 0–10% | road `#7b7c7b`, a freeway a little paler (near neutral and weathered: from the air streets read mid grey, well above the greenery beside them; a bluer gray turns navy in shade, a darker one reads as newly laid), with markings `#eee9d4` and `#e8bd57` |
 | Open water, below the viewer | 18–35% | 25–50% | deep teal `#1b4450`; lighter near a shore, sky-bright toward the horizon |
 | Identity and wayfinding accents | 35–60% | 55–90% | signal red `#b81d18`, chrome yellow `#e7b52a` |
 
@@ -739,7 +739,9 @@ A rain or snow frame is recognizable with its particles turned off.
   them, so a far wood neither sparkles nor changes brightness. Its tone and reach are set against
   the near tree's (a solid fills its outline and has no shade between cards, so it is drawn nine
   percent narrower and a little toward gray), measured over six suns and two views: within four
-  percent of the near tree's area in view and one percent of its brightness. Clear atlas texels carry the tone of the leaves beside them, so filtering never blends
+  percent of the near tree's area in view. A lone near tree is a sixth brighter and a near tree
+  among others, in their shade, a sixth darker, so a wood and a street tree each change by half of
+  what one of them would if the tone matched the other. Clear atlas texels carry the tone of the leaves beside them, so filtering never blends
   a pale rim into a card's cut edge. Shrubs, thickets and hedges take cards at their near
   level only: a loose shrub's lobes are sprig clusters (three crossed cards and one leaning well
   over, never flat, which was edge-on at a walker's eye height) round a dark core shaded as a

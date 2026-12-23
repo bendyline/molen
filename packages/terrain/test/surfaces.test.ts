@@ -382,8 +382,8 @@ describe('surface styles', () => {
     });
     expect(stats(object).parkingBays).toBeGreaterThan(30);
     expect(stats(object).parkedCars).toBeGreaterThan(0);
-    // Lot cars share the fixture budget; curbside cars on the residential street have their own.
-    expect(stats(object).parkedCars - stats(object).curbCars).toBeLessThanOrEqual(26);
+    // Lot cars and the curbside cars on the residential street each have a budget of their own.
+    expect(stats(object).parkedCars - stats(object).curbCars).toBeLessThanOrEqual(120);
     expect(stats(object).curbCars).toBeLessThanOrEqual(60);
     const polygon = tile.landcover[0]?.polygons[0] as TerrainSemanticPolygon;
     const p = positions(object, 'surface:areas');
@@ -470,7 +470,7 @@ describe('surface styles', () => {
     });
     const cars = object.userData.vehicles as unknown[];
     const digest = createHash('sha256').update(JSON.stringify(cars)).digest('hex').slice(0, 16);
-    expect({ count: cars.length, digest }).toEqual({ count: 26, digest: 'e6ea8e4f5eef7ac4' });
+    expect({ count: cars.length, digest }).toEqual({ count: 30, digest: '896ea3cea8b7f8e7' });
   });
 
   it('draws parked cars from an injected vehicle list', () => {
@@ -483,7 +483,7 @@ describe('surface styles', () => {
     };
     const same = place(fromLibrary).cars;
     const digest = createHash('sha256').update(JSON.stringify(same)).digest('hex').slice(0, 16);
-    expect(digest).toBe('e6ea8e4f5eef7ac4');
+    expect(digest).toBe('896ea3cea8b7f8e7');
     const van = fromLibrary.find((vehicle) => vehicle.id === 'molen.entities.vehicle.van');
     expect(van).toBeDefined();
     const vans = place([van as TerrainParkedVehicle]).cars;
@@ -491,6 +491,44 @@ describe('surface styles', () => {
     const none = place([]);
     expect(none.cars).toEqual([]);
     expect(none.stats.parkedCars).toBe(0);
+  });
+
+  it("thins every lot alike to the tile's budget, whatever signals and signs take", () => {
+    const tile = fixture();
+    // The lot again beside itself: filled in order, the second stood empty.
+    const lot = tile.landcover[0] as (typeof tile.landcover)[number];
+    const split = (from: number, to: number): TerrainSemanticPolygon => ({
+      outer: [
+        [from, 0.55],
+        [to, 0.55],
+        [to, 0.95],
+        [from, 0.95],
+      ],
+    });
+    tile.landcover = [{ ...lot, polygons: [split(0.4, 0.66), split(0.7, 0.96)] }];
+    const place = (details: TerrainSurfaceDetails) => {
+      const object = createTerrainSurfaceObject(tile, context(), {
+        details: { parkedVehicles: PARKED_VEHICLES, curbParking: false, ...details },
+      });
+      const { vehicles, curbVehicles } = object.userData as Record<
+        'vehicles' | 'curbVehicles',
+        import('@bendyline/molen-schema').VehiclePlacement[]
+      >;
+      return { vehicles, near: curbVehicles, all: [...vehicles, ...curbVehicles] };
+    };
+    const full = place({ maxFixturesPerTile: 0, maxLotCarsPerTile: 1000 });
+    expect(full.all.length).toBeGreaterThan(60);
+    // No fixtures to spare, so none is an entity beyond the player's surroundings.
+    expect(full.vehicles).toEqual([]);
+    const half = place({ maxFixturesPerTile: 10, maxLotCarsPerTile: full.all.length >> 1 });
+    expect(half.vehicles).toHaveLength(10);
+    expect(half.all).toHaveLength(full.all.length >> 1);
+    const ids = new Set(full.all.map((car) => car.id));
+    expect(half.all.every((car) => ids.has(car.id))).toBe(true);
+    const [west, east] = [0, 1].map(
+      (side) => half.all.filter((car) => car.position[0] - 1000 > 136 === (side === 1)).length,
+    ) as [number, number];
+    expect(Math.min(west, east) / Math.max(west, east)).toBeGreaterThan(0.6);
   });
 
   it('parks two-wheelers two or three to a bay, upright, and auto-rickshaws one to a bay', () => {

@@ -18,6 +18,7 @@
 /** Meters per repeat, as `MATERIAL_REPEAT_METERS` gives the shared graphs'. */
 export const BUILDING_MATERIAL_REPEAT_METERS = {
   masonry_rubble: [1.8, 1.4],
+  membrane_coated: [6, 6],
   timber_frame: [3.6, 2.8],
   tile_barrel: [2, 2.4],
   tile_pantile: [2.4, 2],
@@ -31,16 +32,17 @@ export const BUILDING_MATERIAL_REPEAT_METERS = {
 export const BUILDING_MATERIAL_FAMILIES = {
   masonry: ['masonry_rubble'],
   wood: ['timber_frame'],
-  roofing: ['tile_barrel', 'tile_pantile'],
+  roofing: ['membrane_coated', 'tile_barrel', 'tile_pantile'],
   glazing: ['window_sash', 'window_casement', 'window_louvre'],
 };
 
 /** Those that cover roofs. */
-export const BUILDING_ROOF_MATERIALS = ['tile_barrel', 'tile_pantile'];
+export const BUILDING_ROOF_MATERIALS = ['membrane_coated', 'tile_barrel', 'tile_pantile'];
 
 /** A representative tint for swatches and the catalog's `defaultTint`. */
 export const BUILDING_MATERIAL_PREVIEW_TINTS = {
   masonry_rubble: '#d6d0c4',
+  membrane_coated: '#dadbd7',
   timber_frame: '#ece5d2',
   tile_barrel: '#c06c48',
   tile_pantile: '#a85f48',

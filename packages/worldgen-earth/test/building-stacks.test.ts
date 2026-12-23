@@ -344,7 +344,7 @@ describe('stacks through the adapter', () => {
     expect(belfry?.stack).toEqual({ capped: true, tower: true });
     expect(spire?.stack?.spire).toBeGreaterThan(0);
     for (const stage of [base, belfry, spire]) {
-      expect(stage?.labels[0]).toBe('church');
+      expect(stage?.labels).toEqual(expect.arrayContaining(['place_of_worship', 'church']));
       expect(stage?.style).toBe(hall?.style);
       expect(stage?.materialIdentity).toBe(hall?.identity);
     }

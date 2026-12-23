@@ -13,6 +13,7 @@ import {
   type TerrainBuildingFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  transportKind,
   waterwayWidth,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -85,21 +86,25 @@ import {
   MAP_OVERRIDE_TRIM_TAG,
   MAP_OVERRIDE_WALL_TAG,
 } from './map-override-tags';
+import { mappedAppearance } from './mapped-appearance';
 import {
   mappedPropExclusions,
   mappedPropRequests,
   overrideBoardRequests,
   overridePropRequests,
 } from './mapped-props';
+import { observedCanopy } from './observed-canopy';
 import { applyParkingStructure, associateParkingStructures } from './parking-structures';
 import { associatePartyWalls, isAttached, type PartyWalls } from './party-walls';
 import type { PlacesContent } from './places';
 import { type RegionResolver, regionScatterId, regionStyleRules } from './region';
 import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
+import { applyRegionalDeck } from './regional-decks';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
 import { roadsideBoards } from './roadside-boards';
 import { streetTreeRequests } from './street-trees';
+import { buildsTemples, templePrecincts } from './temple-precincts';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
@@ -107,7 +112,7 @@ import {
   PROTOMAPS_TILE_BUFFER,
 } from './tile-edges';
 import { turfRequestFromTile } from './turf';
-import { worshipCrowns } from './worship';
+import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
 
 export interface TileGeometry {
   level: number;
@@ -129,6 +134,11 @@ export interface SemanticAdapterOptions {
   buildingInfill?: boolean | BuildingInfillOptions;
   /** Additional occupied map polygons, e.g. original footprints replaced by landmarks. */
   buildingInfillExclusions?: TerrainSemanticPolygon[];
+  /**
+   * The ground placed landmarks stand on, which the map may not know: plants keep farther from it
+   * than from an ordinary building (`SCATTER_LANDMARK_CLEARANCE`).
+   */
+  landmarkGround?: TerrainSemanticPolygon[];
   pack: ResolvedStylePack;
   atlas?: RegionAtlasDoc;
   regions?: RegionResolver;
@@ -316,12 +326,13 @@ export function scatterRequestFromTile(
   }
   for (const feature of tile.transportation) {
     if (feature.tunnel === true) continue;
+    const kind = transportKind(feature) === 'path' ? 'paths' : 'roads';
     for (const line of feature.lines) {
       exclusions.push({
         polyline: line.map((point): Vec2 => [point[0] * size, point[1] * size]),
         width: roadWidth(feature.class, feature.width),
         radius: avoid.roads,
-        kind: 'roads',
+        kind,
       });
     }
   }
@@ -685,6 +696,24 @@ export function semanticTileToBatch(
     const partyWalls: ReadonlyMap<BuildingPiece, PartyWalls> = tile.buildingsGeneralized
       ? new Map()
       : associatePartyWalls(mapped, size);
+    // The rest of a temple's halls, where the region builds temples its own way.
+    const [middleX, middleZ] = [geom.originX + size / 2, geom.originZ + size / 2];
+    const precinct: ReadonlySet<BuildingPiece> =
+      finest && buildsTemples(options.environment?.at(middleX, middleZ)?.buildings)
+        ? templePrecincts(
+            tile,
+            mapped,
+            buildingUses,
+            size,
+            (piece) =>
+              contextLabelForPolygon(
+                piece.polygon,
+                ringCentroid(piece.polygon.outer),
+                tile.landcover,
+              ),
+            (piece, area) => isAttached(partyWalls.get(piece), area),
+          )
+        : new Set();
     // Houses moored out on the water, read before any use or tenant: a floating home with an
     // office or a shop on it is still a houseboat.
     const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
@@ -799,13 +828,7 @@ export function semanticTileToBatch(
       }
       const use = buildingUses.get(piece);
       const parkingStructure = parkingStructures.get(piece);
-      // Named before the rules run, so a region's own place of worship can be chosen.
       const worship = use?.use === 'place_of_worship' && parkingStructure === undefined;
-      if (worship)
-        request.labels = [
-          'place_of_worship',
-          ...request.labels.filter((label) => label !== 'place_of_worship'),
-        ];
       // A storey count on a place of worship, the map's or a district's guess, counts ordinary
       // storeys, as a distant shell reads it: it says how tall the hall stands, and the style's
       // hall storeys are fitted within that height. Counted as hall storeys, a district's five
@@ -819,6 +842,17 @@ export function semanticTileToBatch(
         geom.originX + centroidUv[0] * size,
         geom.originZ + centroidUv[1] * size,
       ];
+      // A point of interest's own word for the faith, else the building's class. Named before the
+      // rules run, so a region's own place of worship can be chosen.
+      const faith = worship
+        ? (use?.detail ?? worshipReligion(labels, options.regions?.resolve(world[0], world[1])?.id))
+        : undefined;
+      if (worship) request.labels = worshipLabels(request.labels, faith);
+      else if (use === undefined && precinct.has(piece))
+        request.labels = [
+          'temple',
+          ...request.labels.filter((label) => label !== 'building' && label !== ATTACHED_LABEL),
+        ];
       const regional = options.environment?.at(world[0], world[1]);
       const street =
         !host && decision.mode !== 'clipped' && regional?.architectureProfile !== undefined
@@ -852,6 +886,8 @@ export function semanticTileToBatch(
         )
           request.streetIdentity = street;
       }
+      // The style its region gave it, before a business or a use gives it a worldwide one.
+      const regionStyle = request.style;
       // None of these maps holds a host's piece (see `mapped`).
       const occupants = businesses.get(piece);
       if (occupants !== undefined)
@@ -885,14 +921,21 @@ export function semanticTileToBatch(
           ...(height !== undefined ? { height } : {}),
         });
         if (worship) {
-          const crowns = worshipCrowns(
-            use.detail,
-            options.regions?.resolve(world[0], world[1])?.id,
-            areaM2,
-          );
+          const region = options.regions?.resolve(world[0], world[1])?.id;
+          const crowns = worshipCrowns(faith, region, areaM2);
           if (crowns.length > 0) request.crown = crowns;
         }
       }
+      if (feature.appearance !== undefined && !host) {
+        const appearance = mappedAppearance(
+          feature.appearance,
+          options.pack.archstyles[request.style ?? ''],
+          options.pack.materials,
+          request.identity,
+        );
+        if (appearance !== undefined) request.appearance = appearance;
+      }
+      if (!host) applyRegionalDeck(request, regionStyle, options.pack.archstyles);
       // Whose windows these are, for how many are lit by the hour.
       const row = buildingNightRow(use?.use);
       if (row !== 'home') request.night = { row };
@@ -901,7 +944,7 @@ export function semanticTileToBatch(
         stackCandidates.push({
           request,
           area: areaM2,
-          ...(worship && use?.detail !== undefined ? { religion: use.detail } : {}),
+          ...(faith !== undefined ? { religion: faith } : {}),
           ...(levelsFromHeight ? { levelsFromHeight } : {}),
         });
     }
@@ -936,9 +979,12 @@ export function semanticTileToBatch(
       : {
           ...composedEnvironment,
           crowns: batchGroundCrowns(tile, geom),
-          // The paving gate first: it is cheaper than the regional polygon lookup.
+          ...observedCanopy(tile, size),
+          // The paving gate first: it is cheaper than the regional polygon lookup. Trees that were
+          // seen stand, paved ground or not.
           acceptsRule: (rule: ScatterRule, x: number, z: number) =>
-            pavedGate(rule, x, z) && (regionalGate?.(rule, x, z) ?? true),
+            ((rule.canopy !== undefined && tile.canopy !== undefined) || pavedGate(rule, x, z)) &&
+            (regionalGate?.(rule, x, z) ?? true),
         };
   const ecologicalRegions = options.environment?.ecology?.intersecting(tileBounds);
   const profileAtCenter = options.environment?.at(
@@ -961,6 +1007,15 @@ export function semanticTileToBatch(
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
     scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
     scatter.exclusions.push(...yards.exclusions);
+    for (const polygon of options.landmarkGround ?? []) {
+      const { outline, holes } = toMeters(polygon, size);
+      scatter.exclusions.push({
+        ring: outline,
+        ...(holes.length > 0 ? { holes } : {}),
+        radius: 0,
+        kind: 'landmarks',
+      });
+    }
     for (const feature of inferred) {
       const access = feature.infill.access;
       scatter.exclusions.push({

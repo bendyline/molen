@@ -201,11 +201,34 @@ export interface TerrainBridgeProfileSample {
   anchorZ?: number;
 }
 
+/**
+ * What a map says a building looks like (OpenStreetMap's `roof:*` and `building:colour`, Overture's
+ * roof and facade fields), in the source's own words. Each is a fact about that building, so it
+ * comes before any style's guess.
+ */
+export interface TerrainBuildingAppearance {
+  /** `gabled`, `hipped`, `flat`, `pyramidal`, `mansard`, ... */
+  roofShape?: string;
+  /** `#rrggbb`. */
+  roofColor?: string;
+  /** `slate`, `roof_tiles`, `copper`, ... */
+  roofMaterial?: string;
+  /** `#rrggbb`. */
+  wallColor?: string;
+  /** `brick`, `stone`, `plaster`, ... */
+  wallMaterial?: string;
+}
+
 export interface TerrainBuildingFeature extends TerrainStructureIdentity {
   id?: string | number;
   class?: string;
-  /** Finer source category when the schema carries one (e.g. Protomaps `kind_detail`). */
+  /**
+   * Finer source category when the schema carries one: Protomaps `kind_detail`, else a `class`
+   * beside its generic `kind`, else a broader `subtype` (Overture's, added to the building tiles).
+   */
   subclass?: string;
+  /** How it looks, where the map says. */
+  appearance?: TerrainBuildingAppearance;
   polygons: TerrainSemanticPolygon[];
   /**
    * World-space height of the top above the terrain, as OpenStreetMap and Protomaps map it: a
@@ -288,6 +311,11 @@ export interface TerrainSemanticTile {
   pois?: TerrainPoiFeature[];
   /** Place labels (settlements and their districts); absent when the source has none. */
   places?: TerrainPlaceFeature[];
+  /**
+   * Mapped cliffs, as lines along their edge; absent when the source has none here. Ground that
+   * slopes beside one is its rock face (cliff-lines.ts).
+   */
+  cliffs?: TerrainSemanticLine[];
   /** Source merged/generalized footprints cannot reliably identify individual premises. */
   buildingsGeneralized?: boolean;
   /**
@@ -310,17 +338,51 @@ export interface TerrainSemanticTile {
   builtUp?: TerrainBuiltUpCoverage;
   /**
    * How much of the ground is under tree canopy, observed from above (a canopy height map), where
-   * a host supplies it (canopy-grid.ts). Street trees read it to tell a planted street from a
-   * bare one, which nothing in the map says.
+   * a host supplies it (canopy-grid.ts), and how tall the trees seen stand, where the host knows.
+   * Street trees read it to tell a planted street from a bare one, which nothing in the map says.
    */
   canopy?: TerrainCanopyCoverage;
+  /**
+   * The color open ground was seen to have, from imagery, where a host supplies it
+   * (ground-tone-grid.ts). The land-cover painter moves grass, fields and bare ground toward it.
+   */
+  groundTone?: TerrainGroundTone;
+}
+
+/**
+ * Ground tone evidence over one semantic tile: a small grid of colors, reaching past the tile's
+ * edges so that neighbors interpolate alike.
+ */
+export interface TerrainGroundTone {
+  source: string;
+  year: number;
+  columns: number;
+  rows: number;
+  /** The tile-unit box the cells cover: west, north, east, south. */
+  box: [number, number, number, number];
+  /** Linear RGB, 0..1, three a cell row-major from the north-west; −1 where no open ground was seen. */
+  colors: number[];
 }
 
 /**
  * Canopy evidence lying over one semantic tile: the built-up coverage's shape, with each value the
- * share of the cell's ground under tree canopy, 0..1.
+ * share of the cell's ground under tree canopy, 0..1, and optionally a coarser grid of its height.
  */
-export type TerrainCanopyCoverage = TerrainBuiltUpCoverage;
+export interface TerrainCanopyCoverage extends TerrainBuiltUpCoverage {
+  heights?: TerrainCanopyHeights;
+}
+
+/**
+ * How tall the trees over a tile stand: each value is the height of its cell's taller trees in
+ * meters, 0 where none was measured.
+ */
+export interface TerrainCanopyHeights {
+  columns: number;
+  rows: number;
+  /** The tile-unit box the cells cover: west, north, east, south. */
+  box: [number, number, number, number];
+  values: number[];
+}
 
 /** Built-up evidence lying over one semantic tile: a small grid of built shares of the ground. */
 export interface TerrainBuiltUpCoverage {
@@ -678,6 +740,8 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       if (feature.width <= 0) throw new Error(`/transportation/${index}/width must be positive`);
     }
   }
+  for (const [index, line] of (tile.cliffs ?? []).entries())
+    assertLine(line, `/cliffs/${index}`, 2);
   if (tile.buildingsGeneralized !== undefined && typeof tile.buildingsGeneralized !== 'boolean')
     throw new Error('buildingsGeneralized must be boolean');
   if (
@@ -718,6 +782,42 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
     )
       throw new Error(`${name} must be a grid of shares 0..1 over a tile-unit box`);
   }
+  if (tile.canopy?.heights !== undefined) {
+    const { columns, rows, box, values } = tile.canopy.heights;
+    if (
+      !Number.isSafeInteger(columns) ||
+      !Number.isSafeInteger(rows) ||
+      columns < 1 ||
+      rows < 1 ||
+      !Array.isArray(values) ||
+      values.length !== columns * rows ||
+      values.some((value) => !(value >= 0 && value <= 100)) ||
+      !Array.isArray(box) ||
+      box.length !== 4 ||
+      box.some((value) => !Number.isFinite(value)) ||
+      !(box[2] > box[0]) ||
+      !(box[3] > box[1])
+    )
+      throw new Error('canopy.heights must be a grid of meters 0..100 over a tile-unit box');
+  }
+  if (tile.groundTone !== undefined) {
+    const { columns, rows, box, colors } = tile.groundTone;
+    if (
+      !Number.isSafeInteger(columns) ||
+      !Number.isSafeInteger(rows) ||
+      columns < 1 ||
+      rows < 1 ||
+      !Array.isArray(colors) ||
+      colors.length !== columns * rows * 3 ||
+      colors.some((value) => !((value >= 0 && value <= 1) || value === -1)) ||
+      !Array.isArray(box) ||
+      box.length !== 4 ||
+      box.some((value) => !Number.isFinite(value)) ||
+      !(box[2] > box[0]) ||
+      !(box[3] > box[1])
+    )
+      throw new Error('groundTone must be a grid of linear colors over a tile-unit box');
+  }
   for (let index = 0; index < tile.buildings.length; index++) {
     const feature = tile.buildings[index] as TerrainBuildingFeature;
     assertPolygons(feature.polygons, `/buildings/${index}/polygons`);
@@ -742,6 +842,8 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
     if (feature.brand !== undefined) assertClass(feature.brand, `/buildings/${index}/brand`);
     if (feature.brandId !== undefined) assertClass(feature.brandId, `/buildings/${index}/brandId`);
     if (feature.layer !== undefined) assertFinite(feature.layer, `/buildings/${index}/layer`);
+    for (const [key, value] of Object.entries(feature.appearance ?? {}))
+      assertClass(value, `/buildings/${index}/appearance/${key}`);
   }
 }
 

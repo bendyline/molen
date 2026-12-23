@@ -797,6 +797,42 @@ const MATERIALS = {
     ],
     outputs: { baseColor: 'out' },
   },
+  // The shared membrane returns 40% of the light its tint asks for, so no tint draws a white roof;
+  // landmark models were authored against it. Generated buildings take this one, whose tint is
+  // very nearly the roof's color.
+  membrane_coated: {
+    doc: 'Coated or single-ply flat roof: wide rolls with welded laps, faint sheet mottling and light ponding stains.',
+    seed: 19,
+    nodes: [
+      noise('sheet', 10, 4, 8),
+      ramp('base', 'sheet', [
+        [0, '#f6f6f4'],
+        [1, '#ffffff'],
+      ]),
+      bricks('roll', 2, 1, 0, 0.5, 'row'),
+      ramp('seams', 'roll', [
+        [0, '#cfcfcb'],
+        [0.02, '#e2e2de'],
+        [0.04, '#fafaf8'],
+        [0.055, '#ffffff'],
+        [1, '#ffffff'],
+      ]),
+      bricks('laps', 2, 1, 0.004, 0.5),
+      ramp('end-laps', 'laps', [
+        [0, '#d2d2ce'],
+        [1, '#ffffff'],
+      ]),
+      noise('ponding-noise', 3, 3, 21),
+      levels('ponding', 'ponding-noise', 0.92, 1),
+      noise('grime-noise', 5, 3, 13),
+      levels('grime', 'grime-noise', 0.92, 1),
+      multiply('seamed', 'base', 'seams'),
+      multiply('lapped', 'seamed', 'end-laps'),
+      multiply('stained', 'lapped', 'ponding'),
+      multiply('out', 'stained', 'grime'),
+    ],
+    outputs: { baseColor: 'out' },
+  },
   gravel: {
     doc: 'Ballast gravel.',
     seed: 20,

@@ -138,9 +138,18 @@ export function transportWidth(
   return Math.min(80, width);
 }
 
-/** Total lane count across both directions, matching the painted lane lines. */
+/**
+ * Total lane count across both directions, matching the painted lane lines. A two-way residential
+ * street is two lanes however wide: what it has over them is parking (curb-parking.ts).
+ */
 export function inferLaneCount(feature: TerrainTransportationFeature, width: number): number {
-  return feature.lanes ?? Math.max(2, Math.round(width / 3.3));
+  if (feature.lanes !== undefined) return feature.lanes;
+  if (
+    feature.oneway !== true &&
+    /^(residential|living_street|unclassified)$/.test(feature.subclass ?? feature.class)
+  )
+    return 2;
+  return Math.max(2, Math.round(width / 3.3));
 }
 
 /** Nominal painted surface elevation above terrain (bridges add {@link BRIDGE_SURFACE_LIFT}). */

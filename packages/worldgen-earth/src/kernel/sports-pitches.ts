@@ -16,7 +16,7 @@ import type { TileGeometry } from './semantic-adapter';
 
 /** Ground colors of the classes pitches add, for palettes that do not name them. */
 export const SPORTS_COLORS: Readonly<Record<string, string>> = {
-  sports_turf: '#7fa258',
+  sports_turf: '#667c49',
   sports_court: '#6f8f7a',
   sports_blacktop: '#8f8e88',
   sports_dirt: '#b08a62',

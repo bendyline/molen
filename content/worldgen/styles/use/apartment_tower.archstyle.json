@@ -11,8 +11,8 @@
   },
   "massing": {
     "floorHeight": {
-      "min": 3.0,
-      "max": 3.0
+      "min": 3,
+      "max": 3
     },
     "groundFloorHeight": {
       "min": 4.5,
@@ -80,16 +80,16 @@
     "windows": {
       "style": "punched",
       "width": {
-        "min": 2.1,
-        "max": 2.1
+        "min": 2.5,
+        "max": 2.8
       },
       "height": {
-        "min": 1.7,
-        "max": 1.7
+        "min": 1.9,
+        "max": 2.1
       },
       "sill": {
-        "min": 0.75,
-        "max": 0.75
+        "min": 0.5,
+        "max": 0.65
       },
       "probabilityPerBay": 1,
       "groundFloor": "storefront"
@@ -128,7 +128,7 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
           "weight": 1
         }
       ],
@@ -179,6 +179,10 @@
     "window": {
       "choices": [
         {
+          "ref": "matgraph:molen.worldgen.material.window_sliding",
+          "weight": 2
+        },
+        {
           "ref": "matgraph:molen.worldgen.material.window_punched",
           "weight": 1
         }
@@ -193,44 +197,60 @@
     "wall": {
       "entries": [
         {
-          "color": "#e6e4dc",
+          "color": "#f5faff",
+          "weight": 6
+        },
+        {
+          "color": "#eeece5",
+          "weight": 4
+        },
+        {
+          "color": "#d7dee9",
           "weight": 3
         },
         {
-          "color": "#dedbd1",
-          "weight": 2
+          "color": "#bbcade",
+          "weight": 1
+        },
+        {
+          "color": "#dfd2bc",
+          "weight": 1
+        },
+        {
+          "color": "#ddbcb3",
+          "weight": 1
         }
       ],
       "jitter": {
         "hue": 0.004,
         "saturation": 0.02,
-        "lightness": 0.02
+        "lightness": 0.03
       }
     },
     "roof": {
       "entries": [
         {
-          "color": "#ecece8",
-          "weight": 7
-        },
-        {
-          "color": "#dadbd7",
+          "color": "#f1f6fb",
           "weight": 4
         },
         {
-          "color": "#c0c1bd",
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
           "weight": 3
         },
         {
-          "color": "#9b9d9d",
+          "color": "#595d63",
           "weight": 2
         },
         {
-          "color": "#74777b",
-          "weight": 1
-        },
-        {
-          "color": "#b5ab98",
+          "color": "#867f70",
           "weight": 1
         }
       ],

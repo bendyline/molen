@@ -21,11 +21,13 @@ const road = JSON.parse(
     ),
   ),
 );
-const stone = [0.57, 0.52, 0.43],
-  trim = [0.66, 0.63, 0.55],
+// Linear. Smoke-darkened Craigleith and local sandstone reads about L* 45 to 55 in photographs,
+// brown-grey rather than cream, with cleaner dressed stone and near-black slate.
+const stone = [0.35, 0.312, 0.255],
+  trim = [0.45, 0.42, 0.36],
   wood = [0.67, 0.67, 0.61],
   glass = [0.12, 0.17, 0.18];
-const slate = [0.26, 0.29, 0.3];
+const slate = [0.17, 0.185, 0.195];
 const master = (o) => !o.detail,
   fine = (o) => !['skyline', 'district', 'street'].includes(o.detail),
   near = (o) => o.detail !== 'skyline' && o.detail !== 'district';
@@ -441,9 +443,9 @@ function masonry(o, p, y, h) {
   edges(o, p, (f, len, k) => {
     // Individual shallow mortar joints; continuous stone body remains behind them.
     for (let yy = y + 0.5, row = 0; yy < h - 0.1; yy += 0.57, row++) {
-      rect(f, len / 2, yy, len, 0.016, [0.39, 0.36, 0.31], 'sandstone', 0.018);
+      rect(f, len / 2, yy, len, 0.016, [0.24, 0.218, 0.182], 'sandstone', 0.018);
       for (let x = (row % 2) * 0.63 + 0.25; x < len - 0.15; x += 1.27) {
-        rect(f, x, yy - 0.5, 0.015, 0.5, [0.4, 0.37, 0.32], 'sandstone', 0.018);
+        rect(f, x, yy - 0.5, 0.015, 0.5, [0.245, 0.222, 0.187], 'sandstone', 0.018);
         if ((row + k + Math.floor(x)) % 5 === 0)
           rect(
             f,
@@ -715,7 +717,7 @@ function approachRoad(o) {
         b = f[2].map((v, k) => v - f[0][k]);
       if (Math.hypot(...cross(a, b)) < 0.00001) continue;
       if (normalFor(...f)[1] < 0) f.reverse();
-      tri(o, 'carved', f, [0.52, 0.52, 0.49]);
+      tri(o, 'carved', f, [0.42, 0.415, 0.385]);
     }
   }
   // Close the actual terrain cut beneath the wider cap; an outer-edge wall
@@ -893,7 +895,7 @@ function crownSquare(out) {
   const f = edgeFrame(o, a, b),
     len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   arch(f, len / 2, y + 0.5, 2.15, 3.5, { slot: 'wood', color: [0.12, 0.13, 0.11] });
-  arch(f, len / 2, y + 5.3, 2.8, 5.1, { slot: 'carved', color: [0.56, 0.53, 0.45] });
+  arch(f, len / 2, y + 5.3, 2.8, 5.1, { slot: 'carved', color: [0.4, 0.375, 0.32] });
   if (near(o)) {
     for (const x of [len / 2 - 1.65, len / 2 + 1.65])
       box(f, 'carved', [x - 0.13, y + 4.5, 0.06], [x + 0.13, y + 10.6, 0.25], trim);
@@ -1318,7 +1320,7 @@ export function edinburghPavingPerimeter(detail = 'closeup') {
 function paving(o) {
   const p = edinburghPavingPerimeter(o.detail),
     y = 20.2;
-  cap(o, p, y, 'carved', [0.63, 0.61, 0.55]);
+  cap(o, p, y, 'carved', [0.46, 0.44, 0.38]);
   for (let i = 0; i < p.length; i++) {
     const a = p[i],
       b = p[(i + 1) % p.length];
@@ -1339,7 +1341,7 @@ function paving(o) {
     ];
     // The court lies below some bare-earth edge samples: close that exposed
     // retaining cut toward the court, rather than leaving sky above a low cap.
-    face(o, 'sandstone', side, [0.56, 0.52, 0.44]);
+    face(o, 'sandstone', side, [0.35, 0.312, 0.255]);
     if (top > y + 0.2)
       face(
         o,
@@ -1350,7 +1352,7 @@ function paving(o) {
           [a[0], y, a[1]],
           [b[0], y, b[1]],
         ],
-        [0.56, 0.52, 0.44],
+        [0.35, 0.312, 0.255],
       );
   }
 }

@@ -152,7 +152,12 @@ export {
   sampleScatter,
   sampleScatterSteps,
 } from './kernel/scatter';
-export { scatterSchema, scatterSurfaceSchema, validateScatter } from './kernel/scatter-schema';
+export {
+  scatterRuleSchema,
+  scatterSchema,
+  scatterSurfaceSchema,
+  validateScatter,
+} from './kernel/scatter-schema';
 export type {
   ScatterAltitude,
   ScatterAvoid,
@@ -166,7 +171,7 @@ export type {
   ScatterTint,
 } from './kernel/scatter-types';
 export { registerWorldgenSchemas } from './kernel/schema';
-export { DOTTED_ID_RE } from './kernel/schema-common';
+export { DOTTED_ID_RE, parseColor } from './kernel/schema-common';
 export type { PackIdentity, VersionedId } from './kernel/seed';
 export {
   aspectSeed,
@@ -203,6 +208,7 @@ export type {
   BuildingYard,
   HeightSampler,
   KeepClearStretch,
+  KnownSurface,
   MaterialSlot,
   MeshBuffers,
   MeshGroup,
@@ -274,6 +280,7 @@ export {
   PITCHED_STAND_IN,
   roofStandIn,
   SHARED_MATERIAL_MEANS,
+  tintHueOnce,
 } from './kernel/distant-look';
 export type { FacadeBands, FacadeStats, FacadeWindows } from './kernel/facade';
 export type { GlassTintName } from './kernel/glass-tint';

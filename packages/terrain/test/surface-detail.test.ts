@@ -137,7 +137,7 @@ describe('pavement surface detail', () => {
     // Unsaid, it is the modern road; a regional road keeps its warmer tint.
     const road = decode(packed());
     expect(road.parking).toBe(false);
-    near(road, 0x646766);
+    near(road, 0x7b7c7b);
     near(decode(packed({ color: '#625a4e' })), 0x625a4e);
     // Whole numbers under 2^19, which an interpolated varying still rounds back to exactly.
     for (const color of ['#ffffff', '#000001', '#aaa79e'])

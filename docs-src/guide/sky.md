@@ -99,11 +99,12 @@ it; ground in a cast shadow and faces turned from the Sun keep `1 - circumsolar`
 light, while light from the sunlit ground below (the hemisphere's ground half, and the reflection
 map's) is kept as it was. The share is full from a sun 20° up, fades out below that to none at 8°,
 and shrinks as cloud dims the beam, since an overcast sky lights evenly. Clear skies send roughly
-half to two thirds of their light from around the Sun. The Earth look uses 0.5: a building's
-shadow on level ground gets about an eighth of the sunlit ground's light (a twelfth under a sun
-50° up), where 0 left it a quarter, which read as mid grey from the air where aerial photographs
-show near black. The reflection map carries only the even part, so glass and water reflect the sky
-away from the Sun darker by the same share, as a clear sky away from the Sun is.
+half to two thirds of their light from around the Sun. The Earth look uses 0.2: a building's
+shadow on level ground gets about a quarter of the sunlit ground's light, dark with its detail
+readable, as most aerial photographs show it (0.5, fitted to one survey with near-black shadows, left
+crowns and shaded walls black at a slant). The reflection map carries only the even part, so glass
+and water reflect the sky away from the Sun darker by the same share, as a clear sky away from the
+Sun is.
 
 `nightAmbient` is the dark dome palette's own light, and under filmic tone mapping it renders
 near black. `sky.lighting.nightFill` adds a night fill beside it, in `nightFillColor` (normalized

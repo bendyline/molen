@@ -42,9 +42,12 @@ const CARD_GAIN = 1.24;
 /**
  * A far crown's tone against its foliage color. Up close a crown is leaf cards over a darker
  * core, with shade between the cards; one solid in the full foliage color stood out from a
- * distance as a brighter, more saturated ball than the tree it turned into.
+ * distance as a brighter, more saturated ball than the tree it turned into. A lone tree's far
+ * crown matches it at 1.05, but trees mostly stand among others: near ones shade each other
+ * through the shadow map, which far ones do not read, and at the lone tree's tone a wood stepped
+ * a third brighter where it went over to its far level. Set between the two.
  */
-const MASS_GAIN = 1.05;
+const MASS_GAIN = 0.88;
 /**
  * A far crown's width against the reach of the leaf clusters it is drawn round. A solid fills
  * its outline where leaf cards leave gaps, so at their full reach it covered an eighth more of

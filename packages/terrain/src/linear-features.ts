@@ -104,7 +104,7 @@ export interface TerrainPaintBeneath {
 export const TERRAIN_PAINT_ON_PARKING = 262_144;
 
 /** The modern style's road; paint with nothing said about its surface lies on that. */
-const DEFAULT_PAINT_BENEATH: TerrainPaintBeneath = { color: '#646766' };
+const DEFAULT_PAINT_BENEATH: TerrainPaintBeneath = { color: '#7b7c7b' };
 let defaultPaintBeneath: number | undefined;
 
 /**

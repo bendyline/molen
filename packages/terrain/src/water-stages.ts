@@ -150,6 +150,12 @@ export interface TerrainWaterStage {
   bank?: number;
   /** The surface's own height, where it continues water a host stages (`authored`). */
   surface?: number;
+  /**
+   * How far the whole body reaches, bank to bank along its longer side, in metres, where it was
+   * read whole: a tile that cuts a pond in two cannot tell it from the corner of a lake
+   * (`waterPond`, water-shore.ts).
+   */
+  span?: number;
 }
 
 /** Heights read inside a body of water and on the dry ground just outside it. */
@@ -693,9 +699,9 @@ interface ShoreTile {
 /**
  * The larger standing water a body is a piece of: the one most of its shared shore borders, where
  * that is at least `JOINED_SHORE` of its shore and the other's shore, as far as the body's tiles
- * hold it, is the longer (so of two bodies only one ever takes the other's level, and a chain of
- * them ends). A shore is shared where the map draws both polygons along the same edge, as
- * `coLevelWaterEdges` reads it.
+ * hold it, is the longer. A feature's separate waters are counted together there, so two adjoining
+ * bodies may each find the other the longer: `leadsRing` says which of them keeps its own level. A shore is shared where the map
+ * draws both polygons along the same edge, as `coLevelWaterEdges` reads it.
  */
 function joinedWater(tiles: readonly ShoreTile[]): Body['joined'] {
   let shore = 0;
@@ -1169,19 +1175,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     return (await bodyStage(id, seed, address.level)) ?? own();
   };
 
-  /** The level of the body of feature `id` holding `seed`, for a tile at `asked`. */
-  const bodyStage = async (
+  /**
+   * The whole body of feature `id` holding `seed`, for a tile at `asked`, the level it was read at
+   * and the key its stage is kept under; or the coarsest level it was too large at.
+   */
+  const wholeBody = async (
     id: string | number,
     seed: readonly [number, number],
     asked: number,
-  ): Promise<TerrainWaterStage | undefined> => {
-    // A coarser tile draws the level already worked out at the finest for the body, if a tile
-    // nearer the camera has asked: the two meet at a seam.
-    const coarse = asked < sourceMaxLevel;
-    if (coarse) {
-      const near = wholeBodies.get(id)?.find(({ body }) => body.polygons.some(holds(seed)));
-      if (near !== undefined) return near.stage;
-    }
+  ): Promise<
+    { body: Body; level: number; key: string } | { body?: undefined; largeAt?: number }
+  > => {
     // The body as the tile's own level has it (the finest feature tiles', for a tile at least as
     // fine), or a level up while it spans too many. A coarser tile used to walk the finest tiles
     // too, ground far past the view that nothing would draw: a first view of Seattle read about a
@@ -1200,14 +1204,58 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       found = body;
       break;
     }
-    if (found === undefined) return largeAt === undefined ? undefined : windowed(id, seed, largeAt);
-    const whole = found;
-    const key = `${id}@${level}:${whole.bounds.map((v) => Math.round(v)).join(',')}`;
+    if (found === undefined) return largeAt === undefined ? {} : { largeAt };
+    const key = `${id}@${level}:${found.bounds.map((v) => Math.round(v)).join(',')}`;
+    return { body: found, level, key };
+  };
+
+  /**
+   * Whether the body kept under `key` stands at its own level though it borders larger water. Two
+   * bodies that share a bank can each find the other the longer (`joinedWater`), and a ring of them
+   * each the next. Every body waits for the one it joins: over
+   * Caracas two did, for ever, and no ground beside them loaded. The first of such a ring by key is
+   * the one the rest take their level from, whichever of them is asked for first.
+   */
+  const leadsRing = async (key: string, body: Body, asked: number): Promise<boolean> => {
+    const ring = [key];
+    for (let next = body.joined; next !== undefined && next.surface === undefined; ) {
+      const at = await wholeBody(next.id, next.seed, asked);
+      if (at.body === undefined) return false;
+      if (at.key === key) return ring.every((other) => key <= other);
+      // A ring further on, that this body only hangs from: its own leader breaks it.
+      if (ring.includes(at.key)) return false;
+      ring.push(at.key);
+      next = at.body.joined;
+    }
+    return false;
+  };
+
+  /** The level of the body of feature `id` holding `seed`, for a tile at `asked`. */
+  const bodyStage = async (
+    id: string | number,
+    seed: readonly [number, number],
+    asked: number,
+  ): Promise<TerrainWaterStage | undefined> => {
+    // A coarser tile draws the level already worked out at the finest for the body, if a tile
+    // nearer the camera has asked: the two meet at a seam.
+    const coarse = asked < sourceMaxLevel;
+    if (coarse) {
+      const near = wholeBodies.get(id)?.find(({ body }) => body.polygons.some(holds(seed)));
+      if (near !== undefined) return near.stage;
+    }
+    const at = await wholeBody(id, seed, asked);
+    if (at.body === undefined)
+      return at.largeAt === undefined ? undefined : windowed(id, seed, at.largeAt);
+    const { body: whole, level, key } = at;
     const known = levels.get(key);
     if (known) return remember(levels, key, known, kept(512));
+    const [minX, minZ, maxX, maxZ] = whole.bounds as [number, number, number, number];
+    const span = Math.max(maxX - minX, maxZ - minZ);
     const pending = (async (): Promise<TerrainWaterStage | undefined> => {
-      const read = measure(whole.polygons, whole.others, whole.bounds, level);
-      if (whole.joined === undefined) return read;
+      const read = measure(whole.polygons, whole.others, whole.bounds, level).then(
+        (stage) => stage && { ...stage, span },
+      );
+      if (whole.joined === undefined || (await leadsRing(key, whole, asked))) return read;
       // A piece of a larger body: that body's level, over the bank its own shores read.
       const { id: larger, seed: inside, surface } = whole.joined;
       const [own, joined]: (TerrainWaterStage | undefined)[] = await Promise.all([

@@ -109,8 +109,10 @@ import {
   createWebGlReflectionProbeDriver,
   createWebGlSkyReflectionFilter,
   luminance,
+  mirroredSky,
   reflectionStateFromLights,
   type SkyReflectionFilter,
+  type SkyReflectionState,
   SkyReflections,
 } from './sky-reflections';
 import { type SmallCasterMap, SmallCasters, type SmallCastersInfo } from './small-casters';
@@ -629,6 +631,8 @@ export class Renderer {
   /** Whether the shadow pass has drawn shadowCasterWarmup's casters (WebGL). */
   private shadowCastersWarmed = false;
   // WebGPU's getClearColor expects an alpha field; both backends accept this RGB scratch color.
+  /** The sky the reflection map was last asked for, drawn or not. */
+  private skyState: SkyReflectionState | undefined;
   private readonly reflectionClearColor = Object.assign(new THREE.Color(), { a: 1 });
   private starCatalog: readonly SkyStar[] | undefined;
   private activeWeather: WeatherVisual | undefined;
@@ -1466,6 +1470,18 @@ export class Renderer {
   setEnvironmentTime(seconds: number): void {
     if (!Number.isFinite(seconds)) throw new Error('Environment time must be finite');
     this.environmentSeconds = seconds;
+  }
+
+  /**
+   * The last frame's sky as level water mirrors it, scene-linear: at the horizon and overhead
+   * (`mirroredSky`). It is the light the sky casts, so it follows the hour and the clouds, and
+   * keeps the rig's `skyLightSaturation`. False, leaving both colors, before a first frame and
+   * without `reflections`.
+   */
+  mirroredSky(horizon: THREE.Color, zenith: THREE.Color): boolean {
+    if (this.skyState === undefined) return false;
+    mirroredSky(this.skyState, horizon, zenith);
+    return true;
   }
 
   /** Preview a sky at absolute simulation seconds without seeking the world; undefined resumes its clock. */
@@ -2701,15 +2717,15 @@ export class Renderer {
       const sun = rig?.children.find(
         (light): light is THREE.DirectionalLight => light instanceof THREE.DirectionalLight,
       );
-      this.reflections.update(
+      this.skyState =
         sky?.reflectionState ??
-          reflectionStateFromLights(
-            ambient,
-            sun,
-            this.three.getClearColor(this.reflectionClearColor),
-            light.cover,
-          ),
-      );
+        reflectionStateFromLights(
+          ambient,
+          sun,
+          this.three.getClearColor(this.reflectionClearColor),
+          light.cover,
+        );
+      this.reflections.update(this.skyState);
       if (this.reflections.active) reflectedAmbient = sky?.ambientLight ?? ambient;
     }
     this.hideReflectedAmbient(reflectedAmbient);

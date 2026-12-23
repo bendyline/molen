@@ -191,6 +191,76 @@ const brushMean = (i: 0 | 1 | 2): number =>
   ((BRUSH_GREEN[i] + BRUSH_OLIVE[i]) / 2) * (1 + (BRUSH_RIM - 1) * 0.608);
 const BRUSH_MEAN: [number, number, number] = [brushMean(0), brushMean(1), brushMean(2)];
 const BARE_CELL = 32;
+/**
+ * Finer noise that breaks a bare patch's outline (cells in meters, and each one's weight beside
+ * the 32 m cells' 0.55), and half the width of its edge in that sum. One noise cut at a hard edge
+ * drew rounded blobs in two flat tones: from the air, camouflage. The finer cells fade to their
+ * mean between `BARE_FADE` meters a pixel, before they would shimmer. The threshold in the shader
+ * keeps the share of the ground a patch covers (23% at detail 0.15, 41% at 1).
+ */
+const BARE_FINE: readonly [cell: number, weight: number][] = [
+  [8, 0.27],
+  [4, 0.18],
+];
+const BARE_EDGE = 0.16;
+const BARE_FADE: [number, number] = [1.5, 4];
+/** The noise sum above which a patch starts, at `landcoverDetail.y` 0, and its change to 1. */
+const BARE_AT: [number, number] = [0.633, -0.094];
+/**
+ * Undergrowth (`landcoverDetail.y` below zero: minus how thick it stands, as woods carry): the
+ * shrubs, saplings and bracken under trees. A host's own plants stand within some tens of meters
+ * of the camera, and beyond them the floor of a wood seen between its crowns was one flat green, a
+ * lawn with trees on it. Leafy masses a few meters across stand over browner gaps of litter, with
+ * relief the sun models. Two of the noises lie at 45 degrees to each other, so their lattices
+ * never show; each fades to its mean before it would shimmer, and the pattern settles to the two
+ * tones' mean, which is the ground's own lightness a little less green: litter shows in it.
+ */
+const UNDERGROWTH: readonly {
+  cell: number;
+  weight: number;
+  at: [number, number];
+  turned?: true;
+}[] = [
+  // Turned 45 degrees by a sum and a difference, which stretches it: 5.7 m cells.
+  { cell: 8, weight: 0.38, at: [23, 61], turned: true },
+  { cell: 2, weight: 0.4, at: [71, 37] },
+  { cell: 1, weight: 0.22, at: [5, 113] },
+];
+/** Half the width, about the noise sum's mean, over which gap turns to leaf. */
+const UNDERGROWTH_EDGE = 0.15;
+const UNDERGROWTH_GAP: [number, number, number] = [0.72, 0.58, 0.52];
+const UNDERGROWTH_LEAF: [number, number, number] = [1.38, 1.34, 1.08];
+/**
+ * Relief of the broadest noise, meters from gap to leaf. The finer ones have none: a bump's slope
+ * is taken between neighboring pixels, and cells only a few pixels across came out ribbed.
+ */
+const UNDERGROWTH_RELIEF = 1.6;
+/** What is left of it where a host's own plants stand (nearer than `BRUSH_NEAR`). */
+const UNDERGROWTH_NEAR = 0.35;
+/**
+ * Rock (`landcoverDetail.x` below zero: minus the share of it showing, as `steepGround` and mapped
+ * bare rock carry). One flat color on a cliff read as a bank of dirt, and beds of smooth noise as
+ * a hillside with contour lines drawn on it. A cliff is broken faces: each catches the light as one
+ * plane, darker ones lie deeper, and cracks run between them. So its relief is noise over a lattice
+ * of tetrahedra, straight between corners, which is flat faces meeting at edges, sampled at the
+ * ground's height as well as its plan so a face is as whole on a wall as on a slope; and its
+ * cracks are where a second such field crosses its middle, straight from face to face.
+ *
+ * Cell (meters), how fast height runs through it (below one, faces stand taller than wide), swing
+ * of brightness from the deepest face to the proudest, and relief (meters). Cells divide the
+ * ground's period; each fades before it would shimmer.
+ */
+const ROCK_FACES: readonly (readonly [cell: number, rise: number, tone: number, relief: number])[] =
+  [
+    [16, 0.5, 0.34, 6.5],
+    [4, 0.6, 0.3, 1.5],
+  ];
+/** The cracks' cell and rise as above, half their width in the field's own units, and shade. */
+const ROCK_CRACK: readonly [cell: number, rise: number, width: number, shade: number] = [
+  16, 0.22, 0.035, 0.5,
+];
+/** Share of the rock color a face keeps at its mean: cracks darken it. */
+const ROCK_MEAN = 1.03;
 /** Linear lift of a worn, bare-soil patch over its ground. */
 const BARE: [number, number, number] = [1.3, 1.24, 1.14];
 /**
@@ -390,10 +460,30 @@ const GLSL = /* glsl */ `
     vec3 color = base;
     height = 0.0;
     if (detail.y > 0.0) {
-      float edge = 0.7 - 0.14 * detail.y;
-      float patchShare = smoothstep(edge - 0.05, edge + 0.05,
-        terrainGroundNoise(p + vec2(97.0, 41.0), ${BARE_CELL.toFixed(1)}));
+      float edge = ${BARE_AT[0].toFixed(3)} + ${BARE_AT[1].toFixed(3)} * detail.y;
+      float fine = 1.0 - smoothstep(${BARE_FADE[0].toFixed(1)}, ${BARE_FADE[1].toFixed(1)}, footprint);
+      float worn = 0.5 + ${(1 - BARE_FINE.reduce((sum, [, weight]) => sum + weight, 0)).toFixed(2)} *
+        (terrainGroundNoise(p + vec2(97.0, 41.0), ${BARE_CELL.toFixed(1)}) - 0.5) + fine * (
+        ${BARE_FINE.map(([cell, weight], i) => `${weight.toFixed(2)} * (terrainGroundNoise(p + ${glslVec2([13 + 46 * i, 71 - 66 * i])}, ${cell.toFixed(1)}) - 0.5)`).join(' + ')});
+      float patchShare = smoothstep(edge - ${BARE_EDGE.toFixed(2)}, edge + ${BARE_EDGE.toFixed(2)}, worn);
       color *= mix(vec3(1.0), ${glslVec3(BARE)}, patchShare);
+    }
+    if (detail.y < 0.0) {
+      float growth = min(-detail.y, 1.0) * mix(${UNDERGROWTH_NEAR.toFixed(2)}, 1.0,
+        smoothstep(${BRUSH_NEAR[0].toFixed(1)}, ${BRUSH_NEAR[1].toFixed(1)}, distance));
+      vec2 turned = vec2(p.x + p.y, p.y - p.x);
+      float layer;
+      float mass = 0.0;
+      float thick = 0.5;${UNDERGROWTH.map(({ cell, weight, at, turned }, i) => {
+        const wide = turned ? cell * Math.SQRT1_2 : cell;
+        return `
+      layer = (terrainGroundNoise(${turned ? 'turned' : 'p'} + ${glslVec2(at)}, ${cell.toFixed(1)}) - 0.5) *
+        (1.0 - smoothstep(0.25, 0.6, footprint / ${wide.toFixed(2)}));
+      thick += ${weight.toFixed(2)} * layer;${i === 0 ? '\n      mass = layer;' : ''}`;
+      }).join('')}
+      float leaf = smoothstep(${(0.5 - UNDERGROWTH_EDGE).toFixed(2)}, ${(0.5 + UNDERGROWTH_EDGE).toFixed(2)}, thick);
+      color *= mix(vec3(1.0), mix(${glslVec3(UNDERGROWTH_GAP)}, ${glslVec3(UNDERGROWTH_LEAF)}, leaf), growth);
+      height = mass * growth * ${UNDERGROWTH_RELIEF.toFixed(2)};
     }
     // With a host's plant reach (x full, y radius, z shrink, w on) each crown is painted where its
     // plant is not drawn: all within x stand, then each until its own reach between x and y.
@@ -441,12 +531,69 @@ const GLSL = /* glsl */ `
         vec3 shaded = lit * mix(1.0, ${BRUSH_RIM.toFixed(2)}, smoothstep(0.2, 1.0, r)) * clumps;
         far = mix(far, mix(color, shaded, crown), resolved);
         float dome = max(1.0 - r * r, 0.0);
-        height = dome * dome * radius * ${BRUSH_DOME.toFixed(2)} * crown *
+        height += dome * dome * radius * ${BRUSH_DOME.toFixed(2)} * crown *
           (1.0 - smoothstep(${BRUSH_DOME_FADE[0].toFixed(2)}, ${BRUSH_DOME_FADE[1].toFixed(2)}, footprint));
       }
       color = far;
     }
     return color;
+  }
+
+  // One value a corner of the rock's lattice; height only shifts which one, so the plan keeps its
+  // period.
+  float terrainRockCorner(vec3 c, float period) {
+    return terrainGroundHash(c.xy + c.z * vec2(17.0, 59.0), period);
+  }
+
+  // Noise straight across each of the six tetrahedra of a lattice cube: flat faces, meeting at
+  // edges. The plan is turned 45 degrees and leaned by the height, so no face lies along an axis.
+  float terrainRockFaces(vec2 plan, float level, float cell, float rise) {
+    float up = level * rise;
+    vec3 q = vec3(plan.x + plan.y + up * 0.6, plan.y - plan.x - up * 0.4, up) / cell;
+    float period = ${PERIOD.toFixed(1)} / cell;
+    vec3 i = floor(q);
+    vec3 f = q - i;
+    // From the cube's low corner to its high one along the axes in order of how far each has run.
+    vec3 first = f.x >= f.y
+      ? (f.x >= f.z ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))
+      : (f.y >= f.z ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0));
+    vec3 last = f.x < f.y
+      ? (f.x < f.z ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))
+      : (f.y < f.z ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0));
+    float most = max(f.x, max(f.y, f.z));
+    float least = min(f.x, min(f.y, f.z));
+    float middle = f.x + f.y + f.z - most - least;
+    return terrainRockCorner(i, period) * (1.0 - most) +
+      terrainRockCorner(i + first, period) * (most - middle) +
+      terrainRockCorner(i + 1.0 - last, period) * (middle - least) +
+      terrainRockCorner(i + 1.0, period) * least;
+  }
+
+  // Broken rock (see ROCK_FACES): the brightness it multiplies its color by, and its relief in
+  // meters. The footprint is the pixel's on the face itself, height included.
+  float terrainGroundRock(float share, float footprint, out float height) {
+    vec2 p = vTerrainGround;
+    float level = vTerrainSnow.x;
+    float tone = 0.0;
+    float crack = 0.0;
+    height = 0.0;
+    float shown;
+    float face;${ROCK_FACES.map(
+      ([cell, rise, tone, relief]) => `
+    shown = 1.0 - smoothstep(0.12, 0.35, footprint / ${cell.toFixed(1)});
+    if (shown > 0.0) {
+      face = (terrainRockFaces(p, level, ${cell.toFixed(1)}, ${rise.toFixed(2)}) - 0.5) * shown;
+      tone += face * ${tone.toFixed(2)};
+      height += face * ${relief.toFixed(2)};
+    }`,
+    ).join('')}
+    shown = 1.0 - smoothstep(0.02, 0.06, footprint / ${ROCK_CRACK[0].toFixed(1)});
+    if (shown > 0.0) {
+      face = terrainRockFaces(p + vec2(311.0, 173.0), level, ${ROCK_CRACK[0].toFixed(1)}, ${ROCK_CRACK[1].toFixed(2)});
+      crack = (1.0 - smoothstep(0.0, ${ROCK_CRACK[2].toFixed(3)}, abs(face - 0.5))) * shown;
+    }
+    height *= share;
+    return mix(1.0, (${ROCK_MEAN.toFixed(2)} + tone) * (1.0 - ${ROCK_CRACK[3].toFixed(2)} * crack), share);
   }
 
   // The share of the neighboring class at this pixel: the interpolated weight thresholded
@@ -724,7 +871,15 @@ export function createTerrainGroundMaterial(
        strip = mix(1.0, strip, 1.0 - smoothstep(0.18, 0.65, fwidth(phase / 8.0)));
        diffuseColor.rgb = mix(diffuseColor.rgb, fieldColor * strip, vAgricultureRows.z);
        diffuseColor.rgb = terrainGroundDetail(diffuseColor.rgb, vLandcoverDetail, terrainGroundDistance,
-         terrainGroundCrownHeight);`
+         terrainGroundCrownHeight);
+       float terrainRock = clamp(-vLandcoverDetail.x, 0.0, 1.0) * terrainGroundStrength;
+       // Outside the branch: derivatives are undefined in divergent control flow.
+       float terrainRockFootprint = max(max(length(dFdx(vViewPosition)), length(dFdy(vViewPosition))), 0.0001);
+       if (terrainRock > 0.0) {
+         float terrainRockHeight;
+         diffuseColor.rgb *= terrainGroundRock(min(terrainRock, 1.0), terrainRockFootprint, terrainRockHeight);
+         terrainGroundCrownHeight += terrainRockHeight;
+       }`
            : ''
 }
        float terrainGroundRelief = 0.0;
@@ -781,7 +936,7 @@ export function createTerrainGroundMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-ground@41:${options.agriculture === true}`;
+    `terrain-ground@42:${options.agriculture === true}`;
   states.set(material, state);
   return material;
 }
@@ -849,7 +1004,7 @@ async function createTerrainGroundNodeMaterial(
   type F = Node<'float'>;
   type V2 = Node<'vec2'>;
   type V3 = Node<'vec3'>;
-  const { noise, cell } = tslNoise(tsl);
+  const { hash, noise, cell } = tslNoise(tsl);
   const origin = uniform(new THREE.Vector2()).setName('terrainGroundOrigin');
   const amount = uniform(strength(options)).setName('terrainGroundStrength');
   const snow = uniform(noSnow()).setName('terrainGroundSnow');
@@ -1007,13 +1162,47 @@ async function createTerrainGroundNodeMaterial(
       const color = groundBase.toVar();
       const height = float(0).toVar();
       If(detail.y.greaterThan(0), () => {
-        const edge = detail.y.mul(-0.14).add(0.7);
-        const patchShare = smoothstep(
-          edge.sub(0.05),
-          edge.add(0.05),
-          noise(p.add(vec2(97, 41)) as unknown as V2, BARE_CELL),
-        );
+        const edge = detail.y.mul(BARE_AT[1]).add(BARE_AT[0]);
+        const fine = smoothstep(BARE_FADE[0], BARE_FADE[1], footprint).oneMinus();
+        const broad = noise(p.add(vec2(97, 41)) as unknown as V2, BARE_CELL).sub(0.5);
+        const finer = BARE_FINE.map(([cell, weight], i) =>
+          noise(p.add(vec2(13 + 46 * i, 71 - 66 * i)) as unknown as V2, cell)
+            .sub(0.5)
+            .mul(weight),
+        ).reduce((sum, part) => sum.add(part));
+        const worn = broad
+          .mul(1 - BARE_FINE.reduce((sum, [, weight]) => sum + weight, 0))
+          .add(finer.mul(fine))
+          .add(0.5);
+        const patchShare = smoothstep(edge.sub(BARE_EDGE), edge.add(BARE_EDGE), worn);
         color.mulAssign(mix(vec3(1), vec3(...BARE), patchShare));
+      });
+      If(detail.y.lessThan(0), () => {
+        const growth = min(detail.y.negate(), 1)
+          .mul(mix(UNDERGROWTH_NEAR, 1, smoothstep(BRUSH_NEAR[0], BRUSH_NEAR[1], distance)))
+          .toVar();
+        const turned = vec2(p.x.add(p.y), p.y.sub(p.x));
+        const layers = UNDERGROWTH.map((layer) =>
+          noise((layer.turned ? turned : p).add(vec2(...layer.at)) as unknown as V2, layer.cell)
+            .sub(0.5)
+            .mul(
+              smoothstep(
+                0.25,
+                0.6,
+                footprint.div(layer.turned ? layer.cell * Math.SQRT1_2 : layer.cell),
+              ).oneMinus(),
+            )
+            .toVar(),
+        );
+        const thick = layers
+          .map((layer, i) => layer.mul((UNDERGROWTH[i] as { weight: number }).weight))
+          .reduce((sum, part) => sum.add(part))
+          .add(0.5);
+        const leaf = smoothstep(0.5 - UNDERGROWTH_EDGE, 0.5 + UNDERGROWTH_EDGE, thick).toVar();
+        color.mulAssign(
+          mix(vec3(1), mix(vec3(...UNDERGROWTH_GAP), vec3(...UNDERGROWTH_LEAF), leaf), growth),
+        );
+        height.assign((layers[0] as (typeof layers)[number]).mul(growth).mul(UNDERGROWTH_RELIEF));
       });
       // A host's plant reach hands each crown to its plant (see the GLSL path): 1 when set.
       const handoff = step(0.5, crownReach.w).toVar();
@@ -1095,7 +1284,7 @@ async function createTerrainGroundNodeMaterial(
           const shaded = lit.mul(mix(1, BRUSH_RIM, smoothstep(0.2, 1, r))).mul(clumps);
           far.assign(mix(far, mix(color, shaded, crown), resolved));
           const dome = max(r.mul(r).oneMinus(), 0);
-          height.assign(dome.mul(dome).mul(radius).mul(BRUSH_DOME).mul(crown).mul(domed));
+          height.addAssign(dome.mul(dome).mul(radius).mul(BRUSH_DOME).mul(crown).mul(domed));
         });
         color.assign(far);
       });
@@ -1105,6 +1294,74 @@ async function createTerrainGroundNodeMaterial(
     crownHeight = detailedHeight.w as unknown as F;
     factor = factor.mul(detailed.div(max(base, vec3(0.001)))) as unknown as V3;
     base = detailed;
+    // Broken rock, as terrainGroundRock in the GLSL path: x its brightness, y its relief.
+    const rockShare = clamp(detail.x.negate().mul(amount), 0, 1).toVar();
+    const rockFootprint = max(
+      max(dFdx(positionView).length(), dFdy(positionView).length()),
+      0.0001,
+    ).toVar();
+    const level = positionWorld.y.toVar();
+    const rockFaces = (plan: V2, size: number, rise: number): F => {
+      const up = level.mul(rise);
+      const q = vec3(
+        plan.x.add(plan.y).add(up.mul(0.6)),
+        plan.y.sub(plan.x).sub(up.mul(0.4)),
+        up,
+      ).div(size);
+      const i = floor(q).toVar();
+      const f = q.sub(i).toVar();
+      const corner = (c: V3): F =>
+        hash(c.xy.add(vec2(17, 59).mul(c.z)) as unknown as V2, PERIOD / size);
+      const xy = step(f.y, f.x);
+      const xz = step(f.z, f.x);
+      const yz = step(f.z, f.y);
+      const firstX = xy.mul(xz);
+      const firstY = xy.oneMinus().mul(yz);
+      const first = vec3(firstX, firstY, firstX.add(firstY).oneMinus());
+      const lastX = xy.oneMinus().mul(xz.oneMinus());
+      const lastY = xy.mul(yz.oneMinus());
+      const last = vec3(lastX, lastY, lastX.add(lastY).oneMinus());
+      const most = max(f.x, max(f.y, f.z)).toVar();
+      const least = min(f.x, min(f.y, f.z)).toVar();
+      const middle = f.x.add(f.y).add(f.z).sub(most).sub(least).toVar();
+      return corner(i as unknown as V3)
+        .mul(most.oneMinus())
+        .add(corner(i.add(first) as unknown as V3).mul(most.sub(middle)))
+        .add(corner(i.add(1).sub(last) as unknown as V3).mul(middle.sub(least)))
+        .add(corner(i.add(1) as unknown as V3).mul(least)) as unknown as F;
+    };
+    const rock = Fn(() => {
+      const result = vec2(1, 0).toVar();
+      If(rockShare.greaterThan(0), () => {
+        const tone = float(ROCK_MEAN).toVar();
+        const crack = float(0).toVar();
+        const height = float(0).toVar();
+        for (const [size, rise, swing, relief] of ROCK_FACES) {
+          const shown = smoothstep(0.12, 0.35, rockFootprint.div(size)).oneMinus().toVar();
+          If(shown.greaterThan(0), () => {
+            const face = rockFaces(p, size, rise).sub(0.5).mul(shown).toVar();
+            tone.addAssign(face.mul(swing));
+            height.addAssign(face.mul(relief));
+          });
+        }
+        const [size, rise, width, shade] = ROCK_CRACK;
+        const shown = smoothstep(0.02, 0.06, rockFootprint.div(size)).oneMinus().toVar();
+        If(shown.greaterThan(0), () => {
+          const face = rockFaces(p.add(vec2(311, 173)) as unknown as V2, size, rise);
+          crack.assign(
+            smoothstep(0, width, abs(face.sub(0.5)))
+              .oneMinus()
+              .mul(shown),
+          );
+        });
+        result.x.assign(mix(1, tone.mul(crack.mul(-shade).add(1)), rockShare));
+        result.y.assign(height.mul(rockShare));
+      });
+      return result;
+    })().toVar() as unknown as V2;
+    factor = factor.mul(rock.x) as unknown as V3;
+    base = base.mul(rock.x) as unknown as V3;
+    crownHeight = crownHeight.add(rock.y) as unknown as F;
   }
   const green = clamp(base.g.sub(max(base.r, base.b)).mul(10), 0, 1).toVar();
   const calm = green

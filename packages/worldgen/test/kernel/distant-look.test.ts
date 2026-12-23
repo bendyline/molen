@@ -97,10 +97,10 @@ describe('distant building looks', () => {
       glazingFraction(
         resolveBuildingRecipe(style(id), identity, TOWER, analyzeFootprint(TOWER.outline), 0),
       );
-    // Grid curtain walls are mostly glass; punched windows leave most of the wall.
+    // Grid curtain walls are mostly glass; a flat's wide windows and balcony doors are about half.
     expect(covered('molen.worldgen.use.office_block')).toBeGreaterThan(0.7);
-    expect(covered('molen.worldgen.use.apartment_tower')).toBeGreaterThan(0.15);
-    expect(covered('molen.worldgen.use.apartment_tower')).toBeLessThan(0.45);
+    expect(covered('molen.worldgen.use.apartment_tower')).toBeGreaterThan(0.4);
+    expect(covered('molen.worldgen.use.apartment_tower')).toBeLessThan(0.6);
   });
 
   it("carries the recipe's glass, bays and storeys for a shell's windows at night", () => {
@@ -133,8 +133,12 @@ describe('distant building looks', () => {
     // The walls' palette is light concrete (#b5b8b8-#d0d0cb); at 0.65 of it that is still pale.
     expect(luminance(recipe.parts.wall.color) * TEXTURED_SURFACE_MEAN).toBeGreaterThan(0.3);
     expect(luminance(look.wall)).toBeLessThan(0.25);
-    // A membrane roof is the darkest shared graph (0.40), so even a white one reads mid-grey.
-    expect(luminance(look.roof)).toBeLessThan(0.36);
+    // Its roof is one of the decks its palette names, times the coated membrane's mean.
+    expect(luminance(look.roof)).toBeCloseTo(
+      luminance(recipe.parts.roof.color) *
+        (BUILDING_MATERIAL_MEANS.membrane_coated as readonly number[])[1],
+      2,
+    );
     let blue = 0;
     let warm = 0;
     for (let index = 0; index < 24; index++) {
@@ -193,8 +197,9 @@ describe('distant building looks', () => {
           expect(lightness(entry.color), `${id} ${entry.color}`).toBeGreaterThan(0.55);
       const roof = doc.palettes[doc.materials.roof.palette as string]?.entries ?? [];
       const weight = roof.reduce((sum, entry) => sum + entry.weight, 0);
+      // A coated membrane shows a tint nearly as it is written: 0.65 there is a pale grey deck.
       const pale = roof
-        .filter((entry) => lightness(entry.color) > 0.7)
+        .filter((entry) => lightness(entry.color) > 0.65)
         .reduce((sum, entry) => sum + entry.weight, 0);
       expect(pale / weight, `${id} roofs`).toBeGreaterThan(0.6);
       for (let n = 0; n < 24; n++) {
@@ -342,7 +347,10 @@ describe('distant building looks', () => {
       // The old plain levels drew walls about a sixth darker and roofs a quarter lighter.
       expect(Math.abs(far.walls / near.walls - 1), id).toBeLessThan(0.02);
       if (Number.isFinite(near.roofs))
-        expect(Math.abs(far.roofs / near.roofs - 1), id).toBeLessThan(0.02);
+        // A cell keeps its colors in 8 bits: on slate that is nearly black, half a step is 2-4%.
+        expect(Math.abs(far.roofs / near.roofs - 1), id).toBeLessThan(
+          Math.max(0.02, 0.5 / 255 / near.roofs),
+        );
       checked++;
     }
     expect(checked).toBeGreaterThan(100);

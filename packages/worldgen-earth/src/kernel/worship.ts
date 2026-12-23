@@ -63,6 +63,56 @@ export function isWorship(labels: readonly string[]): boolean {
   return labels.some((label) => WORSHIP_LABELS.has(label));
 }
 
+/** Faiths a building's own class names, where no point of interest says. */
+const RELIGION_BY_CLASS: Readonly<Record<string, string>> = {
+  church: 'christian',
+  chapel: 'christian',
+  cathedral: 'christian',
+  mosque: 'muslim',
+  synagogue: 'jewish',
+};
+/** Faiths whose halls are temples: a region that builds temples its own way draws them so. */
+const TEMPLE_FAITHS: ReadonlySet<string> = new Set([
+  'buddhist',
+  'shinto',
+  'taoist',
+  'confucian',
+  'chinese_folk',
+  'vietnamese_folk',
+]);
+/** Whether a religion's halls are temples. */
+export function isTempleFaith(religion: string | undefined): boolean {
+  return religion !== undefined && TEMPLE_FAITHS.has(religion);
+}
+/** Whether a building's own label says temple, shrine or monastery. */
+export function isTempleLabel(label: string): boolean {
+  return label === 'temple' || label === 'shrine' || label === 'monastery';
+}
+/**
+ * The labels a place of worship is styled by: what it is to every region's rules first, then, for
+ * a faith of temples, `temple`, which a point of interest names only by its religion.
+ */
+export function worshipLabels(labels: readonly string[], religion: string | undefined): string[] {
+  const words = ['place_of_worship'];
+  if (isTempleFaith(religion)) words.push('temple');
+  return [...words, ...labels.filter((label) => !words.includes(label))];
+}
+/** Regions where a building mapped only as a temple is all but surely a Hindu one. */
+const HINDU_TEMPLES: ReadonlySet<string> = new Set(['library.south_asia']);
+
+/** The religion of a place of worship from its class, for the crowns it carries. */
+export function worshipReligion(
+  labels: readonly string[],
+  regionId: string | undefined,
+): string | undefined {
+  for (const label of labels) {
+    const religion = RELIGION_BY_CLASS[label];
+    if (religion !== undefined) return religion;
+    if (label === 'temple' && regionId !== undefined && HINDU_TEMPLES.has(regionId)) return 'hindu';
+  }
+  return undefined;
+}
+
 /** Labels of a mosque, whose minaret ends in a cone. */
 const MOSQUE_LABELS: ReadonlySet<string> = new Set(['mosque']);
 /** Labels of a church, whose tower ends in a spire or a belfry's cap by region. */

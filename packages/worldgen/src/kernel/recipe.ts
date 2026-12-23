@@ -11,12 +11,14 @@ import type {
   ArchMaterialSpec,
   ArchPalette,
   ArchPropAnchor,
+  ArchRoofChoice,
   ArchRoofType,
   ArchStyleDoc,
 } from './archstyle-types';
 import type { FacadeBands, FacadeWindows } from './facade';
 import type { FootprintAnalysis } from './footprint';
 import { glassTone } from './glass-tint';
+import { tintToShow } from './material-means';
 import { materialKey } from './mesh-buffers';
 import { type BuildingMetrics, matchesWhen } from './rules';
 import { parseColor, parseMaterialRef } from './schema-common';
@@ -28,7 +30,7 @@ import {
   sampleRange,
   unit01,
 } from './seed';
-import type { BuildingRequest, MaterialSlot, RGB } from './types';
+import type { BuildingRequest, KnownSurface, MaterialSlot, RGB } from './types';
 
 /** The one palette reference every flat-colored part collapses onto (color lives in vertices). */
 export const WHITE_REF: string = 'palette:#ffffff';
@@ -48,6 +50,58 @@ export const MAX_PARAPET_HEIGHT: number = 0.9;
 const TOWER_OPENING = { width: 1.1, height: 2.6 };
 /** A spire's eaves: it stands on its stage's walls with little more than a drip edge, meters. */
 const SPIRE_OVERHANG = 0.15;
+
+/**
+ * Pitches of a known roof its style has none of, degrees (a gambrel's and a mansard's lower slope
+ * second): ordinary ones, since a map that names a form does not say how steep it is.
+ */
+const KNOWN_PITCH: Readonly<Record<Exclude<ArchRoofType, 'flat'>, readonly [number, number?]>> = {
+  gable: [34],
+  hip: [30],
+  'half-hip': [42],
+  gablet: [32],
+  pyramid: [36],
+  shed: [10],
+  mansard: [22, 70],
+  gambrel: [26, 62],
+};
+/** The forms that keep a region's pitch: a hipped roof beside gables is as steep as they are. */
+const RIDGED: ReadonlySet<ArchRoofType> = new Set(['gable', 'hip', 'half-hip', 'gablet']);
+
+/** The roof a building is known to have, in its style's own terms where the style has them. */
+function knownRoof(style: ArchStyleDoc, type: ArchRoofType): ArchRoofChoice {
+  const own = style.roof.choices.find((choice) => choice.type === type && choice.weight > 0);
+  if (own !== undefined) return own;
+  if (type === 'flat') return { type, weight: 1 };
+  const [pitch, lower] = KNOWN_PITCH[type];
+  const like = RIDGED.has(type)
+    ? style.roof.choices.find((choice) => RIDGED.has(choice.type) && choice.pitchDeg !== undefined)
+    : undefined;
+  return {
+    type,
+    weight: 1,
+    pitchDeg: like?.pitchDeg ?? { min: pitch - 3, max: pitch + 3 },
+    ...(lower !== undefined ? { lowerPitchDeg: { min: lower - 3, max: lower + 3 } } : {}),
+  };
+}
+
+/** A part's materials with the one a building is known to have in place of the style's. */
+function knownSpec(spec: ArchMaterialSpec, known: KnownSurface | undefined): ArchMaterialSpec {
+  if (known?.material === undefined) return spec;
+  // The style's own choice of that material keeps its scale and its colors.
+  const own = spec.choices.find((choice) => choice.ref === known.material);
+  return {
+    ...spec,
+    choices: [
+      {
+        ...own,
+        ref: known.material,
+        weight: 1,
+        ...(known.uvScale !== undefined ? { uvScale: known.uvScale } : {}),
+      },
+    ],
+  };
+}
 
 export interface RecipeOptions {
   /** Replace every textured material by vertex colors (draw-call budgets). */
@@ -450,7 +504,14 @@ export function resolveBuildingRecipe(
         eligible.map((entry) => entry.weight),
       )
     ] ?? style.roof.choices.find((entry) => entry.type === 'flat');
-  const choice = capped || spire !== undefined ? undefined : chosen;
+  const roofType = capped || spire !== undefined ? undefined : request.appearance?.roofType;
+  const choice =
+    roofType !== undefined
+      ? knownRoof(style, roofType)
+      : capped || spire !== undefined
+        ? undefined
+        : chosen;
+  const knownPitched = roofType !== undefined && roofType !== 'flat';
   const type: ArchRoofType = spire !== undefined ? 'pyramid' : (choice?.type ?? 'flat');
   // A spire's tip is the stage's top: its rise is a share of the height over half the plan.
   const rise =
@@ -485,11 +546,11 @@ export function resolveBuildingRecipe(
     overhang,
     ridge: choice?.ridge ?? style.roof.ridge,
     perWing: style.roof.perWing,
-    complexFootprint: style.roof.complexFootprint,
+    complexFootprint: knownPitched ? 'wings' : style.roof.complexFootprint,
     ...(parapet !== undefined ? { parapet } : {}),
     shedDirection: unit01(roofSeed, 5) < 0.5 ? 1 : -1,
     shedDownhill: choice?.shedDirection === 'downhill',
-    fallback: style.roof.fallback,
+    fallback: knownPitched ? 'hipped' : style.roof.fallback,
     wide: !pitchedAllowed,
     ...(style.roof.partyRidge !== undefined ? { partyRidge: style.roof.partyRidge } : {}),
   };
@@ -578,8 +639,9 @@ export function resolveBuildingRecipe(
           request.materialIdentity,
         );
   const stock = request.materialIdentity === undefined ? construction : finish;
+  const known = request.appearance?.known;
   const wall = resolvePart(
-    style.materials.wall,
+    knownSpec(style.materials.wall, known?.wall),
     style,
     finish,
     'wall',
@@ -594,10 +656,15 @@ export function resolveBuildingRecipe(
   );
   const parts: BuildingRecipe['parts'] = {
     wall,
-    roof:
-      flatRoof !== undefined
-        ? resolvePart(flatRoof, style, finish, 'flatRoof', flat('roof'), undefined, stock)
-        : resolvePart(style.materials.roof, style, finish, 'roof', flat('roof'), undefined, stock),
+    roof: resolvePart(
+      knownSpec(flatRoof ?? style.materials.roof, known?.roof),
+      style,
+      finish,
+      flatRoof !== undefined ? 'flatRoof' : 'roof',
+      flat('roof'),
+      undefined,
+      stock,
+    ),
     trim: resolvePart(style.materials.trim, style, finish, 'trim', flat('trim'), undefined, stock),
     foundation: resolvePart(
       style.materials.foundation,
@@ -612,6 +679,12 @@ export function resolveBuildingRecipe(
         : { ...DEFAULT_WINDOW_PART, color: [glass[0], glass[1], glass[2]] },
   };
 
+  for (const slot of ['wall', 'roof'] as const) {
+    const color = known?.[slot]?.color;
+    if (color === undefined) continue;
+    const part = parts[slot];
+    parts[slot] = { ...part, color: tintToShow(parseColor(color), part.flattened ?? part.ref) };
+  }
   for (const slot of ['wall', 'trim'] as const) {
     const color = request.appearance?.[slot];
     if (color !== undefined) parts[slot] = { ...parts[slot], color: parseColor(color) };

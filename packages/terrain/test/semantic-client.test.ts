@@ -180,6 +180,59 @@ describe('normalized semantic mesh adapter', () => {
     }
   });
 
+  it('draws no river course through water mapped as an area', () => {
+    const tile = semanticTile();
+    const [pool] = tile.water;
+    if (!pool) throw new Error('Expected a pond fixture');
+    // A lake across the middle of the course, with an island in it that the course crosses.
+    const box = (from: number, to: number): [number, number][] => [
+      [from, 0.3],
+      [to, 0.3],
+      [to, 0.7],
+      [from, 0.7],
+    ];
+    const course: [number, number][] = [
+      [0, 0.5],
+      [1, 0.5],
+    ];
+    const lake = { ...pool, polygons: [{ outer: box(0.25, 0.75), holes: [box(0.45, 0.55)] }] };
+    const river = { class: 'river', width: 2, lines: [course] };
+    const drawn = (water: typeof tile.water, options = {}): number[] => {
+      const ctx = context();
+      ctx.tileSize = 1000;
+      ctx.surfaceResolution = 101;
+      const object = createTerrainSemanticObject({ ...tile, water }, ctx, {
+        renderLandcover: false,
+        renderTransportation: false,
+        renderBuildings: false,
+        ...options,
+      });
+      const ribbon = object.getObjectByName('semantic:waterways') as THREE.Mesh | undefined;
+      const index = ribbon?.geometry.getIndex();
+      const at = ribbon?.geometry.getAttribute('position');
+      const middles: number[] = [];
+      for (let i = 0; index && at && i < index.count; i += 6)
+        middles.push((at.getX(index.getX(i)) + at.getX(index.getX(i + 1))) / 2000);
+      disposeTerrainSemanticObject(object);
+      return middles.sort((a, b) => a - b);
+    };
+    const alone = drawn([river]);
+    const past = drawn([lake, river]);
+    expect(alone.length).toBeGreaterThan(30);
+    expect(alone.some((u) => u > 0.3 && u < 0.4)).toBe(true);
+    // Only the banks and the island keep theirs, each a stretch past the shore at most.
+    for (const u of past)
+      expect(u < 0.28 || u > 0.72 || (u > 0.42 && u < 0.58), String(u)).toBe(true);
+    expect(past.some((u) => u > 0.46 && u < 0.54)).toBe(true);
+    // A lake a host hides draws no water of its own.
+    expect(
+      drawn([{ ...lake, id: 5 }, river], {
+        waterFeatureStyle: ({ id }: { id?: number }) =>
+          id === 5 ? { hidePolygons: true } : undefined,
+      }),
+    ).toEqual(alone);
+  });
+
   it('keeps underground footprints out of the surface building mesh', () => {
     const tile = semanticTile();
     const surface = tile.buildings[0];
@@ -619,7 +672,7 @@ describe('normalized semantic mesh adapter', () => {
     expect(material.transparent).toBe(false);
     expect(material.depthWrite).toBe(true);
     expect(material.userData.terrainWaterMaterial).toBe(true);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@8:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@10:[]');
     expect(() => setTerrainWaterTime(material, 2.5, [100, 200])).not.toThrow();
   });
   it('closes banks against a separate raised landcover layer when this tile renders only water', () => {

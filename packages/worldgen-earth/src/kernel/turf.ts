@@ -190,7 +190,7 @@ export function turfRequestFromTile(
   for (const exclusion of exclusions) {
     if (exclusion.kind === undefined) clear.push(exclusion);
     else if (exclusion.kind === 'water') clear.push({ ...exclusion, radius: CLEAR_WATER });
-    else if (exclusion.kind === 'buildings')
+    else if (exclusion.kind === 'buildings' || exclusion.kind === 'landmarks')
       clear.push({
         ...exclusion,
         radius: exclusion.ring !== undefined ? CLEAR_BUILDING : CLEAR_FENCE,

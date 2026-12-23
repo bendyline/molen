@@ -219,6 +219,24 @@ describe('terrain ground variation', () => {
     webgpu.dispose();
   });
 
+  it('breaks rock into faces in all three directions, only where the land cover says rock', () => {
+    const shader = compile(createTerrainGroundMaterial({ agriculture: true }));
+    expect(shader.fragmentShader).toContain(
+      'float terrainRock = clamp(-vLandcoverDetail.x, 0.0, 1.0)',
+    );
+    // Its height is one of them, so a cliff's face is no stretched picture of the plan.
+    expect(shader.fragmentShader).toContain('float level = vTerrainSnow.x');
+    expect(shader.fragmentShader).toContain('terrainRockFaces(p, level,');
+    // Its footprint is measured outside the branch that uses it.
+    const at = shader.fragmentShader.indexOf('float terrainRockFootprint');
+    expect(at).toBeGreaterThan(0);
+    expect(at).toBeLessThan(shader.fragmentShader.indexOf('if (terrainRock > 0.0)'));
+    // Plain ground has no land cover to say so.
+    expect(compile(createTerrainGroundMaterial()).fragmentShader).not.toContain(
+      'float terrainRock =',
+    );
+  });
+
   it('fades paint under a pixel into the surface its own vertices say it lies on', () => {
     const shader = compile(createTerrainPavementMaterial());
     // The parking flag terrainPaintBeneath packs is the one the shader reads.

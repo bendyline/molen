@@ -108,11 +108,16 @@ models follow inside it.
 compass bearing, 0 north and clockwise) place the sun, and unless `environment.sun.direction` is
 given the sunlight comes from the same point, so lit faces agree with the glow in the sky. `fog`,
 `background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
-Without a `water` color, water takes the color of the region under the camera: the regional
-catalog's `surface.water`, measured from orthophotos (Puget Sound and the lakes of the Pacific
-Northwest read near-black navy), easing across a region boundary, and `EARTH_WATER_COLOR`, a deep
-teal, where the region names none. Water is one material, so all the water in view takes the
-camera's region. A `water` color applies everywhere instead.
+Without a `water` color, water takes the colors of the region under the camera, easing across a
+region boundary: the regional catalog's `surface.water` for lakes and the sea, and `surface.river`
+for still water between banks (rivers, canals, docks: water's calm near a bank decides),
+`surface.pond` for standing water up to 500 m across, and
+`EARTH_WATER_COLOR`, a deep teal, where the region names none. They are measured from satellite
+reflectance or orthophotos in every habitat. A catalog's named `waters` answer before the habitat
+beside their course, so the Mississippi is brown among dark olive rivers
+([Regional ground and water](regional-world.md#measured-ground-water-and-roofs)). Water is one
+material, so all the water in view takes the camera's region. A `water` color applies everywhere
+instead.
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a
@@ -135,7 +140,12 @@ the usual material. A palette written for lawns paints a pitch, a cemetery and a
 in Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) unmapped ground and residential yards
 are paving, field-sized pitches are school grounds of bare earth (`sports_turf`, the class molen's
 pitch layout gives a field) and cemeteries are stone, so that region fixes `open_ground`,
-`residential`, `sports_turf` and `cemetery`. Every other class stays the host's to restyle.
+`residential`, `sports_turf` and `cemetery`. Every habitat also fixes the wild and farmed ground
+measured for it from satellite reflectance (`scrub`, `grassland`, `meadow`, `farmland`, `crop`,
+`barren`): a host's one palette would paint the Sahel's red earth and Britain's pasture as the
+country it was tuned in. Lawns (`grass`, `park`, `garden`, `cemetery`, `pitch` and the like) are
+measured for each region too, but stay the host's to restyle, like every other class: a host that
+wants the region's own leaves them out of its palette.
 A region's ground seasons (`surface.seasons`, such as the straw of unwatered grass in a dry
 summer) hold the same way in their months, when the view is mounted with a `vegetationMonth`
 ([Seasonal appearance](regional-world.md#seasonal-appearance)).
@@ -1893,6 +1903,12 @@ buildings the model does not represent. A courtyard of the landmark's own buildi
 coverage, which already excludes that building's courtyards. On coarse tiles where the source
 has filled a small courtyard in, a hole keeps that fill as well.
 
+A map sometimes draws the ground a landmark stands on as a building part: the mound under Erbil's
+citadel is one, 13 ha and 21 m tall. A mapped `building_part` at least 80% inside a placement's
+`groundCutout`, and covering 60% of it, is the ground the model rebuilds: it is left out while the
+model is loaded, and holes that keep the houses on top still do. It stood as a windowed block over
+the modeled mound and every house on it.
+
 Most mapped buildings carry neither a height nor a storey count, and the generator then draws the
 district's usual. Beside a landmark that is often wrong: its neighbors are often its own small
 outbuildings, guessed at the height of the town. `neighborBuildings` says what they are:
@@ -2626,8 +2642,9 @@ bridges are stacked clear of what they cross. `mountEarthView` does both by defa
 turns both off. A host composing its own stream applies the road grading before the airport's
 with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
 [Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
-fitted between the buildings that line them, so a town of narrow streets does not have its
-houses standing in the road; `streetFit: false` draws every street at its class width (see
+fitted between the buildings that line them, narrower or wider, so a town of narrow streets does
+not have its houses standing in the road and a suburb's streets have room to park; the United
+States and Canada have a table of widths of their own. `streetFit: false` draws every street at its class width (see
 [Street widths](surface-rendering.md#street-widths)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing

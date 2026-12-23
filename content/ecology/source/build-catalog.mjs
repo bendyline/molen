@@ -7,10 +7,35 @@ import {
   agricultureForHabitat,
   agricultureOverrides,
   agriculturePlants,
+  FARMED_GROUND,
 } from './agriculture-presets.mjs';
 import { brushComposition, brushPlants } from './brush-presets.mjs';
+import {
+  canopyShares,
+  densityForShare,
+  openGroundDetail,
+  openGroundShares,
+  woodsClosure,
+} from './canopy-shares.mjs';
 import { gardenComposition, gardenPlants } from './garden-presets.mjs';
+import {
+  lawnColors,
+  measuredBeach,
+  measuredFarmland,
+  measuredGround,
+  measuredLabels,
+  measuredLawns,
+  measuredRock,
+  measuredWetland,
+  measuredWoods,
+  mixed,
+  paintedGround,
+  paintedSoil,
+} from './ground-colors.mjs';
+import { croppedTones, plantedTones } from './leaf-tones.mjs';
 import { plantVariants } from './plant-variants.mjs';
+import { measuredCourses, measuredPond, measuredWater, waterTint } from './water-colors.mjs';
+import { waterCourses } from './water-courses.mjs';
 
 const root = new URL('../', import.meta.url);
 const deciduous = new Set([
@@ -279,7 +304,16 @@ const plants = [
   }),
   plant('spruce', 'Boreal spruce form', 'conifer', 'columnar', 17, 5, '#426b56'),
   plant('fir', 'Mountain fir form', 'conifer', 'columnar', 20, 6, '#33573f'),
-  plant('pine', 'Temperate pine form', 'conifer', 'round', 18, 7, '#69844e', { crownBase: 0.32 }),
+  // A grown pine of any country: a clear trunk under an open, rounded crown of needle sprays
+  // (loblolly, Japanese red and black, Aleppo, ponderosa, eastern white). Drawn as the stacked
+  // skirts of a fir it made spruce forest of every pinewood from Carolina to Nara.
+  plant('pine', 'Temperate pine form', 'broadleaf', 'round', 18, 7.4, '#69844e', {
+    crownBase: 0.46,
+    stemRadius: 0.27,
+    lean: 0.03,
+    bark: '#7d6450',
+    leafType: 'needleleaved',
+  }),
   // Reuse the same broad crown with needle sprays as stone pine. Stacked fir skirts have a
   // different silhouette from the open, high crowns of these mature plantation trees.
   plant('scots_pine_woodland', 'Mature Scots pine', 'broadleaf', 'umbrella', 20, 6.6, '#516f45', {
@@ -560,6 +594,7 @@ plants.splice(0, plants.length, ...basePlants.flatMap(plantVariants));
 const refs = new Set(plants.map((entry) => entry.id));
 /** Crown width at scale 1, by plant id: a `crowns` rule fits each plant to its crown with it. */
 const plantWidths = new Map(plants.map((entry) => [entry.id, entry.width]));
+const plantHeights = new Map(plants.map((entry) => [entry.id, entry.height]));
 const plantFamilies = new Map(plants.map((entry) => [entry.id, entry.family]));
 /**
  * Sizes of a palm outside a plantation, against the mature height its preset gives. A palm grows
@@ -628,8 +663,10 @@ const colors = (ground, forest, grass) => ({
     orchard: grass,
     vineyard: '#aaa078',
     barren: '#aca28c',
-    sand: '#d0bb8c',
-    beach: '#dac99e',
+    // Under a warm sun: Cape Hatteras's beaches photograph near white (L* 78, b* 8, where these drew
+    // 17), Antwerp's and New York's sand no yellower.
+    sand: '#c2b698',
+    beach: '#d6cdb5',
     snow: '#e4e9e7',
     glacier: '#d4dfe0',
     urban_area: '#a5a296',
@@ -652,6 +689,136 @@ const crops = [
 ];
 const cropLabels = (aliases) => aliases.flatMap((alias) => [`crop:${alias}`, `trees:${alias}`]);
 const knownCrops = crops.flatMap(([, aliases]) => cropLabels(aliases));
+// How much of a measured share each rule plants, the most it may, and the mean of its clustering.
+// Residential rules keep off roofs and roads and street trees stand beside them; much unmapped
+// ground is woods the land cover already paints, so its open part holds well under the average.
+const PLANTED = [
+  { part: 1, most: 0.55, cluster: 0.665 },
+  { part: 0.8, most: 0.5, cluster: 0.746 },
+  { part: 0.4, most: 0.3, cluster: 0.746 },
+];
+const crownArea = (names, crownScale) => {
+  let weights = 0;
+  let area = 0;
+  for (const { model, weight, scale, widthScale } of populations(names)) {
+    const mean = ((scale.min + scale.max) / 2) * ((widthScale.min + widthScale.max) / 2);
+    weights += weight;
+    area += weight * (Math.PI / 4) * (plantWidths.get(model) * mean * crownScale) ** 2;
+  }
+  return area / weights;
+};
+/**
+ * How tall a list's taller trees stand, meters (ScatterRule.standHeight): the height under which
+ * four fifths of its crowns' area is, which is what a canopy height map's upper percentiles read.
+ * Undefined for shrubs: a map of trees says nothing of them.
+ */
+const standHeight = (names) => {
+  const stand = populations(names)
+    .map(({ model, weight, scale }) => ({
+      height: (plantHeights.get(model) * (scale.min + scale.max)) / 2,
+      area: weight * plantWidths.get(model) ** 2,
+    }))
+    .sort((a, b) => a.height - b.height);
+  const total = stand.reduce((sum, { area }) => sum + area, 0);
+  let below = 0;
+  for (const { height, area } of stand) {
+    below += area;
+    if (below >= total * 0.8) return height >= 6 ? Math.round(height) : undefined;
+  }
+  return undefined;
+};
+function plantedDensity(name, use, names, crownScale, forestDensity) {
+  const shares = canopyShares[name];
+  if (shares === undefined || names.length === 0) return undefined;
+  const { part, most, cluster } = PLANTED[use];
+  const density = densityForShare(
+    Math.min((shares[use] / 100) * part, most),
+    crownArea(names, crownScale),
+    cluster,
+  );
+  // Never denser than the habitat's own woods, nor past what a tile's plant budget holds.
+  const planted = Math.round(Math.min(density, forestDensity * 0.9, 110));
+  // A desert's unmapped ground is bare: a tree or two a block is not worth a rule.
+  return use === 2 && planted < 5 ? 0 : planted;
+}
+// A wood's trees a hectare: enough that crowns of their size close over the ground as the habitat's
+// woods do (woodsClosure), where the density it was given falls short. `most` is where a tile's
+// plant budget starts to stand one wide tree for three. Never fewer than given: those stands were
+// set against pictures.
+const WOODS = {
+  most: 600,
+  cluster: 0.7,
+  // Closed woods (this much and more, percent) have thin places and no holes: the plain ramp drops
+  // a quarter of every wood below a third of its trees, meadow-sized gaps no closed forest shows
+  // from above. `closedCluster` is this ramp's mean.
+  closed: 50,
+  clustering: { scale: 135, threshold: 0, contrast: 1.6, seedOffset: 7 },
+  closedCluster: 0.8,
+};
+const closedWoods = (name) => (woodsClosure[name] ?? 0) >= WOODS.closed;
+// Mapped woods are drawn whole, over the clearing round a lighthouse, a picnic ground or a bare
+// cliff top: where a canopy map saw a third of the ground or more under trees they stand as dense
+// as they are, thinner below that, and open where none was seen.
+const WOODS_SEEN = { full: 0.33, unknown: 1 };
+const woodDensity = (name, names, crownScale, given) => {
+  const closure = woodsClosure[name];
+  if (closure === undefined || names.length === 0 || given === 0) return given;
+  const closed = densityForShare(
+    closure / 100,
+    crownArea(names, crownScale),
+    closedWoods(name) ? WOODS.closedCluster : WOODS.cluster,
+  );
+  return Math.max(given, Math.round(Math.min(closed, WOODS.most)));
+};
+// Where the terrain package carries a canopy map, a rule stands as many trees as cover what was
+// seen (ScatterRule.canopy) instead of the habitat's average: `average` trees a hectare are what
+// it plants without one, and with one up to what covers `most` of the ground its trees are left:
+// between a town's houses that is a small part of it, and has to hold all that was seen over the
+// block. `part` as in PLANTED: the rest of the canopy seen stands on roofs' edges, streets and
+// woods. `least` and `density` bound it: the wide crowns of the wet tropics, too few of which find
+// a place between houses, and the narrow ones of the north, which close over nothing.
+const OBSERVED = { most: 0.9, cluster: 0.7, least: 150, density: 260 };
+const FIELDS = ['agricultural_field', 'farmland', 'meadow'];
+// Trees among fields stand in their hedges, on their banks and along their lanes, never where the
+// plow goes: most of what was seen gathers in the last few meters of each field. Parkland farming
+// (the Sahel's shade trees, Australia's paddock trees) keeps them scattered through it.
+const HEDGEROW = { within: 8, gain: 5, inside: 0.06, classes: FIELDS };
+// Wetland among them: maps say nothing of a swamp's trees, and seven of eight of the Southeast's
+// mapped wetlands stand under them.
+const OBSERVED_ONLY = [
+  ...FIELDS,
+  'scrub',
+  'heath',
+  'wetland',
+  'grass',
+  'golf_course',
+  'school',
+  'commercial',
+  'retail',
+  'industrial',
+];
+function followCanopy(names, average, crownScale, part) {
+  if (!names.length) return { density: average, rule: {} };
+  const area = crownArea(names, crownScale);
+  const density = Math.round(
+    Math.max(
+      average,
+      OBSERVED.least,
+      Math.min(densityForShare(OBSERVED.most * part, area, OBSERVED.cluster), OBSERVED.density),
+    ),
+  );
+  const covered = 1 - Math.exp((-density * area * OBSERVED.cluster) / 10_000);
+  const round = (value) => Math.round(value * 1000) / 1000;
+  return {
+    density,
+    rule: {
+      canopy: {
+        full: round(Math.min(0.95, Math.max(0.05, covered / part))),
+        unknown: round(average / density),
+      },
+    },
+  };
+}
 function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   const id = `molen.ecology.scatter.${name}`;
   const {
@@ -661,21 +828,25 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     openDensity = 1.4,
     surface = colors('#929f73', '#53734f', '#97a46a'),
     // A regional color refinement must not change the habitat's brush/density selection.
-    surfacePalette = surface,
+    surfacePalette: palette = surface,
     parkTrees = trees,
     homeTrees = parkTrees,
-    parkDensity = 19,
+    scatteredFieldTrees = false,
     crownScale = 1,
+    // Trees a hectare in parks, homes' streets and unmapped ground: measured (canopy-shares.mjs)
+    // unless a habitat's own matched photographs set them.
+    parkDensity = plantedDensity(name, 0, parkTrees, crownScale, forestDensity) ?? 19,
     treeAltitude,
     orchard = ['fruit_tree'],
     wetland = ['reeds'],
     grasslandTrees = 0,
     // Street, common-area and greenbelt canopy inside mapped residential land, beyond the
-    // yard patches inferred around each home. Zero (the default) leaves it to the yards.
-    residentialTrees = 0,
+    // yard patches inferred around each home.
+    residentialTrees = plantedDensity(name, 1, homeTrees, crownScale, forestDensity) ?? 0,
     // Clearance of open and residential canopy from road edges; avenue trees overhang them.
     treeRoadClearance = 5,
-    openTrees = surface === desert || surface === dry || surface === cold ? 0 : 14,
+    openTrees = plantedDensity(name, 2, parkTrees, crownScale, forestDensity) ??
+      (surface === desert || surface === dry || surface === cold ? 0 : 14),
     groundDensity = surface === desert ? 110 : surface === dry ? 2200 : 4200,
     // The shrubs on the ground's painted crowns (`ground_crowns`); deserts default to the
     // creosote, dryland shrub and thorn tangle of the American and Saharan deserts.
@@ -688,6 +859,8 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     // How sparsely the habitat's towns plant their streets (ScatterDoc.streetTrees): the shares
     // of the street tree plan's row trees and yard trees kept. Absent, all of them.
     streetTrees,
+    // The habitat above it whose scatter this one shares, changing only the rules that differ.
+    variantOf,
   } = settings;
   const brush = brushComposition(
     name,
@@ -704,6 +877,22 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       ...extras.filter((entry) => !present.has(entry)).map((entry) => [entry, weight]),
     ];
   };
+  // Shrub crowns and worn patches on ground nothing names, by the shares measured there.
+  const shares = openGroundShares[name];
+  const surfacePalette =
+    shares && palette.detail
+      ? {
+          ...palette,
+          detail: Object.fromEntries(
+            Object.entries(palette.detail).map(([label, own]) => [
+              label,
+              label === 'open_ground' || label === 'grassland'
+                ? openGroundDetail(shares, own, surface === desert ? 30 : 15)
+                : own,
+            ]),
+          ),
+        }
+      : palette;
   // The habitat's own shrubs, before the garden's forest forms join them: what its crowns are.
   const wildShrubs = brush.shrubs;
   brush.shrubs = joined(brush.shrubs, garden.forestShrubs);
@@ -715,19 +904,37 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     'home_canopy',
     'residential_trees',
     'open_trees',
+    'field_trees',
+    'grounds_trees',
     'open_woodland',
     'supported_climbers',
     'riparian',
   ];
+  // Wild and planted trees stand as tall as they were seen to (crops and orchards as they are kept).
+  const fitted = new Set([...treeRules, 'inland_forest', 'residential_trees', 'observed_trees']);
+  // A planting that follows an observed canopy map (see OBSERVED), or `average` without one.
+  const addObserved = (ruleId, classes, names, average, part, extra = {}) => {
+    const { density, rule } = followCanopy(names, average, crownScale, part);
+    add(ruleId, classes, names, density, 'canopy', { ...extra, ...rule });
+  };
   const add = (ruleId, classes, names, density, layer = 'canopy', extra = {}) => {
     if (!names.length || density <= 0) return;
     rules.push({
       id: ruleId,
       classes,
       densityPerHectare: density,
-      minSpacing: layer === 'groundcover' ? 0.35 : 1.8,
-      slopeMax: layer === 'groundcover' ? 0.7 : 0.85,
+      // Room for the trees asked for: molen plants at most 900 / minSpacing² a hectare.
+      minSpacing: Math.min(
+        layer === 'groundcover' ? 0.35 : 1.8,
+        Math.floor(3000 / Math.sqrt(density)) / 100,
+      ),
+      // 48 and 53 degrees: where terrain paints a slope as rock (its `steepGround`).
+      slopeMax: layer === 'groundcover' ? 0.33 : 0.4,
       ...(treeAltitude && treeRules.includes(ruleId) ? { altitude: treeAltitude } : {}),
+      ...(fitted.has(ruleId)
+        ? // Lianas hang in the forest's trees, so they shrink and grow with those.
+          { standHeight: standHeight(ruleId === 'supported_climbers' ? trees : names) }
+        : {}),
       populations: populations(names).map((p) =>
         layer === 'canopy'
           ? {
@@ -748,10 +955,19 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   };
   const mangrove = name === 'mangrove';
   const wildExclusions = ['orchard', 'vineyard', 'plantation', 'mangrove', ...knownCrops];
-  add('forest', ['forest', 'wood'], trees, forestDensity, 'canopy', {
-    notClasses: wildExclusions,
-    ...(mangrove ? { nearWater: { maxDistance: 250 } } : {}),
-  });
+  add(
+    'forest',
+    ['forest', 'wood'],
+    trees,
+    woodDensity(name, trees, crownScale, forestDensity),
+    'canopy',
+    {
+      notClasses: wildExclusions,
+      canopy: WOODS_SEEN,
+      ...(closedWoods(name) ? { clustering: WOODS.clustering } : {}),
+      ...(mangrove ? { nearWater: { maxDistance: 250 } } : {}),
+    },
+  );
   add('scrub', ['scrub', 'heath'], shrubs, scrubDensity, 'canopy', {
     notClasses: wildExclusions,
     ...(mangrove ? { nearWater: { maxDistance: 250 } } : {}),
@@ -759,32 +975,52 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   // The rest of the woods: the complement of the water belt above, so the two never overlap.
   add('inland_forest', ['forest', 'wood'], inlandTrees, inlandDensity, 'canopy', {
     notClasses: wildExclusions,
+    canopy: WOODS_SEEN,
     awayFromWater: { minDistance: 250 },
   });
   add('inland_scrub', ['scrub', 'heath'], inlandShrubs, scrubDensity, 'canopy', {
     notClasses: wildExclusions,
     awayFromWater: { minDistance: 250 },
   });
-  add('park', ['park', 'garden', 'cemetery'], parkTrees, parkDensity, 'canopy', {
+  // Groves with lawns between them: a park's trees stand in stands, not evenly spread.
+  addObserved('park', ['park', 'garden', 'cemetery', 'zoo'], parkTrees, parkDensity, 1, {
     notClasses: knownCrops,
+    clustering: { scale: 110, threshold: 0.35, contrast: 4, seedOffset: 7 },
   });
   // Yards are planted lot by lot, not in forest-scale stands: denser than a park, with clustering
   // fine enough to vary between neighbours instead of blanking whole blocks. Only regions whose
   // atlas sets a tree fill factor infer yards at all.
   add('home_canopy', ['home_canopy'], homeTrees, 120, 'canopy', {
     clustering: { scale: 55, threshold: 0.12, contrast: 2.2, seedOffset: 11 },
+    // Inferred yards are bare or full of trees as their neighborhood was seen to be.
+    canopy: { full: 0.35, unknown: 1 },
   });
-  add('residential_trees', ['residential'], homeTrees, residentialTrees, 'canopy', {
-    clustering: { scale: 70, threshold: 0.2, contrast: 2.4, seedOffset: 17 },
-    avoid: { buildings: 6, roads: treeRoadClearance },
-  });
+  // Campuses and bases stand as homes do, buildings among lawns under street and lawn trees.
+  addObserved(
+    'residential_trees',
+    ['residential', 'military', 'university', 'college', 'hospital'],
+    homeTrees,
+    residentialTrees,
+    0.8,
+    {
+      clustering: { scale: 70, threshold: 0.2, contrast: 2.4, seedOffset: 17 },
+      avoid: { buildings: 6, roads: treeRoadClearance },
+    },
+  );
   add('open', ['open_ground'], shrubs, openDensity);
   // In temperate and wet habitats, unmapped ground (verges, institutional lawns, rough lots) keeps
   // a few groves of the park trees, broken up by clustering so most of it still reads as open.
-  add('open_trees', ['open_ground'], parkTrees, openTrees, 'canopy', {
+  addObserved('open_trees', ['open_ground'], parkTrees, openTrees, 0.8, {
     clustering: { scale: 70, threshold: 0.22, contrast: 2.4, seedOffset: 13 },
     // A grown park tree's crown reaches 5–6 m; keep it clear of walls and roofs.
     avoid: { buildings: 7, roads: treeRoadClearance },
+  });
+  // Hedgerow and shade trees among fields, and trees on lawns, shopping centers and works: no map
+  // and no average says where, so they stand only where a canopy map shows them.
+  addObserved('observed_trees', OBSERVED_ONLY, parkTrees, 0, 0.9, {
+    clustering: { scale: 45, threshold: 0.28, contrast: 2.6, seedOffset: 19 },
+    avoid: { buildings: 6, roads: treeRoadClearance },
+    ...(scatteredFieldTrees ? {} : { edges: HEDGEROW }),
   });
   add('orchard', ['orchard'], orchard, 156.25, 'canopy', {
     rows: { spacing: 8, interval: 8, angle: 0, jitter: 0.04 },
@@ -817,7 +1053,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       slopeMax: 0.5,
     });
   }
-  add('open_woodland', ['grassland', 'savanna'], trees, grasslandTrees);
+  addObserved('open_woodland', ['grassland', 'savanna'], trees, grasslandTrees, 1);
   const brushClustering = {
     scale: 48,
     threshold: 0.22,
@@ -833,7 +1069,15 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     avoid: { roads: 2, buildings: 2, water: 0.6 },
     clustering: brushClustering,
   });
+  // Shrubs come up in rank grass where trees do: by hedges, wood edges and on land let go. Ground
+  // with no crown in sight is grazed, mown or too exposed for either (Orkney's pasture stood full of
+  // elder and bramble). Dry and cold country grows its shrubs without trees, seen or not.
+  const nearTrees =
+    surface === desert || surface === dry || surface === cold
+      ? {}
+      : { canopy: { full: 0.1, unknown: 1 } };
   add('open_brush', ['grassland', 'savanna'], brush.shrubs, brush.density * 0.12, 'understory', {
+    ...nearTrees,
     notClasses: wildExclusions,
     minSpacing: 0.5,
     avoid: { roads: 2, buildings: 2, water: 0.6 },
@@ -897,7 +1141,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       clustering: { ...brushClustering, detailScale: 3 },
     });
   // Ecological geography permits mangroves; actual mapped water/wetland constrains their belt.
-  if (mangrove)
+  if (mangrove || name === 'bengal_delta')
     add('mangrove_wetland', ['wetland', 'marsh'], ['mangrove'], 110, 'canopy', {
       notClasses: ['mangrove'],
     });
@@ -982,9 +1226,11 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     surface === desert ? 70 : 130,
     'understory',
     {
+      ...nearTrees,
       notClasses: wildExclusions,
       minSpacing: 0.9,
-      avoid: { roads: 2, buildings: 2, water: 0.6 },
+      // Clear of the water by more than a mole or a quay is wide, so harbor walls stay bare.
+      avoid: { roads: 2, buildings: 2, water: 6 },
       clustering: { ...brushClustering, scale: 34, threshold: 0.44 },
     },
   );
@@ -1014,7 +1260,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     {
       notClasses: wildExclusions,
       minSpacing: 1.2,
-      avoid: { roads: 3, buildings: 3, water: 1 },
+      avoid: { roads: 3, buildings: 3, water: 6 },
       clustering: { scale: 70, threshold: 0.5, contrast: 2.4, seedOffset: 43 },
     },
   );
@@ -1042,6 +1288,32 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
         width: plantWidths.get(entry.model),
       })),
     });
+  // A region that shares most of another habitat's planting is a profile that changes that
+  // scatter's rules (RegionalProfile.rules), not a scatter of its own: about 5 KB, not 58.
+  if (variantOf) {
+    const base = scatters.find((entry) => entry.id === `molen.ecology.scatter.${variantOf}`);
+    if (!base) throw new Error(`${name} varies ${variantOf}, which is not defined above it`);
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const changed = rules.filter((rule) => {
+      const own = base.rules.find((entry) => entry.id === rule.id);
+      return !same(own, rule);
+    });
+    const omitted = base.rules
+      .filter((rule) => !rules.some((entry) => entry.id === rule.id))
+      .map((rule) => rule.id);
+    profiles.push({
+      id: `molen.ecology.habitat.${name}`,
+      title,
+      priority,
+      match,
+      scatter: base.id,
+      ...(same(surfacePalette, base.surface) ? {} : { surface: surfacePalette }),
+      ...(changed.length ? { rules: changed } : {}),
+      ...(omitted.length ? { omitRules: omitted } : {}),
+      agriculture: agricultureForHabitat(name),
+    });
+    return;
+  }
   scatters.push({
     format: 'molen/scatter@1',
     id,
@@ -1051,9 +1323,9 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     surface: surfacePalette,
     defaults: {
       avoid: { roads: 5, buildings: 3, water: 1.5 },
-      slopeMax: 0.8,
+      slopeMax: 0.4,
       // Thinned distant crowns widen so canopy still covers the ground seen from the air.
-      lod: { keepByTier: [1, 0.5, 0.2, 0.065], maxInstancesPerBatch: 9000, coverGrowth: 2.2 },
+      lod: { keepByTier: [1, 0.5, 0.2, 0.065], maxInstancesPerBatch: 12_000, coverGrowth: 2.2 },
     },
     rules,
     ...(streetTrees ? { streetTrees } : {}),
@@ -1388,10 +1660,18 @@ habitat(
   'steppe',
   'Temperate grassland and steppe',
   { biomes: [8] },
-  ['poplar'],
+  // Woods on the steppe are river bottoms and planted belts, and its towns plant broad crowns:
+  // poplars alone drew every park and wood from Odesa to Denver as columns.
+  [['poplar', 2], ['oak', 2], 'birch', 'pine'],
   ['dry_scrub'],
   ['dry_grass'],
-  { surface: dry, forestDensity: 80, openDensity: 0.3 },
+  {
+    surface: dry,
+    forestDensity: 80,
+    openDensity: 0.3,
+    parkTrees: [['street_maple', 3], ['oak', 2], 'poplar'],
+    riparian: [['willow', 2], ['cottonwood', 2], 'poplar'],
+  },
 );
 habitat(
   'flooded_grassland',
@@ -1484,19 +1764,45 @@ habitat(
     priority: 20,
     surface: dry,
     surfacePalette: africanSavannaTowns,
+    scatteredFieldTrees: true,
     forestDensity: 65,
     openDensity: 0.55,
     grasslandTrees: 6,
   },
 );
-// The Sudanian and Sahelian savannas (Bamako, Ouagadougou, Niamey, Kano, N'Djamena, Khartoum):
-// the African savanna's plants on a lighter, redder laterite than the south and east's.
+// The Sahel (Niamey's north, Kano, Zinder, El Fasher) and the Mandara plateau: the African savanna's
+// plants on a lighter, redder laterite than the south and east's.
 repaint(
   'sahelian_savanna',
-  'Sudanian and Sahelian savanna',
-  { ecoregions: [43, 49, 53, 62] },
+  'Sahelian savanna',
+  { ecoregions: [49, 53] },
   'african_savanna',
   sahelTowns,
+);
+// The Sudanian belt south of it (Bamako, Manantali, Ouagadougou, northern Ghana to South Sudan)
+// takes twice the Sahel's rain: the same towns of laterite, in a savanna of broadleaf trees and
+// shrubs rather than grass and thorn.
+habitat(
+  'sudanian_savanna',
+  'Sudanian savanna woodland',
+  { ecoregions: [43, 62] },
+  [
+    ['miombo', 3],
+    ['acacia', 2],
+    ['baobab', 0.4],
+  ],
+  ['dry_scrub'],
+  ['savanna_grass'],
+  {
+    priority: 40,
+    variantOf: 'african_savanna',
+    surface: dry,
+    surfacePalette: sahelTowns,
+    scatteredFieldTrees: true,
+    forestDensity: 65,
+    openDensity: 0.55,
+    grasslandTrees: 6,
+  },
 );
 habitat(
   'african_desert',
@@ -1575,6 +1881,7 @@ habitat(
   {
     priority: 40,
     surface: dry,
+    scatteredFieldTrees: true,
     forestDensity: 100,
     grasslandTrees: 4,
     parkTrees: [['eucalyptus', 4], 'warm_evergreen'],
@@ -1607,7 +1914,14 @@ habitat(
   [],
   ['heath'],
   ['dry_grass'],
-  { priority: 40, surface: cold, openDensity: 0.3, orchard: [], parkTrees: [] },
+  // Treeless by nature, but Christchurch and the plains' towns plant oaks, poplars and willows.
+  {
+    priority: 40,
+    surface: cold,
+    openDensity: 0.3,
+    orchard: [],
+    parkTrees: [['oak', 3], ['street_maple', 2], 'poplar'],
+  },
 );
 // Puget lowland and Cascade second growth: Douglas-fir over western redcedar and hemlock, with
 // bigleaf maple and red alder in gaps and along streams, so evergreens hold nearly nine crowns in
@@ -1784,7 +2098,7 @@ habitat(
 habitat(
   'california_chaparral',
   'California oak woodland and chaparral',
-  { ecoregions: [422, 423, 424] },
+  { ecoregions: [385, 422, 423, 424] },
   ['oak', 'pine'],
   ['chaparral'],
   ['dry_grass'],
@@ -1889,6 +2203,166 @@ habitat(
   { priority: 40, forestDensity: 145, parkTrees: ['maple', 'oak'] },
 );
 
+// Europe's lowland towns and farmland hold about a third of the trees the eastern United States'
+// do over the same mapped ground (canopy-shares.mjs), so they share its plants, not its density.
+habitat(
+  'european_broadleaf',
+  'European broadleaf lowland',
+  { realms: ['Palearctic'], biomes: [4] },
+  [['oak', 3], ['beech', 2], 'birch'],
+  ['scrub'],
+  ['grass', 'fern'],
+  { variantOf: 'temperate', priority: 20 },
+);
+// Britain, Ireland, the Low Countries and Atlantic France: the same towns on ground that stays green.
+habitat(
+  'atlantic_lowland',
+  'Atlantic European lowland',
+  { ecoregions: [651, 663, 664, 672, 691] },
+  [['oak', 3], ['beech', 2], 'birch'],
+  ['scrub'],
+  ['grass', 'fern'],
+  { variantOf: 'temperate', priority: 40 },
+);
+// RESOLVE files the eastern prairies, the southeastern coastal plain, the Pampas and the Willamette
+// under temperate grassland, for what grew there before the plough. What stands there now is town
+// canopy, oak and river-bottom woods and pine plantation, under rain that keeps the grass green, so
+// none of them takes the steppe's dry ground or its poplars.
+habitat(
+  'prairie_parkland',
+  'Prairie parkland and river-bottom woods',
+  { ecoregions: [387, 388, 389, 390, 392, 395, 397, 401] },
+  [['oak', 4], ['cottonwood', 2], 'maple'],
+  ['scrub'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'temperate',
+    priority: 40,
+    forestDensity: 130,
+    parkTrees: [['oak', 3], ['street_maple', 3], 'maple'],
+    riparian: [
+      ['cottonwood', 3],
+      ['willow', 2],
+    ],
+  },
+);
+habitat(
+  'southeastern_pine',
+  'Southeastern pine and oak woodland',
+  { ecoregions: [347, 363, 393, 399, 400] },
+  [['pine', 4], ['oak', 2], 'warm_evergreen'],
+  ['scrub'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'temperate',
+    priority: 40,
+    forestDensity: 165,
+    parkTrees: [['oak', 3], ['pine', 2], 'warm_evergreen'],
+    riparian: [['willow', 2], 'cottonwood'],
+  },
+);
+// The north woods, from Lake Superior to Maine and the Maritimes: spruce and fir among birch, maple
+// and pine. The continent's plain temperate forest (oak, beech, birch) has no conifer in it.
+habitat(
+  'northwoods',
+  'Great Lakes and Acadian mixed forest',
+  { ecoregions: [333, 338, 344] },
+  [['spruce', 3], ['birch', 3], ['maple', 2], ['pine', 2], 'fir'],
+  ['scrub'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'temperate',
+    priority: 40,
+    forestDensity: 175,
+    parkTrees: [['maple', 2], ['spruce', 2], 'birch', 'pine'],
+    riparian: [['alder', 2], 'birch'],
+  },
+);
+// The Pampas had no trees of their own: estancia groves, windbreaks and avenues are planted
+// eucalyptus, poplar and willow, and the cities' streets and parks evergreen and broadleaf shade.
+habitat(
+  'pampas',
+  'Pampas grassland and planted groves',
+  { ecoregions: [575, 576] },
+  [['eucalyptus', 3], 'poplar', 'willow'],
+  ['scrub'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'temperate',
+    priority: 40,
+    forestDensity: 110,
+    parkTrees: [['avenue_evergreen', 3], ['street_maple', 2], 'eucalyptus'],
+    riparian: [['willow', 3], 'poplar'],
+  },
+);
+habitat(
+  'willamette',
+  'Willamette oak and fir valley',
+  { ecoregions: [403] },
+  [['douglas_fir', 4], ['oak', 2], 'bigleaf_maple'],
+  ['scrub'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'pacific_coastal',
+    priority: 40,
+    forestDensity: 160,
+    parkTrees: [['douglas_fir', 3], ['bigleaf_maple', 2], ['street_maple', 2], 'oak'],
+    riparian: [['cottonwood', 3], ['alder', 2], 'willow'],
+    residentialTrees: 50,
+    openTrees: 45,
+    crownScale: 1.2,
+  },
+);
+// Caribbean Venezuela and Colombia, the Netherlands Antilles and the Motagua valley: dry forest and
+// thorn scrub whose towns stand under rain trees, mangoes and palms. The American desert's mesquite
+// and bare ground stood in Caracas's parks and on the green wall of the Ávila. Its mangrove coast
+// keeps the mangrove habitat.
+habitat(
+  'caribbean_dry_forest',
+  'Caribbean dry forest and thorn scrub',
+  { ecoregions: [597, 599, 602, 603, 605, 606] },
+  [['dry_tropical', 3], ['tropical_understory', 2], 'acacia'],
+  [['scrub', 4], ['dry_scrub', 2], 'column_cactus'],
+  ['dry_grass'],
+  {
+    variantOf: 'rainforest',
+    priority: 40,
+    surface: dry,
+    forestDensity: 130,
+    openTrees: 14,
+    parkTrees: [['avenue_evergreen', 3], ['tropical_canopy', 2], 'coconut'],
+    homeTrees: [['avenue_evergreen', 2], ['fruit_tree', 2], 'coconut'],
+    riparian: ['avenue_evergreen'],
+    crownScale: 1.25,
+  },
+);
+// The Sundarbans' mangrove polygon reaches some 80 km inland over the Bengal delta's villages
+// (Bagerhat, Khulna, Barisal): coconut, betel-like palms and mango groves round ponds and rice,
+// with mangrove only where the map says so.
+habitat(
+  'bengal_delta',
+  'Bengal delta village groves',
+  { ecoregions: [323] },
+  [['avenue_evergreen', 3], ['coconut', 2], 'forest_palm', 'tropical_understory'],
+  ['tropical_understory', 'bamboo'],
+  ['grass', 'fern'],
+  {
+    variantOf: 'south_asian_monsoon',
+    priority: 40,
+    surface: wet,
+    forestDensity: 170,
+    openTrees: 40,
+    residentialTrees: 60,
+    parkTrees: [
+      ['avenue_evergreen', 3],
+      ['coconut', 2],
+    ],
+    homeTrees: [['coconut', 2], ['avenue_evergreen', 2], 'fruit_tree'],
+    riparian: ['coconut'],
+    crownScale: 1.2,
+  },
+);
+
 // What washes up and grows on beaches, on top of each habitat's own plants (the `shore` channel):
 // much the same along most of the world's coasts, so kept once rather than in every habitat. A
 // wrack line of seaweed, shells and cobbles a few metres above the water, driftwood above it, and
@@ -1915,7 +2389,7 @@ function shore(name, title, match, priority, { wrack, driftwood, back }) {
     defaults: {
       avoid: { roads: 1.5, buildings: 2, water: 2 },
       slopeMax: 0.5,
-      lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 9000 },
+      lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 12_000 },
     },
     rules: [
       // Urban beaches are often a strip 10-30 m wide between the water and a promenade.
@@ -2010,6 +2484,169 @@ profiles.push({
   agriculture: agricultureForHabitat('temperate'),
 });
 
+// Wild and farmed ground takes its measured color, last, so every palette above gets it. The labels
+// are `fixed`: a host's one palette for the whole world would paint them all as its own country.
+// Palettes matched to photographs keep their wild ground, and `fixed` open ground is a town's.
+const matchedPalettes = new Set(['pacific_coastal', 'pacific_hypermaritime', 'aravalli_thorn']);
+const WET_LIFT = 6;
+const BARREN_LIFT = 17;
+const SOIL_LIFT = 13;
+const FLOOR_LIFT = 5;
+const measuredSurface = (name, surface) => {
+  const ground = measuredGround[name] ?? {};
+  const labels = measuredLabels[name] ?? {};
+  const matched = matchedPalettes.has(name);
+  // Crops and scrub are painted where a map says so and where a classification does: both readings.
+  const read = (label) =>
+    ground[label] && labels[label]
+      ? mixed(ground[label], labels[label], 0.5)
+      : (ground[label] ?? labels[label]);
+  const farmland = paintedGround(read('farmland') ?? measuredFarmland);
+  const wild = matched ? {} : { ...ground };
+  delete wild.farmland;
+  if (!matched && read('scrub')) wild.scrub = read('scrub');
+  const colors = {
+    farmland,
+    crop: farmland,
+    vineyard: farmland,
+    wetland: paintedGround(labels.wetland ?? measuredWetland, WET_LIFT),
+  };
+  // The floor under planted woods: their own shade is not on it where trees cast none (far off).
+  if (!matched && measuredWoods[name]) {
+    colors.forest = paintedGround(measuredWoods[name], FLOOR_LIFT);
+    colors.wood = colors.forest;
+  }
+  for (const [label, hex] of Object.entries(wild)) colors[label] = paintedGround(hex);
+  if (!matched) {
+    if (labels.meadow) colors.meadow = paintedGround(labels.meadow);
+    else if (colors.grassland) colors.meadow = colors.grassland;
+    colors.bare_rock = paintedGround(labels.bare_rock ?? ground.barren ?? measuredRock);
+    if (labels.sand) colors.sand = paintedGround(labels.sand);
+  }
+  colors.beach = paintedGround(labels.beach ?? measuredBeach);
+  // Too little bare ground to measure: worn earth among that grass, not a desert's pale stone.
+  if (wild.grassland && !wild.barren) colors.barren = paintedGround(wild.grassland, BARREN_LIFT);
+  // Too little scrub to measure: its grassland, a little darker.
+  if (wild.grassland && !wild.scrub) colors.scrub = paintedGround(wild.grassland, 5);
+  const fixed = [...new Set([...(surface.fixed ?? []), ...Object.keys(colors)])];
+  // What nothing names is mostly rough grass.
+  const open =
+    colors.grassland && !surface.fixed?.includes('open_ground') ? colors.grassland : undefined;
+  return {
+    ...surface,
+    ...(open ? { default: open } : {}),
+    colors: { ...surface.colors, ...(open ? { open_ground: open } : {}), ...colors },
+    fixed,
+  };
+};
+// Yards matched to orthophotos of their own: Puget Sound's, and Yuma's of gravel and dry soil.
+const matchedYards = new Set([
+  'pacific_coastal',
+  'pacific_hypermaritime',
+  'desert',
+  'american_desert',
+  'sonoran',
+]);
+// Lawns take the color of the habitat's own town grass, so a park in Delhi is not a park in Dublin.
+// Not `fixed`: how green its turf is stays a host's to say. Labels a palette fixes are not lawn there.
+const withLawns = (name, surface) => {
+  if (name === 'aravalli_thorn') return surface;
+  const lawns = lawnColors(name);
+  if (matchedYards.has(name)) delete lawns.residential;
+  // Straw belongs to its own season; the rest of the year that grass is as green as a park's.
+  if (lawns.park && surface.seasons?.some(({ colors: season }) => season.grass))
+    lawns.grass = lawns.park;
+  const own = Object.entries(lawns).filter(([label]) => !surface.fixed?.includes(label));
+  return { ...surface, colors: { ...surface.colors, ...Object.fromEntries(own) } };
+};
+// The habitat's rivers, open water and ponds as measured, except where a color was matched to
+// photographs.
+const withWater = (name, { water: _, river: __, pond: ___, ...surface }, matched) => {
+  const { river, open, pond = measuredPond } = measuredWater[name] ?? {};
+  const water = matched ?? (open && waterTint(open));
+  return {
+    ...surface,
+    ...(water ? { water } : {}),
+    ...(river ? { river: waterTint(river, true) } : {}),
+    pond: waterTint(pond, true),
+  };
+};
+const matchedWater = new Map(scatters.map((scatter) => [scatter.id, scatter.surface?.water]));
+for (const scatter of scatters) {
+  const own = scatter.id.split('.').at(-1);
+  if (own.startsWith('shore_') || own === 'ice' || !scatter.surface) continue;
+  const name = own === 'stockholm_woodland' ? 'boreal' : own;
+  scatter.surface = withWater(
+    name,
+    withLawns(name, measuredSurface(name, scatter.surface)),
+    matchedWater.get(scatter.id),
+  );
+}
+for (const profile of profiles) {
+  const name = profile.id.split('.').at(-1);
+  const base = scatters.find((scatter) => scatter.id === profile.scatter);
+  if (base === undefined || base.id.endsWith(`.${name}`)) continue;
+  if (!measuredGround[name] && !measuredWater[name] && !measuredLawns[name]) continue;
+  const matched = profile.surface ? profile.surface.water : matchedWater.get(base.id);
+  const surface = profile.surface ?? base.surface;
+  profile.surface = withWater(
+    name,
+    withLawns(name, measuredGround[name] ? measuredSurface(name, surface) : surface),
+    matched,
+  );
+}
+// Town ground north of the Mediterranean. In orthophotos of 46 zoom-15 tiles of Dutch, German, Swiss
+// and Belgian towns the ground between buildings (courts, setts, sheds' roofs, their shade) reads
+// 3 to 22 L* darker than the streets, where in Spain and the United States it is as light or
+// lighter; drawn with the shared paving it stood 25 lighter. Fixed: a host's one paving for all
+// the world would bring that back.
+const northernTownGround = {
+  urban_ground: '#72706b',
+  urban_area: '#7f7c75',
+  commercial: '#87837a',
+  retail: '#87837a',
+  civic: '#8b877d',
+  industrial: '#7d7972',
+};
+const northernTowns = new Set(['european_broadleaf', 'atlantic_lowland', 'siberian_boreal']);
+for (const entry of [...scatters, ...profiles]) {
+  if (!entry.surface || !northernTowns.has(entry.id.split('.').at(-1))) continue;
+  entry.surface = {
+    ...entry.surface,
+    colors: { ...entry.surface.colors, ...northernTownGround },
+    fixed: [...new Set([...(entry.surface.fixed ?? []), ...Object.keys(northernTownGround)])],
+  };
+}
+// Named waters whose reading differs from the rivers and lakes around them.
+const waters = waterCourses.flatMap(({ id, title, reach, path }) => {
+  const { river, open } = measuredCourses[id] ?? {};
+  if (!river && !open) return [];
+  return [
+    {
+      id: `molen.ecology.water.${id}`,
+      title,
+      path,
+      reach: reach * 1000,
+      ...(open ? { water: waterTint(open) } : {}),
+      ...(river ? { river: waterTint(river, true) } : {}),
+    },
+  ];
+});
+
+// Grazed and mown fields: the country's mapped meadows, else its wild grass.
+const pastureOf = (name) => measuredLabels[name]?.meadow ?? measuredGround[name]?.grassland;
+// The soil between rows, a little paler than the field it lies in; a mix with its own keeps it.
+const withSoil = (profile, name) =>
+  profile.agriculture && !profile.agriculture.soil
+    ? {
+        ...profile,
+        agriculture: {
+          ...profile.agriculture,
+          soil: paintedSoil(measuredGround[name]?.farmland ?? measuredFarmland, SOIL_LIFT),
+          ...(pastureOf(name) ? { pasture: paintedGround(pastureOf(name)) } : {}),
+        },
+      }
+    : profile;
 const agriculturalProfiles = agricultureOverrides(
   JSON.parse(await readFile(new URL('ecoregions.json', root), 'utf8')).regions,
 );
@@ -2020,10 +2657,16 @@ const doc = {
   title: 'Global habitat and procedural plant foundation',
   requires: [],
   overrides: [],
-  profiles: [...profiles, ...agriculturalProfiles],
+  profiles: [
+    ...profiles.map((profile) => withSoil(profile, profile.id.split('.').at(-1))),
+    ...agriculturalProfiles.map((profile) =>
+      withSoil(profile, FARMED_GROUND[profile.id.split('.').at(-1)]),
+    ),
+  ],
   scatters,
-  plants,
-  crops: agricultureCrops(),
+  waters,
+  plants: plants.map(plantedTones),
+  crops: agricultureCrops().map(croppedTones),
 };
 // This generated download is read through its authoring source; keep the existing data budget.
 const bytes = `${JSON.stringify(doc)}\n`;

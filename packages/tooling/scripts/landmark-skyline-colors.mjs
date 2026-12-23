@@ -1,5 +1,5 @@
 // Skyline face colors baked from the master as it is drawn up close.
-import { GLASS_SHEEN, SHARED_MATERIAL_MEANS } from '../../worldgen/dist/kernel.mjs';
+import { GLASS_SHEEN, SHARED_MATERIAL_MEANS, tintHueOnce } from '../../worldgen/dist/kernel.mjs';
 
 const SHARED_PREFIX = 'matgraph:molen.worldgen.material.';
 // The slots StructureModelLibrary.bindSurfaces binds to shared textured materials.
@@ -33,13 +33,14 @@ export function sharedSurface(primitive) {
 /**
  * How a primitive's material colors it at runtime: `tone` multiplies its vertex colors, or, for
  * textured glass (drawn untinted, with its sky reflection), replaces them. A shared surface's
- * tint multiplies its graph's mean; any other material draws its own base color factor.
+ * tint multiplies its graph's mean, their hue counted once (`hueOnce`: StructureModelLibrary
+ * settles the tint the same way); any other material draws its own base color factor.
  */
 function tone(primitive) {
   const shared = sharedSurface(primitive);
   if (shared?.glass)
     return { tone: shared.mean.map((value) => value + GLASS_SHEEN), untinted: true };
-  if (shared) return { tone: [...shared.mean], untinted: false };
+  if (shared) return { tone: [...shared.mean], untinted: false, hueOnce: true };
   return {
     tone: (primitive.getMaterial()?.getBaseColorFactor() ?? [1, 1, 1, 1]).slice(0, 3),
     untinted: false,
@@ -74,7 +75,7 @@ function sourceTriangles(parts) {
         matrix[4] * (matrix[1] * matrix[10] - matrix[9] * matrix[2]) +
         matrix[8] * (matrix[1] * matrix[6] - matrix[5] * matrix[2]) <
       0;
-    const { tone: surfaceTone, untinted } = tone(primitive);
+    const { tone: surfaceTone, untinted, hueOnce } = tone(primitive);
     const sided = material?.getDoubleSided() ? 0 : 1;
     const position = primitive.getAttribute('POSITION');
     const tint = untinted ? undefined : primitive.getAttribute('COLOR_0');
@@ -98,7 +99,9 @@ function sourceTriangles(parts) {
           sum[2] += 1;
         }
       }
-      for (let a = 0; a < 3; a++) colors[t * 3 + a] = (sum[a] / 3) * surfaceTone[a];
+      const tinted = [sum[0] / 3, sum[1] / 3, sum[2] / 3];
+      const drawn = hueOnce ? tintHueOnce(tinted, surfaceTone) : tinted;
+      for (let a = 0; a < 3; a++) colors[t * 3 + a] = drawn[a] * surfaceTone[a];
       single[t] = sided;
       t++;
     }

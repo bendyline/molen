@@ -18,6 +18,8 @@ import type {
   ResolvedStylePack,
 } from '@bendyline/molen-worldgen/kernel';
 import type { BuildingPiece } from './building-parts';
+import { buildingLabels } from './labels';
+import { isWorship } from './worship';
 
 export type BuildingUse =
   | 'mall'
@@ -114,6 +116,9 @@ const TENANTS: ReadonlySet<string> = new Set([
   'ice_cream',
   'confectionery',
 ]);
+/** Building labels that settle what a tall block holds, ahead of the land under it. */
+const HOME_LABELS: ReadonlySet<string> = new Set(['apartments', 'residential', 'dormitory']);
+const WORK_LABELS: ReadonlySet<string> = new Set(['office', 'commercial']);
 const LAND_USES: Readonly<Record<string, BuildingUse>> = {
   school: 'school',
   university: 'school',
@@ -259,6 +264,35 @@ const ROW_TENANTS: ReadonlySet<BuildingUse> = new Set([
   'theatre',
   'cinema',
 ]);
+/**
+ * Uses an old town houses in its own kind of building: its hotels, offices, schools, theatres,
+ * museums and town halls stand under the same roofs as its flats. The rest (a hospital, a station,
+ * a sports hall, a mall, a skyscraper) are shaped by what they do wherever they are.
+ */
+const TOWN_USES: ReadonlySet<BuildingUse> = new Set([
+  'hotel',
+  'office',
+  'school',
+  'museum',
+  'library',
+  'civic',
+  'theatre',
+]);
+/** Of those, the ones a region builds as its public buildings (its family's `civic` style). */
+const PUBLIC_USES: ReadonlySet<BuildingUse> = new Set([
+  'school',
+  'museum',
+  'library',
+  'civic',
+  'theatre',
+]);
+/**
+ * Storeys a style must still roof with slopes for its region to be an old town of blocks. Where
+ * slopes stop at two or three, the houses are pitched and the town's blocks are flat already.
+ */
+const TOWN_ROOF_LEVELS = 4;
+/** Past this footprint a named use is a complex with a plan of its own, m². */
+const TOWN_BLOCK_AREA = 4000;
 /** A mapped height from which a lodging is a hotel block whatever its footprint, meters. */
 const HOTEL_HEIGHT = 15;
 /** Below this, a mapped use on land like a campus is a shed, not a teaching block. */
@@ -446,6 +480,14 @@ export function associateBuildingUses(
         halls.push({ piece, evidence: { use, source: 'occupant', ...named } });
     }
   }
+  // The map's own class for the footprint, where no point of interest names a faith.
+  for (const { piece } of [...solid, ...chapels])
+    if (found.get(piece)?.source !== 'identity' && isWorship(buildingLabels(piece.feature)))
+      found.set(piece, {
+        use: 'place_of_worship',
+        source: 'identity',
+        ...(piece.feature.name !== undefined ? { name: piece.feature.name } : {}),
+      });
   // A prayer room above a row of shops does not make the row a temple.
   for (const { piece, evidence } of halls)
     if (!found.has(piece) && (tenants.get(piece) ?? 0) === 0) found.set(piece, evidence);
@@ -469,8 +511,11 @@ export function associateBuildingUses(
     }
     if (known !== undefined) continue;
     // A richer source that names the use outright needs no argument.
-    const named = USE_BY_POI[piece.feature.subclass ?? ''];
-    if (named !== undefined) {
+    const labels = buildingLabels(piece.feature);
+    const named =
+      USE_BY_POI[piece.feature.subclass ?? ''] ??
+      labels.map((label) => USE_BY_POI[label]).find((use) => use !== undefined);
+    if (named !== undefined && named !== 'apartments') {
       found.set(piece, { use: named, source: 'identity' });
       continue;
     }
@@ -479,13 +524,25 @@ export function associateBuildingUses(
       continue;
     }
     const context = contextOf(piece);
-    const land = context !== undefined ? LAND_USES[context] : undefined;
+    const homes = labels.some((label) => HOME_LABELS.has(label));
+    // A hall of residence on a campus is flats, whatever the land teaches.
+    const land = context !== undefined && !homes ? LAND_USES[context] : undefined;
     if (land !== undefined && area >= MIN_CAMPUS_AREA) {
       found.set(piece, { use: land, source: 'land' });
       continue;
     }
-    const form = fromForm(metersHigh(piece), context);
-    if (form !== undefined) found.set(piece, { use: form, source: 'form' });
+    // Flats and offices the map calls that are towers of them whatever land they stand on.
+    const form = fromForm(
+      metersHigh(piece),
+      homes
+        ? 'residential'
+        : labels.some((label) => WORK_LABELS.has(label))
+          ? 'commercial'
+          : context,
+    );
+    if (named !== undefined && form !== 'apartment_tower')
+      found.set(piece, { use: named, source: 'identity' });
+    else if (form !== undefined) found.set(piece, { use: form, source: 'form' });
   }
   return found;
 }
@@ -514,8 +571,36 @@ export function useOwnsExterior(
 }
 
 /**
+ * The style an old town gives a named use, when the building already has one of its region's: a
+ * hotel in Venice or an office in Prague is a building of that town, under its roof, while the
+ * worldwide exteriors are modern and flat-roofed. The region's style says which towns those are:
+ * one that pitches the roofs of its blocks up to some number of storeys ({@link TOWN_ROOF_LEVELS}
+ * at least). A building taller than that is modern there too, and takes its use's exterior.
+ */
+function townStyle(
+  current: string | undefined,
+  use: BuildingUse,
+  styles: ResolvedStylePack['archstyles'],
+  scale: { area: number; height?: number },
+): string | undefined {
+  if (current === undefined || !TOWN_USES.has(use) || scale.area > TOWN_BLOCK_AREA)
+    return undefined;
+  let pitchedLevels = 0;
+  for (const choice of styles[current]?.roof.choices ?? [])
+    if (choice.type !== 'flat')
+      pitchedLevels = Math.max(pitchedLevels, choice.when?.levelsMax ?? 0);
+  if (pitchedLevels < TOWN_ROOF_LEVELS) return undefined;
+  if (scale.height !== undefined && scale.height > (pitchedLevels + 0.5) * STOREY) return undefined;
+  if (!PUBLIC_USES.has(use)) return current;
+  const family = /^(.*\.regional\.[^.]+)\./.exec(current)?.[1];
+  const civic = family === undefined ? undefined : `${family}.civic`;
+  return civic !== undefined && styles[civic] !== undefined ? civic : current;
+}
+
+/**
  * Give a building request its use. Packs without the style keep their architecture, and so does
  * a building too small to be anything but an ordinary one the use occupies (`scale`, when given).
+ * In an old town the use keeps its region's own building ({@link townStyle}).
  */
 export function applyBuildingUse(
   request: BuildingRequest,
@@ -530,8 +615,12 @@ export function applyBuildingUse(
   const style = USE_STYLES[evidence.use];
   if (style === undefined) return;
   // A regional place of worship is already in its region's stone and roof: keep it.
-  if (evidence.use === 'place_of_worship' && /.worship(.|$)/.test(request.style ?? '')) return;
-  if (styles[style] !== undefined) request.style = style;
+  if (evidence.use === 'place_of_worship' && /\.(worship|temple)(\.|$)/.test(request.style ?? ''))
+    return;
+  const town =
+    scale !== undefined ? townStyle(request.style, evidence.use, styles, scale) : undefined;
+  if (town !== undefined) request.style = town;
+  else if (styles[style] !== undefined) request.style = style;
   request.labels = [evidence.use, ...request.labels];
 }
 

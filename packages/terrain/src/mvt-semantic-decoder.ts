@@ -9,8 +9,10 @@ import {
 import Pbf from 'pbf';
 import { TERRAIN_LEVELS_FROM_HEIGHT_TAG } from './building-heights';
 import type { TerrainSemanticTileDecodeContext, TerrainSemanticTileDecoder } from './package-types';
+import { polygonPointTest } from './polygon';
 import {
   createEmptyTerrainSemanticTile,
+  type TerrainBuildingAppearance,
   type TerrainBuildingFeature,
   type TerrainLandcoverFeature,
   type TerrainPlaceFeature,
@@ -42,6 +44,11 @@ export interface TerrainMvtSemanticLayerNames {
    * `places`. Absent or empty reads none.
    */
   place?: readonly string[];
+  /**
+   * Layers holding cliffs as lines (a land cover class of `cliff`), read with the land cover into
+   * the tile's `cliffs`. Absent or empty reads none.
+   */
+  cliff?: readonly string[];
 }
 
 export interface TerrainMvtSemanticPropertyNames {
@@ -100,6 +107,7 @@ const DEFAULT_LAYERS: TerrainMvtSemanticLayerNames = {
   building: ['building'],
   poi: ['poi'],
   place: ['place'],
+  cliff: [],
 };
 
 const PROTOMAPS_LAYERS: TerrainMvtSemanticLayerNames = {
@@ -109,6 +117,8 @@ const PROTOMAPS_LAYERS: TerrainMvtSemanticLayerNames = {
   building: ['buildings'],
   poi: ['pois'],
   place: ['places'],
+  // A cliff is a line of the `earth` layer, beside the land polygons.
+  cliff: ['earth'],
 };
 
 const DEFAULT_PROPERTIES: TerrainMvtSemanticPropertyNames = {
@@ -132,7 +142,7 @@ const DEFAULT_PROPERTIES: TerrainMvtSemanticPropertyNames = {
   tunnelFloorElevation: ['tunnel_floor_elevation'],
   tunnelClearance: ['tunnel_clearance', 'tunnel_height'],
   buildingClass: ['kind', 'class', 'building'],
-  buildingSubclass: ['kind_detail', 'subclass', 'building:use'],
+  buildingSubclass: ['kind_detail', 'subclass', 'building:use', 'class', 'subtype'],
   buildingHeight: ['height', 'render_height', 'building:height'],
   buildingMinHeight: ['min_height', 'render_min_height', 'building:min_height'],
   buildingLevels: ['levels', 'building:levels'],
@@ -388,6 +398,22 @@ function decodeLandcover(
   });
 }
 
+/** Mapped cliffs, which a renderer paints with the land cover (`TerrainSemanticTile.cliffs`). */
+function decodeCliffs(
+  vectorTile: VectorTile,
+  result: TerrainSemanticTile,
+  layers: TerrainMvtSemanticLayerNames,
+  properties: TerrainMvtSemanticPropertyNames,
+  budget: DecodeBudget,
+): void {
+  const cliffs: TerrainSemanticLine[] = [];
+  forEachFeature(vectorTile, layers.cliff ?? [], budget, (feature) => {
+    if (stringProperty(feature.properties, properties.landcoverClass, '') === 'cliff')
+      cliffs.push(...featureLines(feature, budget));
+  });
+  if (cliffs.length > 0) result.cliffs = cliffs;
+}
+
 function decodeWater(
   vectorTile: VectorTile,
   result: TerrainSemanticTile,
@@ -411,6 +437,34 @@ function decodeWater(
       ...(width !== undefined && width > 0 ? { width } : {}),
     };
     result.water.push(decoded);
+  });
+  result.water = withoutSeaDocks(result.water);
+}
+
+/**
+ * The water without the docks mapped over the open sea: a harbor's berth (`waterway=dock`) lies on
+ * the sea it is part of. Drawn as water of its own it was a second, still surface in the rivers'
+ * color, a square on Valparaíso's bay. A dock the coastline leaves out keeps its water.
+ */
+function withoutSeaDocks(water: TerrainWaterFeature[]): TerrainWaterFeature[] {
+  const isDock = (feature: TerrainWaterFeature): boolean =>
+    feature.class === 'dock' || feature.subclass === 'dock';
+  if (!water.some(isDock)) return water;
+  const sea = water
+    .filter((feature) => feature.class === 'ocean' || feature.class === 'sea')
+    .flatMap((feature) => feature.polygons ?? [])
+    .map(polygonPointTest);
+  if (sea.length === 0) return water;
+  return water.flatMap((feature) => {
+    if (!isDock(feature) || !feature.polygons) return [feature];
+    const polygons = feature.polygons.filter(({ outer }) => {
+      const over = outer.filter((point) => sea.some((holds) => holds(point))).length;
+      return over < outer.length * 0.75;
+    });
+    if (polygons.length === feature.polygons.length) return [feature];
+    if (polygons.length > 0) return [{ ...feature, polygons }];
+    const { polygons: _, ...rest } = feature;
+    return feature.lines?.length ? [rest] : [];
   });
 }
 
@@ -513,14 +567,19 @@ function decodeBuildings(
       linearUnitScale,
     );
     const levels = numberProperty(feature.properties, properties.buildingLevels);
-    const subclass = optionalStringProperty(feature.properties, properties.buildingSubclass);
+    const buildingClass = stringProperty(feature.properties, properties.buildingClass, 'building');
+    const finer = optionalStringProperty(feature.properties, properties.buildingSubclass);
+    // Where the class itself came from `class`, that property is not a finer one.
+    const subclass = finer === buildingClass ? undefined : finer;
     const layer = numberProperty(feature.properties, properties.buildingLayer);
     const name = optionalStringProperty(feature.properties, properties.buildingName);
+    const appearance = buildingAppearance(feature.properties);
     const decoded: TerrainBuildingFeature = {
       ...structureIdentity(feature.properties),
       ...(featureId(feature) !== undefined ? { id: featureId(feature) } : {}),
-      class: stringProperty(feature.properties, properties.buildingClass, 'building'),
+      class: buildingClass,
       ...(subclass !== undefined ? { subclass } : {}),
+      ...(appearance !== undefined ? { appearance } : {}),
       polygons,
       ...(height !== undefined && height >= 0 ? { height } : {}),
       ...(minHeight !== undefined && minHeight >= 0 ? { minHeight } : {}),
@@ -535,6 +594,31 @@ function decodeBuildings(
     result.buildings.push(decoded);
   });
 }
+
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+/** What a map says a building looks like: Overture's field names, then OpenStreetMap's keys. */
+function buildingAppearance(properties: MvtProperties): TerrainBuildingAppearance | undefined {
+  let appearance: TerrainBuildingAppearance | undefined;
+  for (const [field, names] of BUILDING_APPEARANCE) {
+    const value = optionalStringProperty(properties, names)?.toLowerCase();
+    if (value === undefined) continue;
+    if ((field === 'roofColor' || field === 'wallColor') && !HEX_COLOR.test(value)) continue;
+    appearance ??= {};
+    appearance[field] = value;
+  }
+  return appearance;
+}
+
+const BUILDING_APPEARANCE: ReadonlyArray<
+  readonly [keyof TerrainBuildingAppearance, readonly string[]]
+> = [
+  ['roofShape', ['roof_shape', 'roof:shape']],
+  ['roofColor', ['roof_color', 'roof:colour']],
+  ['roofMaterial', ['roof_material', 'roof:material']],
+  ['wallColor', ['facade_color', 'building:colour']],
+  ['wallMaterial', ['facade_material', 'building:material']],
+];
 
 /** Scripts written without spaces between words, and so without one where a run of them ends. */
 const UNSPACED_SCRIPTS: ReadonlySet<string> = new Set(['Han', 'Hiragana', 'Katakana']);
@@ -720,6 +804,7 @@ export function createTerrainMvtSemanticDecoder(
       const budget: DecodeBudget = { features: 0, points: 0, maxFeatures, maxPoints };
       if (context.content === 'landcover' || context.content === 'all') {
         decodeLandcover(vectorTile, result, layers, properties, classified, budget);
+        decodeCliffs(vectorTile, result, layers, properties, budget);
         if (context.content === 'landcover') return result;
       }
       const requested = new Set(context.layers);

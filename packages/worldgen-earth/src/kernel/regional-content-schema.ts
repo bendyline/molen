@@ -2,6 +2,7 @@ import { wildlifeSpeciesSchema } from '@bendyline/molen-ambient/kernel';
 import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
 import {
   plantPresetSchema,
+  scatterRuleSchema,
   scatterSchema,
   scatterSurfaceSchema,
   styleRuleSchema,
@@ -11,6 +12,7 @@ import { agricultureCropSchema, agricultureProfileSchema } from './agriculture-t
 import type { RegionalCatalogDoc } from './regional-content';
 
 const id = z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/);
+const color = z.string().regex(/^#[0-9a-f]{6}$/i, "must be '#rrggbb'");
 const strings = z.array(z.string().min(1)).min(1);
 const regionalMatchSchema = z.strictObject({
   biomes: z.array(z.int().min(0).max(14)).min(1).optional(),
@@ -33,6 +35,8 @@ export const regionalCatalogSchema: z.ZodType<RegionalCatalogDoc> = z.strictObje
       match: regionalMatchSchema,
       scatter: id.optional(),
       surface: scatterSurfaceSchema.optional(),
+      rules: z.array(scatterRuleSchema).min(1).optional(),
+      omitRules: strings.optional(),
       shore: id.optional(),
       buildings: z.array(styleRuleSchema).optional(),
       wildlife: id.optional(),
@@ -42,6 +46,32 @@ export const regionalCatalogSchema: z.ZodType<RegionalCatalogDoc> = z.strictObje
   scatters: z.array(scatterSchema),
   plants: z.array(plantPresetSchema).optional(),
   crops: z.array(agricultureCropSchema).optional(),
+  waters: z
+    .array(
+      z.strictObject({
+        id,
+        title: z.string().min(1),
+        path: z
+          .array(z.tuple([z.number().min(-180).max(180), z.number().min(-85).max(85)]))
+          .min(1)
+          .describe("The water's course as coarse [longitude, latitude] points."),
+        reach: z
+          .number()
+          .positive()
+          .max(200000)
+          .describe('Metres to either side of the path within which water is this one.'),
+        water: color
+          .optional()
+          .describe("Open water's color there, over the habitat's `surface.water`."),
+        river: color
+          .optional()
+          .describe("Still water's color there, over the habitat's `surface.river`."),
+      }),
+    )
+    .optional()
+    .describe(
+      "Named waters whose color is not their habitat's: a silty river, a clear lake. The nearest path within its own reach answers.",
+    ),
   animals: z.array(wildlifeSpeciesSchema).optional(),
   populations: z
     .array(

@@ -11,6 +11,7 @@ import {
   terrainPaintBeneath,
 } from '../src/linear-features';
 import {
+  TERRAIN_CONCRETE_DECK,
   TERRAIN_PAVING_CLASSES,
   TERRAIN_PAVING_FRESH,
   TERRAIN_PAVING_STRETCH,
@@ -134,6 +135,7 @@ describe('paving tone', () => {
       if (!before) return;
       expect(row.stretch).toBeLessThanOrEqual(before.stretch);
       expect(row.spread).toBeGreaterThanOrEqual(before.spread);
+      expect(row.lift).toBeLessThanOrEqual(before.lift);
     });
   });
 
@@ -147,8 +149,9 @@ describe('paving tone', () => {
       freewayMin = Math.min(freewayMin, tone);
       freewayMax = Math.max(freewayMax, tone);
     }
-    expect(freewayMin).toBeGreaterThanOrEqual(2 ** -freeway.spread - 1e-9);
-    expect(freewayMax).toBeLessThanOrEqual(2 ** freeway.spread + 1e-9);
+    // About a freeway's own color, paler than a street's.
+    expect(freewayMin).toBeGreaterThanOrEqual(2 ** (freeway.lift - freeway.spread) - 1e-9);
+    expect(freewayMax).toBeLessThanOrEqual(2 ** (freeway.lift + freeway.spread) + 1e-9);
     // Two streets crossing in the same cells take different tones, each its own along its length.
     let differ = 0;
     for (let i = 0; i < 200; i++) {
@@ -165,6 +168,21 @@ describe('paving tone', () => {
       terrainRoadPavingTone(10, 20, 1, 5, 'Pike St'),
     );
     expect(terrainRoadPavingTone(10, 20, 0, 5, 'Pike St')).toBe(1);
+    // A style of one tone (1910's dirt) draws every class in it.
+    expect(terrainRoadPavingTone(10, 20, 0, 0, 'I-5')).toBe(1);
+  });
+
+  it('leaves a bridge deck bare concrete where the country does, and tones it as its road elsewhere', () => {
+    const { lift, spread } = TERRAIN_CONCRETE_DECK;
+    for (let i = 0; i < 200; i++) {
+      const [x, z] = [i * 911, i * 577];
+      const deck = terrainRoadPavingTone(x, z, 1, 1, 'US 1', true);
+      expect(deck).toBeGreaterThanOrEqual(2 ** (lift - spread) - 1e-9);
+      expect(deck).toBeLessThanOrEqual(2 ** (lift + spread) + 1e-9);
+    }
+    // The palest arterial is still darker than an ordinary deck.
+    expect(2 ** (TERRAIN_PAVING_CLASSES[1]?.lift ?? 1)).toBeLessThan(2 ** (lift - spread));
+    expect(terrainRoadPavingTone(1, 2, 0, 1, 'US 1', true)).toBe(1);
   });
 
   it('gives lots their own tone, apart from the road lattice', () => {

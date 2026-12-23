@@ -13,7 +13,7 @@ import {
   PAVED_AREAS_MESH,
   tagAirportPavement,
 } from './airport-surfaces';
-import { curbCarsNear, curbParkingLineSide, curbParkingReserve } from './curb-parking';
+import { curbCarsNear, curbParkingCurbs, curbParkingLineSide } from './curb-parking';
 import { gradeHighwayBridges } from './highway-grading';
 import { hypot2 } from './hypot';
 import { joinTerrainLines, sampleTerrainLine } from './line-path';
@@ -232,6 +232,8 @@ const SIDEWALK_STATION = 10;
 const PASSING_STATION = 5;
 /** Meters above its lift on the ground at which a junction's roads no longer stand on the ground. */
 const RAISED_JUNCTION = 0.5;
+/** Countries that leave most bridge decks as cast, bare concrete without a wearing course. */
+const CONCRETE_DECKS: ReadonlySet<string> = new Set(['US', 'PR', 'GU', 'VI']);
 /** Countries whose center lines are yellow (MUTCD and its neighbors, much of Latin America, Korea). */
 const YELLOW_CENTER_LINES: ReadonlySet<string> = new Set([
   'US',
@@ -274,6 +276,9 @@ function roadImportance(road: SurfaceRoad): number {
   return road.kind === 'street' ? 5 : road.kind === 'service' ? 6 : 7;
 }
 
+/** Importance from which a road is a service road or a path (`roadImportance`). */
+const SMALL_ROAD = 6;
+
 function midpoint(a: TerrainSemanticPoint, b: TerrainSemanticPoint): TerrainSemanticPoint {
   return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 }
@@ -288,7 +293,7 @@ const TREE_CELL = 8;
 const CURB_SLOT = 6.3;
 const CURB_CAR_WIDTH = 2;
 /** At most this many curbside cars are laid out per tile before the budget thins them. */
-const CURB_CANDIDATES = 4000;
+const CURB_CANDIDATES = 8000;
 /** Meters between a curbside car's outer side and the curb face. */
 const CURB_GAP = 0.2;
 
@@ -341,11 +346,14 @@ export function createTerrainSurfaceObject(
   // Each road's own tones: its class's stretch and spread (a freeway changes tone about every
   // kilometre, a side street every block), seeded by its name or ref (paving-tone.ts).
   const roadTones = new Map<SurfaceRoad, (x: number, z: number) => number>();
+  const concreteDecks = signProfile.countries.some((country) => CONCRETE_DECKS.has(country));
   const toneFor = (road: SurfaceRoad): ((x: number, z: number) => number) => {
     let tone = roadTones.get(road);
     if (!tone) {
       const importance = roadImportance(road);
       const key = road.feature.name ?? road.feature.ref;
+      const deck =
+        concreteDecks && !!road.feature.bridge && !road.unpaved && importance < SMALL_ROAD;
       tone = (x, z) =>
         terrainRoadPavingTone(
           context.origin[0] + x,
@@ -353,6 +361,7 @@ export function createTerrainSurfaceObject(
           pavingStops,
           importance,
           key,
+          deck,
         );
       roadTones.set(road, tone);
     }
@@ -788,6 +797,17 @@ export function createTerrainSurfaceObject(
   const parkingReserve = Math.floor(remaining * 0.35);
   const maxFixtures = details.maxFixturesPerTile ?? 160;
   const maxStreetlights = details.maxStreetlightsPerTile ?? Math.round(maxFixtures * 1.5);
+  const maxLotCars = details.maxLotCarsPerTile ?? maxFixtures * 4;
+  // Every car the occupancy puts in a bay, with its bay's rank. Over the budget the lowest ranks
+  // stay, thinning all of a tile's lots alike: filled in order, the first few lots took the lot.
+  const lotCandidates: {
+    rank: number;
+    x: number;
+    z: number;
+    yaw: number;
+    vehicle: TerrainParkedVehicle;
+    color: string;
+  }[] = [];
   // Poles, lines and hydrants have their own budget, so they never crowd out lights and signals.
   // A finest tile can hold well over ten kilometers of suburban street; at a box or two per
   // element these budgets furnish all of it rather than only the roads that come first.
@@ -1114,12 +1134,20 @@ export function createTerrainSurfaceObject(
     }
     return false;
   };
-  /** Park cars along a residential street's parking curb, where its frontage is built up. */
-  const parkAlongCurb = (road: SurfaceRoad): void => {
+  /** Park cars along a street's parking curbs, where its frontage is built up. */
+  const parkAlongCurbs = (road: SurfaceRoad): void => {
     if (road.kind !== 'street' || road.unpaved || road.alley || bridgeProfiles.has(road)) return;
-    if (curbParkingReserve(road.feature, road.width) === 0) return;
+    const curbs = curbParkingCurbs(road.feature, road.width);
+    if (curbs === 0) return;
+    if (curbs === 2) {
+      parkAlongCurb(road, 1);
+      parkAlongCurb(road, -1);
+      return;
+    }
     const side = curbSideOf(road);
-    if (side === 0) return;
+    if (side !== 0) parkAlongCurb(road, side);
+  };
+  const parkAlongCurb = (road: SurfaceRoad, side: -1 | 1): void => {
     // Cars face the way traffic runs beside them: along the line on a one-way street, else
     // along it at the driving side's curb and against it at the other.
     const facing = road.feature.oneway === true ? 1 : side * drivingHand;
@@ -1636,7 +1664,7 @@ export function createTerrainSurfaceObject(
         }
       }
     }
-    if (curbParked && maxCurbCars > 0) parkAlongCurb(road);
+    if (curbParked && maxCurbCars > 0) parkAlongCurbs(road);
     // Wheel ruts down dirt roads and tracks, never a footpath.
     if (road.unpaved && style.id !== 'minimal' && (road.kind !== 'path' || track)) {
       for (const offset of [-road.width * 0.24, road.width * 0.24]) {
@@ -2249,6 +2277,8 @@ export function createTerrainSurfaceObject(
   // Neighboring bays share a side line, and back-to-back rows a back line. Painted twice, the two
   // coplanar copies fought, and the paint's wear flickered as the camera moved; paint each once.
   const stallLines = new Set<string>();
+  let distantCars = 0;
+  const maxDistantCars = Math.round(maxLotCars / 4);
   for (const feature of [...tile.landcover, ...inferredParking]) {
     const kind = areaKind(feature.class, feature.subclass);
     if (!kind) continue;
@@ -2305,12 +2335,12 @@ export function createTerrainSurfaceObject(
         const step = 8 / context.tileSize;
         for (
           let u = Math.ceil(bounds[0] / step) * step;
-          u < bounds[2] && fixtureCount < Math.min(32, maxFixtures);
+          u < bounds[2] && distantCars < maxDistantCars;
           u += step
         )
           for (
             let v = Math.ceil(bounds[1] / step) * step;
-            v < bounds[3] && fixtureCount < Math.min(32, maxFixtures);
+            v < bounds[3] && distantCars < maxDistantCars;
             v += step
           ) {
             const x = u * context.tileSize,
@@ -2337,7 +2367,7 @@ export function createTerrainSurfaceObject(
               Math.floor(seed * 31) % 4
             ] as string;
             appendTerrainSurfaceArea(pavement, patch, new THREE.Color(tint), elevation + 0.06);
-            fixtureCount++;
+            distantCars++;
             stats.parkedCars++;
           }
       }
@@ -2470,7 +2500,6 @@ export function createTerrainSurfaceObject(
             if (
               style.parkedCars &&
               parkedVehicles.length > 0 &&
-              fixtureCount < maxFixtures &&
               seed < (details.parkingOccupancy ?? 0.7)
             ) {
               const baseYaw = -angle + (side < 0 ? Math.PI : 0);
@@ -2485,7 +2514,7 @@ export function createTerrainSurfaceObject(
                 (v) => v.spec.width <= PARKED_TWO_WHEELER_WIDTH,
               );
               const count = row ? 2 + Math.floor(hash(wx - 7.3, wz + 2.9) * 2) : 1;
-              for (let k = 0; k < count && fixtureCount < maxFixtures; k++) {
+              for (let k = 0; k < count; k++) {
                 const vehicle =
                   k === 0
                     ? first
@@ -2498,37 +2527,12 @@ export function createTerrainSurfaceObject(
                 const yaw = baseYaw + (row ? (hash(wz + k, wx - k) - 0.5) * 0.16 : 0);
                 const px = context.origin[0] + x,
                   pz = context.origin[1] + z;
-                fixtureCount++;
-                stats.parkedCars++;
                 const palette = vehicle.colors?.length
                   ? vehicle.colors
                   : ['#b7c0c5', '#566d82', '#914c40', '#e0dccc', '#3e4b50', '#8d989b'];
                 const paint = row ? hash(px * 1.3, pz * 0.7) : seed;
                 const color = palette[Math.floor(paint * 79) % palette.length] as string;
-                const kind = vehicle.id;
-                const spec = vehicle.spec;
-                const heights = [spec.wheelbase / 2, -spec.wheelbase / 2].flatMap((wheelZ) =>
-                  [-spec.wheelTrack / 2, spec.wheelTrack / 2].map(
-                    (wheelX) =>
-                      pavement.groundHeight(
-                        x + Math.cos(yaw) * wheelX + Math.sin(yaw) * wheelZ,
-                        z - Math.sin(yaw) * wheelX + Math.cos(yaw) * wheelZ,
-                      ) + 0.3,
-                  ),
-                );
-                const [fl, fr, rl, rr] = heights as [number, number, number, number];
-                vehicles.push({
-                  id: `parked-car:${Math.round(px * 10)}:${Math.round(pz * 10)}`,
-                  kind,
-                  color,
-                  spec,
-                  position: [px, (fl + fr + rl + rr) / 4, pz],
-                  yaw,
-                  pitch: Math.atan2((rl + rr - fl - fr) / 2, spec.wheelbase),
-                  // A cycle's track is zero: it stands upright.
-                  roll:
-                    spec.wheelTrack > 0 ? Math.atan2((fr + rr - fl - rl) / 2, spec.wheelTrack) : 0,
-                });
+                lotCandidates.push({ rank: seed, x, z, yaw, vehicle, color });
               }
             }
           }
@@ -2536,6 +2540,41 @@ export function createTerrainSurfaceObject(
       }
     }
   }
+  // The lots' cars, thinned to the budget. The first `maxFixtures` of them become entities within
+  // the vehicle system's own reach; a crowd past that is offered near the player only, as the
+  // curbs' cars are (`curbVehicles`).
+  const lotCars: VehiclePlacement[] = [];
+  if (lotCandidates.length > maxLotCars) {
+    lotCandidates.sort((a, b) => a.rank - b.rank || a.x - b.x || a.z - b.z);
+    lotCandidates.length = maxLotCars;
+  }
+  for (const { x, z, yaw, vehicle, color } of lotCandidates) {
+    const { id: kind, spec } = vehicle;
+    const px = context.origin[0] + x,
+      pz = context.origin[1] + z;
+    const heights = [spec.wheelbase / 2, -spec.wheelbase / 2].flatMap((wheelZ) =>
+      [-spec.wheelTrack / 2, spec.wheelTrack / 2].map(
+        (wheelX) =>
+          pavement.groundHeight(
+            x + Math.cos(yaw) * wheelX + Math.sin(yaw) * wheelZ,
+            z - Math.sin(yaw) * wheelX + Math.cos(yaw) * wheelZ,
+          ) + 0.3,
+      ),
+    );
+    const [fl, fr, rl, rr] = heights as [number, number, number, number];
+    (vehicles.length < maxFixtures ? vehicles : lotCars).push({
+      id: `parked-car:${Math.round(px * 10)}:${Math.round(pz * 10)}`,
+      kind,
+      color,
+      spec,
+      position: [px, (fl + fr + rl + rr) / 4, pz],
+      yaw,
+      pitch: Math.atan2((rl + rr - fl - fr) / 2, spec.wheelbase),
+      // A cycle's track is zero: it stands upright.
+      roll: spec.wheelTrack > 0 ? Math.atan2((fr + rr - fl - rl) / 2, spec.wheelTrack) : 0,
+    });
+  }
+  stats.parkedCars += lotCandidates.length;
   for (const mesh of [
     pavement.weldedMesh(PAVED_AREAS_MESH),
     edges.weldedMesh('surface:edges'),
@@ -2573,11 +2612,12 @@ export function createTerrainSurfaceObject(
     fixtureMesh.userData[SMALL_CASTER] = true;
     group.add(fixtureMesh);
   }
-  // Curbside cars become entities only near the player (`vehiclesNear`): a tile's curbs hold
-  // hundreds, and every parked car in `vehicles` within 300 m becomes one.
-  const curbVehicles = keepCurbCars();
-  stats.curbCars = curbVehicles.length;
-  stats.parkedCars += curbVehicles.length;
+  // Curbside cars, and the lots' past `maxFixtures`, become entities only near the player
+  // (`vehiclesNear`): a tile holds hundreds, and every one in `vehicles` within 300 m becomes one.
+  const curbCars = keepCurbCars();
+  stats.curbCars = curbCars.length;
+  stats.parkedCars += curbCars.length;
+  const curbVehicles = [...curbCars, ...lotCars];
   group.userData.curbVehicles = curbVehicles;
   if (curbVehicles.length)
     group.userData.vehiclesNear = (position: readonly [number, number, number]) =>

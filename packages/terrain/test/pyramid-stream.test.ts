@@ -4519,6 +4519,51 @@ describe('runtime terrain budgets', () => {
 });
 
 describe('terrain selection stability', () => {
+  it('spends a short tile budget on the picture when the camera looks down', () => {
+    // A web-mercator planet, a camera 830 m up: the World framing one zoom-15 tile.
+    const d = descriptor({ rootSize: 31_193_904, maxLevel: 15, tileResolution: 257 });
+    const camera = {
+      position: [8_922_268, 842, 11_934_285] as [number, number, number],
+      verticalFov: Math.PI / 3,
+      viewportHeight: 1_024,
+      direction: [0, -1, -0.001] as [number, number, number],
+      aspect: 1,
+    };
+    const options = {
+      maxScreenSpaceError: 2.4,
+      peripheralDegrees: 20,
+      surroundDetail: 0.1,
+      surroundDistance: 12_000,
+      tileHeight: () => ({ min: -1_000, max: 15 }),
+      viewDistance: 85_000,
+      maxSelectedTiles: 96,
+      hysteresis: 0.3,
+      refinementReserve: 0.1,
+    };
+    // It tilts down from an oblique view, whose far ground is already refined.
+    const oblique = selectTerrainPyramidTiles(
+      d,
+      { ...camera, position: [8_922_268, 1_858, 11_936_379], direction: [0, -0.66, -0.75] },
+      options,
+    );
+    let selection = oblique;
+    for (let update = 0; update < 6; update++)
+      selection = selectTerrainPyramidTiles(d, camera, {
+        ...options,
+        previousTiles: selection.tiles,
+      });
+    // Everything within two pictures' half-width of the point below: the next tiles to come in.
+    const near = selection.tiles.filter((tile) => {
+      const [west, north] = terrainPyramidTileOrigin(d, tile);
+      const size = terrainPyramidTileSize(d, tile.level);
+      const [x, , z] = camera.position;
+      return west < x + 970 && west + size > x - 970 && north < z + 970 && north + size > z - 970;
+    });
+    expect(selection.tiles.length).toBeLessThanOrEqual(96);
+    // The budget was short, and the ground in the picture is at the finest level all the same.
+    expect(selection.effectiveScreenSpaceError).toBeGreaterThan(2.4);
+    expect([...new Set(near.map((tile) => tile.level))]).toEqual([15]);
+  });
   it('retains detail inside the hysteresis band and coarsens beyond it', () => {
     const d = descriptor({ height: { min: -1, max: 0 }, maxLevel: 1 });
     const options = { maxScreenSpaceError: 40, viewDistance: 1000, maxSelectedTiles: 4 };

@@ -139,6 +139,7 @@ import {
   createTerrainSurfaceRenderer,
   createTerrainSurfaceWorkerPool,
   createTerrainWaterMaterialAsync,
+  createTerrainWaterTone,
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
@@ -361,6 +362,7 @@ import {
 import { createEarthTilePreloader } from './preload';
 import { EarthRailNetwork } from './rail';
 import {
+  createRegionalBankColor,
   createRegionalGrass,
   createRegionalGroundColor,
   earthRegionalLook,
@@ -431,6 +433,7 @@ import {
   withEarthShorelineRoadMask,
   withEarthWaterShorelines,
 } from './water-features';
+import { updateEarthWaterSky } from './water-sky';
 import { EarthWildlife, type EarthWildlifeStats } from './wildlife';
 import {
   type CreateEarthWorldgenOptions,
@@ -977,7 +980,9 @@ export interface EarthViewOptions {
   /**
    * Fit streets the map gives no width to between the buildings that line them (default true):
    * a basemap without widths draws every trunk road 12 m wide, and in a town of narrower streets
-   * the houses then stood in the road. `false` draws every street at its class width. See
+   * the houses then stood in the road. Where the buildings leave more room than that, streets
+   * are drawn as wide as surveyed ones with the same room, wider in North America than elsewhere,
+   * with cars parked along them. `false` draws every street at its class width. See
    * `createTerrainPackageSemanticLayers`' `streetFit`. Remount to change it.
    */
   streetFit?: boolean;
@@ -2318,6 +2323,8 @@ interface EarthStack {
   wildlife: EarthWildlife | undefined;
   harbors: EarthHarbors | undefined;
   audioTerrain: EarthAudioTerrain;
+  /** The color water was seen to have near a world point, where the package ships it. */
+  waterTone: ((x: number, z: number) => string | undefined) | undefined;
   /** The ground a wheel rolls on, from the land-cover tiles, for cars and `groundAt`. */
   groundSurface: EarthGroundSurface;
   /** Streets and place labels from the feature tiles, for `locate`. */
@@ -2743,9 +2750,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         skyObserverAt(options.camera.latitude, options.camera.longitude, 0),
       );
     }
+    // Rivers and canals, and ponds, in their own colors, unless the host gives all water one.
+    const stillWaterColor =
+      options.style?.water === undefined ? new THREE.Color(EARTH_WATER_COLOR) : undefined;
+    const pondWaterColor = stillWaterColor?.clone();
+    // Seen across, water is mostly sky: bluer and lighter than its own color (see water-sky.ts).
+    const waterSky = { horizon: new THREE.Color(0, 0, 0), zenith: new THREE.Color(0, 0, 0) };
     const water: TerrainWaterMaterial = await createTerrainWaterMaterialAsync(
       {
+        sky: waterSky,
         color: options.style?.water ?? EARTH_WATER_COLOR,
+        ...(stillWaterColor ? { stillColor: stillWaterColor } : {}),
+        ...(pondWaterColor ? { pondColor: pondWaterColor } : {}),
         swells: (options.water ?? EARTH_WATER_CONDITIONS).waves ?? [],
         ...(wakes ? { wakes } : {}),
         waveScale: 0.028,
@@ -2756,10 +2772,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     disposers.push(() => water.dispose());
     // Without a host color, water takes the region's under the camera (the regional catalog's
-    // `surface.water`): Puget Sound is near-black navy where the default teal reads as paint.
+    // `surface.water`, `.river` and `.pond`, and `waters`): Puget Sound is near-black navy and the
+    // Mississippi brown where the default teal reads as paint.
     const waterTint =
       options.style?.water === undefined
-        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR)
+        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR, {
+            ...(stillWaterColor ? { still: stillWaterColor } : {}),
+            ...(pondWaterColor ? { pond: pondWaterColor } : {}),
+          })
         : undefined;
     let waterTintAt = Number.NaN;
     // Both surfaces use world-space variation; only landcover carries crop-row attributes.
@@ -3000,6 +3020,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
       const frame = { latitude: frameLatitude };
       const metersPerUnit = terrainPackageMetersPerUnit(pkg, frame);
+      // Asked only for water that takes its color from where it is.
+      const seenWater =
+        waterTint !== undefined &&
+        pkg.groundTone !== undefined &&
+        pkg.coordinateSpace.kind === 'geospatial' &&
+        pkg.tileMatrix.scheme === 'xyz'
+          ? createTerrainWaterTone(pkg.groundTone, selected.baseUrl)
+          : undefined;
+      const waterTone =
+        seenWater &&
+        ((x: number, z: number): string | undefined =>
+          seenWater.at(...worldToWgs84(metersPerUnit, x, z)));
       const landcoverPatches =
         pkg.coordinateSpace.kind === 'geospatial' && pkg.landcover?.encoding === 'mvt'
           ? content?.landcoverPatches
@@ -3181,6 +3213,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               });
         const waterFeatures = selectEarthWaterFeatures(content?.waterFeatures, options.viewingDate);
         const waterMesh = earthWaterMeshOptions(waterFeatures, pkg);
+        const bankColor = worldgen && createRegionalBankColor(worldgen.landColorsAt);
         parts.push(() => audioTerrain.clear());
         parts.push(() => groundSurface.clear());
         parts.push(() => locator.clear());
@@ -3274,7 +3307,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     }
                   : {}),
               },
-              ...(options.streetFit === false ? { streetFit: false } : {}),
+              ...(options.streetFit === false
+                ? { streetFit: false }
+                : roadSigns
+                  ? { streetFit: { widths: roadSigns.streetWidthsAt } }
+                  : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
               // roads; the layers build them again later themselves (detail-refresh.ts).
               onDetailMissing: (_address, error) => {
@@ -3311,6 +3348,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                       renderBuildings: false,
                       materials: { water },
                       waterOffset: 0.65,
+                      ...(bankColor !== undefined ? { bankColor } : {}),
                       ...waterMesh,
                       // Earth packages have a sea: harbors and coasts draw at one flat level.
                       ...(pkg.coordinateSpace.kind === 'geospatial' ||
@@ -3813,6 +3851,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           wildlife,
           harbors,
           audioTerrain,
+          waterTone,
           groundSurface,
           locator,
           survey: siteSurvey,
@@ -7813,8 +7852,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           pose.position[0],
           pose.position[2],
           seconds,
+          current?.waterTone,
         );
       }
+      updateEarthWaterSky(
+        renderer,
+        waterSky,
+        (options.style?.sky || undefined)?.lighting?.skyLightSaturation ??
+          EARTH_LIGHTING.skyLightSaturation,
+      );
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;

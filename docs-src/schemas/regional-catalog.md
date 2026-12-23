@@ -239,6 +239,455 @@ Composable ecological and architectural channels with explicit dependency versio
             ],
             "additionalProperties": false
           },
+          "rules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "description": "Rule id; part of every placement seed."
+                },
+                "classes": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Labels this rule applies to (word match)."
+                },
+                "notClasses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Labels that exclude the rule."
+                },
+                "densityPerHectare": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "Target instances per hectare before clustering and polygon density."
+                },
+                "minSpacing": {
+                  "default": 2,
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Minimum spacing hint in meters."
+                },
+                "rows": {
+                  "type": "object",
+                  "properties": {
+                    "headland": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 30
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 100,
+                      "description": "Distance between cultivation rows, meters."
+                    },
+                    "interval": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 100,
+                      "description": "Distance between plants along a row, meters."
+                    },
+                    "angle": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 180,
+                      "description": "Grid rotation in degrees from world X."
+                    },
+                    "jitter": {
+                      "default": 0.04,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Fractional cell jitter; 0 gives exact rows."
+                    }
+                  },
+                  "required": [
+                    "spacing",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Optional world-anchored cultivation grid. Density may thin it, but cannot overfill it."
+                },
+                "nearWater": {
+                  "type": "object",
+                  "properties": {
+                    "maxDistance": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Maximum horizontal distance from mapped water edges, meters."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Optional water labels; omitted accepts any mapped water."
+                    }
+                  },
+                  "required": [
+                    "maxDistance"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Require mapped water nearby, at the exclusion raster resolution. Water itself remains excluded."
+                },
+                "awayFromWater": {
+                  "type": "object",
+                  "properties": {
+                    "minDistance": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Minimum horizontal distance from mapped water edges, meters."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Optional water labels; omitted counts any mapped water."
+                    }
+                  },
+                  "required": [
+                    "minDistance"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Require no mapped water within this distance, at the exclusion raster resolution: the complement of nearWater."
+                },
+                "clustering": {
+                  "type": "object",
+                  "properties": {
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Noise wavelength in meters."
+                    },
+                    "threshold": {
+                      "default": 0.35,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Noise value below which density is zero."
+                    },
+                    "contrast": {
+                      "default": 1.4,
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Steepness of the density ramp."
+                    },
+                    "seedOffset": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Decorrelates rules sharing a class."
+                    },
+                    "sharedSeed": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Shared density field across layers; does not change placement seeds."
+                    },
+                    "detailScale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Wavelength of smaller clumps inside density patches, meters."
+                    }
+                  },
+                  "required": [
+                    "scale"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Noise-modulated density for natural clumps and clearings."
+                },
+                "layer": {
+                  "default": "canopy",
+                  "type": "string",
+                  "enum": [
+                    "canopy",
+                    "understory",
+                    "groundcover",
+                    "agriculture",
+                    "garden"
+                  ],
+                  "description": "Budget pool: canopy uses the batch instance and model caps; understory (shrubs and thickets), groundcover (low patches) and garden (planted ornamental shrubs, hedges and small trees in yards, parks and verges) have independent caps and never thin canopy trees or each other."
+                },
+                "slopeMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Slope limit for this rule (0 = flat, 1 = vertical)."
+                },
+                "altitude": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number",
+                      "description": "Lowest ground height in meters."
+                    },
+                    "max": {
+                      "type": "number",
+                      "description": "Highest ground height in meters."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "avoid": {
+                  "type": "object",
+                  "properties": {
+                    "roads": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "buildings": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "water": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Overrides of the default clearances, meters."
+                },
+                "populations": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "pattern": "^(builtin:[a-z][a-z0-9_.]*|[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+)$",
+                        "description": "Model: an asset id (e.g. 'molen.entities.tree.conifer.fir') or 'builtin:<name>'."
+                      },
+                      "weight": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000,
+                        "description": "Relative weight among sibling entries; 0 disables the entry."
+                      },
+                      "variants": {
+                        "minItems": 1,
+                        "maxItems": 16,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string",
+                              "pattern": "^(builtin:[a-z][a-z0-9_.]*|[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+)$"
+                            },
+                            "weight": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 1000
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "weight"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "Interchangeable model forms sampled independently of species. Unretained forms fall back to model under the model budget; all must share habitat and scale bounds."
+                      },
+                      "scale": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "description": "Minimum uniform scale."
+                          },
+                          "max": {
+                            "type": "number",
+                            "description": "Maximum uniform scale (>= min)."
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max"
+                        ]
+                      },
+                      "widthScale": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "max": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Independent X/Z scale multiplier for crown width/bushiness; omitted means 1."
+                      },
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 50,
+                        "description": "Crown width in meters of the model at scale 1. A crowns rule fits the plant to its painted crown's width with it; scale then varies its height alone."
+                      },
+                      "yaw": {
+                        "default": "random",
+                        "type": "string",
+                        "enum": [
+                          "random",
+                          "none",
+                          "rows"
+                        ],
+                        "description": "Random, fixed, or aligned with cultivation rows."
+                      },
+                      "align": {
+                        "default": "up",
+                        "type": "string",
+                        "enum": [
+                          "up",
+                          "normal"
+                        ],
+                        "description": "Upright, or tilted to the ground normal."
+                      },
+                      "tint": {
+                        "type": "object",
+                        "properties": {
+                          "hue": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.5,
+                            "description": "Hue jitter ± (0..0.5)."
+                          },
+                          "saturation": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Saturation jitter ± (0..1)."
+                          },
+                          "lightness": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Lightness jitter ± (0..1)."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Per-instance HSL jitter applied as instance color."
+                      },
+                      "slopeMax": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Species-specific slope limit (0 = flat, 1 = vertical)."
+                      },
+                      "altitude": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "description": "Lowest ground height in meters."
+                          },
+                          "max": {
+                            "type": "number",
+                            "description": "Highest ground height in meters."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Species-specific ground height limits."
+                      }
+                    },
+                    "required": [
+                      "model",
+                      "weight",
+                      "scale"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Weighted species."
+                },
+                "crowns": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Stand one plant on each shrub crown the ground paints (see surface.detail), at its center and fitted to its width, in place of densityPerHectare. Maps a ground appearance class to the brush (0..1) the ground paints it with, normally that class's surface.detail brush. Up close the painted crown gives way to the plant. Crowns are kept whole: keepByTier only switches the rule off, and the plants come out apart from the rule's layer, for a host to draw near its camera (WorldgenBatchOutput.near), bounded only by the batch's maxNearInstances. Needs a host that supplies the ground's crowns; populations should give their width."
+                },
+                "lod": {
+                  "type": "object",
+                  "properties": {
+                    "keepByTier": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "maxInstancesPerBatch": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "coverGrowth": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 4
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Overrides of the default detail policy."
+                }
+              },
+              "required": [
+                "id",
+                "classes",
+                "densityPerHectare",
+                "populations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "omitRules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
           "shore": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"

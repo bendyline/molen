@@ -31,6 +31,18 @@
  * - is drawn as two lanes, not three round a turning lane, when a two-way street's width would
  *   be read as three lanes (8.25 to 11.5 m).
  *
+ * The same walls say when a street is wider than its class. In Hollywood the residential streets
+ * are 11 to 13 m from curb to curb and stand between walls 23 to 30 m apart; drawn at 6 m, each
+ * was a lane through a field of bare ground, with nowhere to park. So each street is surveyed
+ * first (`survey`): every `SURVEY_STATION` along it, the walls within `SURVEY_REACH` on each
+ * side. Where at least `BUILT_SHARE` of its stations have one, the street's median room looks up
+ * its width in a table of surveyed streets (street-widths.ts), by class, direction and part of
+ * the world. A street is surveyed whole, by its name, so that it does not change width with every
+ * gap in its frontage. It is drawn that wide except where a wall leaves no `WALK` for a sidewalk,
+ * or where another way runs beside it: a sidewalk or a cycle track mapped as a way of its own, a
+ * frontage road, the other carriageway. There it steps down to the next width in its table that
+ * fits, and the narrowing above goes on from the class width.
+ *
  * A footprint the street still runs into, because the floor kept the street wider than the gap,
  * is cut back to the street's edge: the corners standing in the street are moved out to its edge
  * (the footprint keeps its outline otherwise). A footprint the mapped line runs through is cut
@@ -59,6 +71,7 @@
  * polygon-clipping took 0.2 ms a footprint and a dense tile cuts over a thousand.
  */
 import polygonClipping, { type Polygon } from 'polygon-clipping';
+import { CURB_PARKING_LANE } from './curb-parking';
 import { pointInPolygon, polygonArea, ringSignedArea } from './polygon';
 import { breathe } from './road-separation';
 import { releaseScratch, takeScratch } from './scratch';
@@ -75,6 +88,12 @@ import type {
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from './semantic-types';
+import {
+  TERRAIN_STREET_WIDTHS,
+  type TerrainStreetWidthRow,
+  type TerrainStreetWidths,
+  terrainStreetWidthRows,
+} from './street-widths';
 import {
   inferLaneCount,
   isAeroway,
@@ -106,6 +125,20 @@ const KEEP_SHARE = 0.5;
 const SLIVER = 2;
 /** A building whose base is raised more than this is not a wall at street level. */
 const RAISED = 2;
+/** World units between the stations a street's frontage is surveyed at. */
+const SURVEY_STATION = 12;
+/** How far to each side of its line a street's walls are looked for: a deep front yard. */
+const SURVEY_REACH = 25;
+/** Least share of a street's stations with a wall in reach for its frontage to set its width. */
+const BUILT_SHARE = 0.35;
+/** World units a widened street leaves between its asphalt and a wall: a sidewalk. */
+const WALK = 2;
+/** World units a widened street leaves between its asphalt and that of a way beside it. */
+const BESIDE_GAP = 0.4;
+/** How far to each side of its line a street looks for a way running beside it. */
+const BESIDE_REACH = 14;
+/** A way this near a street's line is the street itself, or crosses it there. */
+const SAME_WAY = 1.5;
 /** Edge of a cell of the wall grids, world units (doubled until a grid has few enough cells). */
 const CELL = 8;
 const MAX_CELLS = 1 << 21;
@@ -122,6 +155,14 @@ export function terrainStreetWidthFloor(category: string, classWidth: number): n
   if (/secondary/.test(value) || classWidth >= 8) return 5;
   if (/tertiary/.test(value)) return 4.5;
   return 3;
+}
+
+/** Lanes painted on a widened street of `category`, or undefined to read them from its width. */
+function widenedLanes(category: string, oneway: boolean, width: number): number | undefined {
+  // A through street between shops is two lanes with cars parked along both curbs, and its center
+  // line says so; as wide a street with no lanes named would be painted three or four of them.
+  if (category !== 'tertiary') return undefined;
+  return oneway ? Math.max(1, Math.round((width - 2 * CURB_PARKING_LANE) / 3.3)) : 2;
 }
 
 /** Whether a road is drawn at its class width and may be fitted to its walls. */
@@ -391,6 +432,85 @@ class Walls {
   }
 }
 
+/** The ways of a tile a street may run beside, in world units, gridded. */
+class Beside {
+  readonly edges: Float64Array;
+  /** Each edge's half width: what a street beside it keeps clear of its line. */
+  readonly halves: Float64Array;
+  readonly grid: BoxGrid;
+
+  constructor(features: readonly TerrainTransportationFeature[], tileSize: number) {
+    const edges: number[] = [];
+    const halves: number[] = [];
+    for (const feature of features) {
+      const kind = transportKind(feature);
+      // Rails run in the street (a tram's), and other layers over or under it.
+      if (kind === 'rail' || isAeroway(feature) || (feature.layer ?? 0) !== 0) continue;
+      if (feature.tunnel === true) continue;
+      const half = transportWidth(feature, kind) / 2;
+      for (const line of feature.lines)
+        for (let i = 1; i < line.length; i++) {
+          const a = line[i - 1] as TerrainSemanticPoint;
+          const b = line[i] as TerrainSemanticPoint;
+          edges.push(a[0] * tileSize, a[1] * tileSize, b[0] * tileSize, b[1] * tileSize);
+          halves.push(half);
+        }
+    }
+    this.edges = Float64Array.from(edges);
+    this.halves = Float64Array.from(halves);
+    const boxes = new Float64Array(edges.length);
+    for (let k = 0; k < edges.length; k += 4) {
+      boxes[k] = Math.min(edges[k] as number, edges[k + 2] as number);
+      boxes[k + 1] = Math.min(edges[k + 1] as number, edges[k + 3] as number);
+      boxes[k + 2] = Math.max(edges[k] as number, edges[k + 2] as number);
+      boxes[k + 3] = Math.max(edges[k + 1] as number, edges[k + 3] as number);
+    }
+    this.grid = new BoxGrid(boxes, halves.length);
+  }
+
+  /**
+   * Half the width a street has from (x, z) along its unit normal (nx, nz) before it meets the
+   * asphalt of a way running beside it, within `BESIDE_REACH` (`Infinity` for none). A way at
+   * more than about 35 degrees to the street crosses it, and does not count.
+   */
+  room(x: number, z: number, nx: number, nz: number): number {
+    const { edges, grid, halves } = this;
+    const step = grid.cell / 4;
+    let best = Number.POSITIVE_INFINITY;
+    let last = -2;
+    for (let t = 0; t <= BESIDE_REACH; t += step) {
+      const cell = grid.cellAt(x + nx * t, z + nz * t);
+      if (cell === last || cell < 0) continue;
+      last = cell;
+      for (let k = grid.start[cell] as number; k < (grid.start[cell + 1] as number); k++) {
+        const edge = grid.items[k] as number;
+        const ax = edges[edge * 4] as number;
+        const az = edges[edge * 4 + 1] as number;
+        const ex = (edges[edge * 4 + 2] as number) - ax;
+        const ez = (edges[edge * 4 + 3] as number) - az;
+        const across = nx * ez - nz * ex;
+        if (!(across * across > 0.67 * (ex * ex + ez * ez))) continue;
+        const ox = ax - x;
+        const oz = az - z;
+        const distance = (ox * ez - oz * ex) / across;
+        if (!(distance >= SAME_WAY && distance <= BESIDE_REACH)) continue;
+        const u = (ox * nz - oz * nx) / across;
+        if (!(u >= 0 && u <= 1)) continue;
+        const room = distance - (halves[edge] as number) - BESIDE_GAP;
+        if (room < best) best = room;
+      }
+    }
+    return best;
+  }
+}
+
+/** A street as its frontage was surveyed: the width it is drawn at where nothing is in the way. */
+interface Surveyed {
+  width: number;
+  /** Its class's rows, for the widths between the class's and this one. */
+  rows: readonly TerrainStreetWidthRow[];
+}
+
 /** The stations of one line: typed columns, one entry per station. */
 interface Stations {
   count: number;
@@ -398,7 +518,10 @@ interface Stations {
   at: Float64Array;
   x: Float64Array;
   z: Float64Array;
-  /** The width each station's walls allow, whole units, between the floor and the class width. */
+  /**
+   * The width each station's walls allow, whole units, between the floor and the class width; on
+   * a street its frontage widens, one of its table's widths, up to the surveyed one.
+   */
   allowed: Float64Array;
   /** Nearest wall left and right: building (-1 none) and distance from the line. */
   leftOwner: Int32Array;
@@ -463,6 +586,23 @@ function stretchesOf(stations: Stations): Stretch[] {
   return stretches;
 }
 
+/** The weighted median of value, weight pairs, and their whole weight; undefined for none. */
+function weightedMedian(pairs: readonly number[]): { median: number; weight: number } | undefined {
+  const order: number[] = [];
+  let weight = 0;
+  for (let i = 0; i < pairs.length; i += 2) {
+    order.push(i);
+    weight += pairs[i + 1] as number;
+  }
+  order.sort((a, b) => (pairs[a] as number) - (pairs[b] as number) || a - b);
+  let sum = 0;
+  for (const i of order) {
+    sum += pairs[i + 1] as number;
+    if (sum >= weight / 2) return { median: pairs[i] as number, weight };
+  }
+  return undefined;
+}
+
 /** A line's vertices without repeats, and their distances along it in world units. */
 function measureLine(
   line: TerrainSemanticLine,
@@ -512,6 +652,15 @@ function sliceLine(
   return out;
 }
 
+/**
+ * What a street is surveyed as: all of its name, class and direction in the tile, or one line of
+ * a street with no name.
+ */
+function streetKey(feature: TerrainTransportationFeature, index: number, line: number): string {
+  const street = `${feature.subclass ?? feature.class}/${feature.oneway === true ? 1 : 0}`;
+  return feature.name ? `${street}/${feature.name}` : `${street}//${index}/${line}`;
+}
+
 /** Measures a tile's walls once and fits its streets to them. */
 class StreetFitter {
   /**
@@ -521,8 +670,83 @@ class StreetFitter {
   readonly strips = new Map<number, number[]>();
   /** Buildings a mapped line runs through. */
   readonly crossed = new Set<number>();
+  /** The streets their frontages widen, by `streetKey`. */
+  private readonly surveyed = new Map<string, Surveyed>();
+  private beside: Beside | undefined;
 
-  constructor(private readonly walls: Walls) {}
+  constructor(
+    private readonly walls: Walls,
+    private readonly widths: TerrainStreetWidths,
+  ) {}
+
+  /**
+   * Measure the frontage of every fittable street and find those it widens. Pauses (yields)
+   * after each road. Call it once, before `fit`.
+   */
+  *survey(
+    transportation: readonly TerrainTransportationFeature[],
+  ): Generator<undefined, void, undefined> {
+    const { tileSize } = this.walls;
+    const streets = new Map<
+      string,
+      { stations: number; rooms: number[]; feature: TerrainTransportationFeature }
+    >();
+    for (const [index, feature] of transportation.entries()) {
+      if (!fittable(feature)) continue;
+      const category = feature.subclass ?? feature.class;
+      if (terrainStreetWidthRows(this.widths, category, feature.oneway === true) === undefined)
+        continue;
+      for (const [lineIndex, line] of feature.lines.entries()) {
+        const key = streetKey(feature, index, lineIndex);
+        let street = streets.get(key);
+        if (street === undefined) {
+          street = { stations: 0, rooms: [], feature };
+          streets.set(key, street);
+        }
+        for (let i = 1; i < line.length; i++) {
+          const a = line[i - 1] as TerrainSemanticPoint;
+          const b = line[i] as TerrainSemanticPoint;
+          const dx = (b[0] - a[0]) * tileSize;
+          const dz = (b[1] - a[1]) * tileSize;
+          const length = Math.sqrt(dx * dx + dz * dz);
+          if (!(length > 1)) continue;
+          const count = Math.max(1, Math.round(length / SURVEY_STATION));
+          const nx = -dz / length;
+          const nz = dx / length;
+          for (let k = 0; k < count; k++) {
+            const t = (k + 0.5) / count;
+            const x = a[0] * tileSize + dx * t;
+            const z = a[1] * tileSize + dz * t;
+            // Weighed by length: a curve's short segments hold a station each.
+            const weight = length / count / SURVEY_STATION;
+            street.stations += weight;
+            const left = this.walls.cast(x, z, nx, nz, SURVEY_REACH);
+            const right = this.walls.cast(x, z, -nx, -nz, SURVEY_REACH);
+            if (left === Number.POSITIVE_INFINITY && right === Number.POSITIVE_INFINITY) continue;
+            // Open on one side (a park, a yard's gap): as if the walls stood alike on both.
+            const room =
+              left === Number.POSITIVE_INFINITY
+                ? right * 2
+                : right === Number.POSITIVE_INFINITY
+                  ? left * 2
+                  : left + right;
+            street.rooms.push(room, weight);
+          }
+        }
+      }
+      yield;
+    }
+    for (const [key, { stations, rooms, feature }] of streets) {
+      const built = weightedMedian(rooms);
+      if (built === undefined || !(built.weight >= stations * BUILT_SHARE)) continue;
+      const category = feature.subclass ?? feature.class;
+      const rows = terrainStreetWidthRows(this.widths, category, feature.oneway === true) ?? [];
+      let width = 0;
+      for (const [room, wide] of rows) if (built.median >= room) width = Math.max(width, wide);
+      if (width > transportWidth(feature, 'street')) this.surveyed.set(key, { width, rows });
+    }
+    if (this.surveyed.size > 0) this.beside = new Beside(transportation, tileSize);
+  }
 
   /** Stations every `STATION` units along a measured line, each with the width it allows. */
   private stations(
@@ -530,18 +754,23 @@ class StreetFitter {
     distances: readonly number[],
     classWidth: number,
     floor: number,
+    surveyed: Surveyed | undefined,
   ): Stations {
     const { walls } = this;
+    const beside = surveyed === undefined ? undefined : this.beside;
     const { tileSize } = walls;
     const length = distances.at(-1) ?? 0;
-    const reach = classWidth / 2 + TERRAIN_STREET_WALL_CLEARANCE;
+    const reach = Math.max(
+      classWidth / 2 + TERRAIN_STREET_WALL_CLEARANCE,
+      surveyed === undefined ? 0 : surveyed.width / 2 + WALK,
+    );
     const count = Math.max(2, Math.ceil(length / STATION) + 1);
     const s: Stations = {
       count,
       at: new Float64Array(count),
       x: new Float64Array(count),
       z: new Float64Array(count),
-      allowed: new Float64Array(count).fill(classWidth),
+      allowed: new Float64Array(count).fill(surveyed?.width ?? classWidth),
       leftOwner: new Int32Array(count).fill(-1),
       left: new Float64Array(count).fill(Number.POSITIVE_INFINITY),
       rightOwner: new Int32Array(count).fill(-1),
@@ -579,8 +808,23 @@ class StreetFitter {
       const right = walls.cast(x, z, -nx, -nz, reach);
       s.rightOwner[i] = walls.owner;
       s.right[i] = right;
-      const room = 2 * (Math.min(left, right) - TERRAIN_STREET_WALL_CLEARANCE);
+      const wall = Math.min(left, right);
+      const room = 2 * (wall - TERRAIN_STREET_WALL_CLEARANCE);
       if (room < classWidth) s.allowed[i] = Math.max(floor, Math.floor(room));
+      else if (surveyed !== undefined) {
+        const free =
+          2 *
+          Math.min(
+            wall - WALK,
+            beside?.room(x, z, nx, nz) ?? Number.POSITIVE_INFINITY,
+            beside?.room(x, z, -nx, -nz) ?? Number.POSITIVE_INFINITY,
+          );
+        if (free < surveyed.width) {
+          let width = classWidth;
+          for (const [, wide] of surveyed.rows) if (wide <= free && wide > width) width = wide;
+          s.allowed[i] = width;
+        }
+      }
     }
     return s;
   }
@@ -618,29 +862,39 @@ class StreetFitter {
   }
 
   /**
-   * The features to draw in place of `feature`, fitted to the walls along it, or undefined when
-   * all of it keeps its class width.
+   * The features to draw in place of `feature` (the tile's `index`th), fitted to the walls along
+   * it, or undefined when all of it keeps its class width.
    */
-  fit(feature: TerrainTransportationFeature): TerrainTransportationFeature[] | undefined {
+  fit(
+    feature: TerrainTransportationFeature,
+    index: number,
+  ): TerrainTransportationFeature[] | undefined {
+    const category = feature.subclass ?? feature.class;
     const classWidth = transportWidth(feature, 'street');
-    const floor = terrainStreetWidthFloor(feature.subclass ?? feature.class, classWidth);
+    const floor = terrainStreetWidthFloor(category, classWidth);
     if (!(classWidth > floor)) return undefined;
     const pieces: { line: TerrainSemanticLine; width?: number }[] = [];
-    let narrowed = false;
-    for (const original of feature.lines) {
+    let changed = false;
+    for (const [lineIndex, original] of feature.lines.entries()) {
       const { line, distances } = measureLine(original, this.walls.tileSize);
       const length = distances.at(-1) ?? 0;
       if (line.length < 2 || length < STATION) {
         pieces.push({ line: original });
         continue;
       }
-      const stations = this.stations(line, distances, classWidth, floor);
+      const surveyed = this.surveyed.get(streetKey(feature, index, lineIndex));
+      const stations = this.stations(line, distances, classWidth, floor, surveyed);
       const stretches = stretchesOf(stations);
-      if (stretches.every((stretch) => stretch.width >= classWidth)) {
+      if (stretches.every((stretch) => stretch.width === classWidth)) {
         pieces.push({ line: original });
         continue;
       }
-      narrowed = true;
+      changed = true;
+      // One width all along: the line as mapped, with nothing to split.
+      if (stretches.length === 1 && (stretches[0] as Stretch).width > classWidth) {
+        pieces.push({ line: original, width: (stretches[0] as Stretch).width });
+        continue;
+      }
       this.noteCuts(stations, stretches);
       // Stretches become pieces of the line, their ends halfway between stations.
       const bound = (index: number): number =>
@@ -652,11 +906,11 @@ class StreetFitter {
       for (const stretch of stretches) {
         const piece = sliceLine(line, distances, bound(stretch.from), bound(stretch.to + 1));
         pieces.push(
-          stretch.width >= classWidth ? { line: piece } : { line: piece, width: stretch.width },
+          stretch.width === classWidth ? { line: piece } : { line: piece, width: stretch.width },
         );
       }
     }
-    if (!narrowed) return undefined;
+    if (!changed) return undefined;
     // One feature per width with its pieces; class-width pieces carry no width, as before.
     const byWidth = new Map<number | undefined, TerrainSemanticLine[]>();
     for (const { line, width } of pieces) {
@@ -672,8 +926,14 @@ class StreetFitter {
       }
       // Two lanes, not three round a turning lane, where the width would be read as three. Only
       // then: a lane count is also what gives a residential street a center line.
-      const twoLanes = feature.oneway !== true && inferLaneCount(feature, width) === 3;
-      replacement.push({ ...feature, lines, width, ...(twoLanes ? { lanes: 2 } : {}) });
+      const oneway = feature.oneway === true;
+      const lanes =
+        width > classWidth
+          ? widenedLanes(category, oneway, width)
+          : !oneway && inferLaneCount(feature, width) === 3
+            ? 2
+            : undefined;
+      replacement.push({ ...feature, lines, width, ...(lanes !== undefined ? { lanes } : {}) });
     }
     return replacement;
   }
@@ -892,21 +1152,24 @@ interface StreetFit {
 
 /**
  * What fitting changes in a tile's road and footprint lists (undefined: nothing), as steps: it
- * pauses (yields) after indexing the walls, after each road, and every few cut footprints.
+ * pauses (yields) after indexing the walls, after each road surveyed and fitted, and every few
+ * cut footprints.
  */
 function* fitSteps(
   transportation: readonly TerrainTransportationFeature[],
   buildings: readonly TerrainBuildingFeature[],
   tileSize: number,
+  widths: TerrainStreetWidths,
 ): Generator<undefined, StreetFit | undefined, undefined> {
   if (buildings.length === 0 || !transportation.some(fittable)) return undefined;
   const walls = new Walls(buildings, tileSize);
   if (walls.empty) return undefined;
   yield;
-  const fitter = new StreetFitter(walls);
+  const fitter = new StreetFitter(walls, widths);
+  yield* fitter.survey(transportation);
   let roads: TerrainTransportationFeature[] | undefined;
   for (const [index, feature] of transportation.entries()) {
-    const replacement = fittable(feature) ? fitter.fit(feature) : undefined;
+    const replacement = fittable(feature) ? fitter.fit(feature, index) : undefined;
     if (replacement === undefined) {
       roads?.push(feature);
       continue;
@@ -923,6 +1186,7 @@ function* fitSteps(
 /** A fit worked out, or being worked out by a sliced call. */
 interface Known {
   tileSize: number;
+  widths: TerrainStreetWidths;
   fit?: StreetFit | undefined;
   done: boolean;
   pending?: Promise<StreetFit | undefined>;
@@ -939,9 +1203,13 @@ const fits = new WeakMap<
   WeakMap<readonly TerrainBuildingFeature[], Known>
 >();
 
-function knownFor(tile: TerrainSemanticTile, tileSize: number): Known | undefined {
+function knownFor(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+  widths: TerrainStreetWidths,
+): Known | undefined {
   const known = fits.get(tile.transportation)?.get(tile.buildings);
-  return known?.tileSize === tileSize ? known : undefined;
+  return known?.tileSize === tileSize && known.widths === widths ? known : undefined;
 }
 
 function remember(tile: TerrainSemanticTile, known: Known): void {
@@ -956,7 +1224,7 @@ function remember(tile: TerrainSemanticTile, known: Known): void {
 /** The tile with a fit applied, keeping its packet and content hash with the edit. */
 function applied(
   tile: TerrainSemanticTile,
-  tileSize: number,
+  { tileSize, widths }: Known,
   fit: StreetFit | undefined,
 ): TerrainSemanticTile {
   if (fit === undefined) return tile;
@@ -965,7 +1233,7 @@ function applied(
     transportation: fit.transportation,
     ...(fit.buildings !== undefined ? { buildings: fit.buildings } : {}),
   };
-  deriveTerrainSemanticTileContentHash(tile, derived, `street-fit@1:${tileSize}`);
+  deriveTerrainSemanticTileContentHash(tile, derived, `street-fit@2:${widths.id}:${tileSize}`);
   deriveTerrainSemanticTilePacket(tile, derived);
   return derived;
 }
@@ -977,23 +1245,25 @@ const skipped = (tile: TerrainSemanticTile): boolean =>
  * The tile with its streets fitted between the buildings that line them, and footprints the
  * streets still run into cut back (see the module comment). Returns the tile itself when nothing
  * changes. The result keeps the tile's packet and content hash, with the edit, when it has them.
- * `tileSize` is the tile's edge in world units. Works in one go; see
- * `withTerrainStreetsFittedSliced` for the page's main thread.
+ * `tileSize` is the tile's edge in world units; `widths` is the table that widens streets with the
+ * room for it (street-widths.ts). Works in one go; see `withTerrainStreetsFittedSliced` for the
+ * page's main thread.
  */
 export function withTerrainStreetsFitted(
   tile: TerrainSemanticTile,
   tileSize: number,
+  widths: TerrainStreetWidths = TERRAIN_STREET_WIDTHS,
 ): TerrainSemanticTile {
   if (skipped(tile)) return tile;
-  let known = knownFor(tile, tileSize);
+  let known = knownFor(tile, tileSize, widths);
   if (known === undefined || !known.done) {
-    const steps = fitSteps(tile.transportation, tile.buildings, tileSize);
+    const steps = fitSteps(tile.transportation, tile.buildings, tileSize, widths);
     let step = steps.next();
     while (!step.done) step = steps.next();
-    known = { tileSize, fit: step.value, done: true, waiting: 0 };
+    known = { tileSize, widths, fit: step.value, done: true, waiting: 0 };
     remember(tile, known);
   }
-  return applied(tile, tileSize, known.fit);
+  return applied(tile, known, known.fit);
 }
 
 /** How a sliced fit runs its slices: each one a task run whole. */
@@ -1007,6 +1277,8 @@ export interface TerrainStreetFitSlicing {
   sliceMs?: number;
   /** Stops the fit; the tile comes back unfitted and nothing is kept. */
   signal?: AbortSignal;
+  /** The table that widens streets with the room for it (default `TERRAIN_STREET_WIDTHS`). */
+  widths?: TerrainStreetWidths;
 }
 
 /**
@@ -1021,10 +1293,10 @@ export async function withTerrainStreetsFittedSliced(
   slicing: TerrainStreetFitSlicing = {},
 ): Promise<TerrainSemanticTile> {
   if (skipped(tile)) return tile;
-  const { signal } = slicing;
+  const { signal, widths = TERRAIN_STREET_WIDTHS } = slicing;
   if (signal?.aborted) return tile;
-  const known = knownFor(tile, tileSize);
-  if (known?.done) return applied(tile, tileSize, known.fit);
+  const known = knownFor(tile, tileSize, widths);
+  if (known?.done) return applied(tile, known, known.fit);
   let entry: Known;
   if (known?.pending !== undefined) {
     entry = known;
@@ -1032,13 +1304,13 @@ export async function withTerrainStreetsFittedSliced(
   } else {
     const run = slicing.run ?? (<T>(task: () => T): Promise<T> => breathe().then(task));
     const sliceMs = slicing.sliceMs ?? 2;
-    const steps = fitSteps(tile.transportation, tile.buildings, tileSize);
+    const steps = fitSteps(tile.transportation, tile.buildings, tileSize, widths);
     // The caller starting the fit waits on it from the start.
-    const started: Known = { tileSize, done: false, waiting: 1 };
+    const started: Known = { tileSize, widths, done: false, waiting: 1 };
     // A cancelled or failed fit is forgotten before its promise settles, so a caller arriving
     // next starts a fit of its own rather than joining one that has stopped.
     const forget = (): void => {
-      if (knownFor(tile, tileSize) === started)
+      if (knownFor(tile, tileSize, widths) === started)
         fits.get(tile.transportation)?.delete(tile.buildings);
     };
     started.pending = (async (): Promise<StreetFit | undefined> => {
@@ -1083,7 +1355,7 @@ export async function withTerrainStreetsFittedSliced(
     cancelled?.catch(() => {});
     return applied(
       tile,
-      tileSize,
+      entry,
       await (cancelled === undefined ? pending : Promise.race([pending, cancelled])),
     );
   } catch {

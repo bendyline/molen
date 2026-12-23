@@ -7,6 +7,7 @@ import {
   plantPresetSchema,
   type ResolvedStylePack,
   type ScatterDoc,
+  type ScatterRule,
   type StyleRule,
   validateScatter,
 } from '@bendyline/molen-worldgen/kernel';
@@ -45,6 +46,15 @@ export interface RegionalProfile {
    */
   surface?: ScatterDoc['surface'];
   /**
+   * Planting rules that differ from the scatter's in this profile's region: each replaces the
+   * scatter's rule of the same `id` where it stands, and a new id is added after them. A region
+   * with its own trees over a habitat's shrubs, beds and ground cover, without a copy of the rest.
+   * Selected like `surface`, under the same id of its own. Requires `scatter`.
+   */
+  rules?: ScatterRule[];
+  /** Ids of the scatter's rules this profile's region does without. Requires `scatter`. */
+  omitRules?: string[];
+  /**
    * A scatter whose rules apply on top of the habitat's own (`scatter`): what washes up and grows
    * on beaches, the same along most of the world's coasts, kept once instead of in every habitat.
    */
@@ -70,6 +80,20 @@ export interface RegionalWildlifePopulation {
   }>;
 }
 
+/** A named water whose color is not its habitat's: a silty river, a clear lake. */
+export interface RegionalWater {
+  id: string;
+  title: string;
+  /** Its course, `[longitude, latitude]`, as coarse as `reach` allows. */
+  path: Array<[number, number]>;
+  /** Metres to either side of the path within which water is this one's. */
+  reach: number;
+  /** Open water's color there (a lake, a bay), over the habitat's `surface.water`. */
+  water?: string;
+  /** Still water's color there (rivers, canals, docks), over the habitat's `surface.river`. */
+  river?: string;
+}
+
 export interface RegionalCatalogDoc {
   format: 'molen/regional-catalog@1';
   id: string;
@@ -85,6 +109,8 @@ export interface RegionalCatalogDoc {
   animals?: WildlifeSpecies[];
   populations?: RegionalWildlifePopulation[];
   crops?: AgricultureCrop[];
+  /** Named waters whose color is not their habitat's (`RegionalEnvironment.waterAt`). */
+  waters?: RegionalWater[];
   /** Bind architecture to this style-pack identity. Other hosts omit this whole module. */
   stylePack?: string;
 }
@@ -116,12 +142,36 @@ export interface RegionalLibrary {
   readonly animals: ReadonlyMap<string, WildlifeSpecies>;
   readonly populations: ReadonlyMap<string, RegionalWildlifePopulation>;
   readonly crops: ReadonlyMap<string, AgricultureCrop>;
+  readonly waters: ReadonlyMap<string, RegionalWater>;
   select(context: RegionalContext): RegionalSelection;
 }
 
+/** Whether a profile changes its scatter's ground or planting for its own region. */
+const variesScatter = (profile: RegionalProfile): boolean =>
+  profile.surface !== undefined || profile.rules !== undefined || profile.omitRules !== undefined;
+
+/** A scatter's rules as a profile replants them (`RegionalProfile.rules`, `omitRules`). */
+function replantedRules(base: ScatterDoc, profile: RegionalProfile): ScatterRule[] {
+  const own = new Map((profile.rules ?? []).map((rule) => [rule.id, rule]));
+  if (own.size !== (profile.rules?.length ?? 0))
+    throw new Error(`Regional profile ${profile.id} changes a rule twice`);
+  const omitted = new Set(profile.omitRules);
+  for (const id of omitted)
+    if (own.has(id) || !base.rules.some((rule) => rule.id === id))
+      throw new Error(`Regional profile ${profile.id} omits a rule its scatter lacks: ${id}`);
+  const rules = base.rules
+    .filter((rule) => !omitted.has(rule.id))
+    .map((rule) => {
+      const replacement = own.get(rule.id);
+      own.delete(rule.id);
+      return replacement ?? rule;
+    });
+  return [...rules, ...own.values()];
+}
+
 /**
- * The id a profile's repainted scatter (`RegionalProfile.surface`) is selected under: its
- * scatter's, followed by the last segment of the profile's id.
+ * The id a profile's own version of its scatter (`RegionalProfile.surface`, `rules`) is selected
+ * under: its scatter's, followed by the last segment of the profile's id.
  */
 export function regionalRepaintedScatterId(
   profile: Pick<RegionalProfile, 'id' | 'scatter'>,
@@ -196,6 +246,7 @@ export function createRegionalLibrary(
   const animals = new Map<string, WildlifeSpecies>();
   const populations = new Map<string, RegionalWildlifePopulation>();
   const crops = new Map<string, AgricultureCrop>();
+  const waters = new Map<string, RegionalWater>();
   for (const doc of ordered) {
     const replaced = new Set<string>();
     const local = new Set<string>();
@@ -231,6 +282,7 @@ export function createRegionalLibrary(
     for (const population of doc.populations ?? []) insert(population, populations);
     for (const crop of doc.crops ?? [])
       insert(parseIgnoringUnknownKeys(agricultureCropSchema, crop), crops);
+    for (const water of doc.waters ?? []) insert(water, waters);
     for (const override of doc.overrides)
       if (!replaced.has(override)) throw new Error(`Unused regional override: ${override}`);
   }
@@ -268,20 +320,25 @@ export function createRegionalLibrary(
       taxa.set(key, plant);
     }
   }
-  // Profiles that repaint their scatter's ground: the scatter under an id of its own, with the
-  // profile's surface. Kept with the scatters, so a selection's id finds its document.
+  // Profiles that repaint or replant their scatter: the scatter under an id of its own, with the
+  // profile's surface and rules. Kept with the scatters, so a selection's id finds its document.
   const repainted = new Map<string, ScatterDoc>();
   for (const profile of sorted) {
-    if (profile.surface === undefined) continue;
+    if (!variesScatter(profile)) continue;
     const base = profile.scatter !== undefined ? scatters.get(profile.scatter) : undefined;
     if (base === undefined)
       throw new Error(`Regional profile ${profile.id} repaints a missing scatter`);
     const id = regionalRepaintedScatterId(profile);
     if (scatters.has(id)) throw new Error(`Regional repainted scatter ${id} is already defined`);
-    const doc: ScatterDoc = { ...base, id, surface: profile.surface };
+    const doc: ScatterDoc = {
+      ...base,
+      id,
+      surface: profile.surface ?? base.surface,
+      rules: replantedRules(base, profile),
+    };
     const errors = validateScatter(doc).filter((issue) => issue.severity !== 'notice');
     if (errors.length > 0)
-      throw new Error(`Invalid regional surface of ${profile.id}: ${errors[0]?.message}`);
+      throw new Error(`Invalid regional scatter of ${profile.id}: ${errors[0]?.message}`);
     scatters.set(id, doc);
     repainted.set(profile.id, doc);
   }
@@ -328,6 +385,7 @@ export function createRegionalLibrary(
     animals,
     populations,
     crops,
+    waters,
     select(context) {
       const selection: RegionalSelection = {};
       for (const profile of sorted) {

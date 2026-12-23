@@ -23,7 +23,12 @@ import {
   withTerrainStreetsFitted,
   withTerrainStreetsFittedSliced,
 } from '../src/street-fit';
-import { transportWidth } from '../src/transport-features';
+import {
+  TERRAIN_STREET_WIDTHS,
+  TERRAIN_STREET_WIDTHS_NORTH_AMERICA,
+  type TerrainStreetWidths,
+} from '../src/street-widths';
+import { inferLaneCount, transportWidth } from '../src/transport-features';
 
 /** Tile edge in world units: a zoom-15 tile of a Web Mercator package. */
 const SIZE = 1223;
@@ -229,6 +234,93 @@ describe('streets fitted between their walls', () => {
     expect(terrainStreetWidthFloor('residential', 6)).toBe(3);
   });
 
+  /** The width and lanes each piece of a fitted street is drawn at. */
+  const drawn = (
+    road: TerrainTransportationFeature,
+    buildings: TerrainBuildingFeature[],
+    others: TerrainTransportationFeature[] = [],
+    widths?: TerrainStreetWidths,
+  ) => {
+    const fitted = withTerrainStreetsFitted(tileOf([road, ...others], buildings), SIZE, widths);
+    return fitted.transportation
+      .filter((feature) => feature.name === road.name)
+      .map((feature) => [feature.width, feature.lanes]);
+  };
+
+  it('widens a street to what surveyed streets with its room measure', () => {
+    const north = TERRAIN_STREET_WIDTHS_NORTH_AMERICA;
+    // Walls 24 units apart: a residential street with cars along its curbs.
+    expect(drawn(street('residential'), row(-450, 450, 12))).toEqual([[8, undefined]]);
+    expect(drawn(street('residential'), row(-450, 450, 12), [], north)).toEqual([[10, undefined]]);
+    // Walls 15 apart, less; 12 apart, its class width.
+    expect(drawn(street('residential'), row(-450, 450, 7.5))).toEqual([[7, undefined]]);
+    expect(drawn(street('residential'), row(-450, 450, 6))).toEqual([[undefined, undefined]]);
+    // A shopping street keeps two lanes between its parked cars; an avenue gets more of them.
+    expect(drawn(street('tertiary'), row(-450, 450, 12))).toEqual([[10, 2]]);
+    expect(drawn(street('tertiary', -400, 400, { oneway: true }), row(-450, 450, 12))).toEqual([
+      [7, 1],
+    ]);
+    const avenue = withTerrainStreetsFitted(
+      tileOf([street('primary')], row(-450, 450, 15)),
+      SIZE,
+      north,
+    ).transportation[0] as TerrainTransportationFeature;
+    expect(avenue.width).toBe(17);
+    expect(inferLaneCount(avenue, 17)).toBe(5);
+    // One wall is enough: a street along a park.
+    const oneSided = row(-450, 450, 12).filter((_, index) => index % 2 === 0);
+    expect(drawn(street('residential'), oneSided)).toEqual([[8, undefined]]);
+    // The line is drawn as mapped where one width holds all along it, and no house is touched.
+    const tile = tileOf([street('residential')], row(-450, 450, 12));
+    const fitted = withTerrainStreetsFitted(tile, SIZE);
+    expect(fitted.transportation[0]?.lines[0]).toBe(tile.transportation[0]?.lines[0]);
+    expect(fitted.buildings).toBe(tile.buildings);
+  });
+
+  it('widens a street by all of it, and only where most of it is built up', () => {
+    // Houses along a fifth of a country lane, and along half of a street.
+    expect(drawn(street('residential'), row(-400, -240, 12))).toEqual([[undefined, undefined]]);
+    expect(drawn(street('residential'), row(-400, 0, 12))).toEqual([[8, undefined]]);
+    // The street is its name: a block with no house on it is as wide as the next one.
+    const block = (west: number, east: number) => street('residential', west, east);
+    const pieces = withTerrainStreetsFitted(
+      tileOf([block(-400, 0), block(0, 200)], row(-400, 0, 12)),
+      SIZE,
+    ).transportation;
+    expect(pieces.map((feature) => feature.width)).toEqual([8, 8]);
+  });
+
+  it('steps down where a wall or a way beside it leaves less room', () => {
+    // One house 5 units off the line, among others 12 off: room for 6 there and a sidewalk.
+    const pinched = [...row(-450, -20, 12), ...row(20, 450, 12), house(box(-8, 8, 5, 12))];
+    const widths = drawn(street('residential'), pinched).map(([width]) => width);
+    expect(new Set(widths)).toEqual(new Set([8, undefined]));
+    // A sidewalk mapped 6 units off the line: 4.4 of them are the street's, so 8 wide, not 10.
+    const north = TERRAIN_STREET_WIDTHS_NORTH_AMERICA;
+    const walk = (south: number): TerrainTransportationFeature => ({
+      class: 'path',
+      subclass: 'sidewalk',
+      lines: [[at(-400, south), at(400, south)]],
+    });
+    const houses = row(-450, 450, 12);
+    expect(drawn(street('residential'), houses, [walk(6)], north)).toEqual([[8, undefined]]);
+    expect(drawn(street('residential'), houses, [walk(8)], north)).toEqual([[10, undefined]]);
+    // The other carriageway of a divided avenue, 11 off: each stays clear of the other.
+    const twin = street('secondary', -400, 400, { oneway: true });
+    const other: TerrainTransportationFeature = {
+      ...twin,
+      name: 'the other way',
+      lines: [[at(400, 9), at(-400, 9)]],
+    };
+    expect(drawn(twin, row(-450, 450, 22), [other], north)).toEqual([[undefined, undefined]]);
+    // A path that crosses the street leaves it as wide as it was.
+    const crossing: TerrainTransportationFeature = {
+      class: 'path',
+      lines: [[at(0, -30), at(0.5, 30)]],
+    };
+    expect(drawn(street('residential'), houses, [crossing])).toEqual([[8, undefined]]);
+  });
+
   it('leaves roads the map measures or that are not streets, and raised or underground buildings', () => {
     const houses = row(-450, 450, 3);
     const roads = [
@@ -303,7 +395,9 @@ describe('streets fitted between their walls', () => {
     const again = withTerrainStreetsFitted({ ...tile }, SIZE);
     expect(again.transportation).toBe(fitted.transportation);
     expect(again.buildings).toBe(fitted.buildings);
-    expect(terrainSemanticTileContentHash(fitted)).toBe(`base|street-fit@1:${SIZE}`);
+    expect(terrainSemanticTileContentHash(fitted)).toBe(
+      `base|street-fit@2:${TERRAIN_STREET_WIDTHS.id}:${SIZE}`,
+    );
     const packet = terrainSemanticTilePacket(fitted);
     expect(packet).toBeDefined();
     const unpacked = terrainSemanticTileFromPacket(packet as NonNullable<typeof packet>);

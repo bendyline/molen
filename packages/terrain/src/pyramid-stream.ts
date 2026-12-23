@@ -1116,6 +1116,24 @@ function intersectsHorizontalView(
   return angle <= horizontalFov / 2 + angularRadius + guardRadians;
 }
 
+/**
+ * How far a view looking down sees over level ground, per unit of its height over it: Infinity once
+ * any corner of the picture (with the guard band) reaches the horizon. The horizontal test cannot
+ * tell this: past the pitch where the picture holds the ground under the camera, every tile of
+ * the circle round it passes.
+ */
+function groundReach(view: TerrainPyramidView): number {
+  if (view.direction === undefined || view.aspect === undefined) return Infinity;
+  const tanHalf = Math.tan(view.verticalFov / 2);
+  const diagonal = Math.atan(tanHalf * hypot2(1, view.aspect));
+  const down = -view.direction[1] / Math.hypot(...view.direction);
+  const lowest = Math.asin(Math.max(-1, Math.min(1, down))) - diagonal - VIEW_GUARD_RADIANS;
+  return lowest <= 0 ? Infinity : 1 / Math.tan(lowest);
+}
+
+/** Rank of ground a steep view does not reach, when the tile budget runs short of the view. */
+const UNREACHED_RANK = 0.25;
+
 function childAddresses(address: TerrainPyramidTileAddress): TerrainPyramidTileAddress[] {
   const level = address.level + 1;
   const x = address.x * 2;
@@ -1326,17 +1344,33 @@ export function selectTerrainPyramidTiles(
     priority: number;
     /** Refined in the previous selection. */
     refined: boolean;
+    /** Order in which the tile budget is spent: `priority`, less for ground out of the picture. */
+    rank: number;
+  };
+  // Looking down, the budget goes to the picture first. Every tile round the camera counted as in
+  // view, and the far ones, whose needs are the larger, spent it all: at 96 tiles the ground under
+  // a camera a kilometre up stayed a level short of the buildings it asked for.
+  const reach = groundReach(view);
+  const unreached = (tile: TerrainPyramidTileAddress): boolean => {
+    if (reach === Infinity) return false;
+    const drop = view.position[1] - heightOf(tile).min;
+    const [west, north, east, south] = tileBounds(descriptor, tile);
+    const x = Math.max(west - view.position[0], 0, view.position[0] - east);
+    const z = Math.max(north - view.position[2], 0, view.position[2] - south);
+    return drop > 0 && hypot2(x, z) > drop * reach;
   };
   const heap: Candidate[] = [];
   const push = (tile: TerrainPyramidTileAddress): void => {
     const error = excess(tile);
     const refined = previousRefined.has(terrainPyramidTileKey(tile));
-    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1), refined };
+    const priority = error / (refined ? 1 - hysteresis : 1);
+    const rank = unreached(tile) ? priority * UNREACHED_RANK : priority;
+    const item = { tile, error, priority, refined, rank };
     let index = heap.length;
     heap.push(item);
     while (index > 0) {
       const parent = (index - 1) >> 1;
-      if ((heap[parent]?.priority ?? 0) >= item.priority) break;
+      if ((heap[parent]?.rank ?? 0) >= item.rank) break;
       heap[index] = heap[parent] as Candidate;
       index = parent;
     }
@@ -1349,9 +1383,8 @@ export function selectTerrainPyramidTiles(
       let i = 0;
       while (i * 2 + 1 < heap.length) {
         let child = i * 2 + 1;
-        if ((heap[child + 1]?.priority ?? -Infinity) > (heap[child]?.priority ?? -Infinity))
-          child++;
-        if ((heap[child]?.priority ?? 0) <= last.priority) break;
+        if ((heap[child + 1]?.rank ?? -Infinity) > (heap[child]?.rank ?? -Infinity)) child++;
+        if ((heap[child]?.rank ?? 0) <= last.rank) break;
         heap[i] = heap[child] as Candidate;
         i = child;
       }

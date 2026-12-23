@@ -42,9 +42,8 @@ export const EARTH_SKY_DOME: { brightness: number; nightBrightness: number } = {
 
 /**
  * A strong sun over a moderate sky fill: lit faces sit near their authored color, and the sky
- * gives level ground a quarter of the light the same ground gets in sun, which the tone curve
- * shows at about 40% of its value (pale paving at half); a cast shadow keeps less of it (see
- * `circumsolar` below). Slopes, cast shadows and darks read with
+ * gives level ground a third of the light the same ground gets in sun, which the tone curve
+ * shows at about half its value; a cast shadow keeps less of it (see `circumsolar` below). Slopes, cast shadows and darks read with
  * photographic contrast without swallowing the shaded side of a street seen against the sun. The
  * fill is cool but far less saturated than the zenith it comes from, as real skylight is: lit by
  * the dome colors themselves, a roof turned from the sun rendered navy whatever its palette.
@@ -60,18 +59,20 @@ export const EARTH_SKY_DOME: { brightness: number; nightBrightness: number } = {
  *
  * A clear sky does not light evenly: much of its light comes from the bright sky around the sun,
  * and whatever stands between a point and the sun hides that sky from it too. `circumsolar` casts
- * half the day's fill with the sunlight (molen-client's `lighting.circumsolar`, after Hay and
- * Davies' split of clear-sky light into a circumsolar and an even part), so level ground in sun
- * keeps its light while ground in a building's shadow keeps half the fill: about an eighth of the
- * sunlit ground's light at the reference elevation and a twelfth with the sun 50° up. Faces turned
- * from the sun keep the light from sunlit ground below them. The reflection map carries the even
- * half, so glass and water reflect the sky away from the sun half as bright as before. With
- * the whole fill even, a building's shadow got the whole sky and from the air read as mid grey
- * where aerial photographs of the same streets show near black: Seattle's downtown shadows, on the
- * same ground under the photograph's own sun, rendered at L* 25–31 against 7–12 in the August 2017
- * NAIP survey (Qualla's area review, December 2026). Photographs differ here: Japan's GSI mosaics
- * show Tokyo's shadows near L* 33, which is why the share is half, not the two thirds a very clear
- * sky can send from around the sun.
+ * a fifth of the day's fill with the sunlight (molen-client's `lighting.circumsolar`, after Hay
+ * and Davies' split of clear-sky light into a circumsolar and an even part), so level ground in sun
+ * keeps its light while ground in a building's shadow keeps the rest: about a quarter of the
+ * sunlit ground's light at the reference elevation. Faces turned from the sun keep
+ * the light from sunlit ground below them, and the reflection map carries the even part, so glass
+ * and water reflect the sky away from the sun a fifth less bright.
+ *
+ * How dark a shadow is differs by survey more than by place. Half the fill cast with the sun
+ * (December 2026) was fitted to one of them, Seattle's NAIP flight of August 2017, whose downtown
+ * shadows are near black (L* 7–12). Over 70 landmark sites in 16 areas from Washington to Nara
+ * (NAIP, Flanders' and Japan's orthophotos; Qualla's area review), the darkest twentieth of the
+ * picture has a median L* of 23 in the photographs, and under Antwerp's streets and Nara's eaves the
+ * rig drew the darkest fiftieth at L* 7–13 where they show 22–26: from the air at a slant, crowns
+ * and north walls were holes. The shares here draw it at about 13–19.
  *
  * Night keeps its shapes (the medium-fi guide). `nightAmbient` alone put level ground at 1/5000 of
  * day, about 30 times under the darkest value ACES shows as anything but black, so a moonless
@@ -94,9 +95,9 @@ export const EARTH_LIGHTING: {
   referenceElevation: number;
   circumsolar: number;
 } = {
-  sunIntensity: 4.9,
+  sunIntensity: 4.5,
   moonIntensity: 0.25,
-  dayAmbient: 1.4,
+  dayAmbient: 1.7,
   nightAmbient: 0.05,
   nightFill: 0.2,
   nightFillColor: '#5a78b4',
@@ -105,7 +106,7 @@ export const EARTH_LIGHTING: {
   glowFill: 0.05,
   skyLightSaturation: 0.3,
   referenceElevation: 26,
-  circumsolar: 0.5,
+  circumsolar: 0.2,
 };
 
 /**

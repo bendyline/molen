@@ -80,7 +80,14 @@ export interface WorldgenBatchInput {
   /** A composed scatter channel with its own identity and optional spatial rule gate. */
   scatterEnvironment?: Pick<
     ScatterSampleInput,
-    'doc' | 'pack' | 'acceptsRule' | 'modelAt' | 'treeline' | 'crowns'
+    | 'doc'
+    | 'pack'
+    | 'acceptsRule'
+    | 'modelAt'
+    | 'treeline'
+    | 'crowns'
+    | 'canopyAt'
+    | 'canopyHeightAt'
   >;
   budgets?: Partial<WorldgenBudgets>;
   /** Detail tier for the batch (0 = full). */
@@ -1048,9 +1055,18 @@ export function* generateWorldgenBatchSteps(
       ...(input.scatterEnvironment?.crowns !== undefined
         ? { crowns: input.scatterEnvironment.crowns }
         : {}),
+      ...(input.scatterEnvironment?.canopyAt !== undefined
+        ? { canopyAt: input.scatterEnvironment.canopyAt }
+        : {}),
+      ...(input.scatterEnvironment?.canopyHeightAt !== undefined
+        ? { canopyHeightAt: input.scatterEnvironment.canopyHeightAt }
+        : {}),
       ground,
       budget: {
         maxInstancesPerRule: budgets.maxInstancesPerRule,
+        ...(budgets.finerInstancesPerRule !== undefined
+          ? { finerInstancesPerRule: budgets.finerInstancesPerRule }
+          : {}),
         maxInstances: Math.max(0, budgets.maxInstances - usedInstances),
         maxPropModels: budgets.maxPropModels,
         maxGroundCoverInstances: budgets.maxGroundCoverInstances,

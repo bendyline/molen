@@ -923,6 +923,24 @@ function throughLeaves(fragment: string): string {
   return lit.replace('void main() {', () => `${THROUGH_GLSL}\nvoid main() {`);
 }
 
+/**
+ * The node material's light through leaves (WebGPU), added as emission. Unlike the GLSL path's
+ * scatterThrough it reads no shadow, so its share is about what scatterThrough gives a leaf in its
+ * crown's own shade (LEAF_THROUGH * LEAF_DEEP).
+ *
+ * Sunlight that comes through leaves, as a share of what falls on them. A leaf lets through about
+ * as much light as it reflects, so a crown seen against the sun, or its shaded side, glows a
+ * little with the light passing through it. A standard material reflects only: with real leaf
+ * reflectances (4 to 8% of the light) that side fell to the sky's fill alone and drew nearly
+ * black, a hole in the picture where photographs show dark green. The light reaches leaves
+ * turned from the sun in full and leaves facing it by `NODE_LEAF_THROUGH_ALL`, from the leaves
+ * behind them. No shadow is read for it: the shadow on a crown's far side is its own.
+ */
+const NODE_LEAF_THROUGH = 0.26;
+const NODE_LEAF_THROUGH_ALL = 0.3;
+/** What leaves let through against what they reflect: more yellow-green, little blue. */
+const NODE_LEAF_THROUGH_TINT: readonly [number, number, number] = [1.05, 1.1, 0.65];
+
 /** WebGL scatter material: a standard vertex-color material with the detail in its hooks. */
 export function createScatterMaterial(): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial(parameters());
@@ -1019,6 +1037,7 @@ export async function createScatterMaterialAsync(
       min,
       mix,
       normalize,
+      normalView,
       normalViewGeometry,
       positionGeometry,
       positionView,
@@ -1373,6 +1392,34 @@ export async function createScatterMaterialAsync(
   material.maskShadowNode = texture(material.map as THREE.Texture, uv()).a.greaterThanEqual(
     SCATTER_ALPHA_CUT,
   );
+  // Sunlight through the leaves (NODE_LEAF_THROUGH), in place of the GLSL path's scatterThrough.
+  // The sun is the light that casts the shadows, or the only one there is where a low quality
+  // casts none.
+  material.emissiveNode = Fn((_inputs: unknown[], builder: NodeBuilder): V3 => {
+    const suns = (builder.lightsNode?.getLights() ?? []).filter(
+      (light): light is THREE.DirectionalLight =>
+        (light as THREE.DirectionalLight).isDirectionalLight === true,
+    );
+    const sun = suns.find((light) => light.castShadow) ?? suns[0];
+    if (sun === undefined) return vec3(0) as unknown as V3;
+    // Three's own per-render uniforms, as for the stand shade below.
+    const shared = <T>(property: string, type: string): T =>
+      (reference(property, type, sun) as unknown as { setGroup(group: unknown): T }).setGroup(
+        renderGroup,
+      );
+    const light = shared<V3>('color', 'color').mul(shared<F>('intensity', 'float'));
+    const through = mix(
+      NODE_LEAF_THROUGH_ALL,
+      1,
+      clamp(dot(normalView, lightTargetDirection(sun)).negate(), 0, 1),
+    );
+    const leaves = step(0.5, canopy).mul(step(0.94, uv().x).oneMinus().add(mass));
+    return color.rgb
+      .mul(factor)
+      .mul(vec3(...NODE_LEAF_THROUGH_TINT))
+      .mul(light)
+      .mul(leaves.mul(through).mul(NODE_LEAF_THROUGH / Math.PI)) as unknown as V3;
+  })();
   // No uniforms of its own: replayed render bundles need not refresh every batch each frame.
   // (Lying snow reads the renderer's, which live in its render group.)
   material.userData.bundleStatic = true;

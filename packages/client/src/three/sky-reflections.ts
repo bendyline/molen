@@ -14,6 +14,11 @@ export interface SkyReflectionState {
   sunColor: RGB;
   sunGlow: number;
   clouds: number;
+  /**
+   * What `zenith` and `horizon` hold above the sky's own radiance: a rig's night fill, light added
+   * so the dark hours stay readable. It lights surfaces, and a mirror of the sky must not show it.
+   */
+  fill?: RGB;
 }
 
 /** A backend owns one PMREM generator and reuses its render target across lighting changes. */
@@ -141,6 +146,37 @@ export function sampleSkyReflection(
   };
   return out.setRGB(channel(0), channel(1), channel(2));
 }
+
+/**
+ * The sky a level mirror shows: `state`'s radiance at the horizon and overhead, under its clouds
+ * and without the rig's fill, the sun's glow, twilight or the bright rim the map adds for curved
+ * paint. A surface
+ * that draws its own reflection of the sky (molen-terrain's water) grades between the two by the
+ * sine of the reflected direction's elevation, to the power `SKY_MIRROR_GRADIENT`.
+ */
+export function mirroredSky(
+  state: SkyReflectionState,
+  horizon: THREE.Color,
+  zenith: THREE.Color,
+): void {
+  const cloud = clamp(state.clouds);
+  const fill = state.fill ?? [0, 0, 0];
+  const own = (color: RGB, i: 0 | 1 | 2): number => Math.max(0, color[i] - fill[i]);
+  const grey =
+    own(state.horizon, 0) * 0.2126 +
+    own(state.horizon, 1) * 0.7152 +
+    own(state.horizon, 2) * 0.0722;
+  const under = (color: RGB, share: number): [number, number, number] => {
+    const channel = (i: 0 | 1 | 2): number =>
+      own(color, i) + (grey * share - own(color, i)) * cloud;
+    return [channel(0), channel(1), channel(2)];
+  };
+  horizon.setRGB(...under(state.horizon, 0.8));
+  zenith.setRGB(...under(state.zenith, 1));
+}
+
+/** The gradient `mirroredSky`'s two colors are read with. */
+export const SKY_MIRROR_GRADIENT: number = SKY_GRADIENT;
 
 /** A radiance's step in the key: 1/128 as before, and below 1/64 a sixteenth of an octave. */
 function radianceStep(v: number): string {

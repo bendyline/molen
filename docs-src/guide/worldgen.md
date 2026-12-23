@@ -347,6 +347,19 @@ slope and altitude limits, clearances from roads, buildings, and water, and a ke
 detail tier. It also carries the surface colors the land-classification layer paints. Rules bind
 builtin procedural species, model ids from the pack, or an imported namespace such as `molen.entities`.
 
+A road's clearance is for traffic and sight lines, so exclusions of kind `paths` (footpaths,
+cycleways, tracks) take at most `SCATTER_PATH_CLEARANCE` (1.5 m, a trunk's room) of it: crowns
+overhang a park's paths as they do in life, where at a road's 5 m a lawn crossed by paths lost most
+of the trees a canopy map saw on it (Washington's National Mall).
+
+A placed landmark's ground (kind `landmarks`, from the structure index: its `buildingCutout` or
+`groundCutout`, else the mapped building at its anchor) takes `SCATTER_LANDMARK_CLEARANCE` (2.5) times
+a rule's clearance from buildings, so trees stand some 15 m off it and ground cover a meter. Real
+grounds keep a view of the building they were laid out round, and a mosque of 47 m or a mansion on
+its hill behind the crowns a house may have at its wall cannot be seen from the air. Before this a
+landmark with no mapped building under it had trees growing through its model. Bridges and other
+landmarks that replace roads clear nothing.
+
 The sampler walks a jittered grid anchored to the request frame, not to the batch, so a cell yields
 the same candidate for every caller that covers it: neighbouring tiles never duplicate or miss a
 prop, and a coarser tile shows a nested subset of its children (the keep fraction and every cap
@@ -563,6 +576,31 @@ Size alone is not enough in an old town, where a hotel, a school or a museum occ
 of the street: a footprint that is one of a row with no height mapped keeps its region's
 exterior, and so does one that holds four other businesses or a second institution, since old
 centers are often mapped a block to an outline (`BuildingUseEvidence.shared`).
+
+The exteriors for uses are modern and flat-roofed, the same worldwide, so an old town keeps its own
+even for a building that is a hotel, an office, a school, a theatre, a museum, a library or a town
+hall outright. Which towns those are is the region's style's to say: one whose blocks keep pitched
+roofs up to four storeys or more. Up to that height, and up to 4,000 m², a hotel or an office stays
+the building the region chose and the public uses take the region's `civic` style. Taller or larger,
+or where a region's blocks are flat-roofed already, the use's own exterior stands. Hospitals,
+stations, sports halls, malls and skyscrapers are shaped by what they do and always have theirs.
+
+What does carry over is the color of the deck. A worldwide exterior has one set of flat-roof colors,
+and coverings differ by place: more than half of Hollywood's large roofs are coated white against
+the sun, one in ten of Antwerp's. A building given such an exterior therefore takes its deck color
+from the flat covering of the style its region had chosen for it (`applyRegionalDeck`, passed on as
+`known.roof.color`, so near and distant looks agree). A color the map gives comes first, and only
+flat roofs under the coated membrane are recolored.
+
+A temple in East Asia is a precinct: thirty roofs of one kind, of which a map names one or two and
+outlines the rest. Where a region's rules build temples a way of their own (a rule for the class
+`temple` that does not also name `church`), the adapter labels the untyped halls round a named
+temple `temple` too: freestanding buildings of 16 to 1,800 m² and no more than three storeys, within
+90 m of a named one or 48 m of a hall already joined, out to 260 m, that no street passes within
+14 m of and whose land is not marked as homes, shops, a school and so on. A hall comes off a path or
+a yard and a house off a street, which is what tells them apart. It asks this at the finest tiles
+only, where outlines are whole. The Japanese, Chinese and Korean, and mainland Southeast Asian
+families have such a rule: timber or plastered halls under tall tiled roofs with deep eaves.
 
 ### Floating homes
 
@@ -1157,7 +1195,10 @@ distant level neither casts nor receives sun shadows. In place of the shadows it
 read, the WebGL scatter material shades a plant's crown as one among its neighbours while the
 sun's shadows are drawn: the top in the sun, the rest in shade, more so the lower the sun. From
 the air the distant level starts a few hundred meters out, and without that the trees near an
-aircraft were a dark disc among bright ones. With the policy's `distantShadows` the distant
+aircraft were a dark disc among bright ones. Leaves also let sunlight through: every
+foliage surface glows with about a quarter of what its color reflects (`LEAF_THROUGH`), in full on
+leaves turned from the sun and less on those facing it. With real leaf reflectances (4 to 8%) the
+shaded side of a crown otherwise had only the sky's fill and drew nearly black. With the policy's `distantShadows` the distant
 level casts as well (and still receives none; the horizon level below never casts), so the
 ground past the near trees carries tree shadows too. That draws every tree out to the horizon
 level into the shadow map: over a wooded town at High detail 350 more draws and 0.85 million

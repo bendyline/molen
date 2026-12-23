@@ -28,6 +28,11 @@
  *   with a chance rising from none at `CANOPY_TRACE` to certain at `CANOPY_ROW`, and otherwise
  *   bare (no yard share there). Elsewhere a yard may hold what was seen, so the prior stands.
  * A tile without canopy evidence keeps the prior alone.
+ * Parks, gardens and cemeteries are planted along their ways too, which no frontage says: a share
+ * of the drives, paths and streets through them (`avenues`, by world-anchored 160 m cells) is an
+ * avenue, a row on each side. The trees a park's ecology scatters over it stand anywhere; from
+ * the air what tells a real park from a meadow is that its trees line its walks.
+ *
  * It answers where a tree may stand, not which tree: worldgen-earth's `streetTreeRequests` picks
  * the species from the region's ecology and keeps to its budgets, and the surface
  * (surface-client.ts) reads the same sites to keep its utility poles clear of them.
@@ -96,6 +101,11 @@ export interface StreetTreeOptions {
   yards?: number;
   /** Share of a row's frontage planted, 0..1: the chance an 80 m cell keeps its row. Default 0.8. */
   fill?: number;
+  /**
+   * Share of the ways through parks, gardens and cemeteries planted as avenues, 0..1, chosen per
+   * 160 m cell. Default 0.4.
+   */
+  avenues?: number;
   /** Scales every spacing (1 = 9.5 / 11 / 13 m). Default 1. */
   spacing?: number;
 }
@@ -106,8 +116,8 @@ export interface StreetTreeOptions {
  * different `rows` turns stretches from rows to yards or back, whose trees stand elsewhere.
  */
 export const STREET_TREE_DEFAULTS: Readonly<
-  Required<Pick<StreetTreeOptions, 'rows' | 'yards' | 'fill'>>
-> = { rows: 0.2, yards: 0.2, fill: 0.8 };
+  Required<Pick<StreetTreeOptions, 'rows' | 'yards' | 'fill' | 'avenues'>>
+> = { rows: 0.2, yards: 0.2, fill: 0.8, avenues: 0.4 };
 
 /** A street's planting class: arterials take bigger trees, closer together. */
 export type StreetTreeClass = 'local' | 'arterial';
@@ -129,7 +139,7 @@ export interface StreetTreeSite {
   height: number;
   crown: number;
   /**
-   * Stable across tiles, levels and frames: `street-tree:` and the site's grid key (its index on
+   * Stable across tiles, levels and frames: `street-tree:` (an avenue's, `park-tree:`) and the site's grid key (its index on
    * the street's grid, the band across it its street runs in, its side and its street's name;
    * see `STEP_FACTORS` and `CROSS_CELL`).
    */
@@ -157,6 +167,11 @@ const SPECIES_BLOCK = 240;
 const ROW_CELL = 480;
 /** A class's chance of a row, as a multiple of `rows`. */
 const ROW_CLASS = { arterial: 2, local: 1, minor: 0.5 } as const;
+/** Projected meters of the cells an avenue is chosen by, and of the bands that key its trees. */
+const AVENUE_CELL = 160;
+const AVENUE_BAND = 12;
+/** Meters from the edge of a park's way to its row of trees. */
+const AVENUE_VERGE = 2.2;
 /** A yard tree's stray along the street (share of the spacing, both ways together)... */
 const YARD_STRAY = 0.8;
 /** ...and how much further back than a row it may stand (meters). */
@@ -221,6 +236,9 @@ const PAVED_LAND =
 const ARTERIAL = /^(primary|secondary|tertiary)$/;
 const LOCAL = /^(residential|street|minor|minor_road)$/;
 const MINOR = /^(unclassified)$/;
+/** Land whose ways are planted as avenues, and the ways besides its streets that may be. */
+const PARKLAND = /^(park|garden|cemetery)$/;
+const PARK_WAY = /^(path|footway|pedestrian|cycleway|service|driveway|track)$/;
 
 interface Segment {
   ax: number;
@@ -312,7 +330,14 @@ export function planStreetTrees(
   const rows = Math.max(0, Math.min(1, options.rows ?? STREET_TREE_DEFAULTS.rows));
   const yards = Math.max(0, Math.min(1, options.yards ?? STREET_TREE_DEFAULTS.yards));
   const spacingScale = Math.max(0.25, options.spacing ?? 1);
-  if (((fill === 0 || rows === 0) && yards === 0) || !(size > 0)) return [];
+  const avenues = Math.max(0, Math.min(1, options.avenues ?? STREET_TREE_DEFAULTS.avenues));
+  if (((fill === 0 || (rows === 0 && avenues === 0)) && yards === 0) || !(size > 0)) return [];
+  const parkland =
+    avenues > 0 && fill > 0
+      ? tile.landcover
+          .filter((feature) => PARKLAND.test(feature.subclass ?? feature.class))
+          .flatMap((feature) => feature.polygons)
+      : [];
   const frontage = createStreetFrontage(tile, size);
 
   // Every way, binned: the planted streets' own segments and everything a tree keeps clear of.
@@ -323,6 +348,8 @@ export function planStreetTrees(
     width: number;
     category: string;
     name: string;
+    /** A park's own way (a path, a drive): planted only as an avenue. */
+    parkOnly: boolean;
   }[] = [];
   let pathId = 0;
   for (const feature of groupTransportationFeatures(tile.transportation)) {
@@ -337,6 +364,12 @@ export function planStreetTrees(
       !isTransportLink(feature) &&
       !/dirt|ground|gravel|sand|unpaved|earth|grass/.test(feature.surface ?? '') &&
       (ARTERIAL.test(category) || LOCAL.test(category) || MINOR.test(category));
+    const parkOnly =
+      !planted &&
+      parkland.length > 0 &&
+      (kind === 'path' || kind === 'service') &&
+      feature.bridge !== true &&
+      PARK_WAY.test(category);
     for (const line of joinTerrainLines(feature.lines, feature.oneway === true)) {
       const path = terrainLinePath(line, size);
       if (path.points.length < 2) continue;
@@ -352,13 +385,14 @@ export function planStreetTrees(
           { ax: a[0], az: a[1], bx: b[0], bz: b[1], half: width / 2, kind, path: id },
         );
       }
-      if (planted)
+      if (planted || parkOnly)
         streets.push({
           path: path.points,
           id,
           width,
           category,
           name: feature.name ?? category,
+          parkOnly,
         });
     }
   }
@@ -493,9 +527,19 @@ export function planStreetTrees(
         if (!(t >= 0 && t < 1)) continue;
         const cx = a[0] + vx * t,
           cz = a[1] + vz * t;
-        if (!frontage.builtUp(cx, cz, threshold)) continue;
-        // The band across the grid the centerline crosses in: with `k`, the site's key.
-        const band = Math.floor((alongX ? cz + originZ : cx + originX) / perUnit / CROSS_CELL);
+        const avenue =
+          parkland.length > 0 &&
+          parkland.some((polygon) => pointInPolygon([cx / size, cz / size], polygon));
+        if (avenue) {
+          const cellX = Math.floor((cx + originX) / perUnit / AVENUE_CELL),
+            cellZ = Math.floor((cz + originZ) / perUnit / AVENUE_CELL);
+          if (hash01(cellX, cellZ, 31, nameHash) >= avenues) continue;
+        } else if (street.parkOnly || !frontage.builtUp(cx, cz, threshold)) continue;
+        // The band across the grid the centerline crosses in: with `k`, the site's key. A park's
+        // paths run closer together than streets and are seldom named, so theirs is finer.
+        const band = Math.floor(
+          (alongX ? cz + originZ : cx + originX) / perUnit / (avenue ? AVENUE_BAND : CROSS_CELL),
+        );
         // What canopy was seen along the street here, where the tile carries any (canopy-grid.ts).
         const seenCanopy =
           tile.canopy !== undefined
@@ -515,7 +559,7 @@ export function planStreetTrees(
           seenCanopy !== undefined &&
           fill > 0 &&
           stretch < Math.min(1, (seenCanopy - CANOPY_TRACE) / (CANOPY_ROW - CANOPY_TRACE));
-        if (!priorRow && !canopyRow && yards === 0) continue;
+        if (!avenue && !priorRow && !canopyRow && yards === 0) continue;
         for (const sign of [-1, 1]) {
           const nx = -uz * sign,
             nz = ux * sign;
@@ -524,7 +568,7 @@ export function planStreetTrees(
           // which axis that grid runs along), the band across it, and its side.
           const gx = k * 2 + (alongX ? 1 : 0),
             gz = band * 4 + side;
-          const identity = `street-tree:${gx}:${gz}:${(nameHash >>> 0).toString(36)}`;
+          const identity = `${avenue ? 'park' : 'street'}-tree:${gx}:${gz}:${(nameHash >>> 0).toString(36)}`;
           const pitOffset = street.width / 2 + CURB + PIT;
           /**
            * The tree `along` the street and `out` from its centerline, if it may stand there; else
@@ -592,11 +636,13 @@ export function planStreetTrees(
           // Where a sidewalk is mapped as its own way beside the street, a row stands in the
           // planting strip between it and the curb (or, when the surface draws its own sidewalk
           // too, between the two), and a yard tree behind it; else behind the surface's sidewalk.
-          const walk = parallelWalk(cx, cz, ux, uz, nx, nz, street.width / 2 + 12);
+          const walk = avenue
+            ? undefined
+            : parallelWalk(cx, cz, ux, uz, nx, nz, street.width / 2 + 12);
           // A town centre's frontage: a wall at the back of the walk, or of its verge where the
           // walk is mapped, leaves no yard to hold the canopy seen, so the canopy is the street's.
-          let row = priorRow;
-          if (seenCanopy !== undefined) {
+          let row = avenue || priorRow;
+          if (seenCanopy !== undefined && !avenue) {
             const yardFront =
               walk !== undefined ? Math.max(back, walk.distance + walk.half + VERGE) : back;
             if (standing(yardFront, 0, false, true) === 'building') {
@@ -605,7 +651,7 @@ export function planStreetTrees(
             }
           }
           if (!row && yards === 0) continue;
-          let offset = back;
+          let offset = avenue ? street.width / 2 + AVENUE_VERGE : back;
           let strip = false;
           if (walk !== undefined && row) {
             const inner = walk.distance - walk.half;
@@ -640,6 +686,7 @@ export function planStreetTrees(
           let placed = standing(offset, along, strip);
           const noYard =
             placed === 'building' &&
+            !avenue &&
             !strip &&
             (verge === offset || standing(verge, along, false, true) === 'building');
           let pit = false;

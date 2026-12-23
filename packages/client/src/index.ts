@@ -219,7 +219,9 @@ export { castOnly, SHADOW_ONLY_LAYER } from './three/shadow-only';
 export type { SkyReflectionFilter, SkyReflectionState } from './three/sky-reflections';
 export {
   createWebGlSkyReflectionFilter,
+  mirroredSky,
   reflectionStateFromLights,
+  SKY_MIRROR_GRADIENT,
   SkyReflections,
 } from './three/sky-reflections';
 export {

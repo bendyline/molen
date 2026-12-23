@@ -17,7 +17,13 @@ import { classMatches } from './classes';
 import { type Bounds2, intersectBounds, pointInPolygon, ringBounds } from './geometry2d';
 import { fbm2 } from './noise';
 import { RasterGrid, rasterizePolygon, rasterizePolyline } from './raster';
-import type { ScatterDoc, ScatterPopulation, ScatterRule } from './scatter-types';
+import {
+  SCATTER_HEIGHT_FIT,
+  type ScatterDoc,
+  type ScatterPopulation,
+  type ScatterRule,
+  SPACING_PER_CELL,
+} from './scatter-types';
 import {
   fmix32,
   hashCoord,
@@ -34,6 +40,7 @@ import {
   PLACEMENT_STRIDE,
   type PlacementSet,
   type ScatterExclusion,
+  type ScatterPolygon,
   type ScatterRequest,
   type TurfCover,
   type WorldgenProgress,
@@ -65,6 +72,11 @@ export interface ScatterGroundCrowns {
 export interface ScatterBudget {
   /** Instances one rule may emit. */
   maxInstancesPerRule: number;
+  /**
+   * Instances one rule may emit in each of the four batches the next finer tier covers this one's
+   * ground with: how far those will be thinned and widened, for `PlacementSet.finer`.
+   */
+  finerInstancesPerRule?: number;
   /** Instances the whole batch may emit, thinned uniformly across rules; 0 disables scatter. */
   maxInstances: number;
   maxPropModels: number;
@@ -107,6 +119,40 @@ export interface ScatterSampleInput {
   treeline?: (x: number, z: number) => number | undefined;
   /** The ground's painted shrub crowns; `crowns` rules place nothing without them. */
   crowns?: ScatterGroundCrowns;
+  /**
+   * Observed share of the ground under trees (0..1) at a request-local point, which `canopy` rules
+   * plant to; undefined where nothing was observed.
+   */
+  canopyAt?: (x: number, z: number) => number | undefined;
+  /**
+   * Observed height in meters of the taller trees round a request-local point, which rules with a
+   * `standHeight` scale their plants to; undefined where none was measured.
+   */
+  canopyHeightAt?: (x: number, z: number) => number | undefined;
+}
+
+/** What a rule's plants scale by where trees `observed` meters tall stand (`standHeight`). */
+export function scatterHeightFit(
+  standHeight: number | undefined,
+  observed: number | undefined,
+): number {
+  if (standHeight === undefined || observed === undefined) return 1;
+  const [least, most] = SCATTER_HEIGHT_FIT;
+  return Math.min(most, Math.max(least, observed / standHeight));
+}
+
+/**
+ * The share of a `canopy` rule's density that covers `observed` of the ground: scattered crowns
+ * overlap, so a stand of n crowns of area a covers 1 - exp(-na), and n follows from the cover.
+ */
+export function scatterCanopyShare(
+  canopy: { full: number; unknown: number },
+  observed: number | undefined,
+): number {
+  if (observed === undefined) return canopy.unknown;
+  if (observed <= 0) return 0;
+  if (observed >= canopy.full) return 1;
+  return dmath.log(1 - observed) / dmath.log(1 - canopy.full);
 }
 
 /** Mean radius of the painted crowns a population without a `width` is scaled around, meters. */
@@ -152,6 +198,8 @@ interface RuleCandidate {
   candidate: Candidate;
   model: string;
   base: string;
+  /** The draw a plant here had to be under: how dense the stand was before any cap. */
+  limit?: number;
 }
 
 /** A plant on a painted crown: its rule, and where its crown hands back to the paint. */
@@ -202,6 +250,12 @@ class LowestDraws<T extends RuleCandidate = RuleCandidate> {
     this.siftDown(0);
   }
 
+  /** The highest draw still kept once the cap turned some away, else undefined. */
+  cut(): number | undefined {
+    if (this.heap === undefined) return undefined;
+    return this.items[this.heap[0] as number]?.candidate.u ?? 0;
+  }
+
   result(): T[] {
     if (this.heap !== undefined)
       this.items.sort((p, q) =>
@@ -235,7 +289,7 @@ class LowestDraws<T extends RuleCandidate = RuleCandidate> {
   }
 }
 
-const JITTER = 0.7;
+const JITTER = 1 - SPACING_PER_CELL;
 /** Cells visited between cooperative yields. */
 const CHUNK = 16_384;
 
@@ -257,18 +311,115 @@ function exclusionKey(avoid: { roads: number; buildings: number; water: number }
   return `${avoid.roads}|${avoid.buildings}|${avoid.water}`;
 }
 
+/**
+ * The most a plant keeps from a footpath's edge, meters: a trunk's room. What a tree keeps from a
+ * road is for traffic and sight lines; a park's paths run under its crowns, and at a road's 5 m a
+ * lawn crossed by paths lost most of the trees seen on it.
+ */
+export const SCATTER_PATH_CLEARANCE = 1.5;
+
+/**
+ * How many times a rule's distance from a building its plants keep from a landmark: a tree about
+ * 15 m, so its crown stands off the walls, and ground cover a meter or so. A monument is kept in
+ * the open to be seen, and a tree at a house's distance from it stood its crown against the
+ * front, across the view.
+ */
+export const SCATTER_LANDMARK_CLEARANCE = 2.5;
+
+function clearanceOf(
+  { kind, radius }: ScatterExclusion,
+  avoid: { roads: number; buildings: number; water: number },
+): number {
+  if (kind === undefined) return radius;
+  if (kind === 'paths') return Math.min(avoid.roads, SCATTER_PATH_CLEARANCE);
+  if (kind === 'landmarks') return avoid.buildings * SCATTER_LANDMARK_CLEARANCE;
+  return avoid[kind];
+}
+
+/**
+ * A tree this share of its full height or less may stand nearer a building or a road than its rule
+ * says, at `LOW_TREE_CLEARANCE` of the distance: that distance is a grown crown's. In a town of low
+ * yard trees and narrow lots, few points are a grown tree's distance from every wall.
+ */
+const LOW_TREE = 0.6;
+const LOW_TREE_CLEARANCE = 0.45;
+/** Roads are not approached nearer than this for it, meters: a walk and the strip it is planted in. */
+const LOW_TREE_ROADS = 2;
+/**
+ * Where trees seen would cover more than this share of the ground left open at a rule's own
+ * distances, they stand at the nearer ones whatever their height, no larger than `TIGHT_TREE` of
+ * it: the trees of a block of narrow lots are in its side yards, against its fences and on its
+ * verges. Kept a park tree's distance from every wall they had nowhere to stand, and Hollywood,
+ * under trees for an eighth of its ground, was drawn with a fiftieth.
+ */
+const TIGHT_COVER = 0.6;
+const TIGHT_TREE = 0.7;
+
+/** Where some rules' plants may not stand, and the share of open ground there once one asks. */
+interface Exclusion {
+  raster: RasterGrid;
+  open?: (x: number, z: number) => number;
+}
+
+/** Where a rule's plants may not stand; `near` lets them closer to roads and ordinary buildings. */
 function buildExclusionRaster(
   exclusions: readonly ScatterExclusion[],
   bounds: Bounds2,
   cell: number,
   avoid: { roads: number; buildings: number; water: number },
+  near = 1,
 ): RasterGrid {
   const raster = new RasterGrid(bounds, cell);
   for (const exclusion of exclusions) {
-    const radius = exclusion.kind !== undefined ? avoid[exclusion.kind] : exclusion.radius;
-    stampExclusion(raster, exclusion, radius);
+    const clearance = clearanceOf(exclusion, avoid);
+    stampExclusion(
+      raster,
+      exclusion,
+      exclusion.kind === 'buildings'
+        ? clearance * near
+        : exclusion.kind === 'roads'
+          ? Math.max(Math.min(clearance, LOW_TREE_ROADS), clearance * near)
+          : clearance,
+    );
   }
   return raster;
+}
+
+/**
+ * How far round a point its open ground is counted, meters: about a cell of a canopy map, which
+ * is what an observed share was averaged over.
+ */
+const OPEN_REACH = 24;
+/** Trees seen over a block with less open ground than this are not all found room. */
+const LEAST_OPEN = 0.12;
+
+/**
+ * The share of the ground round a point that `excluded` leaves open. A canopy map's share is of
+ * all the ground, roofs and streets with it, and the trees it saw there stand in what is between
+ * them, their crowns over the rest: as many trees as the cover takes, in that share of the ground.
+ */
+function openGroundShare(excluded: RasterGrid): (x: number, z: number) => number {
+  const { cols, rows, cell, data } = excluded;
+  const stride = cols + 1;
+  const sums = new Uint32Array(stride * (rows + 1));
+  for (let row = 0; row < rows; row++) {
+    let line = 0;
+    for (let col = 0; col < cols; col++) {
+      if (data[row * cols + col] === 0) line++;
+      sums[(row + 1) * stride + col + 1] = (sums[row * stride + col + 1] as number) + line;
+    }
+  }
+  const reach = Math.max(1, Math.round(OPEN_REACH / cell));
+  return (x, z) => {
+    const col = Math.floor((x - excluded.originX) / cell);
+    const row = Math.floor((z - excluded.originZ) / cell);
+    const [c0, c1] = [Math.max(0, col - reach), Math.min(cols, col + reach + 1)];
+    const [r0, r1] = [Math.max(0, row - reach), Math.min(rows, row + reach + 1)];
+    if (c1 <= c0 || r1 <= r0) return 1;
+    const at = (c: number, r: number): number => sums[r * stride + c] as number;
+    const open = at(c1, r1) - at(c0, r1) - at(c1, r0) + at(c0, r0);
+    return Math.max(LEAST_OPEN, open / ((c1 - c0) * (r1 - r0)));
+  };
 }
 
 /** Buffer each feature independently: water's margin must not inflate a distant road's. */
@@ -284,6 +435,60 @@ function stampExclusion(raster: RasterGrid, exclusion: ScatterExclusion, radius:
   } else if (exclusion.polyline !== undefined) {
     rasterizePolyline(raster, exclusion.polyline, (exclusion.width ?? 0) / 2 + radius, 1);
   }
+}
+
+/**
+ * The share of a rule's density that covers what `share` of it would with plants at full size, of
+ * plants at `fit` of it: such a plant covers `fit` of its ground (its crown narrows by the square
+ * root), so a low stand is planted closer, up to the rule's density, and a tall one wider apart.
+ */
+function fitted(share: number, fit: number): number {
+  return fit === 1 ? share : Math.min(Math.max(1, share), share / fit);
+}
+
+/** Share of a rule's density where it plants for `gather` times the cover (`ScatterRule.edges`). */
+function coverShare(rule: ScatterRule, observed: number | undefined, gather: number): number {
+  if (rule.canopy === undefined) return gather;
+  if (observed === undefined) return rule.canopy.unknown * gather;
+  return scatterCanopyShare(rule.canopy, Math.min(1, observed * gather));
+}
+
+/**
+ * Whether a point is within `distance` of its polygon's own edge. Edges made by clipping to the
+ * request's bounds are not the ground's; a source's buffered edges past them are.
+ */
+function nearEdge(
+  polygon: ScatterPolygon,
+  x: number,
+  z: number,
+  distance: number,
+  bounds: Bounds2,
+): boolean {
+  const onX = (value: number): boolean =>
+    Math.abs(value - bounds[0]) < 0.001 || Math.abs(value - bounds[2]) < 0.001;
+  const onZ = (value: number): boolean =>
+    Math.abs(value - bounds[1]) < 0.001 || Math.abs(value - bounds[3]) < 0.001;
+  const holes = polygon.holes ?? [];
+  for (let r = -1; r < holes.length; r++) {
+    const ring = r < 0 ? polygon.ring : holes[r];
+    if (ring === undefined) continue;
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i],
+        b = ring[(i + 1) % ring.length];
+      if (!a || !b) continue;
+      if (Math.abs(a[0] - b[0]) < 0.001 && onX(a[0])) continue;
+      if (Math.abs(a[1] - b[1]) < 0.001 && onZ(a[1])) continue;
+      const dx = b[0] - a[0],
+        dz = b[1] - a[1],
+        length = dx * dx + dz * dz;
+      const t =
+        length > 0 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / length)) : 0;
+      const ex = x - a[0] - t * dx,
+        ez = z - a[1] - t * dz;
+      if (ex * ex + ez * ez < distance * distance) return true;
+    }
+  }
+  return false;
 }
 
 function keepFor(rule: ScatterRule, doc: ScatterDoc, tier: number): number {
@@ -352,7 +557,7 @@ export function* sampleScatterSteps(
   const rasterCell = rasterCellFor(bounds);
   const labels = buildLabelRaster(request, rasterCell);
   const polygonBounds = request.polygons.map((polygon) => ringBounds(polygon.ring));
-  const exclusionCache = new Map<string, RasterGrid>();
+  const exclusionCache = new Map<string, Exclusion>();
   const proximityCache = new Map<string, RasterGrid>();
   const frame = request.frame;
   const accepted: Array<{
@@ -404,6 +609,12 @@ export function* sampleScatterSteps(
         classMatches(polygon.label, rule.classes) &&
         !(rule.notClasses !== undefined && classMatches(polygon.label, rule.notClasses)),
     );
+    const edged =
+      rule.edges?.classes === undefined
+        ? undefined
+        : request.polygons.map((polygon) =>
+            classMatches(polygon.label, rule.edges?.classes as string[]),
+          );
     // Only the area covered by matching polygons is worth visiting.
     let area: Bounds2 | undefined;
     matches.forEach((matched, index) => {
@@ -430,12 +641,26 @@ export function* sampleScatterSteps(
         : keepFor(rule, doc, input.tier) * request.keep;
     if (keep <= 0) continue;
     const avoid = { ...doc.defaults.avoid, ...rule.avoid };
-    const key = exclusionKey(avoid);
-    let exclusion = exclusionCache.get(key);
-    if (exclusion === undefined) {
-      exclusion = buildExclusionRaster(request.exclusions, bounds, rasterCell, avoid);
-      exclusionCache.set(key, exclusion);
-    }
+    const excluding = (near: number): Exclusion => {
+      const key = `${exclusionKey(avoid)}|${near}`;
+      let known = exclusionCache.get(key);
+      if (known === undefined) {
+        const raster = buildExclusionRaster(request.exclusions, bounds, rasterCell, avoid, near);
+        known = { raster };
+        exclusionCache.set(key, known);
+      }
+      return known;
+    };
+    const kept = excluding(1);
+    const exclusion = kept.raster;
+    // Where trees were seen: low ones, and any in a tightly built block, find room that a grown
+    // one's crown would not.
+    const seen = rule.canopy !== undefined && input.canopyAt !== undefined;
+    const low = seen ? excluding(LOW_TREE_CLEARANCE) : undefined;
+    const openAt = (mask: Exclusion, x: number, z: number): number => {
+      mask.open ??= openGroundShare(mask.raster);
+      return mask.open(x, z);
+    };
     // Cells within a distance of mapped water (of some labels), shared by every rule asking.
     const waterWithin = (distance: number, classes: string[] | undefined): RasterGrid => {
       const proximityKey = JSON.stringify([distance, classes ?? null]);
@@ -463,7 +688,7 @@ export function* sampleScatterSteps(
     const cellMeters = Math.max(
       0.5,
       Math.sqrt(10_000 / rule.densityPerHectare),
-      rule.minSpacing / 0.3,
+      rule.minSpacing / SPACING_PER_CELL,
     );
     const cellFrame = cellMeters * frame.unitsPerMeter;
     const row = rule.rows;
@@ -475,10 +700,8 @@ export function* sampleScatterSteps(
     const jitter = row?.jitter ?? JITTER;
     const weights = rule.populations.map((population) => population.weight);
     const ruleSlopeMax = rule.slopeMax ?? doc.defaults.slopeMax;
-    const cap = Math.min(
-      rule.lod?.maxInstancesPerBatch ?? doc.defaults.lod.maxInstancesPerBatch,
-      input.budget.maxInstancesPerRule,
-    );
+    const ruleCap = rule.lod?.maxInstancesPerBatch ?? doc.defaults.lod.maxInstancesPerBatch;
+    const cap = Math.min(ruleCap, input.budget.maxInstancesPerRule);
     const clusterScale =
       rule.clustering !== undefined ? rule.clustering.scale * frame.unitsPerMeter : 1;
     const clusterSalt =
@@ -613,40 +836,9 @@ export function* sampleScatterSteps(
         }
         // Past the rule's cap, a draw that cannot make the cut skips the lookups below.
         if (ruleCandidates.rejects(unit01(hash, 2), cz, cx)) continue;
-        if (row?.headland && polygon) {
-          let margin = false;
-          for (const ring of [polygon.ring, ...(polygon.holes ?? [])]) {
-            for (let i = 0; i < ring.length; i++) {
-              const a = ring[i],
-                b = ring[(i + 1) % ring.length];
-              if (!a || !b) continue;
-              // Request clipping boundaries are not field edges. Buffered source edges remain.
-              if (
-                (Math.abs(a[0] - b[0]) < 0.001 &&
-                  (Math.abs(a[0] - bounds[0]) < 0.001 || Math.abs(a[0] - bounds[2]) < 0.001)) ||
-                (Math.abs(a[1] - b[1]) < 0.001 &&
-                  (Math.abs(a[1] - bounds[1]) < 0.001 || Math.abs(a[1] - bounds[3]) < 0.001))
-              )
-                continue;
-              const dx = b[0] - a[0],
-                dz = b[1] - a[1],
-                length = dx * dx + dz * dz;
-              const t =
-                length > 0
-                  ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / length))
-                  : 0;
-              const ex = x - a[0] - t * dx,
-                ez = z - a[1] - t * dz;
-              if (ex * ex + ez * ez < row.headland * row.headland) {
-                margin = true;
-                break;
-              }
-            }
-            if (margin) break;
-          }
-          if (margin) continue;
-        }
-        if (exclusion.get(x, z) !== 0) continue;
+        if (row?.headland && polygon && nearEdge(polygon, x, z, row.headland, bounds)) continue;
+        const crowded = exclusion.get(x, z) !== 0;
+        if (crowded && (low === undefined || low.raster.get(x, z) !== 0)) continue;
         if (nearWater !== undefined && nearWater.get(x, z) === 0) continue;
         if (waterTooNear !== undefined && waterTooNear.get(x, z) !== 0) continue;
         const u = unit01(hash, 2);
@@ -672,7 +864,32 @@ export function* sampleScatterSteps(
             factor *= Math.max(0, Math.min(1, (detail - 0.2) * 2.2));
           }
         }
-        if (u >= factor * keep) continue;
+        const edges = edged === undefined || edged[polygonIndex] === true ? rule.edges : undefined;
+        let fit =
+          rule.standHeight === undefined
+            ? 1
+            : scatterHeightFit(rule.standHeight, input.canopyHeightAt?.(x, z));
+        const observed = seen ? input.canopyAt?.(x, z) : undefined;
+        let mask = kept;
+        if (low !== undefined && observed !== undefined && observed > 0) {
+          if (fit <= LOW_TREE) mask = low;
+          else if (openAt(kept, x, z) * TIGHT_COVER < observed) {
+            mask = low;
+            fit = Math.min(fit, TIGHT_TREE);
+          }
+        }
+        if (crowded && mask === kept) continue;
+        // The trees seen over all the ground stand in the part of it left open, that much closer.
+        if (observed !== undefined && observed > 0) factor /= openAt(mask, x, z);
+        // The edge itself is looked up only for a draw it can still decide.
+        const limit = keep * fitted(factor * coverShare(rule, observed, edges?.gain ?? 1), fit);
+        if (u >= limit) continue;
+        if (
+          edges !== undefined &&
+          u >= keep * fitted(factor * coverShare(rule, observed, edges.inside), fit) &&
+          (polygon === undefined || !nearEdge(polygon, x, z, edges.within, bounds))
+        )
+          continue;
         // Geographic polygon lookup is more expensive than the local masks and thinning.
         if (input.acceptsRule !== undefined && !input.acceptsRule(rule, x, z)) continue;
         const population = rule.populations[pickWeighted(unit01(hash, 3), weights)];
@@ -694,11 +911,12 @@ export function* sampleScatterSteps(
             if (below < TREELINE_FADE && unit01(hash, 11) >= below / TREELINE_FADE) continue;
           }
         }
-        const scale = sampleRange(population.scale, unit01(hash, 4));
+        const scale = sampleRange(population.scale, unit01(hash, 4)) * fit;
         const widthScale =
-          population.widthScale === undefined
+          (population.widthScale === undefined
             ? 1
-            : sampleRange(population.widthScale, unit01(hash, 9));
+            : sampleRange(population.widthScale, unit01(hash, 9))) /
+          (fit === 1 ? 1 : Math.sqrt(fit));
         const yaw =
           population.yaw === 'random'
             ? unit01(hash, 5) * dmath.TAU
@@ -716,13 +934,34 @@ export function* sampleScatterSteps(
           model: input.modelAt?.(variant, x, z) ?? variant,
           base: input.modelAt?.(population.model, x, z) ?? population.model,
           candidate: { x, y: y - 0.15, z, yaw, scale, widthScale, r, g, b, u, cx, cz },
+          limit: Math.min(1, limit),
         });
       }
     }
+    // A cap keeps the lowest draws, so a stand is thinned to the last one kept: where it was
+    // densest by the most, and where it was sparser than the cut not at all.
+    const cut = ruleCandidates.cut();
     const growth = Math.max(1, rule.lod?.coverGrowth ?? doc.defaults.lod.coverGrowth ?? 1);
     const finerKeep = input.tier > 0 ? keepFor(rule, doc, input.tier - 1) * request.keep : keep;
-    for (const entry of ruleCandidates.result())
-      accepted.push({ ...entry, rule: ruleIndex, layer, keep, growth, finerKeep });
+    // Plants kept rise with the cut about evenly, so four finer batches of so many each cut there.
+    const finerCut =
+      input.tier > 0 && cut !== undefined && input.budget.finerInstancesPerRule !== undefined
+        ? (cut * 4 * Math.min(ruleCap, input.budget.finerInstancesPerRule)) / Math.max(1, cap)
+        : undefined;
+    for (const { limit = 1, ...entry } of ruleCandidates.result()) {
+      const finerLimit = (limit / keep) * finerKeep;
+      accepted.push({
+        ...entry,
+        rule: ruleIndex,
+        layer,
+        keep: cut !== undefined && cut < limit ? (keep * cut) / limit : keep,
+        growth,
+        finerKeep:
+          finerCut !== undefined && finerCut < finerLimit
+            ? (finerKeep * finerCut) / finerLimit
+            : finerKeep,
+      });
+    }
     yield { done: ruleIndex + 1, total: doc.rules.length };
   }
 

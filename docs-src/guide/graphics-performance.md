@@ -574,6 +574,10 @@ hysteresis band retains detail near boundaries. Pass `previousTiles` when using 
 selector; the stream supplies its previous selection automatically. Pitched views use a
 conservative field of view to retain ground beneath the camera.
 
+A camera looking steeply down sees only the ground below it, though every tile of the circle round
+it passes the horizontal test. When the leaf budget runs short, tiles beyond what the picture
+reaches rank at a quarter of their error, so the ground on screen reaches its finest level first.
+
 A view that wants more tiles than `maxSelectedTiles` spends all of them, and what the nearest
 ground needs changes by a refinement or two as the camera moves. Those tiles then come out of
 whatever ranks last and go back to it seconds later, which reads as ground on screen stepping

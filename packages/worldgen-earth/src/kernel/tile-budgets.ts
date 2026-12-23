@@ -12,7 +12,9 @@ export type WorldgenQualityPreset = 'economy' | 'balanced' | 'high';
 const SCATTER_INSTANCES: Record<WorldgenQualityPreset, readonly number[]> = {
   economy: [2200, 800, 200],
   balanced: [6000, 2400, 800],
-  high: [9000, 3600, 1200],
+  // A closed wood of small crowns (spruce, birch, young pine) takes 500 to 800 trees a hectare: at
+  // 9,000 on a 70 ha tile each stood for five and was drawn twice as wide as it grows.
+  high: [12_000, 4200, 1200],
 };
 // The coarser levels were 1,200 and 250 at Balanced (400 and none at Economy): a twentieth of the
 // finest level's density, then a four-hundredth, so a wood ended on the straight edge of a tile
@@ -122,6 +124,9 @@ export function worldgenTileBudgetForQuality(
   const maxInstances = byLevel(SCATTER_INSTANCES[quality], levelBelowMax);
   const scatter = {
     maxInstancesPerRule: maxInstances,
+    ...(finest
+      ? {}
+      : { finerInstancesPerRule: byLevel(SCATTER_INSTANCES[quality], levelBelowMax - 1) }),
     maxInstances,
     maxPropModels: byLevel(SCATTER_MODELS[quality], levelBelowMax),
     maxGroundCoverInstances: byLevel(GROUND_COVER_INSTANCES[quality], levelBelowMax),

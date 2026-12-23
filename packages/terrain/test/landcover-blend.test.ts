@@ -164,6 +164,239 @@ describe('landcover class blending', () => {
     expect(scrub).not.toEqual(grey);
   });
 
+  it('grows a garden, not paving, on city ground seen under trees', () => {
+    const colors = {
+      open_ground: '#7e807f',
+      park: '#5a6a44',
+      forest: '#204020',
+      urban_ground: '#808080',
+    };
+    const paint = (cls: string, share: number | undefined, built = 0, shaded?: false): number[] => {
+      const base = tile([{ class: cls, polygons: rect(0, 1) } as TerrainLandcoverFeature]);
+      const mesh = createLandcoverMesh(
+        share === undefined
+          ? base
+          : {
+              ...base,
+              canopy: {
+                source: 'fixture',
+                year: 2020,
+                columns: 1,
+                rows: 1,
+                box: [0, 0, 1, 1],
+                values: [share],
+              },
+            },
+        context(),
+        {
+          landcoverColors: colors,
+          urbanGround: {
+            color: '#808080',
+            coverage: { size: 2, cells: new Float32Array(4).fill(built) },
+            ...(shaded === undefined ? {} : { shaded }),
+          },
+        },
+      );
+      if (!mesh) throw new Error('expected a landcover mesh');
+      const middle = vertices(mesh).find((v) => Math.abs(v.x - 50) < 15 && Math.abs(v.z - 50) < 15);
+      mesh.geometry.dispose();
+      if (!middle) throw new Error('expected a vertex near the middle');
+      return middle.color;
+    };
+    const close = (a: number[], b: number[]) => {
+      for (const [i, value] of a.entries()) expect(value).toBeCloseTo(b[i] as number, 3);
+    };
+    const garden = paint('park', undefined);
+    // Grey unmapped ground under a closed canopy is a garden, built up around it or not.
+    close(paint('open_ground', 1), garden);
+    close(paint('open_ground', 1, 1), garden);
+    // A street half under its trees stays paved, as does ground with no canopy map.
+    close(paint('open_ground', 0.5, 1), paint('open_ground', undefined, 1));
+    // Ground that is green already keeps its own color, and a host can leave the evidence out.
+    close(paint('forest', 1), paint('forest', undefined));
+    close(paint('open_ground', 1, 1, false), paint('open_ground', undefined, 1));
+  });
+
+  it('shows rock through land cover where the ground is too steep for soil, and later under woods', () => {
+    // Level, then a slope of 40 degrees from x = 50 on.
+    const samples = Float32Array.from({ length: 81 }, (_, i) => {
+      const x = (i % 9) * 12.5;
+      return (Math.max(0, x - 50) * Math.tan((40 * Math.PI) / 180)) / 60;
+    });
+    const steep = {
+      ...context(),
+      heightfield: new Heightfield(samples, 9, 9, {
+        origin: [200, 400],
+        worldSize: [100, 100],
+        height: { min: 0, max: 60 },
+      }),
+    };
+    const landcoverColors = {
+      grass: '#406030',
+      forest: '#203018',
+      farmland: '#807040',
+      bare_rock: '#808080',
+    };
+    const greenOf = (
+      feature: Partial<TerrainLandcoverFeature>,
+      at: number,
+      options: Parameters<typeof createLandcoverMesh>[2] = { steepGround: {} },
+    ): number => {
+      const mesh = createLandcoverMesh(
+        tile([{ class: 'grass', polygons: rect(0, 1), ...feature } as TerrainLandcoverFeature]),
+        steep,
+        { landcoverColors, ...options },
+      );
+      if (!mesh) throw new Error('Expected land cover');
+      const vertex = vertices(mesh).find((v) => Math.abs(v.x - at) < 0.01);
+      if (!vertex) throw new Error(`Expected a vertex at ${at}`);
+      mesh.geometry.dispose();
+      const [r = 0, g = 0] = vertex.color;
+      return g - r;
+    };
+    const lawn = greenOf({}, 87.5, {});
+    // Level ground keeps its class; the slope loses part of it, and all of it to a lower limit.
+    expect(greenOf({}, 25)).toBeCloseTo(lawn, 5);
+    expect(greenOf({}, 87.5)).toBeLessThan(lawn * 0.8);
+    expect(greenOf({}, 87.5)).toBeGreaterThan(0);
+    expect(greenOf({}, 87.5, { steepGround: { from: 20, full: 35 } })).toBeCloseTo(0, 5);
+    // Standing trees are evidence of soil: 40 degrees is not yet steep for them.
+    expect(greenOf({ class: 'forest' }, 87.5)).toBeCloseTo(
+      greenOf({ class: 'forest' }, 87.5, {}),
+      5,
+    );
+  });
+
+  it('reads a bank beside a mapped cliff as its rock face', () => {
+    // 24 degrees, what 80 m of crag comes to once elevation posts have rounded it off.
+    const samples = Float32Array.from({ length: 81 }, (_, i) => {
+      const x = (i % 9) * 12.5;
+      return (Math.max(0, x - 50) * Math.tan((24 * Math.PI) / 180)) / 60;
+    });
+    const bank = {
+      ...context(),
+      heightfield: new Heightfield(samples, 9, 9, {
+        origin: [200, 400],
+        worldSize: [100, 100],
+        height: { min: 0, max: 60 },
+      }),
+    };
+    const rockOf = (cliffs: TerrainSemanticTile['cliffs'], cls = 'grass', at = 87.5): number => {
+      const mesh = createLandcoverMesh(
+        {
+          ...tile([{ class: cls, polygons: rect(0, 1) } as TerrainLandcoverFeature]),
+          ...(cliffs ? { cliffs } : {}),
+        },
+        bank,
+        { landcoverColors: { grass: '#406030' }, steepGround: {} },
+      );
+      if (!mesh) throw new Error('Expected land cover');
+      const i = vertices(mesh).findIndex((v) => Math.abs(v.x - at) < 0.01);
+      const share = -mesh.geometry.getAttribute('landcoverDetail').getX(i);
+      mesh.geometry.dispose();
+      return share;
+    };
+    const edge: TerrainSemanticTile['cliffs'] = [
+      [
+        [0.8, 0],
+        [0.8, 1],
+      ],
+    ];
+    // Nobody called it a cliff: a grass bank. Mapped, nearly all of it is rock, but for the level
+    // ground at its foot; woods on it are still evidence of soil.
+    expect(rockOf(undefined)).toBeCloseTo(0, 5);
+    expect(rockOf(edge)).toBeGreaterThan(0.8);
+    expect(rockOf(edge, 'grass', 37.5)).toBeCloseTo(0, 5);
+    expect(rockOf(edge, 'forest')).toBeLessThan(rockOf(edge) * 0.6);
+  });
+
+  it('says where ground is rock below zero of its detail, for the material to bed', () => {
+    const samples = Float32Array.from({ length: 81 }, (_, i) => {
+      const x = (i % 9) * 12.5;
+      return (Math.max(0, x - 50) * Math.tan((44 * Math.PI) / 180)) / 60;
+    });
+    const steep = {
+      ...context(),
+      heightfield: new Heightfield(samples, 9, 9, {
+        origin: [200, 400],
+        worldSize: [100, 100],
+        height: { min: 0, max: 60 },
+      }),
+    };
+    const detailOf = (
+      cls: string,
+      at: number,
+      options: Parameters<typeof createLandcoverMesh>[2] = { steepGround: {} },
+    ): number => {
+      const mesh = createLandcoverMesh(
+        tile([{ class: cls, polygons: rect(0, 1) } as TerrainLandcoverFeature]),
+        steep,
+        { landcoverColors: { grass: '#406030' }, landcoverDetail: { grass: [0.4, 0] }, ...options },
+      );
+      if (!mesh) throw new Error('Expected land cover');
+      const i = vertices(mesh).findIndex((v) => Math.abs(v.x - at) < 0.01);
+      const detail = mesh.geometry.getAttribute('landcoverDetail').getX(i);
+      mesh.geometry.dispose();
+      return detail;
+    };
+    // Level ground keeps its brush; the slope gives most of itself to rock.
+    expect(detailOf('grass', 25)).toBeCloseTo(0.4, 5);
+    expect(detailOf('grass', 87.5)).toBeLessThan(-0.4);
+    expect(detailOf('grass', 87.5)).toBeGreaterThanOrEqual(-1);
+    expect(detailOf('grass', 87.5, {})).toBeCloseTo(0.4, 5);
+    // Mapped rock is rock on the level too, where a host shows rock at all.
+    expect(detailOf('bare_rock', 25)).toBeCloseTo(-0.8, 5);
+    expect(detailOf('bare_rock', 25, {})).toBe(0);
+  });
+
+  it("grows undergrowth on a wood's floor, thinning out at its edge", () => {
+    const mesh = createLandcoverMesh(
+      tile([
+        { class: 'grass', polygons: rect(0, 0.5) },
+        { class: 'forest', polygons: rect(0.5, 1) },
+      ]),
+      context(),
+      { landcoverColors: { grass: '#80a060', forest: '#305030' } },
+    );
+    if (!mesh) throw new Error('Expected land cover');
+    const detail = mesh.geometry.getAttribute('landcoverDetail');
+    const at = (x: number): number[] =>
+      vertices(mesh).flatMap((v, i) => (Math.abs(v.x - x) < 1e-6 ? [detail.getY(i)] : []));
+    // Below zero of `bare` is undergrowth: all of it inside the wood, none out on the grass, and
+    // about half where they meet, the same on both sides.
+    for (const y of at(100)) expect(y).toBe(-1);
+    for (const y of at(0)) expect(y).toBeCloseTo(0, 6);
+    expect(at(50).length).toBeGreaterThan(0);
+    for (const y of at(50)) {
+      expect(y).toBeLessThan(-0.2);
+      expect(y).toBeGreaterThan(-0.8);
+    }
+    mesh.geometry.dispose();
+    // A host that names a wood's detail has its own.
+    const bare = createLandcoverMesh(tile([{ class: 'forest', polygons: rect(0, 1) }]), context(), {
+      landcoverColors: { forest: '#305030' },
+      landcoverDetail: { forest: [0, 0.3] },
+    });
+    expect(bare?.geometry.getAttribute('landcoverDetail').getY(0)).toBeCloseTo(0.3, 5);
+    bare?.geometry.dispose();
+  });
+
+  it("paints mapped rock with the palette's rock, and its bare ground where it names none", () => {
+    const redOf = (landcoverColors: Record<string, string>): number => {
+      const mesh = createLandcoverMesh(
+        tile([{ class: 'bare_rock', polygons: rect(0, 1) } as TerrainLandcoverFeature]),
+        context(),
+        { landcoverColors },
+      );
+      if (!mesh) throw new Error('Expected land cover');
+      const red = vertices(mesh)[0]?.color[0] ?? Number.NaN;
+      mesh.geometry.dispose();
+      return red;
+    };
+    expect(redOf({ barren: '#406030', bare_rock: '#808080' })).toBeCloseTo(0.2158, 3);
+    expect(redOf({ barren: '#406030' })).toBeCloseTo(0.0513, 3);
+  });
+
   it('paves residential land later than other urban ground, so detached houses keep yards', () => {
     // One color for both classes, so only the paving tells them apart.
     const colors = { open_ground: '#607850', residential: '#607850', urban_ground: '#808080' };

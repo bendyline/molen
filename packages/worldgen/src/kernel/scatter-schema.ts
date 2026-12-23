@@ -7,7 +7,7 @@ import {
 } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import { normalizeClass } from './classes';
-import type { ScatterDoc } from './scatter-types';
+import { type ScatterDoc, type ScatterRule, SPACING_PER_CELL } from './scatter-types';
 import { BUILTIN_MODELS, COLOR_RE, DOTTED_ID_RE, MODEL_REF_RE } from './schema-common';
 
 const unit = z.number().min(0).max(1);
@@ -30,7 +30,10 @@ const altitude = z.strictObject({
 });
 
 const avoid = z.strictObject({
-  roads: z.number().nonnegative().describe('Clearance from road edges, meters.'),
+  roads: z
+    .number()
+    .nonnegative()
+    .describe('Clearance from road edges, meters; from footpaths at most 1.5 of it.'),
   buildings: z.number().nonnegative().describe('Clearance from building outlines, meters.'),
   water: z.number().nonnegative().describe('Clearance from water, meters.'),
 });
@@ -107,7 +110,8 @@ const population = z.strictObject({
   altitude: altitude.describe('Species-specific ground height limits.').optional(),
 });
 
-const rule = z.strictObject({
+/** One planting rule of a scatter, for documents that change a scatter's rules by id. */
+export const scatterRuleSchema: z.ZodType<ScatterRule> = z.strictObject({
   id: z
     .string()
     .regex(/^[a-z][a-z0-9_-]*$/, 'must be a lowercase identifier')
@@ -119,7 +123,13 @@ const rule = z.strictObject({
     .nonnegative()
     .max(20000)
     .describe('Target instances per hectare before clustering and polygon density.'),
-  minSpacing: z.number().nonnegative().describe('Minimum spacing hint in meters.').default(2),
+  minSpacing: z
+    .number()
+    .nonnegative()
+    .describe(
+      'Minimum spacing hint in meters. Plants stand one to a jittered cell 1/0.3 of it across, so it also caps the stand: at most 900 / minSpacing² plants a hectare.',
+    )
+    .default(2),
   rows: z
     .strictObject({
       headland: z.number().min(0).max(30).optional(),
@@ -198,6 +208,50 @@ const rule = z.strictObject({
     })
     .describe('Noise-modulated density for natural clumps and clearings.')
     .optional(),
+  canopy: z
+    .strictObject({
+      full: z
+        .number()
+        .positive()
+        .max(0.95)
+        .describe('Observed share of the ground under trees at which densityPerHectare stands.'),
+      unknown: unit
+        .describe('Share of densityPerHectare planted where the host observes no canopy data.')
+        .default(1),
+    })
+    .describe(
+      'Plant to the tree cover observed from above, where the host has it (ScatterSampleInput.canopyAt): none on ground seen treeless, densityPerHectare on ground with `full` of it under trees, and between them the density whose crowns cover the observed share.',
+    )
+    .optional(),
+  standHeight: z
+    .number()
+    .positive()
+    .max(100)
+    .describe(
+      "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size.",
+    )
+    .optional(),
+  edges: z
+    .strictObject({
+      within: z
+        .number()
+        .positive()
+        .max(60)
+        .describe('Distance from the mapped edge of the ground that counts as its edge, meters.'),
+      gain: z.number().min(1).max(20).describe('Cover planted at the edge, times the rule.'),
+      inside: unit.describe('Cover planted away from the edge, times the rule.').default(0),
+      classes: z
+        .array(z.string().min(1))
+        .min(1)
+        .describe(
+          'Labels this holds for; elsewhere the rule plants evenly. Omitted, all of its own.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field and not in it. Multiplies the observed cover of a rule with canopy, else its density.',
+    )
+    .optional(),
   layer: z
     .enum(['canopy', 'understory', 'groundcover', 'agriculture', 'garden'])
     .describe(
@@ -254,6 +308,20 @@ export const scatterSurfaceSchema: z.ZodType<ScatterDoc['surface']> = z.strictOb
     .describe(
       "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
     ),
+  river: z
+    .string()
+    .regex(COLOR_RE, "must be '#rrggbb'")
+    .optional()
+    .describe(
+      "Still water's color where this rule set applies (rivers, canals, docks and basins), where it is not `water`'s: a river carries its silt and its algae past clear lakes and a blue sea. Absent, `water`'s.",
+    ),
+  pond: z
+    .string()
+    .regex(COLOR_RE, "must be '#rrggbb'")
+    .optional()
+    .describe(
+      "A pond's color where this rule set applies (standing water a few hundred meters across at most), where it is neither `water`'s nor `river`'s: a village tank is dark green beside a brown river. Absent, `water`'s.",
+    ),
   fixed: z
     .array(z.string().min(1))
     .optional()
@@ -299,7 +367,10 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
     slopeMax: unit.describe('Default slope limit.').default(0.75),
     lod,
   }),
-  rules: z.array(rule).describe('Placement rules, all matching rules apply.').default([]),
+  rules: z
+    .array(scatterRuleSchema)
+    .describe('Placement rules, all matching rules apply.')
+    .default([]),
   streetTrees: z
     .strictObject({
       rowTrees: unit
@@ -373,12 +444,16 @@ export function validateScatter(data: unknown): ValidationIssue[] {
         severity: 'notice',
       });
     }
-    const packing = (rule.densityPerHectare * Math.PI * (rule.minSpacing / 2) ** 2) / 10_000;
-    if (packing > 0.9) {
+    // The sampler jitters one plant a cell and keeps `minSpacing` by the cell's size (scatter.ts).
+    const most =
+      rule.rows !== undefined || rule.minSpacing <= 0
+        ? Number.POSITIVE_INFINITY
+        : 10_000 / (rule.minSpacing / SPACING_PER_CELL) ** 2;
+    if (rule.densityPerHectare > most * 1.01) {
       issues.push({
         path: `${path}/minSpacing`,
         code: 'spacing_infeasible',
-        message: `density ${rule.densityPerHectare}/ha cannot keep ${rule.minSpacing} m spacing`,
+        message: `density ${rule.densityPerHectare}/ha cannot keep ${rule.minSpacing} m spacing: ${Math.floor(most)}/ha at most`,
         hint: 'lower densityPerHectare or minSpacing',
         severity: 'notice',
       });

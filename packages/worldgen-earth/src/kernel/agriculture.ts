@@ -3,16 +3,22 @@
  * polygons use a fixed world grid; those divisions are visual defaults, not surveyed parcels.
  * Where a region farms smallholdings (`AgricultureProfile.plots`), each field on the finest tiles
  * is divided again into plots laid along its own edges, each with its own crop; plots sown alike
- * share one `planting`, so one scatter rule plants them all. */
+ * share one `planting`, so one scatter rule plants them all.
+ *
+ * Which mapped fields are grass and which are crops is read from the tile's classified land cover
+ * where it has any (`fieldCover`). Gotcha: a tile sees only its own part of a field, so one lying
+ * across an edge may be pasture on one side and corn on the other. It reads as a field boundary. */
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
-import type {
-  TerrainCultivation,
-  TerrainLandcoverFeature,
-  TerrainSemanticPoint,
-  TerrainSemanticPolygon,
-  TerrainSemanticRing,
-  TerrainSemanticTile,
+import {
+  polygonBounds,
+  polygonPointTest,
+  type TerrainCultivation,
+  type TerrainLandcoverFeature,
+  type TerrainSemanticPoint,
+  type TerrainSemanticPolygon,
+  type TerrainSemanticRing,
+  type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import {
   hashString,
@@ -87,14 +93,90 @@ export function agriculturalPlantPresets(
   return result;
 }
 
-function pick(profile: AgricultureProfile, orchard: boolean, seed: number): string {
-  const choices = orchard ? (profile.orchards ?? profile.crops) : profile.crops;
+/** What a classification of the ground makes of a field: mown or grazed grass, or a crop. */
+type FieldCover = 'grass' | 'crop' | undefined;
+
+function pick(
+  profile: AgricultureProfile,
+  orchard: boolean,
+  seed: number,
+  cover?: FieldCover,
+  isPasture?: (crop: string) => boolean,
+): string {
+  const mixture = orchard ? (profile.orchards ?? profile.crops) : profile.crops;
+  // Seen as grass, a field is one of the mixture's pastures; seen as cropland, one of the others.
+  const seen =
+    cover !== undefined && isPasture
+      ? mixture.filter(({ crop }) => isPasture(crop) === (cover === 'grass'))
+      : mixture;
+  const choices = seen.length > 0 ? seen : mixture;
   let value = (seed / 4294967296) * choices.reduce((sum, entry) => sum + entry.weight, 0);
   for (const entry of choices) {
     value -= entry.weight;
     if (value < 0) return entry.crop;
   }
   return choices[choices.length - 1]?.crop ?? '';
+}
+
+/** A field's points asked for their cover: a grid this many a side over its bounds. */
+const COVER_POINTS = 6;
+/** The share of a field's points one kind of cover must hold to say what is grown there. */
+const COVER_SHARE = 0.6;
+
+/**
+ * What a tile's classified land cover (the terrain package's `cover` evidence) shows in a field.
+ * A map says only that land is farmed. Which fields are grass and which are ploughed is plain from
+ * the air and decides their color: painted from the region's mixture alone, a valley of Welsh
+ * grazing had yellow wheat wherever the draw fell. Undefined without a classification, or where
+ * neither holds most of the field (a coarse grid's cells run over small fields' hedges).
+ */
+function fieldCover(
+  tile: TerrainSemanticTile,
+): (polygons: TerrainLandcoverFeature['polygons']) => FieldCover {
+  const seen = tile.landcover
+    .filter(({ evidence }) => evidence === 'classified')
+    .flatMap((feature) =>
+      feature.polygons.map((polygon) => ({
+        kind: feature.class,
+        bounds: polygonBounds(polygon),
+        test: undefined as ReturnType<typeof polygonPointTest> | undefined,
+        polygon,
+      })),
+    );
+  if (seen.length === 0) return () => undefined;
+  // Classes are laid lowest first: the last to hold a point is what shows there.
+  const kindAt = (point: [number, number]): string | undefined => {
+    for (let i = seen.length - 1; i >= 0; i--) {
+      const area = seen[i] as (typeof seen)[number];
+      const [west, north, east, south] = area.bounds;
+      if (point[0] < west || point[0] > east || point[1] < north || point[1] > south) continue;
+      area.test ??= polygonPointTest(area.polygon);
+      if (area.test(point)) return area.kind;
+    }
+    return undefined;
+  };
+  return (polygons) => {
+    let [points, grass, crop] = [0, 0, 0];
+    for (const polygon of polygons) {
+      const [west, north, east, south] = polygonBounds(polygon);
+      const holds = polygonPointTest(polygon);
+      for (let j = 0; j < COVER_POINTS; j++)
+        for (let i = 0; i < COVER_POINTS; i++) {
+          const point: [number, number] = [
+            west + ((i + 0.5) / COVER_POINTS) * (east - west),
+            north + ((j + 0.5) / COVER_POINTS) * (south - north),
+          ];
+          if (!holds(point)) continue;
+          const kind = kindAt(point);
+          points++;
+          if (kind === 'grassland') grass++;
+          else if (kind === 'farmland') crop++;
+        }
+    }
+    if (points === 0) return undefined;
+    if (grass >= points * COVER_SHARE) return 'grass';
+    return crop >= points * COVER_SHARE ? 'crop' : undefined;
+  };
 }
 
 /** Plots are laid on the finest tiles only: a coarser tile draws each field whole. */
@@ -324,6 +406,8 @@ export function prepareAgricultureTile(
     for (const alias of crop.aliases) aliases.set(normal(alias), crop);
   const rules = new Map<string, ScatterRule>();
   const landcover: TerrainLandcoverFeature[] = [];
+  const coverOf = fieldCover(tile);
+  const isPasture = (id: string): boolean => crops.get(id)?.kind === 'pasture';
   for (const feature of tile.landcover) {
     const kind =
       feature.subclass && CULTIVATED.has(feature.subclass) ? feature.subclass : feature.class;
@@ -401,6 +485,12 @@ export function prepareAgricultureTile(
         plotted && profile?.plots && prior?.planting === undefined
           ? agriculturePlots(field, profile.plots, geom)
           : [{ ...field, ...(prior?.planting !== undefined ? { angle: prior.rowAngle } : {}) }];
+      // A smallholding's plots are finer than any classification; a whole field is not. Cover that
+      // is itself the classification's says nothing more of a field than that it is farmed.
+      const cover =
+        profile && !plotted && kind === 'farmland' && feature.evidence !== 'classified'
+          ? coverOf(field.feature.polygons)
+          : undefined;
       for (const parcel of parcels) {
         const observation = parcel.feature.agriculture;
         const tag =
@@ -419,6 +509,8 @@ export function prepareAgricultureTile(
                   profile,
                   kind === 'orchard' || kind === 'plantation',
                   plotted ? Math.floor(plotDraw(parcel.id, 1) * 4294967296) : hashString(parcel.id),
+                  cover,
+                  isPasture,
                 ),
               )
             : undefined);
@@ -447,6 +539,7 @@ export function prepareAgricultureTile(
         const id = agricultureFieldLabel(planting ?? parcel.id);
         const evidence = observed ? (observation ? 'classified' : 'mapped') : 'inferred';
         const soil = profile?.soil ?? crop.soil;
+        const grown = (crop.kind === 'pasture' ? profile?.pasture : undefined) ?? crop.color;
         const cultivation: TerrainCultivation = {
           fieldId: parcel.id,
           ...(planting !== undefined ? { planting } : {}),
@@ -458,11 +551,7 @@ export function prepareAgricultureTile(
           ...(observed && observation?.year !== undefined ? { year: observation.year } : {}),
           stage,
           color:
-            stage === 'stubble' || stage === 'sown'
-              ? soil
-              : stage === 'ripe'
-                ? crop.ripe
-                : crop.color,
+            stage === 'stubble' || stage === 'sown' ? soil : stage === 'ripe' ? crop.ripe : grown,
           soil,
           rowAngle: angle,
           spacing: crop.spacing,
@@ -526,10 +615,12 @@ export function withAgricultureRules(
     doc: {
       ...environment.doc,
       rules: [
-        ...environment.doc.rules.map((rule) => ({
-          ...rule,
-          notClasses: [...(rule.notClasses ?? []), 'agricultural_field'],
-        })),
+        // Wild plants keep off cultivated fields; a rule that names them (field trees) does not.
+        ...environment.doc.rules.map((rule) =>
+          rule.classes.includes('agricultural_field')
+            ? rule
+            : { ...rule, notClasses: [...(rule.notClasses ?? []), 'agricultural_field'] },
+        ),
         ...rules,
       ],
     },

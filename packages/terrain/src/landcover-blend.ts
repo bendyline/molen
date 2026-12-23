@@ -139,7 +139,9 @@ export function nearBoundary(cells: Int16Array, size: number, reach: number): Ui
 
 /**
  * Write `landcoverBlend` (weight of the second class, then its linear color) and replace the
- * vertex color with the first class's. Cultivated features keep crisp edges in both directions:
+ * vertex color with the first class's. Ground detail (`landcoverDetail`, through `detailAt`) takes
+ * the two classes' mean by the same weight, so a wood's undergrowth or a scrub's shrubs thin out
+ * across the boundary with the color. Cultivated features keep crisp edges in both directions:
  * their own vertices do not blend, and their neighbors ignore them.
  */
 export function applyLandcoverBlend(
@@ -149,6 +151,7 @@ export function applyLandcoverBlend(
   tileSize: number,
   colorAt: (feature: number, x: number, z: number) => THREE.Color,
   createAttribute: (array: Float32Array, size: number) => THREE.BufferAttribute,
+  detailAt?: (feature: number, x: number, z: number) => readonly [number, number],
 ): void {
   const position = geometry.getAttribute('position');
   const color = geometry.getAttribute('color');
@@ -164,6 +167,7 @@ export function applyLandcoverBlend(
   const crisp = features.map(crispLandcover);
   const rows = geometry.getAttribute('agricultureRows');
   const strokes = rows && features.map(groundStrokes);
+  const details = detailAt && geometry.getAttribute('landcoverDetail');
   const lookup = (x: number, z: number): number => {
     const col = Math.floor((x / tileSize + margin) * scale);
     const row = Math.floor((z / tileSize + margin) * scale);
@@ -244,6 +248,16 @@ export function applyLandcoverBlend(
         const right = strokes[high] as readonly number[];
         rows.setY(vertex, (1 - share) * (left[1] as number) + share * (right[1] as number));
         rows.setW(vertex, (1 - share) * (left[3] as number) + share * (right[3] as number));
+      }
+      if (details && detailAt) {
+        // Each feature returns its own scratch pair, so the two are read together.
+        const left = detailAt(low, x, z);
+        const right = detailAt(high, x, z);
+        details.setXY(
+          vertex,
+          (1 - share) * left[0] + share * right[0],
+          (1 - share) * left[1] + share * right[1],
+        );
       }
       blend[vertex * 4 + 1] = b.r;
       blend[vertex * 4 + 2] = b.g;

@@ -152,6 +152,38 @@ function world(sites: StreetTreeSite[], origin: [number, number]): [number, numb
   return sites.map((site) => [site.x + origin[0], site.z + origin[1]]);
 }
 
+/** A world of park with an unnamed footway through it at z = 150, 400 m long, and no buildings. */
+function parkTile(origin: [number, number], size: number, land = 'park'): TerrainSemanticTile {
+  const ring = [
+    [-50, -50],
+    [450, -50],
+    [450, 450],
+    [-50, 450],
+  ].map(([x, z]) => [((x as number) - origin[0]) / size, ((z as number) - origin[1]) / size]);
+  return {
+    format: 'molen/terrain-semantics@1',
+    landcover: [{ class: land, polygons: [{ outer: ring as [number, number][] }] }],
+    water: [],
+    transportation: [
+      {
+        class: 'path',
+        subclass: 'footway',
+        lines: [
+          clipLine(
+            [
+              [-50, 150],
+              [450, 150],
+            ],
+            origin,
+            size,
+          ),
+        ],
+      },
+    ],
+    buildings: [],
+  };
+}
+
 describe('planStreetTrees', () => {
   it('plants a row on each side of a built-up residential street, behind the sidewalk', () => {
     const origin: [number, number] = [0, 0];
@@ -484,5 +516,39 @@ describe('planStreetTrees', () => {
       expect(site.seed).toBe(was.seed);
       expect(site.planting).toBe(was.planting);
     }
+  });
+
+  it('plants a park path as an avenue, a row each side of it', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    const sites = planStreetTrees(parkTile(origin, 400), frame, { avenues: 1, fill: 1 });
+    expect(sites.length).toBeGreaterThan(50);
+    expect(sites.every((site) => site.planting === 'row')).toBe(true);
+    // The path is 2.4 m wide and its trees stand 2.2 m past its edge.
+    for (const site of sites) expect(Math.abs(site.z - 150)).toBeCloseTo(3.4, 5);
+    // Only so many of a park's paths are avenues, and a path across a field is not one.
+    const usual = planStreetTrees(parkTile(origin, 400), frame);
+    expect(usual.length).toBeLessThan(sites.length);
+    expect(planStreetTrees(parkTile(origin, 400), frame, { avenues: 0 })).toEqual([]);
+    expect(planStreetTrees(parkTile(origin, 400, 'grassland'), frame, { avenues: 1 })).toEqual([]);
+  });
+
+  it('runs an avenue across a tile edge without a gap or a doubled tree', () => {
+    const whole = planStreetTrees(
+      parkTile([0, 0], 400),
+      { tileSize: 400, origin: [0, 0] },
+      { avenues: 1 },
+    );
+    const halves = (
+      [
+        [0, 0],
+        [200, 0],
+      ] as [number, number][]
+    ).flatMap((origin) =>
+      planStreetTrees(parkTile(origin, 200), { tileSize: 200, origin }, { avenues: 1 }),
+    );
+    expect(halves.map((site) => site.identity).sort()).toEqual(
+      whole.map((site) => site.identity).sort(),
+    );
   });
 });

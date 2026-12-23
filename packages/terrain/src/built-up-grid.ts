@@ -93,17 +93,21 @@ export interface TerrainShareGrid {
   runs: number[];
 }
 
-/** Decode a share grid of the given format into its cells; throws `Invalid <label> grid` otherwise. */
+/**
+ * Decode a share grid of the given format, at most `most` cells across, into its cells; throws
+ * `Invalid <label> grid` otherwise.
+ */
 export function decodeTerrainShareGrid(
   grid: TerrainShareGrid,
   format: string,
   label: string,
+  most = 256,
 ): Uint8Array {
   if (
     grid.format !== format ||
     !Number.isInteger(grid.resolution) ||
     grid.resolution < 1 ||
-    grid.resolution > 256 ||
+    grid.resolution > most ||
     !Number.isInteger(grid.level) ||
     grid.level < 0 ||
     grid.level > 20 ||

@@ -22,7 +22,7 @@ export const caernarfonPalette = {
   wood: '#b0a28e',
   glass: '#4d6178',
   metal: '#657078',
-  grass: '#859f67',
+  grass: '#5f7148',
 };
 const colors = Object.fromEntries(
   Object.entries(caernarfonPalette).map(([k, hex]) => [

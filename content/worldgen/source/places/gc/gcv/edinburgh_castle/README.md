@@ -20,7 +20,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-52,201 triangles; 104,999 vertices; 6 material groups; 4,410,116 bytes. Native bounds: -138.541, -22.131, -75.716 to 125.849, 52.000, 75.800. Source hash: `sha256:71311d4dc730681330f216ea715bd44f49036fbe53497315d332ad6127a3e7fb`.
+52,201 triangles; 104,999 vertices; 6 material groups; 4,410,116 bytes. Native bounds: -138.541, -22.131, -75.716 to 125.849, 52.000, 75.800. Source hash: `sha256:6fcdb75a9e099cf9300d5396f1dc8af2df771add40810557f6ef834584ec7f82`.
 
 {"up":"+Y","longitudinal":"+X toward the eastern entrance/esplanade","front":"+Z toward the southern palace and barracks exterior","origin":"Exact-Q212065 precinct frame;Y0 relative east-gate reference[106.54,-25.61]."}
 

@@ -79,6 +79,7 @@ interface Request {
     | 'landcoverRaster'
     | 'urbanGround'
     | 'airfieldGround'
+    | 'steepGround'
   >;
   /** Texels across the tile when it is drawn as a texture (see `landcoverRaster`). */
   raster?: number;
@@ -94,7 +95,8 @@ interface Result {
     agricultureRows: Float32Array | Uint8Array;
     agricultureSoil: Uint8Array;
     landcoverBlend: Uint8Array;
-    landcoverDetail: Uint8Array;
+    /** Signed: below zero is rock (`landcoverDetail`). */
+    landcoverDetail: Int8Array;
     indices: Uint16Array | Uint32Array;
   };
   /** The mesh's parts and their coarser versions (mesh-levels.ts). */
@@ -203,7 +205,7 @@ export function installTerrainLandcoverWorker(
             (read('agricultureRows').array as Float32Array),
           agricultureSoil: packed('agricultureSoil', packUnorm8x4) as Uint8Array,
           landcoverBlend: packed('landcoverBlend', packUnorm8x4) as Uint8Array,
-          landcoverDetail: packed('landcoverDetail', packUnorm8x4) as Uint8Array,
+          landcoverDetail: packed('landcoverDetail', packSnorm8x4) as Int8Array,
           indices: mesh.geometry.index?.array as Uint16Array | Uint32Array,
         };
         mesh.geometry.computeBoundingBox();
@@ -391,6 +393,7 @@ export function createTerrainLandcoverWorkerBridge(
             ? { landcoverOffset: options.landcoverOffset }
             : {}),
           ...(options.landcoverRaster ? { landcoverRaster: options.landcoverRaster } : {}),
+          ...(options.steepGround ? { steepGround: options.steepGround } : {}),
           // A packet carries the buildings, measured in the worker; else coverage travels.
           ...(options.urbanGround
             ? {

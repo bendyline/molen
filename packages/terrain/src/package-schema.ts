@@ -189,7 +189,17 @@ const terrainPackageSchema = z.strictObject({
     .optional(),
   canopy: shareGridSource('canopy', 'no canopy was observed')
     .describe(
-      'Optional canopy evidence (molen/canopy-grid@1): the share of the ground under tree canopy, observed from above. Street trees plant a street only where canopy was seen along it, and a town centre street as a row where the canopy says so. Include its license in attribution.',
+      'Optional canopy evidence (molen/canopy-grid@1): the share of the ground under tree canopy, observed from above. Street trees plant a street only where canopy was seen along it, and a town centre street as a row where the canopy says so; a document may add how tall the trees stand, which regional planting scales its trees to. Include its license in attribution.',
+    )
+    .optional(),
+  cover: shareGridSource('land-cover', 'nothing is named there')
+    .describe(
+      "Optional land-cover evidence (molen/cover-grid@1): an image classification naming ground the map does not (forest, scrub, grassland, farmland, barren…), laid beneath all mapped land cover in place of the basemap's coarse classification. Include its license in attribution.",
+    )
+    .optional(),
+  groundTone: shareGridSource('ground tone', 'the palette stands')
+    .describe(
+      'Optional ground tone evidence (molen/ground-tone-grid@1): the color open ground was seen to have, from imagery, which grass, fields and bare ground move to from their regional palette. Include its license in attribution.',
     )
     .optional(),
   version: z.string().min(1).describe("Package version string, e.g. '2026.08'."),

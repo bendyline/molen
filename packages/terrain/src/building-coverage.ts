@@ -110,7 +110,16 @@ export const TERRAIN_URBAN_GROUND_CLASSES: readonly string[] = [
   'school',
   'hospital',
   'university',
+  // Barracks and depots stand in yards; the ranges round them have nothing built to pave by.
+  'military',
 ];
+
+/**
+ * The share of a place under tree crowns (`TerrainSemanticTile.canopy`) from which ground that
+ * would pave stays unpaved, and by which it all does: nobody paves under a closed canopy, and a
+ * cell half under crowns is a street with its trees as often as a garden.
+ */
+export const TERRAIN_SHADED_GROUND: Readonly<TerrainUrbanGroundRamp> = { from: 0.5, full: 0.85 };
 
 /**
  * Classified cover (`evidence: 'classified'`) that paves over as building coverage rises, like

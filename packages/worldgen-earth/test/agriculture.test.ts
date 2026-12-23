@@ -108,6 +108,54 @@ describe('agricultural regions', () => {
       expect(result.tile).toEqual(tile);
     }
   });
+  it('reads which fields are grass and which are crops from classified cover', () => {
+    const [wx, wz] = projectWgs84(-4.2, 53.1);
+    const wales = { ...geom, originX: wx, originZ: wz };
+    const profile = environment.agricultureAt(wx, wz).agriculture;
+    // The land under each field, laid beneath it as a package's cover evidence is.
+    const on = (cover: string | undefined, id: string, polygons = [polygon]) => {
+      const tile = tileWith({ id });
+      const classified = { id: `cover:${cover}`, class: cover ?? '', evidence: 'classified' };
+      return prepareAgricultureTile(
+        cover === undefined
+          ? tile
+          : {
+              ...tile,
+              landcover: [
+                { ...classified, polygons } as TerrainLandcoverFeature,
+                ...tile.landcover,
+              ],
+            },
+        wales,
+        environment,
+      );
+    };
+    const cropOf = (prepared: ReturnType<typeof on>) =>
+      prepared.tile.landcover.find(({ evidence }) => evidence !== 'classified')?.cultivation;
+    const ids = Array.from({ length: 24 }, (_, i) => `${i}-field-${i * 7919}`);
+    const crops = (cover?: string, polygons?: (typeof polygon)[]) =>
+      new Set(ids.map((id) => cropOf(on(cover, id, polygons))?.crop));
+    const pasture = 'molen.ecology.crop.pasture';
+    expect(crops().size).toBeGreaterThan(1);
+    expect([...crops('grassland')]).toEqual([pasture]);
+    expect(crops('farmland').has(pasture)).toBe(false);
+    // Woods beside the field say nothing of it, nor does grass over a corner.
+    expect(crops('forest')).toEqual(crops());
+    const corner = {
+      outer: [
+        [0, 0],
+        [0.4, 0],
+        [0.4, 0.4],
+        [0, 0.4],
+      ] as [number, number][],
+    };
+    expect(crops('grassland', [corner])).toEqual(crops());
+    // Grass takes the region's own color, not one green for the world.
+    expect(profile?.pasture).toMatch(/^#/);
+    expect(cropOf(on('grassland', 'field-3'))?.color).toBe(profile?.pasture);
+    const once = on('grassland', 'field-3');
+    expect(prepareAgricultureTile(once.tile, wales, environment)).toEqual(once);
+  });
   it('selects agricultural regional overrides independently of natural vegetation', () => {
     const selection = environment.agricultureAt(...projectWgs84(-93.99, 42.03));
     expect(selection.agricultureProfile).toBe('molen.ecology.agriculture.corn_belt');
@@ -367,7 +415,7 @@ describe('smallholdings', () => {
     // Iowa farms whole fields.
     const iowa = prepareAgricultureTile(tileWith({ polygons: [{ outer }] }), geom, environment);
     expect(iowa.tile.landcover).toHaveLength(1);
-    expect(iowa.tile.landcover[0]?.cultivation?.soil).toBe('#b0a07d');
+    expect(iowa.tile.landcover[0]?.cultivation?.soil).toBe('#685b50');
   });
 
   it("keeps a continuous crop's plots at their own stages whatever the month", async () => {

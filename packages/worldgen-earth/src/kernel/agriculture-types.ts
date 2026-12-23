@@ -47,6 +47,11 @@ export interface AgricultureProfile {
    */
   soil?: string;
   /**
+   * The region's own pasture and mown grass, in place of the crop's one color for the world:
+   * Welsh grazing is not the Transvaal's.
+   */
+  pasture?: string;
+  /**
    * Fields here are farmed as smallholdings: on the finest tiles each field is divided into plots
    * about this size, laid along the field's own edges, and each plot takes its own crop from
    * `crops` (and its own stage, for a `continuous` crop). The plots are a visual prior, never
@@ -65,6 +70,9 @@ export const agricultureProfileSchema: z.ZodType<AgricultureProfile> = z.strictO
   soil: color
     .optional()
     .describe("The region's soil between rows and on bare ground, in place of each crop's own."),
+  pasture: color
+    .optional()
+    .describe("The color of the region's grazed and mown fields, in place of the crop's own."),
   plots: z
     .strictObject({
       width: z.number().min(4).max(500).describe('Plot width across its rows, in meters.'),

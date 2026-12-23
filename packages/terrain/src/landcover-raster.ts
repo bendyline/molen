@@ -87,20 +87,21 @@ const DEFAULT_ROAD = TERRAIN_SURFACE_STYLES.modern.road;
 /**
  * Roofs as the default building styles draw them from afar (their distant looks: the roof
  * material's mean color times its tint), sampled over a neighbourhood's mix of houses, flats,
- * shops and offices in Seattle, London, Rome, Paris, Tokyo and Phoenix (2026-12): mostly warm and
- * cool grays, the mean about #75736c. The flat `#8f8c86` this replaced read a town as pale paint.
+ * shops and offices in Seattle, London, Rome, Paris, Tokyo and Phoenix, then moved with those
+ * styles' roof tints when they were set against orthophotos (2026-12: lighter by 6 L*, cooler by
+ * 5 b*; content/ecology/source/roof-tones.mjs). Cool and neutral grays, the mean about #818485.
  */
 export const TERRAIN_FAR_ROOF_COLORS: readonly string[] = Object.freeze([
-  '#726f69',
-  '#9d988b',
-  '#7c7972',
-  '#686c62',
-  '#6b6e67',
-  '#5f6162',
-  '#746f63',
-  '#84817a',
-  '#53575d',
-  '#949083',
+  '#7d7e80',
+  '#a9a8a4',
+  '#87898a',
+  '#737b79',
+  '#767d7e',
+  '#6a7078',
+  '#807e7a',
+  '#909192',
+  '#61666d',
+  '#a0a09b',
 ]);
 const DEFAULT_CANOPY = '#27452f';
 const DEFAULT_CANOPY_COVER = 0.6;

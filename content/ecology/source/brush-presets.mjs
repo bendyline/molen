@@ -200,6 +200,7 @@ export function brushComposition(name, surface) {
     'rainforest',
     'asian_moist_forest',
     'south_asian_monsoon',
+    'bengal_delta',
     'oceanic_tropical',
   ].includes(name);
   const polar = ['tundra', 'montane_grassland', 'nz_tussock'].includes(name);

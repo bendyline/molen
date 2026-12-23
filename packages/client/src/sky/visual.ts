@@ -743,6 +743,7 @@ export class SkyVisual {
       zenith: add(state.zenith, radiance),
       horizon: add(state.horizon, radiance),
       ground: add(state.ground, radiance * NIGHT_GROUND_ALBEDO),
+      fill: [color.r * radiance, color.g * radiance, color.b * radiance],
     };
     this.currentFrame.nightSky = [color.r * radiance, color.g * radiance, color.b * radiance];
   }
