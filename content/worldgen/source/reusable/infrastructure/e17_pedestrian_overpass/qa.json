@@ -1,0 +1,136 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.e17_pedestrian_overpass",
+  "status": "completed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:e85fe6517f731c40d346975b64c6fb2ec74e9480b3860dfb3cfe849651122337",
+  "sourceHash": "sha256:e304765877b2fbf6eb76d1f8a370d14ebc7cf193e140380656523cfb7ce94bc1",
+  "runtimeHash": "sha256:8fd26164b67464c10250a7af1fef2fd5fb15357a64904a75d35d161b21fccbb5",
+  "captureReportHash": "sha256:fe00f5f46a561755e24cf63f9ec9839b3a642e8526a93e807cbd31a1401a3f93",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:fe00f5f46a561755e24cf63f9ec9839b3a642e8526a93e807cbd31a1401a3f93",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/pedestrian-approach.png",
+      "shots/clear-crossing.png"
+    ],
+    "notes": "A narrow raised deck connects the two stair flights. Treads and rails are visible on both approaches. From the low crossing camera the deck underside and open central span read between the supports."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5b985873b1f32ce29340de597f1fa7e19ec07137533b40bff30d03062b5d2261",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/pedestrian-approach.png",
+      "shots/shared/clear-crossing.png"
+    ],
+    "notes": "A narrow raised deck connects the two stair flights. Treads and rails are visible on both approaches. From the low crossing camera the deck underside and open central span read between the supports. Exact stock viewer loading and unloading passed."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:502710c7ea37839c25d32251ed1d7873439499eaa04c5e991b9e6b4b6bec0fc4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/pedestrian-approach.png",
+      "medium-fi/clear-crossing.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street and block frames show the two approach runs and central clearance. At skyline distance the thin deck and descending approaches remain recognizable. The depicted clearance is provisional visual geometry."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Generic pedestrian overpass with two connected stair approaches and visible space below the narrow span.",
+    "notes": "Original reusable Molen design derived from the repository plan. Dimensions, material colors and equipment forms are stylized and provisional."
+  },
+  "imageryReview": {
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "Original repository design and palette. No external images were used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:41ea1d65b315e9a63e4c670eb1ef1a0cc8b71f87663db5a94066e11262d77d16",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:06087a384fdbabb250ec536d63a0e281c08bee85f32d05bbefb3af126d0983bd",
+        "bytes": 17024,
+        "gzipBytes": 6917,
+        "triangles": 884,
+        "cpuBytes": 15960,
+        "gpuBytes": 15960,
+        "errorMeters": 0.118,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:fd3671fb24936f509ead953ffe724612114e882207f548bbcf13109eb4d74800",
+        "bytes": 41088,
+        "gzipBytes": 8179,
+        "triangles": 884,
+        "cpuBytes": 38024,
+        "gpuBytes": 38024,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:fd3671fb24936f509ead953ffe724612114e882207f548bbcf13109eb4d74800",
+        "bytes": 41088,
+        "gzipBytes": 8179,
+        "triangles": 884,
+        "cpuBytes": 38024,
+        "gpuBytes": 38024,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:fd3671fb24936f509ead953ffe724612114e882207f548bbcf13109eb4d74800",
+        "bytes": 41088,
+        "gzipBytes": 8179,
+        "triangles": 884,
+        "cpuBytes": 38024,
+        "gpuBytes": 38024,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ],
+    "modelCheck": "d498498f79f6421e",
+    "notes": "The current candidate passed the stock geometry gate and strict medium-fi triangle audit."
+  },
+  "originalModelCheck": {
+    "modelCheck": "652d83bbc5e95b36",
+    "sourceHash": "sha256:f0d5f39e37f10877576fa303cebd6b050bf7a59aa8b6693c5c4112f47ed3bb14",
+    "runtimeHash": "sha256:71a6ec29e7275c90d595573d3f3a48fbdf91597d60dde07966cb161bc7dcc2ce"
+  }
+}

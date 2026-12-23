@@ -1,4 +1,15 @@
-import { arch, box, colors, facade, framedDeck, gable, profile, tube } from './structure-mesh.mjs';
+import {
+  arch,
+  box,
+  colors,
+  facade,
+  framedDeck,
+  gable,
+  profile,
+  quad,
+  tube,
+  tubePath,
+} from './structure-mesh.mjs';
 
 const C = colors;
 
@@ -50,6 +61,30 @@ function colonnade(out, width, depth, h, cols = 8) {
     [width / 2 + 3, h * 0.83, depth / 2 + 9],
     C.paleStone,
   );
+}
+
+function publicEntry(out, center, z, width, height, bays, tint) {
+  const left = center - width / 2;
+  const right = center + width / 2;
+  const trim = 0.16;
+  box(out, 'wall', [left - trim, 0.035, z - 0.06], [right + trim, height + trim, z + 0.22], C.dark);
+  for (let bay = 0; bay < bays; bay++) {
+    const a = left + (bay * width) / bays;
+    const b = left + ((bay + 1) * width) / bays;
+    box(out, 'window', [a + 0.055, 0.12, z + 0.19], [b - 0.055, height, z + 0.29], tint);
+  }
+  for (let bay = 0; bay <= bays; bay++) {
+    const x = left + (bay * width) / bays;
+    box(out, 'trim', [x - 0.045, 0.055, z + 0.28], [x + 0.045, height, z + 0.34], C.steel);
+  }
+  box(
+    out,
+    'trim',
+    [left - trim, height + 0.015, z + 0.2],
+    [right + trim, height + trim, z + 0.35],
+    C.paleStone,
+  );
+  box(out, 'foundation', [left - 0.36, 0.018, z - 0.01], [right + 0.36, 0.1, z + 0.7], C.stone);
 }
 
 export function buildUrban(out, code, spec) {
@@ -148,6 +183,7 @@ export function buildUrban(out, code, spec) {
       break;
     case 12:
       colonnade(out, w, d, h);
+      publicEntry(out, 0, d / 2, 8.2, 4.4, 3, C.blueGlass);
       break;
     case 13:
       for (const [x, scale, c] of [
@@ -163,6 +199,7 @@ export function buildUrban(out, code, spec) {
           c,
         );
       canopy(out, -w * 0.2, w * 0.2, 8, d * 0.28, d * 0.7, C.white);
+      publicEntry(out, 0, d * 0.3, w * 0.32, 6.9, 5, C.blueGlass);
       break;
     case 14:
       box(out, 'wall', [-w / 2, 0, -d / 2], [w / 2, h * 0.8, d / 2], C.stone);
@@ -175,6 +212,7 @@ export function buildUrban(out, code, spec) {
           C.roof,
         );
       canopy(out, -w * 0.2, w * 0.2, 6, d / 2, d / 2 + 12);
+      publicEntry(out, 0, d / 2, w * 0.36, 4.8, 8, C.blueGlass);
       break;
     case 15:
       box(out, 'wall', [-w / 2, 0, -d / 2], [w / 2, h * 0.35, d / 2], C.stone);
@@ -199,11 +237,24 @@ export function buildUrban(out, code, spec) {
         );
       break;
     case 17:
+      box(out, 'foundation', [-w * 0.56, 0, -d * 0.58], [w * 0.53, 0.075, d * 0.65], C.concrete);
       canopy(out, -w / 2, w / 2, h * 0.8, -d / 2, d / 2, C.roof);
-      box(out, 'wall', [w * 0.2, 0, -d / 2], [w / 2, h * 0.65, d / 2], C.stone);
-      for (const x of [-w * 0.32, -w * 0.1])
-        for (const z of [-d * 0.2, d * 0.2])
-          box(out, 'trim', [x - 1, 0, z - 1], [x + 1, 3, z + 1], C.steel);
+      box(out, 'wall', [w * 0.2, 0.055, -d / 2], [w / 2, h * 0.65, d / 2], C.stone);
+      publicEntry(out, w * 0.35, d / 2, w * 0.18, 3.9, 3, C.blueGlass);
+      for (const x of [-w * 0.32, -w * 0.1]) {
+        box(
+          out,
+          'foundation',
+          [x - 1.45, 0.055, -d * 0.27],
+          [x + 1.45, 0.22, d * 0.27],
+          C.paleStone,
+        );
+        for (const z of [-d * 0.2, d * 0.2]) {
+          box(out, 'trim', [x - 0.62, 0.2, z - 0.4], [x + 0.62, 1.67, z + 0.4], C.steel);
+          box(out, 'trim', [x - 0.705, 1.65, z - 0.46], [x + 0.705, 1.92, z + 0.46], C.paleStone);
+          box(out, 'window', [x - 0.37, 1.08, z + 0.365], [x + 0.37, 1.48, z + 0.43], C.dark);
+        }
+      }
       break;
     case 18:
       facade(out, w, d, h, C.paleStone, { floors: 7, cols: 16, glass: C.dark });
@@ -247,6 +298,269 @@ function latticeTower(out, h, span = 14) {
     }
 }
 
+// Architectural silhouettes for the six scoped reusable infrastructure assets.
+function latticeCorner(span, height, corner, y) {
+  const radius = (span / 2) * (1 - (0.68 * y) / height);
+  return [corner[0] * radius, y, corner[1] * radius];
+}
+
+function connectedLattice(out, height, span) {
+  const corners = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ];
+  const levels = [height * 0.06, height * 0.34, height * 0.65, height];
+  for (const corner of corners) {
+    tube(
+      out,
+      'wall',
+      latticeCorner(span, height, corner, 0),
+      latticeCorner(span, height, corner, height),
+      0.55,
+      C.steel,
+      6,
+    );
+  }
+  for (let edge = 0; edge < corners.length; edge++) {
+    const a = corners[edge];
+    const b = corners[(edge + 1) % corners.length];
+    for (const [index, y] of levels.entries()) {
+      tube(
+        out,
+        'trim',
+        latticeCorner(span, height, a, y),
+        latticeCorner(span, height, b, y),
+        0.24,
+        C.steel,
+        4,
+      );
+      if (index === levels.length - 1) continue;
+      const low = index % 2 ? b : a;
+      const high = index % 2 ? a : b;
+      tube(
+        out,
+        'trim',
+        latticeCorner(span, height, low, y),
+        latticeCorner(span, height, high, levels[index + 1]),
+        0.23,
+        C.steel,
+        4,
+      );
+    }
+  }
+}
+
+function fencedYard(out, width, depth) {
+  box(out, 'foundation', [-width / 2, 0, -depth / 2], [width / 2, 0.4, depth / 2], C.concrete);
+  for (let column = 0; column < 7; column++)
+    for (let row = 0; row < 4; row++) {
+      const x = (column - 3) * width * 0.109;
+      const z = (row - 1.5) * depth * 0.183;
+      box(
+        out,
+        'wall',
+        [x - width * 0.036, 0.4, z - depth * 0.053],
+        [x + width * 0.036, 4.8, z + depth * 0.053],
+        C.steel,
+      );
+    }
+  const x = width * 0.47;
+  const z = depth * 0.46;
+  const gate = 3;
+  const fenceRuns = [
+    [[-x, z], [-gate, z], 3],
+    [[gate, z], [x, z], 3],
+    [[-x, -z], [x, -z], 6],
+    [[-x, -z], [-x, z], 4],
+    [[x, -z], [x, z], 4],
+  ];
+  const posts = new Map();
+  for (const [a, b, divisions] of fenceRuns) {
+    for (const y of [1.22, 2.94])
+      tube(out, 'trim', [a[0], y, a[1]], [b[0], y, b[1]], 0.14, C.dark, 4);
+    for (let i = 0; i <= divisions; i++) {
+      const t = i / divisions;
+      const pt = i === divisions ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      posts.set(pt.join(','), pt);
+    }
+  }
+  for (const [x, z] of posts.values())
+    tube(out, 'trim', [x, 0.4, z], [x, 3.18, z], 0.19, C.dark, 4);
+  for (const side of [-1, 1]) {
+    for (const y of [1.2, 2.95])
+      tube(out, 'trim', [side * gate, y, z], [side * 0.09, y, z], 0.14, C.dark, 4);
+    tube(out, 'trim', [side * 0.09, 1.2, z], [side * 0.09, 2.95, z], 0.14, C.dark, 4);
+  }
+}
+
+function lanternTower(out, height) {
+  const deck = height * 0.755;
+  const glassBottom = height * 0.785;
+  const glassTop = height * 0.914;
+  const glassRadius = 5.25;
+  profile(
+    out,
+    [
+      [0, 8, 8],
+      [height * 0.075, 8, 8, 'foundation', C.concrete],
+      [height * 0.722, 6.1, 6.1, 'wall', C.white],
+      [deck, 7.75, 7.75, 'trim', C.concrete],
+      [deck + 0.18, 7.75, 7.75, 'trim', C.concrete],
+      [glassBottom, glassRadius, glassRadius, 'roof', C.roof],
+      [glassTop, glassRadius, glassRadius, 'window', C.blueGlass],
+      [glassTop + 0.12, 6.27, 6.27, 'trim', C.steel],
+      [height, 1.25, 1.25, 'roof', C.orange],
+    ],
+    16,
+  );
+  const ring = [];
+  for (let i = 0; i < 12; i++) {
+    const t = (i * Math.PI * 2) / 12;
+    const x = Math.cos(t);
+    const z = Math.sin(t);
+    ring.push([x * 7.5, deck + 0.94, z * 7.5]);
+    tube(out, 'trim', [x * 7.5, deck + 0.1, z * 7.5], ring.at(-1), 0.12, C.steel, 4);
+  }
+  tubePath(out, 'trim', ring, 0.13, C.steel, 4, true);
+  for (let i = 0; i < 8; i++) {
+    const t = (i * Math.PI) / 4;
+    const x = glassRadius * Math.cos(t);
+    const z = glassRadius * Math.sin(t);
+    tube(out, 'trim', [x, glassBottom, z], [x, glassTop, z], 0.16, C.steel, 4);
+  }
+  box(out, 'window', [-0.68, height * 0.45, 6.77], [0.68, height * 0.54, 6.89], C.glass);
+  box(out, 'trim', [-1.15, height * 0.075, 7.49], [1.15, height * 0.19, 8.01], C.steel);
+}
+
+function pedestrianCrossing(out, width, height) {
+  const deckY = Math.min(6, height * 0.75);
+  const deckEnd = width * 0.216;
+  const foot = width * 0.49;
+  const side = 2.3;
+  const steps = 29;
+  framedDeck(out, deckEnd * 2, side * 2, deckY, C.concrete);
+  for (const direction of [-1, 1]) {
+    const x = direction * deckEnd * 0.81;
+    for (const z of [-side * 0.55, side * 0.55])
+      tube(out, 'foundation', [x, 0, z], [x, deckY - 1.1, z], 0.68, C.stone, 6);
+    const point = (fraction, y, z) => [direction * (foot + (deckEnd - foot) * fraction), y, z];
+    const underside = (fraction) => Math.max(0, deckY * fraction - 0.56);
+    for (let i = 0; i < steps; i++) {
+      const a = i / steps;
+      const b = (i + 1) / steps;
+      const y = deckY * b;
+      const lower = deckY * a;
+      quad(
+        out,
+        'roof',
+        [point(a, y, -side), point(a, y, side), point(b, y, side), point(b, y, -side)],
+        [0, 1, 0],
+        C.concrete,
+      );
+      quad(
+        out,
+        'foundation',
+        [point(a, lower, -side), point(a, lower, side), point(a, y, side), point(a, y, -side)],
+        [direction, 0, 0],
+        C.concrete,
+      );
+      for (const z of [-side, side])
+        quad(
+          out,
+          'foundation',
+          [point(a, underside(a), z), point(b, underside(b), z), point(b, y, z), point(a, y, z)],
+          [0, 0, Math.sign(z)],
+          C.concrete,
+        );
+    }
+    const begin = 0.56 / deckY;
+    quad(
+      out,
+      'foundation',
+      [
+        point(begin, 0, -side),
+        point(1, underside(1), -side),
+        point(1, underside(1), side),
+        point(begin, 0, side),
+      ],
+      [0, -1, 0],
+      C.concrete,
+    );
+    for (const z of [-side, side]) {
+      tube(out, 'trim', point(0, 0.98, z), point(1, deckY + 1.15, z), 0.13, C.steel, 4);
+      for (const t of [0, 0.25, 0.5, 0.75, 1])
+        tube(
+          out,
+          'trim',
+          point(t, deckY * t + 0.08, z),
+          point(t, deckY * t + 1.08, z),
+          0.1,
+          C.steel,
+          4,
+        );
+    }
+  }
+}
+
+function openPortal(out, width, height, depth) {
+  const half = width * 0.3;
+  const spring = height * 0.48;
+  const rise = height * 0.29;
+  const abutment = depth * 0.5;
+  box(out, 'foundation', [-width / 2, 0, -abutment], [-half, height, abutment], C.concrete);
+  box(out, 'foundation', [half, 0, -abutment], [width / 2, height, abutment], C.concrete);
+  box(
+    out,
+    'roof',
+    [-width / 2, height - 0.08, -abutment - 0.06],
+    [width / 2 + 0.06, height + 1, abutment + 0.06],
+    C.road,
+  );
+  const arch = Array.from({ length: 13 }, (_, i) => {
+    const t = (Math.PI * i) / 12;
+    return [-half * Math.cos(t), spring + rise * Math.sin(t)];
+  });
+  for (let i = 1; i < arch.length; i++) {
+    const [x0, y0] = arch[i - 1];
+    const [x1, y1] = arch[i];
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const length = Math.hypot(dx, dy);
+    for (const z of [-abutment, abutment])
+      quad(
+        out,
+        'foundation',
+        [
+          [x0, y0, z],
+          [x1, y1, z],
+          [x1, height, z],
+          [x0, height, z],
+        ],
+        [0, 0, Math.sign(z)],
+        C.concrete,
+      );
+    quad(
+      out,
+      'wall',
+      [
+        [x0, y0, -abutment],
+        [x1, y1, -abutment],
+        [x1, y1, abutment],
+        [x0, y0, abutment],
+      ],
+      [dy / length, -dx / length, 0],
+      C.stone,
+    );
+  }
+  for (const z of [-abutment - 0.06, abutment + 0.06]) {
+    const ring = arch.map(([x, y]) => [x, y + 0.13, z]);
+    tubePath(out, 'trim', ring, 0.19, C.steel, 5);
+  }
+  box(out, 'foundation', [-half + 0.03, 0, -abutment], [half - 0.03, 0.15, abutment], C.road);
+}
+
 export function buildInfrastructure(out, code, spec) {
   const id = Number(code.slice(1));
   const [w, h, d] = spec.size;
@@ -265,7 +579,7 @@ export function buildInfrastructure(out, code, spec) {
       );
       break;
     case 2:
-      latticeTower(out, h * 0.75, 19);
+      connectedLattice(out, h * 0.75, 19);
       profile(
         out,
         [
@@ -305,23 +619,14 @@ export function buildInfrastructure(out, code, spec) {
       roofPlant(out, w, d, h * 0.75, 8);
       break;
     case 6:
-      box(out, 'foundation', [-w / 2, 0, -d / 2], [w / 2, 0.4, d / 2], C.concrete);
-      for (let i = 0; i < 7; i++)
-        for (let j = 0; j < 4; j++)
-          box(
-            out,
-            'wall',
-            [-w / 2 + 8 + i * 13, 0.4, -d / 2 + 8 + j * 13],
-            [-w / 2 + 13 + i * 13, 4.8, -d / 2 + 12 + j * 13],
-            C.steel,
-          );
-      for (const x of [-w / 2, w / 2])
-        for (let z = -d / 2; z < d / 2; z += 10)
-          tube(out, 'trim', [x, 0, z], [x, 5, z], 0.18, C.steel, 5);
+      fencedYard(out, w, d);
       break;
     case 7:
-      latticeTower(out, h, 17);
-      for (const y of [h * 0.6, h * 0.83]) tube(out, 'trim', [-15, y, 0], [15, y, 0], 0.6, C.steel);
+      connectedLattice(out, h, 17);
+      for (const y of [h * 0.6, h * 0.83]) {
+        const [, , north] = latticeCorner(17, h, [1, -1], y);
+        for (const z of [north, -north]) tube(out, 'trim', [-15, y, z], [15, y, z], 0.55, C.steel);
+      }
       break;
     case 8:
       tube(out, 'wall', [0, 0, 0], [0, h * 0.82, 0], 2.4, C.white, 12);
@@ -367,26 +672,7 @@ export function buildInfrastructure(out, code, spec) {
         for (const z of [-4, 4]) box(out, 'trim', [-4, y, z - 0.4], [4, y + 2, z + 0.4], C.white);
       break;
     case 11:
-      profile(
-        out,
-        [
-          [0, 8, 8],
-          [h * 0.8, 6, 6, 'wall', C.white],
-          [h * 0.86, 8, 8, 'window', C.glass],
-          [h, 2, 2, 'roof', C.orange],
-        ],
-        20,
-      );
-      for (let i = 0; i < 6; i++) {
-        const t = (i * Math.PI) / 3;
-        box(
-          out,
-          'window',
-          [6 * Math.cos(t) - 0.6, h * 0.62, 6 * Math.sin(t) - 0.6],
-          [6 * Math.cos(t) + 0.6, h * 0.72, 6 * Math.sin(t) + 0.6],
-          C.glass,
-        );
-      }
+      lanternTower(out, h);
       break;
     case 12:
       for (const x of [-w * 0.4, w * 0.4]) {
@@ -434,21 +720,10 @@ export function buildInfrastructure(out, code, spec) {
         );
       break;
     case 17:
-      framedDeck(out, w, d, h * 0.75, C.concrete);
-      for (const x of [-w * 0.4, w * 0.4])
-        tube(out, 'foundation', [x, 0, 0], [x, h * 0.75, 0], 1.2, C.steel);
-      for (const z of [-d * 0.4, d * 0.4])
-        tube(out, 'trim', [-w / 2, h * 0.75, z], [w / 2, h * 0.75, z], 0.5, C.steel);
+      pedestrianCrossing(out, w, h);
       break;
     case 18:
-      for (const z of [-d * 0.43, d * 0.05])
-        box(out, 'foundation', [-w / 2, 0, z], [w / 2, h, z + d * 0.34], C.concrete);
-      box(out, 'roof', [-w / 2, h, -d / 2], [w / 2, h + 1, d / 2], C.road);
-      for (const z of [-d * 0.48, d * 0.45]) {
-        arch(out, 0, h * 0.18, w * 0.38, h * 0.7, z, 0, 0.7, C.steel, 12);
-        for (const x of [-w * 0.42, w * 0.42])
-          tube(out, 'trim', [x, 0, z], [x, h, z], 0.6, C.steel);
-      }
+      openPortal(out, w, h, d);
       break;
     case 19:
       box(out, 'foundation', [-w / 2, 0, -d / 2], [w / 2, 2, d / 2], C.concrete);

@@ -157,7 +157,7 @@ import {
   type ScreenSpaceLodPolicy,
 } from '@bendyline/molen-worldgen/client';
 import type { WorldgenSemanticRenderers } from '@bendyline/molen-worldgen-earth/client';
-import type { PlacesContent } from '@bendyline/molen-worldgen-earth/kernel';
+import { isStructureViewingDate, type PlacesContent } from '@bendyline/molen-worldgen-earth/kernel';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { openReplayDialog } from '../../shared/replay-dialog';
@@ -598,6 +598,7 @@ async function loadWorldgen(options: {
   overrideAssets: AssetProvider;
   surfaceRenderer: TerrainSurfaceRenderer;
   metersPerUnit: number;
+  viewingDate?: string;
   quality: TerrainQualityPreset;
   /** Compact scene for renderers without the WebGPU path's draw optimizations (WebGL). */
   compact: boolean;
@@ -623,6 +624,7 @@ async function loadWorldgen(options: {
   const materialStore =
     params.get('materialCache') !== '0' ? createIndexedDbMaterialStore() : undefined;
   const worldgen = createEarthWorldgen({
+    ...(options.viewingDate !== undefined ? { viewingDate: options.viewingDate } : {}),
     ...(structureProposal ? { structureProposal } : {}),
     buildingInfill:
       params.get('buildingInfill') === '0'
@@ -921,11 +923,14 @@ async function main(): Promise<void> {
     performanceStatus.dataset.startup = JSON.stringify(startupTimings);
   };
   startupStage('module-ready');
-  const styleId = new URLSearchParams(location.search).has('nostyles')
-    ? 'none'
-    : (new URLSearchParams(location.search).get('style') ?? 'default');
+  const params = new URLSearchParams(location.search);
+  const viewingDate = params.get('viewingDate') ?? undefined;
+  if (viewingDate !== undefined && !isStructureViewingDate(viewingDate)) {
+    throw new Error('viewingDate must be a valid ISO calendar date');
+  }
+  const styleId = params.has('nostyles') ? 'none' : (params.get('style') ?? 'default');
   // Content packs download while the terrain manifest loads; a region adds its own (its glyphs).
-  const regionPacks = selectedRegion(new URLSearchParams(location.search))?.packs;
+  const regionPacks = selectedRegion(params)?.packs;
   const contentLoad = loadExplorerContent(new URL('./', location.href), {
     styleId,
     ...(regionPacks !== undefined ? { packs: regionPacks } : {}),
@@ -937,7 +942,6 @@ async function main(): Promise<void> {
   startupStage('terrain-manifest');
   const start = selectedStart();
   const cameraAngles = selectedCameraAngles();
-  const params = new URLSearchParams(location.search);
   const figureStyle = selectedFigureStyle(params) ?? 'classic';
   if (params.get('proposal')?.trim()) {
     for (const title of document.querySelectorAll('#hud-titlebar h1, #mobile-title'))
@@ -1216,6 +1220,7 @@ async function main(): Promise<void> {
   if (adaptive && content.worldgen !== undefined) {
     try {
       worldgen = await loadWorldgen({
+        ...(viewingDate !== undefined ? { viewingDate } : {}),
         telemetry: graphics,
         startupStage,
         ...(params.get('warmup') !== '0'
@@ -1272,7 +1277,11 @@ async function main(): Promise<void> {
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
   let waterStages: TerrainWaterStages | undefined;
-  const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
+  const siteGrading = createEarthSiteGradingStages(
+    content.siteGrades,
+    loaded.descriptor,
+    viewingDate,
+  );
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
     provideTunnelHeights = resolve;
@@ -1344,7 +1353,7 @@ async function main(): Promise<void> {
   };
   const waterFeatures = selectEarthWaterFeatures(
     content.waterFeatures,
-    params.get('date')?.slice(0, 10),
+    viewingDate ?? params.get('date')?.slice(0, 10),
   );
   const waterMesh = earthWaterMeshOptions(waterFeatures, loaded.descriptor);
   if (adaptive && !semanticDemo && declaredSemantics.length > 0) {
@@ -4399,6 +4408,7 @@ async function main(): Promise<void> {
       mount: (replayCanvas) =>
         mountEarthView({
           canvas: replayCanvas,
+          ...(viewingDate !== undefined ? { viewingDate } : {}),
           figureStyle,
           terrain: loaded.descriptor,
           // Already streamed down to its building detail level (see loadPackage).
