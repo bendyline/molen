@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_scala",
+  "kind": "static-structure",
+  "title": "La Scala",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_scala",
+        "output": "assets/places/u0/u0n/la_scala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86053cb5ebaa92580833107c9ba2ca2b4e8b3d6114335f6f61b2688a146e95e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_scala",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

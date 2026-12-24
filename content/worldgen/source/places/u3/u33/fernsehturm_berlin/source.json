@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fernsehturm_berlin",
+  "kind": "static-structure",
+  "title": "Fernsehturm Berlin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fernsehturm_berlin",
+        "output": "assets/places/u3/u33/fernsehturm_berlin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88a29e2d2680eebb0ee848781c5d7085f20e373ebfe945d4a0eb44a3774d741b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fernsehturm_berlin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

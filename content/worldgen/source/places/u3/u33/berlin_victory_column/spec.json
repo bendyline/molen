@@ -1,0 +1,384 @@
+{
+  "id": "berlin_victory_column",
+  "planId": "berlin_victory_column",
+  "title": "Berlin Victory Column",
+  "assetId": "molen.worldgen.structure.berlin_victory_column",
+  "wikidataId": "Q154987",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.350095,
+    "latitude": 52.514509
+  },
+  "visualBrief": "The Siegessaeule in the middle of the Grosser Stern in the Tiergarten, finished in 1873 to a design by Heinrich Strack and moved here from the Koenigsplatz in 1939, when a fourth drum was added: 67 m to the tip of the standard. A square plinth of polished red granite with projecting corners carries four bronze reliefs; on it stands a round hall of sixteen granite columns round a glass mosaic, and above it the fluted sandstone shaft in four drums, ringed with gilded gun barrels and laurel. An eagle capital carries the viewing platform, and over it the gilded Victoria of Friedrich Drake, 8.3 m high, looks west with her laurel wreath and field standard.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u33/berlin_victory_column/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://gdi.berlin.de/services/wms/truedop_2024",
+    "https://commons.wikimedia.org/wiki/File:2025-05-28_Stadtansicht_Berlin;_Siegessäule_Großer_Stern_STP_5759.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin-Siegessaeule-12-2022-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_panoramio_(167).jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Klingelhöferstraße_Siegessäule-20241207-RM-103016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Kolumna_Zwyciestwa_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Siegenssäule_lub_2023-02-27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Victory_Column,_West_Berlin_(234727251).jpg",
+    "https://commons.wikimedia.org/wiki/File:Blick_auf_die_Siegessäule,_2024..jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Siegessäule_8245.jpg",
+    "https://en.wikipedia.org/wiki/Berlin_Victory_Column",
+    "https://de.wikipedia.org/wiki/Siegess%C3%A4ule_(Berlin)"
+  ],
+  "dimensions": [
+    {
+      "fact": "66.89 m high in all",
+      "source": "https://en.wikipedia.org/wiki/Berlin_Victory_Column"
+    },
+    {
+      "fact": "Plinth 7.2 m high; hall of 16 granite columns 4.7 m high; reliefs 12 by 2 m; viewing platform at 50.66 m; Victoria 8.32 m high; 60 gilded gun barrels in the three lower drums, laurel festoons in the fourth",
+      "source": "https://de.wikipedia.org/wiki/Siegess%C3%A4ule_(Berlin)"
+    },
+    {
+      "fact": "Plinth 25.8 m square with projecting corners, terrace 60 m across, hall 17 m across",
+      "source": "footprint.json (OpenStreetMap building parts) and the Berlin orthophoto of 2024 (dl-de/zero-2-0)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 34.5,
+    "anchor": [
+      13.350095,
+      52.514509
+    ],
+    "heading": -1.452638,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.3496377,
+      52.5142302,
+      13.3505523,
+      52.5147878
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          31.2,
+          0
+        ],
+        [
+          28.8,
+          11.9
+        ],
+        [
+          22.1,
+          22.1
+        ],
+        [
+          11.9,
+          28.8
+        ],
+        [
+          0,
+          31.2
+        ],
+        [
+          -11.9,
+          28.8
+        ],
+        [
+          -22.1,
+          22.1
+        ],
+        [
+          -28.8,
+          11.9
+        ],
+        [
+          -31.2,
+          0
+        ],
+        [
+          -28.8,
+          -11.9
+        ],
+        [
+          -22.1,
+          -22.1
+        ],
+        [
+          -11.9,
+          -28.8
+        ],
+        [
+          0,
+          -31.2
+        ],
+        [
+          11.9,
+          -28.8
+        ],
+        [
+          22.1,
+          -22.1
+        ],
+        [
+          28.8,
+          -11.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/718035022",
+    "notes": "The shaft's axis stands at the anchor; +Z looks west down the Strasse des 17. Juni, +X is the entrance side (south). The outline is the terrace; the roads of the Grosser Stern begin 58 m from the axis and are not touched."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u33/berlin_victory_column/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.62
+      },
+      "paving": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.94
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.65
+      },
+      "bronze": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "mosaic": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.62
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.62
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.62
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        14,
+        9,
+        96
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "plinth-entrance",
+      "position": [
+        36,
+        9,
+        28
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "victoria",
+      "position": [
+        10,
+        58,
+        26
+      ],
+      "lookAt": [
+        0,
+        57,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The reliefs, the mosaic, the eagles and the figure are simplified to facets; gun barrels are plain turned pieces, and the bullet scars of 1945 are left out.",
+    "The heights between the published ones (cornices, drums, capital) are scaled from photographs, within about 0.3 m.",
+    "The four gatehouses and the tunnels under the roundabout are not part of the model. The inside stair is not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.399999618530273,
+      -1.600000023841858,
+      -30.399999618530273
+    ],
+    "max": [
+      30.399999618530273,
+      66.9000015258789,
+      30.399999618530273
+    ]
+  },
+  "size": [
+    60.79999923706055,
+    68.50000154972076,
+    60.79999923706055
+  ],
+  "mesh": {
+    "triangles": 30882,
+    "vertices": 63726,
+    "materials": 5,
+    "bytes": 2667908,
+    "sha256": "sha256:76371096e2df9d33ef1d61c5ba91fa90cd798b6750a4f283a341da71cd4bca1e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

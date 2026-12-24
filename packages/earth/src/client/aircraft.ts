@@ -668,6 +668,7 @@ export class EarthAircraft {
     state: AircraftStateData | undefined,
     pitch: number,
     roll: number,
+    power: number,
   ): { pitch: number; roll: number; yaw: number } | undefined {
     const hold = this.hold;
     if (hold === undefined) return undefined;
@@ -695,15 +696,18 @@ export class EarthAircraft {
         if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
       }
     }
+    // A sleigh on guidance takes its stick differently from a wing: the autopilot is told.
+    const flight = this.world.get(id, Aircraft)?.spec.guidedFlight;
+    const guided = flight ? { guided: { flight, power } } : {};
     // An altitude is flown level while the ground ahead leaves room under it; nearer, the
     // ground's own rule climbs it away.
     if (hold.altitude !== undefined && t && clearance >= hold.target.height)
       return aircraftAutopilot(
         state,
         { heading: hold.target.heading, height: hold.altitude },
-        { clearance: t.pos[1] },
+        { clearance: t.pos[1], ...guided },
       );
-    return aircraftAutopilot(state, hold.target, { clearance });
+    return aircraftAutopilot(state, hold.target, { clearance, ...guided });
   }
 
   /**
@@ -1525,7 +1529,13 @@ export class EarthAircraft {
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
     // The autopilot has the stick until the pilot moves it; the pedals stay the pilot's to press.
-    const held = this.autopilotControls(id, state, next.pitch, next.roll);
+    const held = this.autopilotControls(
+      id,
+      state,
+      next.pitch,
+      next.roll,
+      next.engines?.main?.power ?? next.power,
+    );
     if (held !== undefined) {
       next.pitch = held.pitch;
       next.roll = held.roll;

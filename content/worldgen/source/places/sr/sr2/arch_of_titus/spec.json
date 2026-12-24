@@ -1,0 +1,308 @@
+{
+  "id": "arch_of_titus",
+  "planId": "arch_of_titus",
+  "title": "Arch of Titus",
+  "assetId": "molen.worldgen.structure.arch_of_titus",
+  "wikidataId": "Q723887",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4885841,
+    "latitude": 41.8906719
+  },
+  "visualBrief": "The single marble archway of about AD 81 that carries the Via Sacra over the Velia between the Forum and the Colosseum: fluted composite columns and winged Victories beside the arch, a frieze with the triumph, the inscription of the Senate and People to the deified Titus, a coffered vault, and in the passage the reliefs of the spoils of Jerusalem with the menorah and of Titus in his chariot. The plain outer thirds with their smooth columns are Valadier's travertine of 1821-23.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_titus/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org",
+    "https://en.wikipedia.org/wiki/Arch_of_Titus",
+    "https://it.wikipedia.org/wiki/Arco_di_Tito",
+    "https://commons.wikimedia.org/wiki/File:0_Arc_de_Titus_-_Forum_Romain_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:Arch_Titus,_Forum_Romanum,_Rome,_Italy.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023-10-23-Titus-Triumphbogen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ac_titus_face_est.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Titus_(Roma).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Titus_(32501042178).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Titus_(33860364968).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "15.4 m high, 13.5 m wide, 4.75 m deep; archway 8.3 m high and 5.36 m wide",
+      "source": "https://en.wikipedia.org/wiki/Arch_of_Titus"
+    },
+    {
+      "fact": "Pentelic marble up to the capitals, Luna marble above, travertine footing; the outer parts are travertine of the 1820s; fluted half columns with composite capitals beside the arch",
+      "source": "https://it.wikipedia.org/wiki/Arco_di_Tito"
+    },
+    {
+      "fact": "Position, direction and plan of the footings (14.3 by 6.8 m); the Via Sacra through the arch",
+      "source": "https://www.openstreetmap.org"
+    },
+    {
+      "fact": "Podium 3.3 m, columns 6.5 m with the axes 3.3 and 6.0 m from the middle, entablature 9.85 to 11.55 m, attic to 15.4 m; podium 5.4 m deep, columns 4.4 m apart across the arch",
+      "source": "https://commons.wikimedia.org/wiki/File:0_Arc_de_Titus_-_Forum_Romain_(1).JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 35.5,
+    "anchor": [
+      12.4885841,
+      41.8906719
+    ],
+    "heading": 1.179843,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving under the arch; the piers go down to -1.4 m and the ground round it is levelled at 35.5 m in terrain/site-grades.json (arch_of_titus_via_sacra).",
+    "bounds": [
+      12.4884838,
+      41.8905775,
+      12.4886844,
+      41.8907663
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.2,
+          -5.2
+        ],
+        [
+          9.2,
+          -5.2
+        ],
+        [
+          9.2,
+          5.2
+        ],
+        [
+          -9.2,
+          5.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The outline takes in the arch's one mapped building with its footings."
+    },
+    "source": "https://www.openstreetmap.org",
+    "notes": "Origin in the middle of the arch, +Z along the Via Sacra to the Colosseum, -Z to the Forum. The Temple of Venus and Roma's cutouts begin 75 m away."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_titus/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.82
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "letter": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.55,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-colosseum",
+      "position": [
+        6,
+        4,
+        26
+      ],
+      "lookAt": [
+        0,
+        7.6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-forum",
+      "position": [
+        -13,
+        3,
+        -21
+      ],
+      "lookAt": [
+        0,
+        7.6,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "menorah-relief",
+      "position": [
+        -1.9,
+        4.4,
+        3.4
+      ],
+      "lookAt": [
+        2.7,
+        4.7,
+        -0.3
+      ],
+      "fov": 60
+    },
+    {
+      "name": "south-end",
+      "position": [
+        -24,
+        9,
+        4
+      ],
+      "lookAt": [
+        0,
+        7.4,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Reliefs, Victories and the frieze are simple figures in the right places, not copies of the carving; broken and lost parts are mostly drawn whole.",
+    "The ground is level under the arch; the Via Sacra really slopes gently through it, and the footings stand out more on the lower side.",
+    "Depth across the podium is measured from a photograph and may be 0.2 m out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.593243598937988,
+      -1.399999976158142,
+      -3.5199906826019287
+    ],
+    "max": [
+      7.597691535949707,
+      15.399999618530273,
+      3.5176916122436523
+    ]
+  },
+  "size": [
+    15.190935134887695,
+    16.799999594688416,
+    7.037682294845581
+  ],
+  "mesh": {
+    "triangles": 33214,
+    "vertices": 68484,
+    "materials": 4,
+    "bytes": 2866824,
+    "sha256": "sha256:a61d9776080a7c8723c4934263a0cf8cf66e49b4ce6c5b14fb9662d9a16bb467"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

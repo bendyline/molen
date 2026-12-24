@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_sophia_cathedral_kyiv",
+  "kind": "static-structure",
+  "title": "Saint Sophia Cathedral, Kyiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_sophia_cathedral_kyiv",
+        "output": "assets/places/u8/u8v/saint_sophia_cathedral_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7757b313c4ce0b6571c1c99ded24ed960f3f8766fec6fbf546326b6031fc33ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_sophia_cathedral_kyiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

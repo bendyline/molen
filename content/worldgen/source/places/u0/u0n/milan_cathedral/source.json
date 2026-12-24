@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.milan_cathedral",
+  "kind": "static-structure",
+  "title": "Milan Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.milan_cathedral",
+        "output": "assets/places/u0/u0n/milan_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f45ac9fab387c17cb680971c7c5449ba4fc92d56600fca387e2003abf9868592"
+      }
+    ],
+    "generators": [
+      {
+        "id": "milan_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

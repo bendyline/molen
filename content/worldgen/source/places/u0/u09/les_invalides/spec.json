@@ -1,0 +1,394 @@
+{
+  "id": "les_invalides",
+  "planId": "les_invalides",
+  "title": "Hôtel des Invalides",
+  "assetId": "molen.worldgen.structure.les_invalides",
+  "wikidataId": "Q188977",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.312537,
+    "latitude": 48.855025
+  },
+  "visualBrief": "Louis XIV's hospital for soldiers (Libéral Bruant, 1671-1676) and its two churches. A 200 m north front of four storeys with dormers carved as trophies and a portal under a great arch with the king on horseback; the court of honour with two storeys of arcades and gabled middle bays, and four smaller courts; the soldiers' church of Saint-Louis with its buttressed clerestory; and Jules Hardouin-Mansart's Dôme church (1677-1706): a square block with a columned two-storey portico, a drum of twelve windows between coupled columns and buttress piers, an attic with scrolls, and the lead dome with gilded ribs, trophies, lantern and spire over Napoleon's tomb. Low mansarded ranges round the infirmary courts to the east and west.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/les_invalides/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://data.geopf.fr/wms-r/wms",
+    "https://www.openstreetmap.org",
+    "https://commons.wikimedia.org/wiki/File:Dôme_Hôtel_Invalides_Paris_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dôme_Invalides_-_Paris_VII_(FR75)_-_2021-08-08_-_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dôme_des_Invalides_(Paris).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hôtel_des_Invalides,_North_View,_Paris_7e_140402_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:North_portal_of_Hôtel_des_Invalides,_Paris_11_June_2013.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cour_d'honneur_des_Invalides_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hôtel_des_Invalides_from_the_Eiffel_Tower,_23_July_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_des_Invalides_seen_from_the_Tour_Montparnasse.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dome_Invalides-IMG_2448.jpg",
+    "https://en.wikipedia.org/wiki/Les_Invalides and https://fr.wikipedia.org/wiki/H%C3%B4tel_des_Invalides"
+  ],
+  "dimensions": [
+    {
+      "fact": "Heights over the court: ranges 16 m to the eaves and 23.9 m to the ridges, portal arch 24.1 m, Saint-Louis 25.6 and 34.8 m, Dôme church terrace 27.8 m and pediment 33 m, drum entablature 46.3 m, dome springing 55.2 m (radius 14.3 m), dome shoulder 71 m, gallery 75.7 m, lantern 84-86 m, low courts 10-12 m; whole plan 274 x 266 m",
+      "source": "IGN LiDAR HD surface and terrain models (MNS, MNT), https://data.geopf.fr/wms-r/wms"
+    },
+    {
+      "fact": "North front 196 m long; founded 1670, built from 1671; dome 107 m high in the published figures; dome last regilded in 1989 with 12.65 kg of gold",
+      "source": "https://en.wikipedia.org/wiki/Les_Invalides and https://fr.wikipedia.org/wiki/H%C3%B4tel_des_Invalides"
+    },
+    {
+      "fact": "Plan of the mapped buildings 52776559596786, 35184484541622 and 35184437043859 and their parts",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 40.4,
+    "anchor": [
+      2.312537,
+      48.855025
+    ],
+    "heading": -0.076794,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3105992,
+      48.8546964,
+      2.3145099,
+      48.8572064
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -103.2,
+          -235.2
+        ],
+        [
+          102.3,
+          -235.2
+        ],
+        [
+          102.3,
+          -105.7
+        ],
+        [
+          136.8,
+          -105.7
+        ],
+        [
+          136.8,
+          25
+        ],
+        [
+          30.3,
+          25
+        ],
+        [
+          30.3,
+          34.3
+        ],
+        [
+          -30.3,
+          34.3
+        ],
+        [
+          -30.3,
+          25.4
+        ],
+        [
+          -140.4,
+          25.4
+        ],
+        [
+          -140.4,
+          -104.2
+        ],
+        [
+          -103.2,
+          -104.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org",
+    "notes": "Replaces the mapped Hôtel (52776559596786), Dôme church (35184484541622) and Saint-Louis (35184437043859) with their parts. The site is levelled at 40.4 m in terrain/site-grades.json. The buildings south of the low courts stay mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/les_invalides/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.78
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.62
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.38,
+        "metallic": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.78
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.38,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.78
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.38,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.78
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.38,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        22,
+        8,
+        120
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-front",
+      "position": [
+        -60,
+        16,
+        -350
+      ],
+      "lookAt": [
+        0,
+        20,
+        -200
+      ],
+      "fov": 50
+    },
+    {
+      "name": "court-of-honour",
+      "position": [
+        0,
+        20,
+        -206
+      ],
+      "lookAt": [
+        0,
+        26,
+        -60
+      ],
+      "fov": 60
+    },
+    {
+      "name": "south-east-above",
+      "position": [
+        190,
+        130,
+        170
+      ],
+      "lookAt": [
+        0,
+        10,
+        -80
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The cross is set at 102.6 m over the court, scaled from a long-lens photograph against the surveyed dome; the usual published figure is 107 m.",
+    "Storey heights are read from photographs between the surveyed eaves; bays are spaced evenly between pavilions.",
+    "The arcades of the court of honour are 1.1 m deep instead of about 4 m; galleries and interiors are not modelled.",
+    "The dome's trophies, the dormers' armour, the portal's relief and the statues are plain figures in the right places and sizes.",
+    "The dry moat, cannon, gate lodges and gardens of the north forecourt, sheds inside the courts and the garden pavilions are omitted. The roof scaffold of the 2020s on the north range is left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -138.6999969482422,
+      -5,
+      -235.6999969482422
+    ],
+    "max": [
+      135.39999389648438,
+      102.5999984741211,
+      37.599998474121094
+    ]
+  },
+  "size": [
+    274.09999084472656,
+    107.5999984741211,
+    273.2999954223633
+  ],
+  "mesh": {
+    "triangles": 57864,
+    "vertices": 114396,
+    "materials": 6,
+    "bytes": 4816380,
+    "sha256": "sha256:a617b851e9ba3bb614bf46315b82d321c97e77567adc789539bb40c56ab40f3e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

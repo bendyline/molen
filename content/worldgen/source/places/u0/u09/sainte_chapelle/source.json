@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sainte_chapelle",
+  "kind": "static-structure",
+  "title": "Sainte-Chapelle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sainte_chapelle",
+        "output": "assets/places/u0/u09/sainte_chapelle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:017fd376064f1f4e86fd46cd4d3906b5becd38f1ea1983e87ece6756358aeb3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sainte_chapelle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

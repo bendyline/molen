@@ -104,9 +104,15 @@ it('binds the nine prancing animals, wave and live speed dial to the imported mo
     finishes.add(n.material.name);
     triangles += (n.geometry.index?.count ?? n.geometry.attributes.position.count) / 3;
   });
-  expect(triangles).toBeLessThan(60000);
+  expect(triangles).toBeLessThan(80000);
   expect(finishes).toEqual(
-    new Set(['coach-lacquer', 'burnished-brass', 'wool-hide-and-leather', 'ruby-lantern']),
+    new Set([
+      'coach-lacquer',
+      'burnished-brass',
+      'wool-hide-and-leather',
+      'ruby-lantern',
+      'candle-light',
+    ]),
   );
   const visual = createAircraftVisual(scene, spec);
   const node = (name) => scene.getObjectByName(name);

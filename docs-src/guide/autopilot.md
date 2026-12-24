@@ -100,6 +100,9 @@ in both assisted and direct control. Power, gear and flaps stay yours.
 - It lets go when you move the stick more than a quarter of its travel, when the airplane lands
   or is wrecked, and on any change of mode. The rudder pedals stay yours without ending it.
 - It carries on through the view's re-anchoring on a long flight.
+- An aircraft that flies by guidance instead of a wing (`spec.guidedFlight`, Santa's Sleigh) is
+  flown by its own control law, since its stick sets the nose, bank and climb directly. It eases
+  into each change over about half a second, and holds a hover with no power on.
 
 There is no autopilot for helicopters.
 
@@ -157,6 +160,9 @@ a compass heading. Options are `maxBank` (radians, default 0.44), `maxGrade` (ri
 default 0.12) and `clearance`: the height above the ground to steer by where you know better than
 the ground directly below, such as the least clearance along the next few seconds of the path. It
 is deterministic, and it flies a [boosted](boost-mode.md) airplane by the speed its wing feels.
+
+For an aircraft with `spec.guidedFlight`, also pass `guided: { flight: spec.guidedFlight, power }`,
+with the power it is flying at. Without it the sleigh is flown as a wing would be and shakes.
 
 In a host built on `EarthAircraft`, `engageAutopilot({ heading?, height? })` and
 `disengageAutopilot()` do what the view does for the airplane the pilot is in, with the look

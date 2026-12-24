@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berlin_cathedral",
+  "kind": "static-structure",
+  "title": "Berlin Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berlin_cathedral",
+        "output": "assets/places/u3/u33/berlin_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1124a9a2c4d5108e214428205f980c6a5f074888c4670c90f4076e8733d30481"
+      }
+    ],
+    "generators": [
+      {
+        "id": "berlin_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

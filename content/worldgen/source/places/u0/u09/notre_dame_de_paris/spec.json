@@ -1,0 +1,380 @@
+{
+  "id": "notre_dame_de_paris",
+  "planId": "notre_dame_de_paris",
+  "title": "Notre-Dame de Paris",
+  "assetId": "molen.worldgen.structure.notre_dame_de_paris",
+  "wikidataId": "Q2981",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.349957,
+    "latitude": 48.852989
+  },
+  "visualBrief": "The Gothic cathedral on the Île de la Cité as it reopened in December 2024. The west front in three storeys and three bays: splayed portals with their jamb figures (the northern one gabled), the gallery of twenty-eight kings, the rose between twin lancets, the open arcade and the balustrade, under two flat-topped towers with paired louvred lancets on every side. Behind it the double-aisled nave and choir step up through chapels, tribunes and tall clerestory windows to a steep lead roof, held by fourteen flying buttresses a side and four round the chevet; both transept fronts carry a great rose over a glazed arcade and a gabled portal. The oak-and-lead spire of 1859, rebuilt after the fire of 2019, stands on the crossing with sixteen copper figures stepping down the roof valleys. The sacristy stands on the river side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/notre_dame_de_paris/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Notre-Dame-Paris_east_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fl%C3%A8che_Notre-Dame_de_Paris.jpg",
+    "https://commons.wikimedia.org/wiki/File:Notre_Dame_Cathedral_in_Paris_2024_(4).jpg",
+    "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and heights of the mapped OpenStreetMap building and its parts: towers 69 m (35184573700101, 35184573843012), west block 45 m (35184573700102), nave and transept roofs 33–45 m (35185671924247, 35185671924246), nave walls 33 m, tribunes 25 m (35184573861562), chapels 10.5 m, nave piers 26 m and choir piers 30 m with 33 m flyers between them and the wall, spire 96 m (35185671924248), sacristy 12 and 18 m (35184573700098, 35184573700096)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Length 128 m, width 48 m; limestone; the west rose is 9.6 m across; the later flying buttresses of the apse reach 15 m from the wall to their piers; reopened 7–8 December 2024",
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 42,
+    "anchor": [
+      2.349957,
+      48.852989
+    ],
+    "heading": -0.443314,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3488957,
+      48.8523767,
+      2.3508119,
+      48.8534984
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -73,
+          -28
+        ],
+        [
+          45,
+          -28.5
+        ],
+        [
+          56,
+          -23
+        ],
+        [
+          66,
+          -7
+        ],
+        [
+          66,
+          8
+        ],
+        [
+          57,
+          21
+        ],
+        [
+          46,
+          26
+        ],
+        [
+          42.8,
+          26
+        ],
+        [
+          42.8,
+          55
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          8,
+          27.5
+        ],
+        [
+          -73,
+          27.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/201611261",
+    "notes": "The spire stands at the anchor; the heading runs from the west front to the chevet along the mapped nave roof. Plan, towers, piers and spire follow the mapped parts (footprint.json). The elevation data falls 17 m across the island here, so the site is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/notre_dame_de_paris/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72,
+        "metallic": 0.1
+      },
+      "spire": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -165,
+        30,
+        -20
+      ],
+      "lookAt": [
+        -60,
+        32,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast-chevet",
+      "position": [
+        125,
+        55,
+        105
+      ],
+      "lookAt": [
+        5,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-transept",
+      "position": [
+        -20,
+        40,
+        125
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "spire-and-roofs",
+      "position": [
+        60,
+        85,
+        -60
+      ],
+      "lookAt": [
+        -5,
+        48,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights of the fronts are read from photographs and scaled between the mapped levels, not surveyed; they agree with the published rose diameter within about 0.3 m.",
+    "The transept is drawn square to the nave; the mapped one leans about 2 degrees. Bays of nave and choir follow the mapped piers.",
+    "Portal sculpture, the kings and the spire figures are plain faceted figures in the right places and sizes. Gargoyles, chimeras, crockets on the stonework and most tracery finer than 0.2 m are omitted.",
+    "The chapel wall of the nave and choir runs straight at the mapped outer line; each chapel shows one two-light window. Doors on the north side other than the transept portal are omitted.",
+    "Colors are estimated from photographs taken before the fire and in 2024: cleaned cream limestone, pale grey new lead, a darker lead spire and brown copper figures.",
+    "The sacristy is reduced to its hall, its chapter house and the low galleries round the court."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -72.03895568847656,
+      -1.2000000476837158,
+      -26.75
+    ],
+    "max": [
+      63.9860954284668,
+      96,
+      52.79999923706055
+    ]
+  },
+  "size": [
+    136.02505111694336,
+    97.20000004768372,
+    79.54999923706055
+  ],
+  "mesh": {
+    "triangles": 60776,
+    "vertices": 119872,
+    "materials": 6,
+    "bytes": 5048348,
+    "sha256": "sha256:8505aa1e484f77248b86171d670bbc21e998ebab1f82395ad0d12eee6763aa97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.durham_cathedral",
+  "kind": "static-structure",
+  "title": "Durham Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.durham_cathedral",
+        "output": "assets/places/gc/gcw/durham_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70b98f69ac5591380b5cfaf012616174bf2b55010d4555f8c5ed10e679a9d16f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "durham_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

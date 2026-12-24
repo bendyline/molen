@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arc_de_triomphe_du_carrousel",
+  "kind": "static-structure",
+  "title": "Arc de Triomphe du Carrousel, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arc_de_triomphe_du_carrousel",
+        "output": "assets/places/u0/u09/arc_de_triomphe_du_carrousel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6057ebe1533ff8c6bc60cc6ddf0cd0b841d356f1061eb155b85cafaac4cc0ce2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arc_de_triomphe_du_carrousel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

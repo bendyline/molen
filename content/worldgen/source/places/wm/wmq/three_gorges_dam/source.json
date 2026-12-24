@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.three_gorges_dam",
+  "kind": "static-structure",
+  "title": "Three Gorges Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.three_gorges_dam",
+        "output": "assets/places/wm/wmq/three_gorges_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10c8fe8992d38302a06df8480ebc0269e30d5452bb17ea6e94e58921d505a379"
+      }
+    ],
+    "generators": [
+      {
+        "id": "three_gorges_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

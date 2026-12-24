@@ -1,0 +1,378 @@
+{
+  "id": "musee_d_orsay",
+  "planId": "musee_d_orsay",
+  "title": "Musée d'Orsay",
+  "assetId": "molen.worldgen.structure.musee_d_orsay",
+  "wikidataId": "Q23402",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.326527,
+    "latitude": 48.859972
+  },
+  "visualBrief": "The former Gare d'Orsay, built by Victor Laloux for the Exposition of 1900 and a museum since 1986, as it stands today. The limestone river front has seven great glazed arches under iron awnings between two pavilions with gilded clocks, each under an arched gable and a tall slate roof with a lead finial; an attic of cartouches, garlands and ball-topped pedestals carries the three seated figures of Bordeaux, Toulouse and Nantes. Behind it lies the long glazed barrel of the train hall with a stone-framed lunette at either end. The former hotel wraps round the west and south sides: five storeys, a console cornice with balustrade, an attic and a slate mansard with round-headed dormers, two square domes with open lanterns, nine arched ballroom windows, and the glass marquise of the museum entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/musee_d_orsay/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:MuseeDOrsay.jpg",
+    "https://commons.wikimedia.org/wiki/File:Musee_d%27Orsay_and_Pont_Royal,_North-West_view_140402_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Orsay_fa%C3%A7ade_ouest_Paris_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_dOrsay_from_the_Tour_Montparnasse_2007.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paris_20130809_-_Mus%C3%A9e_d%27Orsay_from_Grande_roue_des_Tuileries.jpg",
+    "https://commons.wikimedia.org/wiki/File:Orsay_Museum,_Rue_de_Lille,_Paris_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27Orsay_from_on_the_water_of_the_Seine.jpg",
+    "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped outline 173 m along the river by 76 m deep; the seven arch bays repeat every 14.46 m between pavilion centres 122 m apart; the marquise projects 14.6 m over 36.5 m of the west front; mapped height 35 m",
+      "source": "footprint.json (OpenStreetMap way 63178753)"
+    },
+    {
+      "fact": "Building 173 m by 75 m; the hall is 138 m long, 40 m wide and 32 m high inside, its floor below street level",
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 38.5,
+    "anchor": [
+      2.326527,
+      48.859972
+    ],
+    "heading": 2.720599,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.325166,
+      48.8592774,
+      2.3278984,
+      48.8605586
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -94.2,
+          -42.4
+        ],
+        [
+          80.9,
+          -42.4
+        ],
+        [
+          80.9,
+          -30.4
+        ],
+        [
+          95.6,
+          -30.4
+        ],
+        [
+          95.6,
+          7.7
+        ],
+        [
+          80.9,
+          7.7
+        ],
+        [
+          80.9,
+          35.2
+        ],
+        [
+          51,
+          36.6
+        ],
+        [
+          29,
+          36.6
+        ],
+        [
+          -94.2,
+          35.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/63178753",
+    "notes": "Anchor at the article's coordinate inside the hall; the heading follows the mapped river front, +X downstream to the entrance. The raw elevation falls 16 m across the site, so the building, the court and the quay road before it are graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/musee_d_orsay/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.82
+      },
+      "lead": {
+        "slot": "trim",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.82
+          },
+          "lead": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.82
+          },
+          "lead": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.82
+          },
+          "lead": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river-front",
+      "position": [
+        -25,
+        28,
+        190
+      ],
+      "lookAt": [
+        -12,
+        14,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-clock-and-hotel",
+      "position": [
+        105,
+        24,
+        105
+      ],
+      "lookAt": [
+        45,
+        15,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "entrance-front",
+      "position": [
+        165,
+        22,
+        15
+      ],
+      "lookAt": [
+        70,
+        13,
+        -8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roofs-from-southwest",
+      "position": [
+        150,
+        95,
+        -140
+      ],
+      "lookAt": [
+        10,
+        14,
+        -8
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are read from photographs scaled by the mapped plan, not surveyed; storeys may be off by about 0.4 m and the hall roof by about 1 m.",
+    "The river front is drawn straight; the mapped wall leans about half a degree. The south front is drawn as thirty-five equal bays, counted from the row of dormers.",
+    "Sculpture (the three cities, cartouches, garlands and keystone masks) is plain faceted work in the right places. The names of the towns and the PO monograms are blank panels.",
+    "The flat roofs between the hotel and the hall, and the party wall on the east side, are simplified. The exhibition banners are left out.",
+    "The statues of the entrance court and the station entrance in front of it are not included."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -93.30000305175781,
+      -1.2000000476837158,
+      -42.95000076293945
+    ],
+    "max": [
+      94.74500274658203,
+      39.75,
+      36.400001525878906
+    ]
+  },
+  "size": [
+    188.04500579833984,
+    40.950000047683716,
+    79.35000228881836
+  ],
+  "mesh": {
+    "triangles": 55520,
+    "vertices": 109518,
+    "materials": 6,
+    "bytes": 4612628,
+    "sha256": "sha256:6fae9d2a6d70f28e3d3468dcc86bb48c278eb1d831e6af29d4419dcd15e87e2c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

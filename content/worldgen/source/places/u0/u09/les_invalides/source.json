@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.les_invalides",
+  "kind": "static-structure",
+  "title": "Hôtel des Invalides",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.les_invalides",
+        "output": "assets/places/u0/u09/les_invalides/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a617b851e9ba3bb614bf46315b82d321c97e77567adc789539bb40c56ab40f3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "les_invalides",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

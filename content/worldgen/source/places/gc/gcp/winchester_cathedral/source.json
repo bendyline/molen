@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.winchester_cathedral",
+  "kind": "static-structure",
+  "title": "Winchester Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.winchester_cathedral",
+        "output": "assets/places/gc/gcp/winchester_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c37fb8ca62506319cc6d8a8062e9e0e207ce56a0a09138a4f64f53f5ad74dbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "winchester_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

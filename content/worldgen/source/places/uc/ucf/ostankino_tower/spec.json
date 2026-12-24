@@ -1,0 +1,375 @@
+{
+  "id": "ostankino_tower",
+  "planId": "ostankino_tower",
+  "title": "Ostankino Tower",
+  "assetId": "molen.worldgen.structure.ostankino_tower",
+  "wikidataId": "Q181324",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.6116614,
+    "latitude": 55.819731
+  },
+  "visualBrief": "Moscow’s television tower by Nikolai Nikitin (1967), 540.1 m tall, for years the tallest structure on Earth: a hollow concrete cone on ten splayed legs, pierced by a ring of large round windows and rows of portholes, that narrows into a prestressed concrete shaft ringed by galleries, two glazed pods with pale spandrels (the upper with the observation deck and restaurant), and a stepped steel antenna mast.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/ostankino_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Moscow,_base_of_Ostankino_TV_tower_(21059614308).jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_Russia_TV_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:19_06_Ostankino.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ostankinsky_District,_Moscow,_Russia_-_panoramio_(371).jpg",
+    "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA_%D0%94%D1%83%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F_%D1%80%D0%BE%D1%89%D0%B0,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0_(1).jpg",
+    "https://en.wikipedia.org/wiki/Ostankino_Tower"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped heights of the galleries, pods and mast platforms: galleries 45–47.4, 85.3–87, 128.3–134, 147.2–150, 201.8–203.2, 288.3–290 and 305.2–307 m; lower pod 239–253 m; main pod 325–363 m; concrete to 385 m; mast platforms at 420.6, 454.1 and 478.5 m. Outline 60 m across, main pod 18.9 and 23 m across, ten legs with their azimuths",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Published overall height 540.1 m",
+      "source": "https://en.wikipedia.org/wiki/Ostankino_Tower"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 160.6,
+    "anchor": [
+      37.6116614,
+      55.819731
+    ],
+    "heading": -0.043633,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.6111582,
+      55.8194478,
+      37.6121646,
+      55.8200142
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          31.5,
+          0
+        ],
+        [
+          29.96,
+          9.73
+        ],
+        [
+          25.48,
+          18.52
+        ],
+        [
+          18.52,
+          25.48
+        ],
+        [
+          9.73,
+          29.96
+        ],
+        [
+          0,
+          31.5
+        ],
+        [
+          -9.73,
+          29.96
+        ],
+        [
+          -18.52,
+          25.48
+        ],
+        [
+          -25.48,
+          18.52
+        ],
+        [
+          -29.96,
+          9.73
+        ],
+        [
+          -31.5,
+          0
+        ],
+        [
+          -29.96,
+          -9.73
+        ],
+        [
+          -25.48,
+          -18.52
+        ],
+        [
+          -18.52,
+          -25.48
+        ],
+        [
+          -9.73,
+          -29.96
+        ],
+        [
+          0,
+          -31.5
+        ],
+        [
+          9.73,
+          -29.96
+        ],
+        [
+          18.52,
+          -25.48
+        ],
+        [
+          25.48,
+          -18.52
+        ],
+        [
+          29.96,
+          -9.73
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/55.819731/37.6116614",
+    "notes": "The anchor is the common centre of the mapped rings. +X runs along the middle of the gap between two legs 2.5 degrees south of east; the pattern repeats every 36 degrees. The ground is levelled at 160.6 m by terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/ostankino_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "screen": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      },
+      "panel": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "steel": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "screen": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "screen": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "screen": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-tower",
+      "position": [
+        420,
+        40,
+        330
+      ],
+      "lookAt": [
+        0,
+        262,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "legs-and-portholes",
+      "position": [
+        88,
+        5,
+        34
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "main-pod",
+      "position": [
+        62,
+        318,
+        48
+      ],
+      "lookAt": [
+        0,
+        346,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "galleries-and-screens",
+      "position": [
+        60,
+        118,
+        -60
+      ],
+      "lookAt": [
+        0,
+        148,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Radii between the mapped galleries come from two level photographs scaled by the mapped heights; good to about 0.3 m on the shaft and 0.7 m at the foot of the cone.",
+    "The two media screens are drawn switched off, a plain blue-grey; what they show changes.",
+    "Dishes, aerials and maintenance booms are illustrative in number and bearing. The bracket platform at about 58 m is left out: its bearing was not established.",
+    "The entrance pavilion, fences and the covered walk to the tower are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.399999618530273,
+      -1.2000000476837158,
+      -30.399999618530273
+    ],
+    "max": [
+      30.399999618530273,
+      540.0999755859375,
+      30.399999618530273
+    ]
+  },
+  "size": [
+    60.79999923706055,
+    541.2999756336212,
+    60.79999923706055
+  ],
+  "mesh": {
+    "triangles": 38436,
+    "vertices": 76658,
+    "materials": 4,
+    "bytes": 3223540,
+    "sha256": "sha256:b53624ee446888fcc124514b69aa680ee543d097529780ede0c7273e9ac7d377"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

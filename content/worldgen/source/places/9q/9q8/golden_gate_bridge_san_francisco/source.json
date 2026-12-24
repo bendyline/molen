@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golden_gate_bridge_san_francisco",
+  "kind": "static-structure",
+  "title": "Golden Gate Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golden_gate_bridge_san_francisco",
+        "output": "assets/places/9q/9q8/golden_gate_bridge_san_francisco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b02edaa246cdb43d8ba2642a55fafbb4f58037682272834abd62deb4f1423bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden_gate_bridge_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

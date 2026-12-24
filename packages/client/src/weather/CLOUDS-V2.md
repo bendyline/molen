@@ -132,13 +132,15 @@ the top is fogged in the WebGL shader chunk and WebGPU fog node (`molenFogTop`),
 so valleys fill and ground and sky above stand clear. The veil is as deep as the
 fog overhead and gone above it; clouds seen from above it are not hazed; the light budget's murk is
 shallow. Anvils are in the march (phase 3). Rain shafts and virga (`cloud-formations.ts`): one
-instanced draw of streaked curtains under up to 16 mature cells within 40 km
+instanced draw of soft curtains under up to 16 mature cells within 40 km
 (`convectionCellsNear` in the schema), leaning downwind by wind over fall speed; rain reaches the
 ground, virga stops half way. Cap clouds: `Renderer.setCloudPeaks(peaks)` names summits (absolute
 X, Z, height); with `clouds.caps` above 0 each gets three stacked lenses, one instanced draw. Both
-are stock materials, so WebGPU draws them too. Open: shafts read pale against a dark storm base
-(fogged to the haze color; a first cut); the explorer names no peaks yet; fog tops read blue-grey
-from above.
+are stock materials, so WebGPU draws them too. Since December 2026 a shaft is a soft card turned to
+the camera, in the shaded base's grey and without fog, thinning with distance and close by, and snow's
+is much fainter than rain's: the first cut's cylinders were fogged to the horizon's color and stood
+like beams of light at dusk. Open: the explorer names no peaks yet; fog tops read blue-grey from
+above.
 
 **Phase 7 (flight feel), done.** `packages/kernel/src/wind.ts`: with `wind.convection` and a
 convective main layer, the wind sample adds lift under each cumulus (0 at the ground, 0.8 of the

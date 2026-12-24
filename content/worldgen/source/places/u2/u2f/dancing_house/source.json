@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dancing_house",
+  "kind": "static-structure",
+  "title": "Dancing House, Prague",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dancing_house",
+        "output": "assets/places/u2/u2f/dancing_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c23563a977a66a5ca1309bcffd4181ed3173eb331912d96ccde4203e11296297"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dancing_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

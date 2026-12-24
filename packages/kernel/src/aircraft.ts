@@ -46,6 +46,15 @@ import {
 
 export { aircraftGear, type GearGeometry, type GearLeg } from './aircraft-gear';
 
+import {
+  GUIDED_BANK,
+  GUIDED_PITCH,
+  GUIDED_TURN,
+  type GuidedFlight,
+  guidedClimb,
+  guidedSpeed,
+  guidedTurnDivisor,
+} from './aircraft-guided';
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
 import {
@@ -419,7 +428,7 @@ function rollBack(s: AircraftStateData, previous: AircraftStateData): void {
 function stepGuidedFlight(
   s: AircraftStateData,
   input: AircraftInputData,
-  flight: NonNullable<AircraftSpec['guidedFlight']>,
+  flight: GuidedFlight,
   power: number,
   running: boolean,
   clearance: number,
@@ -433,16 +442,16 @@ function stepGuidedFlight(
   // Level near touchdown so the ends of a long craft clear the ground.
   const tilt = m.clamp(clearance, 0, 1);
   const pitchLimit = m.max(0, clearance) / (0.55 * length);
-  const bank = m.clamp(approach(s.roll, 0.55 * roll, h * 1.8), -tilt, tilt);
-  const nose = m.clamp(approach(s.pitch, 0.4 * pitch, h * 1.2), -pitchLimit, pitchLimit);
+  const bank = m.clamp(approach(s.roll, GUIDED_BANK * roll, h * 1.8), -tilt, tilt);
+  const nose = m.clamp(approach(s.pitch, GUIDED_PITCH * pitch, h * 1.2), -pitchLimit, pitchLimit);
   s.rollRate = (bank - s.roll) / h;
   s.pitchRate = (nose - s.pitch) / h;
   s.roll = bank;
   s.pitch = nose;
-  s.yawRate = steering ? -(1.6 * bank + input.yaw) / (1 + speed / 100) : 0;
+  s.yawRate = steering ? -(GUIDED_TURN * bank + input.yaw) / guidedTurnDivisor(speed) : 0;
   s.yaw += h * s.yawRate;
-  const target = steering ? flight.maxSpeed * power * power : 0;
-  const climb = pitch * m.min(flight.maxSpeed, m.max(flight.hoverClimb, target * m.sin(0.4)));
+  const target = steering ? guidedSpeed(flight, power) : 0;
+  const climb = pitch * guidedClimb(flight, target);
   const forward = m.sqrt(m.max(0, target * target - climb * climb));
   const desired: Vec3 = [forward * m.sin(s.yaw), climb, forward * m.cos(s.yaw)];
   // Limit the whole velocity change, including turns and the stop out of a dive.

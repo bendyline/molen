@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lincoln_cathedral",
+  "kind": "static-structure",
+  "title": "Lincoln Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lincoln_cathedral",
+        "output": "assets/places/gc/gcr/lincoln_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07c0964b0223ff31caa7ac4a934b6d0e515075bcebd79dd6b37bcb1de0b50e89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lincoln_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

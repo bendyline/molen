@@ -1,0 +1,352 @@
+{
+  "id": "dancing_house",
+  "planId": "dancing_house",
+  "title": "Dancing House, Prague",
+  "assetId": "molen.worldgen.structure.dancing_house",
+  "wikidataId": "Q244816",
+  "category": "landmark",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.4141,
+    "latitude": 50.0754
+  },
+  "visualBrief": "Office and hotel building on the corner of Jiráskovo square and the Vltava embankment (Vlado Milunić and Frank Gehry, 1992-96), nicknamed Ginger and Fred. A round tower of white plaster widens upwards under a wire-mesh dome of steel tubes and curling ribbons; a glass tower pinched at the waist leans against it, its skirt of glass and steel fins flaring over the pavement on eight splayed white legs. A plastered wing continues along the river with staggered windows in thick zinc frames and wavy mouldings. Small balcony between the towers, dark glass ground floor behind round pillars, curved glass and zinc top storeys.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2f/dancing_house/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/6751056",
+    "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:CZE_Prague,_Jir%C3%A1skuv_Most_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:CZE_Prague,_Ras%C3%ADnovo_n%C3%A1brez%C3%A1_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:CZ-prag-tanzendes-haus.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22Dancing_House%22_in_Prague_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:20090808_Prague_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Praha,_Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm,_st%C5%99echa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Praha,_Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm,_st%C5%99echa,_2.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Praha,_Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm_od_z%C3%A1padu,_4.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Petrinska_Tower_img5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Praha,_Nov%C3%A9_M%C4%9Bsto,_spodn%C3%AD_%C4%8D%C3%A1st_Tan%C4%8D%C3%ADc%C3%ADho_domu.jpg",
+    "https://en.wikipedia.org/wiki/Dancing_House"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: OpenStreetMap building and its parts (36 m along the embankment by 22 m); height 28 m, 8 levels",
+      "source": "https://www.openstreetmap.org/relation/6751056"
+    },
+    {
+      "fact": "Designed by Vlado Milunić with Frank Gehry, built 1992-1996; nine floors; 99 different facade panels",
+      "source": "https://en.wikipedia.org/wiki/Dancing_House"
+    },
+    {
+      "fact": "Window rows, floor heights and roof line scaled from a view square to the river front, tied to the mapped wing",
+      "source": "https://commons.wikimedia.org/wiki/File:CZE_Prague,_Jir%C3%A1skuv_Most_001.jpg"
+    },
+    {
+      "fact": "Ground 194.9 to 195.2 m above sea level all round the building",
+      "source": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 195.05,
+    "anchor": [
+      14.4141,
+      50.0754
+    ],
+    "heading": -1.511455,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      14.4139748,
+      50.0752441,
+      14.4143562,
+      50.0756068
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          17.55,
+          -12.94
+        ],
+        [
+          16.85,
+          8.6
+        ],
+        [
+          -6.07,
+          8.6
+        ],
+        [
+          -13.07,
+          7.95
+        ],
+        [
+          -18.67,
+          4.07
+        ],
+        [
+          -22.72,
+          -4.69
+        ],
+        [
+          -22.37,
+          -11.03
+        ],
+        [
+          -18.96,
+          -16.02
+        ],
+        [
+          -14.61,
+          -16.99
+        ],
+        [
+          8.18,
+          -17.85
+        ],
+        [
+          9.01,
+          -14.03
+        ],
+        [
+          10.46,
+          -13.19
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/6751056",
+    "notes": "The anchor lies in the middle of the block; +X runs south along the embankment and +Z looks over the river. The elevation data slopes 9 m across the house where the real ground is flat, so the site is graded level at 195.05 m, clear of the river bank."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2f/dancing_house/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "square-corner",
+      "position": [
+        -52,
+        4,
+        14
+      ],
+      "lookAt": [
+        -10,
+        14,
+        -2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "river-front",
+      "position": [
+        -14,
+        6,
+        48
+      ],
+      "lookAt": [
+        -2,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "mesh-dome",
+      "position": [
+        -30,
+        40,
+        22
+      ],
+      "lookAt": [
+        -10,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "over-the-roofs",
+      "position": [
+        30,
+        52,
+        40
+      ],
+      "lookAt": [
+        -2,
+        16,
+        -2
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The glass is drawn opaque, with pale bands for the floors behind it; its joints follow a regular grid instead of the individually cut panes.",
+    "The mesh dome keeps its size, tubes, ribbons and loose ends, but not the course of each tube.",
+    "The courtyard side and the roofs behind the terrace are read from one long-lens view and are simplified.",
+    "The hanging figures under the glass tower, signs, lamps and the café furniture are omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.5,
+      -1.2000000476837158,
+      -16.10426902770996
+    ],
+    "max": [
+      15.802680015563965,
+      35.223018646240234,
+      7.300407409667969
+    ]
+  },
+  "size": [
+    36.302680015563965,
+    36.42301869392395,
+    23.40467643737793
+  ],
+  "mesh": {
+    "triangles": 13514,
+    "vertices": 27556,
+    "materials": 4,
+    "bytes": 1156984,
+    "sha256": "sha256:c23563a977a66a5ca1309bcffd4181ed3173eb331912d96ccde4203e11296297"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.westminster_abbey",
+  "kind": "static-structure",
+  "title": "Westminster Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.westminster_abbey",
+        "output": "assets/places/gc/gcp/westminster_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:949714b8ce5fcb4596b95a49a161e3f6e8e455700ba07c3e08c293c752ecc256"
+      }
+    ],
+    "generators": [
+      {
+        "id": "westminster_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

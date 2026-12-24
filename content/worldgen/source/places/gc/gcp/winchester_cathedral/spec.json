@@ -1,0 +1,381 @@
+{
+  "id": "winchester_cathedral",
+  "planId": "winchester_cathedral",
+  "title": "Winchester Cathedral",
+  "assetId": "molen.worldgen.structure.winchester_cathedral",
+  "wikidataId": "Q476529",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.313136,
+    "latitude": 51.06071
+  },
+  "visualBrief": "One of the longest medieval churches in Europe, low and stretched out on its green, with no spire and no west towers. The west front is a broad gable almost filled by one great Perpendicular window of small panels, between two slim octagonal turrets, over three deep canopied porches. Eleven bays of tall nave clerestory with pinnacled buttresses run east to a squat square Norman tower, roughly as high as it is wide, and to the plain Norman transepts with their round arched windows. The choir with its flying buttresses ends in a gable between pinnacles, and a long, low retrochoir and Lady Chapel reach on beyond it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/winchester_cathedral/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:South-west_side_of_Winchester_Cathedral_2026-07-12.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_west_front_of_Winchester_Cathedral_-_geograph.org.uk_-_7637252.jpg",
+    "https://commons.wikimedia.org/wiki/File:1095509-Cathedral_Church_of_the_Holy_Trinity_(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:East_end_of_Winchester_cathedral.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_north_side_-_geograph.org.uk_-_1634306.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Winchester_Cathedral_by_Philip_Walsingham_Sergeant.png",
+    "https://commons.wikimedia.org/wiki/File:After_the_Christmas_Market_-_geograph.org.uk_-_7685443.jpg",
+    "https://commons.wikimedia.org/wiki/File:Approaching_the_cathedral_from_the_south_-_geograph.org.uk_-_8104899.jpg",
+    "https://en.wikipedia.org/wiki/Winchester_Cathedral"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building and its nine parts (35184413855504; 35185302772207, 35185302772210 to 35185302772217): about 168 m from the west porches to the Lady Chapel buttresses, 75 m across the transepts, nave 30 m wide with a 15 m high vessel, tower 14 m square",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "The crossing tower is about 46 m (150 ft) high; the west window, nave and aisles were remodelled in the Perpendicular style between about 1346 and 1420, the transepts remain Norman",
+      "source": "https://en.wikipedia.org/wiki/Winchester_Cathedral"
+    },
+    {
+      "fact": "Nave of eleven bays west of the crossing",
+      "source": "Sergeant plan (Commons)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 36.1,
+    "anchor": [
+      -1.313136,
+      51.06071
+    ],
+    "heading": -0.309642,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -1.3145123,
+      51.0603027,
+      -1.3120554,
+      51.0611218
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -95.5,
+          -17.5
+        ],
+        [
+          -95.5,
+          17.5
+        ],
+        [
+          -88,
+          17.5
+        ],
+        [
+          -88,
+          23
+        ],
+        [
+          -16.5,
+          23
+        ],
+        [
+          -16.5,
+          42.5
+        ],
+        [
+          15.7,
+          42.5
+        ],
+        [
+          15.7,
+          18.5
+        ],
+        [
+          60.5,
+          18.5
+        ],
+        [
+          66,
+          14.5
+        ],
+        [
+          66,
+          8.7
+        ],
+        [
+          76.5,
+          8.7
+        ],
+        [
+          76.5,
+          -9
+        ],
+        [
+          66,
+          -9
+        ],
+        [
+          66,
+          -17
+        ],
+        [
+          60.5,
+          -18.5
+        ],
+        [
+          16.5,
+          -18.5
+        ],
+        [
+          16.5,
+          -36.5
+        ],
+        [
+          -16.5,
+          -36.5
+        ],
+        [
+          -16.5,
+          -18.5
+        ],
+        [
+          -88,
+          -18.5
+        ],
+        [
+          -88,
+          -17.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/41766672",
+    "notes": "The crossing tower stands at the anchor and the heading runs up the nave to the Lady Chapel. The outline replaces the mapped cathedral (35184413855504) and its nine parts. The ground falls 2 m from north-west to south-east across the plan, so the site is graded level at 36.1 m in terrain/site-grades.json; walls go down below it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/winchester_cathedral/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.08
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.08
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.08
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.08
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -165,
+        20,
+        40
+      ],
+      "lookAt": [
+        -60,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-nave-and-tower",
+      "position": [
+        -60,
+        45,
+        135
+      ],
+      "lookAt": [
+        -15,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "east-end",
+      "position": [
+        145,
+        38,
+        -70
+      ],
+      "lookAt": [
+        35,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -10,
+        45,
+        -150
+      ],
+      "lookAt": [
+        -5,
+        15,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights are read from photographs (nave ridge about 33.8 m, clerestory parapet 26 to 27 m, aisle parapet about 17 m, turret tips about 39.6 m) and differ from the mapped 30 and 22 m levels; none is surveyed.",
+    "The north transept and the north side of the retrochoir were seen in fewer pictures than the south side and repeat its bays.",
+    "The main window's tracery is reduced to its mullions, transoms and arched panel heads; statues, crockets and tracery finer than 0.2 m are left out.",
+    "The ruined chapter house arcade, the deanery and the other close buildings stay mapped.",
+    "Colors are estimated from photographs: pale Quarr and Beer limestone, greyer Norman walls, dark lead roofs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -93.64698791503906,
+      -2.200000047683716,
+      -35.099998474121094
+    ],
+    "max": [
+      74.30000305175781,
+      47.79999923706055,
+      40.52000045776367
+    ]
+  },
+  "size": [
+    167.94699096679688,
+    49.99999928474426,
+    75.61999893188477
+  ],
+  "mesh": {
+    "triangles": 29072,
+    "vertices": 57034,
+    "materials": 4,
+    "bytes": 2404932,
+    "sha256": "sha256:4c37fb8ca62506319cc6d8a8062e9e0e207ce56a0a09138a4f64f53f5ad74dbd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

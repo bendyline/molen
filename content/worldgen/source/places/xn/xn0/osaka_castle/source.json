@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.osaka_castle",
+  "kind": "static-structure",
+  "title": "Osaka Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.osaka_castle",
+        "output": "assets/places/xn/xn0/osaka_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39621f444d5bde3286a6f7e09ef50f08ddf8b6069c2716932a346e38a47f2592"
+      }
+    ],
+    "generators": [
+      {
+        "id": "osaka_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.united_nations_headquarters",
+  "kind": "static-structure",
+  "title": "Headquarters of the United Nations",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.united_nations_headquarters",
+        "output": "assets/places/dr/dr5/united_nations_headquarters/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca446f3e979eef6f28015c1f2512e829b23876b197a091aca2b4a27907cb2c00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "united_nations_headquarters",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

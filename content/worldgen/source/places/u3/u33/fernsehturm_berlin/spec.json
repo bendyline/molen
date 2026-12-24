@@ -1,0 +1,393 @@
+{
+  "id": "fernsehturm_berlin",
+  "planId": "fernsehturm_berlin",
+  "title": "Fernsehturm Berlin",
+  "assetId": "molen.worldgen.structure.fernsehturm_berlin",
+  "wikidataId": "Q151356",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.409415,
+    "latitude": 52.520818
+  },
+  "visualBrief": "Berlin's television tower of 1965-1969 beside Alexanderplatz, 368 m high. A concrete foot 32 m across sweeps up into a shaft that tapers from 16 to 9 m, with two open escape platforms below the sphere. The sphere is 32 m across, clad in rows of stainless-steel pyramids between twenty ribs, with the restaurant's and the observation deck's rings of windows below its middle and a gutter above. Over it stand eight open galleries of relay antennas under the concrete ice plate, then the mast in twenty-one red and white bands with four platforms. Round the foot runs the raised deck of 1972 with two long folded-plate halls and the entrance pavilion, their white points rising into the air or standing on the ground, and the open stairs toward the Rathausforum.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u33/fernsehturm_berlin/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://gdi.berlin.de/services/wms/truedop_2024",
+    "https://commons.wikimedia.org/wiki/File:Architekturmodell_des_Umbauung_des_Berliner_Fernsehturms.jpg",
+    "https://commons.wikimedia.org/wiki/File:Umbauung_des_Berliner_Fernsehturms.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_fernsehturm_pavillon.jpg",
+    "https://commons.wikimedia.org/wiki/File:200806_Berlin_189.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fernsehturm_berlin.jpg",
+    "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+  ],
+  "dimensions": [
+    {
+      "fact": "Height 368.03 m; foot 32 m across at the ground, a hyperbolic cone 20 m high, shaft 248.78 m high tapering from 16 to 9 m; sphere 32 m across with its centre at 213.78 m and seven floors; observation deck at 203.78 m, restaurant at 207.53 m, gutter at 220 m; escape platforms at 188 and 191 m reaching out 1.6 m; ice plate 16 m across at 248.7 m; mast 118 m long, 4 m across at its base and under 2 m at its tip; obstacle lights at 267, 303 and 329 m",
+      "source": "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+    },
+    {
+      "fact": "Plan of the deck, halls, white points, entrance pavilion and stairs",
+      "source": "footprint.json and the Berlin orthophoto of 2024 (dl-de/zero-2-0)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 40.3,
+    "anchor": [
+      13.409415,
+      52.520818
+    ],
+    "heading": 0.653634,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.4080826,
+      52.5199703,
+      13.4104274,
+      52.5213632
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -76,
+          -8
+        ],
+        [
+          -64,
+          -30
+        ],
+        [
+          -57,
+          -74
+        ],
+        [
+          -1,
+          -75
+        ],
+        [
+          -9,
+          -57
+        ],
+        [
+          -22,
+          -33
+        ],
+        [
+          43,
+          -33
+        ],
+        [
+          47,
+          -25
+        ],
+        [
+          67,
+          -25
+        ],
+        [
+          57,
+          0
+        ],
+        [
+          68,
+          24
+        ],
+        [
+          48,
+          26
+        ],
+        [
+          43,
+          33
+        ],
+        [
+          -22,
+          33
+        ],
+        [
+          -9,
+          59
+        ],
+        [
+          -1,
+          75
+        ],
+        [
+          -57,
+          75
+        ],
+        [
+          -64,
+          30
+        ],
+        [
+          -76,
+          10
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/556435241",
+    "notes": "The tower's axis stands at the anchor; the heading follows the straight edges of the deck, +X to the station. The elevation data rises 8 m across the deck, so the site is graded level in terrain/site-grades.json. The deck and pavilion are OpenStreetMap relation 4065109."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u33/fernsehturm_berlin/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "shell": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "roof": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "steel": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.5
+      },
+      "mast": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "shell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.5
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "shell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.5
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "shell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.5
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-rathausforum",
+      "position": [
+        -230,
+        40,
+        60
+      ],
+      "lookAt": [
+        0,
+        120,
+        0
+      ],
+      "fov": 65
+    },
+    {
+      "name": "pavilion-west",
+      "position": [
+        -120,
+        40,
+        70
+      ],
+      "lookAt": [
+        -20,
+        8,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "sphere",
+      "position": [
+        70,
+        205,
+        60
+      ],
+      "lookAt": [
+        0,
+        220,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "entrance",
+      "position": [
+        130,
+        32,
+        -50
+      ],
+      "lookAt": [
+        20,
+        10,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights of the pavilion (deck 5.1 m, roofs 8.9-10.8 m, rising points about 16 m) are read from photographs against people, not surveyed.",
+    "Rows of pyramids, bands of the mast and mast radii are read from one photograph and fitted to the published levels; the pyramids stand 0.24 m proud where the real ones stand 0.15 m, so that they still read at a distance.",
+    "The relay antennas are a typical set of dishes and boxes; the real ones change. Railings on the galleries are single rails.",
+    "The south hall and the north hall are drawn as mirror images; the mapped ones differ by up to 1 m. Recent rooftop plant, shop fronts, café terraces and the planted beds are omitted.",
+    "The elevation data does not hold a clean ground level for the square, so the tower stands a few metres above its surveyed height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -74.80000305175781,
+      -1.2000000476837158,
+      -73.30000305175781
+    ],
+    "max": [
+      66.5999984741211,
+      368,
+      73.30000305175781
+    ]
+  },
+  "size": [
+    141.4000015258789,
+    369.2000000476837,
+    146.60000610351562
+  ],
+  "mesh": {
+    "triangles": 29580,
+    "vertices": 64206,
+    "materials": 4,
+    "bytes": 2668976,
+    "sha256": "sha256:88a29e2d2680eebb0ee848781c5d7085f20e373ebfe945d4a0eb44a3774d741b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

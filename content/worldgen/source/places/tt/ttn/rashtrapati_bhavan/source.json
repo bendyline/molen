@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rashtrapati_bhavan",
+  "kind": "static-structure",
+  "title": "Rashtrapati Bhavan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rashtrapati_bhavan",
+        "output": "assets/places/tt/ttn/rashtrapati_bhavan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b914820c2edb8105c29f20c20f2e43e16c7e149051862c3ea0b211c0ca3aeca8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rashtrapati_bhavan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

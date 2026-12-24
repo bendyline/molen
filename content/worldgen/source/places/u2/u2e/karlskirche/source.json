@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karlskirche",
+  "kind": "static-structure",
+  "title": "Karlskirche, Vienna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karlskirche",
+        "output": "assets/places/u2/u2e/karlskirche/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:365af7da92aa1ce773647ed464a6258777eb22b227d77aa344b4e2cb262b3c0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karlskirche",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

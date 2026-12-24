@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shakespeares_globe",
+  "kind": "static-structure",
+  "title": "Shakespeare's Globe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shakespeares_globe",
+        "output": "assets/places/gc/gcp/shakespeares_globe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:586477817dff0dc9ea210ca02e3c51ea1348e3305827a924ca43e89bbdf40651"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shakespeares_globe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

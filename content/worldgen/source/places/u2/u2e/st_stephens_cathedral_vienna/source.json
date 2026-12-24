@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_stephens_cathedral_vienna",
+  "kind": "static-structure",
+  "title": "St. Stephen's Cathedral, Vienna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_stephens_cathedral_vienna",
+        "output": "assets/places/u2/u2e/st_stephens_cathedral_vienna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:505cd738e829604e7db1ff648732237027417427085c5007e0854d5080829b2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_stephens_cathedral_vienna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tate_modern",
+  "kind": "static-structure",
+  "title": "Tate Modern",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tate_modern",
+        "output": "assets/places/gc/gcp/tate_modern/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93df0c2fe12dbecabd133e0f30e6457a5eee85889aaf86a7ef80836f7f56d0c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tate_modern",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

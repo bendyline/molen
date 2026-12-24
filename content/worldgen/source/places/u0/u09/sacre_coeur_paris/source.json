@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sacre_coeur_paris",
+  "kind": "static-structure",
+  "title": "Basilique du Sacré-Cœur de Montmartre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sacre_coeur_paris",
+        "output": "assets/places/u0/u09/sacre_coeur_paris/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfd50b069721e7a0b3dc740d42b639e64516ec6efbafa7066792f45ddd2ed18a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sacre_coeur_paris",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

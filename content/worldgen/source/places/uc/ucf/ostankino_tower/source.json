@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ostankino_tower",
+  "kind": "static-structure",
+  "title": "Ostankino Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ostankino_tower",
+        "output": "assets/places/uc/ucf/ostankino_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b53624ee446888fcc124514b69aa680ee543d097529780ede0c7273e9ac7d377"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ostankino_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

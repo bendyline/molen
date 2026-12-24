@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lenins_mausoleum",
+  "kind": "static-structure",
+  "title": "Lenin's Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lenins_mausoleum",
+        "output": "assets/places/uc/ucf/lenins_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c1d8323e32f88c3bec09358b3d93fa9d6710ffeff33cd342df2bb963f489809"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lenins_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

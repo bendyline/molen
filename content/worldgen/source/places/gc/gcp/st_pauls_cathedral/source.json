@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_pauls_cathedral",
+  "kind": "static-structure",
+  "title": "St Paul's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_pauls_cathedral",
+        "output": "assets/places/gc/gcp/st_pauls_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68a20d515cc3affb184cf286a34d91f879b6eec61ccf36d1d24605a8705e4f6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_pauls_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "orders",
+        "path": "models/orders.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

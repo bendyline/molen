@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golden_temple",
+  "kind": "static-structure",
+  "title": "Golden Temple (Sri Harmandir Sahib), Amritsar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golden_temple",
+        "output": "assets/places/tt/ttt/golden_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bad9013659bfd4130ceeaf5053e9b18e6cd624d567513caf5d555a709bc9879e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

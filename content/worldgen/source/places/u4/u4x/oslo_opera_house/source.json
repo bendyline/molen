@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oslo_opera_house",
+  "kind": "static-structure",
+  "title": "Oslo Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oslo_opera_house",
+        "output": "assets/places/u4/u4x/oslo_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32c77e45f347f8bf1673376113b77374b47925608d0eecfa96ca1f3bf877e68e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oslo_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

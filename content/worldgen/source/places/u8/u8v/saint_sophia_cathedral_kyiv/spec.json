@@ -1,0 +1,382 @@
+{
+  "id": "saint_sophia_cathedral_kyiv",
+  "planId": "saint_sophia_cathedral_kyiv",
+  "title": "Saint Sophia Cathedral, Kyiv",
+  "assetId": "molen.worldgen.structure.saint_sophia_cathedral_kyiv",
+  "wikidataId": "Q830054",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.5143255,
+    "latitude": 50.4529298
+  },
+  "visualBrief": "The cathedral of Yaroslav the Wise (eleventh century) in the Baroque dress it was given around 1700: white plastered walls with heavy buttresses, green sheet-metal roofs, a gilded pear-shaped main dome on a tall twelve-sided drum, six large and four small green domes with gilded lanterns, and apses where the old striped masonry is left bare. East of it, on Sofiiska Square, stands its four-tiered bell tower, white stucco ornament on turquoise under a gilded dome.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u8v/saint_sophia_cathedral_kyiv/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Kyiv-Saint_Sophia_Cathedral-south-east_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kyiv-Saint_Sophia_Cathedral-east_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saint_Sophia_Cathedral_in_Kiev_-_view_from_bell_tower_20190505.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%B7_%D0%BF%D0%BE%D0%B2%D1%96%D1%82%D1%80%D1%8F_%D0%BD%D0%B0_%D0%A1%D0%BE%D1%84%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D1%83_%D0%9A%D0%B8%D1%94%D0%B2%D1%96.jpg",
+    "https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia's_Cathedral_RB_18.jpg",
+    "https://commons.wikimedia.org/wiki/File:KiewSophienkathedraleAnsicht2017-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saint_Sophia_Cathedral_in_Kiev_20190505-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saint_Sophia_Cathedral_in_Kyiv_bell_tower_P1030751-1.jpg",
+    "https://uk.wikipedia.org/wiki/Софійський_собор_(Київ)"
+  ],
+  "dimensions": [
+    {
+      "fact": "With the outer galleries about 63 m wide and 47 m long, 46 m to the top of the cross of the main dome; without them 54.6 m by 41.7 m, 28.6 m to the zenith of the dome inside; the bell tower is 76 m high",
+      "source": "https://uk.wikipedia.org/wiki/Софійський_собор_(Київ)"
+    },
+    {
+      "fact": "Outlines of the walls, buttresses, apses, eleven domes and the four tiers of the bell tower; tier heights 13, 27, 38 and 51 m",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 196.2,
+    "anchor": [
+      30.5143255,
+      50.4529298
+    ],
+    "heading": 0.619592,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      30.5137489,
+      50.4525421,
+      30.5154849,
+      50.4532534
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -27.8,
+          -31.4
+        ],
+        [
+          17.9,
+          -31.4
+        ],
+        [
+          17.9,
+          33.1
+        ],
+        [
+          -27.8,
+          33.1
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -27.8,
+            -31.4
+          ],
+          [
+            17.9,
+            -31.4
+          ],
+          [
+            17.9,
+            33.1
+          ],
+          [
+            -27.8,
+            33.1
+          ]
+        ],
+        [
+          [
+            41.2,
+            32.8
+          ],
+          [
+            61.7,
+            34.3
+          ],
+          [
+            60,
+            57.4
+          ],
+          [
+            39.5,
+            55.9
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/50.4529298/30.5143255",
+    "notes": "The anchor is the centre of the mapped main dome; +X looks along the axis to the apses, 35.5 degrees north of east. The court is levelled at 196.2 m and the foot of the bell tower at 192.4 m by terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u8/u8v/saint_sophia_cathedral_kyiv/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "relief": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "metal": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "gilt": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.07
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cathedral-from-the-southeast",
+      "position": [
+        27,
+        7,
+        60
+      ],
+      "lookAt": [
+        -5,
+        16,
+        2
+      ],
+      "fov": 62
+    },
+    {
+      "name": "west-front",
+      "position": [
+        -58,
+        3,
+        0
+      ],
+      "lookAt": [
+        -10,
+        16,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "bell-tower-from-the-square",
+      "position": [
+        116,
+        -1,
+        50
+      ],
+      "lookAt": [
+        50,
+        31,
+        45
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roofs-from-the-bell-tower",
+      "position": [
+        40,
+        41,
+        40
+      ],
+      "lookAt": [
+        -6,
+        16,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Heights come from four photographs fitted together over the mapped plan and agree with the published 46 m and 76 m; single features are good to about half a metre, the small domes to about one.",
+    "No open photograph of the whole north side was found: its buttresses are the mapped ones, its windows repeat the south side’s.",
+    "The map draws the towers leaning a little from the photograph they were traced from, so tower centres were set by eye between the map and the photographs, within about 1.5 m.",
+    "Stucco is suggested, not copied: scrolls on the bell tower, the cartouches on the drum and the lettering of the west gable’s mosaic are schematic. The bare masonry on the apses is drawn as plain bands of brick.",
+    "The monastery wall, the other buildings of the precinct and the paving are not modelled. The four low domes have no lanterns, as in the photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.139999389648438,
+      -5.400000095367432,
+      -30.639999389648438
+    ],
+    "max": [
+      61.10079574584961,
+      72.50749969482422,
+      56.61933135986328
+    ]
+  },
+  "size": [
+    88.24079513549805,
+    77.90749979019165,
+    87.25933074951172
+  ],
+  "mesh": {
+    "triangles": 59072,
+    "vertices": 119526,
+    "materials": 5,
+    "bytes": 5014876,
+    "sha256": "sha256:7757b313c4ce0b6571c1c99ded24ed960f3f8766fec6fbf546326b6031fc33ba"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

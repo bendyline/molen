@@ -480,6 +480,35 @@ describe('earth aircraft', () => {
     vehicles.dispose();
   });
 
+  it('flies the sleigh on autopilot without shaking its nose or its bank', () => {
+    // Ground rising a meter a second under it, so that the height always wants correcting.
+    let ticks = 0;
+    const { aircraft, vehicles, fly } = setup(undefined, () => ticks / 30);
+    const id = aircraft.spawn('molen.entities.aircraft.santas_sleigh', {
+      position: [0, 200, 0],
+      heading: 0,
+      airborne: { speed: 70 },
+    });
+    expect(aircraft.board(id)).toBe(true);
+    expect(aircraft.engageAutopilot({ heading: Math.PI / 2, height: 150 })).toBe(true);
+    let last = aircraft.status();
+    let most = 0;
+    for (; ticks < 30 * 30; ticks++) {
+      fly(1 / 30);
+      const now = aircraft.status();
+      if (last && now)
+        most = Math.max(most, Math.abs(now.pitch - last.pitch), Math.abs(now.roll - last.roll));
+      last = now;
+    }
+    expect(most).toBeLessThan(0.03);
+    expect(aircraft.autopilot).toBeDefined();
+    expect(last?.heading).toBeCloseTo(Math.PI / 2, 2);
+    expect(last?.altitudeAGL).toBeGreaterThan(140);
+    expect(last?.altitudeAGL).toBeLessThan(160);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+
   it('starts a P-51 in flight along the requested compass heading', () => {
     const { aircraft, fly } = setup();
     const id = aircraft.spawn(P51, {

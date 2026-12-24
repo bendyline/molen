@@ -1,0 +1,402 @@
+{
+  "id": "karlskirche",
+  "planId": "karlskirche",
+  "title": "Karlskirche, Vienna",
+  "assetId": "molen.worldgen.structure.karlskirche",
+  "wikidataId": "Q408847",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.371882,
+    "latitude": 48.19827
+  },
+  "visualBrief": "Vienna's great baroque church on Karlsplatz (Johann Bernhard and Joseph Emanuel Fischer von Erlach, 1716-37), pale stucco under green copper. A long oval drum with paired columns and tall arched windows carries a ribbed oval dome with white-framed oval windows and a slender lantern. Across the front stand a six-column temple portico with steps and two angels, two columns wound with spiral reliefs and crowned with gilded eagles and small copper-domed belfries, and two pavilions with arched passages, clocks, scrolled gables and flared copper caps. Low transept arms and a choir with copper-domed turrets stand behind.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/karlskirche/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/8097149",
+    "https://commons.wikimedia.org/wiki/File:03_Wagner_-_Moderne_im_Kirchenbau_Bd._III_2._Heft_-_Plan_Kirche_St._Karl.jpg",
+    "https://commons.wikimedia.org/wiki/File:A-Wien-Karlskirche-Ansicht-vorn.JPG",
+    "https://commons.wikimedia.org/wiki/File:A-Wien-Karlskirche-Seitenansicht.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bahnorama_2012_-_014.jpg",
+    "https://commons.wikimedia.org/wiki/File:2014_View_of_Vienna_from_Bahnorama_18.JPG",
+    "https://commons.wikimedia.org/wiki/File:Seitenansicht_der_Karlskirche_in_Wien_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250502_Karlskirche_Vienna.jpg",
+    "https://de.wikipedia.org/wiki/Wiener_Karlskirche",
+    "https://en.wikipedia.org/wiki/Karlskirche"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: OpenStreetMap building and parts (67 m across the front pavilions, 70 m from the steps to the choir), refined with the published plan drawn by Otto Wagner",
+      "source": "https://www.openstreetmap.org/way/8097149"
+    },
+    {
+      "fact": "Dome 70 m high with the cross; church 55 m long and 40 m wide; built 1716-1737",
+      "source": "https://de.wikipedia.org/wiki/Wiener_Karlskirche"
+    },
+    {
+      "fact": "Two columns with spiral reliefs from the life of Charles Borromeo, modelled on Trajan's Column",
+      "source": "https://en.wikipedia.org/wiki/Karlskirche"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 172.5,
+    "anchor": [
+      16.371882,
+      48.19827
+    ],
+    "heading": 2.031563,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      16.3712977,
+      48.1979268,
+      16.3723073,
+      48.1986428
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          40.1,
+          12.4
+        ],
+        [
+          30.3,
+          12.4
+        ],
+        [
+          30.3,
+          23.1
+        ],
+        [
+          26.4,
+          23.1
+        ],
+        [
+          26.4,
+          35.3
+        ],
+        [
+          13.5,
+          35.3
+        ],
+        [
+          13.5,
+          22.2
+        ],
+        [
+          -9.4,
+          22.2
+        ],
+        [
+          -9.4,
+          18.7
+        ],
+        [
+          -33.3,
+          18.7
+        ],
+        [
+          -33.3,
+          -18.7
+        ],
+        [
+          -9.4,
+          -18.7
+        ],
+        [
+          -9.4,
+          -22.2
+        ],
+        [
+          13.5,
+          -22.2
+        ],
+        [
+          13.5,
+          -35.3
+        ],
+        [
+          26.4,
+          -35.3
+        ],
+        [
+          26.4,
+          -23.1
+        ],
+        [
+          30.3,
+          -23.1
+        ],
+        [
+          30.3,
+          -12.4
+        ],
+        [
+          40.1,
+          -12.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/8097149",
+    "notes": "The anchor is the centre of the dome; +X looks over the portico to Karlsplatz. The ground falls 0.9 m from the choir to the front steps, so it is not levelled."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2e/karlskirche/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4,
+        "metallic": 0.6
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pool-front",
+      "position": [
+        125,
+        8,
+        22
+      ],
+      "lookAt": [
+        15,
+        26,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "pavilion-side",
+      "position": [
+        40,
+        16,
+        105
+      ],
+      "lookAt": [
+        6,
+        22,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "choir-corner",
+      "position": [
+        -95,
+        38,
+        70
+      ],
+      "lookAt": [
+        -8,
+        26,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "dome-and-columns",
+      "position": [
+        72,
+        46,
+        44
+      ],
+      "lookAt": [
+        10,
+        42,
+        2
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The mapped dome is drawn too wide across; its cross axis follows the published plan and a long-lens view from behind. Heights are read from long-lens views scaled to the mapped columns, within about 0.5 m.",
+    "The spiral reliefs are a raised winding edge with shallow upright patches; statues, eagles, angels and the pediment figures are simple faceted figures.",
+    "The upper storeys of the choir are read from two oblique views and drawn symmetrical.",
+    "The pool in front is left to the map. The sculpture standing in it is omitted (in copyright), and so are ticket booths, lift scaffolds and lamps."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.349998474121094,
+      -1.2000000476837158,
+      -34.349998474121094
+    ],
+    "max": [
+      38.5,
+      71.19999694824219,
+      34.349998474121094
+    ]
+  },
+  "size": [
+    70.8499984741211,
+    72.3999969959259,
+    68.69999694824219
+  ],
+  "mesh": {
+    "triangles": 37841,
+    "vertices": 75929,
+    "materials": 5,
+    "bytes": 3190812,
+    "sha256": "sha256:365af7da92aa1ce773647ed464a6258777eb22b227d77aa344b4e2cb262b3c0a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "id": "osaka_castle",
+  "planId": "osaka_castle",
+  "title": "Osaka Castle",
+  "assetId": "molen.worldgen.structure.osaka_castle",
+  "wikidataId": "Q321242",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.525854,
+    "latitude": 34.687372
+  },
+  "visualBrief": "The main keep of Osaka Castle, rebuilt in concrete in 1931 on the stone base of 1626: five roofs of green copper tiles over white plaster walls, great hip-and-gable fronts with white bargeboards and gilded crests to the south and north, smaller gables to the east and west, a black top storey with gilded tigers under a balcony, and gilded shachi on the ridges. It stands on a high battered stone base with lighter quoins; before the entrance lies the stone base of the lost small keep with its court, stairs and well house.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/osaka_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/34619038",
+    "https://en.wikipedia.org/wiki/Osaka_Castle",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Castle,_Keep_tower,_South_view_20190415_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_castle_tenshu.jpg",
+    "https://commons.wikimedia.org/wiki/File:OsakaCastle_2007-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Castle_at_day_time.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Castle_2022-04-23.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_to_Osaka_Castle_Keep_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Aerial_photograph_2017.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Walls of the first storey 32.8 by 37.6 m, second 27 by 31.4 m, third 21.5 m square, top storey 12 by 11.4 m; edge of the first roof 37.3 by 41.7 m; small base 26 by 27 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Total height 54.8 m, keep and base together",
+      "source": "https://en.wikipedia.org/wiki/Osaka_Castle"
+    },
+    {
+      "fact": "Stone base about 13.4 m high; eaves at 19.4, 26.6, 32.5, 37.9 and 45.9 m and ridge at 52.4 m over the bailey; eaves of the upper roofs 31, 26, 20 and 17.5 m wide, scaled by the mapped first roof and the total height",
+      "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle,_Keep_tower,_South_view_20190415_1.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 35,
+    "anchor": [
+      135.525854,
+      34.687372
+    ],
+    "heading": -0.090757,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      135.525612,
+      34.6869218,
+      135.5260961,
+      34.687591
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.2,
+          -22.6
+        ],
+        [
+          20.2,
+          -22.6
+        ],
+        [
+          20.2,
+          38.5
+        ],
+        [
+          13.6,
+          38.5
+        ],
+        [
+          13.6,
+          49
+        ],
+        [
+          -16,
+          49
+        ],
+        [
+          -16,
+          22.4
+        ],
+        [
+          -20.2,
+          22.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped keep with its storeys, and the base of the small keep with its walls, terrace and well house."
+    },
+    "source": "https://www.openstreetmap.org/way/34619038",
+    "notes": "The origin is on the axis of the keep; +Z faces the entrance front, 5.2 degrees off south. The bailey is graded level at 35 m in terrain/site-grades.json, where the elevation data holds the keep as a hill of up to 57 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn0/osaka_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "white": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.7,
+        "metallic": 0.05
+      },
+      "black": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.38,
+        "metallic": 0.45
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "black": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.38,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "black": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.38,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "black": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.38,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front-from-the-bailey",
+      "position": [
+        -6,
+        3,
+        105
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-east-corner",
+      "position": [
+        62,
+        12,
+        70
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "top-storey",
+      "position": [
+        26,
+        46,
+        38
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-west-from-above",
+      "position": [
+        -60,
+        60,
+        -70
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights and the eaves of the upper roofs are measured from photographs against the mapped walls, within about 0.5 m; the north front repeats the south front, and the west repeats the east.",
+    "The stones of the base are not drawn one by one; only the quoins are. Rows of tile ends are fewer and larger than the real ones.",
+    "The cannon, signs, railings and handrails are left out; the glazed lift, the ticket office, the gates, the turrets and the walls and moats of the bailey stay as mapped.",
+    "Colours are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.670000076293945,
+      -1.5,
+      -24.170000076293945
+    ],
+    "max": [
+      21.670000076293945,
+      55.27360916137695,
+      48.599998474121094
+    ]
+  },
+  "size": [
+    43.34000015258789,
+    56.77360916137695,
+    72.76999855041504
+  ],
+  "mesh": {
+    "triangles": 24232,
+    "vertices": 48360,
+    "materials": 5,
+    "bytes": 2035008,
+    "sha256": "sha256:39621f444d5bde3286a6f7e09ef50f08ddf8b6069c2716932a346e38a47f2592"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}
