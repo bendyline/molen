@@ -40,9 +40,11 @@ import {
   type AircraftContact,
   AircraftInput,
   AircraftState,
+  aircraftApproach,
   aircraftAutopilot,
   aircraftCollisionParts,
   aircraftCollisionProbes,
+  aircraftEngineRpm,
   aircraftEngines,
   aircraftTotalFuelFlow,
   flyAircraft,
@@ -169,7 +171,16 @@ export interface EarthAircraftPlacement {
    * helicopters) with `power` 0..1 set (default 0.72 airplane, 0.56 helicopter). Omit to start
    * parked with the engine off.
    */
-  airborne?: { speed?: number; power?: number };
+  airborne?: {
+    speed?: number;
+    power?: number;
+    /**
+     * `'landing'`: an airplane starts on an approach, wheels and flaps down, on a 3 degree path at
+     * 1.3 times its stall speed and the power that holds both. Helicopters and guided aircraft
+     * start as they always do.
+     */
+    configuration?: 'landing';
+  };
 }
 
 /** A mounted aircraft as a HUD sees it. SI units; angles in radians. */
@@ -2009,7 +2020,7 @@ export class EarthAircraft {
     };
   }
 
-  /** Give a (stopped, seated) aircraft flight speed with the engine running and gear up. */
+  /** Give a (stopped, seated) aircraft flight speed with the engine running and gear up (down on an approach). */
   private launch(
     id: string,
     spec: AircraftSpec,
@@ -2017,25 +2028,57 @@ export class EarthAircraft {
     airborne: NonNullable<EarthAircraftPlacement['airborne']>,
   ): void {
     const airplane = spec.model === 'airplane';
-    const powered = aircraftEngines(spec).length > 0;
-    const speed =
-      airborne.speed ?? (airplane ? (powered ? 70 : 1.3 * (spec.airplane?.stallSpeed ?? 20)) : 12);
+    const engines = aircraftEngines(spec);
+    const powered = engines.length > 0;
     const t = this.world.get(id, Transform);
     const ground = t ? this.sampleHeight(t.pos[0], t.pos[2]) : undefined;
     const altitude = t?.pos[1] ?? 0;
     const weather = weatherOf(this.world);
+    const approach =
+      airborne.configuration === 'landing' && !spec.guidedFlight
+        ? aircraftApproach(spec, {
+            altitude,
+            ...(weather ? { weather } : {}),
+            speed: airborne.speed,
+          })
+        : undefined;
+    const speed =
+      airborne.speed ??
+      approach?.speed ??
+      (airplane ? (powered ? 70 : 1.3 * (spec.airplane?.stallSpeed ?? 20)) : 12);
     const density = weather
       ? sampleAtmosphere(weather, altitude).densityKgM3
       : 1.225 * Math.exp(-Math.max(0, altitude) / 8500);
     // Trimmed at the angle of attack that carries the weight, so it holds level flight hands-off;
     // helicopters hover level.
-    const trim = airplane ? levelFlightAngleOfAttack(spec, speed, density) : 0;
+    const trim = approach?.alpha ?? (airplane ? levelFlightAngleOfAttack(spec, speed, density) : 0);
+    const slope = approach?.slope ?? 0;
+    const along = speed * Math.cos(slope);
     const state: AircraftStateData = {
       ...initialAircraftState(yaw),
-      velocity: [Math.sin(yaw) * speed, 0, Math.cos(yaw) * speed],
+      velocity: [Math.sin(yaw) * along, -speed * Math.sin(slope), Math.cos(yaw) * along],
       airspeed: speed,
-      pitch: trim,
+      pitch: trim - slope,
       ...(airplane ? { pitchTrim: trim } : {}),
+      // Wheels and flaps already out, and the engines wound down to the power they are flown at.
+      ...(approach
+        ? {
+            verticalSpeed: -speed * Math.sin(slope),
+            gearPosition: 1,
+            flapPosition: 1,
+            engines: Object.fromEntries(
+              engines.map((engine) => [
+                engine.id,
+                {
+                  rpm: aircraftEngineRpm(engine, approach.power),
+                  rotorAngle: 0,
+                  failed: false,
+                  thrust: 0,
+                },
+              ]),
+            ),
+          }
+        : {}),
       rpm: powered ? 1 : 0,
       grounded: false,
       ...(spec.harness ? { prone: 1 } : {}),
@@ -2047,13 +2090,15 @@ export class EarthAircraft {
       ...IDLE_AIRCRAFT_INPUT,
       power:
         airborne.power ??
+        approach?.power ??
         (spec.guidedFlight
           ? Math.sqrt(Math.min(1, Math.max(0, speed) / spec.guidedFlight.maxSpeed))
           : airplane
             ? 0.72
             : 0.56),
       engine: powered,
-      gear: !airplane || !!spec.guidedFlight,
+      gear: !airplane || !!spec.guidedFlight || !!approach,
+      flaps: !!approach,
       brake: false,
     });
   }

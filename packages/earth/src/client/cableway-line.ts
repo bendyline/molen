@@ -109,9 +109,12 @@ export function cablewaySupports(
   ];
 }
 
+/** The most a rope hangs in the middle of a span, as a share of it: longer spans are pulled tighter. */
+const MOST_SAG = 0.07;
+
 /** How far a rope hangs below the line between its supports, `f` of the way over a span. */
 export function ropeSag(span: number, f: number, slack: number): number {
-  return ((span * span) / (8 * slack)) * 4 * f * (1 - f);
+  return Math.min((span * span) / (8 * slack), span * MOST_SAG) * 4 * f * (1 - f);
 }
 
 export interface CablewayRope {

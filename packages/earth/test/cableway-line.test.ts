@@ -9,6 +9,7 @@ import {
   placeAt,
   planAt,
   ropeAt,
+  ropeSag,
   TERMINAL,
   timeOf,
   tramPlace,
@@ -23,6 +24,13 @@ const plan = cablewayPlan([
 ]);
 
 describe('a cableway on paper', () => {
+  it('pulls a rope over a wide valley tighter than its slack asks', () => {
+    // The usual span hangs as it always did; three kilometers of it would hang 592 m.
+    expect(ropeSag(120, 0.5, 1900)).toBeCloseTo((120 * 120) / (8 * 1900), 9);
+    expect(ropeSag(3000, 0.5, 1900)).toBeCloseTo(210, 6);
+    expect(ropeSag(3000, 0, 1900)).toBe(0);
+  });
+
   it('measures along its corners', () => {
     expect(plan.length).toBeCloseTo(1000, 6);
     expect(planAt(plan, 300)).toMatchObject({ x: 0, z: -300, dx: 0, dz: -1 });

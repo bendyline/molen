@@ -367,6 +367,25 @@ describe('earth aircraft', () => {
     plane.vehicles.dispose();
     vehicles.dispose();
   });
+  it('starts an airplane on an approach with its wheels and flaps down', async () => {
+    const { vehicles, aircraft, fly } = setup(async () => new THREE.Group());
+    const id = aircraft.spawn(P51, {
+      position: [0, 400, 0],
+      heading: 0,
+      airborne: { configuration: 'landing' },
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.board(id)).toBe(true);
+    const start = vehicles.world.get(id, AircraftState);
+    fly(5);
+    const flown = vehicles.world.get(id, AircraftState);
+    expect([flown?.gearPosition, flown?.flapPosition]).toEqual([1, 1]);
+    expect(flown?.verticalSpeed).toBeLessThan(-1);
+    expect(flown?.verticalSpeed).toBeGreaterThan(-5);
+    expect(Math.abs((flown?.airspeed ?? 0) / (start?.airspeed ?? 1) - 1)).toBeLessThan(0.08);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
   it('retains cockpit power, mixes spring-loaded axes with keyboard intent, and drives independent engines', async () => {
     const { aircraft, vehicles, fly } = setup(async () => new THREE.Group());
     const id = aircraft.spawn('molen.entities.aircraft.baron_g58', {

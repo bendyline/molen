@@ -136,6 +136,9 @@ export interface SurfaceJunctionCorner {
   direction: number;
 }
 
+/** Meters a post may be moved to stand clear of a cycle track. */
+const POST_SHIFT = 4;
+
 /** A junction's arms in angle order, the order `surfaceJunctionCorners` expects. */
 export function sortedJunctionArms(node: SurfaceJunction): SurfaceJunctionArm[] {
   return [...node.arms].sort((a, b) => Math.atan2(a.dz, a.dx) - Math.atan2(b.dz, b.dx));
@@ -442,6 +445,32 @@ export class SurfaceNetwork {
       if (c.road !== except && hypot2(x - c.center[0], z - c.center[1]) < c.radius + padding)
         return true;
     return false;
+  }
+
+  /**
+   * Where a post put at (x, z) can stand clear of the mapped cycle tracks: there, or up to
+   * {@link POST_SHIFT} m on in `direction` (radians, as a corner's: away from its junction). A
+   * track beside a street runs over the very corners that signals and name posts stand on, and
+   * a mast in the middle of one stops every rider. Where nothing is clear the post stays put.
+   */
+  offCycleways(x: number, z: number, direction: number, padding = 0.6): TerrainSemanticPoint {
+    for (let shift = 0; shift <= POST_SHIFT; shift += 0.4) {
+      const px = x + Math.cos(direction) * shift,
+        pz = z + Math.sin(direction) * shift;
+      if (!this.onCycleway(px, pz, padding)) return [px, pz];
+    }
+    return [x, z];
+  }
+
+  /** Whether a mapped cycle track's paving reaches within `padding` of a point. */
+  onCycleway(x: number, z: number, padding = 0): boolean {
+    return (this.cellAt(x, z) ?? NO_SEGMENTS).some(
+      (s) =>
+        s.road.kind === 'path' &&
+        s.road.feature.subclass === 'cycleway' &&
+        !s.road.feature.bridge &&
+        distanceToSegment(x, z, s) < s.road.width / 2 + padding,
+    );
   }
 
   /**

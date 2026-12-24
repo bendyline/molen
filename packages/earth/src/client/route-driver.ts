@@ -10,11 +10,16 @@
  * finds its place on the line, steers for a point ahead of it, and holds that speed.
  *
  * Vehicles answer the wheel differently, and the same one differently at speed. Rather than know
- * each one, it watches how much turn a push of the wheel brings and steers by that.
+ * each one, it watches how much turn a push of the wheel brings and steers by that. What is leaned
+ * into a bend (a motorcycle, a bicycle, a board) is another matter: the push asks for a lean, the
+ * turn comes with it a moment later, and the nose first goes the other way. For those the driver is
+ * told how far they lean (`routeVehicle`), steers farther ahead, and reckons with the pushes it has
+ * made rather than with what it sees.
  *
  * Used by `DriveAutopilot` (autopilot.ts); reached through `EarthView.setAutopilot`.
  */
 
+import type { VehicleSpec } from '@bendyline/molen-schema';
 import type { DriveAutopilotCar, DriveAutopilotInput } from './autopilot';
 
 /** How hard a route is driven. */
@@ -32,6 +37,30 @@ export interface EarthDriveHold extends RouteDriveOptions {
   /** The line to drive, WGS84 [longitude, latitude]; one that ends where it starts is a circuit. */
   route?: readonly (readonly [longitude: number, latitude: number])[];
 }
+
+/** What the driver must know of the vehicle beforehand; the rest it finds out by driving. */
+export interface RouteVehicle {
+  /**
+   * What is ridden is leaned into a bend: a full push of the handlebar asks for this much sideways
+   * acceleration, m/s², whatever the speed, and gets it when the lean is there. Left out for a car,
+   * which turns as its wheels point.
+   */
+  lean?: number;
+}
+
+/** What a driver must know of a vehicle, from its spec. */
+export function routeVehicle({ cycle, runners }: VehicleSpec): RouteVehicle {
+  // Runners turn on their edges, at once.
+  if (cycle === undefined || runners !== undefined) return {};
+  // As far as a rider leans (molen-kernel's vehicle solver), on a dry road.
+  return { lean: 0.85 * GRAVITY * Math.min(0.8, Math.tan(cycle.maxLean)) };
+}
+
+const GRAVITY = 9.81;
+/** Seconds the lean comes after the push. */
+const LEAN_SECONDS = 0.35;
+/** Share of the lean a bend may ask for: the rest is to correct with. */
+const LEAN_SHARE = 0.72;
 
 /** Meters between the points the line is read at. */
 const STEP = 2;
@@ -65,11 +94,22 @@ const CRAWL = 3;
 const steerable = (bend: number): number =>
   Math.max(CRAWL, Math.sqrt(Math.max(0, 7 * (WHEEL_SHARE / bend - 7))));
 
-const aim = (speed: number): number =>
-  Math.max(AIM_LEAST, speed * (AIM_SECONDS + AIM_MORE * speed));
+/** Seconds ahead it steers for what leans: the arc there is half as far away, when the lean is there. */
+const AIM_LEANING = 1.05;
+
+const aim = (speed: number, leans: boolean): number =>
+  Math.max(AIM_LEAST, speed * (leans ? AIM_LEANING : AIM_SECONDS + AIM_MORE * speed));
 
 /** Seconds a vehicle takes to answer the wheel, on top of the frame before it is told and half the frame it lasts. */
 const ANSWER_SECONDS = 0.12;
+
+/**
+ * A push of the wheel too small to learn from; and the most a vehicle can answer beside the usual
+ * car. A bicycle turns within two meters, so the least push swings it four times as far: taken for
+ * a car it weaves from side to side.
+ */
+const LEAST_PUSH = 0.03;
+const MOST_ANSWER = 9;
 
 const wrap = (angle: number): number => angle - 2 * Math.PI * Math.round(angle / (2 * Math.PI));
 
@@ -83,10 +123,29 @@ export class RouteDriver {
   private index = -1;
   /** How this vehicle answers the wheel, beside the usual car. */
   private answer = 1;
-  private last: { heading: number; steering: number } | undefined;
+  /** Seconds it has learned from. */
+  private watched = 0;
+  /** `pushed`: the wheel as the vehicle has come to feel it, a late one still the pushes before. */
+  private last: { heading: number; steering: number; pushed: number } | undefined;
+  /** Turn (1/m) a full push brings at a speed, and the most speed a bend (1/m) can be taken at. */
+  private readonly usual: (speed: number) => number;
+  private readonly steerable: (bend: number) => number;
+  private readonly lean: number | undefined;
   private rounds = 0;
+  /** Meters ahead of the vehicle the place it steers from is: where it will be when it answers. */
+  private lead = 0;
 
-  constructor(line: readonly (readonly [number, number])[], options: RouteDriveOptions = {}) {
+  constructor(
+    line: readonly (readonly [number, number])[],
+    options: RouteDriveOptions = {},
+    { lean }: RouteVehicle = {},
+  ) {
+    this.lean = lean;
+    this.usual = lean === undefined ? usualAnswer : (speed) => lean / Math.max(speed, 2.5) ** 2;
+    this.steerable =
+      lean === undefined
+        ? steerable
+        : (bend) => Math.max(CRAWL, Math.sqrt((LEAN_SHARE * lean) / bend));
     const first = line[0];
     const end = line.at(-1);
     if (first === undefined || end === undefined || line.length < 2)
@@ -113,7 +172,7 @@ export class RouteDriver {
 
   /** Meters along the line now; grows past its length on a circuit. */
   get distance(): number {
-    return (this.rounds * this.xs.length + Math.max(0, this.index)) * STEP;
+    return Math.max(0, (this.rounds * this.xs.length + Math.max(0, this.index)) * STEP - this.lead);
   }
 
   /** The end of a line that is not a circuit has been reached. */
@@ -128,7 +187,9 @@ export class RouteDriver {
     if (this.done) return { throttle: 0, steering: 0, brake: true, driving: true };
     const forward: [number, number] = [Math.sin(car.heading), -Math.cos(car.heading)];
     const right: [number, number] = [Math.cos(car.heading), Math.sin(car.heading)];
-    const ahead = this.at(this.index + Math.max(2, Math.round(aim(car.speed) / STEP)));
+    const ahead = this.at(
+      this.index + Math.max(2, Math.round(aim(car.speed, this.lean !== undefined) / STEP)),
+    );
     const ax = (this.xs[ahead] as number) - car.x;
     const az = (this.zs[ahead] as number) - car.z;
     const reach = Math.max(2, Math.hypot(ax, az));
@@ -136,8 +197,10 @@ export class RouteDriver {
     this.watch(now, dt);
     // The arc that leads through the point ahead, and the push of the wheel that brings it.
     const turn = (2 * Math.sin(Math.max(-1.5, Math.min(1.5, angle)))) / reach;
-    const steering = Math.max(-1, Math.min(1, turn / (this.answer * usualAnswer(car.speed))));
-    this.last = { heading: now.heading, steering };
+    const steering = Math.max(-1, Math.min(1, turn / (this.answer * this.usual(car.speed))));
+    const felt = this.lean === undefined ? 1 : 1 - Math.exp(-dt / LEAN_SECONDS);
+    const before = this.last?.pushed ?? 0;
+    this.last = { heading: now.heading, steering, pushed: before + (steering - before) * felt };
     // Facing well away from the line: round at a crawl.
     const target =
       Math.abs(angle) > 1 ? Math.min(5, this.target(car.speed)) : this.target(car.speed);
@@ -152,16 +215,32 @@ export class RouteDriver {
 
   /** Where the vehicle will be, and facing, by the time it feels what is decided now. */
   private soon(car: DriveAutopilotCar, dt: number): DriveAutopilotCar {
-    const lag = Math.min(0.4, dt * 1.5 + ANSWER_SECONDS);
-    const turning = this.last && dt > 0 ? wrap(car.heading - this.last.heading) / dt : 0;
-    const heading = car.heading + Math.max(-1.5, Math.min(1.5, turning)) * lag;
+    const late = this.lean === undefined ? ANSWER_SECONDS : LEAN_SECONDS;
+    const lag = Math.min(this.lean === undefined ? 0.4 : 0.8, dt * 1.5 + late);
+    const heading = car.heading + this.turned(car, dt, lag);
     const way = (car.heading + heading) / 2;
+    this.lead = car.speed * lag;
     return {
       ...car,
       heading,
       x: car.x + Math.sin(way) * car.speed * lag,
       z: car.z - Math.cos(way) * car.speed * lag,
     };
+  }
+
+  /** How far it will turn in the next `seconds`, radians. */
+  private turned(car: DriveAutopilotCar, dt: number, seconds: number): number {
+    if (this.last === undefined) return 0;
+    if (this.lean === undefined) {
+      const turning = dt > 0 ? wrap(car.heading - this.last.heading) / dt : 0;
+      return Math.max(-1.5, Math.min(1.5, turning)) * seconds;
+    }
+    // Its nose goes the other way before it leans: not what it does, but what it was asked, tells.
+    const { steering, pushed } = this.last;
+    const leaned =
+      steering * seconds +
+      (pushed - steering) * LEAN_SECONDS * (1 - Math.exp(-seconds / LEAN_SECONDS));
+    return leaned * this.answer * this.usual(car.speed) * car.speed;
   }
 
   /** The speed to be at by the time the pedals have answered. */
@@ -176,12 +255,17 @@ export class RouteDriver {
   /** What the vehicle made of the last push of the wheel, remembered over a second or so. */
   private watch(car: DriveAutopilotCar, dt: number): void {
     const last = this.last;
-    if (last === undefined || !(dt > 0) || car.speed < 3 || Math.abs(last.steering) < 0.08) return;
+    if (last === undefined || !(dt > 0) || car.speed < 1.5 || Math.abs(last.pushed) < LEAST_PUSH)
+      return;
     const turned = wrap(car.heading - last.heading) / (car.speed * dt);
-    const answer = turned / last.steering / usualAnswer(car.speed);
+    const answer = turned / last.pushed / this.usual(car.speed);
     if (!Number.isFinite(answer) || answer <= 0) return;
-    const share = 1 - Math.exp(-dt / 0.6);
-    this.answer += (Math.max(0.2, Math.min(3, answer)) - this.answer) * share;
+    // The first second teaches quickly: until then it steers as if this were the usual car.
+    this.watched += dt;
+    const share = 1 - Math.exp(-dt / Math.min(0.6, 0.08 + this.watched * 0.5));
+    // Countersteering, what leans turns the other way first: only its long answer says anything.
+    const [least, most] = this.lean === undefined ? [0.2, MOST_ANSWER] : [0.8, 1.25];
+    this.answer += (Math.max(least, Math.min(most, answer)) - this.answer) * share;
   }
 
   private at(index: number): number {
@@ -252,7 +336,7 @@ export class RouteDriver {
       const length = (Math.hypot(inX, inZ) + Math.hypot(outX, outZ)) / 2;
       const bend = length > 0.1 ? turned / length : 0;
       this.speeds.push(
-        bend > 1e-4 ? Math.min(speed, Math.sqrt(grip / bend), steerable(bend)) : speed,
+        bend > 1e-4 ? Math.min(speed, Math.sqrt(grip / bend), this.steerable(bend)) : speed,
       );
     }
     if (!this.closed) this.speeds[count - 1] = 0;

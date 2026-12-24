@@ -240,6 +240,62 @@ export function levelFlightAngleOfAttack(
     airplane.camberAngle;
   return m.clamp(alpha, -airplane.stallAngle, airplane.stallAngle - airplane.camberAngle - 0.02);
 }
+/** An airplane's steady flight down an approach: how fast, how trimmed and at what power. */
+export interface AircraftApproach {
+  /** True airspeed, m/s. */
+  speed: number;
+  /** Angle of attack that carries the weight there, radians: the `pitchTrim` to fly it with. */
+  alpha: number;
+  /** Descent angle, radians below level. */
+  slope: number;
+  /** Power lever, 0..1, that holds the speed on that slope. */
+  power: number;
+}
+/**
+ * How an airplane flies an approach with its wheels and flaps down: at `speed` (default 1.3 times
+ * its stall there, the usual approach speed), down a path of `slope` radians (default 3 degrees),
+ * with the power that keeps the two in balance. Undefined for anything without wings.
+ */
+export function aircraftApproach(
+  spec: AircraftSpec,
+  {
+    altitude = 0,
+    weather = {},
+    speed,
+    slope = m.PI / 60,
+  }: { altitude?: number; weather?: WeatherData; speed?: number; slope?: number } = {},
+): AircraftApproach | undefined {
+  const wing = spec.airplane;
+  if (spec.model !== 'airplane' || !wing) return undefined;
+  const atmosphere = sampleAtmosphere(weather, altitude);
+  const density = atmosphere.densityKgM3;
+  const weight = 9.81 * spec.mass;
+  const mostLift = m.max(0.05, wing.stallAngle * wing.liftSlope + wing.flapLift);
+  const flown = speed ?? 1.3 * m.sqrt((2 * weight) / (density * wing.wingArea * mostLift));
+  const alpha = levelFlightAngleOfAttack(spec, flown, density, true);
+  const cl = (alpha + wing.camberAngle) * wing.liftSlope + wing.flapLift;
+  const drag =
+    0.5 *
+    density *
+    flown *
+    flown *
+    wing.wingArea *
+    aircraftDragCoefficient(wing, cl, flown / atmosphere.speedOfSound, 1, 1);
+  const wanted = drag - weight * m.sin(slope);
+  const engines = aircraftEngines(spec);
+  const thrust = (power: number): number =>
+    engines.reduce(
+      (sum, engine) => sum + aircraftEngineThrust(engine, wing, atmosphere, flown, power),
+      0,
+    ) * m.cos(alpha);
+  let [low, high] = [0, 1];
+  for (let i = 0; i < 20; i++) {
+    const power = (low + high) / 2;
+    if (thrust(power) > wanted) high = power;
+    else low = power;
+  }
+  return { speed: flown, alpha, slope, power: engines.length > 0 ? (low + high) / 2 : 0 };
+}
 function engineStates(
   state: AircraftStateData,
   engines: readonly AircraftNamedEngineSpec[],

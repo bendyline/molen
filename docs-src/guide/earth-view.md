@@ -282,7 +282,9 @@ view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
   running, gear up, heading the way the view faced. From orbit it starts a little behind the view,
   flying toward it, at a height matched to the orbit camera; `airborne: { altitude, speed }`
   chooses meters above the ground and m/s, and `airborne: false` parks it on the ground with the
-  engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V steps
+  engine off. `airborne: { altitude, configuration: 'landing' }` starts an airplane on an approach:
+  wheels and flaps down, on a 3 degree path at its approach speed and power, ready to be flown onto
+  a runway ahead. The `pilot` input profile flies it (see [navigation](navigation.md)); V steps
   through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
   has landed, stopped and shut down, or after a crash (see below). Ctrl+J ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.

@@ -206,6 +206,7 @@ import {
 } from './actors';
 import {
   EarthAircraft,
+  type EarthAircraftPlacement,
   type EarthFlightHold,
   type EarthFlightStatus,
   type EarthInstrument,
@@ -399,7 +400,7 @@ import {
 } from './rides';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
-import { type EarthDriveHold, RouteDriver } from './route-driver';
+import { type EarthDriveHold, RouteDriver, routeVehicle } from './route-driver';
 import { earthPrevailingWind } from './sail-trim';
 import { ShadowSubjects } from './shadow-subjects';
 import { sharedEarthWorkers } from './shared-workers';
@@ -572,8 +573,10 @@ export interface EarthModeOptions {
   /**
    * Fly: start in the air (default) or parked on the ground with the engine off. `altitude` is
    * meters above the ground (default from the orbit camera, 150-1500 m), `speed` m/s.
+   * `configuration: 'landing'` starts an airplane on an approach: wheels and flaps down, on a 3
+   * degree path at its approach speed and power.
    */
-  airborne?: boolean | { altitude?: number; speed?: number };
+  airborne?: boolean | { altitude?: number; speed?: number; configuration?: 'landing' };
   /**
    * Switch even when the vehicle rules would refuse (moving, airborne, engine running): the
    * viewer steps out at once and a vehicle added by `setMode` is removed. For host controls such
@@ -1269,8 +1272,11 @@ export interface EarthVehicleSpec {
    * drawn over whichever livery it wears and kept through repaints and re-anchors.
    */
   markings?: readonly LiveryRoleMarking[];
-  /** Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s. */
-  airborne?: boolean | { altitude?: number; speed?: number };
+  /**
+   * Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s;
+   * `configuration: 'landing'` on an approach, as in `setMode`.
+   */
+  airborne?: boolean | { altitude?: number; speed?: number; configuration?: 'landing' };
   /**
    * Start as damaged as it was: what {@link EarthVehicleDamage.parts} (and an aircraft's
    * `crashed`) said when a host saved it, so a vehicle put back after a reload is not mended by
@@ -4681,6 +4687,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const boatTypes = content?.types !== undefined ? EarthVehicles.boatTypeIds(content.types) : [];
     const defaultCar = carTypes.find((id) => /sedan/.test(id)) ?? carTypes[0];
     /** `setMode`'s livery for a type it adds, when the type carries that variant. */
+    const launchOf = ({
+      speed,
+      configuration,
+    }: {
+      speed?: number;
+      configuration?: 'landing';
+    }): EarthAircraftPlacement['airborne'] => ({
+      ...(speed !== undefined ? { speed } : {}),
+      ...(configuration !== undefined ? { configuration } : {}),
+    });
     const liveryOption = (type: string, selected: string | undefined): { livery?: string } => {
       if (selected === undefined || content?.types === undefined) return {};
       return earthTypeHasLivery(content.types, type, selected) ? { livery: selected } : {};
@@ -4864,9 +4880,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             {
               position: [x, ground + altitude, z],
               heading: entry.geo.heading,
-              ...(airborne !== false
-                ? { airborne: choice.speed !== undefined ? { speed: choice.speed } : {} }
-                : {}),
+              ...(airborne !== false ? { airborne: launchOf(choice) } : {}),
             },
             {
               id: entry.id,
@@ -5470,9 +5484,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         {
           position: [entry.x, ground + altitude, entry.z],
           heading: entry.heading,
-          ...(airborne !== false
-            ? { airborne: choice.speed !== undefined ? { speed: choice.speed } : {} }
-            : {}),
+          ...(airborne !== false ? { airborne: launchOf(choice) } : {}),
         },
         { staged: true, ...liveryOption(typeId, entry.options.livery) },
       );
@@ -7672,12 +7684,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             // The route is a place on the Earth: its driver is made again for each world frame.
             if (driveRoute !== undefined && driveRoute.stack !== current) {
               const { route = [], ...pace } = driveRoute.hold;
+              const spec = current.world.get(mounted, Vehicle)?.spec;
               driveRoute.stack = current;
               driveAutopilot.route = new RouteDriver(
                 route.map(([longitude, latitude]) =>
                   wgs84ToWorld(current.metersPerUnit, longitude, latitude),
                 ),
                 pace,
+                spec === undefined ? {} : routeVehicle(spec),
               );
             }
             const auto = vehicles.isBoat(mounted)

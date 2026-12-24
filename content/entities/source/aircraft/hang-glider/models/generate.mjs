@@ -48,7 +48,7 @@ const spec = {
     rollAuthority: 0.75,
     rollResponse: 1.6,
     rudderAuthority: 0.25,
-    dihedralEffect: 0.4,
+    dihedralEffect: 2.5,
     groundSteerSpeed: 4,
     groundLevelRate: 3,
     maxGroundPitch: 0.5,

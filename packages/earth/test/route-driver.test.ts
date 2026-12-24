@@ -6,6 +6,7 @@ import {
 import type { VehicleData, VehicleSpec } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import { type RouteDriveOptions, RouteDriver } from '../src/client/route-driver';
+import { driveRoute } from '../src/routes';
 import { ENTITY_TYPES } from './entity-types';
 
 /** The vehicle a content type is, as the simulation drives it. */
@@ -97,7 +98,52 @@ function lap(name: string, line: Line, options: RouteDriveOptions, seconds: numb
   return { stray, fastest, finished, speed: state.speed };
 }
 
+/** Out along 80 m, then bends of a radius to one side and the other, 40 m of straight between. */
+function winding(radius: number, degrees: number, bends: number): Line {
+  let [x, z, heading] = [0, 0, 0];
+  const line: Line = [[0, 0]];
+  const go = (meters: number): void => {
+    x += Math.sin(heading) * meters;
+    z -= Math.cos(heading) * meters;
+    line.push([x, z]);
+  };
+  for (let i = 0; i < 20; i++) go(4);
+  for (let bend = 0; bend < bends; bend++) {
+    const arc = (degrees * Math.PI) / 180;
+    const steps = Math.ceil((radius * arc) / 2);
+    for (let k = 0; k < steps; k++) {
+      heading += ((bend % 2 ? -1 : 1) * arc) / steps;
+      go((radius * arc) / steps);
+    }
+    for (let i = 0; i < 10; i++) go(4);
+  }
+  return line;
+}
+
 describe('a driver on a line of its own', () => {
+  it('rides what leans into the bends', () => {
+    const cycle = (name: string): VehicleSpec =>
+      ENTITY_TYPES.component<VehicleData>(`molen.entities.cycle.${name}`, 'vehicle').spec;
+    for (const [name, pace] of [
+      ['standard_motorcycle', { speed: 24, grip: 4, braking: 4 }],
+      ['road_bicycle', { speed: 10, grip: 2.5, braking: 2 }],
+      ['electric_skateboard', { speed: 9, grip: 2.2, braking: 1 }],
+    ] as const)
+      for (const [radius, degrees] of [
+        [30, 60],
+        [60, 45],
+        [120, 30],
+      ] as const) {
+        const run = driveRoute(cycle(name), winding(radius, degrees, 6), {
+          ...pace,
+          ticks: 2,
+          astray: 10,
+        });
+        expect(run.finished, `${name} round ${radius} m`).toBeDefined();
+        expect(run.stray, `${name} round ${radius} m`).toBeLessThan(3);
+      }
+  });
+
   it('laps a block, keeping to the street and braking for its corners', () => {
     const easy = lap('sedan', BLOCK, { speed: 25, grip: 4 }, 120);
     expect(easy.finished).toBeDefined();
@@ -152,5 +198,34 @@ describe('a driver on a line of its own', () => {
     );
     expect(run.finished).toBeDefined();
     expect(run.speed).toBeLessThan(8);
+  });
+
+  it('drives a line without a view, and says how it went', () => {
+    const vehicle = spec('sports_coupe');
+    const pace = { speed: 30, grip: 5 };
+    const once = driveRoute(vehicle, BLOCK, pace);
+    const seen = lap('sports_coupe', BLOCK, pace, 120);
+    expect(once.finished).toBeCloseTo(seen.finished as number, 0);
+    expect(once.stray).toBeLessThan(2);
+    // A lap on the move is quicker than one from a standing start.
+    const twice = driveRoute(vehicle, BLOCK, { ...pace, rounds: 2 });
+    expect(twice.finished).toBeLessThan(2 * (once.finished as number));
+    expect(twice.moments.at(-1)?.distance).toBeGreaterThan(2 * once.length - 5);
+    // Uphill it takes longer, and it is where the ground is.
+    const RISE: Line = [
+      [0, 0],
+      [800, 0],
+    ];
+    const level = driveRoute(vehicle, RISE, { speed: 60 });
+    const steep = driveRoute(vehicle, RISE, { speed: 60, groundHeight: (x) => 0.12 * x });
+    expect(steep.finished).toBeGreaterThan((level.finished as number) + 0.5);
+    expect(steep.moments.at(-1)?.y).toBeGreaterThan(90);
+    // A finish line with road after it is crossed at speed, and sooner than the road's end is reached.
+    const through = driveRoute(vehicle, RISE, { speed: 60, until: 700 });
+    expect(through.moments.at(-1)?.speed).toBeGreaterThan(30);
+    expect(through.moments.at(-1)?.x).toBeCloseTo(700, -1);
+    expect(through.finished).toBeLessThan((level.finished as number) - 2);
+    // Too little time: it says so.
+    expect(driveRoute(vehicle, BLOCK, { seconds: 3 }).finished).toBeUndefined();
   });
 });

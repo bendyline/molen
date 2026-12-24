@@ -27,7 +27,7 @@ view.cableways.set({
 | `kind` | | `chairlift`, `gondola`, `tram` or `funicular`. |
 | `line` | | From one station to the other, 2 to 64 points, one at each bend. |
 | `towers` | spaced evenly | Where the towers stand, meters along the line. `[]` is none. |
-| `height` | 10, 16 or 32 m | The rope over the ground at a tower. A tower is raised where a hill would come too near. |
+| `height` | 10, 16 or 32 m | The rope over the ground at a tower. A tower is raised where a hill would come too near, not for buildings: give a height that clears them. A rope hangs at most 7% of its span. |
 | `speed` | 5, 6, 9 or 4 m/s | Between the stations. |
 | `headway` | 8 or 14 s | Between one chair or cabin and the next. |
 | `seats` | 4, 6, 8 or 8 | Of a chair (2 to 8), gondola (2 to 6), tram or funicular (2 to 12). |
