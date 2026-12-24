@@ -292,6 +292,12 @@ export class StructureLodStreamer implements StructureModelSource {
     };
   }
 
+  /** The landmark's native extent [x, y, z] in metres, from its manifest: no geometry loads. */
+  async size(ref: string): Promise<readonly [number, number, number]> {
+    const { min, max } = (this.slots.get(ref)?.manifest ?? (await this.manifest(ref))).bounds.aabb;
+    return [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
+  }
+
   /** The detail level now drawn for `ref` (`skyline` while only that is resident), if acquired. */
   levelOf(ref: string): AssetRuntimeLod['name'] | undefined {
     const slot = this.slots.get(ref);

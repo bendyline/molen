@@ -77,6 +77,20 @@ describe('bounded landmark LOD streaming', () => {
     expect(streamer.stats().drawCalls).toBe(7);
     streamer.dispose();
   });
+  it("tells a landmark's size from its manifest, loading no geometry", async () => {
+    const load = vi.fn(async () => model());
+    const read = vi.fn(async () => manifest());
+    const streamer = new StructureLodStreamer(read, load);
+    expect(await streamer.size('tower')).toEqual([2, 2, 2]);
+    expect(load).not.toHaveBeenCalled();
+    expect(streamer.stats().drawCalls).toBe(0);
+    // An acquired landmark's manifest is already here.
+    await streamer.acquire('tower');
+    read.mockClear();
+    expect(await streamer.size('tower')).toEqual([2, 2, 2]);
+    expect(read).not.toHaveBeenCalled();
+    streamer.dispose();
+  });
   it('shares skyline loads and retains the visible instance while preparing an upgrade', async () => {
     let now = 0;
     const preparation = deferred<void>();

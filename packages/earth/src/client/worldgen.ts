@@ -457,6 +457,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       ? undefined
       : new StructureLodStreamer(
           async (ref) => {
+            // Read once: a distant tile asks for the size of every landmark on it, then loads some.
+            const known = structureManifests.get(ref);
+            if (known?.runtimeLods) return { bounds: known.bounds, runtimeLods: known.runtimeLods };
             const path = pack.assets[ref];
             if (!path) throw new Error(`Unknown landmark asset: ${ref}`);
             // The style pack resolved with `assets: 'listed'` (content.ts): this is the sidecar's

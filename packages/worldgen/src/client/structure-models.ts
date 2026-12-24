@@ -154,6 +154,11 @@ export interface StructureModelSource {
   acquire(ref: string, options?: StructureAcquireOptions): Promise<StructureModel>;
   instantiate(model: StructureModel, options?: StructureInstanceOptions): THREE.Object3D;
   release(ref: string): void;
+  /**
+   * A model's native extent [x, y, z] in metres, read without loading its geometry; absent, or
+   * undefined for a ref, where only the loaded model tells.
+   */
+  size?(ref: string): Promise<readonly [number, number, number] | undefined>;
 }
 
 function imagesOf(materials: Set<THREE.Material>): Set<ImageBitmap> {
@@ -495,6 +500,7 @@ export function routeStructureModels(
   return {
     acquire: (ref, acquire) => sourceOf(ref).acquire(ref, acquire),
     instantiate: (model, instance) => sourceOf(model.ref).instantiate(model, instance),
+    size: async (ref) => sourceOf(ref).size?.(ref),
     release(ref) {
       if (isPrimary(ref)) {
         primary.release(ref);

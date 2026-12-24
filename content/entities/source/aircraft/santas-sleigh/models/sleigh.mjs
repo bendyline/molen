@@ -73,7 +73,7 @@ const rimLine = smooth(rim, 3),
 /** Half the body's width at a point of its side, fullest at the waist. */
 const width = (z, y) =>
   0.652 +
-  0.075 * Math.max(0, 1 - ((y - 0.93) / 0.7) ** 2) * Math.max(0, 1 - ((z + 0.05) / 1.6) ** 4);
+  0.075 * Math.max(0, 1 - ((y - 0.93) / 0.7) ** 2) * Math.max(0, 1 - Math.pow((z + 0.05) / 1.6, 4));
 /** `line` (Z,Y points) resampled to `n` even steps. */
 function even(line, n) {
   const at = [0];
@@ -656,7 +656,7 @@ function front(cab) {
       gold,
       smooth(
         [-0.6, -0.45, -0.22, 0, 0.22, 0.45, 0.6].map((x) =>
-          face(x, low + (high - low) * Math.abs(x / 0.6) ** 1.7, 0.004),
+          face(x, low + (high - low) * Math.pow(Math.abs(x / 0.6), 1.7), 0.004),
         ),
         2,
       ),

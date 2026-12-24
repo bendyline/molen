@@ -148,6 +148,7 @@ import {
   tileBuildingsNear,
 } from './building-index';
 import { type WorldgenTileCache, worldgenTileCacheKey } from './cache';
+import { distantStructures } from './distant-structures';
 import { createInThreadWorldgenGenerator, withWorldgenTileCache } from './generators';
 import { createPropLampObject, placedPropLamps, setPropLampGlow } from './prop-lamps';
 import {
@@ -2647,8 +2648,12 @@ export function createWorldgenSemanticRenderers(
         const group = new THREE.Group();
         try {
           // Landmarks keep their own screen-space LOD and replacement footprints here too.
-          // A fixed local cap prevents a continent-scale tile from requesting every asset.
-          const structures = (await structuresForTile(tile, context)).slice(0, 8);
+          // A fixed local cap prevents a continent-scale tile from requesting every asset; the
+          // largest landmarks take it.
+          const structures = await distantStructures(
+            await structuresForTile(tile, context),
+            structureObjects,
+          );
           await placeStructures(group, context, structures);
           const placed = placedStructures(group, context, structures);
           const mapped = withoutReplacedFootprints(
