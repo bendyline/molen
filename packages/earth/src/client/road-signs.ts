@@ -1,8 +1,11 @@
 import { parseIgnoringUnknownKeys, validateByKind } from '@bendyline/molen-schema';
 import {
+  TERRAIN_STREET_WIDTHS,
+  TERRAIN_STREET_WIDTHS_NORTH_AMERICA,
   type TerrainRoadSignCatalog,
   type TerrainRoadSignProfile,
   type TerrainRouteShieldLibrary,
+  type TerrainStreetWidths,
   terrainRoadSignCatalogSchema,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -25,6 +28,8 @@ export interface EarthRoadSigns {
    * the atlas has one; undefined without an atlas or far from every outline.
    */
   regionAt(x: number, z: number): string | undefined;
+  /** How wide streets are for the room between their frontages there (molen-terrain's tables). */
+  streetWidthsAt(x: number, z: number): TerrainStreetWidths;
   profileAt(x: number, z: number): Readonly<TerrainRoadSignProfile>;
   profileForCountry(code: string | undefined): Readonly<TerrainRoadSignProfile>;
   profileForSubdivision(code: string | undefined): Readonly<TerrainRoadSignProfile>;
@@ -76,6 +81,10 @@ export function createEarthRoadSigns(
   return {
     drivingSideAt: (x, z) => profileAt(x, z).drivingSide,
     regionAt,
+    streetWidthsAt: (x, z) =>
+      /^(us|ca)(-|$)/i.test(regionAt(x, z) ?? '')
+        ? TERRAIN_STREET_WIDTHS_NORTH_AMERICA
+        : TERRAIN_STREET_WIDTHS,
     profileForCountry,
     profileForSubdivision,
     profileAt,

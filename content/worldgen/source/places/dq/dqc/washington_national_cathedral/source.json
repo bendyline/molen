@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.washington_national_cathedral",
+  "kind": "static-structure",
+  "title": "Washington National Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.washington_national_cathedral",
+        "output": "assets/places/dq/dqc/washington_national_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50eca516b1908864e2d8a3d1d4616be691b30ee08b71f409c1dee5740eac2cfa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "washington_national_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

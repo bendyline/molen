@@ -17,3 +17,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2024 GMC Hummer EV3X SUV, rear left, 10-29-2023.jpg](https://commons.wikimedia.org/wiki/File:2024_GMC_Hummer_EV3X_SUV,_rear_left,_10-29-2023.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
 - [File:GMC HUMMER EV SUV BT1UG Void Black (1).jpg](https://commons.wikimedia.org/wiki/File:GMC_HUMMER_EV_SUV_BT1UG_Void_Black_%281%29.jpg) — Damian B Oh, CC BY-SA 4.0 (front)
 - [File:2023 Hummer EV SUT interior.jpg](https://commons.wikimedia.org/wiki/File:2023_Hummer_EV_SUT_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/gmc-hummer-ev-suv-2024.mjs`: a very wide square body, one lit bar across the whole face, faceted black arches, a leaning painted C pillar under a black roof and a low black sill. The bar holds a row of plain cells, without the maker's lettering, and the wheels are a plain nine-spoke design. The removable roof panels are not separate parts. None of the photographs is a square side view, so the side's proportions are estimated from the three-quarter views.

@@ -18,6 +18,9 @@ const bundles = await Promise.all(
     return { slug, id, spec: type.components.aircraft.spec };
   }),
 );
+/** A foot-launched wing (a hang glider) has no electrics and is flown by day: no lamps. */
+const unlit = bundles.filter((b) => b.spec.airplane?.footLaunch !== undefined);
+const lit = bundles.filter((b) => !unlit.includes(b));
 
 /**
  * Types whose position lights cannot mirror: the R44 model's green lens is on a stabilizer on
@@ -35,9 +38,11 @@ const SKIN_GAP = 0.4;
 const BEAM_KINDS = new Set(['landing', 'taxi', 'turnoff', 'logo']);
 const BEAM_GAP = 0.12;
 
-it('places lamps on every aircraft type, and the catalog carries them with their switches', () => {
-  expect(Object.keys(types).sort()).toEqual(bundles.map((b) => b.id).sort());
-  for (const { id } of bundles) {
+it('places lamps on every powered aircraft, and the catalog carries them with their switches', () => {
+  expect(Object.keys(types).sort()).toEqual(lit.map((b) => b.id).sort());
+  for (const { id } of unlit)
+    expect(catalog[id].components.aircraft.spec.visual.lights, id).toBeUndefined();
+  for (const { id } of lit) {
     const spec = catalog[id].components.aircraft.spec;
     expect(spec.visual.lights).toEqual(types[id].lights);
     for (const light of spec.visual.lights)
@@ -60,7 +65,7 @@ it('is current with the models', async () => {
   );
 }, 120_000);
 
-describe.each(bundles)('$slug lamps', ({ slug, id, spec }) => {
+describe.each(lit)('$slug lamps', ({ slug, id, spec }) => {
   const lights = types[id].lights.map(resolveAircraftLight);
   const of = (kind) => lights.filter((light) => light.kind === kind);
 

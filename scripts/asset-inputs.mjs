@@ -1,9 +1,10 @@
 // The asset bundle is named after what builds it, never after what it contains. Its key hashes
 // asset-build.json, every generator script with the relative modules it imports, the authored
 // masters and the source data asset-build.json declares. Outputs are not inputs, so every machine
-// computes the same key whatever bytes its builds produce. Engine code (packages/*/src and their
-// dist) is not hashed, except where a generator declares it (see asset-engine.mjs): bump
-// `inputs.version` when any other engine change should rebuild the assets.
+// computes the same key whatever bytes its builds produce. Line endings are not inputs either: a
+// text file with CRLF hashes as it would with LF. Engine code (packages/*/src and their dist) is not
+// hashed, except where a generator declares it (see asset-engine.mjs): bump `inputs.version` when
+// any other engine change should rebuild the assets.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -45,6 +46,26 @@ export function engineEntries(job) {
   if (!Array.isArray(job.engine) || !job.engine.every((entry) => ENGINE_ENTRY.test(entry)))
     throw new Error(`Generator ${job.id}: "engine" lists packages/<name>/src/<entry>.ts files.`);
   return job.engine;
+}
+
+/**
+ * The files `job` declares it writes and no job reads, checked. They lie among the source data (a
+ * definition its generator writes beside the model), but no GLB can depend on them.
+ */
+export function writeOnlyFiles(job) {
+  if (job.writeOnly === undefined) return [];
+  if (
+    !Array.isArray(job.writeOnly) ||
+    !job.writeOnly.every(
+      (path) =>
+        typeof path === 'string' &&
+        /^(assets|content|examples)\/[\w./-]+$/.test(path) &&
+        !path.split('/').some((part) => !part || part === '..') &&
+        !path.endsWith('.glb'),
+    )
+  )
+    throw new Error(`Generator ${job.id}: "writeOnly" lists repository files other than GLBs.`);
+  return job.writeOnly;
 }
 
 /** `entry` and the files it imports relatively, transitively, in path order. */
@@ -95,6 +116,16 @@ function excluded(path, patterns) {
   );
 }
 
+/**
+ * A text file's bytes with LF line endings; a binary file's as they are. An editor, a download or a
+ * script can leave CRLF in a checkout that Git, which commits LF, reports as unchanged. Binary means
+ * what it does to Git: a NUL in the first 8,000 bytes.
+ */
+export function lfText(bytes) {
+  if (!bytes.includes('\r\n') || bytes.subarray(0, 8000).includes(0)) return bytes;
+  return Buffer.from(bytes.toString('latin1').replaceAll('\r\n', '\n'), 'latin1');
+}
+
 /** Generator-written fields that describe outputs, or reviews, are not inputs. */
 export function inputDigest(path, bytes) {
   if (path.endsWith('/source.json')) {
@@ -107,11 +138,11 @@ export function inputDigest(path, bytes) {
     const { mesh, actualBounds, ...spec } = JSON.parse(bytes);
     return sha(JSON.stringify(spec));
   }
-  return sha(bytes);
+  return sha(lfText(bytes));
 }
 
 // Changing the normalization rules also invalidates locally memoized input hashes.
-export const INPUT_HASH_KIND = `input:${sha(inputDigest.toString())}`;
+export const INPUT_HASH_KIND = `input:${sha(`${inputDigest}${lfText}`)}`;
 
 export function validateInputs(plan) {
   const inputs = plan?.inputs;
@@ -135,7 +166,9 @@ export async function assetInputs(root = ROOT, { fileCache } = {}) {
   const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
   const inputs = validateInputs(plan);
   const paths = new Set(['asset-build.json', ...(plan.masters ?? [])]);
+  const writeOnly = new Set();
   for (const job of [...plan.generators, ...(plan.afterImport ?? [])]) {
+    for (const path of writeOnlyFiles(job)) writeOnly.add(path);
     for (const path of await jobCode(root, job.command)) paths.add(path);
     for (const entry of engineEntries(job))
       for (const path of engineSources(root, entry)) paths.add(path);
@@ -147,7 +180,7 @@ export async function assetInputs(root = ROOT, { fileCache } = {}) {
     { cwd: root, env: { ...process.env, GIT_LITERAL_PATHSPECS: '1' }, maxBuffer: 256 * 1024 ** 2 },
   );
   for (const path of listed.toString().split('\0')) {
-    if (!path || (path.endsWith('.glb') && !masters.has(path))) continue;
+    if (!path || writeOnly.has(path) || (path.endsWith('.glb') && !masters.has(path))) continue;
     if (inputs.data.includes(path) || !excluded(path, inputs.exclude ?? [])) paths.add(path);
   }
   const files = [];

@@ -6,11 +6,19 @@
  * 8-bit. Positions, normals and colors are laid out GPU-ready, as normalized (x, y, z, pad)
  * vertices of {@link CELL_VERTEX_STRIDE} components, so a renderer wraps the transferred arrays
  * without copying and a cache of prepared cells shares one copy with live geometry. A building
- * vertex takes 24 bytes instead of 35. The padding is load-bearing: WebGPU accepts only
+ * vertex takes 20 bytes instead of 35. The padding is load-bearing: WebGPU accepts only
  * four-byte-aligned vertex strides, and three.js widens unnormalized 16-bit attributes to 32 bits
  * on WebGPU (on the GPU and in the CPU copy), so a bare Int16 vec3 would cost as much as Float32.
  * The scale is uniform so a renderer can apply it as an object scale without distorting normals,
  * collision or picking, all of which read attributes through their item accessors.
+ *
+ * Texture coordinates are half floats, which any material reads as they are. A half float keeps
+ * eleven bits, so one far from 0 is coarse: a roof 200 repeats out would be placed to an eighth
+ * of a repeat. Textures repeat, so each piece of surface first moves by whole repeats until it
+ * lies around 0 (`wholeRepeats`). Over Osaka and Seattle that puts a texture within 2 mm of its
+ * place at about nine in ten wall corners and within 2 cm at 99.9% of them; the rest are the ends
+ * of walls a hundred meters long. Panes stay where they are: their corners are whole numbers,
+ * which are exact, and name the cells whose lights the night picks.
  */
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import { surfaceMeanFactor } from './distant-look';
@@ -20,6 +28,17 @@ import type { MeshBuffers, MeshGroup } from './types';
 export const CELL_VERTEX_STRIDE = 4;
 /** Largest signed normalized 16-bit value; `snorm16` decodes as `max(value / 32767, -1)`. */
 export const QUANTIZED_MAX = 32767;
+
+/**
+ * A cell's texture coordinates, (u, v) per vertex: a `Float16Array`, or a `Float32Array` in a
+ * browser from before those. Both read as plain numbers. (Spelled by shape, so that a project
+ * whose TypeScript library has no `Float16Array` can still compile against it.)
+ */
+export type CellTextureCoordinates = ArrayBufferView & {
+  readonly length: number;
+  readonly BYTES_PER_ELEMENT: number;
+  [index: number]: number;
+};
 
 export interface PreparedBuildingCell {
   key: string;
@@ -33,9 +52,17 @@ export interface PreparedBuildingCell {
   positionScale: number;
   /** Cell center in the batch's coordinates. */
   center: [number, number, number];
-  /** Unit normals as normalized signed bytes, (x, y, z, pad) per vertex. */
+  /**
+   * Unit normals as normalized signed bytes, (x, y, z, surface) per vertex. The fourth is the
+   * place in `groups` of the first group that draws the vertex, less 128: what a renderer
+   * that draws many surfaces with one material numbers them from. Past 255 it stays 255.
+   */
   normals: Int8Array;
-  uvs: Float32Array;
+  /**
+   * In texture repeats. Each piece of surface but the panes is moved by whole repeats toward 0,
+   * so only a texture that repeats draws right, and `floor` of one names no particular repeat.
+   */
+  uvs: CellTextureCoordinates;
   /**
    * Normalized linear RGB, (r, g, b, pad) per vertex, decoded from the sRGB-encoded buffers and
    * multiplied by the vertex's surface mean (`surfaceMeanFactor`): the color the surface shows
@@ -58,6 +85,72 @@ const SRGB_TO_LINEAR: Float64Array = (() => {
   }
   return table;
 })();
+
+/** Zeroed storage for texture coordinates: half floats wherever the engine has them. */
+function textureCoordinates(length: number): CellTextureCoordinates {
+  const { Float16Array: Half } = globalThis as {
+    Float16Array?: new (length: number) => CellTextureCoordinates;
+  };
+  return Half === undefined ? new Float32Array(length) : new Half(length);
+}
+
+/**
+ * The whole repeats, (u, v) per vertex, that bring each piece of surface nearest to 0: all of a
+ * piece moves together, so its texture stays where it was. A piece is what shares vertices, a
+ * wall's quad or a roof's cap. `source` is each vertex's place in `uvs`.
+ */
+function wholeRepeats(
+  uvs: Float32Array,
+  source: readonly number[],
+  indices: readonly number[],
+  groups: readonly MeshGroup[],
+): Int32Array {
+  const count = source.length;
+  const parent = new Int32Array(count);
+  for (let v = 0; v < count; v++) parent[v] = v;
+  const root = (v: number): number => {
+    let r = v;
+    while (parent[r] !== r) {
+      parent[r] = parent[parent[r] as number] as number;
+      r = parent[r] as number;
+    }
+    return r;
+  };
+  const low = new Float32Array(count * 2).fill(Infinity),
+    high = new Float32Array(count * 2).fill(-Infinity);
+  const shifts = new Int32Array(count * 2);
+  for (const { slot, start, count: length } of groups) {
+    if (slot === 'window') continue;
+    for (let i = start; i < start + length; i += 3) {
+      const a = root(indices[i] as number);
+      parent[root(indices[i + 1] as number)] = a;
+      parent[root(indices[i + 2] as number)] = a;
+    }
+  }
+  for (let v = 0; v < count; v++) {
+    const r = root(v);
+    for (let axis = 0; axis < 2; axis++) {
+      const value = uvs[(source[v] as number) * 2 + axis] as number;
+      const at = r * 2 + axis;
+      if (value < (low[at] as number)) low[at] = value;
+      if (value > (high[at] as number)) high[at] = value;
+    }
+  }
+  for (const { slot, start, count: length } of groups) {
+    if (slot === 'window') continue;
+    for (let i = start; i < start + length; i++) {
+      const v = indices[i] as number;
+      const r = root(v);
+      for (let axis = 0; axis < 2; axis++) {
+        const at = r * 2 + axis;
+        const middle = ((low[at] as number) + (high[at] as number)) / 2;
+        // A piece from 0 to 1 stays: half a repeat rounds down.
+        shifts[v * 2 + axis] = Math.ceil(middle - 0.5);
+      }
+    }
+  }
+  return shifts;
+}
 
 export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): PreparedBuildingCell[] {
   if (!Number.isFinite(cellSize) || cellSize <= 0)
@@ -103,8 +196,13 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
     const remap = new Map<number, number>();
     const indices: number[] = [],
       structural: number[] = [],
-      ranges: MeshGroup[] = [];
-    for (const [g, values] of groups) {
+      ranges: MeshGroup[] = [],
+      surfaces: number[] = [];
+    // Glass last: a renderer that draws every other surface with one material, and glass with
+    // another, then needs no copy of the indices in an order of its own.
+    const glass = ([g]: [number, number[]]): number =>
+      buffers.groups[g]?.slot === 'window' ? 1 : 0;
+    for (const [g, values] of [...groups].sort((a, b) => glass(a) - glass(b))) {
       const source = buffers.groups[g] as MeshGroup;
       const start = indices.length;
       // Windows stay too: they are flat quads, and a facade without them reads as a blank box.
@@ -118,6 +216,7 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
         if (index === undefined) {
           index = remap.size;
           remap.set(old, index);
+          surfaces.push(Math.min(ranges.length, 255));
         }
         indices.push(index);
         if (keep) structural.push(index);
@@ -126,7 +225,8 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
     }
     const positions = new Int16Array(remap.size * CELL_VERTEX_STRIDE),
       normals = new Int8Array(remap.size * CELL_VERTEX_STRIDE);
-    const uvs = new Float32Array(remap.size * 2),
+    const uvs = textureCoordinates(remap.size * 2),
+      shifts = wholeRepeats(buffers.uvs, [...remap.keys()], indices, ranges),
       colors = new Uint8Array(remap.size * CELL_VERTEX_STRIDE);
     const bounds: PreparedBuildingCell['bounds'] = [
       Infinity,
@@ -174,8 +274,10 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
           ),
         );
       }
-      uvs[index * 2] = buffers.uvs[old * 2] as number;
-      uvs[index * 2 + 1] = buffers.uvs[old * 2 + 1] as number;
+      normals[index * CELL_VERTEX_STRIDE + 3] = (surfaces[index] as number) - 128;
+      for (let axis = 0; axis < 2; axis++)
+        uvs[index * 2 + axis] =
+          (buffers.uvs[old * 2 + axis] as number) - (shifts[index * 2 + axis] as number);
       // The position's pad component carries its night seed (which of its windows are lit); an
       // Int16Array keeps all 16 bits, as two's complement past 32767.
       if (buffers.nightSeeds !== undefined)

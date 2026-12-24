@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pentagon",
+  "kind": "static-structure",
+  "title": "The Pentagon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pentagon",
+        "output": "assets/places/dq/dqc/pentagon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bf4203a893f341303cfe3193626b7bc1e830c141b2717867c9d2c8b5acc896b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pentagon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [25 Ford Maverick XLT.jpg](https://commons.wikimedia.org/wiki/File:25_Ford_Maverick_XLT.jpg) — HJUdall, CC0 (front three-quarter, side, Azure Gray)
 - [2025 Ford Maverick XLT FX4, rear 4.15.25.jpg](https://commons.wikimedia.org/wiki/File:2025_Ford_Maverick_XLT_FX4,_rear_4.15.25.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
 - [2022 Ford Maverick interior.jpg](https://commons.wikimedia.org/wiki/File:2022_Ford_Maverick_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard, pre-facelift)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/ford-maverick-2025.mjs`: a low, boxy body with a nearly level hood, a shallow grille between square-lensed lamps, a deep dark lower bumper, a small fender vent and a short tall-sided bed. The lamps have one level running light in place of the maker's C-shaped signature. No side-on photo was at hand, so the side creases and window line are estimated from the three-quarter photos. The cabin has a blue-grey plank dash and navy seat centres; the seat colour is estimated.

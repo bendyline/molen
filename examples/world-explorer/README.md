@@ -155,9 +155,11 @@ region's color proportions with open aerial imagery.
 The first camera frame does not wait for building textures. They bake in background workers;
 buildings appear in flat colours and gain their textures in place as each material finishes, and a
 loading message indicates the baking. Baked materials are kept in IndexedDB, so later visits read
-them instead of baking; `?materialCache=0` bakes every time. Startup milestones (milliseconds since
-navigation) are available in `#performance-status`'s `data-startup` attribute, alongside the
-existing graphics diagnostics.
+them instead of baking; `?materialCache=0` bakes every time. On WebGL, buildings share two materials
+whose textures are layers of compressed arrays: `?materialLayers=0` gives each surface a material of
+its own instead, and `?materialSize=1024` bakes sharper layers (512 by default). Startup milestones
+(milliseconds since navigation) are available in `#performance-status`'s `data-startup` attribute,
+alongside the existing graphics diagnostics.
 
 The ground, roads and sidewalks are shaded procedurally: grass carries hue drift, grain and a few
 centimeters of sunlit relief, neighboring land classes meet along ragged blended edges instead of
@@ -433,7 +435,8 @@ reproducing a streaming problem exactly; `?tier=N` holds one adaptive tier while
 that grows while work backs up, `?cull=0` walks every tile on show every frame, in view or
 not, `?drawLists=0` walks every tile in view every frame instead of drawing settled ones from
 their kept draw lists, `?shadowHold=0` draws the sun's shadow map every frame however coarse or
-dark it is, and `?depth=log` draws with logarithmic depth instead of a reversed float depth
+dark it is, `?farPlants=apart` draws each species of distant plants by itself instead of a cell's
+together (WebGL), and `?depth=log` draws with logarithmic depth instead of a reversed float depth
 buffer: all for comparison. See [the flight measurements](test/performance/README.md).
 
 The panel's title bar shows frames a second (green from 50, amber from 30, red below), with the

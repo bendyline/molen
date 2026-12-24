@@ -134,7 +134,7 @@ options win over its defaults.
 | Road grading's kept tiles (`cacheScale`) | Roads for 160 tiles, 48 height fields | A quarter | Roads graded again on return |
 | Decoded height tiles (`maxDecodedArchiveTiles`) | 64 | 12 | They gathered over a flight, megabytes each |
 | Worker scratch pool (`setScratchPoolBytes`) | 32 MiB | 8 MiB in the shared worker | More allocation of large working arrays |
-| Sun shadow map reserved at mount (WebGL) | 4,096² (128 MiB on the GPU) | 1,024² (8 MiB) | Resized if the level turns shadows on |
+| Sun shadow map reserved at mount (WebGL) | 4,096² (64 MiB on the GPU, depth alone) | 1,024² (4 MiB) | Resized if the level turns shadows on: at Medium 2,048² (16 MiB), and 1,536² (9 MiB) more for the near map while the camera is close to the ground |
 | Sun shadow map reserved at mount (WebGPU) | 4,096², at Balanced and above | 2,048² (32 MiB), Medium's | Kept for good: no finer shadows than it, whatever quality is set later |
 | `releaseUploadedGeometry` | On (WebGL): shading data at once, the rest of a tile while the camera is away from it | On (WebGL): shading data only | A lost graphics context is rebuilt, not restored |
 | Page work per frame (`earthLowMemoryAdmission`) | 2 to 4 ms, and 8 ms with 16 MiB while a view arrives | 12% of the frame: 2 ms at 60 frames a second, to 6 ms at 20 | Slower arrival |

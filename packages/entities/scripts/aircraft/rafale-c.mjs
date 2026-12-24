@@ -2,7 +2,6 @@
  * Metres, +Z forward, +X pilot left. Geometry authored from separate C photos and B arrangement.
  */
 
-import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -14,8 +13,11 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, artText, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { bowMirror, fighterTub } from './fighter-tub.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
-import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -179,8 +181,8 @@ export function buildRafaleC(s) {
   // sill rails read dark, as in the cockpit photographs, not as the gray they wear outside.
   outline(
     d,
-    cr[2].points.map(([x, y]) => [x * 0.975, y - 0.006, cr[2].z - 0.012]),
-    0.018,
+    cr[2].points.map(([x, y]) => [x * 0.97, y - 0.01, cr[2].z - 0.012]),
+    0.024,
     seal,
     false,
   );
@@ -787,31 +789,28 @@ export function buildRafaleC(s) {
 function rafaleCockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Rafale-cabin'),
-    ins = instrumentGeometry(cabin, 'Rafale'),
-    { bindings, derived, ink, black, amber } = ins;
+    bindings = [];
   // Panel, consoles and tub are near-black neutral gray in the Rafale C cockpit photographs
-  // (Flickr 9248863866, EC 1/7 dusk photograph), not the blue slate they were.
-  const panel = mat('Rafale-panel', '#3c4043', { side: T.DoubleSide }),
-    button = mat('Rafale-key', '#2a2e30'),
-    green = mat('Rafale-display', '#89d79c', { emissive: '#27563b', emissiveIntensity: 0.6 }),
-    seat = mat('Rafale-cushion', '#343d38'),
-    belt = mat('Rafale-harness', '#636c64');
-  const sources = Object.fromEntries(
-    [
-      'airspeed',
-      'pitch',
-      'roll',
-      'yaw',
-      'verticalSpeed',
-      'gearPosition',
-      'flapPosition',
-      'loadFactor',
-    ].map((k) => [
-      { airspeed: 'trueAirspeed', gearPosition: 'gear' }[k] ?? k,
-      { component: 'aircraftState', path: [k] },
-    ]),
-  );
-  sources.altitude = { component: 'transform', path: ['pos', 1] };
+  // (Flickr 9248863866, EC 1/7 dusk photograph).
+  const panel = mat('Rafale-panel', '#363b3e', { roughness: 0.8, side: T.DoubleSide }),
+    wall = mat('Rafale-wall', '#42484b', { roughness: 0.85, side: T.DoubleSide }),
+    pad = mat('Rafale-pad', '#292c2e', { roughness: 0.92, side: T.DoubleSide }),
+    black = mat('Rafale-black', '#15181a', { roughness: 0.7, side: T.DoubleSide }),
+    green = mat('Rafale-display', '#89d79c', { emissive: '#27563b', emissiveIntensity: 0.6 });
+  root.userData.cabinLining = {
+    frame: '#2a2e30',
+    ceiling: '#2a2e30',
+    wall: '#363b3e',
+    floor: '#2f3436',
+  };
+  const sources = {
+      gear: { component: 'aircraftState', path: ['gearPosition'] },
+      flapPosition: { component: 'aircraftState', path: ['flapPosition'] },
+    },
+    derived = {
+      gearDown: { op: 'greater', args: ['gear', 0.999] },
+      gearExposed: { op: 'greater', args: ['gear', 0.02] },
+    };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -819,27 +818,22 @@ function rafaleCockpit(root, m) {
     ['power', 'power'],
   ])
     sources[k] = { component: 'aircraftInput', path: [v] };
-  Object.assign(derived, {
-    knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
-    feet: { op: 'multiply', args: ['altitude', 3.2808398950131] },
-    verticalFpm: { op: 'multiply', args: ['verticalSpeed', 196.85039370079] },
-    headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
-    trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
-    gearDown: { op: 'greater', args: ['gear', 0.999] },
-    gearExposed: { op: 'greater', args: ['gear', 0.02] },
-  });
   const z = 4.92,
-    rect = (x, y, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([u, v]) => [x + u * w, y + v * h, z + dz]),
-    txt = (t, x, y, h = 0.008, color = ink, dz = -0.03) =>
-      d.text(t, [x, y, z + dz], h, Math.PI, color);
-  // The shoulders stay 1.5 cm inside the canopy base (x 0.415 at the panel plane); at 0.43 the
-  // corners and their black rim stood out through the sill beside the windscreen.
+    deck = 2.12,
+    floor = 1.5,
+    look = { face: '#2d3235', ink: '#e4e7e1', line: '#14181a', knob: '#121517', edge: '#33383b' },
+    flat = { ...look, face: '#33383b', line: '#1a1e20' };
+  fighterTub(d, root, cabin, {
+    z: { aft: 3.42, seat: 3.46, console: 4.74, panel: z, front: 5.17 },
+    // The sill falls forward past the windscreen bow.
+    y: { floor, deck, skirt: 2.24, sill: (at) => 2.55 - (at - 4.05) * 0.045 },
+    inner: 0.272,
+    // The skin swells out to the intake shoulders behind the pilot; the tub does not.
+    half: 0.545,
+    pad: { wide: 0.05, deep: 0.05, round: 0.016, from: 3.46, to: 4.84, lift: -0.004 },
+    paint: { wall, deck: panel, floor: panel, pad, bulkhead: panel },
+  });
+  // The panel between the sills, with the opening of the head-level display.
   const edge = [
     [-0.41, 2.27],
     [-0.4, 2.52],
@@ -849,166 +843,114 @@ function rafaleCockpit(root, m) {
     [0.32, 2.69],
     [0.4, 2.52],
     [0.41, 2.27],
-    [0.14, 2.27],
-    [0.1, 2.03],
-    [-0.1, 2.03],
-    [-0.14, 2.27],
+  ];
+  const opening = [
+    [-0.155, 2.35],
+    [0.155, 2.35],
+    [0.155, 2.67],
+    [-0.155, 2.67],
   ];
   sheet(
     d,
     edge.map((p) => [...p, z]),
     panel,
     [0, 0, -1],
-    [rect(0.236, 2.57, 0.093, 0.068), rect(0, 2.51, 0.31, 0.32), rect(-0.355, 2.36, 0.052, 0.042)],
+    [opening.map((p) => [...p, z])],
   );
-  outline(
-    d,
-    edge.map((p) => [...p, z - 0.004]),
-    0.009,
-    black,
-  );
-  for (let i = 0; i < 7; i++) {
-    const a = edge[i],
-      b = edge[i + 1];
-    quad(
-      d,
-      [...a, z],
-      [...b, z],
-      [b[0] * 0.74, b[1] - 0.02, z + 0.32],
-      [a[0] * 0.74, a[1] - 0.02, z + 0.32],
-      button,
-      [0, 1, 0],
-    );
-  }
-  // Deep central optical housing; rendered flight page is explicitly a simulator substitute.
-  const hld = group(cabin, 'Rafale-HLD', [0, 2.51, z - 0.11]),
-    od = detailKit(hld, hld.name),
-    oi = instrumentGeometry(hld, 'Rafale-HLD'),
-    displayRect = (w, h, depth) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([x, y]) => [x * w, y * h, depth]);
-  hld.rotation.x = 0.38;
-  const front = displayRect(0.306, 0.32, 0),
-    back = displayRect(0.254, 0.254, 0.13);
-  const rim = front.map((p) =>
-      new T.Vector3(...p).applyEuler(hld.rotation).add(hld.position).toArray(),
-    ),
-    aperture = rect(0, 2.51, 0.31, 0.32);
-  for (let i = 0; i < 4; i++)
-    quad(d, rim[i], aperture[i], aperture[(i + 1) % 4], rim[(i + 1) % 4], button, [0, 0, -1]);
-  for (let i = 0; i < 4; i++)
-    quad(od, front[i], back[i], back[(i + 1) % 4], front[(i + 1) % 4], black, [0, 0, -1]);
-  outline(od, front, 0.009, panel);
-  sheet(od, back, black, [0, 0, -1]);
-  const hg = group(hld, 'Rafale-heading', [0, 0, 0.12]),
-    hd = detailKit(hg, hg.name);
-  for (let i = 0; i < 72; i++) {
-    const a = (i * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    hd.rod(p(i % 6 ? 0.086 : 0.079), p(0.092), 0.0008, green);
-    if (i % 6 === 0) hd.text(String(i / 2), p(0.065), 0.01, Math.PI, green);
-  }
-  hd.finish();
-  bindings.push({
-    node: hg.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
+  // Outer ends of the coaming follow the panel's shoulders down to the sills.
+  const rim = [[0.408, 2.5], ...edge.slice(1, 7).reverse().slice(1, 5), [-0.408, 2.5]];
+  hood(d, {
+    edge: rim,
+    z,
+    over: 0.045,
+    thick: 0.02,
+    front: rim.map(([x, y]) => [x * 0.74, y - 0.02, z + 0.32]),
+    material: pad,
   });
-  ins.available('heading', 'trueHeading', hg.name);
-  od.text('NAV / SIM', [0, 0.107, 0.115], 0.008, Math.PI, green);
-  od.text('TRUE', [0, -0.003, 0.115], 0.008, Math.PI, green, 'display');
-  od.text('FPM', [0, -0.106, 0.115], 0.007, Math.PI, green);
-  oi.readout('vertical-speed', [0, -0.123, 0.115], 'verticalFpm', 5, 0.01, green, true, true);
-  od.rod([0, 0.1, 0.114], [0, 0.089, 0.114], 0.0015, ink);
-  od.finish();
-  bindings.push(...oi.bindings);
-  Object.assign(derived, oi.derived);
-  for (const side of [-1, 1]) {
-    const x = side * 0.236;
-    sheet(
-      d,
-      rect(x, 2.565, 0.175, 0.174, -0.009),
-      button,
-      [0, 0, -1],
-      side === 1 ? [rect(x, 2.57, 0.093, 0.068, -0.009)] : [],
+  // The head-level display: a deep hooded box tilted up at the pilot, its picture focused far
+  // away and filling the lens. It carries the tactical page over the moving map.
+  const hld = group(cabin, 'Rafale-HLD', [0, 2.51, z - 0.11]);
+  hld.rotation.x = 0.38;
+  const box = (w, h, depth) =>
+    [
+      [-0.5, -0.5],
+      [0.5, -0.5],
+      [0.5, 0.5],
+      [-0.5, 0.5],
+    ].map(([x, y]) =>
+      new T.Vector3(x * w, y * h, depth).applyEuler(hld.rotation).add(hld.position).toArray(),
     );
-    sheet(
-      d,
-      rect(x, 2.565, 0.127, 0.127, -0.015),
-      black,
-      [0, 0, -1],
-      side === 1 ? [rect(x, 2.57, 0.093, 0.068, -0.015)] : [],
-    );
-    for (let j = 0; j < 5; j++)
-      d.box([0.013, 0.011, 0.004], [x - 0.058 + j * 0.029, 2.489, z - 0.02], black);
-    for (const u of [-1, 1])
-      d.add(new T.CylinderGeometry(0.009, 0.009, 0.012, 12).rotateX(Math.PI / 2), panel, [
-        x + u * 0.077,
-        2.49,
-        z - 0.024,
-      ]);
+  const mouth = box(0.304, 0.316, 0),
+    face = box(0.292, 0.304, -0.004),
+    lens = box(0.268, 0.268, 0.034);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    quad(d, mouth[i], [...opening[i], z], [...opening[j], z], mouth[j], panel, [0, 0, -1]);
+    quad(d, mouth[i], face[i], face[j], mouth[j], panel, [0, 0, -1]);
+    quad(d, face[i], lens[i], lens[j], face[j], black, [0, 0, -1]);
   }
-  ins.horizon('attitude', [0.236, 2.57, z + 0.01], 0.091, 0.066, { blankBackdrop: true });
-  txt('FLIGHT / SIM', 0.236, 2.618, 0.006, green);
-  txt('TAS', 0.265, 2.523, 0.005, green);
-  ins.readout('speed', [0.265, 2.511, z - 0.028], 'knots', 3, 0.007, green);
-  txt('GEO FT', 0.203, 2.523, 0.005, green);
-  ins.readout('altitude', [0.203, 2.511, z - 0.028], 'feet', 5, 0.006, green, true, true);
-  txt('SYSTEMS', -0.236, 2.601, 0.008, green);
-  txt('ENG --', -0.236, 2.572, 0.009, amber);
-  txt('FUEL --', -0.236, 2.548, 0.008, amber);
-  txt('SENSORS INOP', -0.236, 2.522, 0.006, amber);
-  // Standby and side strips shown in the manufacturer's early cockpit photograph.
-  sheet(
-    d,
-    rect(-0.355, 2.36, 0.077, 0.068, -0.01),
-    black,
-    [0, 0, -1],
-    [rect(-0.355, 2.36, 0.052, 0.042, -0.01)],
-  );
-  ins.horizon('standby-attitude', [-0.355, 2.36, z + 0.01], 0.05, 0.04, { blankBackdrop: true });
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 5; i++) {
-      const x = side * (0.335 + (i % 2) * 0.03),
-        y = 2.62 - Math.floor(i / 2) * 0.045;
-      d.box([0.023, 0.019, 0.006], [x, y, z - 0.018], black);
-      txt(['COM', 'NAV', 'SYS', 'TEST', 'LTS'][i], x, y, 0.0045);
-    }
-    for (let i = 0; i < 3; i++) {
-      d.add(new T.CylinderGeometry(0.016, 0.017, 0.014, 16).rotateX(Math.PI / 2), button, [
-        side * 0.405,
-        2.48 - i * 0.042,
-        z - 0.022,
-      ]);
-    }
-  }
-  // The keypad sits on the lower left of the panel, under the left display and clear of the
-  // gear lamp.
-  const lower = group(cabin, 'Rafale-lower-control-panel', [0.265, 2.375, z - 0.022]),
-    ld = detailKit(lower, lower.name);
-  lower.scale.setScalar(0.85);
-  beveledBox(ld, [0.2, 0.22, 0.04], [0, 0, 0], button, 0.008);
-  for (let i = 0; i < 4; i++)
-    ld.box([0.024, 0.012, 0.004], [-0.06 + i * 0.04, 0.08, -0.024], black);
-  for (let row = 0; row < 3; row++)
-    for (let col = 0; col < 3; col++) {
-      ld.box([0.025, 0.021, 0.006], [-0.048 + col * 0.048, 0.025 - row * 0.037, -0.024], panel);
-      ld.text(
-        String(row * 3 + col + 1),
-        [-0.048 + col * 0.048, 0.025 - row * 0.037, -0.029],
-        0.008,
-        Math.PI,
-        ink,
-      );
-    }
-  ld.finish();
+  glassScreen(hld, 'Rafale-HLD-screen', {
+    at: [0, 0, 0.036],
+    size: [0.262, 0.262],
+    page: 'hsd',
+    style: 'fighter',
+    bezel: { width: 0.004, depth: 0.003, colour: '#0c0e0f' },
+  });
+  // The two side displays are touch screens: a plain frame, one knob and no key rows.
+  const display = (name, side, page) => {
+    beveledBox(d, [0.166, 0.173, 0.05], [side * 0.268, 2.5405, z - 0.027], black, 0.006);
+    glassScreen(cabin, `Rafale-${name}`, {
+      at: [side * 0.268, 2.545, z - 0.0535],
+      size: [0.14, 0.14],
+      page,
+      style: 'fighter',
+      engine: 'fighter',
+      bezel: {
+        around: { left: 0.014, right: 0.014, top: 0.013, bottom: 0.022 },
+        depth: 0.012,
+        colour: '#24282a',
+        keyColour: '#101314',
+        knobs: [[side * -0.06, -0.082, 0.0065]],
+        buttons: [-0.02, 0, 0.02].map((x) => [x + side * 0.02, -0.081, 0.013, 0.008]),
+      },
+    });
+  };
+  display('side-left', 1, 'pfd');
+  display('side-right', -1, 'engine');
+  // Keys and warning captions under the side displays; the standby horizon is on the right.
+  controlPanel(cabin, 'Rafale-keys', {
+    at: [0.288, 2.385, z - 0.012],
+    rotation: [0, 0, 0],
+    size: [0.2, 0.092],
+    thick: 0.01,
+    look,
+    rows: ['b:COM b:NAV b:IFF b:SPEC', 'b:1 b:2 b:3 b:4'],
+  });
+  controlPanel(cabin, 'Rafale-captions', {
+    at: [-0.232, 2.385, z - 0.012],
+    rotation: [0, 0, 0],
+    size: [0.09, 0.092],
+    thick: 0.01,
+    look,
+    rows: ['c:FUEL c:HYD', 'c:ELEC c:OXY', 'c:ENG_1 c:ENG_2', 'c:FCS c:ECS/amber'],
+  });
+  glassScreen(cabin, 'Rafale-standby', {
+    at: [-0.335, 2.385, z - 0.02],
+    size: [0.066, 0.066],
+    page: 'standby',
+    style: 'fighter',
+    bezel: { width: 0.011, depth: 0.03, colour: '#1a1d1f', knobs: [[0.036, -0.036, 0.006]] },
+  });
+  for (const side of [-1, 1])
+    controlPanel(cabin, `Rafale-master-${side}`, {
+      at: [side * 0.235, 2.678, z - 0.05],
+      rotation: [0, 0, 0],
+      size: [0.07, 0.022],
+      thick: 0.012,
+      screws: false,
+      look,
+      rows: [side > 0 ? 'c:ALARM/#8f2d25 c:FIRE' : 'c:CAUT/#b67c28 c:TEST'],
+    });
   // Wide chamfered HUD glass with two supports. No painted marks: the client draws collimated
   // symbology through it (visual.hud).
   const hud = group(cabin, 'Rafale-HUD', [0, 2.72, 4.83]),
@@ -1029,298 +971,213 @@ function rafaleCockpit(root, m) {
   sheet(ud, hc, m.glass, [0, 0, -1]);
   const hudOutline = [hud, hc];
   // A hairline edge: the combiner has no frame of its own, only the brackets.
-  outline(ud, hc, 0.0012, button);
+  outline(ud, hc, 0.0012, black);
   for (const side of [-1, 1]) {
-    const plate = [
-      [side * 0.135, 0.022, -0.003],
-      [side * 0.162, 0.17, -0.003],
-      [side * 0.186, 0.165, -0.003],
-      [side * 0.158, -0.005, -0.003],
+    // Each bracket is a tapered plate standing on the coaming, with a clamp at its head.
+    const bracket = [
+      [side * 0.128, -0.03],
+      [side * 0.158, 0.165],
+      [side * 0.186, 0.165],
+      [side * 0.176, -0.03],
     ];
-    sheet(ud, plate, black, [0, 0, -1]);
-    sheet(ud, [...plate].reverse(), black, [0, 0, 1]);
-    ud.rod([side * 0.13, -0.12, -0.15], [side * 0.145, 0.01, 0], 0.012, button);
+    for (const [dz, n] of [
+      [-0.008, -1],
+      [0.03, 1],
+    ])
+      sheet(
+        ud,
+        bracket.map((p) => [...p, dz]),
+        black,
+        [0, 0, n],
+      );
+    for (const i of [0, 1, 2]) {
+      const [a, b] = [bracket[i], bracket[i + 1]];
+      quad(ud, [...a, -0.008], [...b, -0.008], [...b, 0.03], [...a, 0.03], black, [
+        i === 0 ? -side : i === 2 ? side : 0,
+        i === 1 ? 1 : 0,
+        0,
+      ]);
+    }
+    ud.box([0.026, 0.02, 0.012], [side * 0.172, 0.17, -0.004], pad);
   }
-  // Put the projector forward of the panel, under the windscreen coaming, low enough that the
-  // eye does not see it through the glass. Its housing below the combiner's rear edge obscures
-  // the HLD from the pilot eye.
+  // The projector is forward of the panel under the windscreen coaming, low enough that the eye
+  // does not see it through the glass.
   beveledBox(ud, [0.27, 0.07, 0.26], [0, -0.075, 0.29], black, 0.01);
   ud.finish();
-  // Floor, front bulkhead and side walls stay inside the forebody and below the sill bridges;
-  // full-width boxes used to show through the belly and along the canopy rail.
-  d.box([0.56, 0.04, 1.88], [0, 1.48, 4.07], panel);
-  sheet(
-    d,
-    [
-      [-0.3, 1.55],
-      [0.3, 1.55],
-      [0.42, 1.75],
-      [0.45, 2.09],
-      [-0.45, 2.09],
-      [-0.42, 1.75],
-    ].map(([x, y]) => [x, y, 5.16]),
-    panel,
-    [0, 0, -1],
-  );
-  // Fit: dark liners follow the skin from the floor up to the canopy sill, the console tops and the
-  // floor run out to them and a bulkhead closes the nose ahead of the pedals, so no painted skin
-  // shows beside the consoles, around the panel or along the sill (it did all round the old
-  // sloped side walls).
-  sillLiner(d, root, {
-    zFrom: 3.4,
-    zTo: 5.17,
-    yFrom: 1.47,
-    yTo: 2.55,
-    material: panel,
-    zSteps: 20,
-    inset: 0.02,
+  // The mirror at the top of the windscreen bow (in-flight self-portrait, EC solo display).
+  bowMirror(d, [0, 3.128, 4.672], [0.15, 0.05], {
+    shell: black,
+    glass: mat('Rafale-mirror', '#6f8791', { metalness: 0.5, roughness: 0.18 }),
+    tilt: [0.12, 0, 0],
   });
-  consoleShelf(d, root, {
-    zFrom: 3.38,
-    zTo: 4.72,
-    y: 2.005,
-    x: 0.47,
-    material: panel,
-    inset: 0.025,
-  });
-  consoleShelf(d, root, {
-    zFrom: 3.4,
-    zTo: 5.17,
-    y: 1.498,
-    x: 0.27,
-    material: panel,
-    steps: 10,
-    inset: 0.025,
-  });
-  cockpitBulkhead(d, root, { z: 5.17, yFrom: 1.47, yTo: 2.42, material: panel });
   // Below the head-level display (Rafale C, redskin83 on Flickr; Rafale B front seat, Gilles
-  // Galvao for Master194): a wide faceted box right under the HLD, its black face with three small
-  // knobs along the top and a recessed plate, then the housing narrowing between the knees to a
-  // thin silver bar and a small grille, a near-black knee well either side.
-  beveledBox(d, [0.235, 0.15, 0.155], [0, 2.272, 4.8425], button, 0.012);
-  d.box([0.205, 0.122, 0.004], [0, 2.268, 4.7635], black);
-  for (const x of [-0.055, 0, 0.055])
-    d.add(new T.CylinderGeometry(0.0065, 0.0065, 0.01, 12).rotateX(Math.PI / 2), panel, [
-      x,
-      2.316,
-      4.758,
-    ]);
-  d.box([0.12, 0.05, 0.003], [0, 2.24, 4.761], panel);
-  beveledBox(d, [0.165, 0.22, 0.13], [0, 2.09, 4.85], button, 0.012);
-  beveledBox(d, [0.13, 0.34, 0.1], [0, 1.81, 4.9], button, 0.01);
-  d.add(bar([-0.085, 1.975, 4.779], [0.085, 1.975, 4.779], 0.0045, 12), m.metal);
+  // Galvao for Master194): a faceted box with three small knobs over a plate, then the housing
+  // narrowing between the knees to a silver bar and a small grille.
+  beveledBox(d, [0.235, 0.17, 0.155], [0, 2.262, 4.8425], panel, 0.012);
+  controlPanel(cabin, 'Rafale-pedestal-face', {
+    at: [0, 2.262, 4.764],
+    rotation: [0, 0, 0],
+    size: [0.212, 0.148],
+    look,
+    rows: [
+      { row: 'k:LUM k:CTR k:VOL', h: 1 },
+      { row: 'w:ILS_110.30 w:TCN_47X', h: 0.6 },
+      { row: 'b b b b b', h: 0.65 },
+    ],
+  });
+  beveledBox(d, [0.165, 0.26, 0.13], [0, 2.07, 4.85], panel, 0.012);
+  beveledBox(d, [0.13, 0.36, 0.1], [0, 1.8, 4.9], panel, 0.01);
+  d.add(bar([-0.085, 1.975, 4.779], [0.085, 1.975, 4.779], 0.0045, 10), m.metal);
   d.box([0.01, 0.022, 0.006], [0, 1.958, 4.782], m.metal);
-  d.box([0.09, 0.05, 0.004], [0, 1.915, 4.848], black);
-  for (let i = 0; i < 4; i++) d.box([0.08, 0.003, 0.004], [0, 1.897 + i * 0.012, 4.845], panel);
-  for (const side of [-1, 1])
-    sheet(
+  controlPanel(cabin, 'Rafale-pedestal-grille', {
+    at: [0, 2.075, 4.784],
+    rotation: [0, 0, 0],
+    size: [0.13, 0.13],
+    look,
+    rows: ['o o', 't:PITOT t:DEFROST'],
+  });
+  // The strip beside each knee, from under the side displays down to the console (Rafale C
+  // photograph, redskin83; Rafale B front seat, Master194). Local y runs up it.
+  const lean = 0.22,
+    stripAt = [0.335, 2.175, 4.845],
+    strips = {};
+  for (const side of [-1, 1]) {
+    const front = group(cabin, `Rafale-front-console-${side}`, [
+      side * stripAt[0],
+      stripAt[1],
+      stripAt[2],
+    ]);
+    front.rotation.x = lean;
+    strips[side] = front;
+    // Its case runs back into the main panel, which carries it.
+    beveledBox(
       d,
-      [
-        [side * 0.07, 1.6, 5.152],
-        [side * 0.27, 1.6, 5.152],
-        [side * 0.27, 2.27, 5.152],
-        [side * 0.07, 2.27, 5.152],
-      ],
-      black,
-      [0, 0, -1],
-    );
-  // The side-stick and the throttle stand high, on raised blocks at the front of the side
-  // consoles, just under the canopy sill (FlightGlobal flight test; Rafale C cockpit photograph):
-  // the stick's on the right, the throttle quadrant's on the left, both outboard of the seat.
-  beveledBox(d, [0.11, 0.195, 0.27], [-0.335, 2.1025, 4.43], button, 0.01);
-  beveledBox(d, [0.11, 0.185, 0.3], [0.335, 2.0975, 4.4], button, 0.01);
-  d.box([0.07, 0.004, 0.11], [0.32, 2.191, 4.37], black);
-  for (const side of [-1, 1]) {
-    d.box([0.2, 0.15, 1.35], [side * 0.37, 1.93, 4.05], panel);
-    const g = group(cabin, `Rafale-console-${side}`, [side * 0.37, 2.01, 4.03]);
-    g.rotation.x = Math.PI / 2;
-    const gd = detailKit(g, g.name);
-    for (const [i, label] of (side === 1
-      ? ['FUEL', 'START', 'COMM', 'POWER']
-      : ['LIGHT', 'CANOPY', 'OXY', 'ECS']
-    ).entries()) {
-      const v = 0.47 - i * 0.29;
-      gd.box([0.18, 0.26, 0.008], [0, v, 0], panel);
-      outline(
-        gd,
-        [
-          [-0.087, v - 0.125, -0.006],
-          [0.087, v - 0.125, -0.006],
-          [0.087, v + 0.125, -0.006],
-          [-0.087, v + 0.125, -0.006],
-        ],
-        0.0015,
-        black,
-      );
-      gd.text(label, [0, v + 0.085, -0.009], 0.008, Math.PI, ink);
-      // The START and CANOPY plates carry stations (end of this function).
-      const station = i === 1;
-      for (const x of [-0.05, 0.05]) {
-        if (!station) {
-          gd.add(new T.CylinderGeometry(0.009, 0.01, 0.01, 16).rotateX(Math.PI / 2), black, [
-            x,
-            v - 0.04,
-            -0.009,
-          ]);
-          gd.add(bar([x, v + 0.015, -0.004], [x, v + 0.022, -0.02], 0.0016, 10, 0.0024), m.metal);
-        }
-        for (const y of [-0.112, 0.112])
-          gd.add(new T.CircleGeometry(0.003, 6).rotateY(Math.PI), black, [x * 1.5, v + y, -0.007]);
-      }
-    }
-    gd.finish();
-    // The lower panel strip beside each knee, from under the side screens down to the console
-    // (Rafale C photograph, redskin83; Rafale B front seat, Master194): black faceplates with
-    // white legends. Face-local y runs up the strip, x is the body's x.
-    const front = group(cabin, `Rafale-front-console-${side}`, [side * 0.335, 2.135, 4.84]);
-    front.rotation.x = 0.22;
-    const fd = detailKit(front, front.name),
-      FP = partPalette(),
-      face = -0.0125,
-      plateAt = (v, h) => fd.box([0.148, h, 0.003], [0, v, face - 0.0015], black),
-      write = (label, u, v, size = 0.0055) =>
-        fd.text(label, [u, v, face - 0.0035], size, Math.PI, ink),
-      pushButton = (u, v, r, material) =>
-        fd.add(new T.CylinderGeometry(r, r, 0.008, 16).rotateX(Math.PI / 2), material, [
-          u,
-          v,
-          face - 0.004,
-        ]),
-      stripes = (u, v, w) => {
-        for (const k of [-1, 0, 1])
-          fd.add(
-            place(
-              new T.BoxGeometry(w * 0.16, w, 0.002),
-              [u + k * w * 0.32, v, face - 0.0085],
-              [0, 0, 0.7],
-            ),
-            FP.black,
-          );
-      };
-    beveledBox(fd, [0.16, 0.28, 0.025], [0, 0, 0], button, 0.006);
-    if (side === 1) {
-      // STORES jettison: the big yellow striped push button and its selector.
-      plateAt(0.105, 0.055);
-      pushButton(-0.022, 0.102, 0.017, FP.yellow);
-      stripes(-0.022, 0.102, 0.022);
-      fd.add(new T.CylinderGeometry(0.007, 0.007, 0.012, 12).rotateX(Math.PI / 2), FP.black, [
-        0.045,
-        0.1,
-        face - 0.006,
-      ]);
-      write('STORES', 0.04, 0.122, 0.0045);
-      // Gear, hook and refuelling probe: the gear lever's slot inboard, a square indicator, the
-      // HOOK switch under its striped cover outboard, the probe switch under them.
-      plateAt(0.022, 0.1);
-      fd.box([0.01, 0.06, 0.002], [-0.042, 0.03, face - 0.0035], FP.black);
-      fd.box([0.016, 0.01, 0.01], [-0.042, 0.066, face - 0.005], FP.black);
-      fd.box([0.022, 0.02, 0.004], [0, 0.04, face - 0.004], panel);
-      fd.box([0.024, 0.024, 0.006], [0.045, 0.04, face - 0.005], FP.yellow);
-      stripes(0.045, 0.04, 0.02);
-      write('HOOK', 0.045, 0.06, 0.0045);
-      fd.add(bar([0, -0.004, face - 0.002], [0, 0.004, face - 0.018], 0.0018, 10), m.metal);
-      write('RFL', 0.02, -0.004, 0.0045);
-      // Electrical and flight-control restart selector.
-      plateAt(-0.052, 0.045);
-      fd.add(new T.CylinderGeometry(0.01, 0.011, 0.012, 14).rotateX(Math.PI / 2), FP.black, [
-        0,
-        -0.055,
-        face - 0.006,
-      ]);
-      for (const u of [-0.045, 0.045])
-        fd.box([0.016, 0.016, 0.005], [u, -0.045, face - 0.004], panel);
-      // Auxiliary engine control: two small red-capped levers, IDLE / STOP.
-      plateAt(-0.11, 0.05);
-      for (const u of [-0.012, 0.012]) {
-        fd.add(bar([u, -0.12, face - 0.002], [u, -0.1, face - 0.014], 0.0022, 10), m.metal);
-        fd.add(place(roundedBox([0.008, 0.012, 0.008], 0.002), [u, -0.098, face - 0.016]), FP.red);
-      }
-      write('IDLE STOP', 0.0, -0.133, 0.004);
-    } else {
-      // The guarded switch at the top (the flap switch station, below) and the framed
-      // automatic-recovery button beside it.
-      plateAt(0.105, 0.055);
-      fd.box([0.026, 0.026, 0.003], [-0.03, 0.1, face - 0.003], FP.yellow);
-      fd.box([0.018, 0.018, 0.005], [-0.03, 0.1, face - 0.0045], FP.black);
-      // Two small square standby screens, one above the other.
-      for (const v of [0.045, -0.015]) {
-        fd.box([0.062, 0.054, 0.006], [0, v, face - 0.003], FP.black);
-        fd.box([0.048, 0.04, 0.002], [0, v, face - 0.0065], button);
-      }
-      plateAt(-0.11, 0.05);
-    }
-    fd.finish();
+      [0.15, 0.284, 0.084],
+      [side * stripAt[0], stripAt[1] - 0.009, stripAt[2] + 0.041],
+      panel,
+      0.004,
+    ).rotation.x = lean;
+    controlPanel(front, `Rafale-front-face-${side}`, {
+      rotation: [0, 0, 0],
+      size: [0.156, 0.29],
+      thick: 0.0125,
+      look,
+      rows:
+        side > 0
+          ? [
+              // Stores jettison over the gear lever, arrester hook and probe switches; restart
+              // selector; the two auxiliary engine levers.
+              { row: 'h:EMGY K:STORES', h: 1 },
+              { row: 'g:HOOK/yellow x', h: 1.25 },
+              { row: 't:RFL t:NWS x', h: 0.8 },
+              { row: 'k:FCS b b', h: 0.8 },
+              { row: 'g:IDLE_1 g:IDLE_2', h: 0.9 },
+            ]
+          : [
+              { row: 'x h:RECOV', h: 1 },
+              { row: 'x', h: 1.25 },
+              { row: 'b b b b', h: 0.55 },
+              { row: 'k:SPOT k:FLOOD k:NVG', h: 0.95 },
+              { row: 'c:PROBE/#5c9c69 c:DOORS c:LIGHTS', h: 0.55 },
+            ],
+      // The gear lever's slot, inboard of the hook switch.
+      draw:
+        side > 0
+          ? () => artBox(42, -38, 12, 62, '#0b0d0e', 'rx="4"') + artText('TRAIN', 42, -2, 4.4)
+          : undefined,
+    });
   }
-  // F16F seat: large black headbox, angular side shells, separated cushions and harness straps.
-  for (const side of [-1, 1]) d.box([0.054, 0.57, 0.36], [side * 0.164, 1.773, 4.21], black);
-  const sg = group(cabin, 'Rafale-F16F', [0, 2.11, 4.13]);
-  sg.rotation.x = -0.5;
-  const sd = detailKit(sg, sg.name);
-  beveledBox(sd, [0.46, 0.14, 0.52], [0, -0.056, 0.15], seat).rotation.x = 0.36;
-  for (const side of [-1, 1])
-    beveledBox(sd, [0.066, 0.08, 0.43], [side * 0.197, 0.008, 0.141], seat, 0.017).rotation.x =
-      0.36;
-  beveledBox(sd, [0.42, 0.72, 0.14], [0, 0.4, -0.1], seat);
-  beveledBox(sd, [0.35, 0.31, 0.21], [0, 0.95, -0.13], black, 0.015);
+  glassScreen(strips[-1], 'Rafale-radio', {
+    at: [0, 0.042, -0.0165],
+    size: [0.112, 0.048],
+    page: 'text',
+    style: 'mono',
+    lines: ['V/UHF 251.600', 'UHF   243.000'],
+    bezel: { width: 0.006, depth: 0.007, colour: '#121517' },
+  });
+  // Side consoles. Outboard runs a column of panels; inboard stand the raised blocks of the
+  // side-stick (right) and throttles (left), just under the canopy sill, each with an armrest
+  // behind it (FlightGlobal flight test; Rafale C cockpit photograph).
+  const column = (side, name, x, width, front, list) =>
+    consolePanels(
+      cabin,
+      `Rafale-${name}-${side > 0 ? 'left' : 'right'}`,
+      { x: side * x, y: deck, front, width, look: flat },
+      list,
+    );
+  const outer = 0.463,
+    outerWide = 0.144,
+    inside = 0.334,
+    insideWide = 0.112;
+  column(1, 'outboard', outer, outerWide, 4.72, [
+    [0.17, { title: 'RADIO', rows: ['w:251.6 w:124.8', 'k:V/U k:UHF K:XPDR'] }],
+    [0.13, { title: 'CARBURANT', rows: ['k:FEED t:XFER t:DUMP'] }],
+    [0.15, { title: 'ELEC', rows: ['t:BAT t:ALT_1 t:ALT_2', 'b b b'] }],
+    // Aft of the throttle block, which would hide the switches from the eye beside it.
+    [0.15, { title: 'ENGINES', rows: ['x'] }],
+    [0.17, { title: 'SOUND', rows: ['k:TACAN k:MISSILE', 'k:ILS k:ALARM'] }],
+    [0.24, { rows: ['o', 't t t', 't t t'] }],
+    [0.22, { rows: ['b*4', 'b*4', 'b*4', 'b*4'] }],
+  ]);
+  column(-1, 'outboard', outer, outerWide, 4.72, [
+    [0.17, { title: 'LIGHTING', rows: ['k:PANEL k:DISPL', 'k:FORM t:NAV t:LAND'] }],
+    [0.16, { title: 'CLIM', rows: ['K:TEMP k:FLOW', 't:RAM t:DEMIST'] }],
+    [0.2, { title: 'CANOPY', rows: ['x'] }],
+    [0.16, { title: 'OXYGEN', rows: ['d o', 't:100% t:TEST'] }],
+    [0.16, { title: 'SPECTRA', rows: ['w:AUTO w:32', 'b b b'] }],
+    [0.17, { rows: ['b*4', 'b*4', 'b*4'] }],
+    [0.21, { rows: ['o', 'k k', 't t t'] }],
+  ]);
+  const block = { inboard: [0.115, 0.17, 0.3], y: deck + 0.085 };
   for (const side of [-1, 1]) {
-    sd.rod([side * 0.25, -0.1, -0.21], [side * 0.25, 1.11, -0.21], 0.021, m.metal);
-    beveledBox(sd, [0.05, 0.18, 0.48], [side * 0.25, -0.034, 0.15], black).rotation.x = 0.36;
-    sheet(
-      sd,
-      [
-        [side * 0.1, 0.73, -0.015],
-        [side * 0.15, 0.73, -0.015],
-        [side * 0.1, 0.11, 0.13],
-        [side * 0.05, 0.11, 0.13],
-      ],
-      belt,
-      [0, 0, 1],
-    );
-    sheet(
-      sd,
-      [
-        [side * 0.23, -0.044, 0.21],
-        [side * 0.23, 0.03, 0.25],
-        [0, 0.13, 0.19],
-        [0, 0.08, 0.14],
-      ],
-      belt,
-      [0, 1, 1],
-    );
-    beveledBox(sd, [0.065, 0.08, 0.045], [side * 0.12, 0.67, 0.02], m.metal, 0.007);
-  }
-  sd.add(
-    new T.CylinderGeometry(0.034, 0.034, 0.014, 16).rotateX(Math.PI / 2),
-    m.metal,
-    [0, 0.12, 0.2],
-  );
-  sd.box([0.056, 0.081, 0.036], [0, -0.049, 0.39], black);
-  sd.ring(0.049, 0.008, [0, 0.035, 0.39], amber);
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    sd.add(new T.SphereGeometry(0.0085, 6, 4), black, [
-      Math.sin(a) * 0.049,
-      0.035 + Math.cos(a) * 0.049,
-      0.39,
+    beveledBox(d, block.inboard, [side * inside, block.y, 4.41], panel, 0.014);
+    column(side, 'inboard', inside, insideWide, 4.72, [
+      [0.13, side > 0 ? { rows: ['t:TRIM t:YAW', 'k k'] } : { rows: ['t:CDVE t:AP', 'b b b'] }],
+    ]);
+    // The armrest: a padded top on a post, its front edge at the back of the block.
+    const from = side > 0 ? 4.13 : 4.17;
+    beveledBox(d, [0.092, 0.042, 0.29], [side * 0.332, deck + 0.128, from - 0.145], pad, 0.016);
+    beveledBox(d, [0.05, 0.11, 0.07], [side * 0.332, deck + 0.055, from - 0.19], panel, 0.008);
+    column(side, 'aft', inside, insideWide, 3.86, [
+      [0.18, { rows: side > 0 ? ['k:G_SUIT', 't t'] : ['d', 't t'] }],
+      [0.2, { rows: ['b*3', 'b*3', 'b*3', 'b*3'] }],
     ]);
   }
+  // The throttle's slot on its block.
+  d.box([0.085, 0.004, 0.17], [0.324, block.y + 0.087, 4.4], black);
+  // Mk 16F seat, laid back 29 degrees.
+  const seatGroup = group(cabin, 'Rafale-F16F', [0, 2.2, 4.12]),
+    sd = detailKit(seatGroup, seatGroup.name);
+  crewSeat(sd, 'martin', {
+    floor: 2.2 - floor,
+    recline: 0.5,
+    rake: 0.24,
+    palette: {
+      cushion: mat('Rafale-cushion', '#3b443c', { roughness: 0.94 }),
+      shell: mat('Rafale-seat-shell', '#24282a', { roughness: 0.75 }),
+      strap: mat('Rafale-harness', '#7c8278', { roughness: 0.95 }),
+    },
+  });
   sd.finish();
-  const stick = group(cabin, 'Rafale-stick', [-0.31, 2.02, 4.38]),
+  // The seat's mounting, from the floor up into the pan.
+  d.box([0.3, 0.62, 0.2], [0, floor + 0.31, 4.22], black);
+  // Everything on the blocks turns with its lever, in the materials of the shared grips.
+  const lifted = deck + 0.015;
+  const stick = group(cabin, 'Rafale-stick', [-0.31, lifted, 4.38]),
     st = detailKit(stick, stick.name);
   // The grip stands on its raised block, 2.5 cm outboard of the pivot, clear of the seat shell.
-  rafaleStickGeometry({ add: (g, material) => st.add(place(g, [-0.025, 0.18, 0]), material) });
-  st.add(bar([-0.025, 0, 0], [-0.025, 0.183, 0], 0.017, 14), partPalette().black);
+  rafaleStickGeometry({ add: (g, material) => st.add(place(g, [-0.025, 0.156, 0]), material) });
   st.finish();
   bindings.push(
     { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.12 },
     { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.1 },
   );
   for (let i = 0; i < 2; i++) {
-    const g = group(cabin, `Rafale-throttle-${i}`, [0.29 + i * 0.06, 2.02, 4.37]),
+    const g = group(cabin, `Rafale-throttle-${i}`, [0.294 + i * 0.06, lifted, 4.37]),
       gd = detailKit(g, g.name);
     // The Rafale's single throttle grip, split between the two engine levers: each lever carries
     // the half of the grip toward the other, so together they read as one handle.
-    rafaleThrottleGeometry(gd, i === 1 ? 1 : -1, 0.19);
+    rafaleThrottleGeometry(gd, i === 1 ? 1 : -1, 0.165);
     gd.finish();
     bindings.push({
       node: g.name,
@@ -1332,7 +1189,6 @@ function rafaleCockpit(root, m) {
     });
   }
   for (const side of [-1, 1]) {
-    d.box([0.13, 0.055, 0.27], [side * 0.32, 2.02, 4.03], black);
     const g = group(cabin, `Rafale-pedal-${side}`, [side * 0.15, 1.66, 4.96]),
       gd = detailKit(g, g.name);
     pedalGeometry(gd, { style: 'fighter', side, drop: 0.08, scale: 1.02, lean: 0.28 });
@@ -1347,64 +1203,63 @@ function rafaleCockpit(root, m) {
   }
   {
     // Mounted on the left strip, so it pivots in the strip's own tilted frame.
-    const strip = cabin.getObjectByName('Rafale-front-console-1'),
-      gear = group(strip, 'Rafale-gear-handle', [-0.042, 0.036, -0.0125]);
+    const gear = group(strips[1], 'Rafale-gear-handle', [-0.042, 0.038, -0.0125]);
     gear.userData.aircraftControl = {
       action: 'gear',
       motion: { property: 'rotation', axis: 'x', scale: -0.7, offset: 0.35 },
     };
     const gk = detailKit(gear, gear.name),
       GP = partPalette();
-    gk.add(bar([0, 0, 0], [0, 0, -0.026], 0.0042, 12), GP.alloy);
+    gk.add(bar([0, 0, 0], [0, 0, -0.03], 0.0042, 12), GP.alloy);
     for (const x of [-0.0048, 0.0048])
       gk.add(
         place(
-          new T.CylinderGeometry(0.0125, 0.0125, 0.0045, 20),
-          [x, 0, -0.034],
+          new T.CylinderGeometry(0.0145, 0.0145, 0.0052, 20),
+          [x, 0, -0.038],
           [0, 0, Math.PI / 2],
         ),
         GP.red,
       );
-    gk.add(
-      place(new T.CylinderGeometry(0.006, 0.006, 0.006, 12), [0, 0, -0.034], [0, 0, Math.PI / 2]),
-      GP.alloy,
-    );
     gk.finish();
   }
   {
     // Parking brake handle (AzurPoly Rafale manual, right-console figure, item 16 "Parking Brake
     // Handle"; Rafale B front cockpit photographs, Gilles Galvao/Master194): an unlabelled dark
     // grey grip with finger grooves, lying across a well at the inboard edge of the right console
-    // directly inboard of the canopy switch, against the seat. It hangs on a tube that runs aft
-    // under the console's inboard lip. No source shows how it moves; here it is hinged on that
-    // tube and lifts its outboard end to set the brake.
+    // against the seat. It hangs on a tube that runs aft under the console's inboard lip. No
+    // source shows how it moves; here it is hinged on that tube and lifts its outboard end to
+    // set the brake.
     const KP = partPalette(),
-      hinge = [-0.272, 2.012, 4.232];
-    // The well's fore and aft cheeks, and the tube aft to its bracket under the lip.
+      brakeZ = 4.222,
+      hinge = [-0.276, deck + 0.012, brakeZ];
     for (const dz of [-0.026, 0.026])
-      d.box([0.112, 0.016, 0.006], [-0.33, 2.022, 4.232 + dz], black);
-    d.add(bar([-0.265, 2.0, 4.215], [-0.265, 2.0, 3.99], 0.0055, 10), KP.grip);
-    d.box([0.016, 0.022, 0.014], [-0.262, 1.996, 3.985], black);
+      d.box([0.108, 0.016, 0.006], [-0.332, deck + 0.012, brakeZ + dz], black);
+    d.add(bar([-0.268, deck - 0.004, 4.21], [-0.268, deck - 0.004, 3.98], 0.0055, 8), black);
     const park = group(cabin, 'Rafale-park-brake', hinge);
     park.userData.aircraftControl = {
       action: 'brake',
       motion: { property: 'rotation', axis: 'z', scale: -0.55 },
     };
     const pk = detailKit(park, park.name);
-    pk.add(bar([0, 0, -0.019], [0, 0, 0.019], 0.009, 14), KP.grip);
+    pk.add(bar([0, 0, -0.019], [0, 0, 0.019], 0.009, 12), KP.panel);
     pk.add(place(roundedBox([0.094, 0.024, 0.034], 0.008), [-0.06, 0.016, 0]), KP.panel);
-    // Four finger grooves across the grip's aft face and a worn end cap outboard.
+    // Four finger grooves across the grip's aft face.
     for (let i = 0; i < 4; i++)
       pk.add(
         place(new T.BoxGeometry(0.009, 0.016, 0.004), [-0.03 - i * 0.017, 0.016, -0.0165]),
         KP.tread,
       );
-    pk.add(place(roundedBox([0.012, 0.026, 0.036], 0.005), [-0.106, 0.016, 0]), KP.steel);
     pk.finish();
   }
-  const lamp = group(cabin, 'Rafale-gear-lamp', [0.395, 2.3, z - 0.03]),
+  const frontAt = (side, u, v, out = 0.0155) => [
+    side * stripAt[0] + u,
+    stripAt[1] + v * Math.cos(lean) + out * Math.sin(lean),
+    stripAt[2] + v * Math.sin(lean) - out * Math.cos(lean),
+  ];
+  const lamp = group(cabin, 'Rafale-gear-lamp', frontAt(1, -0.066, 0.05, 0.014)),
     gp = detailKit(lamp, lamp.name);
-  gp.box([0.014, 0.012, 0.003], [0, 0, 0], green);
+  lamp.rotation.x = lean;
+  gp.box([0.011, 0.011, 0.003], [0, 0, 0], green);
   gp.finish();
   bindings.push({
     node: lamp.name,
@@ -1413,77 +1268,52 @@ function rafaleCockpit(root, m) {
     scale: 1,
     missing: 'hide',
   });
-  txt('GEAR', 0.395, 2.28, 0.006);
   d.finish();
   // Where the controls are (cockpit sources in reference-review.json and the lower-panel
-  // photographs above): the gear lever on the left lower strip (modelled above), a flap switch at
-  // the foot of the right strip, the parking brake on the right console beside the seat, the
-  // airbrake on the throttle grip, the engine master and start switches behind the throttle on
-  // the left console, the canopy handle on the right.
-  const frontAt = (side, u, v) => {
-      const a = 0.22;
-      return [
-        side * 0.335 + u,
-        2.135 + v * Math.cos(a) + 0.0155 * Math.sin(a),
-        4.84 + v * Math.sin(a) - 0.0155 * Math.cos(a),
-      ];
-    },
-    tilt = [0.22, 0, 0],
-    top = [Math.PI / 2, 0, 0],
-    plate = (side, dx) => [side * 0.37 + dx, 2.0145, 4.03 + 0.47 - 0.29 + 0.02];
-  const stations = [
-    {
-      action: 'flaps',
-      style: 'guarded',
-      scale: 0.9,
-      at: frontAt(-1, 0.038, 0.098),
-      rotation: tilt,
-      label: 'FLAPS',
-      labelAt: [0, 0.024, -0.002],
-      labelHeight: 0.0045,
-    },
-    {
-      action: 'speedBrake',
-      style: 'slider',
-      parent: 'Rafale-throttle-1',
-      at: [0.338, 2.3485, 4.356],
-      rotation: [Math.PI / 2, 0, 0],
-    },
-    {
-      action: 'engine',
-      style: 'guarded',
-      at: plate(1, -0.005),
-      rotation: top,
-      label: 'START',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 0,
-      style: 'guarded',
-      at: plate(1, 0.075),
-      rotation: top,
-      label: 'ENG L',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 1,
-      style: 'guarded',
-      at: plate(1, 0.035),
-      rotation: top,
-      label: 'ENG R',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'canopy',
-      style: 'canopy',
-      at: plate(-1, -0.045),
-      rotation: top,
-      label: 'CANOPY',
-      labelAt: [0, -0.045, -0.002],
-    },
-  ];
+  // photographs above): the gear lever on the left strip (modelled above), a flap switch at the
+  // head of the right strip, the parking brake on the right console beside the seat, the
+  // airbrake on the throttle grip, the engine master and start switches behind the throttle
+  // on the left console, the canopy handle on the right.
+  const top = [Math.PI / 2, 0, 0],
+    enginesZ = 4.72 - 0.17 - 0.13 - 0.15 - 0.075 - 0.008,
+    stations = [
+      {
+        action: 'flaps',
+        style: 'guarded',
+        scale: 0.9,
+        at: frontAt(-1, 0.036, 0.1),
+        rotation: [lean, 0, 0],
+        label: 'FLAPS',
+        labelAt: [0, 0.024, -0.002],
+        labelHeight: 0.0045,
+      },
+      {
+        action: 'speedBrake',
+        style: 'slider',
+        parent: 'Rafale-throttle-1',
+        at: [0.342, lifted + 0.3035, 4.356],
+        rotation: [Math.PI / 2, 0, 0],
+      },
+      ...[
+        [0, 'ENG L', 0.044],
+        [1, 'ENG R', 0],
+        [undefined, 'START', -0.044],
+      ].map(([engine, label, dx]) => ({
+        action: 'engine',
+        ...(engine === undefined ? {} : { engine }),
+        style: 'guarded',
+        at: [outer + dx, deck + 0.0045, enginesZ],
+        rotation: top,
+        label,
+        labelAt: [0, 0.03, -0.002],
+      })),
+      {
+        action: 'canopy',
+        style: 'canopy',
+        at: [-outer, deck + 0.0045, 4.72 - 0.17 - 0.16 - 0.1 - 0.006],
+        rotation: top,
+      },
+    ];
   return {
     nodes: ['cockpit'],
     sources,
@@ -1494,68 +1324,6 @@ function rafaleCockpit(root, m) {
   };
 }
 
-/** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's
- * column climbs the wall in 1 cm steps and stops below `yTo` where that side's skin ends or jumps
- * to another surface (a shoulder or chine outboard), so the liner meets the sill instead of
- * leaving a painted strip above its last row, and never reaches out through the skin. */
-function sillLiner(
-  d,
-  root,
-  { zFrom, zTo, yFrom, yTo, material, zSteps = 14, ySteps = 8, inset = 0.008 },
-) {
-  for (const side of [1, -1]) {
-    const columns = [];
-    for (let i = 0; i <= zSteps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / zSteps,
-        segments = skinSection(root, z);
-      let lo = yFrom,
-        last = wallAt(segments, yFrom, side);
-      if (last === undefined) {
-        columns.push(undefined);
-        continue;
-      }
-      for (let y = yFrom + 0.01; y <= yTo + 1e-9; y += 0.01) {
-        const x = wallAt(segments, y, side);
-        if (x === undefined || Math.abs(x - last) > 0.03) break;
-        lo = y;
-        last = x;
-      }
-      columns.push(
-        Array.from({ length: ySteps + 1 }, (_, j) => {
-          const y = yFrom + ((lo - yFrom) * j) / ySteps,
-            x = wallAt(segments, y, side);
-          return x === undefined ? undefined : [x - side * inset, y, z];
-        }),
-      );
-    }
-    for (let i = 0; i < zSteps; i++)
-      for (let j = 0; j < ySteps; j++) {
-        const corners = [
-          columns[i]?.[j],
-          columns[i + 1]?.[j],
-          columns[i + 1]?.[j + 1],
-          columns[i]?.[j + 1],
-        ];
-        if (corners.every(Boolean)) quad(d, ...corners, material, [-side, 0, 0]);
-      }
-  }
-}
-/** A console top at height `y` from its outboard edge `x` out to the skin, both sides. */
-function consoleShelf(d, root, { zFrom, zTo, y, x, material, steps = 8, inset = 0.008 }) {
-  for (const side of [1, -1]) {
-    const row = [];
-    for (let i = 0; i <= steps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / steps,
-        wall = wallAt(skinSection(root, z), y, side);
-      if (wall !== undefined) row.push([z, wall - side * inset]);
-    }
-    for (let i = 0; i + 1 < row.length; i++) {
-      const [z0, w0] = row[i],
-        [z1, w1] = row[i + 1];
-      quad(d, [side * x, y, z0], [side * x, y, z1], [w1, y, z1], [w0, y, z0], material, [0, 1, 0]);
-    }
-  }
-}
 /** Rafale side-stick (right console): a short pistol grip on a wide fixed base, its head canted
  * forward over the trigger, the thumb switches on the inboard (+X) flank. */
 function rafaleStickGeometry(d) {

@@ -194,6 +194,47 @@ from 4.6 to 3.8 ms and from 10.9 to 8.8 ms, and circling at 250 m/s from 5.0 to 
 to the last pixel. `renderer.drawListInfo` counts both kinds for the last frame, and
 `listRenderGroups: false` turns it off (`?drawLists=0` in World Explorer).
 
+What stands behind a building need not be drawn either. In a street nearly everything in the view
+volume is behind the first row of houses: at eye height in central Osaka at High, 93% of the
+opaque draws left nothing on screen. On WebGL the renderer works that out on the main thread
+before it draws (the GPU's own answer comes frames late, and asking for it can lock up WebKit).
+Content states the upright solids standing in it as `userData.renderSolids` (`RENDER_SOLIDS`, with
+the layout of `RenderSolids`: an outline, a foot and a top); each frame the few hundred that cover
+most of the view are drawn into a small picture of depths, and a render group, a draw or a part of
+a large mesh whose bounds lie wholly behind that picture is left out. It errs one way only: a gap
+between two houses keeps what shows through it. Shadow maps and reflection captures are drawn
+whole. State no more than is solid from every side (the eaves of a pitched roof, not its ridge),
+`roofed` as 0 for a building round a courtyard, and `seeThrough(solid)` for one that opens up, such
+as a shop with its rooms shown. On a slope begin at the lowest ground round the outline: a gap under
+the platform, at eye height, let half a hillside street through. Generated buildings come with
+theirs. A solid hides nothing until it has stood for 0.6 s, since tiles
+dissolve in. Where the picture hides less than it costs, as in a flight over the roofs, it is made
+for one frame in 15 until that changes.
+
+A large mesh is one draw, seen or not, near or far. Its geometry can say which triangles stand
+where (`geometry.userData.renderParts`, `RENDER_PARTS`; `partitionIndex` puts an index in that
+order), and the renderer then draws only the parts in sight. The same parts can come in coarser
+versions made of the same vertices, as further runs of the index past the geometry's draw range:
+each part is drawn at the coarsest version that strays from the mesh as built by less than 0.6 of a
+pixel, so 10 cm from about 200 m on in a view 1,460 pixels high. The draw range is opened for the
+frame's own draws alone, so collision, shadow maps and WebGPU see the mesh as built. Terrain's
+street and land-cover workers make both (see
+[surface rendering](surface-rendering.md#shared-rendering-api)).
+
+A structure of thousands of triangles that casts (a tile's bridges and ramps) can have runs of its
+own for shadow maps, `renderParts.shadow`: they hold to its shape and not to its normals or colors.
+`castStructure(mesh)` has each of the sun's maps draw the smallest version that strays from the mesh
+by no more than a texel, and offsets its depth so that a wall drawn from both sides does not shade
+itself (WebGL).
+
+In that Osaka street a frame went from 1,470 draws and 9.7 million triangles to 390 and 2.1
+million, its GPU time from 9.6 to 3.6 ms and its main thread's from 6.6 to 5.8 ms, 1.4 ms of it
+spent finding what to leave out; 107 of 3.7 million pixels differed by more than two levels of
+255, from the coarser parts. Over the same city from 260 m the triangles went from 9.9 to 6.7
+million and the GPU time from 9.1 to 7.8 ms, for half a millisecond more of the main thread
+(2026-12-22, Apple M5 Max, 2528x1463). `renderer.hiddenCullingInfo` counts both for the last frame,
+and `cullHidden: false` turns both off (`?hidden=0` in World Explorer).
+
 The sun's focused shadow map is a second walk and a second set of draws, and from high up or at
 night it need not be made every frame: see [sky](sky.md) for when it stands instead
 (`holdShadows`, `?shadowHold=0` in World Explorer). Held over Osaka from 1,400 m at High, a
@@ -243,7 +284,23 @@ mesh of the whole body (glass left out, so light still falls through the windows
 car instead of 248. Standing on a downtown Seattle street at High, eight such cars had taken half of
 the shadow pass's 1,000 draws and the frame had 1,900; with them merged it has 1,170, the picture
 the same to a few hundred edge pixels. The merge runs in 3 ms slices, 15 ms in all. Cars parked
-where a viewer can board them stay as authored, so they are the dear ones (`parkedCarReach`).
+where a viewer can board them keep their meshes in the view, so they are the dear ones there
+(`parkedCarReach`); their shadows are cast by part, below.
+
+Traffic past the reach of those models is drawn as instanced proxies, a batch for every size of car,
+and casts its shadows from batches of its own: three for all sizes of car (a tall one, a hatchback
+and a saloon, each stretched to its car's size) and one for each kind of bus, cycle, rail car and
+boat. Eighty cars on a Seattle avenue add three draws and 12,000 triangles to a shadow map. In
+flight, where the map stands between drawings, they cast nothing.
+
+Every vehicle on land drawn in full casts by part: `castByPart` (molen-ambient's client) gives a
+model one caster for its body and one for each part that moves or comes off by itself, in place of
+each of its meshes. A car has its wheels, doors, hood and trunk apart, and its glass, which breaks
+pane by pane: a parked car took 126 draws in each shadow map it fell in and takes 16, for the same
+triangles, so a door's shadow still opens with the door. A rail car has its two trucks: six freight
+cars took 166 and take 18. The shapes are made as the model loads, in 3 ms slices, and hold about
+0.45 MB a car. No view draws them, only shadow maps (`castOnly`, see [the sky guide](sky.md)); the
+view still draws the models mesh by mesh.
 
 Far detail stops drawing: a surface tile's signs, fixtures,
 signal lenses, markings and parked cars past their draw distance (`updateDetail`, see
@@ -424,6 +481,30 @@ pixels and its old entries are pruned. Store failures fall back to baking. `crea
 and `mountEarthView` accept the store as `materialStore`; World Explorer passes the IndexedDB store
 unless `materialCache=0`.
 
+On Macs and PCs, WebGL views draw generated buildings with two shared materials: one for every
+wall, roof and piece of trim, one for glass. Their textures are layers of two compressed texture
+arrays, and each vertex carries the number of its surface, so a cell of buildings takes two draws
+however many surfaces it has. Pass `materialLayers: createMaterialLayers(renderer)`
+(`@bendyline/molen-client`) to `createEarthWorldgen`; `mountEarthView` does so itself. Hosts that
+compose their own renderers use `createLayeredMaterialSet(resolver, layers)` from
+`@bendyline/molen-worldgen/client` in place of `createResolvedMaterialSet`.
+
+- A layer is 512 pixels a side and takes 350 KB of GPU memory with its smaller levels, which is what
+  an uncompressed texture takes at 256. The page keeps no copy of it in its heap. Pass `size` to
+  `createMaterialLayers` to change it: 1024 takes four times as much.
+- A texture that finishes baking fills its layer, and the walls that use it change from their flat
+  color in the next frame. No material changes, so no shader is built.
+- Rough surfaces share one more layer, a fine grain seen from a few meters away. Landmarks take it
+  too, where they have no texture of their own: pass the set's `grainModel` to
+  `StructureModelLibrary` or `StructureLodStreamer` as `finishSurface`.
+- Cutout screens and pixel art keep materials of their own, as do all surfaces where the arrays
+  are not available: on WebGPU, and on phones, whose GPUs do not read the BC5 and BC7 formats.
+  `createMaterialLayers` returns undefined there, which `materialLayers` accepts.
+- Decorators (`buildingDecorator`) are called once, for the shared material, with the slot `wall`.
+
+World Explorer takes `materialLayers=0` to give each surface its own material, for comparison, and
+`materialSize=` for the size of a layer.
+
 Terrain and content bytes persist the same way through a `BlockCache` from
 `@bendyline/molen-pack/cache`, passed to `mountEarthView` as `byteCache` (see
 [the Earth view](earth-view.md)). It saves network and decompression time, not frame time: decoding
@@ -459,6 +540,12 @@ A model whose near levels draw leaf cards chooses them by 160 m cells while the 
 their reach, and a closed canopy gives its cards up sooner than open ground (see
 [World generation](worldgen.md), `detailCells`): over dense forest the cards, not the tree count,
 were most of the GPU's frame.
+On WebGL the plants of a cell are drawn together from a distance, whatever their species: one draw
+covers every species the camera is far enough from to see at its distant level, and each of the
+others keeps its own. Over central Osaka that took a frame at High from 1,390 draws to 901 and the
+renderer's share of the main thread from 4.9 ms to 3.4 ms; at street level in a Seattle suburb,
+where most plants are near, it saved 94 draws of 564. See `mergeDistant` in
+[World generation](worldgen.md).
 On WebGPU, three.js keys an `InstancedMesh`'s node state by the mesh (about 11 ms of main thread
 for a plant batch, per draw target and material) and declared its matrices as a uniform array sized
 to the batch and named after its node, so every batch also compiled a GPU pipeline of its own; when a
@@ -486,6 +573,10 @@ of retrying complete traversals with progressively relaxed thresholds. A 15% coa
 hysteresis band retains detail near boundaries. Pass `previousTiles` when using the standalone
 selector; the stream supplies its previous selection automatically. Pitched views use a
 conservative field of view to retain ground beneath the camera.
+
+A camera looking steeply down sees only the ground below it, though every tile of the circle round
+it passes the horizontal test. When the leaf budget runs short, tiles beyond what the picture
+reaches rank at a quarter of their error, so the ground on screen reaches its finest level first.
 
 A view that wants more tiles than `maxSelectedTiles` spends all of them, and what the nearest
 ground needs changes by a refinement or two as the camera moves. Those tiles then come out of
@@ -668,6 +759,19 @@ models drawn only at near detail) is never solid, and the tree splits at each le
 median rather than sorting, so a rebuild of that size takes milliseconds rather than most of a second.
 
 ## Measurement
+
+`pnpm views`, in the engine repository, draws a fixed set of World Explorer views on your own GPU:
+street, suburb and flight, day and night, at High and Balanced. Each leaves a picture and its
+numbers (draws, triangles, GPU and main-thread time, GPU buffers and textures, JavaScript memory)
+in `.artifacts/test-views/`, and is held to the limits recorded beside it. `--label=after
+--compare=before` sets a run beside an earlier one, `--views=osaka-street` runs some of them, and
+`--extra=hidden:0` adds World Explorer switches to every view. Times are held to their limits only on
+the GPU those were recorded on, and loosely: one frame's GPU time differs by a third from run to run.
+On a Mac, Chrome splits a frame after sixteen render passes or 400 MB of buffers and textures, and
+`EXT_disjoint_timer_query` adds up the parts, counting twice where they overlap. Another program
+that keeps the GPU busy can double the reading that way without a frame coming later. If you add
+passes of your own, keep the frame well under sixteen, shadow maps and Molen's screen effects (six)
+included: automatic quality goes by the same timer.
 
 World Explorer enables elevation workers, shared admission and shader warmup by default.
 For controlled comparisons, query flags `elevationWorker=0`, `materialWorker=0`, `admission=0` and `warmup=0`

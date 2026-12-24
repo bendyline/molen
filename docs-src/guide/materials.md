@@ -83,6 +83,8 @@ evidence across environments rather than a proof across JS engines; see
 - Each node has an optional `input` (single upstream node) or `inputs` (named, e.g. blend's `b`).
 - `outputs` maps PBR slots (baseColor, roughness, metalness, normal, emissive, ao) to node ids.
 - Cycles are a validation error naming the path.
+- Noise and worley nodes repeat without a seam when a whole number of their cells fits the texture:
+  give them a whole-number `scale`, and tile counts that are whole numbers too.
 - Optional `alphaTest: 0.5` renders base-color RGBA alpha as cutout holes; ramps accept `#rrggbbaa`. Omitted graphs remain opaque. Cutouts write depth normally and do not use blended transparency.
 - For fine porous surfaces, `alphaCoverage: true` uses mipmapped alpha blending. It preserves average open area when holes become smaller than a pixel, avoiding repeating interference bands. It requires `baseColor` and cannot be combined with `alphaTest`. Portable glTF graph fallbacks use the same standard `BLEND` mode. As with other transparent materials, intersecting layers need appropriate geometry grouping and sorting; review them from both sides.
 
@@ -120,6 +122,10 @@ The client resolves materialRefs at load time:
   (through the same provider gltf assets use), CPU-bakes it, and uploads the slots onto a
   `MeshStandardMaterial`. Works in the live client and in `molen shot` (the capture server
   serves the doc). A bad ref falls back to grey with a warning — it never blanks the scene.
+
+Generated buildings can bake the same documents another way, as layers of a texture array that many
+surfaces share (`MaterialResolver.bakeSurface`): larger, block-compressed, with roughness beside the
+color. See [Graphics performance](graphics-performance.md).
 
 The client stores a constant roughness or metalness channel as an exact numeric factor
 instead of allocating a map. It checks the sampled channel (roughness G, metalness B),

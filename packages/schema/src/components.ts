@@ -2508,6 +2508,18 @@ registerComponent(
       .describe(
         'Meters of lying snow under the vehicle (the weather snow cover, less what a ploughed road clears); absent on bare ground.',
       ),
+    floating: num
+      .nonnegative()
+      .optional()
+      .describe(
+        "On runners: meters the ground has dropped away under a body falling freely, taken up by the rider's legs or the sled's springs while the runners stay on the snow; past what those can reach it takes off. Present only while above zero.",
+      ),
+    fallen: num
+      .nonnegative()
+      .optional()
+      .describe(
+        'A skier or snowboarder down after a hard landing or a hit: seconds until they are up again, counting once they have slid to a stop. Down they neither steer nor push. Present only while above zero.',
+      ),
     stuck: z
       .boolean()
       .optional()
@@ -2539,9 +2551,35 @@ registerComponent(
           .string()
           .optional()
           .describe("The host track guide's reference for the piece of track under the head."),
+        turned: z
+          .boolean()
+          .optional()
+          .describe(
+            'The leader itself faces the rear of the train: its yaw is half a turn round from the way its trail runs.',
+          ),
+        emergency: z
+          .boolean()
+          .optional()
+          .describe('The brakes are on in emergency until the train stands: cars of it derailed.'),
       })
       .optional()
       .describe('Track-guided vehicles (spec.rail with a host track guide): where the rails ran.'),
+    derailed: z
+      .strictObject({
+        lean: num.describe(
+          'Roll the car settles to where it lies, radians, right side down positive.',
+        ),
+      })
+      .optional()
+      .describe(
+        'Rail vehicles: off the rails, thrown by a collision, a curve taken too fast or the end of its track. It slides to rest and lies there until it is re-railed.',
+      ),
+    uncoupledFrom: z
+      .string()
+      .optional()
+      .describe(
+        'Rail vehicles: the car its coupler was just opened from. The two push each other without coupling until they have drawn apart.',
+      ),
   }),
   {
     description:
@@ -2652,7 +2690,7 @@ registerComponent(
   }),
   {
     description:
-      "A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes.",
+      "A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail.",
     owner: 'kernel/vehicles',
     examples: [{ leader: 'train-1-loco', offset: 21.5 }],
     docsRef: 'guide/vehicles.md',
@@ -2885,6 +2923,20 @@ const airplanePhysicsSchema = z.strictObject(
       .optional()
       .describe(
         'Sustained positive g the pilot holds before vision dims. Default 4.5, or 6.5 when maxLoadFactor is 7.5 or more.',
+      ),
+    footLaunch: z
+      .strictObject({
+        runSpeed: num.positive().describe('Fastest run in m/s.'),
+        acceleration: num.positive().describe('How fast the run gathers, in m/s².'),
+      })
+      .optional()
+      .describe(
+        "Launched and landed on foot (a hang glider): on the ground the power input is the pilot's run.",
+      ),
+    trimIncidence: num
+      .optional()
+      .describe(
+        'Angle of attack in radians the wing trims itself to, hands off: a weight-shift wing, whose stick sets a speed. Default: holds the flight path.',
       ),
     surfaces: z
       .object({
@@ -3328,7 +3380,9 @@ const aircraftSpecSchema = z
       pilotEye: vec3,
       engine: aircraftEngineSchema
         .optional()
-        .describe('Single engine, implicitly named main. Supply exactly one of engine or engines.'),
+        .describe(
+          'Single engine, implicitly named main. Supply engine or engines, not both; an airplane with neither is a glider.',
+        ),
       engines: z
         .array(aircraftEngineSchema.extend({ id: aircraftEngineId }))
         .min(1)
@@ -3347,6 +3401,33 @@ const aircraftSpecSchema = z
         .optional()
         .describe('Fictional fixed-gear airplane with powered hover in place of wing physics.'),
       helicopter: helicopterPhysicsSchema.optional(),
+      harness: z
+        .strictObject({
+          settle: num
+            .min(0)
+            .optional()
+            .describe('Meters the craft is set down lower with nobody under it. Default 0.'),
+          eye: vec3.describe("The pilot's eye lying down; pilotEye is it standing."),
+          seats: z
+            .record(
+              z.string(),
+              z.strictObject({
+                hips: vec3.describe('Their hips in flight; on the ground they stand over them.'),
+                grips: z
+                  .tuple([vec3, vec3])
+                  .describe('Hands on the control bar in flight, left then right.'),
+                carry: z
+                  .tuple([vec3, vec3])
+                  .optional()
+                  .describe('Hands on the frame while standing. Default: grips.'),
+              }),
+            )
+            .describe('By seat id, in model coordinates.'),
+        })
+        .optional()
+        .describe(
+          'People hang under the wing: on their feet on the ground, lying face down in flight.',
+        ),
       gear: z
         .strictObject({
           wheelbase: num
@@ -3562,6 +3643,75 @@ const aircraftSpecSchema = z
             .describe(
               'Jet nozzle exits the client draws the afterburner flame and tailpipe glow at.',
             ),
+          displays: z
+            .array(
+              z.strictObject(
+                describedFields({
+                  page: z
+                    .enum([
+                      'pfd',
+                      'nd',
+                      'mfd',
+                      'engine',
+                      'systems',
+                      'standby',
+                      'text',
+                      'hsd',
+                      'radar',
+                      'status',
+                    ])
+                    .describe(
+                      'What it shows: flight, navigation, engine-and-map, engine, systems or standby instruments, printed lines, or a fighter format.',
+                    ),
+                  style: z
+                    .enum([
+                      'garmin',
+                      'airbus',
+                      'boeing',
+                      'epic',
+                      'collins',
+                      'efis',
+                      'fighter',
+                      'mono',
+                    ])
+                    .describe('The display family whose layout and colours it is drawn in.'),
+                  center: vec3.describe('Middle of the glass, model coordinates (m).'),
+                  normal: vec3.describe('Out of the glass toward its reader.'),
+                  up: vec3.optional().describe('Up the glass; default model up.'),
+                  size: z
+                    .tuple([num.positive().max(1.5), num.positive().max(1.5)])
+                    .describe('Width and height of the lit area (m).'),
+                  engine: z
+                    .enum(['piston', 'turboprop', 'turbofan', 'turboshaft', 'fighter'])
+                    .optional()
+                    .describe('Kind of engine whose readings an engine or mfd page shows.'),
+                  engines: z
+                    .number()
+                    .int()
+                    .min(1)
+                    .max(4)
+                    .optional()
+                    .describe(
+                      'Engines shown there when the flight model joins them in one, as on a twin helicopter; default those declared.',
+                    ),
+                  title: z
+                    .string()
+                    .max(40)
+                    .optional()
+                    .describe('Heading of a systems, mfd or status page.'),
+                  lines: z
+                    .array(z.string().max(32))
+                    .max(14)
+                    .optional()
+                    .describe('Lines of a text page.'),
+                }),
+              ),
+            )
+            .max(16)
+            .optional()
+            .describe(
+              'Screens of a glass cockpit the client paints live while someone is in the seat.',
+            ),
           hud: z
             .strictObject(
               describedFields({
@@ -3694,11 +3844,12 @@ const aircraftSpecSchema = z
           path: ['poweredLift'],
           message: 'Vectored engines require poweredLift and a forward +Z thrust axis.',
         });
-    if ((value.engine === undefined) === (value.engines === undefined))
+    const glider = value.airplane !== undefined && value.poweredLift === undefined;
+    if (value.engine === undefined ? value.engines === undefined && !glider : value.engines)
       ctx.addIssue({
         code: 'custom',
         path: ['engines'],
-        message: 'Supply exactly one of engine or engines.',
+        message: 'Supply exactly one of engine or engines (neither for a glider).',
       });
     if (value.model === 'helicopter' && value.engines !== undefined)
       ctx.addIssue({
@@ -4139,6 +4290,11 @@ registerComponent(
       .describe(
         'Landing gear: 0 up and locked, 1 down and locked, between them in transit. Fixed undercarriages stay down.',
       ),
+    prone: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe('With a harness: from standing (0) to lying face down (1).'),
     flapPosition: num
       .min(0)
       .max(1)

@@ -52,6 +52,16 @@ runs again when their compiled code differs (`scripts/asset-engine.mjs`). Six la
 statues from `packages/figures` this way, through `worldgen-authored-places`. Rebuild the packages
 before `pnpm assets:build` so the job runs the new code.
 
+Two things that cannot change a GLB do not change the name either:
+
+- **Files a generator only writes.** A generator that writes a file among the source data, such as
+  the hang glider's `entity.types.json`, lists it in its job's `writeOnly`. No job may read it:
+  `pnpm assets:pack` fails when a job record shows one did. Most aircraft and vehicle generators
+  read the definition they write, so theirs stay inputs.
+- **Line endings.** A text file with CRLF hashes as the same file with LF, in the name, in the job
+  records' dependencies and in `pnpm content`'s step records. Binary files (those with a NUL in their
+  first 8,000 bytes, as Git decides it) hash byte for byte.
+
 ## Get the GLBs
 
 ### Model review images
@@ -274,15 +284,19 @@ Three workflows read GLBs and one builds them:
 - `.github/workflows/assets.yml` builds and publishes. CI calls it as its `assets` job. Its `key`
   job computes the bundle's name; when that release exists, which is the usual case, nothing is
   built and it is done in minutes. Otherwise its `build` job builds the bundle and publishes it,
-  from pull requests as well as `main`. Builds of one bundle queue behind each other (a concurrency
-  group named after it), so a pull request, its merge and a rerun build it once between them.
+  from pull requests as well as `main`. A branch builds one bundle at a time (a concurrency group
+  named after it): a push waits for the build before it, then finds its bundle published or starts
+  from the one that was. On `main` the group is named after the bundle instead, so a push cannot
+  cancel the build a release waits for.
 - `.github/workflows/ci.yml`: `check` needs no GLBs and waits for nothing. It compiles packages with
   plain `tsdown`, then runs `tsc`, lint, the docs check, `assets:test` and the production audit, so
   those errors surface in minutes. The full package builds run content validators that open GLBs
   (`validate-structure-materials` reads every `source.glb`); `unit` runs them in `pretest:unit`.
   `content` (`assets:check` and `source:check`), `unit`, `lods`, `docs-site`, `packed` and `golden`
   read GLBs. Each waits for `check` and `assets`, then restores the bundle from its release
-  (`.github/actions/restore-assets`). They never build.
+  (`.github/actions/restore-assets`). They never build. A newer push to a pull request cancels
+  `check` and these jobs in the runs before it, but never `assets`; `newest` skips them in a run
+  whose commit was replaced while it waited for its bundle.
 - `.github/workflows/site.yml` restores the bundle the same way. Release reads no GLBs at all.
 
 A source build rewrites the sidecar of every GLB it builds differently, but only the GLBs are

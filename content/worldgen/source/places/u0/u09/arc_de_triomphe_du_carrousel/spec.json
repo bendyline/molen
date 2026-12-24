@@ -1,0 +1,344 @@
+{
+  "id": "arc_de_triomphe_du_carrousel",
+  "planId": "arc_de_triomphe_du_carrousel",
+  "title": "Arc de Triomphe du Carrousel, Paris",
+  "assetId": "molen.worldgen.structure.arc_de_triomphe_du_carrousel",
+  "wikidataId": "Q631104",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.3329082,
+    "latitude": 48.8617275
+  },
+  "visualBrief": "Napoleon's small triumphal arch between the wings of the Louvre, built by Percier and Fontaine in 1806-08 on the model of the arches of Septimius Severus and Constantine: a great archway between two small ones with a passage running across all three, eight columns of red and white marble with bronze bases and capitals, a frieze of dark red marble, eight soldiers of the Grande Armee on the attic over the columns, reliefs of the campaign of 1805, and Bosio's bronze quadriga of Peace between two gilded Victories.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/arc_de_triomphe_du_carrousel/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://data.geopf.fr/wms-r/wms",
+    "https://www.openstreetmap.org",
+    "https://en.wikipedia.org/wiki/Arc_de_Triomphe_du_Carrousel",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel.jpg",
+    "https://commons.wikimedia.org/wiki/File:20190928-Arc_de_triomphe_du_Carrousel_-_Face_coté_Louvre_-_PARIS_LOUVRE_-_12000x8000.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel_(16177023645).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel_(29270635783).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel_in_July_2022_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel.jpg (scaled on the column axes)"
+  ],
+  "dimensions": [
+    {
+      "fact": "19 m high; central arch 6.4 m and side arches 4.3 m high to the springing or crown, side arches 2.7 m wide; eight marble columns, each with a soldier",
+      "source": "https://en.wikipedia.org/wiki/Arc_de_Triomphe_du_Carrousel"
+    },
+    {
+      "fact": "Walls 18 by 6.6 m, column pedestals out to 5.0 m from the axis at x 3.25 and 7.8 m; passage across the piers; central base of the quadriga",
+      "source": "footprint.json (building 35184599572374 and its parts 380, 381, 400, 417, 418, 428, 432, 433)"
+    },
+    {
+      "fact": "Attic 14.7 m, horses 17.5 m and Peace 18.9 m over the gravel",
+      "source": "https://data.geopf.fr/wms-r/wms"
+    },
+    {
+      "fact": "Pedestals 2.7 m, shafts to 8.7 m, capitals to 9.6 m, red frieze 10.05-10.65 m, cornice 11.4 m; archways 4.2 m and 2.7 m wide, crowns at 8.45 m and 5.2 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_du_Carrousel.jpg (scaled on the column axes)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 39.3,
+    "anchor": [
+      2.3329082,
+      48.8617275
+    ],
+    "heading": 1.117198,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3327565,
+      48.8616109,
+      2.3330599,
+      48.8618441
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11,
+          -7
+        ],
+        [
+          11,
+          -7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          -11,
+          7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184425906847
+    ],
+    "source": "https://www.openstreetmap.org",
+    "notes": "Replaces the mapped arch 35184599572374 and its parts. Levelled at 39.3 m in terrain/site-grades.json. The Louvre's cutout starts 111 m away."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/arc_de_triomphe_du_carrousel/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.5
+      },
+      "bronze": {
+        "slot": "door",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "gilt": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.3
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "gilt": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "louvre-front",
+      "position": [
+        10,
+        3,
+        27
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "quadriga",
+      "position": [
+        7,
+        19,
+        14
+      ],
+      "lookAt": [
+        0,
+        15.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "under-the-arch",
+      "position": [
+        -5,
+        1.7,
+        13
+      ],
+      "lookAt": [
+        1.5,
+        8,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tuileries-front",
+      "position": [
+        -20,
+        7,
+        -26
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Statues, reliefs, capitals and the quadriga are simplified figures of the right size and place; the six campaign reliefs all show the same standing crowd.",
+    "The inscriptions are lines of word-length marks, not readable text; the soldiers' uniforms differ only in their headgear.",
+    "The marble's veining is a pattern of coloured facets; ornament in the side vaults, the small doors in the piers and the bollards are omitted.",
+    "The real gravel lies at 35.3 m; the engine's elevation tiles, which contain the Louvre's wings, put it at 38.5-40.5 m, so the arch's own ground is levelled at 39.3 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.760000228881836,
+      -1.2000000476837158,
+      -5.400000095367432
+    ],
+    "max": [
+      9.760000228881836,
+      19.34000015258789,
+      5.400000095367432
+    ]
+  },
+  "size": [
+    19.520000457763672,
+    20.540000200271606,
+    10.800000190734863
+  ],
+  "mesh": {
+    "triangles": 45201,
+    "vertices": 94029,
+    "materials": 5,
+    "bytes": 3930780,
+    "sha256": "sha256:6057ebe1533ff8c6bc60cc6ddf0cd0b841d356f1061eb155b85cafaac4cc0ce2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

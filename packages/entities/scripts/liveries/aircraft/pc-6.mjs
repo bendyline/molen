@@ -16,7 +16,9 @@ export function slots() {
   const red = (node) => ({ materials: ['Porter-red'], node });
   return {
     shell: { materials: ['Porter-ivory'], node: 'Porter-shell-Porter-ivory' },
-    spinner: { materials: ['Porter-ivory'], node: 'Porter-nose' },
+    spinner: { materials: ['Porter-alloy'], node: 'Porter-nose' },
+    // The inlet's lip under it, in the cowl's colour.
+    intake: { materials: ['Porter-ivory'], node: 'Porter-nose' },
     // Raised band strips along the lower fuselage sides.
     band: red('Porter-shell-Porter-red'),
     'flap-inner-1': red('Porter-flap-inner-1-Porter-red'),
@@ -155,6 +157,8 @@ export default function design({ kit: k, space, bounds }) {
 
   /* ---------------------------------------------------------------- paints ---- */
   const solid = (color, extra = {}) => ({ color, ...extra });
+  // The spinner is bare alloy underneath: paint takes its metal look away with its colour.
+  const spinner = (color) => solid(color, { metalness: 0.12, roughness: 0.5 });
   const longest = (slot) => {
     const b = bounds[slot];
     return Math.max(...b.max.map((v, i) => v - b.min[i]));
@@ -273,7 +277,8 @@ export default function design({ kit: k, space, bounds }) {
         },
         paints: {
           ...all((slot, i) => camo(slot, [SWISS_DARK, SWISS_LIGHT], 0x5c6 + i, 2.4)),
-          spinner: solid(SWISS_DARK),
+          spinner: spinner(SWISS_DARK),
+          intake: solid(SWISS_DARK),
         },
         markings: [...lettered('serial', 'v-618'), ...wings('wing', 'swiss-mark')],
       },
@@ -287,7 +292,8 @@ export default function design({ kit: k, space, bounds }) {
         },
         paints: {
           ...all(() => solid(AUSTRIA_OLIVE, { roughness: 0.78 })),
-          spinner: solid(AUSTRIA_OLIVE),
+          spinner: spinner(AUSTRIA_OLIVE),
+          intake: solid(AUSTRIA_OLIVE),
         },
         markings: [...lettered('code', 'austria-code'), ...wings('wing', 'austria-wing')],
       },
@@ -301,7 +307,9 @@ export default function design({ kit: k, space, bounds }) {
         },
         paints: {
           ...all((slot, i) => camo(slot, SEA, 0xa023 + i, 2.2)),
-          spinner: solid(SEA_TAN),
+          spinner: spinner(SEA_TAN),
+          // The lip is the sharkmouth's front edge, red in the photograph.
+          intake: solid(SHARK_RED),
         },
         markings: [
           ...forward('mouth', 'sharkmouth'),
@@ -322,7 +330,8 @@ export default function design({ kit: k, space, bounds }) {
           band: { color: PINK, roughness: 0.5, zones: pinkZones('band') },
           rudder: solid(PINK, { roughness: 0.5 }),
           ...Object.fromEntries(SURFACES.map((slot) => [slot, solid(PINK, { roughness: 0.5 })])),
-          spinner: solid(PINK),
+          spinner: spinner(PINK),
+          intake: solid(PINK),
         },
         markings: [...lettered('reg', 'reg-oo-pjx')],
       },
@@ -339,7 +348,8 @@ export default function design({ kit: k, space, bounds }) {
           band: { color: WHITE, zones: germanZones('band') },
           rudder: { color: WHITE, zones: finBand('rudder') },
           ...Object.fromEntries(SURFACES.map((slot) => [slot, solid(WHITE)])),
-          spinner: solid(NAVY),
+          spinner: spinner(NAVY),
+          intake: solid(NAVY),
         },
         markings: [...lettered('reg', 'reg-d-fjmp'), ...both('flag', 'flag-germany')],
       },

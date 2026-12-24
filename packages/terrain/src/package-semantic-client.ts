@@ -13,11 +13,13 @@ import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
 import { createCanopyTileEnricher } from './canopy-client';
 import { createClassifiedCoverTileEnricher } from './classified-cover';
+import { createCoverTileEnricher, createDryBedTileEnricher } from './cover-client';
 import {
   createTerrainDetailRefresh,
   type TerrainDetailRefresh,
   type TerrainDetailRefreshOptions,
 } from './detail-refresh';
+import { createGroundToneTileEnricher } from './ground-tone-client';
 import {
   createProtomapsTerrainMvtDecoder,
   PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
@@ -34,7 +36,12 @@ import {
 } from './package-client';
 import type { TerrainPackageDescriptor } from './package-types';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayer } from './pyramid-stream';
-import { type TerrainPyramidTileAddress, terrainPyramidTileSize } from './pyramid-types';
+import {
+  type TerrainPyramidDescriptor,
+  type TerrainPyramidTileAddress,
+  terrainPyramidTileOrigin,
+  terrainPyramidTileSize,
+} from './pyramid-types';
 import {
   createTerrainRoadGrading,
   type TerrainRoadGrading,
@@ -60,6 +67,7 @@ import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile, TerrainWaterFeature } from './semantic-types';
 import { withTerrainStreetsFittedSliced } from './street-fit';
+import type { TerrainStreetWidths } from './street-widths';
 import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
@@ -168,9 +176,13 @@ export interface CreateTerrainPackageSemanticLayersOptions
    * the odd footprint still standing in one (default true; see street-fit.ts). A basemap without
    * widths draws every street of a class alike, and a town of narrower streets (Singaraja, Bali:
    * a trunk road between walls 13 m apart drawn 12 m wide with sidewalks) then had its houses
-   * standing in the road. `false` draws every street at its class width, footprints as mapped.
+   * standing in the road. The footprints also widen the streets that have the room for more than
+   * their class width, from a table of surveyed streets (street-widths.ts): `{ widths }` names
+   * the table for a tile by the world position of its middle, since streets are wider in some
+   * countries than others (default `TERRAIN_STREET_WIDTHS` everywhere). `false` draws every
+   * street at its class width, footprints as mapped.
    */
-  streetFit?: boolean;
+  streetFit?: boolean | TerrainStreetFitOptions;
   /** Carry broad landcover and bounded building massing into distant terrain tiles.
    * Custom renderers must bound their work at these coarser levels. Default false. */
   distantCoverage?: boolean;
@@ -234,20 +246,30 @@ export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
   decoderWorker?: TerrainSemanticDecoderWorker;
 };
 
+/** How the streets of a package are fitted to their frontages. */
+export interface TerrainStreetFitOptions {
+  /** The width table of the tile whose middle is at (x, z), in world units. */
+  widths?: (x: number, z: number) => TerrainStreetWidths;
+}
+
 /**
  * Fit each tile's streets between the footprints that line them (street-fit.ts) before
- * `renderer` draws it, in slices that leave the page its frames. `tileSize` gives a level's tile
- * edge in world units.
+ * `renderer` draws it, in slices that leave the page its frames.
  */
 function withTerrainStreetFit(
   renderer: TerrainSemanticTileRenderer,
-  tileSize: (level: number) => number,
+  pyramid: TerrainPyramidDescriptor,
+  { widths }: TerrainStreetFitOptions,
 ): TerrainSemanticTileRenderer {
   return {
     createEmptyTile: (context) => renderer.createEmptyTile?.(context),
     async createTile(tile, context) {
-      const size = tileSize(context.address.level);
-      const fitted = await withTerrainStreetsFittedSliced(tile, size, { signal: context.signal });
+      const size = terrainPyramidTileSize(pyramid, context.address.level);
+      const [x, z] = terrainPyramidTileOrigin(pyramid, context.address);
+      const fitted = await withTerrainStreetsFittedSliced(tile, size, {
+        signal: context.signal,
+        ...(widths ? { widths: widths(x + size / 2, z + size / 2) } : {}),
+      });
       return renderer.createTile(fitted, context);
     },
     disposeTile: (object) => renderer.disposeTile?.(object),
@@ -361,6 +383,20 @@ export async function createTerrainPackageSemanticLayers(
       landcoverSource = route(semantics.landcover.source);
       featuresSource = route(semantics.features.source);
     }
+  }
+  // A land-cover grid says where a mapped river's bed is dry: taken out of its water before
+  // anything reads it, on the tile the land cover reads too where one archive carries both.
+  if (
+    pkg.cover &&
+    classifiedCover !== false &&
+    featuresSource !== undefined &&
+    pkg.features?.layers.includes('water') === true &&
+    pkg.coordinateSpace.kind === 'geospatial' &&
+    pkg.tileMatrix.scheme === 'xyz'
+  ) {
+    const withDryBeds = createDryBedTileEnricher(pkg.cover, options.baseUrl);
+    featuresSource = withDryBeds(featuresSource);
+    if (landcoverSource !== undefined) landcoverSource = withDryBeds(landcoverSource);
   }
   if (transformFeatures && featuresSource && semantics.features) {
     const source = featuresSource;
@@ -513,6 +549,11 @@ export async function createTerrainPackageSemanticLayers(
       : (source: TerrainPackageSemanticSource) => source;
   const enrichEvidence = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
     enrichCanopy(enrichBuiltUp(source));
+  // The ground's own color, for the layer that paints it (ground-tone-grid.ts).
+  const enrichGroundTone =
+    pkg.groundTone && geospatialXyz
+      ? createGroundToneTileEnricher(pkg.groundTone, options.baseUrl)
+      : (source: TerrainPackageSemanticSource) => source;
   // A bridge's mapped outline arrives as paved land (Protomaps files `man_made=bridge` as a
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
   // both visual layers read, so land colors, paved areas and scatter all go without it. A
@@ -555,6 +596,12 @@ export async function createTerrainPackageSemanticLayers(
           },
         )
       : (source: TerrainPackageSemanticSource) => source;
+  // A finer classification, where the package ships one, goes beneath the same tiles first: a tile
+  // it names holds classified cover of its own, and the coarse one leaves it alone (cover-grid.ts).
+  const enrichCover =
+    pkg.cover && geospatialXyz && classifiedCover !== false
+      ? createCoverTileEnricher(pkg.cover, options.baseUrl)
+      : (source: TerrainPackageSemanticSource) => source;
   if (semantics.landcover !== undefined) {
     const style = landcoverLayer ?? {};
     const landSource = landcoverSource as TerrainPackageSemanticSource;
@@ -578,7 +625,9 @@ export async function createTerrainPackageSemanticLayers(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
         category: 'classification',
-        source: enrichEvidence(enrichClassified(prepare(classificationSource))),
+        source: enrichGroundTone(
+          enrichEvidence(enrichClassified(enrichCover(prepare(classificationSource)))),
+        ),
         renderer:
           style.renderer ??
           createDefaultTerrainSemanticRenderer({
@@ -706,7 +755,7 @@ export async function createTerrainPackageSemanticLayers(
     // blends between neighbours (it grades a tile of other roads on its own), so the bores, the
     // painter, traffic and worldgen all read the fitted streets.
     const fitted = streetFit
-      ? withTerrainStreetFit(bored, (level) => terrainPyramidTileSize(tilePyramid, level))
+      ? withTerrainStreetFit(bored, tilePyramid, streetFit === true ? {} : streetFit)
       : bored;
     layers.push(
       createTerrainSemanticPyramidLayer({

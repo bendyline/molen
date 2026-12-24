@@ -25,8 +25,9 @@ node packages/tooling/dist/cli.mjs asset import content/entities/source/aircraft
 ```
 
 The reference-informed cockpit and exterior pass is documented in [REFERENCES.md](REFERENCES.md).
-Instrument parts live in `models/instruments.mjs`. Dial numerals, captions and placards use
-Overpass Semibold baked into an antialiased texture atlas, shared by all lettering in the model.
+The cockpit is built in `models/interior.mjs` from the shared gauge, seat and panel parts in
+`packages/entities/scripts/aircraft/`. Dial faces, numerals, captions and placards are printed in one
+antialiased texture atlas for the model.
 The GLB embeds the atlas; it needs no installed fonts at runtime. The repository helper and
 licensed font sources are documented in [cockpit lettering](../../../fonts/README.md).
 Cockpit enamel, upholstery and harnesses also use procedural finish textures.

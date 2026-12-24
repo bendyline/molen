@@ -11,6 +11,11 @@ for (const slug of (await readdir(base)).sort()) {
   if (recipe.family === 'road-vehicle' && !recipe.master) slugs.push(slug);
 }
 
+// The body's lacquer. A cabin's own painted panels share its name, so repaints reach them, but not
+// the material.
+const outsidePaint = ({ object: { material } }) =>
+  material.name === 'vehicle-paint-and-trim' && material.isMeshPhysicalMaterial === true;
+
 describe.each(slugs)('%s cabin enclosure', (slug) => {
   it('closes the cowl and lower sides without exposing interior lining outside the body', async () => {
     const recipe = await json(`${slug}/models/recipe.json`);
@@ -33,7 +38,7 @@ describe.each(slugs)('%s cabin enclosure', (slug) => {
         const hit = hits(origin, aim)[0];
         expect(hit, `lower side ${side}/${dz}`).toBeDefined();
         expect(hit.distance).toBeLessThan(recipe.width);
-        expect(hit.object.material.name).not.toBe('vehicle-paint-and-trim');
+        expect(outsidePaint(hit)).toBe(false);
       }
       const cowl = recipe.length * recipe.form.windshieldBase;
       const aim = new Vector3(
@@ -43,7 +48,7 @@ describe.each(slugs)('%s cabin enclosure', (slug) => {
       ).sub(origin);
       const cowlHit = hits(origin, aim)[0];
       expect(cowlHit, 'cowl').toBeDefined();
-      expect(cowlHit.object.material.name).not.toBe('vehicle-paint-and-trim');
+      expect(outsidePaint(cowlHit)).toBe(false);
       for (const dz of [-0.3, 0, 0.25]) {
         const from = new Vector3(
           side * recipe.width,

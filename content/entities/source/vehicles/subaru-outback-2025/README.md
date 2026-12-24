@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [SUBARU LEGACY OUTBACK, SUBARU OUTBACK (BT) China (3)](https://commons.wikimedia.org/wiki/File:SUBARU_LEGACY_OUTBACK,SUBARU_OUTBACK_(BT)_China_(3).jpg) — Dinkun Chen, CC BY-SA 4.0 (front three-quarter, same body)
 - [23 Subaru Outback Base](https://commons.wikimedia.org/wiki/File:23_Subaru_Outback_Base.jpg) — HJUdall, CC0 (shallow side three-quarter)
 - [2023 Subaru Outback Limited cockpit view](https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Limited_cockpit_view.jpg) — Colin Venable, CC0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/subaru-outback-2025.mjs`: a tall wagon on black arches, with black armor climbing the bumper corners, a bright-framed window line that hooks up behind the rear door, and roof rails on feet. The running light and tail lamps are plain bars, not the maker's own bracket shape, and the grille is a plain six-cornered one. No true profile photo was available, so positions along the side are estimates from a shallow three-quarter view.

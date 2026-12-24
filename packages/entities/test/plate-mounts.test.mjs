@@ -72,12 +72,14 @@ describe('number plate holders', () => {
   });
 
   // The recipe keys that place a holder move or resize its mount (built without articulation, so
-  // every mount is in the model's frame).
+  // every mount is in the model's frame), on the plain recipe body with no placement of its own.
   const compact = fleet.find((v) => v.slug === 'compact');
+  const { frontPlateY, rearPlateY, plateSize, plateRecess, ...plainForm } = compact.recipe.form;
   const mountsOf = (form) => {
     const root = roadVehicleModel({
       ...compact.recipe,
-      form: { ...compact.recipe.form, ...form },
+      form: { ...plainForm, ...form },
+      coachwork: false,
       articulate: false,
     });
     return Object.fromEntries(root.userData.molenPlates.map((m) => [m.end, m]));

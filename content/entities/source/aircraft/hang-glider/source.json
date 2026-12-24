@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.entities.aircraft.hang_glider",
+  "kind": "aircraft",
+  "title": "Hang glider",
+  "order": 55,
+  "files": {
+    "definitions": [
+      "entity.types.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.entities.aircraft.hang_glider",
+        "output": "assets/molen/entities/aircraft/hang_glider/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a71d192e096471da9e71f94ee79f4622fe344e2f5d229500d41b865b59de2770"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "wing",
+        "path": "models/wing.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "preview.png",
+      "reference-review.json"
+    ]
+  }
+}

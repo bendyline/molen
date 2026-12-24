@@ -1,0 +1,384 @@
+{
+  "id": "florence_baptistery",
+  "planId": "florence_baptistery",
+  "title": "Florence Baptistery",
+  "assetId": "molen.worldgen.structure.florence_baptistery",
+  "wikidataId": "Q732511",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.2550542,
+    "latitude": 43.7731478
+  },
+  "visualBrief": "The octagon of white marble striped and framed in dark green serpentine before Florence Cathedral, built in the 11th and 12th centuries: a ground storey of framed panels between pilasters, a storey of three blind arches with a window in each, a low attic, and a white marble pyramid with a glazed lantern, gilded ball and cross. Striped piers of 1293 stand on the corners, the square scarsella with its lozenge windows on the west, bronze doors on the east (Ghiberti's gilded Gates of Paradise between two shafts of porphyry, the marble Baptism of Christ above), north and south.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/florence_baptistery/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org",
+    "https://en.wikipedia.org/wiki/Florence_Baptistery",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Basttistero_di_San_Giovanni_Esterno_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Firenze_Palazzo_Vecchio_Torre_Vista_degli_Battistero_di_San_Giovanni.jpg",
+    "https://commons.wikimedia.org/wiki/File:Terrazze_del_duomo,_vedute_sul_battistero_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Laterne_auf_dem_Baptisterium_San_Giovanni,_Florenz_2005.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Octagon 33.8 m across with sides of 14.0 m, and the scarsella on its west side (13.4 by 3.8 m); mapped heights 30 m and 13 m",
+      "source": "https://www.openstreetmap.org"
+    },
+    {
+      "fact": "Three blind arches on every side but the west, the middle one wider on the sides with a door; striped corners added in 1293; lantern completed about 1150; porphyry columns beside the Gates of Paradise",
+      "source": "https://en.wikipedia.org/wiki/Florence_Baptistery"
+    },
+    {
+      "fact": "Cornices at 7.4, 17.6 and 24.1 m, lantern platform at 36.3 m, ball at 43.5 m, top of the cross 44.7 m; storeys, arches, windows and doors",
+      "source": "https://commons.wikimedia.org/wiki/File:Firenze_Battistero_di_San_Giovanni_Esterno_07.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 62,
+    "anchor": [
+      11.2550542,
+      43.7731478
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving; the steps and walls go down to -1.4 m and the square round them is levelled at 62 m in terrain/site-grades.json (florence_baptistery_piazza).",
+    "bounds": [
+      11.2547693,
+      43.7729768,
+      11.2552906,
+      43.7733188
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.3,
+          -22.9
+        ],
+        [
+          8.5,
+          -22.9
+        ],
+        [
+          8.5,
+          -18.9
+        ],
+        [
+          19,
+          -8.4
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          -8,
+          19
+        ],
+        [
+          -19,
+          8
+        ],
+        [
+          -19,
+          -8.4
+        ],
+        [
+          -8.3,
+          -19
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The outline takes in the octagon and the scarsella, 1.7 m or more outside their mapped walls, and touches no other building."
+    },
+    "source": "https://www.openstreetmap.org",
+    "notes": "Origin in the middle of the octagon, +Z east to the cathedral, +X north. The cathedral's mapped front begins 46 m to the east and the bell tower stands 52 m east and 33 m south; both are models of their own and keep clear of the outline and of the graded square."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/srb/florence_baptistery/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.8
+      },
+      "green": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.7
+      },
+      "slab": {
+        "slot": "roof",
+        "graph": "stone_marble",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "bronze": {
+        "slot": "door",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.55,
+        "metallic": 0.2
+      },
+      "gilt": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.36,
+        "metallic": 0.35
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.8
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "gilt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.8
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "gilt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.8
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "gilt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "gates-of-paradise",
+      "position": [
+        2,
+        2,
+        41
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        14
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-east-corner",
+      "position": [
+        40,
+        3,
+        44
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "scarsella",
+      "position": [
+        -30,
+        3,
+        -44
+      ],
+      "lookAt": [
+        0,
+        14,
+        -4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-from-palazzo-vecchio",
+      "position": [
+        -70,
+        66,
+        20
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "No survey with the storey heights was found: they come from three photographs through cameras solved from the octagon's corners (4 pixels root mean square), and may be 0.3 m out at the eaves and 0.6 m at the lantern.",
+    "The reliefs of the three doors, the capitals and the statues are simple shapes in the right places; the inlay beside the north and south doors and the attic's friezes are one pattern each where the real ones differ.",
+    "The bronze groups once over the north and south doors stood in the museum when the photographs were taken, so none are drawn; the railings before the doors and the interior are left out.",
+    "The piazza is level here, as it is in Florence, but some 12 m above its true height, like the elevation tiles round it."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.549999237060547,
+      -1.399999976158142,
+      -21.450000762939453
+    ],
+    "max": [
+      17.549999237060547,
+      44.75,
+      17.654163360595703
+    ]
+  },
+  "size": [
+    35.099998474121094,
+    46.14999997615814,
+    39.104164123535156
+  ],
+  "mesh": {
+    "triangles": 54041,
+    "vertices": 108153,
+    "materials": 6,
+    "bytes": 4545644,
+    "sha256": "sha256:93621d7b0511294712b598a1952c586550ea7897a5a17ebb1b1aeaf66cc07d05"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

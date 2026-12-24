@@ -2,8 +2,10 @@ import {
   type AssetProvider,
   applyEnvironment,
   createIndexedDbMaterialStore,
+  createMaterialLayers,
   createNightGlowMaterialAsync,
   createViewer,
+  type MaterialLayers,
   type MolenClient,
   type NightUniforms,
   observePageActivity,
@@ -34,6 +36,7 @@ import {
   createEarthAdmissionGovernor,
   createEarthFleet,
   createEarthFog,
+  createEarthHarborFleet,
   createEarthPlates,
   createEarthRecorder,
   createEarthRoadAlignments,
@@ -71,6 +74,7 @@ import {
   type EarthWorldgen,
   earthClipStart,
   earthDetailPackage,
+  earthDrawsOffscreen,
   earthFixedTerrainBudget,
   earthNightBudget,
   earthNightFactor,
@@ -165,10 +169,11 @@ import { airportStart } from './airport-start.js';
 import { startExplorerAudio } from './audio.js';
 import { autopilotOptions, autopilotPose } from './autopilot.js';
 import {
-  selectedAmbientOcclusion,
   selectedAntialias,
   selectedLogarithmicDepth,
   selectedRendererBackend,
+  selectedScreenEffects,
+  selectedWebGpuOcclusion,
 } from './backend-options.js';
 import { type ExplorerWorldgenContent, loadExplorerContent } from './content.js';
 import { createExplorerDioramas, DIORAMA_SITES, selectedDiorama } from './dioramas.js';
@@ -591,6 +596,8 @@ async function loadWorldgen(options: {
     parent?: THREE.Object3D,
   ) => Promise<void>;
   prepareMaterialChange?: (current: THREE.Material, next: THREE.Material) => Promise<void>;
+  /** Arrays that building surfaces share, where the renderer reads them. */
+  materialLayers: MaterialLayers | undefined;
   content: ExplorerWorldgenContent;
   /** Every pack's assets: entity models, style-pack props and material documents. */
   assets: AssetProvider;
@@ -656,6 +663,7 @@ async function loadWorldgen(options: {
     ...(options.prepareMaterialChange
       ? { prepareMaterialChange: options.prepareMaterialChange }
       : {}),
+    materialLayers: options.materialLayers,
     // Shared texture work starts after the first camera frame; buildings gain textures as it finishes.
     // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
     workers: options.worker
@@ -968,6 +976,7 @@ async function main(): Promise<void> {
     ...(params.get('release') === '0' ? { releaseUploadedGeometry: false } : {}),
   });
   const { lowMemory, memoryBudget, initialLevel: guessedLevel } = profile;
+  const screenEffects = selectedScreenEffects(params);
   let performanceLevel = automaticQuality ? guessedLevel : earthQualityLevel(quality);
   // `?tier=N` holds one adaptive tier, for measurements that compare like with like.
   const pinnedTier = params.has('tier') ? Number(params.get('tier')) : undefined;
@@ -988,6 +997,8 @@ async function main(): Promise<void> {
     maxPixelError: objectPixelError,
     // Not relaxed with height, unlike the above: see the frame loop.
     horizonPixelError: objectPixelError,
+    // `?farPlants=apart` draws each species of distant plants by itself, to compare.
+    mergeDistant: params.get('farPlants') !== 'apart',
   };
   /** The camera's position in the scene, for the window lights built nearest it first. */
   const detailCamera = new THREE.Vector3();
@@ -1060,6 +1071,8 @@ async function main(): Promise<void> {
     // `?drawLists=0` has three walk every tile in view every frame, instead of drawing settled
     // ones from the draws it last made of them, for comparison (WebGL).
     listRenderGroups: params.get('drawLists') !== '0',
+    // `?hidden=0` draws what stands behind buildings too, for comparison (WebGL).
+    cullHidden: params.get('hidden') !== '0',
     // `?shadowHold=0` draws the sun's shadow map every frame, however coarse or dark.
     holdShadows: params.get('shadowHold') !== '0',
     // Keep silhouette and surface-marking edges smooth when adaptive quality renders below the
@@ -1074,7 +1087,14 @@ async function main(): Promise<void> {
     // `?depth=log` draws with logarithmic depth instead, for comparison.
     ...(selectedLogarithmicDepth(params)
       ? { logarithmicDepthBuffer: true }
-      : { reverseDepthBuffer: true }),
+      : {
+          reverseDepthBuffer: true,
+          offscreenFrame: earthDrawsOffscreen(
+            pinnedTier ?? Math.max(profile.qualityCeiling, performanceLevel),
+            lowMemory,
+            screenEffects,
+          ),
+        }),
     powerPreference: 'high-performance',
     preserveDrawingBuffer: false,
     onDeviceLost: (reason) => {
@@ -1088,17 +1108,20 @@ async function main(): Promise<void> {
     },
   });
   startupStage('renderer');
-  // Ambient occlusion (WebGPU): creases, corners and the ground at building and tree bases darken
-  // a little. `?ao=1` turns it on: see selectedAmbientOcclusion for why it is off otherwise.
-  const occlusionWanted = selectedAmbientOcclusion(params);
-  viewer.renderer.setAmbientOcclusion(occlusionWanted);
+  // Ambient occlusion on WebGPU: creases, corners and the ground at building and tree bases darken
+  // a little. `?ao=1` turns it on: see selectedWebGpuOcclusion for why it is off otherwise. On
+  // WebGL it comes with the level (`effects`, below).
+  const occlusionWanted = viewer.renderer.backend === 'webgpu' && selectedWebGpuOcclusion(params);
+  if (occlusionWanted) viewer.renderer.setAmbientOcclusion(true);
   let occlusionOn = occlusionWanted;
-  // Wakes, the lamp-highlight cap and deferred tunnel fittings, as Earth View has them.
+  // Wakes, the lamp-highlight cap, screen effects and deferred tunnel fittings, as Earth View has
+  // them.
   const effects = new EarthViewEffects({
     renderer: viewer.renderer,
     lowMemory,
     level: performanceLevel,
     deferTunnelFittings: lowMemory && adaptive,
+    screenEffects,
   });
   const wakes = effects.wakes;
   const waterMaterial = await createTerrainWaterMaterialAsync(
@@ -1234,6 +1257,14 @@ async function main(): Promise<void> {
                 viewer.renderer.prepareMaterialChange(current, next),
             }
           : {}),
+        // `?materialLayers=0` gives each building surface a material of its own, as on WebGPU;
+        // `?materialSize=` sets the pixels along each side of a shared layer.
+        materialLayers:
+          params.get('materialLayers') === '0'
+            ? undefined
+            : createMaterialLayers(viewer.renderer, {
+                size: Number(params.get('materialSize') ?? 512),
+              }),
         // Without the landmarks an override clears, and with the models it places.
         content: explorerOverrides.worldgenContent({
           ...content.worldgen,
@@ -1752,6 +1783,13 @@ async function main(): Promise<void> {
   const maybeStream = fixedEarth?.stream ?? pyramidEarth?.stream;
   if (maybeStream === undefined) throw new Error('terrain stream was not created');
   const stream = maybeStream;
+  // `?probe=1` hands scripts/test-views what it poses, measures and draws with.
+  if (params.get('probe') === '1')
+    (globalThis as { molenExplorerProbe?: unknown }).molenExplorerProbe = {
+      viewer,
+      stream,
+      camera,
+    };
   const dioramasEnabled =
     !loaded.synthetic &&
     params.get('dioramas') !== '0' &&
@@ -1828,6 +1866,8 @@ async function main(): Promise<void> {
   // buildings do not gain their shadows in a ring around an aircraft. `?farShadows=0` leaves it
   // out, for comparison.
   if (params.get('farShadows') !== '0') viewer.renderer.setFarShadowCasters(stream.object);
+  // And near the ground from a finer map in front of the camera; `?nearShadows=0` leaves it out.
+  const nearShadows = params.get('nearShadows') !== '0' && viewer.renderer.backend === 'webgl';
   const gpuTimer = viewer.renderer.createGpuTimer();
   // `?renderScale=1.5` draws more pixels than the tier asks for and lets the browser scale the
   // frame down: supersampling, to see what it does for thin distant edges that flicker.
@@ -2485,10 +2525,16 @@ async function main(): Promise<void> {
         return undefined;
       }
     });
+    const harborBoats = boats.types.boat ?? [];
+    // Which of them moor and sail where: the Dutch canal launches keep to the Low Countries.
+    const harborFleet = content.harborFleet
+      ? createEarthHarborFleet(content.harborFleet, harborBoats, metersPerUnit)
+      : undefined;
     harbors = new EarthHarbors({
       ...(wakes ? { wakes } : {}),
       parent: stream.object,
-      boats: boats.types.boat ?? [],
+      boats: harborBoats,
+      ...(harborFleet ? { boatsAt: harborFleet.boatsAt } : {}),
       // Hull paints: the body colors of each boat's livery variants.
       paints: (type) => {
         const livery = content.types.components(type).livery as
@@ -3075,6 +3121,7 @@ async function main(): Promise<void> {
         canvas,
         terrain: pyramidEarth?.stream.pressure(),
         worldgenCacheBytes: worldgen?.stats().cache?.bytes,
+        materialLayerBytes: worldgen?.materialLayerBytes(),
         buildings: lodPolicy.buildings,
       }),
       stats: pyramidEarth?.stream.stats(),
@@ -3359,6 +3406,7 @@ async function main(): Promise<void> {
     }
     if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
     if ((frameInput.recover ?? 0) > 0) vehicles.recover();
+    if ((frameInput.uncouple ?? 0) > 0) explorerTrains.uncouple();
     // The driven car or the flown aircraft casts from a sun map of its own where there is one
     // (WebGL). Without it, from the seat it leaves a map too coarse for its cabin: last frame's.
     const ownShadow = viewer.renderer.setShadowSubject(
@@ -3777,6 +3825,7 @@ async function main(): Promise<void> {
         Math.hypot(walker.velocity.x, walker.velocity.z),
       );
     effects.updateWater(waterTime, camera.pos, waterOrigin, vehicles);
+    effects.updateScreen();
     setTerrainWaterTime(waterMaterial, waterTime, [waterOrigin[0], waterOrigin[2]], rainIntensity);
     // The pattern stays fixed to the ground across rebases, and the weather's lying snow (the
     // Snow level control) whitens it above the snow line, drawn in rendered height.
@@ -3870,6 +3919,7 @@ async function main(): Promise<void> {
                 flightCamera.lookAt[2] - camera.pos[2],
               )
             : 0,
+          nearShadows,
         ),
       );
     }
@@ -4112,7 +4162,7 @@ async function main(): Promise<void> {
             : flight.message ||
               (vehicles.mountedId
                 ? ((vehicles.waiting ? undefined : explorerTrains.status()) ??
-                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} ·${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
+                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
                 : vehicles.message ||
                   (nearDoor
                     ? doorPrompt(nearDoor)
@@ -4165,6 +4215,9 @@ async function main(): Promise<void> {
         ? (sunShadow.camera.right - sunShadow.camera.left).toFixed(2)
         : '0';
       navigationStatus.dataset.shadowMap = String(sunShadow?.map?.width ?? 0);
+      // The finer map nested in it near the ground, as last drawn: meters a texel, '' without one.
+      navigationStatus.dataset.shadowNearTexel =
+        viewer.renderer.nearShadowInfo?.texel.toFixed(4) ?? '';
       navigationStatus.dataset.apronAircraft = String(flight.apronCount);
       navigationStatus.dataset.apronLoading = String(flight.apronPending);
       navigationStatus.dataset.agl = (flight.state?.altitudeAGL ?? 0).toFixed(2);

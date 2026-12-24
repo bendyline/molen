@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.galleria_vittorio_emanuele_ii",
+  "kind": "static-structure",
+  "title": "Galleria Vittorio Emanuele II",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.galleria_vittorio_emanuele_ii",
+        "output": "assets/places/u0/u0n/galleria_vittorio_emanuele_ii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:592c62bf2c481102c9df599ffce81c086f98dc26b8f95fdb326d75cf60f0964c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "galleria_vittorio_emanuele_ii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

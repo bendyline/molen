@@ -28,10 +28,12 @@ import { identityFor, streetIdentityFor } from './building-identity';
 import { applyDeclaredBuildingUse } from './building-use';
 import { buildingLabels, contextLabelAt } from './labels';
 import { isMapOverrideFeature } from './map-override-tags';
+import { mappedAppearance } from './mapped-appearance';
 import { type RegionResolver, regionStyleRules } from './region';
 import type { RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
-import { hostBuildingChoices, type TileGeometry } from './semantic-adapter';
+import { ATTACHED_LABEL, hostBuildingChoices, type TileGeometry } from './semantic-adapter';
+import { DOWNTOWN_SETTING, townSettings } from './town-setting';
 
 export interface DistantLookOptions {
   pack: ResolvedStylePack;
@@ -149,8 +151,11 @@ export function distantBuildingLooks(
   const fallback = pack.root.defaults.style;
   const size = geom.size;
   const samples = options.samples ?? new Map<string, (DistantLook | undefined)[]>();
+  const settingAt = townSettings(tile, geom);
   interface Cell {
     regional: boolean;
+    /** Whether the place has styles of its own for its town centre. */
+    styled: boolean;
     rules: readonly StyleRule[];
     bounds: RuleBounds;
     /** The rule each kind of building matched (null: none, the fallback style). */
@@ -162,13 +167,16 @@ export function distantBuildingLooks(
     let cell = cells.get(key);
     if (cell === undefined) {
       const selection = environment?.at(x, z);
+      const styles = environment?.stylesAt(x, z) ?? [];
       const rules = [
+        ...styles,
         ...(selection?.buildings ?? []),
         ...(atlas !== undefined ? regionStyleRules(atlas, regions?.resolve(x, z)) : []),
         ...packRules,
       ];
       cell = {
         regional: selection?.architectureProfile !== undefined,
+        styled: styles.length > 0,
         rules,
         bounds: ruleBounds(rules),
         chosen: new Map(),
@@ -294,24 +302,43 @@ export function distantBuildingLooks(
     const z = geom.originZ + centroid[1] * size;
     const cell = cellAt(x, z);
     const street = cell.regional ? streetIdentityFor(x, z, geom.metersPerUnit, id) : undefined;
+    // Merged footprints say nothing of party walls: in a dense centre, they are its blocks.
+    const setting = !cell.styled
+      ? undefined
+      : environment?.downtownAt(x, z)
+        ? DOWNTOWN_SETTING
+        : settingAt(centroid[0], centroid[1], 0, id);
     const styleId = styleOf(
       cell,
-      labelKey,
+      setting === undefined ? labelKey : `${labelKey}\u0001${setting}`,
       street ?? id,
-      () => metricsOf(labels, context, area, polygon, height, levels),
+      () =>
+        setting === undefined
+          ? metricsOf(labels, context, area, polygon, height, levels)
+          : {
+              ...metricsOf([...labels, ATTACHED_LABEL], context, area, polygon, height, levels),
+              setting,
+            },
       context,
       area,
       polygon,
       height,
       levels,
     );
+    const drawn = pack.archstyles[styleId] !== undefined ? styleId : fallback;
     // Storeys pick the roof (some are pitched only so high): a mapped height counts too.
-    return lookOf(
-      pack.archstyles[styleId] !== undefined ? styleId : fallback,
-      area,
-      levels ?? (height !== undefined ? Math.max(1, Math.round(height / 3.2)) : undefined),
-      unit01(hashString(`distant|${street ?? id}`), 0),
-    );
+    const storeys =
+      levels ?? (height !== undefined ? Math.max(1, Math.round(height / 3.2)) : undefined);
+    const pick = unit01(hashString(`distant|${street ?? id}`), 0);
+    const style = pack.archstyles[drawn];
+    const appearance = mappedAppearance(feature.appearance, style, pack.materials, id);
+    // Known surfaces are this building's own, so no other shares its look.
+    if (appearance !== undefined && style !== undefined)
+      return distantBuildingLook(style, identity, {
+        ...sampleRequest(area, storeys, Math.floor(pick * SAMPLES)),
+        appearance,
+      });
+    return lookOf(drawn, area, storeys, pick);
   };
 }
 

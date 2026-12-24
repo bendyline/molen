@@ -3,12 +3,13 @@ import { bakeMatGraph } from './matgraph';
 import type { MatGraphDoc } from './matgraph-types';
 import { bakePixelGrid } from './pixelgrid';
 import type { PixelGridDoc } from './pixelgrid-types';
+import { bakeSurface, type SurfaceBake, surfaceLayerBytes } from './surface-bake';
 import type { BakedMaterial, RGBAImage } from './types';
 
 /** Persistent storage for baked materials (e.g. IndexedDB), keyed by baker and document. */
 export interface BakedMaterialStore {
-  get(key: string): Promise<BakedMaterial | undefined>;
-  set(key: string, material: BakedMaterial): Promise<void>;
+  get(key: string): Promise<BakedMaterial | SurfaceBake | undefined>;
+  set(key: string, material: BakedMaterial | SurfaceBake): Promise<void>;
   /** Delete every entry `keep` rejects: output from a baker that has since changed. */
   prune?(keep: (key: string) => boolean): Promise<void>;
 }
@@ -122,6 +123,17 @@ const CANARY_GRAPH: MatGraphDoc = {
   },
 };
 
+// What a surface may output, at a size with a few levels: a change to the block encoders shows.
+const CANARY_SURFACE: MatGraphDoc = {
+  ...CANARY_GRAPH,
+  outputs: {
+    baseColor: 'overlay',
+    roughness: 'invert',
+    metalness: 'levels',
+    normal: 'normal',
+  },
+};
+
 const CANARY_GRID: PixelGridDoc = {
   format: 'molen/pixelgrid@1',
   size: [3, 2],
@@ -153,13 +165,25 @@ function describeBaked(material: BakedMaterial): string {
   return parts.join('|');
 }
 
+function describeSurface({ color, normal, ...factors }: SurfaceBake): string {
+  return [
+    JSON.stringify(factors),
+    String.fromCharCode(...color),
+    String.fromCharCode(...(normal ?? [])),
+  ].join('|');
+}
+
 /**
  * Identifies the rasterizers' current output, so stored results from a changed baker are never
  * served. Computed in this thread; worker bakers run the same bundled code.
  */
 export function materialBakerFingerprint(): string {
   return `v${RECORD_VERSION}-${hashText(
-    `${describeBaked(bakeMatGraph(CANARY_GRAPH))}#${describeBaked(bakePixelGrid(CANARY_GRID))}`,
+    [
+      describeBaked(bakeMatGraph(CANARY_GRAPH)),
+      describeBaked(bakePixelGrid(CANARY_GRID)),
+      describeSurface(bakeSurface(CANARY_SURFACE, 16)),
+    ].join('#'),
   )}`;
 }
 
@@ -186,6 +210,23 @@ function isBakedMaterial(value: unknown): value is BakedMaterial {
   );
 }
 
+function isSurfaceBake(value: unknown, size: number): value is SurfaceBake {
+  const surface = value as SurfaceBake | undefined;
+  const isLayer = (data: unknown): boolean =>
+    data instanceof Uint8Array && data.length === surfaceLayerBytes(size);
+  return (
+    typeof surface === 'object' &&
+    surface !== null &&
+    surface.size === size &&
+    isLayer(surface.color) &&
+    (surface.normal === undefined || isLayer(surface.normal)) &&
+    Number.isFinite(surface.roughness) &&
+    Number.isFinite(surface.metalness) &&
+    Array.isArray(surface.mean) &&
+    surface.mean.length === 3
+  );
+}
+
 /**
  * Serve bakes from `store` when this baker has produced them before (on any earlier visit), and
  * store new results. Store failures fall back to baking; they never fail a material.
@@ -203,20 +244,35 @@ export function withBakedMaterialStore(
     }
     return namespace;
   };
+  const through = async <T extends BakedMaterial | SurfaceBake>(
+    kind: string,
+    doc: MatGraphDoc | PixelGridDoc,
+    valid: (stored: unknown) => stored is T,
+    bake: () => Promise<T>,
+  ): Promise<T> => {
+    const key = `${scope()}/${kind}/${hashText(JSON.stringify(doc))}`;
+    const stored = await store.get(key).catch(() => undefined);
+    if (valid(stored)) return stored;
+    const material = await bake();
+    void store.set(key, material).catch(() => {});
+    return material;
+  };
   return {
-    async bake(
+    bake: (
       format: 'matgraph' | 'pixelgrid',
       doc: MatGraphDoc | PixelGridDoc,
-    ): Promise<BakedMaterial> {
-      const key = `${scope()}/${format}/${hashText(JSON.stringify(doc))}`;
-      const stored = await store.get(key).catch(() => undefined);
-      if (isBakedMaterial(stored)) return stored;
-      const material =
+    ): Promise<BakedMaterial> =>
+      through(format, doc, isBakedMaterial, () =>
         format === 'matgraph'
-          ? await baker.bake('matgraph', doc as MatGraphDoc)
-          : await baker.bake('pixelgrid', doc as PixelGridDoc);
-      void store.set(key, material).catch(() => {});
-      return material;
-    },
+          ? baker.bake('matgraph', doc as MatGraphDoc)
+          : baker.bake('pixelgrid', doc as PixelGridDoc),
+      ),
+    bakeSurface: (doc, size) =>
+      through(
+        `surface${size}`,
+        doc,
+        (stored): stored is SurfaceBake => isSurfaceBake(stored, size),
+        async () => baker.bakeSurface?.(doc, size) ?? bakeSurface(doc, size),
+      ),
   };
 }

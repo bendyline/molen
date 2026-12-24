@@ -38,6 +38,7 @@ import {
   type AdaptiveQualityReason,
   type AssetProvider,
   applyEnvironment,
+  createMaterialLayers,
   createNightGlowMaterialAsync,
   createViewer,
   type EnvironmentData,
@@ -138,6 +139,7 @@ import {
   createTerrainSurfaceRenderer,
   createTerrainSurfaceWorkerPool,
   createTerrainWaterMaterialAsync,
+  createTerrainWaterTone,
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
@@ -168,6 +170,7 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import {
   BuildingDetailBudget,
+  createBuildingWeatheringAsync,
   createNightWindowMaterialAsync,
   createScatterMaterialAsync,
   createStreamingSignMaterial,
@@ -203,6 +206,7 @@ import {
 } from './actors';
 import {
   EarthAircraft,
+  type EarthAircraftPlacement,
   type EarthFlightHold,
   type EarthFlightStatus,
   type EarthInstrument,
@@ -217,6 +221,7 @@ import {
   EarthAmbient,
   type EarthAmbientSettings,
   type EarthAmbientStats,
+  type EarthTrafficClosure,
 } from './ambient';
 import { observeSemanticTiles, SemanticTileBuffer } from './ambient-tiles';
 import {
@@ -248,6 +253,7 @@ import {
   WALKER_BUILDING_REACH,
   walkerBuildingAt,
 } from './buildings';
+import { EarthCablewayDirector, type EarthCableways } from './cableways';
 import type { EarthClip } from './clip';
 import {
   ClipPlayer,
@@ -262,6 +268,12 @@ import {
   type EarthRecorderOptions,
 } from './clip-recorder';
 import type { EarthContent } from './content';
+import {
+  type EarthCourseCrossing,
+  EarthCourseDirector,
+  type EarthCourses,
+  type EarthCourseViewer,
+} from './courses';
 import { earthDetailPackage } from './detail-levels';
 import {
   EarthDioramaDirector,
@@ -270,7 +282,13 @@ import {
   EarthLandmarkScenes,
 } from './dioramas';
 import { leaveDisposedShell } from './disposed-shell';
-import { createEarthFleet, type EarthFleetOptions } from './fleet';
+import {
+  type EarthEmitterCraft,
+  EarthEmitterDirector,
+  type EarthEmitters,
+  earthEmitterBudget,
+} from './emitters';
+import { createEarthFleet, createEarthHarborFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
 import { EarthGroundSurface } from './ground-surface';
@@ -359,6 +377,7 @@ import {
 import { createEarthTilePreloader } from './preload';
 import { EarthRailNetwork } from './rail';
 import {
+  createRegionalBankColor,
   createRegionalGrass,
   createRegionalGroundColor,
   earthRegionalLook,
@@ -377,9 +396,11 @@ import {
   type EarthRideSeat,
   type EarthRideStatus,
   EarthRides,
+  RIDE_EYE_HEIGHT,
 } from './rides';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
+import { type EarthDriveHold, RouteDriver, routeVehicle } from './route-driver';
 import { earthPrevailingWind } from './sail-trim';
 import { ShadowSubjects } from './shadow-subjects';
 import { sharedEarthWorkers } from './shared-workers';
@@ -414,7 +435,7 @@ import {
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
-import { EarthViewEffects } from './view-effects';
+import { type EarthScreenEffects, EarthViewEffects, earthDrawsOffscreen } from './view-effects';
 import {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
@@ -429,6 +450,7 @@ import {
   withEarthShorelineRoadMask,
   withEarthWaterShorelines,
 } from './water-features';
+import { updateEarthWaterSky } from './water-sky';
 import { EarthWildlife, type EarthWildlifeStats } from './wildlife';
 import {
   type CreateEarthWorldgenOptions,
@@ -492,7 +514,11 @@ export interface EarthTrainRequest {
  * nearest suitable track to a place once that track has streamed (until then `spawn` answers
  * undefined, and a host asks again), and ridden in drive mode: as a passenger an engineer drives,
  * keeping to line speed, slowing for curves, stopping at stations and turning back at the end of
- * the line; as the driver the viewer's throttle and brake work it. Trains are not kept through a
+ * the line; as the driver the viewer's throttle and brake work it. Cars couple when they meet
+ * slowly, are pushed or thrown off the rails when they meet faster, and are let go with
+ * `uncouple` (C in drive mode). A train also leaves the rails in a curve taken too fast or off the
+ * end of a line (`status().hazard` warns of both). {@link EarthView.recover} (Backspace) puts
+ * derailed cars around the viewer's train back on the track. Trains are not kept through a
  * re-anchor of the view to a far place.
  */
 export interface EarthViewTrains {
@@ -503,12 +529,18 @@ export interface EarthViewTrains {
    * engineer drives, or `driver`, at the controls. False with {@link message} when there is no seat.
    */
   ride(id: string, options?: { role?: 'driver' | 'passenger' }): boolean;
+  /**
+   * Let go of the cars ahead of the locomotives of the train the viewer drives, or when there are
+   * none the cars behind them, standing or rolling. False with {@link message} when nothing is
+   * coupled there.
+   */
+  uncouple(): boolean;
   /** Take a train away (the viewer, aboard, steps off into walk mode). */
   remove(id: string): void;
   list(): EarthTrain[];
   /** The train the viewer rides, for a HUD. */
   status(): EarthTrainStatus | undefined;
-  /** Why the last `spawn` or `ride` did not work. */
+  /** Why the last `spawn`, `ride` or `uncouple` did not work. */
   readonly message: string;
 }
 
@@ -541,8 +573,10 @@ export interface EarthModeOptions {
   /**
    * Fly: start in the air (default) or parked on the ground with the engine off. `altitude` is
    * meters above the ground (default from the orbit camera, 150-1500 m), `speed` m/s.
+   * `configuration: 'landing'` starts an airplane on an approach: wheels and flaps down, on a 3
+   * degree path at its approach speed and power.
    */
-  airborne?: boolean | { altitude?: number; speed?: number };
+  airborne?: boolean | { altitude?: number; speed?: number; configuration?: 'landing' };
   /**
    * Switch even when the vehicle rules would refuse (moving, airborne, engine running): the
    * viewer steps out at once and a vehicle added by `setMode` is removed. For host controls such
@@ -966,7 +1000,9 @@ export interface EarthViewOptions {
   /**
    * Fit streets the map gives no width to between the buildings that line them (default true):
    * a basemap without widths draws every trunk road 12 m wide, and in a town of narrower streets
-   * the houses then stood in the road. `false` draws every street at its class width. See
+   * the houses then stood in the road. Where the buildings leave more room than that, streets
+   * are drawn as wide as surveyed ones with the same room, wider in North America than elsewhere,
+   * with cars parked along them. `false` draws every street at its class width. See
    * `createTerrainPackageSemanticLayers`' `streetFit`. Remount to change it.
    */
   streetFit?: boolean;
@@ -1021,6 +1057,15 @@ export interface EarthViewOptions {
    * `LENS_DEFAULTS`; omitted or `false`, no lens. Change it with `setCameraLens`.
    */
   cameraLens?: LensSettings | false;
+  /**
+   * Screen effects on WebGL, drawn at the High and Ultra performance levels and never with
+   * `lowMemory`: ambient occlusion, which takes the sky's light from corners, ledges and the feet
+   * of walls; contact shadows, short ones of the sun's that small and distant things stand in;
+   * bloom, a small glow round lamps, lit windows and the sun on water, stronger at night; and a
+   * gentle color grade, which a `cameraLens` replaces with its own. All by default;
+   * `{ bloom: false }` leaves one out, `false` all. Markers are drawn after them, as they are.
+   */
+  screenEffects?: EarthScreenEffects | false;
   style?: EarthViewStyle;
   /** Keyboard target (default the canvas, which should have `tabindex="0"`). */
   keyTarget?: NavigationKeyTarget;
@@ -1227,8 +1272,11 @@ export interface EarthVehicleSpec {
    * drawn over whichever livery it wears and kept through repaints and re-anchors.
    */
   markings?: readonly LiveryRoleMarking[];
-  /** Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s. */
-  airborne?: boolean | { altitude?: number; speed?: number };
+  /**
+   * Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s;
+   * `configuration: 'landing'` on an approach, as in `setMode`.
+   */
+  airborne?: boolean | { altitude?: number; speed?: number; configuration?: 'landing' };
   /**
    * Start as damaged as it was: what {@link EarthVehicleDamage.parts} (and an aircraft's
    * `crashed`) said when a host saved it, so a vehicle put back after a reload is not mended by
@@ -1422,10 +1470,15 @@ export interface EarthViewPortals {
   list(): EarthPortalInfo[];
   /**
    * Take the walker (in walk mode) to a stop: `id` is `<placement>/<portal>`. The trip waits for
-   * the landmark to load and can be called off; `instant` skips the shade. False when not
-   * walking, a trip is under way, or the landmark is here and has no such stop.
+   * the landmark to load and can be called off; `instant` skips the shade. `from` names the stop
+   * it leaves from, wherever the walker stands, so an elevator's cab is ridden in view. False when
+   * not walking, a trip is under way, or the landmark is here and has no such stop.
    */
-  travel(id: string, stop: string, options?: { instant?: boolean; timeout?: number }): boolean;
+  travel(
+    id: string,
+    stop: string,
+    options?: { instant?: boolean; timeout?: number; from?: string },
+  ): boolean;
   /** The trip under way, if any. */
   readonly transit: EarthPortalTransit | undefined;
   /** Call off a trip that has not arrived; the walker stays where they are. */
@@ -1536,6 +1589,12 @@ export interface EarthViewEvents {
    * title. Looked at up to ten times a second while a handler listens.
    */
   interactablechange: EarthInteractable;
+  /**
+   * The viewer went through a gate of a course (`courses`), or past one (`inside: false`), on foot,
+   * driving or flying. Its `time` is on the course clock (`courses.time`), interpolated within the
+   * frame. Watched only while a handler listens.
+   */
+  coursecrossing: EarthCourseCrossing;
 }
 
 export interface EarthViewStats {
@@ -1636,6 +1695,23 @@ export interface EarthView {
    */
   readonly overrides: EarthOverrides;
   /**
+   * Gates, turn signs and landing targets laid over the map, reported as the viewer passes them
+   * (`coursecrossing`): a slalom, a circuit, air race pylons, a landing circle. Only barriers are
+   * solid, and nothing on the map changes. The rules are the host's.
+   */
+  readonly courses: EarthCourses;
+  /**
+   * Smoke, fire and water the host lets out, from a place on the map or from the craft the viewer
+   * is in: a column of smoke, a display aircraft's trail, a tanker's drop. Drawn only.
+   */
+  readonly emitters: EarthEmitters;
+  /**
+   * Chairlifts, gondolas and aerial trams between two places on the map, running and ready to ride
+   * (`rides`): towers, ropes, a station with a deck at each end, and carriers going round. Boarding
+   * one is boarding any ride; it lets the viewer off at the far station by itself.
+   */
+  readonly cableways: EarthCableways;
+  /**
    * The mapped building or landmark at a place, or the nearest within `radius` meters (default
    * 6): its outline and extent, to name what the viewer is looking at or to size an override
    * that replaces it. Undefined when nothing is there, without content packs, or before the
@@ -1733,7 +1809,10 @@ export interface EarthView {
    *
    * At the wheel of a car it drives the road lanes as the street's traffic does, on along a
    * street where it goes straight on, steering for a point a little ahead and holding `speed`
-   * (m/s, default 11), slower through turns. It does not stop for traffic or signals.
+   * (m/s, default 11), slower through turns. It does not stop for traffic or signals. Given a
+   * `route`, it drives that line instead, as fast as its bends allow, up to `speed`: round and
+   * round one that ends where it starts, or to its end, where it brakes and lets go. That works
+   * for anything driven, skis and bicycles too, and needs no ambient life.
    *
    * In an airplane it holds a compass heading and a height above the ground with the stick and
    * rudder, following the ground as it rises and falls: the airplane's own at the moment it takes
@@ -1746,7 +1825,7 @@ export interface EarthView {
    * in an airplane, or on foot or at the wheel in a view without ambient life (it follows the
    * ambient network's footways and road lanes).
    */
-  setAutopilot(enabled: boolean, hold?: Partial<EarthFlightHold> & { speed?: number }): boolean;
+  setAutopilot(enabled: boolean, hold?: Partial<EarthFlightHold> & EarthDriveHold): boolean;
   /**
    * Switch navigation. Drive takes a parked car within reach, or adds one on the nearest road
    * with `{ vehicle: true }`; fly adds an aircraft (airborne by default) over the view once the
@@ -2014,6 +2093,15 @@ export interface EarthView {
   /** The ambient density in use (0 when mounted with `ambient: false`). */
   readonly ambientDensity: number;
   /**
+   * Streets kept clear of ambient cars and pedestrians, in place of any set before; an empty list
+   * opens them all. It acts on the next tick and builds no tile again: whoever is on the ground
+   * goes, nobody new appears there, drivers turn off before it and the rest wait at its edge. A
+   * bridge or tunnel counts only where it runs along the line, so a freeway over a closed street
+   * stays open. Where cars keep off, none stand parked either: those at the curb are gone until it
+   * opens again, but not one somebody has driven. Kept across re-anchors.
+   */
+  setTrafficClosures(closures: readonly EarthTrafficClosure[]): void;
+  /**
    * Change the rendering quality without remounting: `'auto'`, or a fixed `'economy'`,
    * `'balanced'`, `'high'` or `'ultra'`, as the `quality` option takes it. The camera, mode,
    * vehicles, walker, markers and everything streamed stay; resolution, terrain and building
@@ -2050,7 +2138,7 @@ export interface EarthView {
 
 /**
  * The methods of a view and of its objects (`vehicles`, `actors`, `rides`, `portals`,
- * `dioramas`, `overrides`, `airfields`, `stage`) that return a list. On a disposed view each
+ * `dioramas`, `overrides`, `cableways`, `airfields`, `stage`) that return a list. On a disposed view each
  * goes on returning an empty one (disposed-shell.ts). A method added later that returns a list
  * belongs here, or a host reading it from a view that has gone gets `undefined`.
  */
@@ -2092,6 +2180,12 @@ const SWIMMER_SWELL = 0.3;
 const SWIMMER_EYE = 0.28;
 /** Seconds a first-person eye takes to settle to the water as the walker floats off, or to rise. */
 const SWIM_EYE_EASE = 0.6;
+/**
+ * How near the third-person camera may come to what it looks at before the walker's body is taken
+ * out of the picture, and how far it must be again before the body is back, meters.
+ */
+const WALK_BODY_HIDDEN = 1.4;
+const WALK_BODY_SHOWN = 1.7;
 /** Least time between two reports of detail tiles that could not be read, ms. */
 const DETAIL_REPORT_MS = 30_000;
 /**
@@ -2298,6 +2392,8 @@ interface EarthStack {
   wildlife: EarthWildlife | undefined;
   harbors: EarthHarbors | undefined;
   audioTerrain: EarthAudioTerrain;
+  /** The color water was seen to have near a world point, where the package ships it. */
+  waterTone: ((x: number, z: number) => string | undefined) | undefined;
   /** The ground a wheel rolls on, from the land-cover tiles, for cars and `groundAt`. */
   groundSurface: EarthGroundSurface;
   /** Streets and place labels from the feature tiles, for `locate`. */
@@ -2506,6 +2602,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     cameraNear: 1,
     cameraFar: 500_000,
     reverseDepthBuffer: true,
+    offscreenFrame: earthDrawsOffscreen(
+      automatic ? qualityCeiling : level,
+      lowMemory,
+      options.screenEffects,
+    ),
     releaseContextOnDispose: true,
     releaseUploadedGeometry: releaseUploads,
     autoWorldOrigin: { threshold: 1_000, gridSize: 250 },
@@ -2520,7 +2621,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldTier = tier;
   }
   // Wakes, the lamp-highlight cap and deferred tunnel fittings, as World Explorer has them.
-  const effects = new EarthViewEffects({ renderer, lowMemory, level });
+  const effects = new EarthViewEffects({
+    renderer,
+    lowMemory,
+    level,
+    ...(options.screenEffects !== undefined ? { screenEffects: options.screenEffects } : {}),
+  });
   const wakes = effects.wakes;
   const disposers: Array<() => void> = [() => viewer.dispose(), () => effects.dispose()];
   disposers.push(() => {
@@ -2713,9 +2819,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         skyObserverAt(options.camera.latitude, options.camera.longitude, 0),
       );
     }
+    // Rivers and canals, and ponds, in their own colors, unless the host gives all water one.
+    const stillWaterColor =
+      options.style?.water === undefined ? new THREE.Color(EARTH_WATER_COLOR) : undefined;
+    const pondWaterColor = stillWaterColor?.clone();
+    // Seen across, water is mostly sky: bluer and lighter than its own color (see water-sky.ts).
+    const waterSky = { horizon: new THREE.Color(0, 0, 0), zenith: new THREE.Color(0, 0, 0) };
     const water: TerrainWaterMaterial = await createTerrainWaterMaterialAsync(
       {
+        sky: waterSky,
         color: options.style?.water ?? EARTH_WATER_COLOR,
+        ...(stillWaterColor ? { stillColor: stillWaterColor } : {}),
+        ...(pondWaterColor ? { pondColor: pondWaterColor } : {}),
         swells: (options.water ?? EARTH_WATER_CONDITIONS).waves ?? [],
         ...(wakes ? { wakes } : {}),
         waveScale: 0.028,
@@ -2726,10 +2841,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     disposers.push(() => water.dispose());
     // Without a host color, water takes the region's under the camera (the regional catalog's
-    // `surface.water`): Puget Sound is near-black navy where the default teal reads as paint.
+    // `surface.water`, `.river` and `.pond`, and `waters`): Puget Sound is near-black navy and the
+    // Mississippi brown where the default teal reads as paint.
     const waterTint =
       options.style?.water === undefined
-        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR)
+        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR, {
+            ...(stillWaterColor ? { still: stillWaterColor } : {}),
+            ...(pondWaterColor ? { pond: pondWaterColor } : {}),
+          })
         : undefined;
     let waterTintAt = Number.NaN;
     // Both surfaces use world-space variation; only landcover carries crop-row attributes.
@@ -2759,6 +2878,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Trees, shrubs and props: leaf speckle and crown occlusion.
     const scatterMaterial = await createScatterMaterialAsync(renderer.backend);
     disposers.push(() => scatterMaterial.dispose());
+    // Generated buildings: facade tone drift, rain streaks and weathered roofs.
+    const buildingDecorator = await createBuildingWeatheringAsync(renderer.backend);
     // Lit windows: one material over the renderer's night uniforms, so the hour sets how many.
     const nightWindowMaterial = await createNightWindowMaterialAsync(
       renderer.backend,
@@ -2927,6 +3048,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const ambientSettings: EarthAmbientSettings | undefined =
       options.ambient === false ? undefined : { ...options.ambient };
     let ambientOn = ambientSettings !== undefined;
+    /** Streets a host keeps clear of traffic, on every stack the view anchors. */
+    let trafficClosures: readonly EarthTrafficClosure[] = [];
+    /** The closures no car may stand on, parked ones included, in the world's coordinates. */
+    const closedToCars = (
+      place: (latitude: number, longitude: number) => readonly [number, number],
+    ): { points: (readonly [number, number])[]; width: number }[] =>
+      trafficClosures
+        .filter(({ kinds }) => kinds === undefined || kinds.includes('car'))
+        .map(({ line, width }) => ({
+          points: line.map(([longitude, latitude]) => place(latitude, longitude)),
+          width,
+        }));
     const ambientContent =
       content?.types !== undefined
         ? ambientContentFromTypes(content.types, async (id, signal) => {
@@ -2968,6 +3101,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
       const frame = { latitude: frameLatitude };
       const metersPerUnit = terrainPackageMetersPerUnit(pkg, frame);
+      // Asked only for water that takes its color from where it is.
+      const seenWater =
+        waterTint !== undefined &&
+        pkg.groundTone !== undefined &&
+        pkg.coordinateSpace.kind === 'geospatial' &&
+        pkg.tileMatrix.scheme === 'xyz'
+          ? createTerrainWaterTone(pkg.groundTone, selected.baseUrl)
+          : undefined;
+      const waterTone =
+        seenWater &&
+        ((x: number, z: number): string | undefined =>
+          seenWater.at(...worldToWgs84(metersPerUnit, x, z)));
       const landcoverPatches =
         pkg.coordinateSpace.kind === 'geospatial' && pkg.landcover?.encoding === 'mvt'
           ? content?.landcoverPatches
@@ -3055,6 +3200,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   ? { farLandcover: { material: farGroundMaterial } }
                   : {}),
                 modelMaterial: scatterMaterial,
+                buildingDecorator,
                 ...(signMaterial !== undefined ? { signMaterial } : {}),
                 nightWindowMaterial,
                 nightGlowMaterial,
@@ -3071,6 +3217,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 surfaceRenderer: surface,
                 metersPerUnit,
                 quality: quality(),
+                snowCover: () => weather?.snowCover,
                 // WebGL and constrained WebGPU views keep a compact scene.
                 lowMemory,
                 compact: lowMemory || renderer.backend === 'webgl',
@@ -3087,6 +3234,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   renderer.prepareObject(object, prepareSignal, parent),
                 prepareMaterialChange: (current, next) =>
                   renderer.prepareMaterialChange(current, next),
+                materialLayers: createMaterialLayers(renderer),
                 onMaterialFailures: (failures) =>
                   report(new Error([...failures.keys()].join(', ')), 'worldgen materials'),
               })
@@ -3147,6 +3295,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               });
         const waterFeatures = selectEarthWaterFeatures(content?.waterFeatures, options.viewingDate);
         const waterMesh = earthWaterMeshOptions(waterFeatures, pkg);
+        const bankColor = worldgen && createRegionalBankColor(worldgen.landColorsAt);
         parts.push(() => audioTerrain.clear());
         parts.push(() => groundSurface.clear());
         parts.push(() => locator.clear());
@@ -3240,7 +3389,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     }
                   : {}),
               },
-              ...(options.streetFit === false ? { streetFit: false } : {}),
+              ...(options.streetFit === false
+                ? { streetFit: false }
+                : roadSigns
+                  ? { streetFit: { widths: roadSigns.streetWidthsAt } }
+                  : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
               // roads; the layers build them again later themselves (detail-refresh.ts).
               onDetailMissing: (_address, error) => {
@@ -3277,6 +3430,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                       renderBuildings: false,
                       materials: { water },
                       waterOffset: 0.65,
+                      ...(bankColor !== undefined ? { bankColor } : {}),
                       ...waterMesh,
                       // Earth packages have a sea: harbors and coasts draw at one flat level.
                       ...(pkg.coordinateSpace.kind === 'geospatial' ||
@@ -3611,6 +3765,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
         vehicles?.setModelReach(parkedModelReach());
+        if (trafficClosures.length > 0)
+          vehicles?.setCleared(
+            closedToCars((latitude, longitude) => wgs84ToWorld(metersPerUnit, longitude, latitude)),
+          );
         const trains =
           rail !== undefined && vehicles !== undefined && content?.types !== undefined
             ? new EarthTrains({ vehicles, rail, types: content.types })
@@ -3697,6 +3855,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ambient = created;
           created.setBudget(ambientBudget());
           if (!ambientOn) created.setEnabled(false);
+          if (trafficClosures.length > 0)
+            created.setClosures(trafficClosures, (latitude, longitude) =>
+              wgs84ToWorld(metersPerUnit, longitude, latitude),
+            );
           ambientTiles.attach(created);
           parts.push(() => {
             ambientTiles.detach();
@@ -3728,10 +3890,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         if (harborTiles !== undefined && ambientContent !== undefined) {
           const types = content?.types;
+          const boats = ambientContent.types.boat ?? [];
+          const harborFleet = content?.harborFleet
+            ? createEarthHarborFleet(content.harborFleet, boats, metersPerUnit)
+            : undefined;
           const created = new EarthHarbors({
             ...(wakes ? { wakes } : {}),
             parent: stream.object,
-            boats: ambientContent.types.boat ?? [],
+            boats,
+            ...(harborFleet ? { boatsAt: harborFleet.boatsAt } : {}),
             paints: (type) => {
               const livery = (types?.isLoaded(type) ? types.components(type).livery : undefined) as
                 | { variants?: { paints?: { body?: { color?: string } } }[] }
@@ -3780,6 +3947,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           wildlife,
           harbors,
           audioTerrain,
+          waterTone,
           groundSurface,
           locator,
           survey: siteSurvey,
@@ -3903,6 +4071,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       buildingchange: new Set(),
       stage: new Set(),
       interactablechange: new Set(),
+      coursecrossing: new Set(),
     };
     const emit = <K extends keyof EarthViewEvents>(event: K, payload: EarthViewEvents[K]): void => {
       for (const handler of listeners[event]) {
@@ -4028,6 +4197,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const driveAutopilot = new DriveAutopilot();
     // At a boat's helm the autopilot reads the water itself (no lanes on it).
     const boatAutopilot = new BoatAutopilot();
+    /** The line the car was asked to drive, and the stack its driver was made for. */
+    let driveRoute: { hold: EarthDriveHold; stack: EarthStack | undefined } | undefined;
     /** What the airplane was asked to hold, and by which stack's aircraft it is being held. */
     let flightHold: { hold: EarthFlightHold; aircraft: EarthAircraft } | undefined;
     /** The autopilot lets go: `why` is told to the viewer. */
@@ -4036,6 +4207,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       autopilot = false;
       flightHold?.aircraft.disengageAutopilot();
       flightHold = undefined;
+      driveRoute = undefined;
       walkAutopilot.reset();
       driveAutopilot.reset();
       boatAutopilot.reset();
@@ -4044,7 +4216,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
     const setAutopilot = (
       enabled: boolean,
-      hold?: Partial<EarthFlightHold> & { speed?: number },
+      hold?: Partial<EarthFlightHold> & EarthDriveHold,
     ): boolean => {
       if (!enabled) {
         endAutopilot();
@@ -4069,7 +4241,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       } else if (mode === 'drive') {
         const mounted = current?.vehicles?.mountedId;
         const boat = mounted !== undefined && current?.vehicles?.isBoat(mounted) === true;
-        if (mounted === undefined || (!boat && current?.ambient === undefined)) {
+        const line = !boat && hold?.route !== undefined ? hold.route : undefined;
+        if (line !== undefined && line.length < 2)
+          throw new Error('setAutopilot: a route needs two points at least');
+        if (
+          mounted === undefined ||
+          (!boat && line === undefined && current?.ambient === undefined)
+        ) {
           emit('message', {
             text: 'The autopilot drives a car you are in, where the streets have lanes',
           });
@@ -4084,7 +4262,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (speed !== undefined) boatAutopilot.speed = Math.min(20, speed);
         } else {
           driveAutopilot.reset();
-          if (speed !== undefined) driveAutopilot.speed = Math.min(40, speed);
+          driveRoute = undefined;
+          if (line !== undefined && hold !== undefined)
+            driveRoute = {
+              hold: {
+                route: [...line],
+                ...(speed !== undefined ? { speed } : {}),
+                ...(hold.grip !== undefined ? { grip: hold.grip } : {}),
+                ...(hold.braking !== undefined ? { braking: hold.braking } : {}),
+              },
+              stack: undefined,
+            };
+          else if (speed !== undefined) driveAutopilot.speed = Math.min(40, speed);
         }
       } else {
         emit('message', { text: 'The autopilot walks, drives and flies airplanes' });
@@ -4217,10 +4406,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         current !== undefined
           ? {
               root: current.stream.object,
-              playing: () => dioramaDirector.playing(),
-              mounts: (scene) => dioramaDirector.mounts(scene),
-              pose: (scene, entity) => dioramaDirector.pose(scene, entity),
-              pin: (scene) => dioramaDirector.pin(scene),
+              // A cableway's chairs are seats as a scene's gondolas are (cableways.ts).
+              playing: () =>
+                cableways.size === 0
+                  ? dioramaDirector.playing()
+                  : [...dioramaDirector.playing(), ...cableways.scenes()],
+              mounts: (scene) => (cableways.has(scene) ? cableways : dioramaDirector).mounts(scene),
+              pose: (scene, entity) =>
+                (cableways.has(scene) ? cableways : dioramaDirector).pose(scene, entity),
+              pin: (scene) => (cableways.has(scene) ? cableways : dioramaDirector).pin(scene),
               groundHeight: (x, z) => groundHeight(x, z),
             }
           : undefined,
@@ -4231,6 +4425,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Third person: a chase camera behind the walker's feet (see EarthWalker.setView).
     let walkView: 'first' | 'third' =
       options.walkView === 'third' && options.avatar !== undefined ? 'third' : 'first';
+    /** Third person with the camera pulled in so close that the body would fill the picture. */
+    let walkViewClose = false;
     // The camera rig the recorder last saw (see the frame loop): a change of it is a cut.
     let recordedRig = '';
     const follow = new FollowController({ distance: 4.5, height: 1.9, lookHeight: 1.4 });
@@ -4448,7 +4644,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // Placement must see everything that has streamed in there, not a tree up to 200 ms old.
         collision.invalidate();
         collision.update(stream.object, search.x, search.z);
-        const groundCollision = new WalkCollision({ ignoreVehicles: true });
+        // The ground is looked for from above, and what covers it is a roof: a tree's crown is not
+        // one, or nobody asked into a wood would stand where they were asked to, and neither is
+        // the open roof of a station's platform.
+        const groundCollision = new WalkCollision({
+          ignoreVehicles: true,
+          ignoreBranches: true,
+          ignoreShelters: true,
+        });
         groundCollision.update(stream.object, search.x, search.z);
         walker.feet.x = search.x;
         walker.feet.z = search.z;
@@ -4490,6 +4693,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const boatTypes = content?.types !== undefined ? EarthVehicles.boatTypeIds(content.types) : [];
     const defaultCar = carTypes.find((id) => /sedan/.test(id)) ?? carTypes[0];
     /** `setMode`'s livery for a type it adds, when the type carries that variant. */
+    const launchOf = ({
+      speed,
+      configuration,
+    }: {
+      speed?: number;
+      configuration?: 'landing';
+    }): EarthAircraftPlacement['airborne'] => ({
+      ...(speed !== undefined ? { speed } : {}),
+      ...(configuration !== undefined ? { configuration } : {}),
+    });
     const liveryOption = (type: string, selected: string | undefined): { livery?: string } => {
       if (selected === undefined || content?.types === undefined) return {};
       return earthTypeHasLivery(content.types, type, selected) ? { livery: selected } : {};
@@ -4673,9 +4886,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             {
               position: [x, ground + altitude, z],
               heading: entry.geo.heading,
-              ...(airborne !== false
-                ? { airborne: choice.speed !== undefined ? { speed: choice.speed } : {} }
-                : {}),
+              ...(airborne !== false ? { airborne: launchOf(choice) } : {}),
             },
             {
               id: entry.id,
@@ -4711,6 +4922,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           height: altitude,
         };
       }
+      // On a ride: where the seat is. The feet stay where the walker boarded, which on a lift up a
+      // mountain is soon a long way off.
+      const seat = mode === 'walk' && pending === undefined ? rides.status()?.position : undefined;
+      if (seat !== undefined)
+        return {
+          point: [...seat],
+          heading: compass(rideYaw + Math.PI / 2),
+          height: RIDE_EYE_HEIGHT,
+        };
       // A walk start waiting for its frame has no feet yet (they are still in the old frame): the
       // orbit camera holds over the destination, so report that below.
       if (mode === 'walk' && pending === undefined)
@@ -5270,9 +5490,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         {
           position: [entry.x, ground + altitude, entry.z],
           heading: entry.heading,
-          ...(airborne !== false
-            ? { airborne: choice.speed !== undefined ? { speed: choice.speed } : {} }
-            : {}),
+          ...(airborne !== false ? { airborne: launchOf(choice) } : {}),
         },
         { staged: true, ...liveryOption(typeId, entry.options.livery) },
       );
@@ -5787,6 +6005,37 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
     });
     disposers.push(() => overridePreviews.dispose());
+    // Courses a host lays over the map (courses.ts), on the same root.
+    const courses = new EarthCourseDirector({
+      prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+      onError: (error) => {
+        if (!disposed) report(error, 'course');
+      },
+    });
+    disposers.push(() => courses.dispose());
+    // Smoke, fire and water a host lets out (emitters.ts), on the same root.
+    const emitters = new EarthEmitterDirector({
+      prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+      onError: (error) => {
+        if (!disposed) report(error, 'emitter');
+      },
+    });
+    disposers.push(() => emitters.dispose());
+    // Chairlifts and cable cars a host lays over the map (cableways.ts), on the same root.
+    const cableways = new EarthCablewayDirector({
+      prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+      onError: (error) => {
+        if (!disposed) report(error, 'cableway');
+      },
+      riding: () => rides.status()?.seat,
+      onArrive: () => {
+        if (rides.status()?.leaving === false) rides.leave();
+      },
+      veil: (change) => rides.veil(change),
+    });
+    disposers.push(() => cableways.dispose());
+    /** The simulation the course clock last read, and its tick then. */
+    let courseTicks: { world: World; tick: number } | undefined;
     // Staging (stage.ts): sequences played over the map, their cameras after the crash camera.
     const stagePlayer = new EarthStage({
       types: content?.types,
@@ -5882,8 +6131,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (!walker.ready) return { visible: false };
         const surface = walker.waterSurface;
         return {
-          // A directed scene's camera is not the walker's eyes: their body is in shot.
-          visible: walkView === 'third' || stagePlayer.showsViewer,
+          // A directed scene's camera is not the walker's eyes: their body is in shot. With a wall
+          // at their back the camera stands at their neck: the view is then their own.
+          visible: (walkView === 'third' && !walkViewClose) || stagePlayer.showsViewer,
           feet: [walker.feet.x, walker.feet.y, walker.feet.z],
           velocity: [walker.velocity.x, walker.velocity.z],
           heading: compass(look.yaw + Math.PI / 2),
@@ -6443,6 +6693,107 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
     );
     disposers.push(() => overrideEntities.dispose());
+
+    /**
+     * The viewer as courses judge them: their own point in the air or on the ground, never the
+     * camera's. Undefined where they are not travelling by themselves (orbit, a ride, a staged
+     * sequence, a mode still being entered).
+     */
+    const courseViewer = (current: EarthStack): EarthCourseViewer | undefined => {
+      if (anchoring !== undefined || pending !== undefined || stagePlayer.holding) return undefined;
+      if (mode === 'walk') {
+        if (rides.riding) return undefined;
+        const at = underCanopy() && chute !== undefined ? chute.parachute.position : walker.feet;
+        return { x: at.x, y: at.y, z: at.z, mode };
+      }
+      if (mode !== 'drive' && mode !== 'fly') return undefined;
+      const facade = mode === 'drive' ? current.vehicles : current.aircraft;
+      const at = facade?.position;
+      if (at === undefined) return undefined;
+      const vehicle = facade?.mountedId;
+      return {
+        x: at[0],
+        y: at[1],
+        z: at[2],
+        mode,
+        ...(vehicle !== undefined ? { vehicle } : {}),
+      };
+    };
+    /**
+     * Run the course clock on by what this frame simulated: on foot the walker's own seconds, else
+     * the world's ticks (vehicles stand exactly on one, and below 20 frames a second fewer run than
+     * the frame took). Then stand the courses and report the gates passed.
+     */
+    const updateCourses = (current: EarthStack, dt: number): void => {
+      const world = current.world;
+      const ticks = courseTicks?.world === world ? world.tick - courseTicks.tick : 0;
+      courseTicks = { world, tick: world.tick };
+      courses.advance(mode === 'walk' ? Math.min(0.1, Math.max(0, dt)) : ticks * world.dt);
+      if (courses.size === 0) return;
+      courses.update({
+        root: current.stream.object,
+        toWorld,
+        surfaceHeight: (x, z) => {
+          const ground = groundHeight(x, z);
+          const water = waterSurfaceAt(x, z);
+          return water == null ? ground : Math.max(water, ground ?? water);
+        },
+      });
+      if (listeners.coursecrossing.size > 0)
+        for (const crossing of courses.watch(courseViewer(current)))
+          emit('coursecrossing', crossing);
+    };
+
+    /** The craft the viewer is in, as smoke and water leave it: from the tail, and from below. */
+    const emitterCraft = (current: EarthStack): EarthEmitterCraft | undefined => {
+      if (mode !== 'drive' && mode !== 'fly') return undefined;
+      const id = mode === 'drive' ? current.vehicles?.mountedId : current.aircraft?.mountedId;
+      const at = id !== undefined ? current.world.get(id, Transform) : undefined;
+      if (id === undefined || at === undefined) return undefined;
+      const spec = current.world.get(id, Aircraft)?.spec;
+      const [, middle, forward] = spec?.centerOfMass ?? [0, 0.4, 0];
+      const point = (y: number, z: number): [number, number, number] =>
+        vehicleLocalPoint(at, [0, y, z]);
+      return {
+        id,
+        tail: point(middle, forward - (spec !== undefined ? spec.length * 0.55 : 2)),
+        belly: point(spec !== undefined ? 0 : 0.5, forward),
+        velocity: current.world.get(id, AircraftState)?.velocity ?? [
+          Math.sin(current.vehicles?.heading ?? 0) * (current.vehicles?.speed ?? 0),
+          0,
+          -Math.cos(current.vehicles?.heading ?? 0) * (current.vehicles?.speed ?? 0),
+        ],
+      };
+    };
+    const emitterCamera = {
+      position: new THREE.Vector3(),
+      right: new THREE.Vector3(),
+      up: new THREE.Vector3(),
+    };
+    const updateEmitters = (current: EarthStack, dt: number): void => {
+      if (emitters.idle) return;
+      const root = current.stream.object;
+      root.worldToLocal(emitterCamera.position.setFromMatrixPosition(renderer.camera.matrixWorld));
+      emitterCamera.right.setFromMatrixColumn(renderer.camera.matrixWorld, 0);
+      emitterCamera.up.setFromMatrixColumn(renderer.camera.matrixWorld, 1);
+      const wind = weather?.atmosphere?.windVelocity;
+      emitters.update(
+        {
+          root,
+          toWorld,
+          surfaceHeight: (x, z) => {
+            const ground = groundHeight(x, z);
+            const water = waterSurfaceAt(x, z);
+            return water == null ? ground : Math.max(water, ground ?? water);
+          },
+          wind: wind !== undefined ? [wind[0] ?? 0, wind[1] ?? 0, wind[2] ?? 0] : [0, 0, 0],
+          craft: emitterCraft(current),
+          camera: emitterCamera,
+          budget: earthEmitterBudget(level, lowMemory),
+        },
+        dt,
+      );
+    };
 
     /** The frame event's view of the viewer. */
     const frameState = (current: EarthStack, dt: number, now: number): EarthFrame => {
@@ -7141,6 +7492,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const dy = view.lookAt[1] - position[1];
       const dz = view.lookAt[2] - position[2];
       const span = Math.hypot(dx, dy, dz) || 1;
+      walkViewClose = span < (walkViewClose ? WALK_BODY_SHOWN : WALK_BODY_HIDDEN);
       return { position, lookAt: view.lookAt, direction: [dx / span, dy / span, dz / span] };
     };
 
@@ -7297,7 +7649,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): NavigationPose => {
       const vehicles = current.vehicles as EarthVehicles;
       if ((frameInput.recover ?? 0) > 0 && !recoverMounted(current))
-        emit('message', { text: 'Stop the damaged vehicle before repairing (Backspace)' });
+        emit('message', {
+          text:
+            current.trains?.trainOf(vehicles.mountedId) === undefined
+              ? 'Stop the damaged vehicle before repairing (Backspace)'
+              : 'No derailed cars at rest here to put back on the track',
+        });
+      // Any other vehicle has nothing to uncouple, and the key does nothing in it.
+      if (
+        (frameInput.uncouple ?? 0) > 0 &&
+        current.trains?.trainOf(vehicles.mountedId) !== undefined &&
+        !current.trains.uncouple()
+      )
+        emit('message', { text: current.trains.message });
       filmExterior(vehicles);
       stepVehicleView(vehicles, frameInput.view > 0);
       const zoom = zoomView(vehicles, frameInput.zoom);
@@ -7323,6 +7687,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           const heading = vehicles.heading;
           const mounted = vehicles.mountedId;
           if (at !== undefined && heading !== undefined && mounted !== undefined) {
+            // The route is a place on the Earth: its driver is made again for each world frame.
+            if (driveRoute !== undefined && driveRoute.stack !== current) {
+              const { route = [], ...pace } = driveRoute.hold;
+              const spec = current.world.get(mounted, Vehicle)?.spec;
+              driveRoute.stack = current;
+              driveAutopilot.route = new RouteDriver(
+                route.map(([longitude, latitude]) =>
+                  wgs84ToWorld(current.metersPerUnit, longitude, latitude),
+                ),
+                pace,
+                spec === undefined ? {} : routeVehicle(spec),
+              );
+            }
             const auto = vehicles.isBoat(mounted)
               ? boatAutopilot.step(
                   vehicles.boatEnvironment.waterAt,
@@ -7349,6 +7726,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   trafficAhead(current, mounted, at, heading),
                 );
             drive = { forward: auto.throttle, right: auto.steering, brake: auto.brake };
+            if (driveAutopilot.route?.done) endAutopilot();
           }
         }
       }
@@ -7463,6 +7841,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
       }
       // Cars hold still; the shared world step runs the flight model.
+      current.trains?.update(dt);
       current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
       current.stepWorld(dt);
       current.vehicles?.render();
@@ -7531,8 +7910,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number };
     } => {
+      // Only WebGL draws the finer map in front of a camera near the ground.
+      const nested = renderer.backend === 'webgl';
       if (playback) {
         const [x, y, z] = current.position;
         const ground = groundHeight(x, z) ?? y;
@@ -7542,6 +7924,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           ground,
           Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+          nested,
         );
       }
       // A staged shot frames its subject, as a flown aircraft's camera does.
@@ -7554,14 +7937,24 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           groundHeight(x, z) ?? y,
           staged,
+          nested,
         );
       }
       if (mode === 'orbit' || pending !== undefined) {
         const state = orbit.state;
-        const radius = Math.min(2_500, Math.max(150, state.range * 1.2));
+        const framed = state.range * 1.2;
+        const radius = Math.min(2_500, Math.max(150, framed));
         return {
           center: [state.target[0], state.target[1], state.target[2]],
           radius,
+          ...(nested && framed * 3 <= radius
+            ? {
+                near: {
+                  center: [state.target[0], state.target[1], state.target[2]],
+                  radius: framed,
+                },
+              }
+            : {}),
           far: {
             center: [state.target[0], state.target[1], state.target[2]],
             radius: Math.min(6_000, Math.max(2_000, radius * 4)),
@@ -7578,6 +7971,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // High on a tower's deck, the walker's shadows are round the deck, not the street below.
         walking && walker.ready && walker.feet.y - ground > 20 ? walker.feet.y : ground,
         Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+        nested,
       );
     };
     // At a quality drawn without a frame rate to keep (`earthFixedFarShadow`: 'cinema', or
@@ -7589,6 +7983,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number; mapSize?: number };
     } => {
       const focus = viewShadowFocus(current, playback);
@@ -7751,12 +8146,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           pose.position[0],
           pose.position[2],
           seconds,
+          current?.waterTone,
         );
       }
+      updateEarthWaterSky(
+        renderer,
+        waterSky,
+        (options.style?.sky || undefined)?.lighting?.skyLightSaturation ??
+          EARTH_LIGHTING.skyLightSaturation,
+      );
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
       effects.updateWater(seconds, pose.position, origin, current?.vehicles);
+      effects.updateScreen();
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {
@@ -8367,6 +8770,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : {}),
         });
       }
+      if (cableways.size > 0) {
+        const { x, z } =
+          mode === 'walk' ? walker.feet : { x: pose.position[0], z: pose.position[2] };
+        cableways.update(
+          current && { root: current.stream.object, toWorld, groundHeight, viewer: { x, z } },
+          Math.min(0.1, Math.max(0, dt)),
+        );
+      }
       // A ride carries the viewer in walk mode (rides.ts), after its scene has stepped.
       rideNow = undefined;
       const rideStep =
@@ -8459,6 +8870,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(current.vehicles?.trafficSolids() ?? []),
         ]);
         if (pending !== undefined || (mode !== 'drive' && mode !== 'fly')) {
+          current.trains?.update(dt);
           current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
           current.stepWorld(dt);
           current.vehicles?.render();
@@ -8490,6 +8902,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               ),
             now,
           });
+        updateCourses(current, dt);
+        updateEmitters(current, dt);
         if (listeners.frame.size > 0) emit('frame', frameState(current, dt, now));
         // The walker's arrival and building (walker.whenPlaced, the buildingchange event).
         if (walkerPlaced.waiting && walkerApi.ready) walkerPlaced.settle(walkerApi.pose());
@@ -8940,6 +9354,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 setMode('walk', { force: true });
               current.trains.remove(train);
             },
+            uncouple() {
+              const trains = stack?.trains;
+              const done = trains?.uncouple() ?? false;
+              trainMessage = done ? '' : (trains?.message ?? 'This view has no trains yet');
+              return done;
+            },
             list() {
               return stack?.trains?.list() ?? [];
             },
@@ -9202,6 +9622,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       actors: actorDirector.api,
       dioramas: dioramaDirector,
       overrides: overridesApi,
+      courses,
+      emitters,
+      cableways,
       buildingAt({ latitude, longitude, radius = 6 }) {
         const [x, z] = toWorld(latitude, longitude);
         const hit = stack?.worldgen?.buildingsNear(x, z, radius, { limit: 1 })[0];
@@ -9425,6 +9848,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   canvas,
                   terrain: terrainMemory,
                   worldgenCacheBytes: stack?.worldgen?.stats().cache?.bytes,
+                  materialLayerBytes: stack?.worldgen?.materialLayerBytes(),
                   semanticCache: sharedWorkers?.semanticCache,
                   buildings: lodPolicy.buildings,
                 }),
@@ -9493,6 +9917,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (ambientSettings === undefined || !Number.isFinite(density)) return;
         ambientSettings.density = Math.max(0, Math.min(1, density));
         stack?.ambient?.setDensity(ambientSettings.density);
+      },
+      setTrafficClosures(closures) {
+        if (disposed) return;
+        trafficClosures = closures.map((closure) => ({ ...closure, line: [...closure.line] }));
+        stack?.ambient?.setClosures(trafficClosures, toWorld);
+        stack?.vehicles?.setCleared(closedToCars(toWorld));
       },
       get quality() {
         return requestedQuality;

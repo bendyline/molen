@@ -16,19 +16,19 @@ function setup(
   loadModel: () => Promise<THREE.Object3D> = async () => {
     throw new Error('no models in unit tests');
   },
-  ground: () => number = () => 12,
+  ground: (x: number, z: number) => number = () => 12,
 ) {
   const root = new THREE.Group();
   const vehicles = new EarthVehicles({
     root,
-    sampleHeight: () => ground(),
+    sampleHeight: ground,
     loadModel: async () => new THREE.Group(),
     types: ENTITY_TYPES,
   });
   const aircraft = new EarthAircraft({
     world: vehicles.world,
     root,
-    sampleHeight: () => ground(),
+    sampleHeight: ground,
     loadModel,
     types: ENTITY_TYPES,
     vehicleEnvironment: vehicles.environment,
@@ -367,6 +367,25 @@ describe('earth aircraft', () => {
     plane.vehicles.dispose();
     vehicles.dispose();
   });
+  it('starts an airplane on an approach with its wheels and flaps down', async () => {
+    const { vehicles, aircraft, fly } = setup(async () => new THREE.Group());
+    const id = aircraft.spawn(P51, {
+      position: [0, 400, 0],
+      heading: 0,
+      airborne: { configuration: 'landing' },
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.board(id)).toBe(true);
+    const start = vehicles.world.get(id, AircraftState);
+    fly(5);
+    const flown = vehicles.world.get(id, AircraftState);
+    expect([flown?.gearPosition, flown?.flapPosition]).toEqual([1, 1]);
+    expect(flown?.verticalSpeed).toBeLessThan(-1);
+    expect(flown?.verticalSpeed).toBeGreaterThan(-5);
+    expect(Math.abs((flown?.airspeed ?? 0) / (start?.airspeed ?? 1) - 1)).toBeLessThan(0.08);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
   it('retains cockpit power, mixes spring-loaded axes with keyboard intent, and drives independent engines', async () => {
     const { aircraft, vehicles, fly } = setup(async () => new THREE.Group());
     const id = aircraft.spawn('molen.entities.aircraft.baron_g58', {
@@ -445,7 +464,7 @@ describe('earth aircraft', () => {
   });
   it('lists the flyable types in the entities pack', () => {
     const aircraft = EarthAircraft.typeIds(ENTITY_TYPES);
-    expect(aircraft).toHaveLength(55);
+    expect(aircraft).toHaveLength(56);
     expect(aircraft).toEqual(
       expect.arrayContaining([
         P51,
@@ -476,6 +495,66 @@ describe('earth aircraft', () => {
       gearDown: true,
     });
     expect(aircraft.position).toEqual([0, 100, 0]);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+
+  it('flies the sleigh on autopilot without shaking its nose or its bank', () => {
+    // Ground rising a meter a second under it, so that the height always wants correcting.
+    let ticks = 0;
+    const { aircraft, vehicles, fly } = setup(undefined, () => ticks / 30);
+    const id = aircraft.spawn('molen.entities.aircraft.santas_sleigh', {
+      position: [0, 200, 0],
+      heading: 0,
+      airborne: { speed: 70 },
+    });
+    expect(aircraft.board(id)).toBe(true);
+    expect(aircraft.engageAutopilot({ heading: Math.PI / 2, height: 150 })).toBe(true);
+    let last = aircraft.status();
+    let most = 0;
+    for (; ticks < 30 * 30; ticks++) {
+      fly(1 / 30);
+      const now = aircraft.status();
+      if (last && now)
+        most = Math.max(most, Math.abs(now.pitch - last.pitch), Math.abs(now.roll - last.roll));
+      last = now;
+    }
+    expect(most).toBeLessThan(0.03);
+    expect(aircraft.autopilot).toBeDefined();
+    expect(last?.heading).toBeCloseTo(Math.PI / 2, 2);
+    expect(last?.altitudeAGL).toBeGreaterThan(140);
+    expect(last?.altitudeAGL).toBeLessThan(160);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+
+  it('runs a hang glider off a slope with the stick held forward, and stands it up again', () => {
+    // Downhill to the north, the way it faces, and flat from 300 m on.
+    const slope = (_x: number, z: number) => 100 + Math.max(-300, Math.min(0, z)) * 0.31;
+    const { aircraft, vehicles, fly } = setup(undefined, slope);
+    const id = aircraft.spawn('molen.entities.aircraft.hang_glider', {
+      position: [0, 100, 0],
+      heading: 0,
+    });
+    expect(aircraft.board(id)).toBe(true);
+    fly(1);
+    expect(aircraft.status()).toMatchObject({ grounded: true, engine: false, airspeed: 0 });
+    fly(12, { pitch: -1 });
+    // Off the ground and still holding the key from the run: it does not dive back into the hill.
+    expect(aircraft.status()).toMatchObject({ grounded: false, crashed: false });
+    const away = aircraft.status()?.altitudeAGL ?? 0;
+    expect(away).toBeGreaterThan(4);
+    fly(0.1);
+    fly(4, { pitch: -0.6 });
+    expect(aircraft.status()?.airspeed).toBeGreaterThan(11);
+    // Flown out over the flat, flared and stopped.
+    for (let t = 0; t < 110; t += 1 / 30) {
+      const height = aircraft.status()?.altitudeAGL ?? 0;
+      fly(1 / 30, { pitch: height < 2.2 && height > 0.05 ? (2.4 - height) * 0.7 : 0 });
+    }
+    expect(aircraft.status()).toMatchObject({ grounded: true, crashed: false });
+    expect(aircraft.status()?.airspeed).toBeLessThan(0.5);
+    expect(vehicles.world.get(id, AircraftState)?.prone).toBe(0);
     aircraft.dispose();
     vehicles.dispose();
   });

@@ -211,6 +211,46 @@ it('retains signage cues and normalizes reverse and implicit motorway travel', (
   expect(tile.pois?.[1]).toMatchObject({ class: 'stop', stop: 'all' });
 });
 
+it('draws no dock over the sea it is a berth of, and keeps one the coastline leaves out', () => {
+  const box = (x0: number, x1: number): TestPoint[] => [
+    { x: x0, y: 1024 },
+    { x: x1, y: 1024 },
+    { x: x1, y: 2048 },
+    { x: x0, y: 2048 },
+  ];
+  const water = (kind: string, id: number, ring: TestPoint[]) => ({
+    id,
+    type: 3 as const,
+    properties: { kind },
+    geometry: [ring],
+  });
+  const sea = [
+    { x: 2048, y: 0 },
+    { x: 4096, y: 0 },
+    { x: 4096, y: 4096 },
+    { x: 2048, y: 4096 },
+  ];
+  const tile = createProtomapsTerrainMvtDecoder().decode(
+    encodeTile([
+      {
+        name: 'water',
+        features: [
+          water('dock', 1, box(2600, 3000)),
+          water('dock', 2, box(400, 900)),
+          water('lake', 3, box(3100, 3300)),
+          water('ocean', 4, sea),
+        ],
+      },
+    ]),
+    { address: { level: 15, x: 0, z: 0 }, content: 'all', encoding: 'mvt', layers: ['water'] },
+  );
+  expect(tile.water.map((feature) => [feature.class, feature.id])).toEqual([
+    ['dock', 2],
+    ['lake', 3],
+    ['ocean', 4],
+  ]);
+});
+
 const outer: TestPoint[] = [
   { x: 0, y: 0 },
   { x: 4096, y: 0 },
@@ -319,6 +359,58 @@ function fixture(): Uint8Array {
 }
 
 describe('MVT terrain semantic decoder', () => {
+  it('reads the cliffs of the earth layer with the land cover, and only as lines', () => {
+    const data = encodeTile([
+      {
+        name: 'earth',
+        features: [
+          {
+            id: 1,
+            type: 3,
+            properties: { kind: 'earth' },
+            geometry: [
+              [
+                { x: 0, y: 0 },
+                { x: 4096, y: 0 },
+                { x: 4096, y: 4096 },
+              ],
+            ],
+          },
+          {
+            id: 2,
+            type: 2,
+            properties: { kind: 'cliff' },
+            geometry: [
+              [
+                { x: 0, y: 1024 },
+                { x: 2048, y: 1024 },
+              ],
+            ],
+          },
+        ],
+      },
+    ]);
+    const read = (decoder: ReturnType<typeof createProtomapsTerrainMvtDecoder>, content: string) =>
+      decoder.decode(data, {
+        address: { level: 13, x: 0, z: 0 },
+        content: content as 'landcover',
+        encoding: 'mvt',
+        layers: ['landcover'],
+      });
+    const protomaps = createProtomapsTerrainMvtDecoder();
+    expect(read(protomaps, 'landcover')).toMatchObject({
+      landcover: [],
+      cliffs: [
+        [
+          [0, 0.25],
+          [0.5, 0.25],
+        ],
+      ],
+    });
+    expect(read(protomaps, 'features')).not.toHaveProperty('cliffs');
+    expect(read(createTerrainMvtSemanticDecoder(), 'landcover')).not.toHaveProperty('cliffs');
+  });
+
   it('decodes Protomaps landcover polygons, holes, and landuse classes', () => {
     const decoder = createProtomapsTerrainMvtDecoder();
     const tile = decoder.decode(fixture(), {
@@ -510,6 +602,49 @@ describe('MVT decoder subclass, layer, and name', () => {
       irrigated: true,
     });
   });
+});
+
+it('leaves cable cars and lifts out of the ways on the ground, in either schema', () => {
+  const line = [
+    [
+      { x: 0, y: 1024 },
+      { x: 4096, y: 1024 },
+    ],
+  ];
+  const ways = (name: string, features: Record<string, string>[]): Uint8Array =>
+    encodeTile([
+      {
+        name,
+        features: features.map((properties, i) => ({
+          id: i + 1,
+          type: 2,
+          properties,
+          geometry: line,
+        })),
+      },
+    ]);
+  const context = {
+    address: { level: 15, x: 1, z: 1 },
+    content: 'features',
+    encoding: 'mvt',
+  } as const;
+  const protomaps = createProtomapsTerrainMvtDecoder().decode(
+    ways('roads', [
+      { kind: 'aerialway', kind_detail: 'cable_car', name: 'Table Mountain Cableway' },
+      { kind: 'aerialway', kind_detail: 'chair_lift' },
+      { kind: 'minor_road', kind_detail: 'residential', name: 'Tafelberg Road' },
+    ]),
+    { ...context, layers: ['transportation'] },
+  );
+  expect(protomaps.transportation.map((way) => way.name)).toEqual(['Tafelberg Road']);
+  const openMapTiles = createTerrainMvtSemanticDecoder().decode(
+    ways('transportation', [
+      { class: 'aerialway', subclass: 'gondola' },
+      { class: 'minor', subclass: 'residential' },
+    ]),
+    { ...context, layers: ['transportation'] },
+  );
+  expect(openMapTiles.transportation.map((way) => way.class)).toEqual(['minor']);
 });
 
 it('preserves parking polygons, aisle subtypes, and turning-link flags', () => {
@@ -905,4 +1040,65 @@ it('reads Protomaps level counts back out of zoom-15 heights, keeping the height
   const coarse = decode(14);
   expect(coarse.buildingsGeneralized).toBe(true);
   expect(coarse.buildings.every((feature) => feature.levels === undefined)).toBe(true);
+});
+
+it('reads what a building is and looks like from richer sources: its class, roof and facade', () => {
+  const square = (x: number): TestPoint[] => [
+    { x, y: 100 },
+    { x: x + 200, y: 100 },
+    { x: x + 200, y: 300 },
+    { x, y: 300 },
+  ];
+  const building = (id: number, properties: Record<string, string | number>): TestFeature => ({
+    id,
+    type: 3,
+    properties: { kind: 'building', ...properties },
+    geometry: [square(id * 250)],
+  });
+  const tile = createProtomapsTerrainMvtDecoder().decode(
+    encodeTile([
+      {
+        name: 'buildings',
+        features: [
+          // Overture's fields, as the building tiles carry them.
+          building(1, {
+            class: 'church',
+            subtype: 'religious',
+            roof_shape: 'gabled',
+            roof_material: 'slate',
+            roof_color: '#445566',
+            facade_material: 'stone',
+            facade_color: '#AABBCC',
+          }),
+          building(2, { subtype: 'medical' }),
+          building(3, { class: 'house', roof_color: 'red', facade_material: 'Brick' }),
+          building(4, {}),
+        ],
+      },
+    ]),
+    {
+      address: { level: 15, x: 0, z: 0 },
+      encoding: 'mvt',
+      content: 'features',
+      layers: ['building'],
+    },
+  );
+  const read = (id: number) => tile.buildings.find((feature) => feature.id === id);
+  expect(read(1)).toMatchObject({
+    class: 'building',
+    subclass: 'church',
+    appearance: {
+      roofShape: 'gabled',
+      roofMaterial: 'slate',
+      roofColor: '#445566',
+      wallMaterial: 'stone',
+      wallColor: '#aabbcc',
+    },
+  });
+  // The broader word stands where there is no class; a color that is not `#rrggbb` says nothing.
+  expect(read(2)?.subclass).toBe('medical');
+  expect(read(2)?.appearance).toBeUndefined();
+  expect(read(3)?.appearance).toEqual({ wallMaterial: 'brick' });
+  expect(read(4)?.subclass).toBeUndefined();
+  expect(read(4)?.appearance).toBeUndefined();
 });

@@ -211,6 +211,8 @@ export interface EarthOverrideFeatures {
   readonly pitches: boolean;
   /** A scene's `groundLift`: how far above its footprint's highest ground it stands. */
   readonly sceneGroundLift: boolean;
+  /** `area` may be a `line` and a `width`: the ground along a course, a run or a route. */
+  readonly corridors: boolean;
 }
 
 /** The override features of this version: see {@link EarthOverrideFeatures}. */
@@ -229,6 +231,7 @@ export const EARTH_OVERRIDE_FEATURES: EarthOverrideFeatures = Object.freeze({
   modelWater: true,
   pitches: true,
   sceneGroundLift: true,
+  corridors: true,
 });
 
 /** Host replacements of mapped places: see the "Overrides" section of the Earth view guide. */

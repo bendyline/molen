@@ -302,6 +302,11 @@ A serialized generation request: labeled building outlines, optional labeled pol
             "minLength": 1,
             "description": "Surrounding label (e.g. land class)."
           },
+          "setting": {
+            "type": "string",
+            "minLength": 1,
+            "description": "How built-up the surroundings are, for a style rule's setting (e.g. core)."
+          },
           "appearance": {
             "type": "object",
             "properties": {
@@ -312,6 +317,94 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "trim": {
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "roofType": {
+                "description": "The roof this building is known to have, whatever its style would choose.",
+                "type": "string",
+                "enum": [
+                  "flat",
+                  "gable",
+                  "hip",
+                  "half-hip",
+                  "gablet",
+                  "pyramid",
+                  "shed",
+                  "mansard",
+                  "gambrel"
+                ]
+              },
+              "known": {
+                "description": "What its walls and roof are known to be made of, or their color.",
+                "type": "object",
+                "properties": {
+                  "wall": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "description": "The color the surface shows; its texture is allowed for.",
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "material": {
+                        "description": "Material reference in place of the style's choices.",
+                        "type": "string",
+                        "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                      },
+                      "uvScale": {
+                        "description": "Meters per repeat of `material`.",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "roof": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "description": "The color the surface shows; its texture is allowed for.",
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "material": {
+                        "description": "Material reference in place of the style's choices.",
+                        "type": "string",
+                        "pattern": "^(palette:#[0-9a-fA-F]{6}|matgraph:\\S+|pixelgrid:\\S+)$"
+                      },
+                      "uvScale": {
+                        "description": "Meters per repeat of `material`.",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false
@@ -776,6 +869,15 @@ A serialized generation request: labeled building outlines, optional labeled pol
             },
             "description": "Outline edge indices shared with a neighbouring building: walls with no openings or trim."
           },
+          "streetEdges": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Outline edge indices that face a street, for a building with neighbours: its door and its style's ornament are on these."
+          },
           "keepClear": {
             "maxItems": 64,
             "type": "array",
@@ -1016,7 +1118,9 @@ A serialized generation request: labeled building outlines, optional labeled pol
                 "type": "string",
                 "enum": [
                   "roads",
+                  "paths",
                   "buildings",
+                  "landmarks",
                   "water"
                 ]
               }
@@ -1211,7 +1315,9 @@ A serialized generation request: labeled building outlines, optional labeled pol
                     "type": "string",
                     "enum": [
                       "roads",
+                      "paths",
                       "buildings",
+                      "landmarks",
                       "water"
                     ]
                   }
@@ -2601,6 +2707,15 @@ A serialized generation request: labeled building outlines, optional labeled pol
                   "minLength": 1
                 },
                 "description": "Reject when the surrounding label matches."
+              },
+              "setting": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
               },
               "areaMin": {
                 "type": "number",

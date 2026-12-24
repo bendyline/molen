@@ -1,0 +1,410 @@
+{
+  "id": "shakespeares_globe",
+  "planId": "shakespeares_globe",
+  "title": "Shakespeare's Globe",
+  "assetId": "molen.worldgen.structure.shakespeares_globe",
+  "wikidataId": "Q272434",
+  "category": "theatre",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.0970946,
+    "latitude": 51.5081216
+  },
+  "visualBrief": "A round-looking wooden playhouse on Bankside: a ring of twenty straight sides, white limewashed plaster between a pale oak frame of posts, rails and curved braces, on a low brick plinth, with one row of small barred windows. A thick brown thatched roof runs round the ring and leaves the middle open to the sky. Two gabled stair towers with thatched roofs stand out from it, on the north and the east. Inside the ring are three tiers of galleries round a bare yard, and on the south-west the stage, its two red marbled columns, a pale lead pentice and a tall thatched gable. A red flag flies over it. It is a reconstruction of the theatre of 1599, opened in 1997.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/shakespeares_globe/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Shakespeare's_Globe_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shakespeare's_Globe_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Globe_Theatre,_Bankside_-_geograph.org.uk_-_5024017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Globe_Theatre_London_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Shakespeare´s_Globe_(8162111781).jpg",
+    "https://commons.wikimedia.org/wiki/File:Shakespeare's_Globe-London-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shakespeares_Globe_Romeo_and_Juliet_2019.JPG",
+    "https://commons.wikimedia.org/wiki/File:500px_photo_(140471585).jpeg",
+    "https://en.wikipedia.org/wiki/Shakespeare%27s_Globe"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building (relation 1239793) and its parts: a ring of twenty sides about 32 m across the outside corners, inner yard about 21 m across, stair towers to 18.4 m north and 18.7 m east of the anchor; mapped eaves 10 m, ridge 14 m and stage roof 15 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Twenty-sided timber building about 100 ft (30 m) in diameter with three storeys of seating and the first thatched roof allowed in London since the fire of 1666",
+      "source": "https://en.wikipedia.org/wiki/Shakespeare%27s_Globe"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.9,
+    "anchor": [
+      -0.0970946,
+      51.5081216
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -0.0973775,
+      51.5079416,
+      -0.0967958,
+      51.508307
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          16.3,
+          1.3
+        ],
+        [
+          20.7,
+          2.4
+        ],
+        [
+          18.5,
+          11.9
+        ],
+        [
+          14,
+          10.9
+        ],
+        [
+          12,
+          13.7
+        ],
+        [
+          7.7,
+          17.4
+        ],
+        [
+          2.5,
+          19.6
+        ],
+        [
+          -3.1,
+          20
+        ],
+        [
+          -8.6,
+          18.7
+        ],
+        [
+          -13.4,
+          15.7
+        ],
+        [
+          -17,
+          11.5
+        ],
+        [
+          -19.2,
+          6.3
+        ],
+        [
+          -19.6,
+          0.6
+        ],
+        [
+          -18.3,
+          -4.8
+        ],
+        [
+          -15.4,
+          -9.6
+        ],
+        [
+          -11.1,
+          -13.3
+        ],
+        [
+          -8.2,
+          -14.7
+        ],
+        [
+          -8.6,
+          -19.8
+        ],
+        [
+          1.7,
+          -20.6
+        ],
+        [
+          2.1,
+          -15.5
+        ],
+        [
+          5.2,
+          -14.6
+        ],
+        [
+          10,
+          -11.6
+        ],
+        [
+          13.6,
+          -7.4
+        ],
+        [
+          15.8,
+          -2.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/1239793",
+    "notes": "The anchor is the middle of the mapped building; +X runs east. The outline replaces the mapped theatre (52776559373041) and its parts only; the foyer building that wraps the south side touches the ring and stays mapped. The ground is level within 0.3 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/shakespeares_globe/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "thatch": {
+        "slot": "roof",
+        "graph": "thatch",
+        "roughness": 0.98
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.08
+      },
+      "paint": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.08
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.08
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.08
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "bankside",
+      "position": [
+        14,
+        6,
+        -48
+      ],
+      "lookAt": [
+        -1,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "over-the-ring",
+      "position": [
+        30,
+        34,
+        -34
+      ],
+      "lookAt": [
+        -2,
+        7,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "into-the-yard",
+      "position": [
+        20,
+        30,
+        -12
+      ],
+      "lookAt": [
+        -5,
+        5,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -38,
+        10,
+        -34
+      ],
+      "lookAt": [
+        -2,
+        7,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights come from the mapped levels and photographs, none is surveyed.",
+    "The framing pattern is the common bay seen on the river side, repeated round the ring; the sides hidden by the foyer building were not seen.",
+    "Benches, carved figures, painted decoration of the stage and the sprinkler pipes are left out.",
+    "The foyer building round the south side, the gates and the Sam Wanamaker Playhouse stay mapped.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.597749710083008,
+      -1.2000000476837158,
+      -19.098426818847656
+    ],
+    "max": [
+      19.246116638183594,
+      19.600000381469727,
+      18.9477481842041
+    ]
+  },
+  "size": [
+    37.8438663482666,
+    20.800000429153442,
+    38.04617500305176
+  ],
+  "mesh": {
+    "triangles": 13050,
+    "vertices": 26018,
+    "materials": 5,
+    "bytes": 1096504,
+    "sha256": "sha256:586477817dff0dc9ea210ca02e3c51ea1348e3305827a924ca43e89bbdf40651"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.thatch",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

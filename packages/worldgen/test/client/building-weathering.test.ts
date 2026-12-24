@@ -25,7 +25,9 @@ describe('building weathering', () => {
     // GLSL ES 3.0 reserves these; a variable with one of their names fails to compile.
     for (const word of ['patch', 'sample', 'filter', 'common', 'partition', 'active'])
       expect(shader.fragmentShader, word).not.toMatch(new RegExp(`\\b${word}\\b`));
-    expect(material.customProgramCacheKey()).toContain('worldgen-weathering@3');
+    // The pattern is in meters, whatever a building cell normalizes its positions to.
+    expect(shader.vertexShader).toContain('transformed * length(modelMatrix[0].xyz)');
+    expect(material.customProgramCacheKey()).toContain('worldgen-weathering@5');
     material.dispose();
   });
 

@@ -1,9 +1,10 @@
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { renderedGroundSampler } from '../src/rendered-ground';
-import { WATER_SHORE_MAX_DROP } from '../src/water-shore';
-import { buildTerrainWaterBanks } from '../src/water-shoreline';
+import { WATER_SHORE_MAX_DROP, WaterShore } from '../src/water-shore';
+import { buildTerrainWaterBanks, type TerrainBankKind } from '../src/water-shoreline';
 
 describe('mapped water banks', () => {
   const context = {
@@ -56,6 +57,137 @@ describe('mapped water banks', () => {
     }
     expect(islandVertices).toBeGreaterThan(0);
     geometry.dispose();
+  });
+  it('paints a bank as its host says, darker at the water, and in earth where it says nothing', () => {
+    const outer: [number, number][] = [
+      [0.1, 0.2],
+      [0.8, 0.1],
+      [0.9, 0.8],
+      [0.2, 0.9],
+    ];
+    const grass = new THREE.Color(0.1, 0.2, 0.05);
+    const colorsOf = (bank?: (x: number, z: number) => THREE.Color | undefined) => {
+      const geometry = buildTerrainWaterBanks(
+        [{ polygon: { outer }, height: 0.3 }],
+        context,
+        0.18,
+        undefined,
+        bank,
+      );
+      if (!geometry) throw new Error('Expected visible banks');
+      const colors = geometry.getAttribute('color');
+      const seen = new Set<string>();
+      for (let i = 0; i < colors.count; i++) seen.add(colors.getY(i).toFixed(3));
+      geometry.dispose();
+      return seen;
+    };
+    expect(colorsOf(() => grass)).toEqual(new Set(['0.200', '0.144']));
+    // Half the shore built: earth there, grass on the rest.
+    const half = colorsOf((x) => (x < 50 ? undefined : grass));
+    expect(half.size).toBe(3);
+    expect(colorsOf().size).toBe(1);
+  });
+  it("runs a beach's own sand into the water, and pale sand where nobody names one", () => {
+    const outer: [number, number][] = [
+      [0.1, 0.2],
+      [0.8, 0.1],
+      [0.9, 0.8],
+      [0.2, 0.9],
+    ];
+    const waters = [{ polygon: { outer }, height: 0.3, sea: true, class: 'sea' }];
+    const beach = {
+      class: 'beach',
+      polygons: [
+        {
+          outer: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as [number, number][],
+        },
+      ],
+    };
+    const shingle = new THREE.Color(0.25, 0.2, 0.15);
+    const asked: TerrainBankKind[] = [];
+    const redsOf = (
+      bank?: (x: number, z: number, kind: TerrainBankKind) => THREE.Color | undefined,
+    ) => {
+      const shore = new WaterShore(waters, context, 0.18, [beach]);
+      const geometry = buildTerrainWaterBanks(waters, context, 0.18, shore, bank);
+      if (!geometry) throw new Error('Expected a beach face');
+      const colors = geometry.getAttribute('color');
+      const reds = new Set<string>();
+      for (let i = 0; i < colors.count; i++) reds.add(colors.getX(i).toFixed(3));
+      geometry.dispose();
+      return reds;
+    };
+    const own = redsOf((_x, _z, kind) => {
+      asked.push(kind);
+      return kind === 'beach' ? shingle : undefined;
+    });
+    expect(asked).toContain('beach');
+    expect(own).toContain('0.250');
+    expect(redsOf()).not.toContain('0.250');
+  });
+  it('calls a tall face a cliff, sooner at the sea than inland', () => {
+    // Ground 4 to 18 m up, water at 0.3: a meadow bank by a river, washed rock by the sea.
+    const outer: [number, number][] = [
+      [0.1, 0.2],
+      [0.8, 0.1],
+      [0.9, 0.8],
+      [0.2, 0.9],
+    ];
+    const kindsOf = (sea: boolean): Map<TerrainBankKind, number> => {
+      const kinds = new Map<TerrainBankKind, number>();
+      buildTerrainWaterBanks(
+        [{ polygon: { outer }, height: 0.3, sea }],
+        context,
+        0.18,
+        undefined,
+        (_x, _z, kind) => {
+          kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
+          return undefined;
+        },
+      )?.dispose();
+      return kinds;
+    };
+    expect(kindsOf(true).get('cliff')).toBeGreaterThan(kindsOf(false).get('cliff') ?? 0);
+    expect(kindsOf(false).get('bank')).toBeGreaterThan(0);
+    expect(kindsOf(true).has('beach')).toBe(false);
+  });
+  it('lights a grown bank as the level ground over it, whichever way its ring runs', () => {
+    const outer: [number, number][] = [
+      [0.1, 0.2],
+      [0.8, 0.1],
+      [0.9, 0.8],
+      [0.2, 0.9],
+    ];
+    for (const ring of [outer, [...outer].reverse()]) {
+      const geometry = buildTerrainWaterBanks(
+        [{ polygon: { outer: ring }, height: 7 }],
+        context,
+        0.18,
+        undefined,
+        () => new THREE.Color(0.1, 0.2, 0.05),
+      );
+      if (!geometry) throw new Error('Expected visible banks');
+      const position = geometry.getAttribute('position');
+      const normal = geometry.getAttribute('normal');
+      const [a, b, c, n, inward] = Array.from({ length: 5 }, () => new THREE.Vector3());
+      for (let i = 0; i < position.count; i += 3) {
+        a.fromBufferAttribute(position, i);
+        b.fromBufferAttribute(position, i + 1).sub(a);
+        c.fromBufferAttribute(position, i + 2).sub(a);
+        const seen = b.cross(c);
+        if (seen.lengthSq() === 0) continue;
+        // The side that faces the pond's middle is the one looked at.
+        inward.set(50 - a.x, 0, 50 - a.z);
+        n.fromBufferAttribute(normal, i).multiplyScalar(Math.sign(seen.dot(inward)));
+        expect(n.y).toBeGreaterThan(0.8);
+      }
+      geometry.dispose();
+    }
   });
   it('does not construct false banks along tile seams', () => {
     const polygon = {

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.musee_d_orsay",
+  "kind": "static-structure",
+  "title": "Musée d'Orsay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.musee_d_orsay",
+        "output": "assets/places/u0/u09/musee_d_orsay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fae9d2a6d70f28e3d3468dcc86bb48c278eb1d831e6af29d4419dcd15e87e2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "musee_d_orsay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

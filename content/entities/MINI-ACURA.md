@@ -6,9 +6,9 @@ Two new drivable reference models join the existing 2013 MINI Cooper. The Countr
 
 | Model | Paint | ID suffix | Triangles |
 | --- | --- | --- | --- |
-| 2013 MINI Cooper (existing) | Green, white roof | mini_cooper_2013 | 19,998 |
-| [2012 MINI Cooper Countryman](source/vehicles/mini-cooper-countryman-2012/README.md) | White | mini_cooper_countryman_2012 | 22,370 |
-| [2019 Acura MDX](source/vehicles/acura-mdx-2019/README.md) | Dark gray | acura_mdx_2019 | 17,814 |
+| 2013 MINI Cooper (existing) | Green, white roof | mini_cooper_2013 | 26,278 |
+| [2012 MINI Cooper Countryman](source/vehicles/mini-cooper-countryman-2012/README.md) | White | mini_cooper_countryman_2012 | 26,576 |
+| [2019 Acura MDX](source/vehicles/acura-mdx-2019/README.md) | Dark gray | acura_mdx_2019 | 26,815 |
 
 All IDs begin with `molen.entities.vehicle.` and are included in `MOLEN_VEHICLE_ENTITY_IDS` and the main entity helpers. Instantiate their types using the existing Earth vehicle spawn/boarding API. [scenes/mini-acura.scene.json](scenes/mini-acura.scene.json) is the three-model repository showroom. The standard MINI remains part of the forty-model variety collection; it is reused here without a duplicate identity.
 

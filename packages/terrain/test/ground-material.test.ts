@@ -195,9 +195,14 @@ describe('terrain ground variation', () => {
     expect(shader.fragmentShader).toContain(
       'vec4 terrainPavement = terrainPavementFactor(diffuseColor.rgb);',
     );
-    // Frayed band edges let the ground show through, antialiased by alpha to coverage.
-    expect(shader.fragmentShader).toContain('if (terrainFray < -0.5) discard;');
-    expect(webgl.alphaToCoverage).toBe(true);
+    // Frayed band edges let the ground show through. Not by alpha to coverage: a WebGL material's
+    // alpha tells ambient occlusion how much of its light is the sky's, and three gives that word
+    // (`OPAQUE`) only to materials without it.
+    expect(shader.fragmentShader).toContain('if (terrainPavement.a < 0.0) discard;');
+    expect(webgl.alphaToCoverage).toBe(false);
+    expect(webgl.transparent).toBe(false);
+    // Joints, cracks and stones stand in relief, under whatever water lies on them.
+    expect(shader.fragmentShader).toContain('terrainRelief * (1.0 - film)');
     for (const word of ['patch', 'sample', 'filter', 'common', 'partition', 'active'])
       expect(shader.fragmentShader, word).not.toMatch(new RegExp(`\\b${word}\\b`));
     expect(webgl.customProgramCacheKey()).not.toBe(
@@ -212,6 +217,24 @@ describe('terrain ground variation', () => {
     setTerrainGroundOrigin(webgpu, [12_345, -6_789]);
     webgl.dispose();
     webgpu.dispose();
+  });
+
+  it('breaks rock into faces in all three directions, only where the land cover says rock', () => {
+    const shader = compile(createTerrainGroundMaterial({ agriculture: true }));
+    expect(shader.fragmentShader).toContain(
+      'float terrainRock = clamp(-vLandcoverDetail.x, 0.0, 1.0)',
+    );
+    // Its height is one of them, so a cliff's face is no stretched picture of the plan.
+    expect(shader.fragmentShader).toContain('float level = vTerrainSnow.x');
+    expect(shader.fragmentShader).toContain('terrainRockFaces(p, level,');
+    // Its footprint is measured outside the branch that uses it.
+    const at = shader.fragmentShader.indexOf('float terrainRockFootprint');
+    expect(at).toBeGreaterThan(0);
+    expect(at).toBeLessThan(shader.fragmentShader.indexOf('if (terrainRock > 0.0)'));
+    // Plain ground has no land cover to say so.
+    expect(compile(createTerrainGroundMaterial()).fragmentShader).not.toContain(
+      'float terrainRock =',
+    );
   });
 
   it('fades paint under a pixel into the surface its own vertices say it lies on', () => {

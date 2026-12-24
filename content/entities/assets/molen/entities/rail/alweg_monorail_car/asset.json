@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:d78b0bcc4e26b97c60a36523db8278fddb3369e707a57003f693f2ceccfc7381",
-  "sourceHash": "sha256:2943ae12808d33f2d3b6ca49bfccbaa660d92cd0b012b8679d48d013b325c7ce",
+  "hash": "sha256:16b3509c5f9658069705bc11d5a123bd15eb962f6d875097530c5aaa266d3ac4",
+  "sourceHash": "sha256:00ed8ca65083de387a1797a043b134a616d74932e8a4abed3ca1c2113ff0e204",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,35 +31,35 @@
     }
   },
   "stats": {
-    "triangles": 8436,
-    "vertices": 11455,
+    "triangles": 10448,
+    "vertices": 15016,
     "meshes": 21,
     "primitives": 21,
-    "materials": 14,
+    "materials": 13,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 246824
+    "sizeBytes": 320144
   },
   "nodes": [
     {
+      "name": "body-rail-aluminium",
+      "triangles": 2276
+    },
+    {
       "name": "body-rail-livery-body",
-      "triangles": 208
+      "triangles": 184
     },
     {
       "name": "body-rail-livery-stripe",
       "triangles": 168
     },
     {
-      "name": "body-rail-aluminium",
-      "triangles": 1404
-    },
-    {
       "name": "body-rail-glass-tint",
-      "triangles": 192
+      "triangles": 300
     },
     {
       "name": "body-rail-dark",
-      "triangles": 3192
+      "triangles": 3624
     },
     {
       "name": "body-rail-steel",
@@ -71,7 +71,7 @@
     },
     {
       "name": "body-rail-lettering",
-      "triangles": 72
+      "triangles": 228
     },
     {
       "name": "body-rail-floor",
@@ -79,7 +79,7 @@
     },
     {
       "name": "close-detail-rail-interior-lining",
-      "triangles": 220
+      "triangles": 688
     },
     {
       "name": "close-detail-rail-cabin-light",
@@ -90,7 +90,7 @@
       "triangles": 408
     },
     {
-      "name": "close-detail-rail-seat",
+      "name": "close-detail-rail-livery-body",
       "triangles": 192
     },
     {
@@ -182,6 +182,14 @@
   "animations": [],
   "materials": [
     {
+      "name": "rail-aluminium",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "rail-livery-body",
       "slots": [
         "baseColor"
@@ -191,14 +199,6 @@
     },
     {
       "name": "rail-livery-stripe",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "rail-aluminium",
       "slots": [
         "baseColor"
       ],
@@ -270,14 +270,6 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "rail-seat",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
       "name": "rail-seat-frame",
       "slots": [
         "baseColor"
@@ -297,7 +289,7 @@
   "collision": {
     "hulls": [
       {
-        "node": "body-rail-livery-body",
+        "node": "body-rail-aluminium",
         "points": [
           -1.5249,
           -1.1499,
@@ -306,10 +298,10 @@
           -1.1499,
           3.8,
           -1.5249,
-          1.3999,
+          3.0849,
           -3.8,
           -1.5249,
-          1.3999,
+          3.0849,
           3.8,
           1.5249,
           -1.1499,
@@ -318,10 +310,39 @@
           -1.1499,
           3.8,
           1.5249,
-          1.3999,
+          3.0849,
           -3.8,
           1.5249,
-          1.3999,
+          3.0849,
+          3.8
+        ]
+      },
+      {
+        "node": "body-rail-livery-body",
+        "points": [
+          -1.5249,
+          0.6199,
+          -3.8,
+          -1.5249,
+          0.6199,
+          3.8,
+          -1.5249,
+          1.4001,
+          -3.8,
+          -1.5249,
+          1.4001,
+          3.8,
+          1.5249,
+          0.6199,
+          -3.8,
+          1.5249,
+          0.6199,
+          3.8,
+          1.5249,
+          1.4001,
+          -3.8,
+          1.5249,
+          1.4001,
           3.8
         ]
       },
@@ -355,61 +376,32 @@
         ]
       },
       {
-        "node": "body-rail-aluminium",
-        "points": [
-          -1.5249,
-          -1.1499,
-          -3.8,
-          -1.5249,
-          -1.1499,
-          3.8,
-          -1.5249,
-          3.0849,
-          -3.8,
-          -1.5249,
-          3.0849,
-          3.8,
-          1.5249,
-          -1.1499,
-          -3.8,
-          1.5249,
-          -1.1499,
-          3.8,
-          1.5249,
-          3.0849,
-          -3.8,
-          1.5249,
-          3.0849,
-          3.8
-        ]
-      },
-      {
         "node": "body-rail-glass-tint",
         "points": [
           -1.511,
           1.5602,
-          -3.65,
+          -3.7,
           -1.511,
           1.5602,
-          3.65,
+          3.7,
           -1.511,
-          2.5698,
-          -3.65,
+          2.9649,
+          -3.7,
           -1.511,
-          2.5698,
-          3.65,
+          2.9649,
+          3.7,
           1.511,
           1.5602,
-          -3.65,
+          -3.7,
           1.511,
           1.5602,
-          3.65,
+          3.7,
           1.511,
-          2.5698,
-          -3.65,
+          2.9649,
+          -3.7,
           1.511,
-          2.5698,
-          3.65
+          2.9649,
+          3.7
         ]
       },
       {
@@ -502,30 +494,30 @@
       {
         "node": "body-rail-lettering",
         "points": [
-          -1.5279,
-          0.6247,
-          -3.2652,
-          -1.5279,
-          0.6247,
-          3.2652,
-          -1.5279,
-          0.8201,
-          -3.2652,
-          -1.5279,
-          0.8201,
-          3.2652,
-          1.5279,
-          0.6247,
-          -3.2652,
-          1.5279,
-          0.6247,
-          3.2652,
-          1.5279,
-          0.8201,
-          -3.2652,
-          1.5279,
-          0.8201,
-          3.2652
+          -1.528,
+          0.6817,
+          -3.267,
+          -1.528,
+          0.6817,
+          3.267,
+          -1.528,
+          0.8883,
+          -3.267,
+          -1.528,
+          0.8883,
+          3.267,
+          1.528,
+          0.6817,
+          -3.267,
+          1.528,
+          0.6817,
+          3.267,
+          1.528,
+          0.8883,
+          -3.267,
+          1.528,
+          0.8883,
+          3.267
         ]
       },
       {
@@ -561,28 +553,28 @@
         "node": "close-detail-rail-interior-lining",
         "points": [
           -1.4879,
-          0.9501,
+          0.95,
           -3.75,
           -1.4879,
-          0.9501,
+          0.95,
           3.75,
           -1.4879,
-          2.9399,
+          2.9425,
           -3.75,
           -1.4879,
-          2.9399,
+          2.9425,
           3.75,
           1.4879,
-          0.9501,
+          0.95,
           -3.75,
           1.4879,
-          0.9501,
+          0.95,
           3.75,
           1.4879,
-          2.9399,
+          2.9425,
           -3.75,
           1.4879,
-          2.9399,
+          2.9425,
           3.75
         ]
       },
@@ -645,7 +637,7 @@
         ]
       },
       {
-        "node": "close-detail-rail-seat",
+        "node": "close-detail-rail-livery-body",
         "points": [
           -1.45,
           1.28,

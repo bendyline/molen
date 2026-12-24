@@ -61,7 +61,8 @@ render objects and uploads them to the GPU. The geometry and style match synchro
 ```ts
 // surface-worker.ts
 import { installTerrainSurfaceWorker } from '@bendyline/molen-terrain/client';
-installTerrainSurfaceWorker(self);
+import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
+installTerrainSurfaceWorker(self, undefined, MeshoptSimplifier);
 
 // viewer.ts
 import {
@@ -73,6 +74,15 @@ const generator = createTerrainSurfaceWorkerBridge(
 );
 const surfaces = createTerrainSurfaceRenderer({ style: 'modern' }, generator);
 ```
+
+The third argument is optional: [meshoptimizer](https://github.com/zeux/meshoptimizer)'s
+simplifier, or anything with its `simplifyWithAttributes` (`TerrainMeshSimplifier`). With it the
+worker puts each large road, sidewalk, marking and bridge mesh in parts and gives every part two
+coarser versions, within 10 and 40 cm of the first across the ground and 1.2 and 3 cm in height, so
+a road never sinks into the land under it. The WebGL renderer then draws only the parts in sight,
+the far ones coarser (see [graphics performance](graphics-performance.md)). It adds about 0.1 s of
+worker time to a tile of central Osaka. Without it each mesh is one piece, as built. The Earth
+view's workers pass it.
 
 The default semantic renderer awaits `surfaces.createTileAsync(tile, context)` before publishing
 a tile, so pending-layer counts and `whenIdle()` include surface work. Custom streamed renderers
@@ -108,6 +118,8 @@ setTerrainGroundOrigin(pavement, [worldOrigin[0], worldOrigin[2]]);
 The material reads a `surfaceDetail` attribute the surface builder writes on every road, sidewalk,
 curb, marking and lot: meters along the band, meters across it from its edge, the surface kind
 and band width, and a road's lane width and wear grade or the surface a marking is painted on.
+The worker packs it into 16-bit numbers where they hold it (3 cm along, 2 mm across), marked by a
+negative kind, and the material reads either.
 Roads and lots get asphalt aggregate
 (within a few meters, crisp pale chips and dark pits a few centimeters across), blotchy wear,
 polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates,
@@ -127,6 +139,11 @@ their stroke (the screen gradient of their across coordinate), so a lane line ru
 driver stays as long as it is still a pixel or so wide, though the pixel's reach along the road is
 ten or more times that; marks without band coordinates (arrows, symbols) take the pixel's longest
 reach.
+On WebGL the same detail sets the gloss: wheel tracks, oil, seal and paint are smoother than the
+asphalt round them, slabs and pavers differ a little, covers and grates are iron, cracks and broken
+edges are matt. Joints, cracks and potholes have relief until water fills them. Pavement takes
+[ambient occlusion](sky.md#ambient-occlusion) like any solid surface, so its frayed edges are cut at
+the pixel; WebGPU smooths them with alpha to coverage.
 Detail fades to the plain swatch with distance, so it never shimmers, and each layer's
 noise is evaluated only where it still shows: distant pavement skips the fine layers, and only
 fragments within 2 m of a frayed edge evaluate the fray. `setMaterial(undefined)` restores the plain material. Your own geometry can opt in with
@@ -159,7 +176,12 @@ and sealed at its own time, so from the air roads run from near-black fresh asph
 patched grey (aerial photographs of Tokyo and Seattle spread their roads over L* 25–70 and 0–80,
 where one flat road color drew a single peak at L* 40–50). Each stretch of paved road therefore
 takes a tone of its own, a linear-light factor `2^(s × pavingTone)` with `s` uniform in −1…1
-(`terrainPavingTone`): symmetric in stops, so the median stays the style's `road` color. A
+(`terrainPavingTone`): symmetric in stops, so the median stays the road's own color. That is the
+style's `road` (`TERRAIN_ASPHALT`, L* 52, asphalt some years old), and paler for busier roads:
+0.3 stops for a freeway, 0.2 for trunk and primary roads, down to nothing for a street
+(`TERRAIN_PAVING_CLASSES`' `lift`). Over mapped roads in open aerial photographs of the
+Netherlands, Germany, Switzerland, Spain, the United States and Japan, paving stands 10 to 20 L*
+above the greenery beside it; one asphalt at L* 43 for the world stood 5 above (December 2026). A
 stretch is the part of the road inside one cell of a lattice of squares in world space, turned
 `TERRAIN_PAVING_TURN` (about 23°) off north so grids running north–south or east–west still cross
 its lines, so the same road in the neighboring tile or at a coarser level takes the same tones.
@@ -178,6 +200,11 @@ the tone of the stretch they lie on (a marking fading under a pixel fades into t
 `terrainPaintBeneath(beneath, tone)`). Each parking lot takes one tone, from the lattice cell its
 middle lies in with tones of its own (`terrainPavingAreaTone`), and its fringe and bay lines fade
 into it; a lot a tile edge cuts may change tone there.
+
+Main roads' **bridges in the United States** are bare concrete (`TERRAIN_CONCRETE_DECK`): most decks
+there are left as cast, 0.95 stops paler than the asphalt they join (Washington's read L* 73 beside
+roads of 54). Elsewhere a deck is waterproofed and surfaced with its road and takes its tone. The
+road sign profile's `countries` decide, as they do for yellow center lines.
 
 The tone is `pavingTone` on the surface style, in stops either way (0–2): 1
 (`TERRAIN_PAVING_TONE`) when unset, 0 for the 1910 style's dirt. It is computed while a tile's
@@ -395,7 +422,9 @@ await surfaces.setOptions({
   tunnels and other road layers do not supply inference geometry.
 - Inferred areas are clipped to the site or tile and cut around buildings, water, existing parking,
   and mapped vegetation, playgrounds and sports fields. New loop fills also exclude residential
-  land use. Lots are clipped apart (one per group of touching strips), so a lot the polygon
+  land use. A park, lawn or wood cuts a lot only where it lies beside the aisles: one that a lot's
+  own aisles, no more than 26 units apart, run through is the land around the lot, not its
+  planting, so visitors' car parks inside a park are paved. Lots are clipped apart (one per group of touching strips), so a lot the polygon
   clipper cannot resolve costs only itself. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
@@ -483,6 +512,10 @@ const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { 
   primary roads (`arterial`) and unclassified roads, along the stretches whose frontage is built
   up, by the same test as sidewalks. Motorways, trunks, service roads, paths, ramps, bridges and
   tunnels get none.
+- **Avenues in parks.** Paths, drives and streets inside a mapped park, garden or cemetery need no
+  frontage: a share of them, `avenues` (default 0.4, by 160 m cells anchored in the world), has a
+  row on each side, 2.2 m past the way's edge. The trees a region's ecology scatters over a park
+  stand anywhere; its walks are what a park's trees line.
 - **Row or yards.** Most streets are not planted as rows: their trees stand in the front yards,
   wherever each owner put one. Each stretch of a street (a 480 m cell anchored in the world, per
   street name) is a planted row on both sides with chance `rows` (default 0.2) for residential
@@ -567,18 +600,22 @@ Turn them off with `createEarthWorldgen({ streetTrees: false })` (or `streetTree
 
 ## Curbside parking
 
-Residential streets keep a parking lane along one curb, and the surface parks cars in it. Ambient
-traffic narrows its lanes to the rest of the street, so no simulated car drives through a parked
-one (see [Ambient life](ambient-life.md#the-transport-network)). Both read the rules from
-`curbParkingReserve` and `curbParkingSide` in `@bendyline/molen-terrain/kernel`.
+Residential and collector streets keep a parking lane along both curbs, or along one where that is
+all there is room for, and the surface parks cars in it. Ambient traffic keeps its lanes to the
+rest of the street, so no simulated car drives through a parked one (see
+[Ambient life](ambient-life.md#the-transport-network)). Both read the rules from
+`curbParkingCurbs`, `curbParkingReserve` and `curbParkingSide` in `@bendyline/molen-terrain/kernel`.
 
-- **Which streets.** Paved residential streets on the ground (no bridge, tunnel or ramp) mapped
-  without a lane count, where `CURB_PARKING_LANE` (2.1 m) along one curb still leaves a lane of
-  `CURB_TRAFFIC_LANE` (2.5 m, room for a full-size pickup or van) each way on a two-way street, 5 m
-  in all, or 2.75 m on a one-way one. So a two-way street needs 7.1 m: one mapped without a width
-  (6 m, the residential default) parks only when it is one-way. Two lanes of 1.95 m beside the
-  parking lane ran a pickup's side over the far curb. Only built-up stretches get cars.
-- **Which curb.** One per street, fixed in the world rather than by the way its line was drawn:
+- **Which streets.** Paved `residential`, `unclassified` and `tertiary` streets on the ground (no
+  bridge, tunnel or ramp) of no more than two lanes. Each row takes `CURB_PARKING_LANE` (2.1 m)
+  and must leave a lane of `CURB_TRAFFIC_LANE` (2.5 m, room for a full-size pickup or van) each
+  way on a two-way street, 5 m in all, or 2.75 m on a one-way one. So a two-way street parks along
+  both curbs from 9.2 m, and a one-way one from 6.95 m. Under that a residential street mapped
+  without a lane count keeps one row, from 7.1 m two-way and 4.9 m one-way: its lanes move over,
+  and it has no center line to leave behind. Two lanes of 1.95 m beside a parking lane ran a
+  pickup's side over the far curb. Only built-up stretches get cars. Most widths come from the
+  frontages (see [Street widths](#street-widths)).
+- **Which curb, for one row.** One per street, fixed in the world rather than by the way its line was drawn:
   the curb that faces about east-southeast (`CURB_PARKING_AXIS`, 20° south of east). A street's
   name may swap it for the other curb, so neighboring streets differ. A street that changes curb
   along its length, or runs within about 15° of the axis, parks on neither, and traffic keeps its
@@ -604,8 +641,15 @@ player: the tile group's `userData.vehiclesNear(position)` (`curbCarsNear`) retu
 48 within 60 m, which become vehicle entities a player can bump or board. The Earth view draws
 those within 12 m with their full models, where lot cars get them within 45 m (see
 [Regional fleets](regional-fleets.md)). Lot cars in `userData.vehicles` all become entities
-within 300 m. `userData.curbVehicles` lists the curbside
-placements, and `details.curbParking: false` leaves the curbs empty.
+within 300 m. `userData.curbVehicles` lists the placements offered near the player only, and
+`details.curbParking: false` leaves the curbs empty.
+
+Lot cars have a budget of their own, `details.maxLotCarsPerTile`, by default four times
+`maxFixturesPerTile` (240, 640 and 1,200 in an Earth view). They shared the fixtures' budget until
+December 2026: in a Hollywood tile with 43 lots and 777 bays, signals and signs left room for 89
+cars, all in the first few lots. Over the budget every lot is thinned alike. The first
+`maxFixturesPerTile` of a tile's lot cars go to `userData.vehicles` and the rest to
+`userData.curbVehicles`, so a full tile adds no entities away from the player.
 
 > [!NOTE]
 > The vector tiles the decoder reads carry no street-parking tags (OpenStreetMap's
@@ -685,11 +729,18 @@ keeps its usual architecture.
 ## Building use
 
 Stock Protomaps footprints say only `building`. `kind_detail` is empty on all of them, and in the
-regional archives between 3% and 22% carry a height. So the use of a building is argued from what
-surrounds it, strongest evidence first:
+regional archives between 3% and 22% carry a height. A richer source says more: tiles that carry
+Overture's `class` and `subtype` name one building in six (over half in Berlin or St. Louis, one in
+thirty in Istanbul). The decoder keeps that word as the feature's `subclass`, and `buildingLabels`
+puts other maps' words into the ones style rules are written in (`religious` is a
+`place_of_worship`, `education` a `school`, `carport` a `shed`); a word that names no use
+(`transportation`, `mixed`) leaves the building untyped. Where the map does not say, the use is
+argued from what surrounds it, strongest evidence first:
 
 1. A POI with the footprint's source id is the same OSM element, so the building is that thing: a
-   `hotel`, `school`, `place_of_worship`, `fire_station` and so on.
+   `hotel`, `school`, `place_of_worship`, `fire_station` and so on. The footprint's own class counts
+   the same, except that `apartments` and `office` leave the form to rule 5, which then reads them
+   in place of the land.
 2. A POI inside exactly one footprint names it when it is an institution (`hotel`, `hospital`,
    `school`, `mall`, `library`, `museum`). A cinema or a chapel inside a tower does not.
 3. Eight or more shops and restaurants in a footprint of 5,000 m² or more make a mall.
@@ -706,6 +757,18 @@ they are not part of the [structure library](structure-library.md).
 
 Everything else, most buildings by far, stays with the style rules. Use
 `?synthetic=1&uses=1` in world explorer for a street with one of each.
+
+### Mapped looks
+
+A footprint may also say what it looks like: OpenStreetMap's `roof:shape`, `roof:material`,
+`roof:colour`, `building:material` and `building:colour`, or Overture's `roof_shape`,
+`roof_material`, `roof_color`, `facade_material` and `facade_color`. The decoder keeps them as
+`TerrainBuildingFeature.appearance`, and they come before the region's guess at every level of
+detail. A material that the building's own style also uses is drawn as that style draws it; another
+is taken from the shared materials, in one of its ordinary colors. A color that is muted already
+is believed. A vivid one is only the name of a color (`red` is written `#ff0000`), and becomes the
+pigment of its hue: fired clay, ochre wash, slate blue. Slates, tiles and thatch give a flat-roofed
+style a slope, and roof shapes the generator does not build (domes, onions) keep the style's.
 
 ## Road grading
 
@@ -914,6 +977,17 @@ street the map gives no width to between the footprints that line it:
   in whole meters, never narrower than a floor for the class: 6 m on a trunk or primary road,
   5 m on a secondary road, 4.5 m on a tertiary road, 3 m on a residential street or living
   street.
+- **Wider streets.** The same walls say when a street is wider than its class. Its median
+  wall-to-wall room, measured every few meters along the whole named street, looks up a width in a
+  table by class and direction: medians of 11,247 streets whose width is surveyed or tagged (New
+  York's and Washington's street inventories, and OpenStreetMap `width` tags in 25 cities on six
+  continents). A two-way residential street between walls 17 m apart or more is 8 m, a tertiary
+  one 10 m. `TERRAIN_STREET_WIDTHS` is what most of the world has in common;
+  `TERRAIN_STREET_WIDTHS_NORTH_AMERICA`, which the Earth view uses in the United States and
+  Canada, is a third wider. A host names its own with `streetFit: { widths }`. A width includes
+  the parking lanes. Where a wall leaves no room for a sidewalk, or a mapped sidewalk, cycle track
+  or frontage road runs alongside, the street steps down to the next width in its table that fits.
+  A road without walls beside it keeps its class width.
 - **Stretches.** A narrowing is held 12 m past the walls that need it, and a stretch shorter than
   30 m takes its narrower neighbor's width, so a street does not change width lot by lot. A road
   that changes width part way is drawn as pieces that meet end to end.

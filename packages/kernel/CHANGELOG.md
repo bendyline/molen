@@ -1,3 +1,29 @@
+## @bendyline/molen-kernel [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.22...@bendyline/molen-kernel@0.0.23) (2026-12-24)
+
+### Bug Fixes
+
+* Architecture updates ([d406a07](https://github.com/bendyline/molen/commit/d406a07c388867f734859029b8108270af61604b))
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+* More activity infra ([31c5369](https://github.com/bendyline/molen/commit/31c53695d11dfed103b8c8dfb65e07859ef4c31b))
+* More models and updates ([b1728f4](https://github.com/bendyline/molen/commit/b1728f4d91c56efafae1ecec0ec464eeda91e023))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+
+## @bendyline/molen-kernel [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.21...@bendyline/molen-kernel@0.0.22) (2026-12-24)
+
+### Bug Fixes
+
+* More gfx work ([001a158](https://github.com/bendyline/molen/commit/001a1582d257d5b658a3533621a7b5314a2d2353))
+* Rail updates ([1332e2d](https://github.com/bendyline/molen/commit/1332e2d2f6edd997a765e47fd8fa2dde32e707f5))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.20
+
 ## @bendyline/molen-kernel [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.20...@bendyline/molen-kernel@0.0.21) (2026-12-22)
 
 ### Bug Fixes

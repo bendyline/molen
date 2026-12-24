@@ -13,6 +13,7 @@ import {
 } from './airfield-ground';
 import {
   sampleTerrainBuildingCoverage,
+  TERRAIN_SHADED_GROUND,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   type TerrainBuildingCoverage,
@@ -20,6 +21,9 @@ import {
   terrainUrbanGroundCoverage,
   terrainUrbanGroundRamp,
 } from './building-coverage';
+import { sampleTerrainBuiltUp } from './built-up-grid';
+import { interpolateTerrainCanopy } from './canopy-grid';
+import { TERRAIN_CLIFF_GROUND, type TerrainCliffField, terrainCliffField } from './cliff-lines';
 import {
   markTerrainGroundSurface,
   markTerrainWaterSurface,
@@ -31,6 +35,7 @@ import {
   createTerrainGroundTextureMaterial,
   terrainGroundFarDetail,
 } from './ground-material';
+import { sampleTerrainGroundTone, terrainGroundToneShare } from './ground-tone-grid';
 import { hypot2, hypot3 } from './hypot';
 import { landcoverAppearance, orderLandcover } from './landcover-appearance';
 import { applyLandcoverBlend, type LandcoverBlendRange } from './landcover-blend';
@@ -55,6 +60,7 @@ import {
   pointInPolygon,
   polygonArea,
   polygonBounds,
+  polygonPointTest,
 } from './polygon';
 import type { TerrainPyramidTileLayer, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { TERRAIN_RAILWAY_GROUND } from './rail-features';
@@ -63,6 +69,7 @@ import { releaseScratch, takeScratch } from './scratch';
 import {
   assertTerrainSemanticTile,
   type TerrainBuildingFeature,
+  type TerrainGroundTone,
   type TerrainLandcoverFeature,
   type TerrainLandcoverPaletteArea,
   type TerrainSemanticLine,
@@ -100,7 +107,11 @@ import {
   WaterShoreSurfaceBuilder,
   waterCalmAttribute,
 } from './water-shore';
-import { buildTerrainWaterBanks } from './water-shoreline';
+import {
+  buildTerrainWaterBanks,
+  type TerrainBankColor,
+  type TerrainBankKind,
+} from './water-shoreline';
 import { terrainWaterStageOf } from './water-stages';
 import {
   updateWaterSurf,
@@ -147,6 +158,29 @@ export interface TerrainWaterMaterialOptions {
   /** Optional view-owned field of local surface disturbances. */
   wakes?: WaterWakeField;
   color?: THREE.ColorRepresentation;
+  /**
+   * The color of still water (a river, canal, dock or basin, and water narrower than 25 m bank to
+   * bank: the `waterCalm` attribute), where it is not `color`'s: a river carries its silt past
+   * a clear lake. The object is read live, so a host may change it between frames.
+   */
+  stillColor?: THREE.Color;
+  /**
+   * The color of ponds (`waterPond`: standing water up to 500 m across), where it is neither
+   * `color`'s nor `stillColor`'s: a village tank is dark green beside a brown river. Read live.
+   */
+  pondColor?: THREE.Color;
+  /**
+   * Sky the water shows at a slant, beside what it reflects of the scene's environment: radiance
+   * at the horizon and overhead (scene-linear), read live. Water seen from above is `color`, which
+   * is measured from above and holds the sky it reflects there; seen across, a lake is mostly sky
+   * and stands lighter and bluer than its own color (23 aerial photographs of lakes, bays and
+   * coasts in sun: a median L* of 38 and b* of -15, where near-black lakes were drawn at 13 and
+   * -1). An environment map made to light surfaces does not carry that: its blue is held back so
+   * that shade is not navy, and a tone curve presses the little it adds down again. Weighted by
+   * the water's own Fresnel reflectance and nothing seen from above. While a WebGL renderer's screen
+   * reflections are on, the water reflects the sky as the frame draws it and this is not added.
+   */
+  sky?: { readonly horizon: THREE.Color; readonly zenith: THREE.Color };
   roughness?: number;
   clearcoat?: number;
   clearcoatRoughness?: number;
@@ -160,6 +194,14 @@ export interface TerrainWaterMaterialOptions {
   /** Speed of the independently drifting ripple layers. Zero freezes ripples, not swells. */
   waveSpeed?: number;
 }
+
+/**
+ * The water's own reflection of the sky (`TerrainWaterMaterialOptions.sky`): Schlick's Fresnel
+ * term from water's 2% head-on, held at grazing angles to what a rippled surface reaches; drawn in
+ * full where the view is this far from vertical (`1 - cos`), and graded from horizon to overhead
+ * by the power molen's sky is.
+ */
+const WATER_SKY = { headOn: 0.02, grazing: 0.58, slant: 0.4, gradient: 0.45 } as const;
 
 /** Physical water for either the legacy WebGL renderer or the WebGPU node renderer. */
 export type TerrainWaterMaterial = THREE.MeshPhysicalMaterial | MeshPhysicalNodeMaterial;
@@ -233,6 +275,39 @@ function terrainWaterParameters(
 }
 
 /**
+ * The shore, the boats and the sky in the water, as the last frame shows them. Water is given a
+ * broad gloss, so that the sun glitters over much of it; what stands beside it is seen in the
+ * water itself, which between its ripples is all but smooth.
+ */
+const WATER_MIRROR_GLSL = /* glsl */ `
+  #ifdef MOLEN_SEEN
+  if (molenSeenLimits.x > 0.0) {
+    vec3 level = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+    // Ripples bend the picture by less than their slopes would: it is their mean that is seen.
+    vec3 surface = normalize(mix(level, normal, 0.35));
+    vec3 way = reflect(-geometryViewDir, surface);
+    // Never down into the water: a face that tips so far is hidden behind the wave before it.
+    float rise = dot(way, level);
+    way = normalize(way + level * (sqrt(rise * rise + 0.0004) - rise));
+    float gloss = terrainWaterRoughness(0.12, terrainWaterVariance * 0.25);
+    vec4 seen = molenSeenAlong(way, level, gloss, 0.3, true);
+    vec3 toward = inverseTransformDirection(way, viewMatrix);
+    vec3 sky = textureCubeUV(envMap, envMapRotation * toward, gloss).rgb * envMapIntensity;
+    vec3 light = mix(molenSeenSky(toward, sky), seen.rgb, seen.a);
+    // From far along the water its waves' faces turn to the eye, and it is no full mirror.
+    float share = 0.02 + 0.98 * pow(1.0 - min(1.0, saturate(dot(surface, geometryViewDir)) + 0.08), 5.0);
+    share *= 1.0 - terrainWaterShoreSurf.x;
+    reflectedLight.directDiffuse *= 1.0 - share;
+    reflectedLight.indirectDiffuse *= 1.0 - share;
+    reflectedLight.indirectSpecular = light * share;
+    #ifdef USE_CLEARCOAT
+      clearcoatSpecularIndirect = vec3(0.0);
+    #endif
+  }
+  #endif
+`;
+
+/**
  * Create opaque physical water with irregular, animated ripple normals and sky reflections.
  *
  * Opaque water is intentional: tiled/LOD water polygons can overlap while coverage refines, and
@@ -261,6 +336,9 @@ export function createTerrainWaterMaterial(
   const material = new THREE.MeshPhysicalMaterial(terrainWaterParameters(options));
   material.name = 'terrain-water';
   material.userData.terrainWaterMaterial = true;
+  // Where the renderer has them on, the frame's own reflections (molen-client's
+  // screen-reflections.ts) in place of the sky's: WATER_MIRROR_GLSL puts them to use.
+  material.userData.molenScreenReflections = { own: true };
   material.onBeforeCompile = (shader, renderer): void => {
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
@@ -269,6 +347,14 @@ export function createTerrainWaterMaterial(
         ? {
             terrainWake: { value: options.wakes.texture },
             terrainWakeFrame: { value: options.wakes.frame },
+          }
+        : {}),
+      ...(options.stillColor ? { terrainWaterStillColor: { value: options.stillColor } } : {}),
+      ...(options.pondColor ? { terrainWaterPondColor: { value: options.pondColor } } : {}),
+      ...(options.sky
+        ? {
+            terrainWaterSkyHorizon: { value: options.sky.horizon },
+            terrainWaterSkyZenith: { value: options.sky.zenith },
           }
         : {}),
       terrainWaterWaveScale: state.waveScale,
@@ -300,6 +386,9 @@ export function createTerrainWaterMaterial(
     shader.fragmentShader = `
       varying vec2 vTerrainWaterPosition;
       ${options.wakes ? 'uniform sampler2D terrainWake; uniform vec4 terrainWakeFrame;' : ''}
+      ${options.stillColor ? 'uniform vec3 terrainWaterStillColor;' : ''}
+      ${options.pondColor ? 'uniform vec3 terrainWaterPondColor;' : ''}
+      ${options.sky ? 'uniform vec3 terrainWaterSkyHorizon; uniform vec3 terrainWaterSkyZenith;' : ''}
       uniform float terrainWaterWaveScale;
       uniform float terrainWaterWaveStrength;
       ${swells.map((_, index) => `uniform float terrainWaterSwellPhase${index};`).join('\n')}
@@ -346,17 +435,58 @@ export function createTerrainWaterMaterial(
          #endif`,
       )
       .replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+         ${
+           options.sky
+             ? `// Where the frame's reflections are on, WATER_MIRROR_GLSL shows the sky in full itself.
+           #ifdef MOLEN_SEEN
+           if (molenSeenLimits.x <= 0.0)
+           #endif
+           {
+           vec3 terrainWaterToView = normalize(vViewPosition);
+           float terrainWaterFacing = clamp(dot(normal, terrainWaterToView), 0.0, 1.0);
+           float terrainWaterFresnel = ${literal(WATER_SKY.headOn)} +
+             ${literal(WATER_SKY.grazing - WATER_SKY.headOn)} * pow(1.0 - terrainWaterFacing, 5.0);
+           float terrainWaterRise = dot(
+             reflect(-terrainWaterToView, normal), (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+           totalEmissiveRadiance +=
+             mix(terrainWaterSkyHorizon, terrainWaterSkyZenith,
+               pow(clamp(terrainWaterRise, 0.0, 1.0), ${literal(WATER_SKY.gradient)})) *
+             terrainWaterFresnel *
+             smoothstep(0.0, ${literal(WATER_SKY.slant)}, 1.0 - terrainWaterFacing) *
+             (1.0 - terrainWaterShoreSurf.x);
+         }`
+             : ''
+}`,
+      )
+      .replace(
         '#include <lights_physical_fragment>',
         `#include <lights_physical_fragment>
          #ifdef USE_CLEARCOAT
            material.clearcoatRoughness =
-             terrainWaterRoughness(material.clearcoatRoughness, terrainWaterVariance);
+             terrainWaterRoughness(
+               material.clearcoatRoughness * terrainWaterRoughShare(), terrainWaterVariance);
            material.clearcoat *= 1.0 - terrainWaterShoreSurf.x;
          #endif`,
       )
       .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>${WATER_MIRROR_GLSL}`,
+      )
+      .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
+         ${
+           options.stillColor
+             ? 'diffuseColor.rgb = mix(diffuseColor.rgb, terrainWaterStillColor, clamp(vTerrainWaterCalm, 0.0, 1.0));'
+             : ''
+}
+         ${
+           options.pondColor
+             ? 'diffuseColor.rgb = mix(diffuseColor.rgb, terrainWaterPondColor, clamp(-vTerrainWaterCalm, 0.0, 1.0));'
+             : ''
+}
          vec4 terrainWaterSurface = terrainWaterDetail(vTerrainWaterPosition);
          float terrainWaterDistanceFade = 1.0 - smoothstep(120.0, 1600.0, length(vViewPosition));
          terrainWaterSurface.xyz *= terrainWaterDistanceFade;
@@ -368,14 +498,14 @@ export function createTerrainWaterMaterial(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
          roughnessFactor = clamp(
-           roughnessFactor + terrainWaterSurface.z * 1.5,
+           roughnessFactor * terrainWaterRoughShare() + terrainWaterSurface.z * 1.5,
            0.08,
            1.0
          );`,
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-water@7:${options.wakes ? 'wakes:' : ''}${JSON.stringify(swells)}`;
+    `terrain-water@11:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -516,11 +646,17 @@ export async function createTerrainWaterMaterialAsync(
   // r184 declares these TSL accessors as bare MaterialNodes rather than their shader value
   // types. Their implementations are already proxied nodes; this adds only the missing types.
   const baseColor = materialColor as unknown as Node<'vec4'>;
+  const flowing = options.stillColor
+    ? mix(baseColor.rgb, uniform(options.stillColor).rgb, shore.swell.oneMinus().sub(shore.pond))
+    : baseColor.rgb;
+  const waterColor = options.pondColor
+    ? mix(flowing, uniform(options.pondColor).rgb, shore.pond)
+    : flowing;
   const baseRoughness = materialRoughness as unknown as Node<'float'>;
   const baseClearcoatRoughness = materialClearcoatRoughness as unknown as Node<'float'>;
   // Affect only RGB, preserving authored opacity and any subsequently attached color map alpha.
   material.colorNode = vec4(
-    shore.color(baseColor.rgb.mul(variation.mul(0.35).add(1)) as unknown as Node<'vec3'>),
+    shore.color(waterColor.mul(variation.mul(0.35).add(1)) as unknown as Node<'vec3'>),
     baseColor.a,
   );
   // Surf rolls its swell in toward the shore, faded like the swells.
@@ -580,15 +716,40 @@ export async function createTerrainWaterMaterialAsync(
   material.normalNode = cameraViewMatrix.mul(vec4(normal, 0)).xyz.normalize();
   material.clearcoatNormalNode = material.normalNode;
   material.roughnessNode = mix(
-    widen(baseRoughness.add(variation.mul(1.5)).clamp(0.08, 1)),
+    widen(baseRoughness.mul(shore.roughShare).add(variation.mul(1.5)).clamp(0.08, 1)),
     0.9,
     shore.foam,
   );
-  material.clearcoatRoughnessNode = widen(baseClearcoatRoughness);
+  material.clearcoatRoughnessNode = widen(baseClearcoatRoughness.mul(shore.roughShare));
   // Foam is matte: no varnish of clearcoat over it.
   material.clearcoatNode = (materialClearcoat as unknown as Node<'float'>).mul(
     shore.foam.oneMinus(),
   );
+  if (options.sky) {
+    // The GLSL path's own reflection of the sky, in the same terms.
+    const view = positionView.negate().normalize().toVar();
+    const surface = cameraViewMatrix.mul(vec4(normal, 0)).xyz.normalize().toVar();
+    const facing = surface.dot(view).clamp(0, 1).toVar();
+    const across = facing.oneMinus().toVar();
+    const rise = view
+      .negate()
+      .reflect(surface)
+      .dot(cameraViewMatrix.mul(vec4(0, 1, 0, 0)).xyz)
+      .clamp(0, 1);
+    material.emissiveNode = mix(
+      uniform(options.sky.horizon).rgb,
+      uniform(options.sky.zenith).rgb,
+      rise.pow(WATER_SKY.gradient),
+    )
+      .mul(
+        across
+          .pow(5)
+          .mul(WATER_SKY.grazing - WATER_SKY.headOn)
+          .add(WATER_SKY.headOn),
+      )
+      .mul(smoothstep(0, WATER_SKY.slant, across))
+      .mul(shore.foam.oneMinus());
+  }
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -678,6 +839,16 @@ const DEFAULT_WET_SAND_MATERIAL = new THREE.MeshStandardMaterial({
   // A draped strip: one pass (three's two-pass draw re-checks the program twice a draw).
   forceSinglePass: true,
 });
+/** Rock, shingle and silt over the ground of a natural shore (see WaterShore.bareShore). */
+const DEFAULT_BARE_SHORE_MATERIAL = new THREE.MeshStandardMaterial({
+  color: '#ffffff',
+  vertexColors: true,
+  transparent: true,
+  depthWrite: false,
+  roughness: 0.95,
+  side: THREE.DoubleSide,
+  forceSinglePass: true,
+});
 const DEFAULT_FOREST_CLASSES = ['forest', 'wood', 'trees'];
 const DEFAULT_LANDCOVER_COLORS: Readonly<Record<string, string>> = {
   forest: '#42684a',
@@ -744,6 +915,13 @@ export interface TerrainUrbanGround {
    */
   ramps?: Readonly<Record<string, TerrainUrbanGroundRamp>>;
   /**
+   * The appearance whose color ground takes in place of paving where the tile's canopy evidence
+   * (`canopy`) sees it under trees (`TERRAIN_SHADED_GROUND`); default `park`. A temple's wood or a
+   * hotel's garden in a Japanese city, where unmapped ground is grey, stood on a plaza. False
+   * leaves the evidence out.
+   */
+  shaded?: string | false;
+  /**
    * Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker).
    * Default `terrainUrbanGroundCoverage`: the footprints' coverage, raised to the tile's
    * built-up evidence (`builtUp`) where that says more of the ground is built.
@@ -767,6 +945,29 @@ export interface TerrainAirfieldGround extends TerrainAirfieldPavingOptions {
    */
   paving?: TerrainAirfieldPaving;
 }
+
+/**
+ * Rock on ground too steep to hold soil (`TerrainSemanticMeshOptions.steepGround`): the color of
+ * `class` shows through every other land cover as the slope passes `from` degrees, and is all
+ * there is by `full` (defaults `TERRAIN_STEEP_GROUND`; under woods both start 8 degrees later,
+ * where the trees are the evidence of soil). A map draws a cliff as a line, if at all, and gives
+ * its face to the meadow or the beach on either side.
+ */
+export interface TerrainSteepGround {
+  /** Appearance whose color the rock takes; default `bare_rock`. */
+  class?: string;
+  from?: number;
+  full?: number;
+}
+
+/**
+ * Slopes, in degrees, between which ground turns to rock. Low for real cliffs because elevation
+ * data rounds them off: over 15 to 25 m posts a sheer 40 m sea cliff reads 40 to 45 degrees.
+ */
+export const TERRAIN_STEEP_GROUND: Readonly<{ from: number; full: number }> = {
+  from: 34,
+  full: 48,
+};
 
 export interface TerrainWaterFeatureStyle {
   /** Absolute rendered water elevation in the terrain frame. Used for polygon surfaces. */
@@ -804,7 +1005,9 @@ export interface TerrainSemanticMeshOptions {
   /**
    * Exact land-cover appearance to [brush, bare] ground detail, each 0..1, carried per vertex
    * as `landcoverDetail` for the ground material: dark shrub speckle, and lighter bare-soil
-   * patches. Paved urban ground (see `urbanGround`) shows neither.
+   * patches. A `bare` below zero is undergrowth instead, leafy masses over darker gaps: minus how
+   * thick it stands, -1 where a wood (`forestClasses`) is given nothing here. Paved urban ground
+   * (see `urbanGround`) shows none of them.
    */
   landcoverDetail?: Readonly<Record<string, readonly [number, number]>>;
   landcoverOffset?: number;
@@ -827,6 +1030,11 @@ export interface TerrainSemanticMeshOptions {
    * built ground. Omitted, an airfield class takes one color, like any other.
    */
   airfieldGround?: TerrainAirfieldGround;
+  /**
+   * Rock where the ground is too steep to hold soil (see `TerrainSteepGround`). Omitted, land
+   * cover keeps its class's color up a cliff.
+   */
+  steepGround?: TerrainSteepGround;
   treesPerSquareKilometer?: number;
   maxTreesPerTile?: number;
   maxTreeSlope?: number;
@@ -868,6 +1076,18 @@ export interface TerrainSemanticMeshOptions {
   /** Bank upper-edge lift; defaults to landcoverOffset or 0.18m, even in a separate water layer.
    * Set 0 for bare elevation without a raised landcover surface. */
   shorelineGroundOffset?: number;
+  /**
+   * What covers the shores at a world point: for a `bank` the region's grass, usually, so a river
+   * valley is green to its water; for a `beach` its sand or shingle; for a `cliff` (a face from
+   * about 4 m over the sea, 12 m inland) its rock. A built bank (`builtUp` evidence) is not asked
+   * for: it stays earth and stone. Without it, or where it says nothing, banks and cliffs are bare
+   * earth and beaches pale sand.
+   */
+  bankColor?: (
+    x: number,
+    z: number,
+    kind: TerrainBankKind,
+  ) => THREE.ColorRepresentation | undefined;
   /**
    * Height of the sea, for projected-Earth terrain. Mapped ocean and sea use this datum directly.
    * Other water whose floor reaches within 2 m also uses it, to cover tidal rivers and harbors.
@@ -933,6 +1153,9 @@ function landcoverColor(value: string, options: TerrainSemanticMeshOptions): THR
   for (const [candidate, color] of Object.entries(colors)) {
     if (normalized.includes(normalizedClass(candidate))) return new THREE.Color(color);
   }
+  // Rock is the palette's bare ground where it names no rock.
+  if (normalized === 'bare rock' && colors.barren !== undefined)
+    return new THREE.Color(colors.barren);
   // Railway land (yards and corridors) is ballast and cinders, not the generic lawn green, even
   // where a host palette does not name it.
   if (normalized === 'railway') return new THREE.Color(TERRAIN_RAILWAY_GROUND);
@@ -1075,6 +1298,7 @@ function addTrees(
   group.add(trunk, canopy);
 }
 
+/** `covered`: points whose water is drawn by an area; a stretch between two of them is left out. */
 function appendRibbonLine(
   line: TerrainSemanticLine,
   width: number,
@@ -1083,6 +1307,7 @@ function appendRibbonLine(
   positions: number[],
   indices: number[],
   normals: number[],
+  covered: (point: TerrainSemanticPoint) => boolean,
 ): void {
   if (line.length < 2) return;
   const sampled: TerrainSemanticPoint[] = [line[0] as TerrainSemanticPoint];
@@ -1101,8 +1326,12 @@ function appendRibbonLine(
       sampled.push([from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]);
     }
   }
-  const firstVertex = positions.length / 3;
+  const under = sampled.map(covered);
+  // Whether the stretch from `index` to the next sample is drawn.
+  const open = (index: number): boolean =>
+    index >= 0 && index < sampled.length - 1 && !(under[index] && under[index + 1]);
   for (let index = 0; index < sampled.length; index++) {
+    if (!open(index) && !open(index - 1)) continue;
     const previous = sampled[Math.max(0, index - 1)] as TerrainSemanticPoint;
     const next = sampled[Math.min(sampled.length - 1, index + 1)] as TerrainSemanticPoint;
     const point = sampled[index] as TerrainSemanticPoint;
@@ -1139,11 +1368,39 @@ function appendRibbonLine(
     }
     const n = hypot3(nx, ny, nz) || 1;
     normals.push(nx / n, ny / n, nz / n, nx / n, ny / n, nz / n);
-    if (index < sampled.length - 1) {
-      const left = firstVertex + index * 2;
+    if (open(index)) {
+      const left = positions.length / 3 - 2;
       indices.push(left, left + 2, left + 1, left + 1, left + 2, left + 3);
     }
   }
+}
+
+/**
+ * Whether a point lies in water some feature draws as an area. A river's course goes on through the
+ * lakes, estuaries and reservoirs it feeds: drawn there too, its ribbon was a second sheet on the
+ * first, and a stripe of river color down the middle of open water.
+ */
+function waterAreaTest(
+  tile: TerrainSemanticTile,
+  options: TerrainSemanticMeshOptions,
+): (point: TerrainSemanticPoint) => boolean {
+  const areas = tile.water.flatMap((feature) =>
+    feature.polygons?.length && !options.waterFeatureStyle?.(feature)?.hidePolygons
+      ? feature.polygons.map((polygon) => ({
+          bounds: polygonBounds(polygon),
+          inside: polygonPointTest(polygon),
+        }))
+      : [],
+  );
+  return (point) =>
+    areas.some(
+      ({ bounds: [minU, minV, maxU, maxV], inside }) =>
+        point[0] >= minU &&
+        point[0] <= maxU &&
+        point[1] >= minV &&
+        point[1] <= maxV &&
+        inside(point),
+    );
 }
 
 function createWaterwayMesh(
@@ -1154,8 +1411,10 @@ function createWaterwayMesh(
   const positions: number[] = [];
   const indices: number[] = [];
   const normals: number[] = [];
+  let covered: ((point: TerrainSemanticPoint) => boolean) | undefined;
   for (const feature of tile.water) {
     if (!feature.lines?.length || options.waterFeatureStyle?.(feature)?.hideLines) continue;
+    covered ??= waterAreaTest(tile, options);
     for (const line of feature.lines ?? []) {
       appendRibbonLine(
         line,
@@ -1165,6 +1424,7 @@ function createWaterwayMesh(
         positions,
         indices,
         normals,
+        covered,
       );
     }
   }
@@ -1225,6 +1485,79 @@ interface LandcoverPaint {
   detailAt(x: number, z: number): [number, number];
 }
 
+/** Classes that are rock wherever they lie: the ground material beds them (`landcoverDetail`). */
+const ROCK_CLASSES = new Set(['bare_rock', 'rock', 'cliff']);
+const ROCK_DETAIL: readonly [number, number] = [-0.8, 0];
+
+/** The floor of a wood where nothing names its detail: undergrowth, which the material draws. */
+const WOODS_DETAIL: readonly [number, number] = [0, -1];
+
+/** Classes a slope says nothing about: bare or frozen already. */
+const STEEP_KEEPS = new Set(['glacier', 'ice', 'snow', 'barren', 'bare_rock', 'rock', 'cliff']);
+
+/** Degrees steeper that ground under mapped or seen woods holds: the trees are standing in soil. */
+const STEEP_WOODS = 8;
+
+/**
+ * `paint` with rock showing through as the ground steepens (see `TerrainSteepGround`), sooner
+ * beside a mapped cliff (`cliffs`: see `TERRAIN_CLIFF_GROUND`), and `paint` itself for crops, for bare and frozen ground, and wherever nothing in the tile is steep.
+ */
+function steepened(
+  paint: LandcoverPaint,
+  feature: TerrainLandcoverFeature,
+  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'heightfield'>,
+  options: TerrainSemanticMeshOptions,
+  cliffs: TerrainCliffField | undefined,
+  rockAt: (x: number, z: number) => THREE.Color,
+): LandcoverPaint {
+  const steep = options.steepGround;
+  const appearance = landcoverAppearance(feature);
+  if (steep === undefined || feature.cultivation !== undefined || STEEP_KEEPS.has(appearance))
+    return paint;
+  const later = classMatches(appearance, options.forestClasses ?? DEFAULT_FOREST_CLASSES)
+    ? STEEP_WOODS
+    : 0;
+  const from = (steep.from ?? TERRAIN_STEEP_GROUND.from) + later;
+  const full = Math.max(from + 0.1, (steep.full ?? TERRAIN_STEEP_GROUND.full) + later);
+  const field = context.heightfield;
+  const near = Math.min(from, TERRAIN_CLIFF_GROUND.from + later);
+  const least = cliffs === undefined ? from : near;
+  if (field.steepestGrade() <= Math.tan(THREE.MathUtils.degToRad(least))) return paint;
+  // The upright share of the ground's normal is the cosine of its slope: less is steeper.
+  const upright = (degrees: number): number =>
+    Math.cos(THREE.MathUtils.degToRad(Math.min(90, degrees)));
+  const gentle = upright(from);
+  const sheer = upright(full);
+  const gentleNear = upright(near);
+  const sheerNear = upright(Math.min(full, TERRAIN_CLIFF_GROUND.full + later));
+  const rocky = (x: number, z: number): number => {
+    const up = field.normalAt(context.origin[0] + x, context.origin[1] + z)[1];
+    const share = up >= gentle ? 0 : THREE.MathUtils.smoothstep(gentle - up, 0, gentle - sheer);
+    if (cliffs === undefined || share >= 1 || up >= gentleNear) return share;
+    const face = THREE.MathUtils.smoothstep(gentleNear - up, 0, gentleNear - sheerNear);
+    return Math.max(share, face * cliffs.nearness(x, z));
+  };
+  const { colorAt, detailAt } = paint;
+  const out = new THREE.Color();
+  const pair: [number, number] = [0, 0];
+  return {
+    colorAt(x, z) {
+      const base = typeof colorAt === 'function' ? colorAt(x, z) : colorAt;
+      const share = rocky(x, z);
+      return share <= 0 ? base : out.copy(base).lerp(rockAt(x, z), share);
+    },
+    detailAt(x, z) {
+      const detail = detailAt(x, z);
+      const share = rocky(x, z);
+      if (share <= 0) return detail;
+      // Below zero is rock, which the ground material beds (`landcoverDetail`).
+      pair[0] = detail[0] * (1 - share) - share;
+      pair[1] = detail[1] * (1 - share);
+      return pair;
+    },
+  };
+}
+
 /**
  * `color` under a mapped area's paving tone (`terrainPavedAreaTone`), as much as its chroma lets
  * it (`terrainPavedShare`): `color` itself when it takes none, else `out`.
@@ -1236,13 +1569,45 @@ function pavedAreaColor(color: THREE.Color, tone: number, out: THREE.Color): THR
 }
 
 /**
+ * Open ground's palette color moved toward the color seen there (`TerrainSemanticTile.groundTone`),
+ * by its class: `color` itself where there is no evidence, for crops, and for what is not open
+ * ground. A mapped golf course or a pitch is watered, whatever the country round it.
+ */
+function measuredGround(
+  color: LandcoverPaint['colorAt'],
+  seen: TerrainGroundTone | undefined,
+  feature: TerrainLandcoverFeature,
+  appearance: string,
+  tileSize: number,
+): LandcoverPaint['colorAt'] {
+  const share =
+    seen === undefined || feature.cultivation !== undefined
+      ? 0
+      : terrainGroundToneShare(appearance, feature.subclass || feature.class);
+  if (seen === undefined || share <= 0) return color;
+  const measured = new THREE.Color();
+  const rgb: [number, number, number] = [0, 0, 0];
+  return (x, z) => {
+    const base = typeof color === 'function' ? color(x, z) : color;
+    const weight = share * sampleTerrainGroundTone(seen, x / tileSize, z / tileSize, rgb);
+    if (weight <= 0) return base;
+    return measured.setRGB(
+      base.r + (rgb[0] - base.r) * weight,
+      base.g + (rgb[1] - base.g) * weight,
+      base.b + (rgb[2] - base.b) * weight,
+      THREE.LinearSRGBColorSpace,
+    );
+  };
+}
+
+/**
  * How each feature of `tile` is colored: its class or crop color, a world-space palette area's in
- * its place, one tone per mapped paved area, and built-up ground blended toward paving. Shared by
- * the draped mesh and the raster.
+ * its place, open ground's measured tone, one tone per mapped paved area, and built-up ground
+ * blended toward paving. Shared by the draped mesh and the raster.
  */
 function landcoverPainter(
   tile: TerrainSemanticTile,
-  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize'>,
+  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize' | 'heightfield'>,
   options: TerrainSemanticMeshOptions,
 ): (feature: TerrainLandcoverFeature) => LandcoverPaint {
   const urban = options.urbanGround;
@@ -1264,6 +1629,7 @@ function landcoverPainter(
         (airfield && terrainAirfieldPaving(tile, context.tileSize, airfield)) ?? null;
     return airfieldPaving ?? undefined;
   };
+  const cliffs = options.steepGround && terrainCliffField(tile.cliffs, context.tileSize);
   return (feature) => {
     const appearance = landcoverAppearance(feature);
     const color = feature.cultivation
@@ -1295,7 +1661,27 @@ function landcoverPainter(
       }
       return undefined;
     };
-    const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
+    const ownDetail = feature.cultivation
+      ? undefined
+      : (options.landcoverDetail?.[appearance] ??
+        (options.steepGround !== undefined && ROCK_CLASSES.has(appearance)
+          ? ROCK_DETAIL
+          : classMatches(appearance, options.forestClasses ?? DEFAULT_FOREST_CLASSES)
+            ? WOODS_DETAIL
+            : undefined));
+    const rock = options.steepGround?.class ?? 'bare_rock';
+    const rockColor = landcoverColor(rock, options);
+    const rockAreas = options.steepGround && paint(options.landcoverPaletteAreas, undefined, rock);
+    const rockNative = options.steepGround && paint(feature.landcoverPaletteAreas, undefined, rock);
+    const steep = (painted: LandcoverPaint): LandcoverPaint =>
+      steepened(
+        painted,
+        feature,
+        context,
+        options,
+        cliffs,
+        (x, z) => areaAt(rockNative, x, z)?.color ?? areaAt(rockAreas, x, z)?.color ?? rockColor,
+      );
     // One paving tone for the whole mapped area, from its map id; near-neutral colors take it.
     // Crops and classified cover keep their color, and unmapped ground (no id) stays even.
     const tone =
@@ -1303,7 +1689,7 @@ function landcoverPainter(
         ? 1
         : terrainPavedAreaTone(feature.id);
     const toned = new THREE.Color();
-    const natural =
+    const palettedColor =
       (palettes === undefined && nativePalettes === undefined) || feature.cultivation !== undefined
         ? pavedAreaColor(color, tone, new THREE.Color())
         : (x: number, z: number): THREE.Color =>
@@ -1312,6 +1698,13 @@ function landcoverPainter(
               tone,
               toned,
             );
+    const natural = measuredGround(
+      palettedColor,
+      tile.groundTone,
+      feature,
+      appearance,
+      context.tileSize,
+    );
     // Airfield ground: grass, paved by `terrainAirfieldPaving` (see `TerrainAirfieldGround`).
     const airfieldPaint =
       airfield !== undefined && feature.cultivation === undefined && airfieldClasses.has(appearance)
@@ -1342,7 +1735,7 @@ function landcoverPainter(
       const grassDetail: [number, number] = [0, 0];
       const pavedShare = (x: number, z: number): number =>
         sampleTerrainBuildingCoverage(airfieldPaint, x / context.tileSize, z / context.tileSize);
-      return {
+      return steep({
         colorAt: (x, z) => {
           const t = pavedShare(x, z);
           out.copy(
@@ -1362,7 +1755,7 @@ function landcoverPainter(
           grassDetail[1] = (detail?.[1] ?? 0) * open;
           return grassDetail;
         },
-      };
+      });
     }
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
@@ -1389,17 +1782,46 @@ function landcoverPainter(
     // (no id) stays the even urban color.
     const areaUrban =
       pavedAt === undefined ? urbanColor : pavedAreaColor(urbanColor, tone, new THREE.Color());
+    const shade = pavedAt === undefined || urban?.shaded === false ? undefined : tile.canopy;
+    const shadedAt = (x: number, z: number): number =>
+      shade === undefined
+        ? 0
+        : THREE.MathUtils.smoothstep(
+            interpolateTerrainCanopy(shade, x / context.tileSize, z / context.tileSize),
+            TERRAIN_SHADED_GROUND.from,
+            TERRAIN_SHADED_GROUND.full,
+          );
+    const garden = shade === undefined ? '' : urban?.shaded || 'park';
+    const gardenColor = shade === undefined ? color : landcoverColor(garden, options);
+    const gardenAreas =
+      shade === undefined
+        ? undefined
+        : paint(options.landcoverPaletteAreas, options.landcoverDetail, garden);
+    const gardenNative =
+      shade === undefined ? undefined : paint(feature.landcoverPaletteAreas, undefined, garden);
     const colorAt =
       pavedAt === undefined
         ? natural
         : (x: number, z: number): THREE.Color => {
             const base = typeof natural === 'function' ? natural(x, z) : natural;
-            const t = pavedAt(x, z);
-            return t > 0 ? paved.copy(base).lerp(areaUrban, t) : base;
+            const shaded = shadedAt(x, z);
+            const t = pavedAt(x, z) * (1 - shaded);
+            // Ground the palette already grows on (a lawn, a meadow) keeps its own color.
+            const grey = shaded > 0 ? shaded * terrainPavedShare(base.r, base.g, base.b) : 0;
+            if (t <= 0 && grey <= 0) return base;
+            paved.copy(base);
+            if (grey > 0)
+              paved.lerp(
+                areaAt(gardenNative, x, z)?.color ??
+                  areaAt(gardenAreas, x, z)?.color ??
+                  gardenColor,
+                grey,
+              );
+            return t > 0 ? paved.lerp(areaUrban, t) : paved;
           };
     // The feature's one detail pair, refilled on each call (see LandcoverPaint.detailAt).
     const pair: [number, number] = [0, 0];
-    return {
+    return steep({
       colorAt,
       detailAt(x, z) {
         const detail =
@@ -1409,12 +1831,12 @@ function landcoverPainter(
           pair[1] = 0;
           return pair;
         }
-        const open = 1 - (pavedAt?.(x, z) ?? 0);
+        const open = pavedAt === undefined ? 1 : 1 - pavedAt(x, z) * (1 - shadedAt(x, z));
         pair[0] = detail[0] * open;
         pair[1] = detail[1] * open;
         return pair;
       },
-    };
+    });
   };
 }
 
@@ -1557,6 +1979,7 @@ export function createLandcoverMesh(
   const visible = visibleLandcoverPolygons(tile.landcover);
   const ranges: LandcoverBlendRange[] = [];
   const colorsAt: ((x: number, z: number) => THREE.Color)[] = [];
+  const detailsAt: LandcoverPaint['detailAt'][] = [];
   const painter = landcoverPainter(tile, context, options);
   for (let featureIndex = 0; featureIndex < tile.landcover.length; featureIndex++) {
     const feature = tile.landcover[featureIndex];
@@ -1572,6 +1995,7 @@ export function createLandcoverMesh(
     appendAgricultureAttributes(builder, start, feature);
     builder.attributeSince('landcoverDetail', 2, start, detailAt);
     colorsAt[featureIndex] = typeof colorAt === 'function' ? colorAt : () => colorAt;
+    detailsAt[featureIndex] = detailAt;
     if (builder.vertexCount > start)
       ranges.push({ start, end: builder.vertexCount, feature: featureIndex });
   }
@@ -1590,6 +2014,7 @@ export function createLandcoverMesh(
         context.tileSize,
         (feature, x, z) => (colorsAt[feature] as (x: number, z: number) => THREE.Color)(x, z),
         (array, size) => new THREE.BufferAttribute(array, size),
+        (feature, x, z) => (detailsAt[feature] as LandcoverPaint['detailAt'])(x, z),
       );
       // Grid interiors share vertices; retain indexed buffers for broad land-cover footprints.
       return weldVertices(scratch, 0.00001);
@@ -1902,6 +2327,35 @@ function* buildingMeshSteps(
   return mesh;
 }
 
+/** Built share of the ground from which a shore is a quay or a wall, not a grown bank. */
+const BUILT_SHORE = 0.3;
+
+/**
+ * What a bank at a tile-local point is covered with (see `TerrainSemanticMeshOptions.bankColor`),
+ * and nothing on a built shore, whose bank is a quay or a wall of earth and stone.
+ */
+function grownBankColor(
+  tile: TerrainSemanticTile,
+  context: TerrainPyramidTileLayerContext,
+  options: TerrainSemanticMeshOptions,
+): TerrainBankColor | undefined {
+  const { builtUp } = tile;
+  const { bankColor } = options;
+  if (bankColor === undefined) return undefined;
+  const color = new THREE.Color();
+  return (x, z, kind) => {
+    const { origin, tileSize } = context;
+    if (
+      kind === 'bank' &&
+      builtUp &&
+      sampleTerrainBuiltUp(builtUp, x / tileSize, z / tileSize) >= BUILT_SHORE
+    )
+      return undefined;
+    const grown = bankColor(origin[0] + x, origin[1] + z, kind);
+    return grown === undefined ? undefined : color.set(grown);
+  };
+}
+
 /**
  * The tile's water as one mesh with its banks, a slice at a time: pauses between polygons and
  * before the merge and the banks (see SliceClock). A harbor's polygons, triangulated in one go,
@@ -1939,10 +2393,12 @@ function* waterMeshSteps(
         feature.class,
       );
       const body = waters.length;
+      const span = terrainWaterStageOf(polygon)?.span;
       waters.push({
         polygon,
         height,
         fixedStage,
+        ...(span !== undefined ? { span } : {}),
         sea:
           !fixedStage &&
           options.seaLevel !== undefined &&
@@ -1976,7 +2432,14 @@ function* waterMeshSteps(
   if (waters.length === 0) return undefined;
   yield* pauseWhenDue(clock);
   const groundOffset = options.shorelineGroundOffset ?? options.landcoverOffset ?? 0.18;
-  const shore = new WaterShore(waters, context, groundOffset, tile.landcover);
+  const { builtUp } = tile;
+  const shore = new WaterShore(
+    waters,
+    context,
+    groundOffset,
+    tile.landcover,
+    builtUp && ((u, v) => sampleTerrainBuiltUp(builtUp, u, v)),
+  );
   const surface = new WaterShoreSurfaceBuilder(shore);
   for (const [index, piece] of shoreline.entries()) {
     yield* pauseWhenDue(clock);
@@ -1999,7 +2462,13 @@ function* waterMeshSteps(
   // Its shores, for how deep a walker finds it (water-depth.ts).
   setTerrainWaterShores(mesh, shore.shores());
   yield* pauseWhenDue(clock);
-  const bankGeometry = buildTerrainWaterBanks(waters, context, groundOffset, shore);
+  const bankGeometry = buildTerrainWaterBanks(
+    waters,
+    context,
+    groundOffset,
+    shore,
+    grownBankColor(tile, context, options),
+  );
   if (bankGeometry) {
     const bank = new THREE.Mesh(bankGeometry, DEFAULT_WATER_BANK_MATERIAL);
     bank.name = 'semantic:water-banks';
@@ -2021,6 +2490,16 @@ function* waterMeshSteps(
     // Over the ground, the land cover and a beach's face, under the water.
     wetSand.renderOrder = 3;
     mesh.add(wetSand);
+  }
+  const bareShoreGeometry = shore.bareShore();
+  if (bareShoreGeometry) {
+    const bareShore = new THREE.Mesh(bareShoreGeometry, DEFAULT_BARE_SHORE_MATERIAL);
+    bareShore.name = 'semantic:bare-shore';
+    bareShore.userData.terrainOwnedGeometry = true;
+    bareShore.userData.shadowCaster = false;
+    bareShore.receiveShadow = true;
+    bareShore.renderOrder = 3;
+    mesh.add(bareShore);
   }
   return mesh;
 }

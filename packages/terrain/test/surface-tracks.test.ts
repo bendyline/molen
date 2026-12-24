@@ -7,6 +7,7 @@ import { createTerrainSurfaceObject } from '../src/surface-client';
 import { SurfaceNetwork } from '../src/surface-network';
 import { resolveTerrainSurfaceStyle } from '../src/surface-styles';
 import {
+  isTracklessRail,
   isTrackTransport,
   isUnpavedTransport,
   TRACK_WIDTH,
@@ -124,6 +125,16 @@ describe('tracks', () => {
     expect(isUnpavedTransport(across({ class: 'minor_road', subclass: 'residential' }))).toBe(
       false,
     );
+  });
+
+  it('takes the platform of a bus or tram stop for a path, and one beside a railway for its own', () => {
+    // Protomaps files a stop's platform as `other`: read as a street, it was 6 m of asphalt.
+    expect(transportKind(across({ class: 'other', subclass: 'platform' }))).toBe('path');
+    expect(transportKind(across({ class: 'rail', subclass: 'platform' }))).toBe('rail');
+    expect(isTracklessRail({ class: 'rail', subclass: 'platform' })).toBe(true);
+    expect(isTracklessRail({ class: 'rail', subclass: 'station' })).toBe(true);
+    for (const subclass of ['rail', 'tram', 'light_rail', 'subway', 'disused'])
+      expect(isTracklessRail({ class: 'rail', subclass })).toBe(false);
   });
 
   it('enters the surface network as an unpaved path', () => {

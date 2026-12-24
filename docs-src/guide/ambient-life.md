@@ -218,9 +218,16 @@ few seconds instead of in one frame.
   and cross roads only on a pedestrian phase or when no car is close.
 - **Trains** run `rail` ways as consists, two cars by default or made up from a `consist`,
   that follow the lead around curves. Yards, sidings, spurs and crossovers carry no ambient trains. They dwell at stations for the station's `dwell` or 20 to 40 s, and reverse at the end
-  of the line.
+  of the line. They stop short of other trains and of rail cars passed to `setSolids` with
+  `rail: true`, whichever way those run. After 45 s facing a standing one, a train backs out.
 - **Aircraft** fly straight corridors a few hundred metres up, or the approach and departure of an
   aerodrome within 6 km.
+
+A host closes ground to cars and pedestrians with
+`handle.setClosures([{ points: [[x, z], …], width }])`, for a street held for a race. Nobody spawns
+on it, those on it leave at once, drivers choose another turn, and the rest wait at its edge as at
+a red light. An empty list opens it. The Earth view offers the same in geographic points
+(`view.setTrafficClosures`).
 
 An agent's `transform` is where its body is, which is not always a point on its lane. A car rides
 its route on two points, where its axles are, and a rail car on its two trucks. The body lies along
@@ -530,7 +537,9 @@ agent's colour. Their glazing (a transparent material named like `glass` or `gla
 dark and glossy, at least 62% opaque, so a passing car does not read as an open frame of pillars
 and seats. A car with [people drawn in it](#people-in-cars) has it at most 62% opaque, so they
 show; a car the player drives keeps its authored glass. Further
-out, and without content, every vehicle is a proxy shape built from its dimensions.
+out, and without content, every vehicle is a proxy shape built from its dimensions. Proxies on the
+road, on rails and on the water cast sun shadows as the models do, except into a shadow map that
+stands between drawings ([sky](sky.md)): from the air, where the car would leave its shadow behind.
 
 ## Water traffic
 
@@ -593,7 +602,9 @@ outline with three or more fingers, or a pier path three or more others branch f
 marina's even where no marina point reaches it. Berths are hashed from world positions, so they
 are the same on every visit and across tile edges. Docks mapped as outlines on the water, which
 the land cover would draw on the ground beneath the water surface, get a deck: 0.45 m above the
-water for a floating dock, 1.8 m for a pier wider than 10 m.
+water for a floating dock, 1.8 m for a pier wider than 10 m. Which boats are found where follows
+the packs' [harbor catalog](regional-fleets.md#harbor-boats): canal launches keep to the Low
+Countries.
 
 The same tiles give each tile a clearance field (meters of open water around each cell). Boats
 under way (speedboats planing, sailboats under sail, fishing boats and the odd tug) appear

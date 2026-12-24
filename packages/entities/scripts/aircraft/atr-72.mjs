@@ -3,7 +3,7 @@
  * The nose and window band are traced from that sheet's side and plan outlines.
  * Metres, +Z forward. References are local review inputs, never runtime textures.
  */
-import { atr72Deck, buildATR72Cockpit } from './atr-72-cockpit.mjs';
+import { atr72Deck, atr72Layout, buildATR72Cockpit } from './atr-72-cockpit.mjs';
 import {
   cleanGeometry,
   detailKit,
@@ -17,6 +17,8 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+import { windowFrames } from './transport-kit.mjs';
+
 export const atr72Frame = () => ({
   heli: false,
   fighter: false,
@@ -206,14 +208,13 @@ export function buildATR72(s) {
   // openings are real gaps in the skin and the sills stay level instead of following facets.
   const columns = [5, 1, 6, 1, 19];
   const ringAngles = (zz) => {
-    if (zz < bandAft - 0.001) return Array.from({ length: 33 }, (_, k) => (k * Math.PI) / 32);
     const angle = (yy) => {
       const v = Math.max(-1, Math.min(1, (yy - skinCentre(zz)) / skinRadius(zz)));
       return Math.acos(v <= 0 ? v : Math.pow(v, crownPower(zz) / 2));
     };
     const post = Math.asin(Math.min(1, postHalfWidth / sample(zz, 1))),
       sill = angle(bandBottom(Math.max(zz, bandAft))),
-      top = zz < bandAft ? sill : Math.min(sill, angle(bandTop(zz))),
+      top = Math.min(sill, angle(bandTop(zz))),
       bottom = angle(glassBottom(zz)),
       open = zz >= glassAft && bottom > post,
       upper = open ? Math.min(bottom, Math.max(post, angle(glassTop(zz)))) : (top + sill) / 2,
@@ -225,15 +226,28 @@ export function buildATR72(s) {
         angles.push(stops[part] + ((stops[part + 1] - stops[part]) * k) / count);
     });
     angles.push(Math.PI);
-    return angles;
+    // Aft of the window the columns ease back to even spacing. Changed over in one step their
+    // long skewed facets cut a dent into the skin behind the side window.
+    const even = Math.min(1, Math.max(0, (bandAft - zz) / (bandAft - z(180))));
+    return angles.map((a, k) => a + ((k * Math.PI) / 32 - a) * even);
   };
+  // Rings where the crown comes up through the windscreen's top edge and just behind it, so the
+  // header runs level across the centre post instead of dipping to the ring ahead.
+  let headerZ = sideZ(205);
+  while (skinCentre(headerZ) + skinRadius(headerZ) < glassTop(headerZ) - 0.001) headerZ -= 0.001;
   const noseRings = [
     ...new Set(
       [
         ...nose.map((n) => n[0]),
+        headerZ,
+        headerZ - 0.035,
+        10.6,
         10.45,
+        10.25,
         9.95,
-        ...[175, 189, 205, 221, 233, 246, 259, 272, 284, 295, 312, 331, 336, 341].map(sideZ),
+        ...[175, 189, 205, 221, 233, 246, 259, 272, 284, 295, 312, 318, 324.5, 331, 336, 341].map(
+          sideZ,
+        ),
       ].map((zz) => Math.round(zz * 1e4) / 1e4),
     ),
     z(180),
@@ -304,11 +318,11 @@ export function buildATR72(s) {
     for (const [from, to] of [
       [
         [227, 574],
-        [260, 527],
+        [258, 529.4],
       ],
       [
         [289.5, 585],
-        [289.5, 527],
+        [289.5, 529.4],
       ],
     ])
       outline(
@@ -424,9 +438,12 @@ export function buildATR72(s) {
       const zz = z(u),
         b = sample(zz, 2),
         t = sample(zz, 3);
-      const arc = Array.from({ length: 7 }, (_, j) =>
-        pt(zz, b + 0.18 + ((t - b - 0.36) * j) / 6, 0.004),
-      );
+      // The first joint is on the flight deck's fuller section, where the round one ran inside.
+      const n = zz > z(180) ? 14 : 6,
+        arc = Array.from({ length: n + 1 }, (_, j) => {
+          const yy = b + 0.18 + ((t - b - 0.36) * j) / n;
+          return n === 6 ? pt(zz, yy, 0.004) : [side * (skinX(zz, yy) + 0.004), yy, zz];
+        });
       outline(d, arc, 0.0014, metal, false);
       for (const q of arc)
         d.add(new T.SphereGeometry(0.003, 4, 2), metal, [q[0] + side * 0.002, q[1], q[2] + 0.025]);
@@ -840,23 +857,78 @@ export function buildATR72(s) {
   ])
     d.rod([0, 3.61, z(u)], [0, 3.61 + h, z(u) - 0.1], 0.015, dark);
   d.finish();
-  const { stations: controlStations, ...interior } = buildATR72Cockpit(
-    root,
-    {
-      paint,
-      accent,
-      dark,
-      metal,
-      skinX,
-      sill: glassBottom,
+  // The built nose in the form the shared flight deck shell takes: section angle from the crown,
+  // offsets along the section's normal.
+  const crown = (zz) => skinCentre(zz) + skinRadius(zz),
+    sectionAngle = (zz, yy) => {
+      const v = Math.max(-1, Math.min(1, (yy - skinCentre(zz)) / skinRadius(zz)));
+      return Math.acos(v <= 0 ? v : Math.pow(v, crownPower(zz) / 2));
     },
-    rings,
+    sectionPoint = (zz, a, side, offset = 0) => {
+      const [x, yy] = skinPoint(zz, a, side);
+      if (!offset) return [x, yy, zz];
+      const [x0, y0] = skinPoint(zz, Math.max(0, a - 1e-3), side),
+        [x1, y1] = skinPoint(zz, Math.min(Math.PI, a + 1e-3), side),
+        l = Math.hypot(x1 - x0, y1 - y0) || 1;
+      return [x + (((y0 - y1) * side) / l) * offset, yy + (((x1 - x0) * side) / l) * offset, zz];
+    };
+  // The windscreen's foot on the centreline, where the crown comes up through the sill line.
+  let glassFore = 12.36;
+  while (crown(glassFore) < glassBottom(glassFore) + 0.004) glassFore -= 0.005;
+  const glassStations = [
+    glassFore,
+    ...noseRings.filter((zz) => zz < glassFore - 0.01 && zz >= glassAft - 1e-3),
+  ];
+  const interior = buildATR72Cockpit(root, s, {
+    sections: rings,
+    trim: dark,
+    metal,
+    shell: {
+      glass: [glassAft, glassFore],
+      // Aft of the glass the lining follows the skin's own rings too.
+      stations: [...glassStations, ...noseRings.filter((zz) => zz < glassAft - 1e-3 && zz > 10)],
+      bulkhead: 10.12,
+      skin: skinX,
+      sill: glassBottom,
+      top: glassTop,
+      crown,
+      angle: sectionAngle,
+      point: sectionPoint,
+    },
+  });
+  // The window structure from inside: straight lined posts over the drawn ones. The kit measures
+  // stations aft from the nose, so its u is -z here.
+  windowFrames(
+    root.getObjectByName('cockpit'),
+    { eye: { x: atr72Deck.eye[0], h: atr72Deck.eye[1], u: -atr72Deck.eye[2] } },
+    {
+      point: (u, a, side = 1, offset = 0) => sectionPoint(-u, a, side, offset),
+      angle: (u, yy) => sectionAngle(-u, yy),
+      crown: (u) => crown(-u),
+      section: (u) => ({ m: skinCentre(-u) }),
+    },
+    {
+      low: (u) => glassBottom(-u),
+      top: (u) => glassTop(-u),
+      uStart: -glassFore,
+      uEnd: -glassAft,
+      centreHalf: 0.045,
+      posts: [
+        [229, 257.6],
+        [289.5, 289.5],
+      ].map((post) => post.map((u) => -sideZ(u))),
+    },
+    (u) => -u,
+    glassStations.map((zz) => -zz),
+    mat('ATR72-window-trim', '#4b555d', { side: T.DoubleSide, roughness: 0.85 }),
   );
+  const { lining, ceiling, floor } = atr72Layout.colors;
+  root.userData.cabinLining = { frame: '#4b555d', ceiling, wall: lining, floor };
   cleanGeometry(root);
   smoothNormals(root.getObjectByName('ATR72-nose-ATR72-ivory'));
   return {
     root,
-    frame: { ...atr72Frame(), controlStations },
+    frame: atr72Frame(),
     enginePoints,
     visual: { rotors, gearNodes: [], flaps: [], ailerons: [], animation: { bindings }, interior },
     modelSignals: {

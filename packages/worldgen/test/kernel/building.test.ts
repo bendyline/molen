@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { ARCH_ROOF_TYPES } from '../../src/kernel/archstyle-types';
 import { type BuildingGenerateInput, generateBuilding } from '../../src/kernel/building';
 import { analyzeFootprint } from '../../src/kernel/footprint';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 import { resolveBuildingRecipe } from '../../src/kernel/recipe';
 import {
+  type BuildingAppearance,
   FLAT_GROUND,
   type HeightSampler,
   type MaterialSlot,
@@ -377,6 +379,50 @@ describe('building generation', () => {
       Math.min(...slotVertices(result.out.finalize(), 'wall').map((p) => p[1] as number));
     expect(bottom).toBeCloseTo((result.record?.base as number) + 4, 5);
     expect(result.out.finalize().groups.some((g) => g.slot === 'foundation')).toBe(false);
+  });
+
+  it('gives a building the roof, material and color it is known to have', () => {
+    const request = { identity: 'f:9', labels: ['house'], outline: SHAPES.box as Vec2[] };
+    const recipe = (appearance?: BuildingAppearance, style = house) =>
+      resolveBuildingRecipe(
+        style,
+        identity,
+        { ...request, ...(appearance !== undefined ? { appearance } : {}) },
+        analyzeFootprint(request.outline, []),
+        0,
+      );
+    // Forms the style builds keep its pitch, and forms it does not have get an ordinary one.
+    const flatOnly = {
+      ...house,
+      roof: { ...house.roof, choices: [{ type: 'flat' as const, weight: 1 }] },
+    };
+    for (const type of ARCH_ROOF_TYPES) {
+      const own = recipe({ roofType: type }).roof;
+      const none = recipe({ roofType: type }, flatOnly).roof;
+      expect(own.type).toBe(type);
+      expect(none.type).toBe(type);
+      if (type === 'flat') expect(none.rise).toBe(0);
+      else {
+        expect(own.rise).toBeGreaterThan(0.1);
+        expect(none.rise).toBeGreaterThan(0.1);
+        // A plan too wide for that ridge takes slopes up to a deck, not a tent.
+        expect(none.fallback).toBe('hipped');
+      }
+    }
+    expect(recipe(undefined, flatOnly).roof.fallback).toBe(house.roof.fallback);
+    // A material is drawn as itself, and a color as the color it shows: brick's own texture is
+    // darker than white, so its tint is lighter than what is seen.
+    const brick = 'matgraph:molen.worldgen.material.brick';
+    const { parts } = recipe({
+      known: { wall: { material: brick, color: '#804030', uvScale: [2, 1] } },
+    });
+    expect(parts.wall.ref).toBe(brick);
+    expect(parts.wall.uvScale).toEqual([2, 1]);
+    expect(parts.wall.color[0]).toBeGreaterThan(0x80 / 255);
+    expect(parts.wall.color[0]).toBeLessThan(1);
+    // Nothing else of the building moves.
+    expect(parts.roof).toEqual(recipe().parts.roof);
+    expect(recipe({ known: { roof: { color: '#ffffff' } } }).parts.roof.color).toEqual([1, 1, 1]);
   });
 
   it('degrades to a box beyond the last detail tier', () => {

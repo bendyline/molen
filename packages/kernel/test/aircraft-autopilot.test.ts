@@ -1,6 +1,6 @@
 import type { AircraftInputData, AircraftSpec } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
-import { aircraftAutopilot } from '../src/aircraft';
+import { aircraftAutopilot, initialAircraftState, stepAircraft } from '../src/aircraft';
 import {
   airborneAircraft,
   FLIGHT_TRIAL_INPUT,
@@ -12,6 +12,7 @@ import { molenAircraft } from './helpers/entities';
 
 const mustang = molenAircraft('molen.entities.aircraft.p51d').spec;
 const airliner = molenAircraft('molen.entities.aircraft.airliner').spec;
+const sleigh = molenAircraft('molen.entities.aircraft.santas_sleigh').spec;
 
 interface Flown {
   end: FlightTrialPose;
@@ -242,5 +243,74 @@ describe('aircraftAutopilot', () => {
       velocity: banked.velocity.map((v) => v * 4) as [number, number, number],
     };
     expect(aircraftAutopilot(boosted, target)).toEqual(aircraftAutopilot(banked, target));
+  });
+
+  // The sleigh's stick sets its nose, bank and climb directly (spec.guidedFlight). Flown by the
+  // rules for a wing, it threw its nose 2.3 degrees and its bank 3.4 the other way every tick, and
+  // never came round to its heading.
+  it.each([
+    ['hovering', 0],
+    ['at a trot', 0.2],
+    ['at 160 mph', 0.4],
+    ['at 1,000 mph', 1],
+  ])('flies a guided aircraft smoothly over rolling ground, %s', (_name, power) => {
+    const flight = sleigh.guidedFlight;
+    if (!flight) throw new Error('the sleigh flies by guidance');
+    const ground = (x: number, z: number): number =>
+      60 * Math.sin(x / 900) + 45 * Math.sin(z / 700 + 1) + 12 * Math.sin((x + z) / 170);
+    const speed = flight.maxSpeed * power * power;
+    const heading = -Math.PI / 2;
+    const input = { ...FLIGHT_TRIAL_INPUT, power, gear: true };
+    let pose: FlightTrialPose = {
+      transform: { pos: [0, ground(0, 0) + 300, 0], rot: [0, 0, 0, 1] },
+      state: {
+        ...initialAircraftState(0),
+        velocity: [0, 0, speed],
+        airspeed: speed,
+        rpm: 1,
+        grounded: false,
+        altitudeAGL: 300,
+      },
+    };
+    let nose = 0;
+    let bank = 0;
+    let reversals = 0;
+    let swing = 0;
+    let low = Number.POSITIVE_INFINITY;
+    const seconds = 60;
+    for (let tick = 0; tick < seconds * 30; tick++) {
+      const { state, transform } = pose;
+      const [x, y, z] = transform.pos;
+      let clearance = state.altitudeAGL;
+      for (const t of [1.5, 3, 4.5, 6])
+        clearance = Math.min(
+          clearance,
+          y - ground(x + state.velocity[0] * t, z + state.velocity[2] * t),
+        );
+      const stick = aircraftAutopilot(
+        state,
+        { heading, height: 300 },
+        { clearance, guided: { flight, power } },
+      );
+      pose = stepAircraft(transform, state, { ...input, ...stick }, sleigh, 1 / 30, {
+        groundHeight: ground,
+      });
+      const pitched = pose.state.pitch - state.pitch;
+      nose = Math.max(nose, Math.abs(pitched));
+      bank = Math.max(bank, Math.abs(pose.state.roll - state.roll));
+      if (Math.abs(pitched) > 1e-5) {
+        if (swing !== 0 && Math.sign(pitched) !== swing) reversals++;
+        swing = Math.sign(pitched);
+      }
+      low = Math.min(low, pose.state.altitudeAGL);
+    }
+    expect(pose.state.crashed).toBe(false);
+    // Under half a degree of nose a tick and a degree and a half of bank as it leans into the turn.
+    expect(nose).toBeLessThan(0.009);
+    expect(bank).toBeLessThan(0.027);
+    expect(reversals / seconds).toBeLessThan(2);
+    expect(turn(pose.state.yaw, heading)).toBeLessThan(0.01);
+    expect(Math.abs(pose.state.roll)).toBeLessThan(0.01);
+    expect(low).toBeGreaterThan(270);
   });
 });

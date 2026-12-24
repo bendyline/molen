@@ -4,7 +4,7 @@
 
 Roadster, retractable hard top lowered; roadster. Body 4.143 × 1.81 × 1.301 m (US-market length, width without mirrors, height with the roof closed), wheelbase 2.431 m, +Y up, +Z forward, ground origin. The hard top is fixed in its lowered position; no roof animation. Reference interpretation for Molen: polygonal bodywork, an open cockpit behind a framed windshield, lamp assemblies, cabin furniture and live steering and speed pivots. The badge positions hold plain rings, not the maker's emblem. Trim and dashboard graphics are simplified; handling is gameplay tuning from the dynamics ledger, not manufacturer performance data. [Reference context](https://group-media.mercedes-benz.com/marsMediaSite/en/instance/ko/Mercedes-AMG-SLC-43.xhtml?oid=11076489) (manufacturer press material).
 
-Generate: `node packages/entities/scripts/generate-fleet.mjs --ids=mercedes-amg-slc-43-2020`. The shared generator is `packages/entities/scripts/road-vehicle-geometry.mjs`. No bitmap textures or downloaded geometry.
+Generate: `node packages/entities/scripts/generate-fleet.mjs --ids=mercedes-amg-slc-43-2020`. The shared generator is `packages/entities/scripts/road-vehicle-geometry.mjs`; models/recipe.json sets the dimensions and options. No bitmap textures or downloaded geometry.
 
 ## References
 
@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Mercedes-AMG SLC 43 R172 white (2)](https://commons.wikimedia.org/wiki/File:Mercedes-AMG_SLC_43_R172_white_(2).jpg) — Damian B Oh, CC BY-SA 4.0 (rear three-quarter)
 - [Moscow, Mercedes-Benz SLC 43 AMG white, May 2026 01](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg) — Retired electrician, CC0 (rear three-quarter from above, roof lowered)
 - [Mercedes-Benz SLC 180 Sports Umeda Bunraku wrapping car (R172) interior](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_SLC_180_Sports_Umeda_Bunraku_wrapping_car_(R172)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/mercedes-amg-slc-43-2020.mjs` draws the long level hood and upright face with deep rounded lamps, the broad six-sided grille, the wing vent whose fins run on as a crease along the door, the short high deck and wedge lamps drawn in toward the plate. The folded hard top is out of sight under the deck. The grille is level bars and one bright blade, without the maker's star or studded pattern. The profile follows a photo of the earlier SLK, which shares the body shell. The cabin has red trim, twin gauges and round vents.

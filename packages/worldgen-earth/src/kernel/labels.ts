@@ -9,21 +9,69 @@ import type {
   TerrainSemanticPoint,
   TerrainSemanticPolygon,
 } from '@bendyline/molen-terrain/kernel';
-import { pointInPolygon, polygonArea } from '@bendyline/molen-terrain/kernel';
+import { pointInPolygon, polygonArea, polygonPointTest } from '@bendyline/molen-terrain/kernel';
 import { agricultureFieldLabel } from './agriculture';
+
+/** Words on a building that say nothing of what it is for: it is argued from its surroundings. */
+const UNTYPED_BUILDINGS: ReadonlySet<string> = new Set([
+  'yes',
+  'building',
+  'building_part',
+  'no',
+  'unknown',
+  'mixed',
+  'empty',
+  'construction',
+  'static',
+  'transportation',
+  'military',
+  'stadium',
+  'grandstand',
+]);
+
+/**
+ * Source classes under the words style rules are written in. Overture gives a building a class and,
+ * where it knows no more, one of a dozen broad subtypes (`religious`, `medical`), and names the
+ * small buildings of a yard one by one: all of those are sheds to a style.
+ */
+const BUILDING_WORDS: Readonly<Record<string, string>> = {
+  religious: 'place_of_worship',
+  education: 'school',
+  medical: 'clinic',
+  entertainment: 'public',
+  post_office: 'public',
+  pavilion: 'public',
+  agricultural: 'farm_auxiliary',
+  // A farm's house: its sheds have classes of their own.
+  farm: 'farmhouse',
+  manufacture: 'factory',
+  outbuilding: 'shed',
+  service: 'shed',
+  shelter: 'shed',
+  toilets: 'shed',
+  guardhouse: 'shed',
+  carport: 'shed',
+  roof: 'shed',
+  hut: 'shed',
+  greenhouse: 'shed',
+  boathouse: 'shed',
+  storage_tank: 'shed',
+  static_caravan: 'shed',
+  allotment_house: 'shed',
+};
 
 /** Specific building use when present; generic outline/part tags never override that use. */
 export function buildingLabels(feature: TerrainBuildingFeature): string[] {
   const labels: string[] = [];
   for (const value of [feature.subclass, feature.class]) {
     const trimmed = value?.trim();
-    if (trimmed !== undefined && trimmed.length > 0 && !labels.includes(trimmed))
-      labels.push(trimmed);
+    if (trimmed === undefined || trimmed.length === 0 || UNTYPED_BUILDINGS.has(trimmed)) continue;
+    const label = Object.hasOwn(BUILDING_WORDS, trimmed)
+      ? (BUILDING_WORDS[trimmed] as string)
+      : trimmed;
+    if (!labels.includes(label)) labels.push(label);
   }
-  const specific = labels.filter(
-    (label) => !['yes', 'building', 'building_part', 'no'].includes(label),
-  );
-  return specific.length > 0 ? specific : ['building'];
+  return labels.length > 0 ? labels : ['building'];
 }
 
 /** Land label for scatter rules: class plus subclass so word matching sees both. */
@@ -109,6 +157,8 @@ interface ContextPolygon {
   minV: number;
   maxU: number;
   maxV: number;
+  /** The polygon's point test, its edges indexed on the first question: cover outlines are long. */
+  inside?: (point: TerrainSemanticPoint) => boolean;
 }
 
 /** A tile's context polygons in landcover order, and which of them reach each grid cell. */
@@ -207,10 +257,11 @@ export function contextLabelAt(
       point[0] < entry.minU ||
       point[0] > entry.maxU ||
       point[1] < entry.minV ||
-      point[1] > entry.maxV ||
-      !pointInPolygon(point, entry.polygon)
+      point[1] > entry.maxV
     )
       continue;
+    entry.inside ??= polygonPointTest(entry.polygon);
+    if (!entry.inside(point)) continue;
     entry.area ??= polygonArea(entry.polygon);
     const { area, label, use } = entry;
     if (best === undefined || (use && !best.use) || (use === best.use && area < best.area))

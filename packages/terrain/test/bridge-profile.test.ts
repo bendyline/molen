@@ -195,4 +195,29 @@ describe('profiles graded over other ground than is drawn', () => {
     const trusting = bridgeDeckHeightFn(path, ground, { ...options, approachProfile: road });
     expect(trusting(75, 0)).toBeCloseTo(10.32 + 4.5 + 4);
   });
+
+  it('reads the ground a sample rests on where that is, not where the sample is', () => {
+    // The landing is drawn 1 m up; the cutting under the deck is drawn 8 m down.
+    const ground = (x: number): number => (x <= 5 ? 11 : 2);
+    const resting = deck.map((sample, i) => ({ ...sample, anchorX: -25 * i, anchorZ: 0 }));
+    const height = bridgeDeckHeightFn(path, ground, { ...options, approachProfile: resting });
+    expect(height(25, 0)).toBeCloseTo(12.32);
+    // Read under the sample itself, the deck went down into the cutting.
+    const under = bridgeDeckHeightFn(path, ground, { ...options, approachProfile: deck });
+    expect(under(25, 0)).toBeLessThan(11);
+  });
+
+  it('tilts a road across its line where it lies in the slope of another', () => {
+    const banked = deck.map((sample) => ({
+      ...sample,
+      elevation: 12,
+      anchor: 0,
+      bankX: 0,
+      bankZ: 0.05,
+    }));
+    const height = bridgeDeckHeightFn(path, () => 10, { ...options, approachProfile: banked });
+    expect(height(50, 0)).toBeCloseTo(12);
+    expect(height(50, 4)).toBeCloseTo(12.2);
+    expect(height(50, -4)).toBeCloseTo(11.8);
+  });
 });

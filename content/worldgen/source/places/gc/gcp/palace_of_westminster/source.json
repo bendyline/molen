@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_westminster",
+  "kind": "static-structure",
+  "title": "Palace of Westminster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_westminster",
+        "output": "assets/places/gc/gcp/palace_of_westminster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a7b3e1becf4b0317d51954c3176549f9a56e17583de63ebb46ec4b07cce9ab3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_westminster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

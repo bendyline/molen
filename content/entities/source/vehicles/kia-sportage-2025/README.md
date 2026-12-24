@@ -9,7 +9,7 @@ Authoring envelope: 4.661 × 1.864 × 1.66 m (body, excluding mirrors); wheelbas
 Generate: `node packages/entities/scripts/generate-fleet.mjs --ids=kia-sportage-2025`. Import using the source manifest's asset ID, then capture using `packages/entities/scripts/capture-fleet.mjs --ids=kia-sportage-2025`. The shared generator is `packages/entities/scripts/road-vehicle-geometry.mjs`. No bitmap textures or downloaded geometry.
 
 Reference sources (manufacturer design/specification context; not every authored dimension is independently measured):
-- [Manufacturer reference](https://www.kiamedia.com/us/en/models/telluride/2025/specifications)
+- [Kia Sportage, fifth generation (Wikipedia)](https://en.wikipedia.org/wiki/Kia_Sportage)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
 
@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2023 Kia Sportage LX in Gravity Grey, Rear Left, 05-22-2022.jpg](https://commons.wikimedia.org/wiki/File:2023_Kia_Sportage_LX_in_Gravity_Grey,_Rear_Left,_05-22-2022.jpg) — Elise240SX, CC BY-SA 4.0 (rear three-quarter)
 - [File:Kia Sportage Limited 2022 (54272299674).jpg](https://commons.wikimedia.org/wiki/File:Kia_Sportage_Limited_2022_(54272299674).jpg) — RL GNZLZ from Chile, CC BY-SA 2.0 (side, shallow angle)
 - [File:Kia Sportage NQ5 Black Interior (1).jpg](https://commons.wikimedia.org/wiki/File:Kia_Sportage_NQ5_Black_Interior_(1).jpg) — Damian B Oh, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/kia-sportage-2025.mjs` draws a wide nose under a black brow, tall dark lamps each with one slanted light bar, a bright lower window line that flicks up into a polished blade on the rear pillar, a sill strip that rises toward the rear wheel, and notched tail lamps. The cabin has its own driver-facing dash with one long blade of screens. The running lights and the grille mesh are simplified to plain shapes. No true side view was available, so side proportions are estimated from three-quarter and shallow-angle photos.

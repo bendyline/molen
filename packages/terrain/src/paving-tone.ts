@@ -9,7 +9,7 @@
  * one flat road color drew a single peak at L* 40–50: right on average, missing both ends.
  *
  * The tone is a factor in linear light, `2^(stops × s)` with `s` uniform in [-1, 1]: symmetric in
- * stops, so a surface's median (and geometric mean) stays its style color while its spread
+ * stops, so a surface's median (and geometric mean) stays its color while its spread
  * widens. It is world-anchored: a road takes its tone from the cell of a turned lattice (turned
  * `TERRAIN_PAVING_TURN` radians so street grids running north–south or east–west still cross its
  * lines) that its centre line passes through, so the same road in the neighboring tile, or at a
@@ -43,22 +43,37 @@ export const TERRAIN_PAVING_STRETCH = 240;
 /**
  * How each class of road is resurfaced, indexed by road importance (freeways 0, trunk to
  * tertiary 1–4, streets 5, service roads 6, the rest 7; `roadImportance` in surface-client.ts):
- * the side of the lattice cells it takes its tones from, meters, and the share of the style's
- * spread it varies by. A straight road changes tone about every 0.7–1.3 × its stretch.
+ * the side of the lattice cells it takes its tones from, meters, the share of the style's
+ * spread it varies by, and how much paler than the style's color it is, in stops. A straight road
+ * changes tone about every 0.7–1.3 × its stretch. The busier the road the paler: concrete and
+ * coarse polished aggregate on freeways, patched and shaded tar on a side street (Tokyo's
+ * expressways and avenues read 9 to 13 L* above its streets, Washington's parkways as its streets).
  */
 export const TERRAIN_PAVING_CLASSES: readonly {
   readonly stretch: number;
   readonly spread: number;
+  readonly lift: number;
 }[] = [
-  { stretch: 1600, spread: 0.45 },
-  { stretch: 1000, spread: 0.55 },
-  { stretch: 900, spread: 0.6 },
-  { stretch: 650, spread: 0.7 },
-  { stretch: 450, spread: 0.8 },
-  { stretch: 240, spread: 1 },
-  { stretch: 140, spread: 1 },
-  { stretch: 140, spread: 1 },
+  { stretch: 1600, spread: 0.45, lift: 0.3 },
+  { stretch: 1000, spread: 0.55, lift: 0.2 },
+  { stretch: 900, spread: 0.6, lift: 0.2 },
+  { stretch: 650, spread: 0.7, lift: 0.15 },
+  { stretch: 450, spread: 0.8, lift: 0.1 },
+  { stretch: 240, spread: 1, lift: 0 },
+  { stretch: 140, spread: 1, lift: 0 },
+  { stretch: 140, spread: 1, lift: 0 },
 ];
+/**
+ * A bare concrete bridge deck: how much paler than the style's asphalt it is, in stops, and its
+ * share of the style's spread. Where decks are waterproofed and surfaced with the road (most of the
+ * world) a bridge is toned as the road it carries; in the United States most are left as cast. In
+ * aerial photographs Washington's main-road bridges read L* 73 beside roads of 54 and St. Louis's
+ * 87 beside 76, while Tokyo's are 2 off its roads (December 2026).
+ */
+export const TERRAIN_CONCRETE_DECK: { readonly lift: number; readonly spread: number } = {
+  lift: 0.95,
+  spread: 0.3,
+};
 /** The lattice's turn, radians (about 23°), off the north–south and east–west street grids. */
 export const TERRAIN_PAVING_TURN = 0.4;
 /**
@@ -111,8 +126,9 @@ export function terrainPavingTone(x: number, z: number, stops: number, salt = 0)
 
 /**
  * Tone of a road of class `importance` (see `TERRAIN_PAVING_CLASSES`) whose centre line passes
- * world X/Z `x`, `z`: the class's stretch and share of `stops`, seeded by the road's name or ref
- * (`key`), so it keeps its tone for that stretch and differs from the street it crosses.
+ * world X/Z `x`, `z`: the class's lift, stretch and share of `stops`, seeded by the road's name or ref
+ * (`key`), so it keeps its tone for that stretch and differs from the street it crosses. On a bare
+ * concrete `deck` the lift and spread are `TERRAIN_CONCRETE_DECK`'s.
  */
 export function terrainRoadPavingTone(
   x: number,
@@ -120,11 +136,16 @@ export function terrainRoadPavingTone(
   stops: number,
   importance: number,
   key?: string,
+  deck = false,
 ): number {
   const row = TERRAIN_PAVING_CLASSES[
     Math.min(TERRAIN_PAVING_CLASSES.length - 1, Math.max(0, importance | 0))
-  ] ?? { stretch: TERRAIN_PAVING_STRETCH, spread: 1 };
-  return latticeTone(x, z, row.stretch, stops * row.spread, 2 ^ terrainPavingSalt(key));
+  ] ?? { stretch: TERRAIN_PAVING_STRETCH, spread: 1, lift: 0 };
+  // A style without tones (`pavingTone: 0`) is one color for every road.
+  if (!(stops > 0)) return 1;
+  const { lift, spread } = deck ? TERRAIN_CONCRETE_DECK : row;
+  const tone = latticeTone(x, z, row.stretch, stops * spread, 2 ^ terrainPavingSalt(key));
+  return tone * 2 ** lift;
 }
 
 /**

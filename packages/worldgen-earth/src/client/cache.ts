@@ -94,7 +94,12 @@ export function outputBytes(output: WorldgenTileOutput): number {
     output.stats.instanceBytes +
     descriptors +
     preparedBytes +
-    signBytes
+    signBytes +
+    (output.solids === undefined
+      ? 0
+      : output.solids.data.byteLength +
+        output.solids.starts.byteLength +
+        output.solids.records.byteLength)
   );
 }
 

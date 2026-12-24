@@ -17,6 +17,8 @@ import {
 import { componentHandle, Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehiclePlacement } from '@bendyline/molen-schema';
 import { markTerrainPavementSurface, tagTerrainObject } from '@bendyline/molen-terrain/client';
+import { buildingBoxGeometry, createInstancedPlacements } from '@bendyline/molen-worldgen/client';
+import { PLACEMENT_STRIDE } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { ambientContentFromTypes, EarthAmbient } from '../src/client/ambient';
@@ -108,6 +110,51 @@ describe('earth vehicles', () => {
     } finally {
       vehicles.dispose();
       vi.useRealTimers();
+    }
+  });
+
+  it('casts a parked car’s shadow by what moves, and its glass pane by pane', async () => {
+    const { root, vehicles } = setup();
+    vehicles.dispose();
+    const paint = new THREE.MeshStandardMaterial({ name: 'paint' });
+    const glazing = new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.3 });
+    const node = (name: string, material: THREE.Material, meshes: number): THREE.Group => {
+      const group = new THREE.Group();
+      group.name = name;
+      for (let i = 0; i < meshes; i++) group.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+      return group;
+    };
+    const { visual } = ENTITY_TYPES.component<VehicleData>(SEDAN, 'vehicle');
+    const wheels = visual.wheelNodes.map((name) => node(name, paint, 3));
+    expect(wheels).toHaveLength(4);
+    const parked = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () =>
+        new THREE.Group().add(
+          node('shell', paint, 20),
+          node('windows', glazing, 2),
+          node('wiper-1', paint, 2),
+          node('doorFrontLeft', paint, 5).add(node('pane', glazing, 1)),
+          ...wheels,
+        ),
+      types: ENTITY_TYPES,
+    });
+    try {
+      parked.sync(0, [1000, 1.7, 2010]);
+      await vi.waitFor(() => expect(parked.object.children).toHaveLength(1));
+      const casts: string[] = [];
+      const model = parked.object.children[0] as THREE.Object3D;
+      model.traverse((object) => {
+        if ((object as THREE.Mesh).isMesh && object.castShadow)
+          casts.push(object.parent === model ? 'body' : (object.parent?.name ?? ''));
+      });
+      const panes = ['pane', 'windows', 'windows'];
+      expect(casts.sort()).toEqual(
+        ['body', 'doorFrontLeft', ...panes, ...visual.wheelNodes].sort(),
+      );
+    } finally {
+      parked.dispose();
     }
   });
 
@@ -350,6 +397,23 @@ describe('earth vehicles', () => {
     expect(vehicles.world.exists('car')).toBe(true);
     vehicles.sync(900, [1000 + 300 * 1.25, 1.7, 2000]);
     expect(vehicles.world.exists('car')).toBe(false);
+    vehicles.dispose();
+  });
+  it('has no parked car on a closed street until it opens again', () => {
+    const { vehicles, tile } = setup();
+    const batch = (tile.children[0] as THREE.Group).children[0] as THREE.Mesh;
+    vehicles.sync(300, [1100, 1.7, 2000]);
+    expect(vehicles.world.exists('car')).toBe(true);
+    const street = { points: [[1003, 1900] as const, [1003, 2100] as const], width: 5 };
+    vehicles.setCleared([{ ...street, width: 8 }]);
+    vehicles.sync(310, [1100, 1.7, 2000]);
+    expect(vehicles.world.exists('car')).toBe(false);
+    expect(isParkedVehicleHidden(batch, 0)).toBe(true);
+    // Closed no wider than the lane beside it, the car is back.
+    vehicles.setCleared([street]);
+    vehicles.sync(320, [1100, 1.7, 2000]);
+    expect(vehicles.world.exists('car')).toBe(true);
+    expect(isParkedVehicleHidden(batch, 0)).toBe(false);
     vehicles.dispose();
   });
   it('keeps far parked cars out of the world when a near car gets its model', async () => {
@@ -899,6 +963,56 @@ it('blocks the chassis against buildings and prevents a chase camera from passin
     vehicles.view = 'chase';
     const pose = vehicles.cameraPose();
     expect(pose?.position[2]).toBeGreaterThan(rearWall.position.z);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('stops a car at a row of box props, a barrier a map override stands across a road', () => {
+  // Drawn as the prop layer draws them (worldgen-earth's renderers.ts): one instanced mesh.
+  const wall = (at: number): THREE.Object3D => {
+    const data = new Float32Array(7 * PLACEMENT_STRIDE);
+    for (let i = 0; i < 7; i++)
+      data.set([(i - 3) * 4, 0, at, 0, 4, 0.9, 0.3, 0.8, 0.8, 0.8], i * PLACEMENT_STRIDE);
+    return createInstancedPlacements(
+      { setId: 'props', modelRef: 'builtin:box', count: 7, data },
+      buildingBoxGeometry('builtin:box') as THREE.BufferGeometry,
+      new THREE.MeshBasicMaterial(),
+    );
+  };
+  const drive = (barrier: THREE.Object3D | undefined): number => {
+    const root = new THREE.Group();
+    root.add(
+      new THREE.Mesh(
+        new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2),
+        new THREE.MeshBasicMaterial(),
+      ),
+    );
+    if (barrier) root.add(barrier);
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    try {
+      const car = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+      expect(vehicles.board(car)).toBe(true);
+      for (let i = 0; i < 600; i++) {
+        vehicles.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+        vi.advanceTimersByTime(17);
+      }
+      return vehicles.world.get(car, Transform)?.pos[2] ?? Number.NaN;
+    } finally {
+      vehicles.dispose();
+    }
+  };
+  vi.useFakeTimers({ toFake: ['performance'] });
+  try {
+    expect(drive(undefined)).toBeGreaterThan(150);
+    // Its nose at the barrier, from a standing start and at speed.
+    expect(drive(wall(30))).toBeLessThan(28.5);
+    expect(drive(wall(120))).toBeLessThan(118.5);
   } finally {
     vi.useRealTimers();
   }
@@ -1487,8 +1601,7 @@ it('lays a live cluster on the driven car: a numbered speedometer left, the tach
   });
   try {
     const id = vehicles.spawn(SEDAN, [0, 0.3, 0], 0, { retain: true }) as string;
-    for (let i = 0; i < 4; i++) await Promise.resolve();
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await vi.waitFor(() => expect(vehicles.object.children).toHaveLength(1));
     vehicles.render();
     expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
     expect(vehicles.board(id)).toBe(true);

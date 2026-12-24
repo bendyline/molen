@@ -1,18 +1,41 @@
 /** An-124-100: individual Ruslan stations, ten main struts and six-place analog flight deck.
  * See reference-review.json for diagram discrepancies and estimated cockpit dimensions. */
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import { bar, lathe, place, roundedBox, tube } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { consolePanels, controlPanel, hazardArt } from './console-panels.mjs';
 import {
-  bar,
-  flapSelectorGeometry,
-  lathe,
-  loftUp,
-  partPalette,
-  place,
-  roundedBox,
-  contour as superEllipse,
-  tube,
-} from './cockpit-parts.mjs';
+  artArc,
+  artBox,
+  artDisc,
+  artLine,
+  artText,
+  artTick,
+  faceDisc,
+  facePlate,
+  polar,
+  printed,
+} from './gauge-atlas.mjs';
+import { bezelGeometry, dialArt, GAUGE_STYLES, needleParts } from './gauge-faces.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import {
+  bulkhead,
+  coaming,
+  deckFloor,
+  deckSkin,
+  deepSill,
+  dialRows,
+  fittings,
+  grille,
+  lid,
+  roofFrame,
+  roofHousing,
+  rubberTray,
+  seatColours,
+  shareSides,
+  sideConsole,
+  stowageLid,
+  surface,
+} from './heavy-deck.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -770,23 +793,7 @@ export function buildAn124(s) {
     ellipsoid(d, [0, y + h + 0.04, le - (le - te) * 0.19 - 0.1], [0.14, 0.1, 0.17], d.red, 8);
   }
   d.finish();
-  // The flight-deck rear bulkhead follows the crown at its station instead of a square sheet.
-  const bz = 20.9,
-    bi = rings.findIndex((r) => r.z < bz),
-    bt = (rings[bi - 1].z - bz) / (rings[bi - 1].z - rings[bi].z),
-    bring = rings[bi - 1].points.map((q, j) => lerp(q, rings[bi].points[j], bt)),
-    bmid = (bring[0][1] + bring[7][1]) / 2,
-    bulkhead = [11, 12, 13, 0, 1, 2, 3]
-      .map((j) => [bring[j][0] * 0.95, bmid + (bring[j][1] - bmid) * 0.97, bz])
-      .filter((q) => q[1] > 7.6);
-  bulkhead.push([bulkhead.at(-1)[0], 7.525, bz], [bulkhead[0][0], 7.525, bz]);
-  const { stations: controlStations, ...interior } = cockpit(root, {
-    paint,
-    dark,
-    metal,
-    glass,
-    bulkhead,
-  });
+  const { stations: controlStations, ...interior } = cockpit(root, { dark, metal, rubber });
   cleanGeometry(root);
   return {
     root,
@@ -801,36 +808,94 @@ export function buildAn124(s) {
   };
 }
 
+/** Lamp and caption blocks printed on the panel, as the Ruslan has between its instruments. */
+const lampArt = (rows, columns, { lit = [], colour = '#c4372c' } = {}) => {
+  let art = artBox(0, 0, 2, 2, '#15191a');
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < columns; c++)
+      art += artBox(
+        -1 + (2 * (c + 0.5)) / columns,
+        -1 + (2 * (r + 0.5)) / rows,
+        1.72 / columns,
+        1.5 / rows,
+        lit.includes(r * columns + c) ? colour : '#3c4748',
+      );
+  return art;
+};
+/** Art for `controlPanel`'s `draw`: ruled groups of printed toggles, for panels seen from afar. */
+const switchField =
+  (rows, columns, groups = 2) =>
+  (w, h) => {
+    let art = '';
+    const wide = (w - 20) / groups;
+    for (let g = 0; g < groups; g++) {
+      const left = -w / 2 + 10 + wide * g,
+        pitch = (wide - 12) / columns,
+        down = (h - 36) / rows;
+      art += artBox(
+        left + wide / 2,
+        6,
+        wide - 8,
+        h - 26,
+        'none',
+        'stroke="#dfe6e0" stroke-width="1.6"',
+      );
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < columns; c++) {
+          if ((r * 5 + c * 3 + g) % 11 === 7) continue;
+          const x = left + 6 + pitch * (c + 0.5),
+            y = -h / 2 + 26 + down * (r + 0.5),
+            s = Math.min(pitch, down);
+          art += artBox(x, y - s * 0.36, s * 0.5, s * 0.09, '#dfe6e0');
+          art += artDisc(s * 0.2, '#1b2122', x, y) + artDisc(s * 0.12, '#9aa3a2', x, y);
+          art += artLine([x, y], [x, y - s * 0.2 * (c % 3 ? 1 : -1)], s * 0.12, '#1b2122');
+        }
+    }
+    return art;
+  };
+
 function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'AN124-cabin'),
-    pt = panelTools(d),
-    ins = instrumentGeometry(cabin, 'AN124'),
-    { bindings, derived, ink, black, amber } = ins;
-  // The Ruslan's panels are the Soviet turquoise (Petrov's and the Polet flight-deck photographs),
-  // a blue-green grey rather than a steel blue.
-  const face = mat('AN124-panel', '#5f9490', { side: T.DoubleSide }),
-    liner = mat('AN124-liner', '#c4c3ba', { side: T.DoubleSide }),
-    seat = mat('AN124-seat', '#343d47'),
-    cushion = mat('AN124-cushion', '#697e87'),
-    visor = mat('AN124-sun-visor', '#2b2622', {
-      transparent: true,
-      opacity: 0.6,
-      depthWrite: false,
-      side: T.DoubleSide,
-    }),
-    belt = mat('AN124-belt', '#aaa99e'),
-    wood = mat('AN124-desktop', '#805332');
-  // Control parts share the library's rubber/alloy finishes, on this deck's own panel colour.
-  const P = partPalette({ panel: face });
+    ins = instrumentGeometry(cabin, 'AN124', { style: 'soviet' }),
+    { bindings, derived } = ins;
+  // Soviet turquoise, a blue-green grey rather than a steel blue (both flight-deck photographs).
+  const teal = '#60908a',
+    face = mat('AN124-panel', teal, { side: T.DoubleSide }),
+    // Single-sided: a lining is only ever seen from the cabin.
+    liner = mat('AN124-liner', '#a7a69d'),
+    roofing = mat('AN124-headliner', '#c0bdb0'),
+    ledge = mat('AN124-ledge', '#7e8380'),
+    hood = mat('AN124-coaming', '#262725', { roughness: 0.96 }),
+    carpet = mat('AN124-carpet', '#333a44', { roughness: 0.96 }),
+    walkway = mat('AN124-walkway', '#7f7d73', { roughness: 0.7 }),
+    curtain = mat('AN124-curtain', '#33363b', { roughness: 0.97, side: T.DoubleSide }),
+    wood = mat('AN124-desktop', '#6e4a31', { roughness: 0.7 });
+  root.userData.cabinLining = {
+    frame: '#8b8c85',
+    ceiling: '#a7a69d',
+    wall: '#a7a69d',
+    floor: '#333a44',
+    inset: 0.014,
+  };
+  // Dark blue cloth on every crew seat.
+  const seat = seatColours('AN124', {
+    cushion: '#363c4c',
+    trim: '#2d3340',
+    shell: '#474c51',
+    pad: '#30353f',
+    strap: '#7d7d72',
+  });
   const sources = Object.fromEntries(
     ['airspeed', 'pitch', 'roll', 'yaw', 'verticalSpeed', 'gearPosition', 'flapPosition'].map(
       (k) => [
-        k === 'airspeed' ? 'trueAirspeed' : k === 'gearPosition' ? 'gear' : k,
+        { airspeed: 'trueAirspeed', gearPosition: 'gear' }[k] ?? k,
         { component: 'aircraftState', path: [k] },
       ],
     ),
   );
+  for (const i of [1, 2, 3, 4])
+    sources[`engine${i}`] = { component: 'aircraftState', path: ['engines', `engine-${i}`, 'rpm'] };
   sources.altitude = { component: 'transform', path: ['pos', 1] };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
@@ -850,54 +915,99 @@ function cockpit(root, m) {
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
   });
-  // Relative coordinates from RAF-YYC's frontal photograph;3m panel span is an estimate.
-  const px = (u) => ((880 - u) * 3) / 1040,
-    py = (v) => 8.71 + ((670 - v) * 3) / 1040,
+  // The crew floor, the pilots' platform 0.46 m above it, and the panel ahead of them. Each pilot's
+  // instruments are laid out about his own centreline; the proportions follow the frontal photograph.
+  const crewFloor = 7.55,
+    floor = 8.01,
     z = 28.2,
-    at = (u, v, dz = 0) => [px(u), py(v), z + dz];
-  const contour = [
-    [360, 810],
-    [360, 680],
-    [420, 555],
-    [760, 550],
-    [760, 540],
-    [1040, 540],
-    [1040, 555],
-    [1340, 555],
-    [1400, 680],
-    [1400, 810],
-    [1030, 810],
-    [1030, 755],
-    [745, 755],
-    [745, 810],
-  ].map(([u, v]) => at(u, v));
-  const horizons = [
-      [556, 630],
-      [1220, 635],
-      [772, 625],
-    ],
-    holes = horizons.map(([u, v], i) =>
-      rect(px(u), py(v), i === 2 ? 0.12 : 0.18, i === 2 ? 0.12 : 0.18, z),
-    );
-  sheet(d, contour, face, [0, 0, -1], holes);
-  outline(d, contour, 0.013, m.dark);
-  const blank = (_name, u, v, r = 0.065) => {
-    d.add(new T.CylinderGeometry(r, r, 0.012, 24).rotateX(Math.PI / 2), black, at(u, v, -0.009));
-    d.ring(r * 0.97, 0.004, at(u, v, -0.017), m.metal);
-    d.text('--', at(u, v, -0.02), r * 0.3, Math.PI, ink);
+    foot = 8.4,
+    on = z - 0.008;
+  // The top edge of the panel under the glareshield, by distance from the centreline.
+  const arch = [
+    [0, 9.05],
+    [1.1, 9.05],
+    [1.32, 8.97],
+    [1.5, 8.8],
+    [1.9, 8.62],
+    [2.45, 8.5],
+  ];
+  const along = (table, a) => {
+    const i = Math.max(
+        1,
+        table.findIndex(([x]) => x >= a),
+      ),
+      [x0, y0] = table[i - 1],
+      [x1, y1] = table[i];
+    return y0 + ((y1 - y0) * (a - x0)) / (x1 - x0);
   };
-  for (const [i, side] of ['pilot', 'copilot'].entries()) {
-    const shift = i ? 664 : 0,
-      uu = (u) => u + shift;
-    const hg = group(cabin, `AN124-${side}-horizon`, at(uu(556), i ? 635 : 630, 0.018)),
-      hi = instrumentGeometry(hg, `AN124-${side}`);
-    hi.horizon('attitude', [0, 0, 0], 0.18, 0.18, { round: true, blankBackdrop: true });
-    bindings.push(...hi.bindings);
-    Object.assign(derived, hi.derived);
+  const edge = [-1.5, -1.32, -1.1, 1.1, 1.32, 1.5];
+  sheet(
+    d,
+    [...edge.map((x) => [x, along(arch, Math.abs(x)), z]), [1.5, foot, z], [-1.5, foot, z]],
+    face,
+    [0, 0, -1],
+  );
+  quad(
+    d,
+    [-1.5, foot, z],
+    [1.5, foot, z],
+    [1.5, foot, z + 0.2],
+    [-1.5, foot, z + 0.2],
+    m.dark,
+    [0, -1, 0],
+  );
+  const slim = { bezel: { segments: 22 } },
+    soviet = GAUGE_STYLES.soviet;
+  /** An instrument the simulation has no quantity for, its needle resting at a usual reading. */
+  const parked = (label, at, r, ticks, reading, caption, options = {}) => {
+    const lo = ticks[0],
+      hi = ticks.at(-1),
+      angle = (v) => -2.35 + (4.7 * (v - lo)) / (hi - lo),
+      step = (ticks[1] - lo) / 5,
+      frame = group(cabin, `AN124-${label}`, at);
+    frame.add(
+      printed(
+        faceDisc(r, -0.0018, { segments: 28 }),
+        dialArt({
+          angle,
+          major: ticks,
+          minor: Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step),
+          caption,
+          style: 'soviet',
+          ...options,
+        }),
+        r * 2,
+      ),
+    );
+    fittings(frame, [
+      [bezelGeometry(r, { segments: 22 }), soviet.bezel],
+      ...needleParts(r * 0.84, { style: 'soviet' }).map(([geometry, colour]) => [
+        geometry.rotateZ(angle(reading)).translate(0, 0, -0.0045),
+        colour,
+      ]),
+    ]);
+  };
+  const lamps = (label, x, y, w, h, rows, columns, lit) =>
+    ins.plate(label, [x, y, z - 0.004], w, h, lampArt(rows, columns, lit));
+  const look = { face: teal, line: '#3f6663', ink: '#eef3ec', key: '#d9dad2', edge: '#4f7f7b' };
+  const board = (parent, name, options) =>
+    controlPanel(parent, `AN124-${name}`, {
+      rotation: [0, 0, 0],
+      look,
+      density: 0.4,
+      ...options,
+    });
+  for (const [who, x0, side] of [
+    ['pilot', 0.955, 1],
+    ['copilot', -0.955, -1],
+  ]) {
+    // Both seats read left to right alike, so `u` runs to the pilot's right on both sides.
+    const at = (u, y, dz = 0) => [x0 - u, y, on + dz];
+    ins.attitude(`${who}-attitude`, at(0, 8.875), 0.088);
     ins.dial(
-      `${side}-speed`,
-      at(i ? 1140 : 485, i ? 635 : 641),
-      0.075,
+      `${who}-speed`,
+      at(-0.205, 8.885),
+      0.066,
       'kmh',
       [
         [0, -2.4],
@@ -906,342 +1016,974 @@ function cockpit(root, m) {
         [900, 2.4],
       ],
       [0, 200, 400, 600, 800],
-      'TAS KM/H',
-      { minorStep: 50 },
+      'KM/H',
+      { minorStep: 50, bands: [[0, 220, '#c4372c']], ...slim },
     );
     ins.dial(
-      `${side}-altitude`,
-      at(i ? 1069 : 674, i ? 637 : 603),
-      0.074,
+      `${who}-altitude`,
+      at(0.2, 8.885),
+      0.066,
       'altitude',
       [
         [0, -2.5],
         [12000, 2.5],
       ],
-      [0, 3000, 6000, 9000, 12000],
-      'GEO M',
+      [0, 2000, 4000, 6000, 8000, 10000, 12000],
+      'KM',
+      {
+        minorStep: 500,
+        tickLabels: Object.fromEntries([0, 2, 4, 6, 8, 10, 12].map((v) => [v * 1000, String(v)])),
+        ...slim,
+      },
     );
+    ins.directional(`${who}-heading`, at(0, 8.69), 0.082, 'trueHeading', { cdi: true });
     ins.dial(
-      `${side}-vsi`,
-      at(i ? 1069 : 672, i ? 703 : 667),
-      0.072,
+      `${who}-vsi`,
+      at(0.2, 8.715),
+      0.066,
       'verticalSpeed',
       [
-        [-30, -2.4],
+        [-30, -2.6],
         [0, 0],
-        [30, 2.4],
-      ],
-      [-30, -15, 0, 15, 30],
+        [30, 2.6],
+      ].map(([value, angle]) => [value, angle - Math.PI / 2]),
+      [-30, -20, -10, 0, 10, 20, 30],
       'M/S',
+      { minorStep: 5, ...slim },
     );
-    const hh = group(cabin, `AN124-${side}-heading`, at(uu(556), 711, -0.015)),
-      hd = detailKit(hh, hh.name);
-    d.add(new T.CircleGeometry(0.086, 32).rotateY(Math.PI), black, at(uu(556), 711, -0.01));
-    for (let deg = 0; deg < 360; deg += 10) {
-      const a = (deg * Math.PI) / 180,
-        p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-      hd.rod(p(deg % 30 ? 0.072 : 0.065), p(0.08), 0.0009, ink);
-      if (deg % 30 === 0)
-        hd.text(
-          deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90],
-          p(0.05),
-          0.012,
-          Math.PI,
-          ink,
-        );
-    }
-    hd.finish();
-    bindings.push({
-      node: hh.name,
-      source: 'trueHeading',
-      property: 'rotation',
-      axis: 'z',
-      scale: -1,
-      period: 2 * Math.PI,
-      responseSeconds: 0.15,
+    ins.dial(
+      `${who}-mach`,
+      at(-0.205, 8.715),
+      0.066,
+      'kmh',
+      [
+        [0, -2.35],
+        [1080, 2.2],
+      ],
+      [216, 432, 648, 864, 1080],
+      'M',
+      {
+        minorStep: 108,
+        tickLabels: Object.fromEntries(
+          [0.2, 0.4, 0.6, 0.8, 1].map((v) => [Math.round(v * 1080), v.toFixed(1)]),
+        ),
+        ...slim,
+      },
+    );
+    parked(`${who}-incidence`, at(-0.385, 8.895), 0.05, [-5, 0, 5, 10, 15, 20], 4, 'DEG', {
+      bands: [[14, 20, '#c4372c']],
     });
-    ins.available(`${side}-heading`, 'trueHeading', hh.name);
-    d.rod(at(uu(556), 680, -0.018), at(uu(556), 690, -0.018), 0.002, amber);
-    for (const [u, v] of [
-      [431, 704],
-      [431, 765],
-      [619, 700],
-      [619, 763],
-    ])
-      blank(`${side}-${u}`, i ? { 431: 1338, 619: 1134 }[u] : u, v, 0.062);
-    for (const [u, v] of [
-      [485, 580],
-      [550, 580],
-      [685, 746],
-    ]) {
-      for (let row = 0; row < 3; row++)
-        for (let col = 0; col < 4; col++)
-          d.box(
-            [0.024, 0.013, 0.007],
-            at(uu(u) + col * 11, v + row * 7, -0.01),
-            row === 2 ? m.dark : liner,
-          );
-    }
-    // The Polet photograph's panel is packed edge to edge: the gaps between the primary
-    // instruments carry more (unsimulated, blank) gauges and switch blocks.
-    for (const [u, v, r] of i
-      ? [
-          [1290, 600, 0.05],
-          [1290, 655, 0.045],
-          [1340, 625, 0.04],
-        ]
-      : [
-          [400, 655, 0.045],
-          [430, 595, 0.04],
-          [725, 590, 0.045],
-          [725, 640, 0.045],
-          [725, 690, 0.045],
-        ])
-      blank(`${side}-${u}-${v}`, u, v, r);
-    for (const u of i ? [1165, 1225] : [465, 525])
-      for (let row = 0; row < 3; row++)
-        for (let col = 0; col < 4; col++)
-          d.box(
-            [0.024, 0.013, 0.007],
-            at(u + col * 11, 768 + row * 7, -0.01),
-            row === 2 ? m.dark : liner,
-          );
-  }
-  ins.horizon('standby', at(772, 625, 0.018), 0.12, 0.12, { round: true, blankBackdrop: true });
-  blank('standby-nav', 772, 694, 0.071);
-  for (const u of [805, 855, 925, 975]) blank(`centre-${u}`, u, 738, 0.03);
-  // Two original vertical instrument housings with four independently driven simulator RPM pointers.
-  for (let i = 0; i < 4; i++) {
-    sources[`engine${i + 1}`] = {
-      component: 'aircraftState',
-      path: ['engines', `engine-${i + 1}`, 'rpm'],
-    };
-    derived[`enginePercent${i + 1}`] = { op: 'multiply', args: [`engine${i + 1}`, 100] };
-    const x = px(858 + i * 22),
-      y = py(622);
-    d.box([0.053, 0.21, 0.015], [x, y, z - 0.013], black);
-    for (let k = 0; k <= 10; k++)
-      d.rod(
-        [x - 0.018, y - 0.085 + k * 0.017, z - 0.024],
-        [x + (k % 2 ? -0.005 : 0.006), y - 0.085 + k * 0.017, z - 0.024],
-        0.0007,
-        ink,
+    ins.clock(`${who}-clock`, at(-0.385, 8.55), 0.05, 9.7);
+    parked(`${who}-course`, at(-0.385, 8.73), 0.05, [0, 1, 2, 3, 4], 1, 'G', {
+      bands: [[2.3, 4, '#c4372c']],
+    });
+    parked(`${who}-radio-altitude`, at(0.372, 8.9), 0.05, [0, 150, 300, 450, 600, 750], 750, 'M', {
+      bands: [[0, 60, '#e8a12e']],
+    });
+    parked(`${who}-cabin`, at(0.372, 8.735), 0.05, [0, 2, 4, 6, 8], 2.4, 'CABIN KM');
+    parked(`${who}-outside`, at(0.372, 8.57), 0.05, [-60, -40, -20, 0, 20, 40, 60], 14, 'C');
+    ins.navigation(`${who}-ils`, at(-0.205, 8.55), 0.055, 'ILS');
+    parked(`${who}-pressure`, at(0.2, 8.55), 0.055, [0, 60, 120, 180, 240], 210, 'KG/CM2', {
+      bands: [[190, 230, '#4fae62']],
+    });
+    // A column of small gauges fills the panel between each pilot's own and the engines'.
+    for (const [i, [caption, ticks, reading]] of [
+      ['T 1', [0, 10, 20, 30, 40], 27],
+      ['T 2', [0, 10, 20, 30, 40], 25],
+      ['OIL C', [0, 40, 80, 120, 160], 74],
+    ].entries())
+      parked(
+        `${who}-inboard-${i}`,
+        [side * 0.452, 8.905 - i * 0.165, on],
+        0.045,
+        ticks,
+        reading,
+        caption,
       );
-    const g = group(cabin, `AN124-rpm-${i + 1}`, [x, y - 0.085, z - 0.028]),
-      dd = detailKit(g, g.name);
-    dd.rod([-0.017, 0, 0], [0.017, 0, 0], 0.0025, ink);
-    dd.finish();
+    // Caption blocks fill the spaces between the instruments.
+    for (const [label, u, y, w, h, rows, columns] of [
+      ['a', -0.29, 9.012, 0.14, 0.036, 2, 4],
+      ['b', -0.075, 9.012, 0.13, 0.036, 2, 4],
+      ['c', 0.1, 9.012, 0.1, 0.036, 2, 3],
+      ['d', 0.29, 9.012, 0.13, 0.036, 2, 4],
+      ['e', -0.075, 8.545, 0.1, 0.05, 2, 3],
+      ['f', 0.06, 8.545, 0.1, 0.05, 2, 3],
+      ['g', -0.29, 8.455, 0.15, 0.04, 2, 5],
+      ['h', 0.29, 8.455, 0.15, 0.04, 2, 5],
+      ['i', 0.5 * side, 8.455, 0.1, 0.04, 2, 3],
+    ])
+      lamps(`${who}-captions-${label}`, x0 - u, y, w, h, rows, columns, {
+        lit: label === 'e' ? [1] : [],
+        colour: '#4fae62',
+      });
+    // A louvred strip at the panel's outer edge, and the white line drawn round the flight group.
+    lamps(`${who}-louvre`, x0 + side * 0.495, 8.62, 0.06, 0.19, 9, 1);
+    const rule = (u, y, w, h) => [facePlate(w, h, 0).translate(...at(u, y, 0.005)), '#e9ece4'];
+    fittings(cabin, [
+      rule(-0.292, 8.81, 0.004, 0.34),
+      rule(0.286, 8.81, 0.004, 0.34),
+      rule(-0.003, 8.98, 0.578, 0.004),
+      rule(-0.19, 8.632, 0.2, 0.004),
+      rule(0.19, 8.632, 0.19, 0.004),
+    ]);
+  }
+  // The centre: standby horizon and hydraulics to the left, the engines' tapes in the middle, flaps
+  // and landing gear to the right; two wide twin-scale gauges, then the two green tubes.
+  ins.attitude('standby', [0.315, 8.9, on], 0.056);
+  parked('hydraulics', [0.315, 8.745, on], 0.056, [0, 60, 120, 180, 240], 208, 'HYD', {
+    bands: [[190, 230, '#4fae62']],
+  });
+  const tape = { base: 8.8, span: 0.17 };
+  // Plate art runs -1 to 1 both ways, so lettering on a long plate is set back to its own width.
+  const lettering = (text, x, y, size, aspect) =>
+    `<g transform="translate(${x} ${y}) scale(${aspect} 1)">${artText(text, 0, 0, size, { fill: '#f0f1e8' })}</g>`;
+  for (const [i, x] of [0.19, 0.13, 0.05, -0.01].entries()) {
+    // A vertical scale to each engine, in pairs, its pointer riding on the revolutions.
+    ins.plate(
+      `rpm-scale-${i + 1}`,
+      [x, tape.base + tape.span / 2, z - 0.006],
+      0.052,
+      0.235,
+      artBox(0, 0, 2, 2, '#121516') +
+        Array.from({ length: 11 }, (_, k) => {
+          const y = ((tape.span / 0.235) * 2 * (5 - k)) / 10;
+          return (
+            artBox(-0.42, y, k % 2 ? 0.3 : 0.55, 0.012, '#f0f1e8') +
+            (k % 2 ? '' : lettering(String(k), 0.42, y, 0.075, 4.5))
+          );
+        }).join('') +
+        artBox(-0.78, -0.62, 0.12, 0.2, '#c4372c') +
+        lettering(`N${i + 1}`, 0, -0.9, 0.075, 4.5),
+    );
+    const g = group(cabin, `AN124-rpm-${i + 1}`, [x, tape.base, z - 0.011]);
+    fittings(g, [[lid(0.03, 0.006, 0.003).translate(0.006, 0, 0), '#ff8a2b']]);
     bindings.push({
       node: g.name,
       source: `engine${i + 1}`,
       property: 'position',
       axis: 'y',
-      scale: 0.17,
+      scale: tape.span,
       responseSeconds: 0.15,
     });
     ins.available(`rpm-${i + 1}`, `engine${i + 1}`, g.name);
-    d.text(String(i + 1), [x, y + 0.127, z - 0.023], 0.015, Math.PI, ink);
   }
-  d.text('SIM RPM', at(891, 565, -0.025), 0.014, Math.PI, ink, 'display');
-  for (const u of [846, 934]) {
-    d.box([0.23, 0.12, 0.015], at(u, 699, -0.006), black);
-    d.text('--', at(u, 699, -0.02), 0.018, Math.PI, ink);
+  // Two housings hold the four scales.
+  fittings(cabin, [
+    [lid(0.122, 0.255, 0.005).translate(0.16, 8.885, z), '#202526'],
+    [lid(0.122, 0.255, 0.005).translate(0.02, 8.885, z), '#202526'],
+  ]);
+  for (const [label, x, caption] of [
+    ['exhaust', 0.13, 'EGT'],
+    ['fuel-flow', -0.1, 'FUEL'],
+  ]) {
+    // A flat window over two arcs with a needle to each engine pair, drawn at cruise.
+    const arc = (cx, turn) =>
+      `<g transform="translate(${cx} 0.35) scale(0.42 0.8)">${artArc(-1.1, 1.1, 0.95, 0.05, '#f0f1e8')}${artArc(0.5, 1.1, 0.86, 0.1, '#c4372c')}${Array.from({ length: 7 }, (_, k) => artTick(-1.1 + k * 0.367, 0.78, 0.95, 0.05, '#f0f1e8')).join('')}${artLine([0, 0], polar(turn, 0.88), 0.07, '#f5f4ec')}${artDisc(0.1, '#4a5051')}</g>`;
+    ins.plate(
+      label,
+      [x, 8.7, z - 0.006],
+      0.21,
+      0.095,
+      artBox(0, 0, 2, 2, '#121516') +
+        arc(-0.5, 0.12) +
+        arc(0.5, 0.16) +
+        lettering(caption, 0, 0.78, 0.2, 0.45),
+    );
+    fittings(cabin, [[lid(0.226, 0.111, 0.004).translate(x, 8.7, z), '#202526']]);
   }
-  for (const [u, v] of [
-    [990, 595],
-    [995, 638],
-    [997, 680],
-    [997, 716],
-  ])
-    pt.knob(px(u), py(v), z - 0.006, 0.021);
-  const lg = group(cabin, 'AN124-gear-down', at(966, 601, -0.02)),
-    ld = detailKit(lg, lg.name);
-  for (let i = 0; i < 3; i++) ld.box([0.015, 0.02, 0.006], [(i - 1) * 0.025, 0, 0], d.green);
-  ld.finish();
+  ins.dial(
+    'flaps',
+    [-0.13, 8.93, on],
+    0.045,
+    'flapPosition',
+    [
+      [0, -1.75],
+      [1, 1.75],
+    ],
+    [0, 0.5, 1],
+    'FLAPS',
+    { minorStep: 0.25, tickLabels: { 0: 'UP', 0.5: '15', 1: '30' }, ...slim },
+  );
+  lamps('gear-plate', -0.13, 8.825, 0.09, 0.05, 2, 3);
+  const down = group(cabin, 'AN124-gear-down', [-0.13, 8.825, z - 0.0048]);
+  fittings(
+    down,
+    [-0.03, 0, 0.03].map((x) => [facePlate(0.024, 0.018, 0).translate(x, 0.0125, 0), '#5fd37c']),
+  );
   bindings.push({
-    node: lg.name,
+    node: down.name,
     source: 'gearDown',
     property: 'visible',
     scale: 1,
     missing: 'hide',
   });
-  // Glareshield radios/autoflight housings, separate from the roof-mounted panel.
-  // Housings sit under the raked windshield glass, brought aft and up with the panel.
-  // The hood sits on the panel's top edge: hung lower, it hid the top instrument row, attitude
-  // indicators included, from the pilots' eyes. The radio heads stand on it, inboard of the
-  // pilots' line ahead; the navigation head hangs from the windshield header above the centre
-  // post, as the upper centre panel does in the flight-deck photograph (at eye height it blocked
-  // the view ahead).
-  d.box([2.1, 0.12, 0.18], [0, 9.095, 28.11], m.dark);
-  d.box([1.12, 0.12, 0.15], [0, 9.215, 28.105], m.dark);
-  for (const side of [-1, 1]) {
-    d.box([0.54, 0.115, 0.025], [side * 0.29, 9.215, 28.02], side > 0 ? m.dark : face);
-    d.box([0.27, 0.045, 0.008], [side * 0.29, 9.235, 28.003], black);
-    d.text('--', [side * 0.29, 9.235, 27.998], 0.018, Math.PI, ink);
-    for (let j = 0; j < 4; j++) pt.knob(side * 0.29 - 0.2 + j * 0.133, 9.185, 27.995, 0.016);
-  }
-  d.box([0.25, 0.097, 0.067], [0, 9.765, 27.54], m.dark);
-  d.box([0.36, 0.16, 0.09], [0, 9.65, 27.54], m.dark);
-  d.text('NAV --', [0, 9.65, 27.49], 0.02, Math.PI, ink, 'display');
-  // Long pedestal with four tall ivory levers, low radar scopes and offset flap handle.
-  d.box([0.795, 0.17, 2.125], [0, 8.078, 27.05], m.dark);
-  const ped = group(cabin, 'AN124-pedestal', [0, 8.37, 27.05]);
+  lamps('centre-captions', -0.305, 9.0, 0.13, 0.05, 2, 4);
+  lamps('centre-louvre', -0.325, 8.7, 0.12, 0.09, 5, 2);
+  lamps('centre-lamps', 0.09, 9.032, 0.26, 0.024, 1, 8);
+  // Under it the ground-mapping radar's green tube, and the navigation computer's beside it.
+  const tube7 = { depth: 0.012, width: 0.018, colour: '#1c2021', keyColour: '#586061' };
+  glassScreen(cabin, 'AN124-radar', {
+    at: [0.165, 8.505, z - 0.006],
+    size: [0.24, 0.17],
+    page: 'hsd',
+    title: 'RADAR',
+    style: 'mono',
+    bezel: { ...tube7, keys: { left: 3 } },
+  });
+  glassScreen(cabin, 'AN124-navigation', {
+    at: [-0.165, 8.505, z - 0.006],
+    size: [0.24, 0.17],
+    page: 'text',
+    title: 'NAV',
+    style: 'mono',
+    lines: ['UUMU-UNNT', 'WPT 04  212KM', 'TRK 081  DR 2'],
+    bezel: { ...tube7, keys: { right: 3 } },
+  });
+  // On the glareshield: the radio and autopilot heads in one box, the small display on top of it.
+  beveledBox(d, [1.26, 0.215, 0.13], [0, 9.153, 28.085], hood, 0.014);
+  const shelf = 28.019;
+  board(cabin, 'autopilot', {
+    at: [0.41, 9.168, shelf],
+    size: [0.39, 0.15],
+    title: 'AUTOPILOT',
+    rows: [
+      'c:HDG c:NAV c:ALT c:APP',
+      'k:ROLL b:ON b:CMD b:LVL k:PITCH',
+      't:LAT t:LONG t:YAW t:ATHR t:TEST',
+    ],
+    look: { ...look, face: '#1e2223', edge: '#1e2223', line: '#5b6465', key: '#59605f' },
+    legend: 6.5,
+    density: 0.7,
+  });
+  glassScreen(cabin, 'AN124-radio', {
+    at: [-0.36, 9.2, shelf - 0.003],
+    size: [0.36, 0.055],
+    page: 'text',
+    title: 'VHF',
+    style: 'mono',
+    lines: ['126.500   118.150'],
+    bezel: { ...tube7, width: [0.05, 0.012] },
+  });
+  board(cabin, 'radio-keys', {
+    at: [-0.36, 9.112, shelf],
+    size: [0.46, 0.056],
+    rows: ['k:VOL b:1 b:2 b:3 b:4 b:M k:SQL'],
+    legend: 6.5,
+    density: 0.6,
+  });
+  board(cabin, 'course', {
+    at: [0.045, 9.168, shelf],
+    size: [0.28, 0.15],
+    rows: ['w:081 w:9100', 'k:COURSE t:ARM k:HEIGHT'],
+    look: { ...look, face: '#1e2223', edge: '#1e2223', line: '#5b6465' },
+    legend: 6.5,
+    density: 0.6,
+  });
+  beveledBox(d, [0.3, 0.1, 0.075], [0, 9.31, 28.06], hood, 0.012);
+  board(cabin, 'collision-warning', {
+    at: [0, 9.312, 28.0215],
+    size: [0.25, 0.07],
+    draw: (w, h) =>
+      artBox(0, 0, w - 40, h - 14, '#0a1511') +
+      artLine([-60, 14], [60, 14], 1.4, '#4fbf74') +
+      artLine([0, -22], [0, 22], 1.4, '#4fbf74') +
+      artDisc(3.4, '#8ef0a8', 30, -9),
+    look: { ...look, face: '#1e2223', edge: '#1e2223' },
+    screws: false,
+  });
+  // The pedestal lies on its back: local +Y runs forward, -Z is up.
+  const top = 8.42,
+    ped = group(cabin, 'AN124-pedestal', [0, top, 27.3]);
   ped.rotation.x = Math.PI / 2;
-  const td = detailKit(ped, ped.name),
-    tp = panelTools(td);
-  beveledBox(td, [0.88, 2.2, 0.3], [0, 0, 0.08], face, 0.035);
-  for (let i = 0; i < 4; i++) {
-    const x = 0.18 - i * 0.12;
-    td.box([0.025, 0.68, 0.009], [x, 0.5, -0.08], black);
-    // Tall levers under ivory barrel knobs; the pedestal lies on its back, so each lever stands up
-    // in its own frame.
-    const g = group(ped, `AN124-throttle-${i + 1}`, [x, 0.54, -0.1]),
+  const td = detailKit(ped, ped.name);
+  beveledBox(td, [0.76, 1.5, 0.41], [0, 0.13, 0.2052], face, 0.012);
+  // Its black padded end, with a grab handle each side.
+  beveledBox(td, [0.8, 0.2, 0.34], [0, -0.7, 0.18], hood, 0.03);
+  fittings(
+    ped,
+    [-0.23, 0.23].flatMap((x) => [
+      [
+        tube(
+          [
+            [x - 0.075, -0.67, 0.012],
+            [x - 0.07, -0.67, -0.035],
+            [x + 0.07, -0.67, -0.035],
+            [x + 0.075, -0.67, 0.012],
+          ],
+          0.011,
+          7,
+        ),
+        '#cfcfc4',
+      ],
+    ]),
+  );
+  // Four tall levers side by side under ivory barrels, out of a raised quadrant.
+  const pivot = 0.36,
+    levers = [0.099, 0.033, -0.033, -0.099];
+  beveledBox(td, [0.31, 0.34, 0.08], [0, pivot, -0.022], face, 0.02);
+  for (const [i, x] of levers.entries()) {
+    td.box([0.016, 0.27, 0.004], [x, pivot, -0.0635], m.rubber);
+    const g = group(ped, `AN124-throttle-${i + 1}`, [x, pivot, -0.03]),
       upright = group(g, `${g.name}-lever`);
     upright.rotation.x = -Math.PI / 2;
-    const dd = detailKit(upright, g.name);
-    ruslanThrottle(dd, P, liner, String(i + 1), m.dark);
-    dd.finish();
+    ruslanThrottle(upright);
     bindings.push({
       node: g.name,
       source: 'power',
       property: 'rotation',
       axis: 'x',
       scale: 0.7,
-      offset: -0.15,
+      offset: -0.3,
     });
   }
-  for (const side of [-1, 1]) {
-    td.box([0.36, 0.26, 0.015], [side * 0.22, 0.9, -0.09], black);
-    td.text('RADAR --', [side * 0.22, 0.9, -0.103], 0.018, Math.PI, ink, 'display');
-  }
-  for (const [yy, n] of [
-    [-0.1, 5],
-    [-0.36, 4],
-    [-0.62, 6],
-    [-0.86, 4],
-  ]) {
-    for (let j = 0; j < n; j++) tp.knob(-0.29 + (j * 0.58) / (n - 1), yy, -0.074, 0.018);
-    td.rod([-0.38, yy + 0.1, -0.072], [0.38, yy + 0.1, -0.072], 0.003, ink);
-  }
-  // Flap lever right of the throttles and the spoiler lever (a control station) left of them, each
-  // in a gated slot; the parking brake handle and the guarded engine and APU switches (stations)
-  // sit behind the throttles.
-  for (const [x, label] of [
-    [-0.33, 'FLAPS'],
-    [0.33, 'SPOILER'],
-  ]) {
-    td.box([0.022, 0.34, 0.006], [x, 0.5, -0.074], black);
-    td.text(label, [x, 0.29, -0.078], 0.016, Math.PI, ink);
-  }
-  td.text('PARK BRK', [0.33, 0.04, -0.078], 0.013, Math.PI, ink);
-  const flap = group(ped, 'AN124-flap-lever', [-0.33, 0.42, -0.076]),
+  const flap = group(ped, 'AN124-flap-lever', [-0.26, 0.42, 0.01]),
     fu = group(flap, `${flap.name}-upright`);
   fu.rotation.x = -Math.PI / 2;
-  const fl = detailKit(fu, flap.name);
-  flapSelectorGeometry(fl, {
-    style: 'lever',
-    height: 0.17,
-    scale: 1.2,
-    palette: { ...P, white: liner },
-  });
-  fl.finish();
+  fittings(fu, [
+    [bar([0, 0, 0], [0, 0.19, 0], 0.008, 8), '#9ea5a3'],
+    [new T.SphereGeometry(0.026, 12, 8).translate(0, 0.2, 0), '#dcdacb'],
+  ]);
   bindings.push({
     node: flap.name,
     source: 'flapPosition',
     property: 'rotation',
     axis: 'x',
     scale: -0.55,
+    offset: 0.1,
   });
+  for (const x of [-0.26, 0.26])
+    controlPanel(ped, x < 0 ? 'AN124-flap-gate' : 'AN124-spoiler-gate', {
+      at: [x, 0.4, -0.001],
+      rotation: [0, 0, 0],
+      size: [0.17, 0.32],
+      title: x < 0 ? 'FLAPS' : 'SPOILERS',
+      rows: ['s:'],
+      look,
+      density: 0.4,
+      legend: 6,
+    });
+  for (const [name, x, y, size, options] of [
+    [
+      'start-guards',
+      0,
+      0.13,
+      [0.3, 0.09],
+      { rows: ['g:1/yellow g:2/yellow g:3/yellow g:4/yellow'], legend: 5 },
+    ],
+    [
+      'fire',
+      -0.265,
+      0.12,
+      [0.2, 0.2],
+      {
+        title: 'FUEL CUT-OFF',
+        draw: (w) => [-1, 0, 1].map((k) => hazardArt(0, 10 + k * 50, w - 44, 26, 9)).join(''),
+      },
+    ],
+    [
+      'trim',
+      0.265,
+      0.12,
+      [0.2, 0.2],
+      { title: 'TRIM', rows: ['K:AIL K:STAB', 't:PITCH t:FEEL t:YAW'] },
+    ],
+    [
+      'interphone',
+      0.25,
+      -0.14,
+      [0.23, 0.26],
+      {
+        title: 'INTERPHONE',
+        rows: [
+          'k:VHF1 k:VHF2 k:HF',
+          'k:ADF1 k:ADF2 k:INT',
+          't:1 t:2 t:3 t:4',
+          'b:CALL b:MIC b:TEST',
+        ],
+      },
+    ],
+    [
+      'steering',
+      -0.25,
+      -0.14,
+      [0.23, 0.26],
+      {
+        title: 'STEERING',
+        rows: [
+          'g:LEFT/white g:RIGHT/white',
+          'k:STEER t:NOSE t:AFT',
+          't:1 t:2 t:3 t:4',
+          'c:KNEEL c:LOCK/green',
+        ],
+      },
+    ],
+    [
+      'indicator',
+      0,
+      -0.045,
+      [0.24, 0.12],
+      { rows: ['d:RUD d:AIL d:STAB'], look: { ...look, face: '#1e2223', edge: '#1e2223' } },
+    ],
+    [
+      'autopilot-select',
+      0,
+      -0.44,
+      [0.72, 0.26],
+      {
+        title: 'FLIGHT CONTROL AND LIGHTING',
+        rows: [
+          't:1 t:2 t:3 t:4 o k:PANEL k:DOME k:MAP k:FLOOD',
+          'c:PITCH c:ROLL c:YAW c:NORM/green c:FAIL c:TRIM c:FLAP c:SLAT',
+          't:PITCH t:ROLL t:YAW o t:SLAT t:FLAP o b:TEST b:RESET',
+        ],
+      },
+    ],
+  ])
+    board(ped, `pedestal-${name}`, {
+      at: [x, y, -0.001],
+      size,
+      legend: 5.5,
+      density: 0.5,
+      ...options,
+    });
+  // The rudder trim: a broad brown wheel standing on the centreline.
+  fittings(ped, [
+    [
+      new T.CylinderGeometry(0.044, 0.05, 0.03, 20)
+        .rotateX(-Math.PI / 2)
+        .translate(0, -0.2, -0.016),
+      '#8a4526',
+    ],
+    [roundedBox([0.018, 0.075, 0.022], 0.005, 1, 1).translate(0, -0.2, -0.042), '#1e2223'],
+  ]);
   td.finish();
-  // Overhead, two ventilation fans and sun visors. AN-124 flight deck photograph: the three-bladed
-  // fans hang from the windshield header beside the center post, about 17 cm across, and the tinted
-  // visors stow up against the ceiling at each side.
-  // The suspended switch bank spans the gap to the aft headliner.
-  d.box([1.94, 0.13, 0.24], [0, 9.544, 24.46], liner);
-  const over = group(cabin, 'AN124-overhead', [0, 9.48, 25.2]);
-  over.rotation.x = -Math.PI / 2;
-  const od = detailKit(over, over.name),
-    op = panelTools(od);
-  beveledBox(od, [2.3, 1.4, 0.1], [0, 0, 0], face);
+
+  // Fit. The deck's trim stands inboard of the wide hull: deep sills under the side windows with a
+  // console along each, the crew stations on both walls behind, and a low cream headliner.
+  const fit = detailKit(cabin, 'AN124-fit'),
+    // Under this name the console and wall fittings stand in for the fleet's own window-sill bins.
+    inside = group(cabin, 'cockpit-side-trim'),
+    skin = deckSkin(root),
+    aft = 20.95,
+    step = 25.6,
+    wall = 2.05,
+    range = { from: 8.9, to: 10.1 };
+  sheet(fit, rect(0, 8.21, 4.2, 0.42, z + 0.19), m.dark, [0, 0, -1]);
+  const turned = (a) => (a > 1.5 ? (a - 1.5) * 0.36 : 0),
+    across = [0, 0.4, 0.8, 1.1, 1.21, 1.32, 1.41, 1.5, 1.7, 1.9, 2.15, 2.4];
+  coaming(fit, hood, {
+    thick: 0.06,
+    xs: [
+      ...across
+        .slice(1)
+        .reverse()
+        .map((x) => -x),
+      ...across,
+    ],
+    at: (x) => {
+      const a = Math.abs(x),
+        over = along(arch, a),
+        back = turned(a);
+      return {
+        under: [over - 0.01, z - 0.004 - back],
+        lip: [over + 0.075, z - 0.11 - back],
+        crest: [over + 0.088, z - 0.03 - back],
+        fore: [
+          along(
+            [
+              [0, 8.99],
+              [0.1, 8.99],
+              [1.7, 8.62],
+              [2.4, 8.4],
+            ],
+            a,
+          ),
+          along(
+            [
+              [0, 28.78],
+              [1.5, 28.74],
+              [1.7, 28.62],
+              [2.4, 28.2],
+            ],
+            a,
+          ),
+        ],
+      };
+    },
+  });
+  // Warning lamps along the glareshield's under edge, four of them red.
   for (const side of [-1, 1])
-    for (let row = 0; row < 3; row++) {
-      const x = side * 0.57,
-        y = 0.48 - row * 0.44;
-      outline(od, rect(x, y, 1, 0.38, -0.055), 0.003, ink);
-      for (let j = 0; j < 6; j++) {
-        const xx = x - 0.4 + j * 0.16;
-        op.knob(xx, y - 0.055, -0.065, 0.015);
-        od.box([0.055, 0.025, 0.009], [xx, y + 0.065, -0.065], m.dark);
-      }
-    }
+    ins.plate(
+      `warnings-${side}`,
+      [side * 0.955, 9.066, z - 0.062],
+      0.44,
+      0.022,
+      lampArt(1, 9, side > 0 ? { lit: [2, 3, 4, 5], colour: '#7c241d' } : {}),
+    );
+  const sill = (q) => Math.min(8.86, 8.86 - (q - 27.6) * 0.62),
+    shelfTop = 8.62;
+  for (const side of [-1, 1]) {
+    const L = side > 0 ? 'L' : 'R';
+    // Outboard of the instruments the panel turns toward the pilot and runs into the sidewall.
+    surface(
+      fit,
+      [0, 0.5, 1].map((t) =>
+        [1.5, 1.7, 1.9, 2.15, 2.4].map((a) => [
+          side * a,
+          foot + (along(arch, a) - foot) * t,
+          z - turned(a),
+        ]),
+      ),
+      face,
+      () => [-side * 0.4, 0, -1],
+    );
+    sideConsole(fit, skin, {
+      side,
+      inner: 1.5,
+      top: shelfTop,
+      floor,
+      aft: 26.3,
+      fore: 28.36,
+      material: liner,
+      edge: ledge,
+    });
+    consolePanels(
+      inside,
+      `AN124-console-${L}`,
+      { x: side * 1.66, y: shelfTop + 0.001, front: 27.98, width: 0.26, look },
+      [
+        [0.26, { title: 'OXYGEN', rows: ['d:KG d:FLOW', 'g:EMER/red t:100'], legend: 5 }],
+        [0.3, { title: 'LIGHTS', rows: ['k:MAP k:PANEL', 't:FLOOD t:WIPER'], legend: 5 }],
+        [0.36, { draw: rubberTray(), screws: false, density: 0.3 }],
+        [0.36, { title: 'RADIO', rows: ['w:126.5', 'k:MHZ k:KHZ', 'b:1 b:2 b:3'], legend: 5 }],
+        [0.3, { draw: switchField(2, 4, 1), title: 'HEATING' }],
+      ],
+    );
+    for (const [q, long] of [
+      [27.6, 0.5],
+      [27.06, 0.54],
+      [26.58, 0.4],
+    ])
+      stowageLid(fit, inside, {
+        at: [side * 1.925, shelfTop, q],
+        size: [0.22, long],
+        material: ledge,
+      });
+    deepSill(fit, skin, {
+      side,
+      x: wall,
+      from: step,
+      to: 28.02,
+      base: (q) => (q > 26.28 ? shelfTop : floor),
+      sill,
+      wall: liner,
+      ledge,
+    });
+    grille(inside, {
+      at: [side * (wall - 0.004), 8.73, 26.7],
+      rotation: [0, (side * Math.PI) / 2, 0],
+      size: [0.24, 0.13],
+      slats: 6,
+    });
+  }
+  // The pilots' platform and the step up to it, over the crew's metal walkway.
+  deckFloor(fit, skin, { y: floor, from: step, to: z + 0.2, material: carpet, most: wall + 0.01 });
+  sheet(fit, rect(0, (crewFloor + floor) / 2, 4.4, floor - crewFloor, step), m.dark, [0, 0, -1]);
+  beveledBox(d, [1.5, 0.23, 0.32], [0, crewFloor + 0.114, step - 0.16], m.dark, 0.01);
+  deckFloor(fit, skin, { y: crewFloor, from: aft, to: step, material: carpet, most: 2.12 });
+  d.box([0.86, 0.008, step - 0.32 - aft], [0, crewFloor + 0.005, (aft + step - 0.32) / 2], walkway);
+  // The headliner: flat over the aisle, falling to the tops of the stations.
+  const eaves = 1.64,
+    lining = [
+      [-eaves, 9.43],
+      [-1.0, 9.56],
+      [1.0, 9.56],
+      [eaves, 9.43],
+    ],
+    fore = 26.2;
+  for (let i = 0; i < 3; i++)
+    surface(
+      fit,
+      [aft, 22.7, 24.4, fore].map((q) => lining.slice(i, i + 2).map(([x, y]) => [x, y, q])),
+      roofing,
+      () => [0, -1, 0],
+    );
+  // Its forward edge closes up to the roof over the pilots.
+  roofHousing(fit, skin, {
+    half: eaves - 0.02,
+    zs: [fore - 0.05, fore],
+    bottom: () => 9.425,
+    ...range,
+    material: roofing,
+  });
+  fittings(
+    cabin,
+    [21.9, 23.3, 24.7].flatMap((q) =>
+      [-0.42, 0.42].map((x) => [
+        new T.CylinderGeometry(0.075, 0.075, 0.014, 16).translate(x, 9.555, q),
+        '#e4e1d2',
+      ]),
+    ),
+  );
+  for (const side of [-1, 1])
+    for (const [i, q] of [21.6, 22.5, 23.4, 24.3, 25.2].entries())
+      grille(cabin, {
+        at: [side * 1.32, 9.49, q],
+        rotation: [-Math.PI / 2, side * -0.2, 0],
+        size: [0.34, i % 2 ? 0.34 : 0.5],
+        slats: 6,
+        colour: '#a5957c',
+        dark: '#4a4238',
+      });
+  const doorway = [
+    [-0.42, crewFloor + 0.03],
+    [0.42, crewFloor + 0.03],
+    [0.42, 9.35],
+    [-0.42, 9.35],
+  ];
+  bulkhead(fit, skin, {
+    z: aft,
+    floor: crewFloor - 0.2,
+    crown: 9.8,
+    material: liner,
+    facing: 1,
+    openings: [doorway],
+  });
+  sheet(
+    fit,
+    doorway.map(([x, y]) => [x, y, aft - 0.034]),
+    ledge,
+    [0, 0, 1],
+  );
+  fittings(cabin, [
+    ...[-0.44, 0.44].map((x) => [
+      lid(0.05, 1.82, 0.05)
+        .rotateY(Math.PI)
+        .translate(x, 8.47, aft - 0.02),
+      '#6b7472',
+    ]),
+    [
+      lid(0.93, 0.05, 0.05)
+        .rotateY(Math.PI)
+        .translate(0, 9.375, aft - 0.02),
+      '#6b7472',
+    ],
+    [
+      lid(0.03, 0.12, 0.05)
+        .rotateY(Math.PI)
+        .translate(-0.33, 8.45, aft - 0.045),
+      '#c4c8c2',
+    ],
+  ]);
+
+  // Overhead panel, sloping down to the windscreen header, a caption strip along its front edge.
+  const slope = 0.09,
+    over = group(cabin, 'AN124-overhead', [0, 9.65, 27.0]);
+  over.rotation.x = slope - Math.PI / 2;
+  const od = detailKit(over, over.name);
+  beveledBox(od, [1.14, 1.08, 0.05], [0, 0, 0.01], face, 0.012);
   od.finish();
+  const roofLook = { ...look, metal: '#e2e4dc' };
+  for (const [name, x, y, w, h, options] of [
+    [
+      'captions',
+      0,
+      -0.475,
+      1.08,
+      0.09,
+      { rows: ['c: c: c:/#a5622a c: c: c: c:/#a5622a c: c: c:'] },
+    ],
+    [
+      'fire',
+      0.35,
+      -0.27,
+      0.38,
+      0.3,
+      {
+        title: 'FIRE',
+        rows: [
+          'k:1/red k:2/red k:3/red k:4/red',
+          'c:/#a5622a c: c: c:',
+          'b:APU t:TEST b:BELL t:GEN',
+        ],
+        dark: true,
+      },
+    ],
+    [
+      'radio',
+      0,
+      -0.27,
+      0.3,
+      0.3,
+      {
+        title: 'HF',
+        rows: ['w:8.992', 'k:MHZ k:KHZ', 't:PWR t:SSB t:AM', 'b: b: b: b:'],
+        dark: true,
+      },
+    ],
+    [
+      'lights',
+      -0.35,
+      -0.27,
+      0.38,
+      0.3,
+      {
+        title: 'LIGHTS',
+        rows: [
+          't:LAND1 t:LAND2 t:TAXI t:NAV',
+          't:BCN t:WING t:LOGO t:TAIL',
+          'k:DOME k:PANEL k:FLOOD',
+        ],
+      },
+    ],
+    [
+      'ice',
+      0.35,
+      0.05,
+      0.38,
+      0.32,
+      {
+        title: 'ANTI-ICE',
+        rows: ['c: c: c: c:', 't:1 t:2 t:3 t:4', 't:WING k:GLASS k:GLASS t:PITOT'],
+      },
+    ],
+    [
+      'transponder',
+      0,
+      0.05,
+      0.3,
+      0.32,
+      {
+        title: 'ATC',
+        rows: ['w:2541', 'k:CODE K:MODE', 't:1 t:2 t:3', 'c:REPLY/green b:IDENT'],
+        dark: true,
+      },
+    ],
+    [
+      'start',
+      -0.35,
+      0.05,
+      0.38,
+      0.32,
+      {
+        title: 'START',
+        rows: ['c: c: c: c:', 't:APU1 t:APU2 t:AIR t:FUEL', 'k:SELECT g:CRANK k:MODE'],
+      },
+    ],
+    ['systems', 0, 0.37, 1.08, 0.3, { draw: switchField(3, 7, 4), title: 'ELECTRICAL' }],
+  ]) {
+    const { dark, ...rest } = options;
+    controlPanel(over, `AN124-overhead-${name}`, {
+      at: [x, y, -0.0148],
+      rotation: [0, 0, 0],
+      size: [w - 0.004, h - 0.004],
+      look: dark ? { ...roofLook, face: '#1e2223', edge: '#1e2223', line: '#6b7675' } : roofLook,
+      legend: 8,
+      density: 0.4,
+      ...rest,
+    });
+  }
+  roofHousing(fit, skin, {
+    half: 0.55,
+    zs: [26.48, 26.8, 27.1, 27.4, 27.52],
+    bottom: (q) => 9.665 + (27.0 - q) * slope,
+    ...range,
+    material: roofing,
+  });
   for (const side of [-1, 1]) {
-    const fan = group(cabin, `AN124-cabin-fan-${side}`, [side * 0.34, 9.65, 27.55]),
-      fd = detailKit(fan, fan.name);
-    fd.rod([0, 0.11, 0.04], [0, 0, 0], 0.012, m.metal);
-    for (let j = 0; j < 3; j++) {
-      const a = (j * Math.PI * 2) / 3;
-      ellipsoid(fd, [Math.sin(a) * 0.045, Math.cos(a) * 0.045, 0], [0.04, 0.05, 0.01], m.dark, 8);
+    const L = side > 0 ? 'L' : 'R',
+      roof = (name, x, q, inset = 0.012) =>
+        roofFrame(cabin, `AN124-${name}-${L}`, skin, { x: side * x, z: q, inset, ...range });
+    board(roof('roof-panel', 0.84, 27.3), `roof-switches-${L}`, {
+      size: [0.36, 0.2],
+      rows: ['t:DE-ICE t:HEAT t:FAN t:LAMP', 'k:DIM t:MAP t:CALL k:FAN'],
+      legend: 6.5,
+      density: 0.5,
+    });
+    // The tinted visor stowed under the roof with the crew's cards tucked in it.
+    fittings(roof('visor', 1.32, 27.12), [
+      [lid(0.36, 0.26, 0.012), '#3b342d'],
+      [lid(0.17, 0.12, 0.002).translate(0.03, 0.02, -0.012), '#d8d4c4'],
+    ]);
+    fittings(roof('speaker', 0.95, 26.65), [
+      [new T.CylinderGeometry(0.09, 0.095, 0.02, 18).rotateX(-Math.PI / 2), '#4a4f50'],
+      [
+        new T.CylinderGeometry(0.075, 0.075, 0.003, 18)
+          .rotateX(-Math.PI / 2)
+          .translate(0, 0, -0.011),
+        '#24282a',
+      ],
+    ]);
+    // The black cooling fans hanging from the overhead panel's edge beside the centre post.
+    const hub = [side * 0.36, 9.49, 27.56];
+    fittings(cabin, [
+      [bar([hub[0], 9.612, 27.53], hub, 0.011, 7), '#8d9492'],
+      [new T.SphereGeometry(0.026, 10, 6).translate(...hub), '#1d2122'],
+      ...[0, 1, 2].map((k) => {
+        const a = (k * Math.PI * 2) / 3 + 0.3;
+        return [
+          place(
+            new T.SphereGeometry(1, 10, 6).scale(0.04, 0.052, 0.008),
+            [hub[0] + Math.sin(a) * 0.055, hub[1] + Math.cos(a) * 0.055, hub[2] - 0.012],
+            [0.25, 0, -a],
+          ),
+          '#1d2122',
+        ];
+      }),
+    ]);
+    // The curtain drawn back between the pilots and the crew stations, on a rail under the headliner.
+    beveledBox(fit, [0.07, 0.085, 0.36], [side * 1.665, 9.3925, step + 0.12], ledge, 0.008);
+    surface(
+      fit,
+      [9.36, 8.9, 8.45, crewFloor + 0.5].map((y, r) =>
+        Array.from({ length: 9 }, (_, k) => [
+          side * ([1.7, 1.78, 1.9, 1.86][r] - 0.03 * (k % 2)),
+          y,
+          step - 0.02 + k * 0.035 * [1, 0.8, 0.62, 0.95][r],
+        ]),
+      ),
+      curtain,
+      () => [-side, 0, 0],
+    );
+  }
+
+  // Crew stations on both walls: engineers to the right, navigator and radio to the left. An upright
+  // panel over a long desk, and a second leaning in above it, each in five bays.
+  const bays = [-1.68, -0.84, 0, 0.84, 1.68],
+    lean = 0.62;
+  for (const side of [-1, 1]) {
+    const L = side > 0 ? 'L' : 'R',
+      station = group(cabin, `AN124-station-${L}`, [side * 2.1, 0, 23.4]);
+    station.rotation.y = (side * Math.PI) / 2;
+    const sd = detailKit(station, station.name);
+    beveledBox(sd, [4.3, 0.68, 0.06], [0, 8.61, 0.032], face, 0.01);
+    beveledBox(sd, [4.3, 0.04, 0.6], [0, 8.27, -0.28], wood, 0.012);
+    beveledBox(sd, [4.3, 0.72, 0.08], [0, 7.9, 0.0], face, 0.01);
+    for (const x of [-2.13, 0, 2.13]) sd.box([0.04, 0.7, 0.4], [x, 7.9, -0.2], face);
+    sd.add(new T.BoxGeometry(4.3, 0.66, 0.05).rotateX(-lean), face, [0, 9.21, -0.2 + 0.028]);
+    sd.finish();
+    // The forward end of the wall behind the panels, seen from the pilots' seats.
+    sheet(
+      fit,
+      [
+        [2.1, crewFloor],
+        [2.1, 8.94],
+        [1.72, 9.47],
+        [1.95, 9.41],
+        [2.4, 9.04],
+        [2.6, 8.8],
+        [2.6, crewFloor],
+      ].map(([x, y]) => [side * x, y, 25.56]),
+      ledge,
+      [0, 0, 1],
+    );
+    const small = { density: 0.24, legend: 7 };
+    for (const [i, x] of bays.entries()) {
+      // The bay nearest the pilots has real switches; the others are printed.
+      const near = (side > 0 ? 4 : 0) === i ? 1 : 0,
+        across2 = [0.82, 0.62];
+      board(station, `station-${L}-${i}`, {
+        at: [x, 8.62, -0.001],
+        size: across2,
+        ...small,
+        ...(near
+          ? {
+              title: side > 0 ? 'NAVIGATION' : 'ENGINES',
+              rows: [
+                't:1 t:2 t:3 t:4 k:GAIN',
+                'd: d: d: d: d:',
+                'k:A k:B K:MODE k:C k:D',
+                't: t: g: t: t:',
+              ],
+            }
+          : i % 2
+            ? { draw: switchField(5, 5, 2) }
+            : { draw: dialRows(4, 5, { rim: '#2a3030' }) }),
+      });
+      board(station, `station-upper-${L}-${i}`, {
+        at: [x, 9.21, -0.2],
+        rotation: [-lean, 0, 0],
+        size: [0.82, 0.6],
+        ...small,
+        draw: i % 2 ? switchField(5, 5, 2) : switchField(6, 9, 1),
+      });
     }
-    ellipsoid(fd, [0, 0, -0.01], [0.022, 0.022, 0.03], m.dark, 8);
-    fd.finish();
-    // Stowed under the roof just behind the windscreen header, above the pilot's head and tilted
-    // with the roof's slope (at eye height they hung in front of his forehead).
-    d.rod([side * 0.95, 9.58, 27.12], [side * 0.95, 9.647, 27.12], 0.013, m.metal);
-    d.box([0.36, 0.012, 0.26], [side * 0.95, 9.59, 27.22], visor).rotation.z = -side * 0.2;
+    fittings(station, [
+      ...[-1.1, 0.7].flatMap((x) => [
+        [
+          new T.PlaneGeometry(0.3, 0.21).rotateX(-Math.PI / 2).translate(x, 8.292, -0.38),
+          '#dcd9cb',
+        ],
+        [
+          new T.PlaneGeometry(0.22, 0.3).rotateX(-Math.PI / 2).translate(x + 0.36, 8.292, -0.35),
+          '#3f6f83',
+        ],
+      ]),
+      // A reading lamp on a bent arm over each half of the desk.
+      ...[-0.5, 1.4].flatMap((x) => [
+        [
+          tube(
+            [
+              [x, 8.93, -0.03],
+              [x, 8.98, -0.16],
+              [x, 8.9, -0.27],
+            ],
+            0.009,
+            6,
+          ),
+          '#23282a',
+        ],
+        [
+          place(new T.CylinderGeometry(0.022, 0.042, 0.075, 12), [x, 8.875, -0.285], [0.5, 0, 0]),
+          '#23282a',
+        ],
+      ]),
+    ]);
+    for (const q of [24.35, 22.4])
+      crewSeat(d, 'airline', {
+        at: [side * 1.12, 8.05, q],
+        rotation: [0, (side * Math.PI) / 2, 0],
+        floor: 0.49,
+        width: 0.5,
+        harness: false,
+        armrests: 'none',
+        palette: seat,
+      });
   }
-  // Columns, U-shaped handwheels, pedal pairs and six seats.
-  // The pilots sit on a raised platform: their eye stands level with the windshield, far above the
-  // crew floor. The roof closes in over them, so their seat backs are cut down.
-  function seatAt(name, x, z, rotation = 0, rise = 0) {
-    const g = group(cabin, `AN124-seat-${name}`, [x, 7.55 + rise, z]),
-      backHeight = rise ? 0.72 : 0.94,
-      backTop = 0.57 + backHeight;
-    g.rotation.y = rotation;
-    const dd = detailKit(g, g.name);
-    for (const dx of [-0.17, 0.17]) dd.box([0.06, 0.06, 0.65], [dx, 0.026, 0], m.dark);
-    dd.box([0.54, 0.055, 0.58], [0, 0.416, 0], m.dark);
-    dd.box([0.45, 0.35, 0.55], [0, 0.22, 0], m.metal);
-    beveledBox(dd, [0.67, 0.17, 0.7], [0, 0.52, 0], cushion, 0.03);
-    beveledBox(dd, [0.67, backHeight, 0.19], [0, 0.57 + backHeight / 2, -0.34], seat, 0.035);
-    beveledBox(dd, [0.48, 0.2, 0.2], [0, backTop + 0.02, -0.38], seat, 0.03);
-    for (const side of [-1, 1])
-      dd.rod([side * 0.3, 0.56, -0.11], [side * 0.36, 0.775, -0.13], 0.021, m.metal);
-    for (const dx of [-0.36, 0.36]) beveledBox(dd, [0.08, 0.07, 0.44], [dx, 0.78, 0], seat, 0.012);
-    for (const dx of [-0.17, 0.17])
-      dd.rod([dx, backTop - 0.01, -0.22], [dx * 0.5, 0.61, -0.21], 0.025, belt);
-    dd.rod([-0.26, 0.62, -0.2], [0.24, 0.62, 0.2], 0.025, belt);
-    dd.finish();
-  }
+
+  // Columns with their pleated sleeves, handwheels, pedals and the pilots' seats.
   for (const side of [-1, 1]) {
-    const x = side * 0.98,
-      col = group(cabin, `AN124-column-${side}`, [x, 7.7, 27.85]),
-      cd = detailKit(col, col.name);
-    // A round column out of a pleated boot where it leaves the pilots' platform.
-    cd.add(bar([0, 0, 0], [0, 0.91, -0.1], 0.055, 16, 0.048), m.dark);
-    cd.add(
-      place(
+    const x = side * 0.955,
+      col = group(cabin, `AN124-column-${side}`, [x, floor - 0.01, 27.8]);
+    fittings(col, [
+      [
         lathe(
           [
-            [0, 0],
             [0.12, 0],
-            [0.115, 0.03],
-            [0.085, 0.05],
-            [0.09, 0.08],
-            [0.068, 0.1],
-            [0.072, 0.13],
-            [0.06, 0.15],
-            [0, 0.15],
+            [0.118, 0.03],
+            [0.075, 0.05],
+            [0.07, 0.1],
           ],
-          16,
+          14,
           28,
         ),
-        [0, 0.3, -0.033],
-        [-0.11, 0, 0],
-      ),
-      P.tread,
-    );
-    cd.finish();
+        '#303638',
+      ],
+      [bar([0, 0, 0], [0, 0.36, -0.03], 0.043, 12, 0.04), '#8f9896'],
+      [
+        place(
+          lathe(
+            Array.from({ length: 11 }, (_, k) => [k % 2 ? 0.05 : 0.038, k * 0.022]),
+            12,
+            28,
+          ),
+          [0, 0.35, -0.029],
+          [-0.1, 0, 0],
+        ),
+        '#1b1f20',
+      ],
+      [bar([0, 0.55, -0.049], [0, 0.63, -0.057], 0.036, 12), '#1b1f20'],
+    ]);
     bindings.push({
       node: col.name,
       source: 'pitchInput',
@@ -1249,10 +1991,8 @@ function cockpit(root, m) {
       axis: 'x',
       scale: -0.18,
     });
-    const yoke = group(col, `AN124-yoke-${side}`, [0, 0.96, -0.1]),
-      yd = detailKit(yoke, yoke.name);
-    ruslanYoke(yd, P, side, m.dark, liner);
-    yd.finish();
+    const yoke = group(col, `AN124-yoke-${side}`, [0, 0.67, -0.06]);
+    ruslanYoke(yoke, side);
     bindings.push({
       node: yoke.name,
       source: 'rollInput',
@@ -1261,10 +2001,8 @@ function cockpit(root, m) {
       scale: 0.65,
     });
     for (const dx of [-0.18, 0.18]) {
-      const pg = group(cabin, `AN124-pedal-${side}-${Math.sign(dx)}`, [x + dx, 8.18, 28.08]),
-        pd = detailKit(pg, pg.name);
-      ruslanPedal(pd, P, Math.sign(dx));
-      pd.finish();
+      const pg = group(cabin, `AN124-pedal-${side}-${Math.sign(dx)}`, [x + dx, 8.2, 28.07]);
+      ruslanPedal(pg);
       bindings.push({
         node: pg.name,
         source: 'yawInput',
@@ -1273,294 +2011,145 @@ function cockpit(root, m) {
         // Right rudder pushes the right pedal (-X) forward.
         scale: -Math.sign(dx) * 0.055,
       });
+      // The rail its heel slides on.
+      d.box([0.06, 0.085, 0.3], [x + dx, floor + 0.042, 28.08], m.dark);
     }
-    seatAt(`pilot-${side}`, x, 27.23, 0, 0.46);
-    for (const [j, zz] of [24.3, 22.6].entries())
-      seatAt(`crew-${side}-${j}`, side * 1.06, zz, (-side * Math.PI) / 2);
+    crewSeat(d, 'airline', {
+      at: [side * 0.98, 8.6, 27.08],
+      floor: 0.58,
+      width: 0.5,
+      palette: seat,
+    });
   }
-  // Distinct paired radio/navigation and engineer desks; grouped switches follow the cabin photos.
-  for (const side of [-1, 1]) {
-    // Floor-standing equipment cabinets carry both ranks of instruments and the desk.
-    for (const zz of [21.92, 23.93, 25.88]) {
-      d.box([0.72, 0.67, 0.075], [side * 1.79, 7.865, zz], face);
-      d.box([0.32, 0.47, 0.075], [side * 1.98, 8.48, zz], m.dark);
-    }
-    d.box([0.75, 0.09, 4.2], [side * 1.64, 8.22, 23.9], wood);
-    for (const upper of [false, true]) {
-      const g = group(cabin, `AN124-systems-${side}-${upper}`, [
-        side * (upper ? 1.74 : 2.14),
-        upper ? 8.94 : 8.45,
-        23.9,
-      ]);
-      // Tilt about the panel's fore/aft local axis after mounting it on the sidewall.
-      g.rotation.order = 'YXZ';
-      g.rotation.y = (side * Math.PI) / 2;
-      g.rotation.x = upper ? -0.34 : 0;
-      const dd = detailKit(g, g.name),
-        pp = panelTools(dd);
-      beveledBox(dd, [4.15, upper ? 1.03 : 1.05, 0.1], [0, 0, 0], face, 0.015);
-      for (let col = 0; col < 6; col++) {
-        const xx = -1.71 + col * 0.68;
-        outline(dd, rect(xx, 0, 0.62, 0.94, -0.06), 0.003, ink);
-        dd.text(
-          side > 0 ? (upper ? 'RADIO' : 'NAV') : upper ? 'ELECTRICAL' : 'ENGINES',
-          [xx, 0.41, -0.065],
-          0.022,
-          Math.PI,
-          ink,
-        );
-        if (!upper && side < 0 && col < 4) {
-          for (let row = 0; row < 3; row++) {
-            const yy = 0.24 - row * 0.26;
-            dd.add(new T.CircleGeometry(0.085, 24).rotateY(Math.PI), black, [
-              xx - 0.12,
-              yy,
-              -0.065,
-            ]);
-            dd.ring(0.083, 0.004, [xx - 0.12, yy, -0.067], m.metal);
-            dd.text('--', [xx - 0.12, yy, -0.07], 0.02, Math.PI, ink);
-            pp.knob(xx + 0.17, yy, -0.075, 0.018);
-          }
-        } else if (!upper && side > 0 && col < 2) {
-          dd.box([0.5, 0.43, 0.025], [xx, 0.1, -0.06], m.dark);
-          dd.text('--', [xx, 0.1, -0.08], 0.03, Math.PI, ink);
-          for (let j = 0; j < 4; j++) pp.knob(xx - 0.2 + j * 0.13, -0.28, -0.052, 0.021);
-        } else
-          for (let row = 0; row < 4; row++)
-            for (let j = 0; j < 4; j++) {
-              const x = xx - 0.22 + j * 0.145,
-                y = 0.25 - row * 0.18;
-              dd.rod([x, y, -0.06], [x, y + 0.008, -0.083], 0.004, m.metal);
-              if (row === 3) dd.box([0.06, 0.035, 0.008], [x, y - 0.06, -0.07], m.dark);
-            }
-      }
-      dd.finish();
-    }
-    for (const zz of [23, 25]) {
-      d.box([0.36, 0.012, 0.46], [side * 1.58, 8.28, zz], liner);
-      for (let j = 0; j < 6; j++)
-        d.rod(
-          [side * 1.43, 8.288, zz - 0.16 + j * 0.05],
-          [side * 1.71, 8.288, zz - 0.16 + j * 0.05],
-          0.003,
-          m.dark,
-        );
-    }
-  }
-  d.box([4.35, 0.08, 7.7], [0, 7.51, 24.7], m.dark);
-  d.box([2.7, 0.05, 3.2], [0, 9.48, 22.8], liner);
-  for (const zz of [21.5, 22.7, 23.9]) d.rod([-1.33, 9.445, zz], [1.33, 9.445, zz], 0.008, m.metal);
-  sheet(d, m.bulkhead, liner, [0, 0, 1], [rect(0, 8.5, 0.8, 1.9, 20.9)]);
-  // Raised pilots' platform and its step. The whole pilot station sits 0.1 m lower than first
-  // authored, under the raked windshield and level roof of the rebuilt nose.
-  d.box([3, 0.46, 2.55], [0, 7.78, 26.875], m.dark);
-  d.box([3, 0.23, 0.32], [0, 7.665, 25.45], m.dark);
-  // Fit: the nose closed just ahead of the panel from the crew floor to the lower side windows, and
-  // sidewall liners from the floor to the side windows and up the crown behind them, so no painted
-  // skin shows beside the panel or the pilots' platform.
-  const fit = detailKit(cabin, 'AN124-fit');
-  cockpitBulkhead(fit, root, { z: 28.24, yFrom: 7.55, yTo: 8.62, material: face, inset: 0.015 });
-  cockpitLiner(fit, root, {
-    zFrom: 24,
-    zTo: 27.5,
-    yFrom: 7.55,
-    yTo: 8.88,
-    material: liner,
-    zSteps: 10,
-    ySteps: 6,
-    inset: 0.035,
-  });
-  cockpitLiner(fit, root, {
-    zFrom: 27.5,
-    zTo: 28.22,
-    yFrom: 7.55,
-    yTo: 8.55,
-    material: liner,
-    zSteps: 2,
-    ySteps: 4,
-    inset: 0.035,
-  });
-  cockpitLiner(fit, root, {
-    zFrom: 24,
-    zTo: 26.9,
-    yFrom: 8.88,
-    yTo: 9.5,
-    material: liner,
-    zSteps: 6,
-    ySteps: 3,
-    inset: 0.035,
-  });
   fit.finish();
   d.finish();
-  // Where the controls are: the landing-gear lever on the centre panel beside its down lamps, the
-  // spoiler lever left of the throttles, the parking brake handle and the four guarded engine
-  // switches behind the throttles, and the APU switch opposite the brake.
-  const pedestalTop = 8.44;
+  shareSides(bindings, derived, 'copilot-', 'pilot-');
+  // Where the controls are: the gear lever on the centre panel under its lamps, the spoiler lever left
+  // of the throttles and the parking brake behind it, the four guarded start switches aft of the
+  // throttles, and the APU switch beside them.
   const stations = [
     {
       action: 'gear',
       style: 'lever',
-      at: at(958, 642, -0.002),
-      scale: 1.2,
+      at: [-0.24, 8.86, z - 0.002],
+      scale: 1.1,
       label: 'LDG GEAR',
       labelAt: [0, 0.05, -0.002],
     },
     {
       action: 'speedBrake',
       style: 'lever',
-      at: [0.33, pedestalTop, 27.05 + 0.42],
+      at: [0.26, top + 0.004, 27.3 + 0.42],
       height: 0.15,
       scale: 1.2,
     },
-    { action: 'brake', style: 'lever', at: [0.33, pedestalTop, 27.05 + 0.12] },
+    { action: 'brake', style: 'lever', at: [0.335, top + 0.004, 27.3 + 0.27] },
     ...[0, 1, 2, 3].map((i) => ({
       action: 'engine',
       engine: i,
       style: 'guarded',
-      at: [0.18 - i * 0.12, pedestalTop, 27.05 + 0.08],
+      at: [0.114 - i * 0.076, top + 0.006, 27.3 + 0.045],
       rotation: [Math.PI / 2, 0, 0],
-      scale: 1.3,
+      scale: 1.1,
       label: `ENG ${i + 1}`,
-      labelAt: [0, 0.034, -0.002],
+      labelAt: [0, 0.03, -0.002],
     })),
     {
       action: 'engine',
       style: 'guarded',
-      at: [-0.33, pedestalTop, 27.05 + 0.12],
+      at: [-0.335, top + 0.004, 27.3 + 0.27],
       rotation: [Math.PI / 2, 0, 0],
-      scale: 1.3,
+      scale: 1.1,
       label: 'APU',
-      labelAt: [0, 0.034, -0.002],
+      labelAt: [0, 0.03, -0.002],
     },
   ];
   return { nodes: ['cockpit'], sources, derived, bindings, stations };
 }
 
-/** Ruslan throttle: a tall round lever raked forward under an ivory barrel knob, the engine number
- * on its face toward the pilot. */
-function ruslanThrottle(d, P, ivory, label, ink, height = 0.4, rake = 0.1) {
-  const tilt = Math.atan2(rake, height);
-  d.add(bar([0, 0, 0], [0, height - 0.01, rake - 0.0025], 0.011, 12, 0.009), P.alloy);
-  const knob = lathe(
+/** Ruslan throttle: a tall flat lever under a broad ivory barrel, four abreast. */
+function ruslanThrottle(parent) {
+  fittings(parent, [
+    [new T.BoxGeometry(0.01, 0.3, 0.026).translate(0, 0.15, 0), '#2b3031'],
     [
-      [0, -0.012],
-      [0.014, -0.012],
-      [0.024, -0.004],
-      [0.027, 0.012],
-      [0.026, 0.034],
-      [0.02, 0.046],
-      [0, 0.048],
+      new T.CylinderGeometry(0.024, 0.024, 0.058, 12).rotateZ(Math.PI / 2).translate(0, 0.31, 0),
+      '#d8d6c8',
     ],
-    16,
-    40,
-  );
-  d.add(place(knob, [0, height, rake], [tilt, 0, 0]), ivory);
-  const r = 0.0275;
-  d.text(
-    label,
-    [
-      0,
-      height + 0.016 * Math.cos(tilt) + r * Math.sin(tilt),
-      rake + 0.016 * Math.sin(tilt) - r * Math.cos(tilt),
-    ],
-    0.013,
-    Math.PI,
-    ink,
-  ).rotation.x = tilt;
+    [new T.BoxGeometry(0.03, 0.012, 0.012).translate(0, 0.278, -0.022), '#8d9492'],
+  ]);
 }
 
-/** The Ruslan's control wheel ("horns"): a broad hub with the trim boss, a straight crossbar and
- * two horns that rise and flare outward to ivory grips capped with the trim and radio switches.
- * Origin at the column head. */
-function ruslanYoke(d, P, side, dark, ivory) {
-  d.add(place(roundedBox([0.17, 0.12, 0.08], 0.024), [0, -0.05, -0.02]), dark);
-  d.add(
-    place(new T.CylinderGeometry(0.035, 0.035, 0.012, 18), [0, -0.05, -0.064], [Math.PI / 2, 0, 0]),
-    P.steel,
-  );
-  d.add(
-    tube(
+/** The Ruslan's control wheel: a tall hub with the maker's badge, and a bar that curves up each side
+ * into a horn, the inboard one with an ivory grip. Origin at the column head. */
+function ruslanYoke(parent, side) {
+  const black = '#1f2425',
+    parts = [
+      [roundedBox([0.115, 0.15, 0.075], 0.03, 1, 1).translate(0, 0, -0.012), black],
       [
-        [-0.23, -0.03, -0.01],
-        [-0.2, -0.085, -0.008],
-        [0.2, -0.085, -0.008],
-        [0.23, -0.03, -0.01],
+        new T.CylinderGeometry(0.018, 0.018, 0.005, 14)
+          .rotateX(Math.PI / 2)
+          .translate(0, 0.02, -0.051),
+        '#c9ccc4',
       ],
-      0.02,
-      12,
-    ),
-    dark,
-  );
+    ];
   for (const s of [-1, 1]) {
-    d.add(
-      place(
-        loftUp([
-          { y: 0, points: superEllipse(0, 0, 0.021, 0.024, 16, 2.2) },
-          { y: 0.06, points: superEllipse(0, 0.002, 0.024, 0.027, 16, 2.2) },
-          { y: 0.13, points: superEllipse(0, 0.004, 0.025, 0.028, 16, 2.2) },
-          { y: 0.16, points: superEllipse(0, 0.002, 0.022, 0.025, 16, 2.2) },
-          { y: 0.17, points: superEllipse(0, 0, 0.012, 0.014, 16, 2.2) },
-        ]),
-        [s * 0.235, -0.04, -0.012],
-        [-0.12, 0, -s * 0.14],
+    const inboard = s !== side;
+    parts.push([
+      tube(
+        [
+          [s * 0.04, -0.045, -0.008],
+          [s * 0.13, -0.075, -0.012],
+          [s * 0.19, -0.03, -0.018],
+          [s * 0.205, 0.05, -0.024],
+          [s * 0.2, inboard ? 0.06 : 0.17, -0.03],
+        ],
+        0.017,
+        8,
       ),
-      ivory,
-    );
+      black,
+    ]);
+    parts.push([
+      place(
+        new T.CylinderGeometry(0.021, 0.02, inboard ? 0.13 : 0.03, 12),
+        [s * 0.199, inboard ? 0.12 : 0.18, -0.032],
+        [-0.06, 0, s * 0.05],
+      ),
+      inboard ? '#c9c9be' : black,
+    ]);
   }
-  const top = (s) => [
-    s * (0.235 + 0.165 * Math.sin(0.14)),
-    -0.04 + 0.165 * Math.cos(0.14),
-    -0.012 - 0.165 * Math.sin(0.12) - 0.012,
-  ];
-  d.add(place(roundedBox([0.014, 0.012, 0.012], 0.003), top(side)), P.black);
-  d.add(
-    place(new T.CylinderGeometry(0.006, 0.006, 0.006, 12), top(-side), [Math.PI / 2, 0, 0]),
-    P.red,
+  parts.push(
+    [new T.BoxGeometry(0.016, 0.014, 0.012).translate(-side * 0.197, 0.17, -0.055), '#b3342a'],
+    [new T.BoxGeometry(0.016, 0.014, 0.012).translate(side * 0.2, 0.182, -0.055), '#8d9492'],
   );
+  fittings(parent, parts);
 }
 
-/** Antonov rudder pedal: a rectangular tread plate between side rails with a strap over the toes,
- * on an arm running forward to the pedal box. */
-function ruslanPedal(d, P, side, { w = 0.13, h = 0.2, lean = 0.26 } = {}) {
-  const pad = (g) => place(g, [0, 0, 0], [lean, 0, 0]);
-  d.add(pad(roundedBox([w, h, 0.012], 0.01, 1)), P.steel);
-  for (let j = 0; j < 3; j++)
-    d.add(
-      pad(place(new T.BoxGeometry(w * 0.82, 0.012, 0.004), [0, -h * 0.3 + j * h * 0.3, -0.008])),
-      P.tread,
-    );
-  d.add(
-    pad(
-      tube(
-        [
-          [-w * 0.52, h * 0.06, -0.004],
-          [0, h * 0.1, -0.034],
-          [w * 0.52, h * 0.06, -0.004],
-        ],
-        0.005,
-        8,
+/** Antonov rudder pedal: a tread plate in a tubular frame with a strap over the toes. */
+function ruslanPedal(parent) {
+  const pad = (g) => place(g, [0, 0, 0], [0.26, 0, 0]);
+  fittings(parent, [
+    [pad(new T.BoxGeometry(0.115, 0.17, 0.01)), '#555c55'],
+    ...[-0.06, 0, 0.06].map((y) => [
+      pad(new T.BoxGeometry(0.105, 0.012, 0.005).translate(0, y, -0.007)),
+      '#1f2425',
+    ]),
+    [
+      pad(
+        tube(
+          [
+            [-0.066, -0.1, 0],
+            [-0.066, 0.09, 0],
+            [0, 0.115, 0],
+            [0.066, 0.09, 0],
+            [0.066, -0.1, 0],
+          ],
+          0.009,
+          7,
+        ),
       ),
-    ),
-    P.tread,
-  );
-  for (const s of [-1, 1])
-    d.add(
-      pad(bar([s * w * 0.52, -h / 2, -0.004], [s * w * 0.52, h / 2, -0.004], 0.006, 8)),
-      P.alloy,
-    );
-  d.add(pad(place(new T.BoxGeometry(w, 0.014, 0.05), [0, -h / 2 - 0.005, -0.02])), P.steel);
-  d.add(
-    pad(
-      tube(
-        [
-          [side * w * 0.2, h * 0.3, 0.008],
-          [side * w * 0.2, h * 0.5 + 0.03, 0.04],
-          [side * w * 0.2, h * 0.5 + 0.05, 0.085],
-        ],
-        0.011,
-        8,
-      ),
-    ),
-    P.alloy,
-  );
+      '#2b3031',
+    ],
+    [pad(new T.BoxGeometry(0.13, 0.014, 0.05).translate(0, -0.105, -0.018)), '#555c55'],
+    [pad(bar([0, 0.06, 0.006], [0, 0.16, 0.1], 0.011, 7)), '#8f9896'],
+  ]);
 }

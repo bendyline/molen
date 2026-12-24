@@ -7,6 +7,8 @@ import {
   plantPresetSchema,
   type ResolvedStylePack,
   type ScatterDoc,
+  type ScatterRule,
+  type SelectionWhen,
   type StyleRule,
   validateScatter,
 } from '@bendyline/molen-worldgen/kernel';
@@ -45,6 +47,15 @@ export interface RegionalProfile {
    */
   surface?: ScatterDoc['surface'];
   /**
+   * Planting rules that differ from the scatter's in this profile's region: each replaces the
+   * scatter's rule of the same `id` where it stands, and a new id is added after them. A region
+   * with its own trees over a habitat's shrubs, beds and ground cover, without a copy of the rest.
+   * Selected like `surface`, under the same id of its own. Requires `scatter`.
+   */
+  rules?: ScatterRule[];
+  /** Ids of the scatter's rules this profile's region does without. Requires `scatter`. */
+  omitRules?: string[];
+  /**
    * A scatter whose rules apply on top of the habitat's own (`scatter`): what washes up and grows
    * on beaches, the same along most of the world's coasts, kept once instead of in every habitat.
    */
@@ -70,6 +81,73 @@ export interface RegionalWildlifePopulation {
   }>;
 }
 
+/** A named water whose color is not its habitat's: a silty river, a clear lake. */
+export interface RegionalWater {
+  id: string;
+  title: string;
+  /** Its course, `[longitude, latitude]`, as coarse as `reach` allows. */
+  path: Array<[number, number]>;
+  /** Metres to either side of the path within which water is this one's. */
+  reach: number;
+  /** Open water's color there (a lake, a bay), over the habitat's `surface.water`. */
+  water?: string;
+  /** Still water's color there (rivers, canals, docks), over the habitat's `surface.river`. */
+  river?: string;
+}
+
+/** The key of a style table, and of a plan's shares, that stands for the region's own family. */
+export const LOCAL_STYLES = 'local';
+
+/**
+ * Which buildings read which of a place's style tables: the conditions of `RegionalStyleMix`,
+ * written once for every place that shares them.
+ */
+export interface RegionalStylePlan {
+  id: string;
+  title: string;
+  /** First match wins, as in `RegionalProfile.buildings`. */
+  rules: Array<{
+    when?: SelectionWhen;
+    /**
+     * How much of its styles a building draws from each of the mix's `tables`, by name; `local`
+     * is the region's own construction family. A rule none of whose tables a mix has is not read.
+     */
+    shares: Record<string, number>;
+    /**
+     * Draw only on styles built at least this many storeys high (`RegionalCatalogDoc.styleStoreys`;
+     * one with no entry is built to any height). A rule this leaves nothing of is not read.
+     */
+    storeys?: number;
+    /** The entry of the mix's `local` that stands for the region's own family here. */
+    local: string;
+  }>;
+}
+
+/**
+ * The architectural styles of a place and their shares, read ahead of the region's own rules
+ * (`RegionalProfile.buildings`), so a town's centre is of its periods and the rest falls through
+ * to its construction family. Kept apart from the profiles because a city differs from its region
+ * without being one: `places` are circles on the globe, `regions` whole architectural regions.
+ */
+export interface RegionalStyleMix {
+  id: string;
+  title: string;
+  /** Architectural atlas region IDs it answers for. Each region has one mix at most. */
+  regions?: string[];
+  /**
+   * Cities it answers for ahead of any region: `[longitude, latitude]` and meters around it.
+   * Within `centre` meters the ground is downtown however few of its buildings the map has
+   * (`RegionalEnvironment.downtownAt`).
+   */
+  places?: Array<{ title: string; at: [number, number]; reach: number; centre?: number }>;
+  /** The `RegionalStylePlan` that says which buildings read which table. */
+  plan: string;
+  /** Weights by archstyle id, per table; `local` is the region's own family. */
+  tables: Record<string, Record<string, number>>;
+  /** The region's own styles by building type, drawn evenly. */
+  local: Record<string, string[]>;
+}
+
 export interface RegionalCatalogDoc {
   format: 'molen/regional-catalog@1';
   id: string;
@@ -85,6 +163,14 @@ export interface RegionalCatalogDoc {
   animals?: WildlifeSpecies[];
   populations?: RegionalWildlifePopulation[];
   crops?: AgricultureCrop[];
+  /** Named waters whose color is not their habitat's (`RegionalEnvironment.waterAt`). */
+  waters?: RegionalWater[];
+  /** Architectural styles by region and city (`RegionalEnvironment.stylesAt`). */
+  styleMixes?: RegionalStyleMix[];
+  /** The conditions those mixes share. */
+  stylePlans?: RegionalStylePlan[];
+  /** The most storeys a style was built to, by archstyle id, for a plan rule's `storeys`. */
+  styleStoreys?: Record<string, number>;
   /** Bind architecture to this style-pack identity. Other hosts omit this whole module. */
   stylePack?: string;
 }
@@ -116,12 +202,39 @@ export interface RegionalLibrary {
   readonly animals: ReadonlyMap<string, WildlifeSpecies>;
   readonly populations: ReadonlyMap<string, RegionalWildlifePopulation>;
   readonly crops: ReadonlyMap<string, AgricultureCrop>;
+  readonly waters: ReadonlyMap<string, RegionalWater>;
+  readonly styleMixes: ReadonlyMap<string, RegionalStyleMix>;
+  readonly stylePlans: ReadonlyMap<string, RegionalStylePlan>;
+  readonly styleStoreys: ReadonlyMap<string, number>;
   select(context: RegionalContext): RegionalSelection;
 }
 
+/** Whether a profile changes its scatter's ground or planting for its own region. */
+const variesScatter = (profile: RegionalProfile): boolean =>
+  profile.surface !== undefined || profile.rules !== undefined || profile.omitRules !== undefined;
+
+/** A scatter's rules as a profile replants them (`RegionalProfile.rules`, `omitRules`). */
+function replantedRules(base: ScatterDoc, profile: RegionalProfile): ScatterRule[] {
+  const own = new Map((profile.rules ?? []).map((rule) => [rule.id, rule]));
+  if (own.size !== (profile.rules?.length ?? 0))
+    throw new Error(`Regional profile ${profile.id} changes a rule twice`);
+  const omitted = new Set(profile.omitRules);
+  for (const id of omitted)
+    if (own.has(id) || !base.rules.some((rule) => rule.id === id))
+      throw new Error(`Regional profile ${profile.id} omits a rule its scatter lacks: ${id}`);
+  const rules = base.rules
+    .filter((rule) => !omitted.has(rule.id))
+    .map((rule) => {
+      const replacement = own.get(rule.id);
+      own.delete(rule.id);
+      return replacement ?? rule;
+    });
+  return [...rules, ...own.values()];
+}
+
 /**
- * The id a profile's repainted scatter (`RegionalProfile.surface`) is selected under: its
- * scatter's, followed by the last segment of the profile's id.
+ * The id a profile's own version of its scatter (`RegionalProfile.surface`, `rules`) is selected
+ * under: its scatter's, followed by the last segment of the profile's id.
  */
 export function regionalRepaintedScatterId(
   profile: Pick<RegionalProfile, 'id' | 'scatter'>,
@@ -196,6 +309,10 @@ export function createRegionalLibrary(
   const animals = new Map<string, WildlifeSpecies>();
   const populations = new Map<string, RegionalWildlifePopulation>();
   const crops = new Map<string, AgricultureCrop>();
+  const waters = new Map<string, RegionalWater>();
+  const styleMixes = new Map<string, RegionalStyleMix>();
+  const stylePlans = new Map<string, RegionalStylePlan>();
+  const styleStoreys = new Map<string, number>();
   for (const doc of ordered) {
     const replaced = new Set<string>();
     const local = new Set<string>();
@@ -231,6 +348,12 @@ export function createRegionalLibrary(
     for (const population of doc.populations ?? []) insert(population, populations);
     for (const crop of doc.crops ?? [])
       insert(parseIgnoringUnknownKeys(agricultureCropSchema, crop), crops);
+    for (const water of doc.waters ?? []) insert(water, waters);
+    for (const mix of doc.styleMixes ?? []) insert(mix, styleMixes);
+    for (const plan of doc.stylePlans ?? []) insert(plan, stylePlans);
+    // Catalogs come in dependency order: the one that builds on another has the last word.
+    for (const [style, storeys] of Object.entries(doc.styleStoreys ?? {}))
+      styleStoreys.set(style, storeys);
     for (const override of doc.overrides)
       if (!replaced.has(override)) throw new Error(`Unused regional override: ${override}`);
   }
@@ -268,22 +391,54 @@ export function createRegionalLibrary(
       taxa.set(key, plant);
     }
   }
-  // Profiles that repaint their scatter's ground: the scatter under an id of its own, with the
-  // profile's surface. Kept with the scatters, so a selection's id finds its document.
+  // Profiles that repaint or replant their scatter: the scatter under an id of its own, with the
+  // profile's surface and rules. Kept with the scatters, so a selection's id finds its document.
   const repainted = new Map<string, ScatterDoc>();
   for (const profile of sorted) {
-    if (profile.surface === undefined) continue;
+    if (!variesScatter(profile)) continue;
     const base = profile.scatter !== undefined ? scatters.get(profile.scatter) : undefined;
     if (base === undefined)
       throw new Error(`Regional profile ${profile.id} repaints a missing scatter`);
     const id = regionalRepaintedScatterId(profile);
     if (scatters.has(id)) throw new Error(`Regional repainted scatter ${id} is already defined`);
-    const doc: ScatterDoc = { ...base, id, surface: profile.surface };
+    const doc: ScatterDoc = {
+      ...base,
+      id,
+      surface: profile.surface ?? base.surface,
+      rules: replantedRules(base, profile),
+    };
     const errors = validateScatter(doc).filter((issue) => issue.severity !== 'notice');
     if (errors.length > 0)
-      throw new Error(`Invalid regional surface of ${profile.id}: ${errors[0]?.message}`);
+      throw new Error(`Invalid regional scatter of ${profile.id}: ${errors[0]?.message}`);
     scatters.set(id, doc);
     repainted.set(profile.id, doc);
+  }
+  const checkStyles = (owner: string, styles: Iterable<string>): void => {
+    if (stylePack === undefined) return;
+    for (const style of styles)
+      if (stylePack.archstyles[style] === undefined)
+        throw new Error(`${owner} references missing style: ${style}`);
+  };
+  const mixed = new Map<string, string>();
+  for (const mix of styleMixes.values()) {
+    const owner = `Regional style mix ${mix.id}`;
+    const plan = stylePlans.get(mix.plan);
+    if (plan === undefined) throw new Error(`${owner} references missing plan: ${mix.plan}`);
+    for (const { local } of plan.rules)
+      if ((mix.local[local]?.length ?? 0) === 0)
+        throw new Error(`${owner} has no local styles for: ${local}`);
+    checkStyles(owner, Object.values(mix.local).flat());
+    for (const table of Object.values(mix.tables))
+      checkStyles(
+        owner,
+        Object.keys(table).filter((style) => style !== LOCAL_STYLES),
+      );
+    for (const region of mix.regions ?? []) {
+      const other = mixed.get(region);
+      if (other !== undefined)
+        throw new Error(`Region ${region} has two style mixes: ${other} and ${mix.id}`);
+      mixed.set(region, mix.id);
+    }
   }
   for (let i = 0; i < sorted.length; i++) {
     const profile = sorted[i] as RegionalProfile;
@@ -298,14 +453,13 @@ export function createRegionalLibrary(
       throw new Error(`Missing regional shore scatter: ${profile.shore}`);
     if (profile.wildlife !== undefined && !populations.has(profile.wildlife))
       throw new Error(`Missing regional wildlife population: ${profile.wildlife}`);
-    if (stylePack !== undefined) {
-      for (const rule of profile.buildings ?? []) {
-        for (const style of [rule.style, ...(rule.variants ?? []).map((entry) => entry.style)]) {
-          if (stylePack.archstyles[style] === undefined)
-            throw new Error(`Regional profile ${profile.id} references missing style: ${style}`);
-        }
-      }
-    }
+    checkStyles(
+      `Regional profile ${profile.id}`,
+      (profile.buildings ?? []).flatMap((rule) => [
+        rule.style,
+        ...(rule.variants ?? []).map((entry) => entry.style),
+      ]),
+    );
     for (const other of sorted.slice(i + 1)) {
       if (profile.priority !== other.priority || !selectorsOverlap(profile.match, other.match))
         continue;
@@ -328,6 +482,10 @@ export function createRegionalLibrary(
     animals,
     populations,
     crops,
+    waters,
+    styleMixes,
+    stylePlans,
+    styleStoreys,
     select(context) {
       const selection: RegionalSelection = {};
       for (const profile of sorted) {

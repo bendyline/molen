@@ -143,7 +143,8 @@ pinpoint errors with did-you-mean hints for palette names. The sections:
   back to flat (with a parapet when the choice has one) or, for small irregular plans, a skillion.
   A parapet is drawn no taller than 0.9 m (`MAX_PARAPET_HEIGHT`) whatever the choice asks for, so
   a walker who lands on a flat roof can jump onto it and over; under a mapped `height` the wall
-  below keeps whatever the parapet gives up. With `fallback: 'hipped'` a footprint the chosen
+  below keeps whatever the parapet gives up. Its faces are trim, or the wall carried on up with
+  `of: 'wall'`; its coping is always trim. With `fallback: 'hipped'` a footprint the chosen
   pitched form cannot cover (an irregular plan, a block round a courtyard, a hall wider than
   `maxWingSpan`) takes slopes rising from every wall to a level deck instead of going flat, and
   under a `mansard` choice the slopes are the steep lower pitch. A plan too thin to inset keeps
@@ -200,6 +201,29 @@ geometry budget. Shared linear-filtered worldgen textures use mipmaps and anisot
 the entrance under a small canopy on two posts, 44 vertices, on the seeded `probability` share of
 the style's buildings). `paint` lists the colors a building paints its shutters and door leaf,
 one drawn per building; without it they take the trim darkened.
+
+`facade.details.ornament` holds what makes an architectural style: window `heads` (cornices,
+pediments, arched hoods), `arches`, a `ground` floor of arcades or shops, `rustication`,
+`quoins`, a giant `order` of pilasters or columns, `belts`, a `cornice` with dentils, modillions
+or brackets, a balustraded `parapet`, a `pediment`, a columned `portico`, a stepped or curved
+`gable`, `dormers`, `oriels`, `balconies` of iron or stone, vertical `piers`, sun `screens`, a
+`portal` and a corner `turret`. Each is fitted to the building's own bays and storeys and drawn in
+its trim, or in its wall's stone with `material: "wall"`. A list is a choice made once per building
+and a `probability` a share of buildings, so one style is a street of different houses. Ornament is
+part of `facade-bands`: near buildings have it and simplified ones do not. One building spends
+1,200 to 9,000 vertices on it by the length of its fronts, and a row that does not fit is left out
+whole. It dresses the building's fronts, its longer free walls; a request's `streetEdges` names the
+outline edges that face a street, and then the walls behind stay plain. A narrow plot reads by the
+same rules as a wide one: a front too short for the style's bay takes one bay drawn in to fit, a row
+of pilasters or piers has one at each end, and the door of a front two windows wide, or of one with
+`oriels` from the ground, stands in a bay of its own beside them. On falling ground a front that
+stands more than about half a storey below the building's level floor has its ground floor, shops and
+door at its own street, with the storeys between dressed as upper ones; a front with an interior's real
+door in it keeps the floor that door opens from.
+
+A request's `setting` names the surroundings a building stands in, for rules to match with
+`when.setting`. The Earth binding sets `core` in a dense town centre and `downtown` in the
+[middle of a city its catalog lists](regional-world.md#architectural-styles-by-place).
 
 A request's `partyEdges` names the outline edges it shares with a neighbouring building. The
 walls are built, since neighbours differ in height, but take no windows, bands, ornament,
@@ -346,6 +370,19 @@ A scatter rule set maps land labels to weighted species with density per hectare
 slope and altitude limits, clearances from roads, buildings, and water, and a keep fraction per
 detail tier. It also carries the surface colors the land-classification layer paints. Rules bind
 builtin procedural species, model ids from the pack, or an imported namespace such as `molen.entities`.
+
+A road's clearance is for traffic and sight lines, so exclusions of kind `paths` (footpaths,
+cycleways, tracks) take at most `SCATTER_PATH_CLEARANCE` (1.5 m, a trunk's room) of it: crowns
+overhang a park's paths as they do in life, where at a road's 5 m a lawn crossed by paths lost most
+of the trees a canopy map saw on it (Washington's National Mall).
+
+A placed landmark's ground (kind `landmarks`, from the structure index: its `buildingCutout` or
+`groundCutout`, else the mapped building at its anchor) takes `SCATTER_LANDMARK_CLEARANCE` (2.5) times
+a rule's clearance from buildings, so trees stand some 15 m off it and ground cover a meter. Real
+grounds keep a view of the building they were laid out round, and a mosque of 47 m or a mansion on
+its hill behind the crowns a house may have at its wall cannot be seen from the air. Before this a
+landmark with no mapped building under it had trees growing through its model. Bridges and other
+landmarks that replace roads clear nothing.
 
 The sampler walks a jittered grid anchored to the request frame, not to the batch, so a cell yields
 the same candidate for every caller that covers it: neighbouring tiles never duplicate or miss a
@@ -563,6 +600,31 @@ Size alone is not enough in an old town, where a hotel, a school or a museum occ
 of the street: a footprint that is one of a row with no height mapped keeps its region's
 exterior, and so does one that holds four other businesses or a second institution, since old
 centers are often mapped a block to an outline (`BuildingUseEvidence.shared`).
+
+The exteriors for uses are modern and flat-roofed, the same worldwide, so an old town keeps its own
+even for a building that is a hotel, an office, a school, a theatre, a museum, a library or a town
+hall outright. Which towns those are is the region's style's to say: one whose blocks keep pitched
+roofs up to four storeys or more. Up to that height, and up to 4,000 m², a hotel or an office stays
+the building the region chose and the public uses take the region's `civic` style. Taller or larger,
+or where a region's blocks are flat-roofed already, the use's own exterior stands. Hospitals,
+stations, sports halls, malls and skyscrapers are shaped by what they do and always have theirs.
+
+What does carry over is the color of the deck. A worldwide exterior has one set of flat-roof colors,
+and coverings differ by place: more than half of Hollywood's large roofs are coated white against
+the sun, one in ten of Antwerp's. A building given such an exterior therefore takes its deck color
+from the flat covering of the style its region had chosen for it (`applyRegionalDeck`, passed on as
+`known.roof.color`, so near and distant looks agree). A color the map gives comes first, and only
+flat roofs under the coated membrane are recolored.
+
+A temple in East Asia is a precinct: thirty roofs of one kind, of which a map names one or two and
+outlines the rest. Where a region's rules build temples a way of their own (a rule for the class
+`temple` that does not also name `church`), the adapter labels the untyped halls round a named
+temple `temple` too: freestanding buildings of 16 to 1,800 m² and no more than three storeys, within
+90 m of a named one or 48 m of a hall already joined, out to 260 m, that no street passes within
+14 m of and whose land is not marked as homes, shops, a school and so on. A hall comes off a path or
+a yard and a house off a street, which is what tells them apart. It asks this at the finest tiles
+only, where outlines are whole. The Japanese, Chinese and Korean, and mainland Southeast Asian
+families have such a rule: timber or plastered halls under tall tiled roofs with deep eaves.
 
 ### Floating homes
 
@@ -953,8 +1015,8 @@ before; the cost is a few arithmetic operations per container pixel.
 
 What it reads as: from the air a terminal's colored stripes, its lanes and its row of cranes, and
 from a truck lane walls of boxes and gantries against the sky (Shinagawa, Tokyo, mapped with no
-land use; Harbor Island, Seattle, mapped `industrial`). Limits: boxes are drawn, not solid, so a
-walker passes through stacks and crane legs; a host that passes no `around` leaves ground beyond
+land use; Harbor Island, Seattle, mapped `industrial`). Stacks and crane legs are solid to walkers
+and vehicles, as every box placement is. Limits: a host that passes no `around` leaves ground beyond
 its tile from a quay (more than the source's clip buffer away) paved; a quay two tiles away is
 never read (a zoom-15 tile spans the 420 m reach up to about 68° of latitude); coarser tiles draw
 no containers.
@@ -1157,11 +1219,26 @@ distant level neither casts nor receives sun shadows. In place of the shadows it
 read, the WebGL scatter material shades a plant's crown as one among its neighbours while the
 sun's shadows are drawn: the top in the sun, the rest in shade, more so the lower the sun. From
 the air the distant level starts a few hundred meters out, and without that the trees near an
-aircraft were a dark disc among bright ones. With the policy's `distantShadows` the distant
+aircraft were a dark disc among bright ones. Leaves also let sunlight through: every
+foliage surface glows with about a quarter of what its color reflects (`LEAF_THROUGH`), in full on
+leaves turned from the sun and less on those facing it. With real leaf reflectances (4 to 8%) the
+shaded side of a crown otherwise had only the sky's fill and drew nearly black. With the policy's `distantShadows` the distant
 level casts as well (and still receives none; the horizon level below never casts), so the
 ground past the near trees carries tree shadows too. That draws every tree out to the horizon
 level into the shadow map: over a wooded town at High detail 350 more draws and 0.85 million
 more triangles a frame, and 1.9 ms more main thread, so it is off unless a host turns it on.
+
+On WebGL, plant sets at their distant levels can be drawn together. Build the sets that stand on
+the same ground with one `origin` (and one `cellGrid.corner`, so that their cells line up), add
+them to a `PlacementSetGroup` and call its `mergeDistant()` before the group is first drawn. Each
+cell then has one more batch, which draws every set whose distant level the camera is far enough
+for, while nearer sets draw themselves. The sets share one buffer of instances with it, so it
+costs eight bytes a plant, and its shader reads the distant models' vertices from a small texture.
+The semantic renderers do this for each tile's plants. Sets with a material other than the scatter
+material, with `vanishPixels`, or on WebGPU stay as they are. Plants drawn together cast no
+shadows, so `distantShadows` turns merging off, as does the policy's `mergeDistant: false`, which
+a renderer that ignores three's `onBeforeCompile` needs.
+
 `createInstancedPlacementLod` takes an
 optional fourth, horizon model (`ModelLibrary.prepare(ref, 'horizon')`): a conifer's far level
 keeps three plain skirts, so a stand of firs is not a field of cones from a few hundred meters,

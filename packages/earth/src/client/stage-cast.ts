@@ -11,11 +11,13 @@
  * path leaves unset are worked as a crew would (`automaticAircraftLights`). Gear and flaps travel at
  * the type's own rates toward what the keys select. The path's point is where the main wheels
  * touch: as the nose comes up on rotation the model pivots about them instead of sinking its tail
- * into the runway. Any other type is drawn as its model, still.
+ * into the runway. Any other type is drawn as its model, still. A member with an `opacity` under 1
+ * is drawn see-through in materials of its own (the model's are shared) and casts no shadow.
  *
  * Related: stage-path.ts (the pose), stage.ts (the player), ../client/aircraft.ts in molen-client.
  */
 
+import { MOVING_CASTERS } from '@bendyline/molen-client';
 import { type AircraftVisual, createAircraftVisual } from '@bendyline/molen-client/aircraft';
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
@@ -83,6 +85,8 @@ export class StageActor {
   private gear = Number.NaN;
   private flaps = Number.NaN;
   private rotor = 0;
+  /** A see-through member's own materials. */
+  private ghosts: THREE.Material[] = [];
   /** The main wheels' contact, model coordinates: the point the path describes. */
   private readonly pivot: THREE.Vector3 = new THREE.Vector3();
   private readonly quaternion = new THREE.Quaternion();
@@ -135,6 +139,9 @@ export class StageActor {
           node.userData.walkIgnore = true;
         });
         object.visible = false;
+        const opacity = member.opacity ?? 1;
+        if (opacity < 1) this.ghosts = seeThrough(object, opacity);
+        else object.userData[MOVING_CASTERS] = true;
         await host.prepare?.(object);
         if (this.disposed) {
           this.visual?.dispose();
@@ -277,7 +284,36 @@ export class StageActor {
     this.abort.abort();
     this.object?.removeFromParent();
     this.visual?.dispose();
+    for (const material of this.ghosts.splice(0)) material.dispose();
     this.visual = undefined;
     this.object = undefined;
   }
+}
+
+/**
+ * Draw a model see-through, in copies of its materials, which are returned to be disposed. Depth is
+ * still written, so the near side hides the far one and it reads as one pale shape.
+ */
+function seeThrough(object: THREE.Object3D, opacity: number): THREE.Material[] {
+  const copies = new Map<THREE.Material, THREE.Material>();
+  const copy = (material: THREE.Material): THREE.Material => {
+    const known = copies.get(material);
+    if (known !== undefined) return known;
+    const made = material.clone();
+    // `clone` leaves a patched shader behind.
+    made.onBeforeCompile = material.onBeforeCompile;
+    made.customProgramCacheKey = material.customProgramCacheKey;
+    made.transparent = true;
+    made.opacity = material.opacity * opacity;
+    made.depthWrite = true;
+    copies.set(material, made);
+    return made;
+  };
+  object.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (mesh.isMesh !== true) return;
+    mesh.castShadow = false;
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(copy) : copy(mesh.material);
+  });
+  return [...copies.values()];
 }

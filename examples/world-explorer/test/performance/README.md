@@ -88,7 +88,7 @@ and then drew 74 frames a second; the WebGPU view had not finished after 80 s, a
 
 The gap is wider than on 2026-11-12 because what was done since went to WebGL alone: tiles out
 of view left out of the scene's walks, the shadow pass pruned and held. With those switched off
-(`cull=0&shadowHold=0&farShadows=0`) and WebGPU drawing WebGL's scene (`compact=1`), a settled
+(`cull=0&shadowHold=0&farShadows=0`; since 2026-12-22 also `nearShadows=0`) and WebGPU drawing WebGL's scene (`compact=1`), a settled
 frame, by timers round three's phases:
 
 | ms a frame | WebGL | WebGPU, three alone (`gpuOptimizations=0`) | WebGPU, default |

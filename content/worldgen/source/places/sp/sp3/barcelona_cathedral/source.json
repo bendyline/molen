@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barcelona_cathedral",
+  "kind": "static-structure",
+  "title": "Barcelona Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barcelona_cathedral",
+        "output": "assets/places/sp/sp3/barcelona_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:704e8b26fe6520a1752a1ede7c1214e5865639eb337aafe02420251af3150c86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barcelona_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

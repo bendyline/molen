@@ -42,7 +42,7 @@ lamp the same way, and the boards name none. The boards
 steer through their trucks: `truck-front` and `truck-rear` turn against each other by half the
 steering angle, and their wheels spin inside them.
 
-Source GLBs are 3,800–9,200 imported triangles each, with flat PBR materials and no textures.
+Runtime GLBs are 3,600–9,100 triangles each, with flat PBR materials and no textures.
 Each type has two liveries whose paints were studied from linked Wikimedia Commons photographs
 ([source/liveries.json](source/liveries.json); the auto-rickshaw's canopy is its own paint slot):
 green and yellow (studied from a Delhi CNG auto-rickshaw) and black and yellow (from a Mumbai one)

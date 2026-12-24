@@ -1,8 +1,6 @@
 /** AV-8B II Plus, clean configuration. Public NATOPS Fig1-2 sheet2 and FO-1.
  * Original geometry. Dimensioned layout and estimated transverse sections are kept separate. */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -16,10 +14,12 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, artLine, artText, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
-  beveledBox,
   cleanGeometry,
   detailKit,
   ellipsoid,
@@ -32,6 +32,15 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+import {
+  breakers,
+  CONSOLE,
+  fighterCell,
+  GULL,
+  sillLug,
+  wallPanel,
+  warningScope,
+} from './us-fighter-kit.mjs';
 
 /** Harrier rudder pedal, drawn at its pad center: a compact plate with a toe strap across it,
  * a heel bar and a straight arm forward to the pedal box. The top leans forward. */
@@ -387,7 +396,18 @@ export function buildAV8B(s) {
       return [Math.sin(a) * w, sy((b + t) / 2) + (Math.cos(a) * (b - t)) / ppm / 2];
     }),
   }));
-  loft(d, rings, paint, { skip: (i, j) => i < 2 || (i >= 2 && i < 6 && (j < 5 || j >= 19)) });
+  // Only the tail cone needs an end cap. The radome below stands in for the first two bands, and
+  // the body's own nose cap, 0.16 m across, hung on its tip as a loose disc.
+  loft(d, rings, paint, {
+    caps: false,
+    skip: (i, j) => i < 2 || (i >= 2 && i < 6 && (j < 5 || j >= 19)),
+  });
+  sheet(
+    d,
+    rings.at(-1).points.map((q) => [...q, rings.at(-1).z]),
+    paint,
+    [0, 0, -1],
+  );
   // The lofted skin between its ring stations, as the loft's quads interpolate it: the 24 ring
   // points at z, the upper skin's half-width at height y, and the skin's height at half-width x
   // (upper half, or the belly). Parts that have to meet the skin are seated with these.
@@ -1065,12 +1085,7 @@ export function buildAV8B(s) {
     stations: controlStations,
     hud,
     ...interior
-  } = av8Cockpit(root, {
-    paint,
-    dark,
-    metal,
-    glass,
-  });
+  } = av8Cockpit(root, { metal, glass }, canopy);
   cleanGeometry(root);
   return {
     root,
@@ -1093,18 +1108,25 @@ export function buildAV8B(s) {
   };
 }
 
-function av8Cockpit(root, m) {
+function av8Cockpit(root, m, canopy) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'AV8-cabin'),
-    pt = panelTools(d),
-    ins = instrumentGeometry(cabin, 'AV8'),
-    { bindings, derived, ink, black, amber } = ins,
-    // Medium grey structure and console sides under black sub-panels (AV-8B+ photographs: Flickr
-    // 1346172320, Spanish Navy BUNO 165033, and 6761992205).
-    panel = mat('AV8-panel', '#7b8387', { side: T.DoubleSide }),
-    seat = mat('AV8-upholstery', '#686b50'),
-    belt = mat('AV8-harness', '#a5aa96'),
-    green = mat('AV8-display', '#79d38d', { emissive: '#295e37', emissiveIntensity: 0.7 });
+    ins = instrumentGeometry(cabin, 'AV8', { style: 'military' }),
+    { bindings, derived, black } = ins,
+    // Dark gull grey structure under black sub-panels (AV-8B+ photographs: Flickr 1346172320,
+    // Spanish Navy BUNO 165033, and 6761992205).
+    panel = mat('AV8-panel', '#5d6469', { side: T.DoubleSide }),
+    wall = mat('AV8-wall', '#596065', { roughness: 0.85, side: T.DoubleSide }),
+    floorGrey = mat('AV8-floor', '#3b4145', { roughness: 0.9, side: T.DoubleSide }),
+    cowl = mat('AV8-coaming', '#24282a', { roughness: 0.95, side: T.DoubleSide }),
+    green = mat('AV8-display', '#79d38d', { emissive: '#295e37', emissiveIntensity: 0.7 }),
+    P = partPalette();
+  root.userData.cabinLining = {
+    frame: '#2a2e31',
+    ceiling: '#2a2e31',
+    wall: '#596065',
+    floor: '#3b4145',
+  };
   const sources = Object.fromEntries(
     [
       'airspeed',
@@ -1112,6 +1134,7 @@ function av8Cockpit(root, m) {
       'roll',
       'yaw',
       'verticalSpeed',
+      'angleOfAttack',
       'gearPosition',
       'flapPosition',
       'thrustVectorPosition',
@@ -1137,6 +1160,7 @@ function av8Cockpit(root, m) {
     headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
     trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
     headingDegrees: { op: 'multiply', args: ['trueHeading', 180 / Math.PI] },
+    aoaDegrees: { op: 'multiply', args: ['angleOfAttack', 180 / Math.PI] },
     nozzleDegrees: { op: 'multiply', args: ['thrustVector', 90] },
     rpmPercent: { op: 'multiply', args: ['engine1', 100] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
@@ -1146,126 +1170,85 @@ function av8Cockpit(root, m) {
   // are not provided by this foldout; see the stated limitation in its review.
   const k = 0.00094,
     z = 4.65,
-    at = (u, v, dz = 0) => [(535 - u) * k, 2.4 + (400 - v) * k, z + dz];
-  const rect = (u, v, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([a, b]) => at(u + a * w, v + b * h, dz)),
-    circle = (u, v, r) =>
-      Array.from({ length: 40 }, (_, j) =>
-        at(u + Math.cos((j * Math.PI) / 20) * r, v + Math.sin((j * Math.PI) / 20) * r),
-      );
-  const box = (u, v, w, h, material = black, depth = 0.012) =>
-      d.box([w * k, h * k, depth], at(u, v, -0.012 - depth / 2), material),
-    text = (t, u, v, h = 8, material = ink, role = 'panel') =>
-      d.text(t, at(u, v, -0.033), h * k, Math.PI, material, role);
-  const edge = [
-    [125, 400],
-    [125, 280],
-    [145, 155],
-    [210, 60],
-    [290, 20],
-    [400, 9],
-    [650, 9],
-    [760, 20],
-    [840, 65],
-    [905, 155],
-    [945, 280],
-    [945, 418],
-    [922, 418],
-    [922, 534],
-    [642, 534],
-    [642, 922],
-    [422, 922],
-    [422, 536],
-    [143, 536],
-    [143, 418],
+    deck = 2.2,
+    floor = 1.93,
+    at = (u, v, dz = 0) => [(535 - u) * k, 2.4 + (400 - v) * k, z + dz],
+    /** A black unit bolted to the panel, given in foldout units. */
+    unit = (name, u, v, w, h, options, dz = -0.001) =>
+      controlPanel(cabin, `AV8-${name}`, {
+        at: at(u, v, dz),
+        rotation: [0, 0, 0],
+        size: [w * k, h * k],
+        look: CONSOLE,
+        legend: 3,
+        ...options,
+      });
+  // The panel fills the cabin from wall to wall; its top is one smooth arch under the coaming.
+  const arch = [
+    [0.428, 2.575],
+    [0.412, 2.624],
+    [0.38, 2.672],
+    [0.335, 2.71],
+    [0.275, 2.738],
+    [0.2, 2.757],
+    [0.1, 2.768],
+    [0, 2.771],
+  ];
+  const rim = [
+    ...arch,
+    ...arch
+      .slice(0, -1)
+      .map(([x, y]) => [-x, y])
+      .reverse(),
   ];
   sheet(
     d,
-    edge.map((p) => at(...p)),
+    [
+      [0.432, 2.272],
+      ...rim,
+      [-0.432, 2.272],
+      [-0.108, 2.272],
+      [-0.108, floor],
+      [0.108, floor],
+      [0.108, 2.272],
+    ].map(([x, y]) => [x, y, z]),
     panel,
     [0, 0, -1],
-    [circle(570, 396, 38), rect(285, 256, 122, 92)],
   );
-  outline(
-    d,
-    edge.map((p) => at(...p, -0.004)),
-    0.006,
-    black,
-  );
-  const arc = edge.slice(1, 13);
-  for (let j = 0; j < arc.length - 1; j++) {
-    const a = at(...arc[j]),
-      b = at(...arc[j + 1]);
-    quad(
-      d,
-      a,
-      b,
-      [b[0] * 0.78, b[1] - 0.02, z + 0.23],
-      [a[0] * 0.78, a[1] - 0.02, z + 0.23],
-      black,
-      [0, 1, 0],
-    );
-  }
-  function screen(u, v, w, h, hole = false) {
-    sheet(
-      d,
-      rect(u, v, w, h, -0.008),
-      black,
-      [0, 0, -1],
-      hole ? [rect(u, v - 3, 122, 92, -0.008)] : [],
-    );
-    for (const side of [-1, 1])
-      for (let j = 0; j < 6; j++) {
-        box(u + side * (w / 2 - 11), v - h * 0.33 + j * h * 0.132, 13, 17, panel);
-        box(u - w * 0.33 + j * w * 0.132, v + side * (h / 2 - 11), 17, 13, panel);
-      }
-  }
-  screen(285, 259, 220, 226, true);
-  screen(778, 264, 223, 226);
-  ins.horizon('MPCD-attitude', at(285, 256, 0.012), 122 * k, 92 * k, { blankBackdrop: true });
-  ins.readout('MPCD-speed', at(246, 331, -0.034), 'knots', 3, 0.012, green);
-  text('TAS', 246, 315, 7, green, 'display');
-  ins.readout('MPCD-altitude', at(330, 331, -0.034), 'feet', 5, 0.009, green, true, true);
-  text('GEO FT', 330, 315, 7, green, 'display');
-  text('SIM ATT', 285, 176, 8, green, 'display');
-  // A true-heading rose occupies the second MPCD; no invented map or radar picture.
-  const hg = group(cabin, 'AV8-heading', at(778, 256, -0.03)),
-    hd = detailKit(hg, hg.name);
-  for (let j = 0; j < 72; j++) {
-    const a = (j * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    hd.rod(p(j % 6 ? 0.065 : 0.06), p(0.07), 0.00065, green);
-    if (j % 6 === 0)
-      hd.text(
-        j === 0 ? 'N' : j === 18 ? 'E' : j === 36 ? 'S' : j === 54 ? 'W' : String(j / 2),
-        p(0.049),
-        0.008,
-        Math.PI,
-        green,
-      );
-  }
-  hd.finish();
-  bindings.push({
-    node: hg.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
+  hood(d, {
+    edge: rim,
+    z,
+    over: 0.075,
+    thick: 0.026,
+    front: rim.map(([x, y]) => [x * 0.8, y - 0.012, z + 0.26]),
+    material: cowl,
   });
-  ins.available('heading', 'trueHeading', hg.name);
-  d.rod(at(778, 175, -0.031), at(778, 187, -0.031), 0.001, ink);
-  text('TRUE / SIM', 778, 340, 8, green, 'display');
-  ins.horizon('standby', at(570, 396, 0.012), 0.071, 0.071, { round: true, blankBackdrop: true });
+  // Two color multipurpose displays, twenty keys round each and a rocker at every corner: the
+  // moving map on the right, the APG-65 radar on the left.
+  const display = (name, u, v, page) =>
+    glassScreen(cabin, `AV8-${name}`, {
+      at: at(u, v, -0.014),
+      size: [0.127, 0.127],
+      page,
+      style: 'fighter',
+      engine: 'fighter',
+      bezel: {
+        around: { left: 0.039, right: 0.039, top: 0.04, bottom: 0.04 },
+        depth: 0.022,
+        colour: '#22272a',
+        keyColour: '#7a8286',
+        keys: { left: 5, right: 5, top: 5, bottom: 5 },
+        buttons: [-1, 1].flatMap((a) => [-1, 1].map((b) => [a * 0.084, b * 0.085, 0.013, 0.02])),
+      },
+    });
+  display('MPCD-right', 783, 262, 'hsd');
+  display('MPCD-left', 287, 262, 'radar');
+  // Standby instruments, low in the middle.
+  ins.attitude('standby', at(570, 389, -0.004), 0.037);
   ins.dial(
     'speed',
-    at(472, 420, -0.01),
-    37 * k,
+    at(468, 412, -0.004),
+    0.037,
     'knots',
     [
       [0, 0],
@@ -1279,456 +1262,150 @@ function av8Cockpit(root, m) {
     'TAS',
     { tickLabels: { 0: 0, 100: 1, 200: 2, 300: 3, 400: 4, 600: 6 }, minorStep: 20 },
   );
-  ins.altimeter('altimeter', at(570, 506, -0.01), 37 * k, 'feet');
-  // Actual VVI is offset to the right; standby AOA has no compatible calibrated sensor.
+  ins.altimeter('altimeter', at(570, 485, -0.004), 0.037, 'feet');
+  ins.dial(
+    'AOA',
+    at(468, 499, -0.004),
+    0.034,
+    'aoaDegrees',
+    [
+      [-10, -2.2],
+      [0, -0.9],
+      [30, 2.4],
+    ],
+    [-10, 0, 10, 20, 30],
+    'AOA',
+    { minorStep: 2, bands: [[10, 13, '#4fae62']] },
+  );
   ins.dial(
     'vertical-speed',
-    at(675, 480, -0.01),
-    36 * k,
+    at(668, 462, -0.004),
+    0.036,
     'verticalFpm',
     [
-      [-6000, -Math.PI / 2],
-      [0, Math.PI / 2],
-      [6000, Math.PI * 1.5],
+      [-6000, -1.5 * Math.PI + 0.3],
+      [0, -Math.PI / 2],
+      [6000, Math.PI / 2 - 0.3],
     ],
     [-6000, -4000, -2000, 0, 2000, 4000, 6000],
     'FPM',
-    { tickLabels: { '-6000': -6, '-4000': -4, '-2000': -2, 0: 0, 2000: 2, 4000: 4, 6000: 6 } },
+    { tickLabels: { '-6000': 6, '-4000': 4, '-2000': 2, 0: 0, 2000: 2, 4000: 4, 6000: 6 } },
   );
-  pt.gauge(...at(472, 506).slice(0, 2), z - 0.01, 36 * k, black, false);
-  text('AOA', 472, 496, 7);
-  text('--', 472, 516, 9, amber, 'display');
-  // UFC, ODU, HUD controls and the distinct upper-right engine display.
-  box(535, 121, 184, 198);
-  box(535, 42, 108, 18, panel);
-  text('----', 535, 42, 10, green, 'display');
-  for (let row = 0; row < 5; row++)
-    for (let col = 0; col < 4; col++) {
-      const u = 495 + col * 25,
-        v = 74 + row * 25;
-      box(u, v, 19, 19, panel);
-      text(
-        [
-          '1',
-          '2',
-          '3',
-          'BRT',
-          '4',
-          '5',
-          '6',
-          'VOL',
-          '7',
-          '8',
-          '9',
-          'ALT',
-          'CLR',
-          '0',
-          'ENT',
-          'ON',
-          'COM1',
-          'TCN',
-          'AWL',
-          'COM2',
-        ][row * 4 + col],
-        u,
-        v,
-        row === 4 ? 4 : 6,
-      );
-    }
-  for (let row = 0; row < 5; row++) {
-    box(417, 60 + row * 31, 28, 24, black);
-    text('--', 417, 60 + row * 31, 8, green, 'display');
-  }
-  box(533, 267, 185, 48);
-  for (let j = 0; j < 6; j++) {
-    const u = 457 + j * 30;
-    d.add(
-      new T.CylinderGeometry(0.006, 0.007, 0.012, 10).rotateX(Math.PI / 2),
-      panel,
-      at(u, 265, -0.031),
-    );
-    text(['BRT', 'SYM', 'ATT', 'VIDEO', 'ALT', 'BRT'][j], u, 281, 5);
-  }
-  sheet(
-    d,
-    [
-      [686, 25],
-      [767, 25],
-      [824, 48],
-      [855, 83],
-      [864, 127],
-      [686, 127],
-    ].map((p) => at(...p, -0.018)),
-    black,
-    [0, 0, -1],
-  );
-  text('ENGINE', 771, 34, 9);
-  for (const [u, v, label] of [
-    [731, 60, 'RPM NORM'],
-    [810, 60, 'NOZ DEG'],
-    [731, 98, 'JPT --'],
-    [810, 98, 'OIL --'],
-  ])
-    text(label, u, v, 6);
-  ins.readout('rpm', at(731, 78, -0.034), 'rpmPercent', 3, 0.011, green, false, true);
-  ins.readout(
-    'nozzle-indicator',
-    at(810, 78, -0.034),
-    'nozzleDegrees',
-    2,
-    0.011,
-    green,
-    false,
-    true,
-  );
-  box(812, 479, 192, 84);
-  text('FUEL', 812, 452, 8);
-  text('-----', 798, 480, 12, amber, 'display');
-  // Over the left MPCD the padded coaming comes down close to its top (AV-8B+ photographs),
-  // leaving a narrow band with the display day/night switch and brightness knob.
-  sheet(
-    d,
-    [
-      [150, 120],
-      [176, 82],
-      [212, 58],
-      [292, 19],
-      [398, 9],
-      [398, 120],
-    ].map((p) => at(...p, -0.03)),
-    black,
-    [0, 0, -1],
-  );
-  d.add(bar(at(152, 120, -0.03), at(398, 120, -0.03), 0.0045, 12), black);
-  for (const [u, label] of [
-    [215, 'DAY'],
-    [262, 'BRT'],
-  ]) {
-    d.add(
-      new T.CylinderGeometry(0.0055, 0.0065, 0.01, 12).rotateX(Math.PI / 2),
-      black,
-      at(u, 134, -0.022),
-    );
-    text(label, u + 22, 134, 5);
-  }
-  // Left of the MPCD: master-mode buttons, a guarded button under a striped guard and the
-  // MASTER ARM plate with its bat toggle, all on the yellow-and-black hatching at its foot.
-  const AP = partPalette(),
-    stripes = (u, v, w, h, n = 3, dz = -0.026) => {
-      const len = Math.min(w, h) * 0.95,
-        tall = h > w;
-      for (let j = 0; j < n; j++) {
-        const off = (j - (n - 1) / 2) * ((tall ? h : w) / n);
-        d.add(
-          place(
-            new T.BoxGeometry(len * k * 0.2, len * k, 0.002),
-            at(u + (tall ? 0 : off), v + (tall ? off : 0), dz),
-            [0, 0, 0.75],
-          ),
-          black,
-        );
-      }
-    };
-  for (const v of [190, 222]) box(158, v, 22, 22, panel, 0.008);
-  text('TOL', 158, 172, 5);
-  box(158, 262, 28, 28, AP.yellow, 0.01);
-  stripes(158, 262, 22, 20, 3, -0.0225);
-  box(158, 318, 30, 62, AP.yellow, 0.006);
-  stripes(158, 318, 26, 56, 4, -0.0185);
-  text('MASTER ARM', 158, 300, 4);
-  d.add(bar(at(158, 336, -0.02), at(158, 330, -0.042), 0.0028, 12), m.metal);
-  // Armament control panel under the left MPCD (AV-8B+ photographs): MODE, FUZ, QTY, MULT and
-  // INTV windows, a row of seven bat toggles, eight round station buttons, the grey rotary at the
-  // top right and the red jettison button at the lower left.
-  box(280, 475, 273, 106);
-  for (const [j, label] of ['MODE', 'FUZ', 'QTY', 'MULT', 'INTV'].entries()) {
-    box(178 + j * 44, 442, 30, 12, panel, 0.004);
-    text(label, 178 + j * 44, 431, 5);
-  }
-  d.add(
-    new T.CylinderGeometry(0.011, 0.012, 0.012, 14).rotateX(Math.PI / 2),
-    m.metal,
-    at(390, 444, -0.03),
-  );
-  for (let j = 0; j < 7; j++) {
-    const u = 190 + j * 30;
-    d.add(
-      new T.CylinderGeometry(0.0055, 0.0055, 0.004, 12).rotateX(Math.PI / 2),
-      m.metal,
-      at(u, 470, -0.026),
-    );
-    d.add(bar(at(u, 470, -0.026), at(u, 464, -0.046), 0.0024, 12), m.metal);
-  }
-  for (let j = 0; j < 8; j++)
-    d.add(
-      new T.CylinderGeometry(0.0055, 0.0055, 0.006, 14).rotateX(Math.PI / 2),
-      j % 7 ? black : panel,
-      at(185 + j * 28, 503, -0.027),
-    );
-  d.add(
-    new T.CylinderGeometry(0.0075, 0.0075, 0.008, 14).rotateX(Math.PI / 2),
-    AP.red,
-    at(158, 505, -0.028),
-  );
-  // Center pedestal (NATOPS FO-2, AV-8B 163853 and up): the FLIR switch; the miscellaneous
-  // switch panel with the INS mode knob and the VRS, MPCD, DMT, DP, probe heat and MC switches;
-  // the bureau number plate; the circuit breaker panel below.
-  box(534, 703, 195, 270);
-  for (const [u, v, label] of [
-    [481, 653, 'FLIR'],
-    [542, 645, 'VRS'],
-    [568, 645, 'MPCD'],
-    [542, 679, 'DMT'],
-    [568, 679, 'DP'],
-    [542, 717, 'PRB HT'],
-    [568, 717, 'MC'],
-  ]) {
-    d.add(bar(at(u, v, -0.024), at(u, v - 6, -0.042), 0.0024, 10, 0.0017), m.metal);
-    text(label, u, v - 16, 5);
-  }
-  d.add(
-    new T.CylinderGeometry(0.013, 0.011, 0.014, 16).rotateX(Math.PI / 2),
-    panel,
-    at(493, 700, -0.031),
-  );
-  d.box([0.0016, 0.011, 0.002], at(493, 694, -0.0385), AP.white);
-  text('INS', 493, 678, 6);
-  d.box([28 * k, 50 * k, 0.003], at(610, 649, -0.0255), panel);
-  text('BUNO', 610, 640, 4, black);
-  for (const [u, v, label] of [
-    [478, 766, 'AIL'],
-    [504, 766, 'STAB'],
-    [532, 766, 'RUD'],
-    [559, 766, 'FLAPS'],
-    [478, 792, 'SP BR'],
-    [505, 792, 'LG'],
-    [533, 792, 'PROBE'],
-  ]) {
-    d.add(
-      new T.CylinderGeometry(0.0045, 0.0045, 0.006, 8).rotateX(Math.PI / 2),
-      panel,
-      at(u, v, -0.027),
-    );
-    text(label, u, v - 10, 4);
-  }
-  box(872, 667, 103, 231);
-  for (let row = 0; row < 12; row++)
-    for (let col = 0; col < 2; col++) {
-      box(847 + col * 51, 568 + row * 17, 45, 12, panel);
-      text('--', 847 + col * 51, 568 + row * 17, 4, ink, 'display');
-    }
-  // Lower side panels, distinct from the center pedestal: the black lower left panel beside the
-  // stick (AV-8B+ photograph, Flickr 1346172320: EMER JETT, FLAPS, ANTISKID and the gear handle
-  // at its foot), V/STOL/radio-altimeter controls right.
-  for (const [edge, label, u, v, face = panel] of [
-    [
-      [
-        [140, 560],
-        [370, 560],
-        [370, 905],
-        [140, 905],
+  // The up-front control under the head-up display: its scratchpad and keypad, the five option
+  // windows beside it and the HUD controls below, one block standing proud of the panel.
+  d.box([0.176, 0.19, 0.05], at(535, 121, -0.022), black);
+  unit(
+    'UFC',
+    535,
+    121,
+    186,
+    200,
+    {
+      legend: 3.6,
+      rows: [
+        { row: 'w:251.600', h: 0.85 },
+        'b:1 b:2 b:3 k:BRT',
+        'b:4 b:5 b:6 k:VOL',
+        'b:7 b:8 b:9 b:ALT',
+        'b:CLR b:0 b:ENT b:ON',
+        { row: 'b:TMR b:TCN b:AWL b:WOF b:BCN', h: 0.9 },
       ],
-      '',
-      0,
-      0,
-      black,
-    ],
-    [
+    },
+    -0.047,
+  );
+  unit(
+    'ODU',
+    418,
+    121,
+    32,
+    170,
+    { screws: false, rows: ['w:TCN', 'w:AWL', 'w:WYPT', 'w:RAD', 'w:DSPL'] },
+    -0.02,
+  );
+  unit(
+    'HUD-control',
+    535,
+    268,
+    190,
+    48,
+    {
+      rows: ['k:BRT t:NORM k:ATT k:VIDEO t:ALT k:CONT'],
+    },
+    -0.004,
+  );
+  // Engine display panel at the upper right: core speed and nozzle angle live, the rest reading
+  // what they show at a cruise setting.
+  unit('engine', 758, 100, 168, 94, {
+    title: 'ENGINE',
+    draw: () =>
       [
-        [662, 780],
-        [826, 780],
-        [826, 918],
-        [662, 918],
-      ],
-      'V/STOL',
-      742,
-      796,
-    ],
-    [
-      [
-        [833, 551],
-        [925, 551],
-        [925, 790],
-        [833, 790],
-      ],
-      'CAUTION',
-      892,
-      562,
-    ],
-  ]) {
-    sheet(
-      d,
-      edge.map((p) => at(...p, -0.006)),
-      face,
-      [0, 0, -1],
-    );
-    outline(
-      d,
-      edge.map((p) => at(...p, -0.008)),
-      0.003,
-      face === black ? panel : black,
-    );
-    if (label) text(label, u, v, 6);
-  }
-  // EMER JETT: the big yellow button in its striped square bezel.
-  box(180, 612, 56, 56, AP.yellow, 0.006);
-  stripes(180, 612, 50, 50, 4, -0.0185);
-  d.add(
-    new T.CylinderGeometry(0.019, 0.019, 0.01, 20).rotateX(Math.PI / 2),
-    AP.yellow,
-    at(180, 612, -0.026),
-  );
-  stripes(180, 612, 26, 26, 3, -0.0315);
-  text('EMER JETT', 180, 575, 5);
-  // FLAPS: the mode switch (a station, below) and its second switch.
-  text('FLAPS', 272, 578, 6);
-  for (const [label, v] of [
-    ['CRUISE', 598],
-    ['AUTO', 614],
-    ['STOL', 630],
-  ])
-    text(label, 312, v, 4);
-  d.add(
-    new T.CylinderGeometry(0.006, 0.007, 0.008, 12).rotateX(Math.PI / 2),
-    black,
-    at(272, 680, -0.024),
-  );
-  d.add(bar(at(272, 680, -0.026), at(272, 674, -0.045), 0.0024, 12), m.metal);
-  // The emergency gear placard over the handle, LDG GEAR lettered down its edge.
-  box(268, 772, 44, 40, AP.yellow, 0.004);
-  stripes(268, 772, 38, 34, 3, -0.0165);
-  text('LDG GEAR', 312, 790, 6).rotation.z = -Math.PI / 2;
-  // ANTISKID switch.
-  d.add(
-    new T.CylinderGeometry(0.006, 0.007, 0.008, 12).rotateX(Math.PI / 2),
-    black,
-    at(160, 850, -0.024),
-  );
-  d.add(bar(at(160, 850, -0.026), at(160, 844, -0.045), 0.0024, 12), m.metal);
-  text('ANTISKID', 160, 830, 4);
-  pt.gauge(...at(164, 767).slice(0, 2), z - 0.012, 27 * k, black, false);
-  text('FLAPS', 164, 750, 5);
-  ins.pointer('flap-indicator', at(164, 767, -0.032), 20 * k, 'flapPosition', [
-    [0, -1.8],
-    [1, 1.8],
-  ]);
-  for (const [u, v] of [
-    [741, 830],
-    [792, 830],
-    [741, 885],
-  ]) {
-    d.add(
-      new T.CylinderGeometry(0.008, 0.009, 0.012, 10).rotateX(Math.PI / 2),
-      black,
-      at(u, v, -0.03),
-    );
-    d.rod(at(u, v - 3, -0.04), at(u, v + 3, -0.04), 0.001, ink);
-  }
-  box(211, 868, 16, 56, AP.black, 0.006);
-  // The gear handle: a stem out of its gate to the large light grey wheel-shaped knob.
-  const gearLever = group(cabin, 'AV8-gear-lever', at(211, 874, -0.055)),
-    gld = detailKit(gearLever, gearLever.name);
-  gld.add(
-    place(new T.CylinderGeometry(0.0045, 0.0045, 0.044, 12), [0, 0, 0.026], [Math.PI / 2, 0, 0]),
-    m.metal,
-  );
-  gearHandleGeometry(gld, { style: 'jet', scale: 0.8, lamp: false, knobColor: AP.white });
-  gld.finish();
-  bindings.push({
-    node: gearLever.name,
-    source: 'gear',
-    property: 'rotation',
-    axis: 'x',
-    scale: -0.7,
-    offset: 0.35,
+        [18, -20, 'RPM', ''],
+        [18, 4, 'JPT', '512'],
+        [18, 28, 'DUCT', '46'],
+        [56, -20, 'FF', '74'],
+        [56, 4, 'STAB', '2'],
+        [56, 28, 'H2O', '50'],
+      ]
+        .map(
+          ([x, y, label, value]) =>
+            artBox(x, y, 32, 12, '#070a09', 'stroke="#0a0c0d" stroke-width="1"') +
+            artText(value, x + 2, y, 7.5, { fill: '#7fe08e' }) +
+            artText(label, x, y - 9.4, 3.4),
+        )
+        .join('') + artText('NOZZLE', -44, 36, 3.8),
   });
-  for (const [u, v, label] of [
-    [781, 680, 'BRAKE'],
-    [781, 746, 'HYD'],
-    [918, 323, 'RWR'],
-  ]) {
-    pt.gauge(...at(u, v).slice(0, 2), z - 0.01, 32 * k, black, false);
-    text(label, u, v - 6, 6);
-    text('--', u, v + 9, 9, amber, 'display');
-  }
-  for (let j = 0; j < 3; j++) {
-    const g = group(
-        cabin,
-        `AV8-gear-lamp-${j}`,
-        at(342 + (j === 0 ? 0 : j === 1 ? -15 : 15), 737 + (j === 0 ? 0 : 24), -0.034),
-      ),
-      gd = detailKit(g, g.name);
-    gd.box([0.008, 0.008, 0.002], [0, 0, 0], green);
-    gd.finish();
-    bindings.push({
-      node: g.name,
-      source: 'gearDown',
-      property: 'visible',
-      scale: 1,
-      missing: 'hide',
-    });
-  }
-  {
-    const sill = group(cabin, 'AV8-left-sill', [0.407, 2.38, 4.5]);
-    sill.rotation.y = Math.PI / 2 - 0.2;
-    const sk = detailKit(sill, sill.name);
-    sk.box([0.13, 0.065, 0.01], [0, 0, 0], black);
-    sk.box([0.05, 0.034, 0.002], [0.03, -0.002, -0.006], AP.white);
-    sk.text('LANDING', [-0.022, 0.023, -0.0062], 0.0055, Math.PI, ink);
-    // The plate's checks as lettered in the GR9 cockpit photograph (MOD 45151641).
-    for (const [j, line] of [
-      'GEAR',
-      'FLAPS',
-      'FUEL',
-      'BRAKES',
-      'STO',
-      'DUCTS',
-      'CAUT LTS',
-    ].entries())
-      sk.text(line, [-0.022, 0.0135 - j * 0.0062, -0.0062], 0.004, Math.PI, ink);
-    sk.box([0.03, 0.05, 0.01], [-0.075, 0.005, 0], black);
-    sk.add(place(roundedBox([0.022, 0.009, 0.014], 0.003), [-0.075, 0.012, -0.012]), AP.alloy);
-    sk.text('H2O', [-0.075, 0.03, -0.0062], 0.005, Math.PI, ink);
-    sk.add(
-      new T.CylinderGeometry(0.024, 0.024, 0.014, 20).rotateX(Math.PI / 2),
-      black,
-      [-0.01, 0.075, 0.004],
-    );
-    sk.add(
-      new T.CylinderGeometry(0.019, 0.019, 0.002, 20).rotateX(Math.PI / 2),
-      AP.white,
-      [-0.01, 0.075, -0.004],
-    );
-    sk.box([0.0015, 0.016, 0.001], [-0.01, 0.081, -0.0055], black);
-    sk.finish();
-  }
-  {
-    // Its twin on the right sill: the black TAKEOFF checklist plate (Harrier II GR9 cockpit
-    // photograph, Crown copyright OGL, Commons 45151641: same Harrier II cockpit family).
-    const sill = group(cabin, 'AV8-right-sill', [-0.407, 2.38, 4.5]);
-    sill.rotation.y = -(Math.PI / 2 - 0.2);
-    const sk = detailKit(sill, sill.name);
-    sk.box([0.075, 0.068, 0.01], [0, 0, 0], black);
-    sk.text('TAKEOFF', [0, 0.024, -0.0062], 0.0055, Math.PI, ink);
-    for (const [j, line] of ['FUEL', 'FLAPS', 'STO', 'TRIMS', 'DUCTS', 'CAUT LTS'].entries())
-      sk.text(line, [0, 0.0135 - j * 0.0072, -0.0062], 0.0042, Math.PI, ink);
-    for (const u of [-0.031, 0.031])
-      for (const v of [-0.028, 0.028])
-        sk.add(new T.CircleGeometry(0.0022, 8).rotateY(Math.PI), AP.alloy, [u, v, -0.0055]);
-    sk.finish();
-  }
-  // A white ring fitting on each cockpit wall just aft of the checklist plates (same photograph).
-  for (const [x, yaw] of [
-    [0.414, -Math.PI / 2],
-    [-0.404, Math.PI / 2],
-  ]) {
-    d.add(new T.TorusGeometry(0.014, 0.0032, 6, 20).rotateY(yaw), AP.white, [x, 2.36, 4.3]);
-    d.add(new T.CircleGeometry(0.0115, 16).rotateY(yaw), black, [
-      x + Math.sign(x) * 0.002,
-      2.36,
-      4.3,
-    ]);
-  }
+  ins.readout('rpm', at(777, 79, -0.0062), 'rpmPercent', 3, 0.0085, green, false, true);
+  ins.dial(
+    'nozzle-indicator',
+    at(711, 102, -0.007),
+    0.027,
+    'nozzleDegrees',
+    [
+      [0, -Math.PI / 2],
+      [120, Math.PI / 2 + 0.52],
+    ],
+    [0, 30, 60, 90, 120],
+    '',
+    { minorStep: 10, numeralHeight: 0.2 },
+  );
+  // Threat and caution captions over the left display, and the master-arm strip beside it.
+  unit('captions', 290, 104, 188, 40, {
+    screws: false,
+    rows: ['t:DAY c:CAUTION/yellow c:SAM c:AAA c:LAW k:BRT'],
+  });
+  unit('master-mode', 149, 262, 38, 184, {
+    screws: false,
+    rows: ['b:NAV/grey b:VSTL/grey b:A/G/grey', 'h/yellow', 't:ARM'].flatMap((row) =>
+      row.split(' ').map((token) => token.replace('A/G/grey', 'AG/grey')),
+    ),
+  });
+  warningScope(cabin, 'AV8-RWR', at(929, 270, -0.006), 0.031);
+  // Armament control panel under the left display and the fuel panel under the right one.
+  unit('armament', 283, 462, 270, 104, {
+    rows: [
+      { row: 'w:CCIP w:N w:2 w:1 w:60 k:MODE', h: 0.8 },
+      { row: 't:1 t:2 t:3 t:4 t:5 t:6 t:7', h: 1 },
+      { row: 'b/red b/grey b/grey b/grey b/grey b/grey b/grey b/grey', h: 0.7 },
+    ],
+  });
+  unit('fuel', 832, 462, 220, 104, {
+    title: 'FUEL',
+    rows: [
+      { row: 'w:7.6 w:3.8 w:3.8', h: 0.9 },
+      { row: 'K:TOTAL w:2.0 k:BINGO', h: 1.1 },
+    ],
+  });
+  // The centre pedestal (NATOPS FO-2, AV-8B 163853 and up): FLIR switch and miscellaneous
+  // switches, the bureau number plate, circuit breakers below.
+  unit('pedestal', 535, 655, 206, 224, {
+    rows: [
+      { row: 't:FLIR t:VRS t:MPCD c:164549/#c9cdc8', h: 1 },
+      { row: 'K:INS t:DMT t:DP', h: 1.2 },
+      { row: 'x t:PRB_HT t:MC', h: 1 },
+    ],
+  });
+  unit('pedestal-breakers', 535, 820, 206, 96, { draw: breakers(7, 3, 24) });
+
   // Dual combiner (two plates read as one glass with a seam) on black X-braced truss brackets
   // either side of the UFC (DVIDS video 917914 from the canopy rail). NATOPS gives the field as
   // 22° from 5° above the boresight down to the over-nose line at -17°. Leave a margin
@@ -1759,271 +1436,300 @@ function av8Cockpit(root, m) {
     }
   }
   // The projector under the glass, between the brackets.
-  d.box([0.28, 0.06, 0.1], at(535, -27, -0.04), black);
-  d.box([0.8, 0.03, 2.2], [0, 1.95, 3.65], black);
-  // Aft cockpit bulkhead under the shoulder quads: without it the fan face behind the plenum
-  // (turbine disc at z 2.28) showed under the head box, and the lower aft corners let the
-  // look-left/right views see out past the tub walls.
-  sheet(
-    d,
-    [
-      [-0.4, 1.94, 2.62],
-      [0.4, 1.94, 2.62],
-      [0.4, 2.51, 2.62],
-      [0.03, 2.93, 2.62],
-      [-0.03, 2.93, 2.62],
-      [-0.4, 2.51, 2.62],
-    ],
-    black,
-    [0, 0, 1],
-  );
-  // Sidewall liners follow the skin from the floor up to the canopy rail: flat tub walls inboard
-  // of the skin left the painted shoulders showing between console and sill, and the nozzle
-  // lever stood in the left one.
-  // They stand 4.5 cm in, inside the RESCUE markings, which sit within the skin.
-  cockpitLiner(d, root, {
-    zFrom: 2.64,
-    zTo: 4.7,
-    yFrom: 1.95,
-    yTo: 2.96,
-    zSteps: 12,
-    ySteps: 14,
-    inset: 0.045,
-    material: panel,
+  d.box([0.28, 0.06, 0.12], at(535, -20, -0.03), cowl);
+
+  // The tub: grey walls under a black sill that follows the canopy rail, consoles and floor.
+  const rails = canopy
+      .filter(([zz]) => zz < 5 && zz > 3)
+      .map(([zz, w, y]) => [zz, w - 0.014, y + 0.004])
+      .reverse(),
+    ahead = [4.8, 0.386, 2.61],
+    aft = 3;
+  rails.unshift([aft, 0.3, 2.95]);
+  rails.push(ahead);
+  const {
+    trim: sills,
+    ledgeAt,
+    wallAt,
+  } = fighterCell(cabin, d, {
+    rails,
+    floor,
+    deck,
+    outer: 0.426,
+    foot: 0.385,
+    inner: 0.244,
+    z: { aft, seat: 3.32, console: 4.36, front: 4.78 },
+    ledge: {
+      wide: (zz) => 0.06 - 0.05 * Math.max(0, Math.min(1, (zz - 4.25) / 0.36)),
+      drop: 0.024,
+      lip: 0.03,
+    },
+    paint: { wall, sill: cowl, deck: panel, floor: floorGrey, bulkhead: wall },
   });
-  // Close the nose behind the panel and the knee wells under it.
-  cockpitBulkhead(d, root, { z: 4.7, yFrom: 1.96, yTo: 2.66, material: panel });
+  for (const s of [-1, 1]) {
+    for (const zz of [3.5, 3.95, 4.4]) {
+      const [x, y, z] = ledgeAt(s, zz, 0.034);
+      // Set into the ledge: it rises forward, and the lugs stay clear of the eye line.
+      sillLug(sills, [x, y - 0.006, z], m.metal, black, 0.85);
+    }
+  }
+  sills.finish();
+  // The shelf behind the headrest, under the narrow tail of the canopy.
+  quad(
+    d,
+    [0.3, 2.94, aft],
+    [0.03, 2.95, 2.62],
+    [-0.03, 2.95, 2.62],
+    [-0.3, 2.94, aft],
+    cowl,
+    [0, 1, 0],
+  );
+  // On the walls: the LANDING and TAKEOFF checklist plates (lettered as in the GR9 cockpit
+  // photograph, Crown copyright OGL, Commons 45151641: the same Harrier II cockpit family), the
+  // seat-adjust and exterior-light switches, circuit breakers and the DECS box.
+  const checklist = (title, lines) => ({
+    size: [0.08, 0.074],
+    look: CONSOLE,
+    title,
+    draw: () =>
+      lines.map((line, i) => artText(line, 0, -20 + i * (52 / lines.length), 4.2)).join(''),
+  });
+  for (const [name, s, zz, y, options] of [
+    [
+      'landing',
+      1,
+      4.46,
+      2.44,
+      checklist('LANDING', ['GEAR', 'FLAPS', 'FUEL', 'BRAKES', 'STO', 'DUCTS', 'CAUT LTS']),
+    ],
+    [
+      'takeoff',
+      -1,
+      4.46,
+      2.44,
+      checklist('TAKEOFF', ['FUEL', 'FLAPS', 'STO', 'TRIMS', 'DUCTS', 'CAUT LTS']),
+    ],
+    [
+      'seat',
+      1,
+      3.98,
+      2.4,
+      { size: [0.2, 0.09], look: CONSOLE, rows: ['t:SEAT_ADJ t:EXT_LT t:H2O'] },
+    ],
+    ['cover-left', 1, 4.14, 2.58, { size: [0.36, 0.11], look: GULL }],
+    ['cover-right', -1, 4.14, 2.58, { size: [0.36, 0.11], look: GULL }],
+    ['cover-aft', 1, 3.66, 2.56, { size: [0.46, 0.16], look: GULL }],
+    ['map-case', -1, 3.66, 2.6, { size: [0.4, 0.13], look: CONSOLE, title: 'MAPS AND DATA' }],
+    ['breakers', -1, 3.52, 2.42, { size: [0.24, 0.14], look: GULL, draw: breakers(9, 5, 23) }],
+  ])
+    wallPanel(cabin, `AV8-wall-${name}`, s, wallAt(s, zz, y), options);
+  // The sloping panels ahead of the consoles. Left: emergency jettison, flaps, landing gear and
+  // antiskid (AV-8B+ photograph, Flickr 1346172320). Right: caution lights, brake and hydraulic
+  // pressure.
+  const tilt = Math.atan2(0.27, 0.075),
+    slope = (s, u, v, out = 0) => [
+      s * 0.334 + u,
+      2.2375 + v * Math.cos(tilt) + out * Math.sin(tilt),
+      4.495 + v * Math.sin(tilt) - out * Math.cos(tilt),
+    ];
+  for (const s of [-1, 1]) {
+    const mount = group(cabin, `AV8-slope-${s}`, slope(s, 0, 0));
+    mount.rotation.x = tilt;
+    controlPanel(mount, `AV8-slope-face-${s}`, {
+      rotation: [0, 0, 0],
+      size: [0.178, 0.278],
+      look: CONSOLE,
+      rows:
+        s > 0
+          ? [
+              { row: 'h:EMER_JETT/yellow x x', h: 1.2 },
+              { row: 'x x t:ANTISKID', h: 1 },
+              { row: 'x:LDG_GEAR x x', h: 0.5 },
+              { row: 'x x t:L/R_TRIM', h: 1.3 },
+            ]
+          : [
+              ...[
+                ['L FUEL', 'R FUEL', 'OIL'],
+                ['HYD 1', 'HYD 2', 'JPT'],
+                ['GEN', 'APU GEN', 'STBY TR'],
+                ['FLAPS 1', 'FLAPS 2', 'NWS'],
+                ['OXY', 'CW NOGO', 'ANTISKD'],
+              ].map((words) => ({
+                row: words.map((w) => `c:${w.replaceAll(' ', '_')}`).join(' '),
+                h: 0.5,
+              })),
+              { row: 'x x', h: 1.9 },
+            ],
+    });
+    const small = instrumentGeometry(mount, `AV8-slope${s > 0 ? 'L' : 'R'}`, { style: 'military' });
+    if (s > 0)
+      small.dial(
+        'flap-indicator',
+        [0.05, -0.094, -0.0055],
+        0.026,
+        'flapPosition',
+        [
+          [0, -2],
+          [1, 2],
+        ],
+        [0, 0.4, 0.8],
+        'FLAPS',
+        { minorStep: 0.1, tickLabels: { 0: 0, 0.4: 25, 0.8: 50 } },
+      );
+    else
+      for (const [label, x, top, reading] of [
+        ['BRAKE', 0.044, 4, 3],
+        ['HYD', -0.044, 4, 3],
+      ])
+        small.dial(
+          label,
+          [x, -0.085, -0.0055],
+          0.03,
+          'engine1',
+          [
+            [0, -2.3],
+            [top, 2.3],
+          ],
+          [0, 1, 2, 3, 4],
+          label,
+          {
+            reads: [
+              [0, 0.4],
+              [0.3, reading],
+              [1, reading],
+            ],
+          },
+        );
+    bindings.push(...small.bindings);
+    Object.assign(derived, small.derived);
+    // The structure under it, to the wall outboard and the panel ahead.
+    quad(
+      d,
+      [s * 0.244, ...slope(s, 0, -0.142, -0.002).slice(1)],
+      [s * 0.244, ...slope(s, 0, 0.165, -0.002).slice(1)],
+      [s * 0.428, ...slope(s, 0, 0.165, -0.002).slice(1)],
+      [s * 0.428, ...slope(s, 0, -0.142, -0.002).slice(1)],
+      panel,
+      [0, 1, -0.2],
+    );
+    sheet(
+      d,
+      [
+        [s * 0.244, floor, 4.36],
+        [s * 0.244, deck, 4.36],
+        [s * 0.244, 2.282, z],
+        [s * 0.244, floor, z],
+      ],
+      panel,
+      [-s, 0, 0],
+    );
+  }
+  // The gear handle out of its gate, a large light grey wheel-shaped knob on its stem, and the
+  // three green lamps over it.
+  const gate = group(cabin, 'AV8-gear-gate', slope(1, 0.05, -0.012, 0.005));
+  gate.rotation.x = tilt;
+  const gearLever = group(gate, 'AV8-gear-lever', [0, 0, -0.03]),
+    gld = detailKit(gearLever, gearLever.name);
+  gld.add(
+    place(new T.CylinderGeometry(0.0045, 0.0045, 0.034, 12), [0, 0, 0.016], [Math.PI / 2, 0, 0]),
+    m.metal,
+  );
+  gearHandleGeometry(gld, { style: 'jet', scale: 0.8, lamp: false, knobColor: P.white });
+  gld.finish();
+  bindings.push({
+    node: gearLever.name,
+    source: 'gear',
+    property: 'rotation',
+    axis: 'x',
+    scale: -0.7,
+    offset: 0.35,
+  });
+  const lamps = group(cabin, 'AV8-gear-lamps', slope(1, 0, 0.03, 0.006)),
+    ld = detailKit(lamps, lamps.name);
+  lamps.rotation.x = tilt;
+  for (const [x, y] of [
+    [0, 0.01],
+    [0.013, -0.004],
+    [-0.013, -0.004],
+  ])
+    ld.box([0.008, 0.008, 0.002], [x, y, 0], green);
+  ld.finish();
+  bindings.push({
+    node: lamps.name,
+    source: 'gearDown',
+    property: 'visible',
+    scale: 1,
+    missing: 'hide',
+  });
+
   // Side consoles, laid out from the AV-8B NATOPS cockpit foldout (A1-AV8BB-NFM-000, FO-2: AV-8B
   // 163853 and up) and its Figure 2-6 throttle nozzle quadrant, checked against the DCS AV-8B N/A
-  // cockpit (RAZBAM pocket guide; Chuck's guide). Left, fore to aft: trim, SAAHS, the throttle
-  // nozzle quadrant, fuel, exterior lights and pilot services, with the seat-adjust and
-  // exterior-lights master switches on the wall beside the fuel panel. Right: electrical, V/UHF
-  // radio set control, ACNIP, interior lights, ECS, the air vent and the NVG and video recorder
-  // stowage. Black panels, white legends, silver bats and grey knobs. Spacing follows the
-  // foldout, anchored on the throttle and nozzle lever pivots; both consoles end beside the
-  // seat, where the liner closes over them.
-  for (const side of [-1, 1]) {
-    d.box([0.18, 0.21, 1.55], [side * 0.33, 2.16, 3.7], panel);
-    const cg = group(cabin, `AV8-console-${side}`, [side * 0.33, 2.275, 3.7]);
-    cg.rotation.x = Math.PI / 2;
-    const cd = detailKit(cg, cg.name),
-      // Console frame: o across the console (+ outboard), zz the model station, h above the face.
-      L = (o, zz, h = 0) => [side * o, zz - 3.7, -h],
-      unit = (z0, z1, o0 = -0.085, o1 = 0.085, material = black, h = 0) =>
-        cd.box([o1 - o0, z1 - z0, 0.01], L((o0 + o1) / 2, (z0 + z1) / 2, h), material),
-      label = (t, o, zz, size = 0.0046, hb = 0.005, material = ink) =>
-        cd.text(t, L(o, zz, hb + 0.0006), size, Math.PI, material),
-      toggle = (o, zz, t, hb = 0.005) => {
-        cd.add(bar(L(o, zz, hb), L(o, zz + 0.005, hb + 0.016), 0.0026, 8, 0.0017), m.metal);
-        if (t) label(t, o, zz + 0.015, 0.0046, hb);
+  // cockpit (RAZBAM pocket guide; Chuck's guide). Left, fore to aft: SAAHS, the throttle nozzle
+  // quadrant, fuel, exterior lights and pilot services. Right: electrical, V/UHF radio set
+  // control, ACNIP, interior lights, ECS, the air vent and the NVG and video recorder stowage.
+  // Spacing follows the foldout, anchored on the throttle and nozzle lever pivots.
+  const bank = (s, list) =>
+    consolePanels(
+      cabin,
+      `AV8-console-${s > 0 ? 'left' : 'right'}`,
+      { x: s * 0.334, y: deck, front: 4.352, width: 0.178, look: CONSOLE },
+      list,
+    );
+  bank(1, [
+    [0.082, { rows: ['t:Q_FEEL t:ALT_HOLD t:AFC', 't:YAW t:ROLL t:PITCH'] }],
+    [
+      0.266,
+      {
+        // The throttle's slot is outboard, the raised nozzle quadrant inboard, and down the
+        // middle the JPTL, engine monitor, rudder trim and guarded manual fuel switches.
+        rows: [
+          { row: 'x t:JPTL x', h: 1 },
+          { row: 'x b:EMS/grey x', h: 0.8 },
+          { row: 'x t:TRIM x', h: 1 },
+          { row: 'x h:MAN_FUEL/yellow x', h: 1.1 },
+        ],
+        draw: () =>
+          artBox(-46, -4, 12, 224, '#08090a', 'rx="4"') +
+          ['MAX', 'MIL', 'IDLE', 'OFF']
+            .map(
+              (word, i) =>
+                artLine([-56, -96 + i * 62], [-53, -96 + i * 62], 0.9, CONSOLE.ink) +
+                artText(word, -66, -96 + i * 62, 3.6),
+            )
+            .join(''),
       },
-      knob = (o, zz, t, r = 0.0075, hb = 0.005, sides = 12) => {
-        cd.add(
-          new T.CylinderGeometry(r * 0.85, r, 0.011, sides).rotateX(-Math.PI / 2),
-          panel,
-          L(o, zz, hb + 0.0055),
-        );
-        cd.box([0.0012, r * 0.8, 0.0008], L(o, zz + r * 0.4, hb + 0.0112), AP.white);
-        if (t) label(t, o, zz + r + 0.007, 0.0046, hb);
+    ],
+    [0.108, { title: 'FUEL', rows: ['K:PROP t:PUMP_L t:PUMP_R', 't:A/R t:DUMP_L t:DUMP_R'] }],
+    [0.07, { rows: ['k:FORM t:POS t:COLL t:AUX'] }],
+    [0.21, { title: 'PILOT SERVICES', rows: ['t:OXY t:H2O o', 't:LIDS o x', 't:RPM t:EFC o'] }],
+    [0.24, { look: GULL, rows: ['x'] }],
+  ]);
+  bank(-1, [
+    [0.11, { title: 'ELEC', rows: ['d:BATT t:DC_TEST x', 't:APU t:START t:GEN t:BATT'] }],
+    [0.08, { rows: ['k:CHAN w:251.000 k:VOL'] }],
+    [
+      0.185,
+      {
+        title: 'ACNIP',
+        rows: ['w:KY t:MODE t:KY t', 'k:CODE k:MODE t:ZERO t:RVI', 'k:VOL t:MIC t:IFF t'],
       },
-      dial = (o, zz, r = 0.011) => {
-        cd.add(
-          new T.CylinderGeometry(r, r, 0.004, 16).rotateX(-Math.PI / 2),
-          black,
-          L(o, zz, 0.007),
-        );
-        cd.add(new T.TorusGeometry(r, 0.0011, 4, 16), m.metal, L(o, zz, 0.009));
-        cd.box([0.0012, r * 0.75, 0.0008], L(o, zz + r * 0.35, 0.0095), AP.white);
-      };
-    if (side === 1) {
-      // Trim: the rudder pedal shaker and landing/taxi light switches, the aileron and rudder trim
-      // indicators.
-      unit(4.352, 4.475);
-      label('TRIM', -0.05, 4.462, 0.0055);
-      toggle(0.05, 4.398, 'RPS/YAW');
-      toggle(0.01, 4.398, 'APRCH');
-      dial(-0.05, 4.437);
-      dial(-0.05, 4.386);
-      label('AIL', -0.05, 4.418, 0.004);
-      label('RUD', -0.05, 4.367, 0.004);
-      // Stability augmentation and attitude hold, just forward of the quadrant.
-      unit(4.272, 4.35);
-      for (const [o, zz, t] of [
-        [0.05, 4.322, 'Q FEEL'],
-        [0, 4.322, 'ALT HOLD'],
-        [-0.05, 4.322, 'AFC'],
-        [0.05, 4.284, 'YAW'],
-        [0, 4.284, 'ROLL'],
-        [-0.05, 4.284, 'PITCH'],
-      ])
-        toggle(o, zz, t);
-      label('SAAHS', -0.074, 4.33, 0.0042);
-      // Throttle nozzle quadrant: the throttle's slot outboard with the parking brake lever's
-      // detent beside it, the JPTL switch, EMS button, rudder trim and the striped manual fuel
-      // switch down the middle, the friction knobs aft and the raised nozzle quadrant inboard.
-      unit(4.004, 4.272);
-      cd.box([0.012, 0.232, 0.002], L(0.05, 4.14, 0.0055), AP.tread);
-      for (const o of [0.0425, 0.0575])
-        cd.box([0.0015, 0.232, 0.0015], L(o, 4.14, 0.0058), m.metal);
-      cd.box([0.006, 0.07, 0.002], L(0.077, 4.195, 0.0055), AP.tread);
-      toggle(0.021, 4.236, 'JPTL');
-      cd.add(
-        new T.CylinderGeometry(0.0055, 0.0055, 0.004, 14).rotateX(-Math.PI / 2),
-        AP.alloy,
-        L(0.021, 4.198, 0.007),
-      );
-      label('EMS', 0.021, 4.21);
-      toggle(0.021, 4.13, 'RUD TRIM');
-      unit(4.046, 4.104, 0.005, 0.037, AP.yellow, 0.0015);
-      for (let i = 0; i < 4; i++)
-        cd.add(
-          place(
-            new T.BoxGeometry(0.004, 0.034, 0.001),
-            L(0.021, 4.06 + i * 0.012, 0.0072),
-            [0, 0, 0.7],
-          ),
-          black,
-        );
-      toggle(0.021, 4.07, '', 0.0065);
-      label('MAN FUEL', 0.021, 4.037, 0.0038);
-      for (const o of [0.05, -0.035])
-        cd.add(
-          new T.CylinderGeometry(0.0078, 0.0085, 0.012, 6).rotateX(-Math.PI / 2),
-          AP.black,
-          L(o, 4.0165, 0.011),
-        );
-      // Fuel: proportioner, boost pumps, air refuelling probe and wing dump switches.
-      unit(3.896, 4.0);
-      cd.add(
-        new T.CylinderGeometry(0.0085, 0.0095, 0.011, 6).rotateX(-Math.PI / 2),
-        panel,
-        L(0.048, 3.97, 0.0105),
-      );
-      label('FUEL PROP', 0.048, 3.988, 0.0038);
-      toggle(0.002, 3.968);
-      toggle(-0.042, 3.968);
-      label('PUMP', -0.02, 3.986);
-      toggle(0.048, 3.916, 'A/R');
-      toggle(0.002, 3.916);
-      toggle(-0.042, 3.916);
-      label('DUMP', -0.02, 3.934);
-      label('FUEL', -0.074, 3.95, 0.0042);
-      // Exterior lights: formation knob, position, anti-collision and auxiliary lights.
-      unit(3.828, 3.892);
-      knob(0.05, 3.85, 'FORM', 0.0085);
-      toggle(0.012, 3.85, 'POS');
-      toggle(-0.022, 3.85, 'COLL');
-      toggle(-0.056, 3.85, 'AUX');
-      // Pilot services: oxygen, water dump, LIDS, engine RPM select and engine fuel control
-      // switches outboard, the personal services connector block and its fittings inboard.
-      unit(3.615, 3.824);
-      toggle(0.062, 3.79, 'OXY');
-      toggle(0.03, 3.79, 'H2O');
-      toggle(0.062, 3.727, 'LIDS');
-      toggle(0.062, 3.66, 'ENG RPM');
-      toggle(0.028, 3.66, 'EFC');
-      cd.add(
-        place(roundedBox([0.046, 0.062, 0.012], 0.004, 1, 1), L(-0.012, 3.727, 0.011)),
-        AP.steel,
-      );
-      cd.add(
-        new T.CylinderGeometry(0.0095, 0.0105, 0.008, 14).rotateX(-Math.PI / 2),
-        AP.alloy,
-        L(-0.012, 3.727, 0.021),
-      );
-      for (const zz of [3.79, 3.652])
-        cd.add(
-          new T.CylinderGeometry(0.0115, 0.0125, 0.016, 14).rotateX(-Math.PI / 2),
-          AP.steel,
-          L(-0.058, zz, 0.013),
-        );
-    } else {
-      // Electrical: battery voltmeter and DC test switch, then the APU generator, engine start,
-      // generator and battery switches.
-      unit(4.37, 4.475);
-      dial(-0.05, 4.448, 0.0105);
-      toggle(-0.005, 4.442, 'DC TEST');
-      label('ELEC', 0.055, 4.458, 0.0055);
-      for (const [o, t] of [
-        [-0.06, 'APU GEN'],
-        [-0.02, 'ENG ST'],
-        [0.02, 'GEN'],
-        [0.06, 'BATT'],
-      ])
-        toggle(o, 4.388, t);
-      // V/UHF radio set control: its frequency window and four knobs.
-      unit(4.29, 4.368);
-      cd.box([0.07, 0.02, 0.002], L(0, 4.345, 0.0055), panel);
-      label('251.000', 0, 4.345, 0.0075, 0.0065, black);
-      for (const [o, zz, r] of [
-        [-0.062, 4.346, 0.005],
-        [-0.055, 4.307, 0.008],
-        [0.062, 4.346, 0.0055],
-        [0.055, 4.307, 0.008],
-      ])
-        knob(o, zz, '', r);
-      label('V/UHF', 0, 4.304);
-      // ACNIP: the key display window, mode, KY, zero and IFF switches, code and mode knobs and
-      // the volume knob.
-      unit(4.1, 4.288);
-      cd.box([0.036, 0.036, 0.002], L(-0.048, 4.248, 0.0055), AP.steel);
-      toggle(-0.005, 4.252, 'MODE');
-      toggle(0.032, 4.252);
-      toggle(0.064, 4.252);
-      label('KY', 0.048, 4.27);
-      toggle(0.032, 4.198, 'ZERO');
-      toggle(0.064, 4.198, 'RVI');
-      knob(-0.06, 4.186, 'CODE', 0.0065);
-      knob(-0.032, 4.186, '', 0.0065);
-      knob(-0.05, 4.128, 'VOL', 0.0085);
-      toggle(-0.005, 4.128, 'MIC');
-      toggle(0.032, 4.128);
-      toggle(0.064, 4.128);
-      label('IFF', 0.048, 4.146);
-      label('ACNIP', -0.074, 4.215, 0.0042);
-      // Interior lights: compass/lights test, instrument, console, flood and warning knobs.
-      unit(3.955, 4.098);
-      toggle(-0.05, 4.062, 'COMP');
-      knob(0, 4.062, 'INST', 0.0085);
-      knob(0.05, 4.062, 'CONSL', 0.0085);
-      knob(0, 3.99, 'FLD', 0.0085);
-      knob(0.05, 3.99, 'WARN', 0.0085);
-      label('INTR LT', -0.05, 3.985);
-      // Environmental control: the large temperature selector, equipment, defog and pressure.
-      unit(3.81, 3.953);
-      knob(-0.035, 3.87, 'TEMP', 0.0135, 0.005, 16);
-      toggle(0.032, 3.912, 'EQUIP');
-      toggle(0.066, 3.912, 'DFOG');
-      toggle(0.05, 3.842, 'PRESS');
-      label('ECS', -0.072, 3.935, 0.0055);
-      // The air vent, then the lidded NVG and video recorder stowage, then a blank.
-      unit(3.748, 3.808);
-      for (let i = 0; i < 4; i++)
-        cd.box([0.11, 0.005, 0.004], L(0, 3.758 + i * 0.013, 0.007), AP.steel);
-      unit(3.5, 3.746);
-      cd.add(
-        place(roundedBox([0.15, 0.226, 0.02], 0.004, 1, 1), L(-0.002, 3.623, 0.015)),
-        AP.tread,
-      );
-      knob(-0.03, 3.655, 'LOCK', 0.009, 0.025);
-      toggle(0.045, 3.54, 'REC', 0.025);
-      label('NVG', 0.03, 3.69, 0.0055, 0.025);
-      unit(3.42, 3.498);
-    }
-    cd.finish();
-  }
+    ],
+    [0.14, { title: 'INTR LT', rows: ['t:COMP k:INST k:CONSL', 'x k:FLD k:WARN'] }],
+    [0.14, { title: 'ECS', rows: ['K:TEMP t:EQUIP t:DFOG', 'x t:PRESS o'] }],
+    [0.32, { look: GULL, title: 'NVG STOWAGE', rows: [{ row: 'x', h: 3 }, 'k:LOCK t:REC'] }],
+  ]);
   {
     // The raised nozzle quadrant on the left console, over the nozzle lever's pivot, with the
     // short-takeoff stop's mushroom knob on its scale strip.
     const onBand = nozzleQuadrant(d, {
-      xs: [0.262, 0.285, 0.295, 0.326],
-      y: 2.28,
+      xs: [0.256, 0.283, 0.297, 0.326],
+      y: deck + 0.004,
       zc: 4.14,
       half: 0.11,
-      rise: 0.022,
+      rise: 0.024,
       strip: black,
-      scale: m.metal,
-      ticks: AP.legend,
+      scale: panel,
+      ticks: P.legend,
     });
     const { at: sto, angle } = onBand(Math.asin(-0.066 / 0.3), 0.31);
     d.add(
@@ -2042,50 +1748,28 @@ function av8Cockpit(root, m) {
         sto,
         [angle, 0, 0],
       ),
-      AP.black,
+      P.black,
     );
-    // Seat-adjust and exterior-lights master switches on the wall beside the fuel panel.
-    d.box([0.01, 0.06, 0.088], [0.424, 2.336, 3.94], black);
-    for (const [zz, t] of [
-      [3.962, 'SEAT ADJ'],
-      [3.918, 'EXT LT'],
-    ]) {
-      d.add(bar([0.419, 2.33, zz], [0.403, 2.336, zz], 0.0026, 8, 0.0017), m.metal);
-      d.text(t, [0.4185, 2.352, zz], 0.0042, -Math.PI / 2, ink);
-    }
   }
-  // SJU-4-style seat structure, harness and center stick. Detail dimensions are estimates.
-  const sg = group(cabin, 'AV8-seat', [0, 2.14, 3.78]);
-  sg.rotation.x = -0.18;
-  const sd = detailKit(sg, sg.name);
-  beveledBox(sd, [0.43, 0.12, 0.48], [0, 0, 0.2], seat);
-  beveledBox(sd, [0.43, 0.66, 0.13], [0, 0.37, -0.07], seat);
-  beveledBox(sd, [0.28, 0.26, 0.17], [0, 0.87, -0.09], black);
-  for (const side of [-1, 1]) {
-    sd.rod([side * 0.23, -0.1, -0.16], [side * 0.23, 0.93, -0.16], 0.023, m.metal);
-    sheet(
-      sd,
-      [
-        [side * 0.1, 0.68, 0.01],
-        [side * 0.15, 0.68, 0.01],
-        [side * 0.08, 0.11, 0.11],
-        [side * 0.03, 0.11, 0.11],
-      ],
-      belt,
-      [0, 0, 1],
-    );
-    sd.box([0.13, 0.03, 0.23], [side * 0.16, 0.09, 0.17], belt);
-  }
-  sd.box([0.239, 0.018, 0.047], [0, 0.097, 0.16], belt);
-  sd.box([0.055, 0.04, 0.025], [0, 0.12, 0.16], m.metal);
-  sd.ring(0.045, 0.008, [0, 0.13, 0.43], amber);
+  // The footwell's heel plates.
+  for (const s of [-1, 1]) d.box([0.2, 0.006, 0.36], [s * 0.17, floor + 0.004, 4.44], cowl);
+  // SJU-4-family ejection seat in olive, its yellow and black loop handle between the thighs.
+  const sg = group(cabin, 'AV8-seat', [0, 2.22, 3.66]),
+    sd = detailKit(sg, sg.name);
+  crewSeat(sd, 'martin', {
+    floor: 2.22 - floor,
+    palette: {
+      cushion: mat('AV8-upholstery', '#565a42', { roughness: 0.94 }),
+      shell: mat('AV8-seat-shell', '#2b2f31', { roughness: 0.75 }),
+      strap: mat('AV8-harness', '#8b8f7d', { roughness: 0.95 }),
+    },
+  });
   sd.finish();
   // Center stick: the B-8-family grip (trim, bomb release, castle switch, trigger) on a slim
   // column out of a short boot, with the stick-mounted nosewheel-steering button.
-  const P = partPalette();
-  const stick = group(cabin, 'AV8-stick', [0, 2.0, 4.3]),
+  const stick = group(cabin, 'AV8-stick', [0, floor, 4.3]),
     st = detailKit(stick, stick.name);
-  stickGeometry(st, { style: 'b8', height: 0.4, rake: -0.05, shaft: 0.012, scale: 1.0 });
+  stickGeometry(st, { style: 'b8', height: 0.44, rake: -0.05, shaft: 0.012, scale: 1.0 });
   st.add(
     lathe(
       [
@@ -2096,7 +1780,7 @@ function av8Cockpit(root, m) {
       14,
     ),
     P.steel,
-    [0, 0.3, -0.037],
+    [0, 0.33, -0.037],
   );
   st.finish();
   bindings.push(
@@ -2107,7 +1791,7 @@ function av8Cockpit(root, m) {
     ['throttle', 0.38, 'power', 0.7],
     ['nozzle-lever', 0.29, 'thrustVector', -0.9],
   ]) {
-    const g = group(cabin, `AV8-${name}`, [x, 2.29, 4.14]),
+    const g = group(cabin, `AV8-${name}`, [x, deck + 0.01, 4.14]),
       dd = detailKit(g, g.name);
     // The throttle carries the HOTAS grip; the nozzle lever inboard of it is a slim stalk with a
     // ball knob, out of the raised nozzle quadrant.
@@ -2124,7 +1808,7 @@ function av8Cockpit(root, m) {
     });
   }
   for (const side of [-1, 1]) {
-    const g = group(cabin, `AV8-pedal-${side}`, [side * 0.13, 2.06, 4.6]),
+    const g = group(cabin, `AV8-pedal-${side}`, [side * 0.17, 2.04, 4.6]),
       dd = detailKit(g, g.name);
     harrierPedal(dd);
     dd.finish();
@@ -2139,16 +1823,16 @@ function av8Cockpit(root, m) {
   {
     // Parking brake lever: a flat black paddle in its detent slot just outboard of the throttle
     // (NATOPS 2.17.6.1, "outboard of the throttle"; Figure 2-6; DCS cockpit). Aft is ON.
-    const brake = group(cabin, 'AV8-park-brake', [0.407, 2.281, 4.205]);
+    const brake = group(cabin, 'AV8-park-brake', [0.411, deck + 0.004, 4.205]);
     brake.userData.aircraftControl = {
       action: 'brake',
       motion: { property: 'rotation', axis: 'x', scale: -0.45 },
     };
     const bk = detailKit(brake, brake.name);
-    bk.add(bar([0, -0.004, 0], [0, 0.022, 0.004], 0.0028, 10), AP.steel);
+    bk.add(bar([0, -0.004, 0], [0, 0.022, 0.004], 0.0028, 10), P.steel);
     bk.add(
       place(roundedBox([0.007, 0.03, 0.026], 0.003), [0, 0.034, 0.006], [0.15, 0, 0]),
-      AP.black,
+      P.black,
     );
     bk.finish();
   }
@@ -2156,43 +1840,52 @@ function av8Cockpit(root, m) {
     // Fuel shutoff handle on the wall aft of the left console, over the pilot services panel
     // (NATOPS FO-2 item 8; DCS cockpit): a yellow-and-black striped grip on a short arm out of
     // its pivot box, the DECS enable switch on the box. Down is ON.
-    d.box([0.026, 0.07, 0.07], [0.407, 2.395, 3.6], black);
-    d.add(bar([0.394, 2.422, 3.585], [0.379, 2.427, 3.586], 0.0026, 8, 0.0017), m.metal);
-    d.text('DECS', [0.3935, 2.44, 3.585], 0.0042, -Math.PI / 2, ink);
-    const fuel = group(cabin, 'AV8-fuel-shutoff', [0.392, 2.39, 3.625]);
+    d.box([0.026, 0.07, 0.07], [0.402, 2.355, 3.6], black);
+    d.add(bar([0.389, 2.382, 3.585], [0.374, 2.387, 3.586], 0.0026, 8, 0.0017), m.metal);
+    const fuel = group(cabin, 'AV8-fuel-shutoff', [0.387, 2.35, 3.625]);
     fuel.userData.aircraftControl = {
       action: 'engine',
       motion: { property: 'rotation', axis: 'x', scale: 0.5, offset: -0.25 },
     };
     const fk = detailKit(fuel, fuel.name),
       ax = (zz) => -0.003 - ((zz - 0.05) / 0.068) * 0.004;
-    fk.add(bar([0, 0, -0.01], [-0.003, 0, 0.05], 0.0045, 12), AP.alloy);
-    fk.add(bar([-0.003, 0, 0.05], [-0.007, 0, 0.118], 0.0088, 12), AP.yellow);
+    fk.add(bar([0, 0, -0.01], [-0.003, 0, 0.05], 0.0045, 12), P.alloy);
+    fk.add(bar([-0.003, 0, 0.05], [-0.007, 0, 0.118], 0.0088, 12), P.yellow);
     for (let i = 0; i < 3; i++) {
       const z0 = 0.058 + i * 0.02;
-      fk.add(bar([ax(z0), 0, z0], [ax(z0 + 0.008), 0, z0 + 0.008], 0.0091, 12), AP.black);
+      fk.add(bar([ax(z0), 0, z0], [ax(z0 + 0.008), 0, z0 + 0.008], 0.0091, 12), P.black);
     }
-    fk.add(bar([-0.007, 0, 0.118], [-0.0072, 0, 0.122], 0.004, 10), AP.alloy);
+    fk.add(bar([-0.007, 0, 0.118], [-0.0072, 0, 0.122], 0.004, 10), P.alloy);
     fk.finish();
   }
   d.finish();
   // Where the controls are (AV-8B NATOPS cockpit, FO-2 and Figure 2-6; AV-8B+ photographs): the
-  // flap mode switch at the top of the lower left panel, the speed brake switch on the throttle
-  // grip's inboard thumb shelf and the canopy handle on the right sill. The parking brake lever
-  // and the fuel shutoff handle are modelled above.
+  // flap mode switch beside the gear handle, the speed brake switch on the throttle grip's
+  // inboard thumb shelf and the canopy handle on the right wall. The parking brake lever and the
+  // fuel shutoff handle are modelled above.
+  const lock = wallAt(-1, 4.02, 2.46).at;
   const stations = [
-    { action: 'flaps', style: 'toggle', scale: 1.15, at: at(272, 614, -0.0065) },
+    {
+      action: 'flaps',
+      style: 'toggle',
+      scale: 1.15,
+      at: slope(1, 0, 0.092, 0.004),
+      rotation: [tilt, 0, 0],
+      label: 'FLAPS',
+      labelAt: [0, 0.026, -0.001],
+      labelHeight: 0.0055,
+    },
     {
       action: 'speedBrake',
       style: 'slider',
       parent: 'AV8-throttle',
-      at: [0.356, 2.422, 4.156],
+      at: [0.356, deck + 0.142, 4.156],
       rotation: [Math.PI / 2, 0, -0.3],
     },
     {
       action: 'canopy',
       style: 'canopy',
-      at: [-0.455, 2.42, 4.0],
+      at: [lock[0] + 0.004, lock[1], lock[2]],
       rotation: [0, -Math.PI / 2, 0],
       label: 'CANOPY',
       labelAt: [0, -0.03, -0.002],

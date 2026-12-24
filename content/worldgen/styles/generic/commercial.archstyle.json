@@ -117,7 +117,11 @@
     },
     "roof": {
       "choices": [
-        { "ref": "matgraph:molen.worldgen.material.membrane", "weight": 3 },
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 3,
+          "palette": "membrane"
+        },
         { "ref": "matgraph:molen.worldgen.material.gravel", "weight": 1 }
       ],
       "palette": "roof",
@@ -153,6 +157,17 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        { "color": "#f1f6fb", "weight": 4 },
+        { "color": "#dbe1e6", "weight": 5 },
+        { "color": "#abb0b4", "weight": 4 },
+        { "color": "#767a80", "weight": 3 },
+        { "color": "#595d63", "weight": 2 },
+        { "color": "#867f70", "weight": 1 }
+      ],
+      "jitter": { "hue": 0.004, "saturation": 0.02, "lightness": 0.04 }
+    },
     "wall": {
       "entries": [
         { "color": "#d2cec5", "weight": 4, "name": "light concrete" },
@@ -186,9 +201,9 @@
     },
     "roof": {
       "entries": [
-        { "color": "#a9a59c", "weight": 3, "name": "gravel" },
-        { "color": "#c4c0b6", "weight": 2, "name": "membrane" },
-        { "color": "#d3d0c9", "weight": 1, "name": "white membrane" }
+        { "color": "#adadad", "weight": 3, "name": "gravel" },
+        { "color": "#c8c9c7", "weight": 2, "name": "membrane" },
+        { "color": "#d7d9db", "weight": 1, "name": "white membrane" }
       ],
       "jitter": { "hue": 0, "saturation": 0.02, "lightness": 0.04 }
     },

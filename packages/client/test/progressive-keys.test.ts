@@ -72,6 +72,12 @@ function rig(profile: NavigationProfileName, pads: InputGamepad[] = []) {
     capsLock(on: boolean) {
       caps = on;
     },
+    /** Bind Shift to nothing in `name`, which makes it the progressive modifier there. */
+    freeShift(name: NavigationProfileName) {
+      const current = source.map.getProfile(name);
+      const { ShiftLeft: _left, ShiftRight: _right, ...bindings } = current.bindings;
+      source.map.defineProfile(name, { ...current, bindings });
+    },
   };
 }
 
@@ -116,7 +122,7 @@ describe('progressive keys', () => {
   });
 
   it('keeps plain keys at the stop and decides each press when it goes down', () => {
-    const { down, up, frame, capsLock } = rig('pilot');
+    const { down, up, frame } = rig('pilot');
     down('KeyD');
     const plain = frame(1 / 60);
     expect(plain.move.right).toBe(1);
@@ -145,16 +151,23 @@ describe('progressive keys', () => {
     up('KeyW');
     up('ShiftLeft');
     expect(frame(1 / 60).move.forward).toBe(0);
-    // Caps Lock on makes every press progressive.
+  });
+
+  it.each(['walk', 'drive', 'pilot'] as const)('ignores Caps Lock in %s', (profile) => {
+    const { source, down, up, frame, capsLock } = rig(profile);
     capsLock(true);
+    down('CapsLock');
     down('KeyW');
-    expect(frame(0.5).move.forward).toBeCloseTo(0.4, 6);
+    const pushed = frame(0.5);
+    expect(pushed.move.forward).toBe(1);
+    expect(pushed.progressive).toBeUndefined();
     up('KeyW');
-    expect(frame(1).move.forward).toBeCloseTo(0.4, 6);
+    expect(frame(1 / 60).move.forward).toBe(0);
+    source.dispose();
   });
 
   it('leaves Shift to run and to the handbrake on foot and in a vehicle', () => {
-    const { source, down, up, frame, capsLock } = rig('walk');
+    const { source, down, up, frame, freeShift } = rig('walk');
     down('ShiftLeft');
     down('KeyW');
     const running = frame(0.5);
@@ -172,17 +185,15 @@ describe('progressive keys', () => {
     expect(sliding.sprint).toBe(true);
     up('KeyD');
     up('ShiftLeft');
-    // Caps Lock is the way to progressive there.
-    capsLock(true);
+    // Bind Shift to nothing in either and it makes presses progressive there too.
+    freeShift('drive');
+    down('ShiftLeft');
     down('KeyD');
     expect(frame(0.5).move.right).toBeCloseTo(0.4, 6);
     up('KeyD');
-    capsLock(false);
-    // Bind Shift to nothing on foot and it makes presses progressive there too.
+    up('ShiftLeft');
     source.setProfile('walk');
-    const walk = source.map.getProfile('walk');
-    const { ShiftLeft: _run, ...bindings } = walk.bindings;
-    source.map.defineProfile('walk', { ...walk, bindings });
+    freeShift('walk');
     down('ShiftLeft');
     down('KeyW');
     expect(frame(0.5).move.forward).toBeCloseTo(0.4, 6);
@@ -213,8 +224,9 @@ describe('progressive keys', () => {
   });
 
   it('counts a tap that comes and goes between two frames', () => {
-    const { down, up, frame, capsLock } = rig('drive');
-    capsLock(true);
+    const { down, up, frame, freeShift } = rig('drive');
+    freeShift('drive');
+    down('ShiftLeft');
     down('KeyW');
     frame(1);
     up('KeyW');
@@ -274,8 +286,10 @@ describe('progressive keys', () => {
   });
 
   it('centres everything on focus loss and profile changes, and keeps the cameras direct', () => {
-    const { surface, source, down, up, frame, capsLock } = rig('walk');
-    capsLock(true);
+    const { surface, source, down, up, frame, freeShift } = rig('walk');
+    freeShift('walk');
+    freeShift('drive');
+    down('ShiftLeft');
     down('KeyW');
     frame(0.5);
     up('KeyW');
@@ -284,12 +298,15 @@ describe('progressive keys', () => {
     surface.emit('blur', {});
     surface.emit('focus', {});
     expect(frame(0.1).move.forward).toBe(0);
+    down('ShiftLeft');
     down('KeyQ');
     frame(0.5);
     up('KeyQ');
     expect(frame(0.1).move.right).toBeCloseTo(-0.4, 6);
     source.setProfile('drive');
     expect(frame(0.1).move.right).toBe(0);
+    up('ShiftLeft');
+    down('ShiftLeft');
     down('KeyE');
     const leaning = frame(0.5);
     expect(leaning.lean).toBeCloseTo(0.4, 6);
@@ -409,17 +426,6 @@ describe('input map key sources', () => {
     expect(map.deviceValue('move')).toBe(0);
     expect(events).toHaveLength(3);
     off();
-    map.dispose();
-  });
-
-  it('reads Caps Lock from key events', () => {
-    const target = new FakeSurface();
-    const map = new InputMap({ bindings: {}, target });
-    expect(map.capsLock).toBe(false);
-    target.emit('keydown', { code: 'CapsLock', getModifierState: () => true });
-    expect(map.capsLock).toBe(true);
-    target.emit('keyup', { code: 'KeyA', getModifierState: () => false });
-    expect(map.capsLock).toBe(false);
     map.dispose();
   });
 });

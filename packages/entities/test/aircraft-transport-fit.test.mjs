@@ -15,6 +15,8 @@ const transports = [
   'gulfstream-g650er',
   'embraer-e175',
   'dash-8-q400',
+  // Its own generator, on the same kits.
+  'airliner',
 ];
 describe.each(['source', 'runtime'])('transport fit (%s)', (version) => {
   it.each(
@@ -76,7 +78,9 @@ describe.each(['source', 'runtime'])('transport fit (%s)', (version) => {
     }
     const extent = new Box3().setFromObject(root).getSize(new Vector3());
     expect(Math.abs(extent.x - spec.span)).toBeLessThan(0.16);
-    for (const name of ['engine-1', 'engine-2']) {
+    for (const name of slug === 'airliner'
+      ? ['engine-left', 'engine-right']
+      : ['engine-1', 'engine-2']) {
       const engine = root.getObjectByName(name);
       expect(engine).toBeDefined();
       expect(new Box3().setFromObject(engine).min.y).toBeGreaterThan(0.4);

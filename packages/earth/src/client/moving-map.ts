@@ -1487,12 +1487,13 @@ export class EarthMapScreen {
 
   /**
    * Keep the map on `model`'s screen (undefined: on none), and paint it around `pose` when `paint`
-   * and due. `find` is asked once per model, and `view` (over the constructor's options: a boat's
+   * and due. `find` is asked once per model, for a face to lay a screen on or for a screen the
+   * model already has (a glass cockpit's own map page), and `view` (over the constructor's options: a boat's
    * chart plotter) read then.
    */
   update(
     model: THREE.Object3D | undefined,
-    find: (model: THREE.Object3D) => VehicleDisplay | undefined,
+    find: (model: THREE.Object3D) => VehicleDisplay | VehicleScreen | undefined,
     pose: EarthMovingMapPose | undefined,
     paint: boolean,
     view?: EarthMovingMapViewOptions,
@@ -1501,7 +1502,12 @@ export class EarthMapScreen {
     if (model === undefined) return;
     if (this.fitted === undefined) {
       const display = find(model);
-      const screen = display === undefined ? undefined : createVehicleScreen(model, display);
+      const screen =
+        display === undefined
+          ? undefined
+          : 'context' in display
+            ? display
+            : createVehicleScreen(model, display);
       const drawing =
         screen === undefined
           ? undefined

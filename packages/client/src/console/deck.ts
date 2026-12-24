@@ -922,8 +922,12 @@ export function aircraftDeck(subject: ConsoleAircraftSubject, context: DeckConte
     });
   }
 
-  // The aircraft's own airspeed and altitude dials, in a chase view.
-  const views = createAircraftInstrumentViews({ model, spec });
+  // The aircraft's own airspeed and altitude dials, or its glass display's scales, in a chase view.
+  const views = createAircraftInstrumentViews({
+    model,
+    spec,
+    ...(visual.displays ? { displays: visual.displays } : {}),
+  });
   for (const view of views)
     items.push({
       id: view.kind,

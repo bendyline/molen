@@ -1,0 +1,96 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 19,
+  "nodes": [
+    {
+      "id": "sheet",
+      "type": "noise",
+      "params": { "kind": "simplex", "octaves": 4, "scale": 10, "seedOffset": 8 }
+    },
+    {
+      "id": "base",
+      "type": "ramp",
+      "input": "sheet",
+      "params": { "stops": [{ "t": 0, "color": "#f6f6f4" }, { "t": 1, "color": "#ffffff" }] }
+    },
+    {
+      "id": "roll",
+      "type": "bricks",
+      "params": { "rows": 2, "cols": 1, "mortarWidth": 0, "offset": 0.5, "output": "row" }
+    },
+    {
+      "id": "seams",
+      "type": "ramp",
+      "input": "roll",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#cfcfcb" },
+          { "t": 0.02, "color": "#e2e2de" },
+          { "t": 0.04, "color": "#fafaf8" },
+          { "t": 0.055, "color": "#ffffff" },
+          { "t": 1, "color": "#ffffff" }
+        ]
+      }
+    },
+    {
+      "id": "laps",
+      "type": "bricks",
+      "params": { "rows": 2, "cols": 1, "mortarWidth": 0.004, "offset": 0.5 }
+    },
+    {
+      "id": "end-laps",
+      "type": "ramp",
+      "input": "laps",
+      "params": { "stops": [{ "t": 0, "color": "#d2d2ce" }, { "t": 1, "color": "#ffffff" }] }
+    },
+    {
+      "id": "ponding-noise",
+      "type": "noise",
+      "params": { "kind": "simplex", "octaves": 3, "scale": 3, "seedOffset": 21 }
+    },
+    {
+      "id": "ponding",
+      "type": "levels",
+      "input": "ponding-noise",
+      "params": { "outMin": 0.92, "outMax": 1 }
+    },
+    {
+      "id": "grime-noise",
+      "type": "noise",
+      "params": { "kind": "simplex", "octaves": 3, "scale": 5, "seedOffset": 13 }
+    },
+    {
+      "id": "grime",
+      "type": "levels",
+      "input": "grime-noise",
+      "params": { "outMin": 0.92, "outMax": 1 }
+    },
+    {
+      "id": "seamed",
+      "type": "blend",
+      "inputs": { "a": "base", "b": "seams" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "lapped",
+      "type": "blend",
+      "inputs": { "a": "seamed", "b": "end-laps" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "stained",
+      "type": "blend",
+      "inputs": { "a": "lapped", "b": "ponding" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "stained", "b": "grime" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "rough", "type": "const", "params": { "value": 0.88 } }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough" }
+}

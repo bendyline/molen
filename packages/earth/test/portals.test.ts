@@ -494,6 +494,22 @@ describe('cab rides', () => {
     expect(changes).toEqual(['ride:outside', 'ride:inside', 'out', 'wait', 'in', 'end:arrived']);
   });
 
+  it('rides the cab from a named stop, wherever the walker stands', () => {
+    const t = tower(withCar());
+    const portals = new EarthPortals();
+    portals.bind(t.scene);
+    const [x, , z] = portalModelToWorld(t.frame, [70, 0, 0]);
+    const walker = standing(x, z);
+    expect(portals.reach(walker.feet)).toBeUndefined();
+    expect(portals.travel('test.tower/elevator', 'deck', { from: 'nowhere' })).toBe(false);
+    expect(portals.travel('test.tower/elevator', 'deck', { from: 'deck' })).toBe(false);
+    expect(portals.travel('test.tower/elevator', 'deck', { from: 'base' })).toBe(true);
+    expect(portals.transit).toMatchObject({ phase: 'ride', from: { id: 'base' } });
+    expect(ride(portals, walker).length).toBeGreaterThan(30);
+    run(portals, walker, 3);
+    expect(walker.feet.y).toBeCloseTo(DECK, 1);
+  });
+
   it('rides down from inside first, and skips the rest of a ride', () => {
     const t = tower(withCar(30));
     const portals = new EarthPortals();

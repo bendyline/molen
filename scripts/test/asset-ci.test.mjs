@@ -113,15 +113,44 @@ test('every CI job that restores GLBs waits for the workflow that publishes them
   );
 });
 
-test('a bundle is built once, whoever asks, and a published one is not built at all', () => {
+test('a newer push stops the checks of the one before it, never its asset build', () => {
+  const jobs = workflowJobs('ci.yml');
+  const groups = new Set();
+  for (const [id, job] of jobs) {
+    if (id !== 'check' && !job.includes('restore-assets')) {
+      assert.doesNotMatch(job, /^ {4}concurrency:/m, `${id} runs to its end`);
+      continue;
+    }
+    // Only a pull request's runs share a group: the run id is main's and a release's own.
+    const group = job.match(
+      /^ {4}concurrency:\n {6}group: (\S.*)-\$\{\{ github\.event\.pull_request\.number \|\| github\.run_id \}\}\n {6}cancel-in-progress: true$/m,
+    )?.[1];
+    assert.ok(group, `${id} is cancelled by a newer push`);
+    assert.ok(!groups.has(group), `${id} shares ${group} with another job of its own run`);
+    groups.add(group);
+    // Shards run beside each other, so each has a group.
+    if (job.includes('matrix:')) assert.match(group, /matrix\.shard/);
+    // A run that waited for its bundle must not cancel the checks of a newer commit.
+    if (id === 'check') continue;
+    assert.ok(needs(job).includes('newest'), `${id} waits for newest`);
+    assert.match(job, /^ {4}if: .*needs\.newest\.outputs\.newest == 'true'$/m, id);
+  }
+  // It asks after the wait, not before it.
+  assert.ok(needs(jobs.get('newest')).includes('assets'));
+  // Release calls CI with `contents` alone; a job that asks for more would fail the whole call.
+  assert.doesNotMatch(jobs.get('newest'), /permissions:/);
+});
+
+test('a branch builds one bundle at a time, and a published one is not built at all', () => {
   const { key, build } = Object.fromEntries(workflowJobs('assets.yml'));
   assert.match(key, /published: \$\{\{ steps\.state\.outputs\.published \}\}/);
   assert.match(build, /if: needs\.key\.outputs\.published != 'true'/);
-  // The group is the bundle: a pull request, its merge and a rerun wait for one build. Cancelling
-  // the one that is running would throw its work away.
+  // The group is the branch, so a push waits for the build before it and starts from its bundle.
+  // On main it is the bundle: one group there would let a push cancel a release's waiting build.
+  // Cancelling the one that is running would throw its work away.
   assert.match(
-    build,
-    /concurrency:\n\s+group: asset-bundle-\$\{\{ needs\.key\.outputs\.release \}\}\n\s+cancel-in-progress: false/,
+    build.replace(/\s+/g, ' '),
+    /concurrency: group: >- asset-bundle-\$\{\{ github\.head_ref \|\| \(github\.ref != 'refs\/heads\/main' && github\.ref_name\) \|\| needs\.key\.outputs\.release \}\} cancel-in-progress: false/,
   );
   // Whoever waited asks again, and every step that builds depends on that answer.
   const steps = stepsOf(build);

@@ -465,6 +465,36 @@ describe('semantic adapter', () => {
     expect(batch.tier).toBe(0);
   });
 
+  it('tells footpaths from roads for the plants beside them', () => {
+    const tile = tileFixture();
+    const across = tile.transportation[0]?.lines ?? [];
+    tile.transportation.push(
+      { id: 8, class: 'path', subclass: 'footway', lines: across },
+      { id: 9, class: 'minor_road', subclass: 'service', lines: across },
+    );
+    const { scatter } = semanticTileToBatch(tile, geometryAt(-122.03, 47.61), { pack });
+    const kinds = scatter?.exclusions.map((entry) => entry.kind);
+    expect(kinds?.filter((kind) => kind === 'paths')).toHaveLength(1);
+    expect(kinds?.filter((kind) => kind === 'roads')).toHaveLength(2);
+  });
+
+  it('keeps plants off the ground a placed landmark stands on, though the map has no building', () => {
+    const outer: [number, number][] = [
+      [0.4, 0.4],
+      [0.6, 0.4],
+      [0.6, 0.6],
+      [0.4, 0.6],
+    ];
+    const geom = geometryAt(-122.03, 47.61);
+    const { scatter } = semanticTileToBatch(tileFixture(), geom, {
+      pack,
+      landmarkGround: [{ outer }],
+    });
+    const landmarks = scatter?.exclusions.filter((entry) => entry.kind === 'landmarks');
+    expect(landmarks).toHaveLength(1);
+    expect(landmarks?.[0]?.ring?.[0]).toEqual([0.4 * geom.size, 0.4 * geom.size]);
+  });
+
   it('starts coarser detail tiers from the tier offset', () => {
     const geom = { ...geometryAt(-122.03, 47.61), levelBelowMax: 1 };
     expect(semanticTileToBatch(tileFixture(), geom, { pack }).tier).toBe(1);

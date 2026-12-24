@@ -74,6 +74,7 @@ import { PATH_SURFACE_LIFT, ROAD_SURFACE_LIFT, transportKind } from './transport
 import {
   findTerrainTunnelPortals,
   isInferredTerrainTunnel,
+  linkTerrainTunnelCuttings,
   TERRAIN_TUNNEL_CUTTING_REACH,
   TERRAIN_TUNNEL_INWARD_REACH,
   TERRAIN_TUNNEL_TROUGH_MAX,
@@ -383,8 +384,22 @@ interface SolveEntry {
   watch?: ((waiter: AbortSignal) => void) | undefined;
 }
 
-/** Numbers to a station of a `SolvedWay`: world x and z, elevation, flatness, anchor, ground. */
+/**
+ * Numbers to a station of a `SolvedWay`: world x and z, elevation, flatness, anchor, ground,
+ * bank in x and in z, and where its ground is in x and in z.
+ */
 const SOLVED_STRIDE = ROAD_SEPARATION_WAY_STRIDE;
+/** What such a station holds past its position, or a point between two of them. */
+type SolvedStation = [
+  elevation: number,
+  flatness: number,
+  anchor: number,
+  ground: number,
+  bankX: number,
+  bankZ: number,
+  anchorX: number,
+  anchorZ: number,
+];
 /** How near a segment a point is on it, meters. */
 const SOLVED_REACH = ROAD_SEPARATION_REACH;
 const roadSignature = roadSeparationSignature;
@@ -653,8 +668,11 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         }
       }
       const profiles = roadProfiles(ground, lines, Float64Array.from(open));
-      return seeds.map((seed) =>
-        terrainTunnelCutting(seed, ground, approachProfile(profiles, seed.approach)),
+      return linkTerrainTunnelCuttings(
+        seeds,
+        seeds.map((seed) =>
+          terrainTunnelCutting(seed, ground, approachProfile(profiles, seed.approach)),
+        ),
       );
     })().catch(() => undefined);
     void work.then((value) => {
@@ -952,8 +970,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     return remember(solves, key, entry, kept(64)).promise;
   };
   /**
-   * The height a solve gave a road at a world position, with how level its cross-section is
-   * and how much it follows the drawn ground: the station of a way of that kind within half a
+   * The height a solve gave a road at a world position, with how level its cross-section is, how
+   * much it follows the drawn ground and how far it is banked: the station of a way of that kind within half a
    * meter, running along one of `directions` (unit vectors: the road's segments that meet
    * there, both of them at a bend). Where two ways meet there (a road cut at a tile edge), the
    * higher, as joined roads agree. Undefined when the solve has no such road there.
@@ -964,13 +982,13 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     z: number,
     directions: readonly (readonly [number, number])[],
     signature: string,
-  ): [elevation: number, flatness: number, anchor: number, ground: number] | undefined => {
+  ): SolvedStation | undefined => {
     const index = solved.cells;
     if (!index) return undefined;
     const [from, to] = roadSeparationCellRange(index, x, z);
     const list = index.cells;
     let nearest = SOLVED_REACH;
-    let found: [number, number, number, number] | undefined;
+    let found: SolvedStation | undefined;
     for (let k = from; k < to; k += 2) {
       const way = solved.ways[list[k] as number] as SolvedWay;
       if (way.signature !== signature) continue;
@@ -998,7 +1016,15 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const elevation = value(2);
       if (found && distance > nearest - 0.05 && elevation <= found[0]) continue;
       nearest = Math.min(nearest, distance);
-      found = [elevation, value(3), value(4), value(5)];
+      // The ground it rests on: the nearer station's, seen from here.
+      const by = at + (t < 0.5 ? 0 : SOLVED_STRIDE);
+      let restX = way.data[by + 8] as number,
+        restZ = way.data[by + 9] as number;
+      if (restX !== 0 || restZ !== 0) {
+        restX += (way.data[by] as number) - x;
+        restZ += (way.data[by + 1] as number) - z;
+      }
+      found = [elevation, value(3), value(4), value(5), value(6), value(7), restX, restZ];
     }
     return found;
   };
@@ -1179,12 +1205,21 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             sample.flatness,
             sample.anchor ?? 0,
             sample.ground ?? 0,
+            sample.bankX ?? 0,
+            sample.bankZ ?? 0,
+            sample.anchorX ?? 0,
+            sample.anchorZ ?? 0,
           ];
           let weight = own,
             elevation = own * mine[0],
             flatness = own * mine[1],
             anchor = own * mine[2],
-            ground = own * mine[3];
+            ground = mine[3],
+            bankX = own * mine[4],
+            bankZ = own * mine[5],
+            most = own,
+            anchorX = mine[6],
+            anchorZ = mine[7];
           for (const [slot, solved] of around) {
             const dx = (slot % 3) - 1,
               dz = Math.floor(slot / 3) - 1;
@@ -1195,22 +1230,36 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
               solvedAt(solved, x, z, directions, signature) ??
               (piece.bridge || sample.ground === undefined
                 ? undefined
-                : ([sample.ground + lift, 0, 1, sample.ground] as const));
+                : ([sample.ground + lift, 0, 1, sample.ground, 0, 0, 0, 0] as const));
             if (!value) continue;
             weight += theirs;
             elevation += theirs * value[0];
             flatness += theirs * value[1];
             anchor += theirs * value[2];
-            ground += theirs * value[3];
+            bankX += theirs * value[4];
+            bankZ += theirs * value[5];
+            // It rests on the ground the grading with most say has it rest on: halfway between
+            // two such places lies ground that is neither.
+            if (
+              theirs > most + 1e-9 ||
+              (theirs > most - 1e-9 &&
+                (value[6] < anchorX || (value[6] === anchorX && value[7] < anchorZ)))
+            ) {
+              most = theirs;
+              ground = value[3];
+              anchorX = value[6];
+              anchorZ = value[7];
+            }
           }
           if (weight <= 0) return sample;
           return {
             ...sample,
             elevation: elevation / weight,
             flatness: flatness / weight,
-            // What a deck's landing was graded over is each grading's own reading too.
             ...(sample.anchor !== undefined ? { anchor: anchor / weight } : {}),
-            ...(sample.ground !== undefined ? { ground: ground / weight } : {}),
+            ...(sample.ground !== undefined ? { ground } : {}),
+            ...(bankX !== 0 || bankZ !== 0 ? { bankX: bankX / weight, bankZ: bankZ / weight } : {}),
+            ...(anchorX !== 0 || anchorZ !== 0 ? { anchorX, anchorZ } : {}),
           };
         }),
       );

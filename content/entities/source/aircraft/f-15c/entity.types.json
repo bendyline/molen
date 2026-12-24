@@ -958,6 +958,36 @@
                       1
                     ]
                   },
+                  "F15.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "F15.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
+                  },
+                  "engine1": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "engine-1",
+                      "rpm"
+                    ]
+                  },
+                  "engine2": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "engine-2",
+                      "rpm"
+                    ]
+                  },
                   "pitchInput": {
                     "component": "aircraftInput",
                     "path": [
@@ -984,6 +1014,20 @@
                   }
                 },
                 "derived": {
+                  "F15.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "F15.fuelKg",
+                      "F15.fuelCapacity"
+                    ]
+                  },
+                  "F15.fuelThousands": {
+                    "op": "multiply",
+                    "args": [
+                      "F15.fuelOnBoard",
+                      0.00220462
+                    ]
+                  },
                   "knots": {
                     "op": "multiply",
                     "args": [
@@ -1360,17 +1404,199 @@
                       -100000000000000000000
                     ]
                   },
-                  "F15.heading.availableValue": {
+                  "F15.HSI.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "trueHeading",
                       -100000000000000000000
                     ]
                   },
-                  "F15.heading.available": {
+                  "F15.HSI.available": {
                     "op": "greater",
                     "args": [
-                      "F15.heading.availableValue",
+                      "F15.HSI.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.RPM-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.RPM-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.RPM-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.FTIT-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.FTIT-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.FTIT-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.nozzle-gauge-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.nozzle-gauge-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.nozzle-gauge-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.flow-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.flow-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.flow-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.OIL-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.OIL-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.OIL-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.HYD-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.HYD-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.HYD-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.RPM-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.RPM-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.RPM-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.FTIT-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.FTIT-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.FTIT-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.nozzle-gauge-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.nozzle-gauge-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.nozzle-gauge-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.flow-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.flow-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.flow-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.OIL-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.OIL-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.OIL-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.HYD-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.HYD-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.HYD-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.quantity.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "F15.fuelThousands",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.quantity.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.quantity.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1388,17 +1614,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "F15.standby-altitude-0.availableValue": {
+                  "F15.standby-altitude-2.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "F15.standby-altitude-0.available": {
+                  "F15.standby-altitude-2.available": {
                     "op": "greater",
                     "args": [
-                      "F15.standby-altitude-0.availableValue",
+                      "F15.standby-altitude-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1416,17 +1642,31 @@
                       -100000000000000000000
                     ]
                   },
-                  "F15.standby-altitude-2.availableValue": {
+                  "F15.standby-altitude-0.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "F15.standby-altitude-2.available": {
+                  "F15.standby-altitude-0.available": {
                     "op": "greater",
                     "args": [
-                      "F15.standby-altitude-2.availableValue",
+                      "F15.standby-altitude-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.cabin-altitude.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F15.cabin-altitude.available": {
+                    "op": "greater",
+                    "args": [
+                      "F15.cabin-altitude.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1472,11 +1712,10 @@
                   {
                     "node": "F15-ADI-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.11025,
-                    "min": -0.0315,
-                    "max": 0.0315,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -1505,11 +1744,10 @@
                   {
                     "node": "F15-standby-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.05775,
-                    "min": -0.0165,
-                    "max": 0.0165,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -3512,16 +3750,406 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "F15-heading",
+                    "node": "F15-HSI-card",
                     "source": "trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "period": 6.283185307179586
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F15-heading",
-                    "source": "F15.heading.available",
+                    "node": "F15-HSI-card",
+                    "source": "F15.HSI.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-RPM-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        1.1,
+                        2.4
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-RPM-1",
+                    "source": "F15.RPM-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-FTIT-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.28
+                      ],
+                      [
+                        0.65,
+                        -0.6399999999999999
+                      ],
+                      [
+                        0.9,
+                        0.40000000000000036
+                      ],
+                      [
+                        1,
+                        1.2799999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-FTIT-1",
+                    "source": "F15.FTIT-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-nozzle-gauge-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.16
+                      ],
+                      [
+                        0.65,
+                        1.6320000000000001
+                      ],
+                      [
+                        0.9,
+                        -1.536
+                      ],
+                      [
+                        1,
+                        0.5760000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-nozzle-gauge-1",
+                    "source": "F15.nozzle-gauge-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-flow-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -1.96
+                      ],
+                      [
+                        0.9,
+                        -0.3999999999999999
+                      ],
+                      [
+                        1,
+                        1.6
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-flow-1",
+                    "source": "F15.flow-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-OIL-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -0.3839999999999999
+                      ],
+                      [
+                        1,
+                        0.6720000000000002
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-OIL-1",
+                    "source": "F15.OIL-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-HYD-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.3,
+                        0.48
+                      ],
+                      [
+                        1,
+                        0.48
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-HYD-1",
+                    "source": "F15.HYD-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-RPM-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        1.1,
+                        2.4
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-RPM-2",
+                    "source": "F15.RPM-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-FTIT-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.28
+                      ],
+                      [
+                        0.65,
+                        -0.6399999999999999
+                      ],
+                      [
+                        0.9,
+                        0.40000000000000036
+                      ],
+                      [
+                        1,
+                        1.2799999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-FTIT-2",
+                    "source": "F15.FTIT-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-nozzle-gauge-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.16
+                      ],
+                      [
+                        0.65,
+                        1.6320000000000001
+                      ],
+                      [
+                        0.9,
+                        -1.536
+                      ],
+                      [
+                        1,
+                        0.5760000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-nozzle-gauge-2",
+                    "source": "F15.nozzle-gauge-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-flow-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -1.96
+                      ],
+                      [
+                        0.9,
+                        -0.3999999999999999
+                      ],
+                      [
+                        1,
+                        1.6
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-flow-2",
+                    "source": "F15.flow-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-OIL-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -0.3839999999999999
+                      ],
+                      [
+                        1,
+                        0.6720000000000002
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-OIL-2",
+                    "source": "F15.OIL-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-HYD-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.3,
+                        0.48
+                      ],
+                      [
+                        1,
+                        0.48
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-HYD-2",
+                    "source": "F15.HYD-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-quantity",
+                    "source": "F15.fuelThousands",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        14,
+                        2.5
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-quantity",
+                    "source": "F15.quantity.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3564,8 +4192,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "F15-standby-altitude-0",
-                    "source": "F15.standby-altitude-0.available",
+                    "node": "F15-standby-altitude-2",
+                    "source": "F15.standby-altitude-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3578,8 +4206,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "F15-standby-altitude-2",
-                    "source": "F15.standby-altitude-2.available",
+                    "node": "F15-standby-altitude-0",
+                    "source": "F15.standby-altitude-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3610,27 +4238,6 @@
                     "scale": 0.00006283185307179586,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "F15-gear-lamp-0",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "F15-gear-lamp-1",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "F15-gear-lamp-2",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
                   },
                   {
                     "node": "F15-stick",
@@ -3675,6 +4282,52 @@
                     "axis": "x",
                     "scale": 0.6,
                     "offset": -0.3
+                  },
+                  {
+                    "node": "F15-cabin-altitude",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7
+                      ],
+                      [
+                        1,
+                        -1.7
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F15-cabin-altitude",
+                    "source": "F15.cabin-altitude.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-gear-lamp-0",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-gear-lamp-1",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F15-gear-lamp-2",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   }
                 ]
               },
@@ -3717,7 +4370,57 @@
                   19
                 ],
                 "center": -5
-              }
+              },
+              "displays": [
+                {
+                  "page": "hsd",
+                  "style": "fighter",
+                  "size": [
+                    0.128,
+                    0.128
+                  ],
+                  "engine": "fighter",
+                  "center": [
+                    0.31275,
+                    2.84425,
+                    7.604
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "radar",
+                  "style": "mono",
+                  "size": [
+                    0.118,
+                    0.118
+                  ],
+                  "engine": "fighter",
+                  "center": [
+                    0.198,
+                    3.05125,
+                    7.604
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                }
+              ]
             },
             "airplane": {
               "wingPosition": [
@@ -4114,6 +4817,36 @@
                 1
               ]
             },
+            "F15.fuelKg": {
+              "component": "aircraftState",
+              "path": [
+                "fuel"
+              ]
+            },
+            "F15.fuelCapacity": {
+              "component": "aircraft",
+              "path": [
+                "spec",
+                "fuel",
+                "capacity"
+              ]
+            },
+            "engine1": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "engine-1",
+                "rpm"
+              ]
+            },
+            "engine2": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "engine-2",
+                "rpm"
+              ]
+            },
             "pitchInput": {
               "component": "aircraftInput",
               "path": [
@@ -4161,6 +4894,20 @@
             }
           },
           "derived": {
+            "F15.fuelOnBoard": {
+              "op": "coalesce",
+              "args": [
+                "F15.fuelKg",
+                "F15.fuelCapacity"
+              ]
+            },
+            "F15.fuelThousands": {
+              "op": "multiply",
+              "args": [
+                "F15.fuelOnBoard",
+                0.00220462
+              ]
+            },
             "knots": {
               "op": "multiply",
               "args": [
@@ -4537,17 +5284,199 @@
                 -100000000000000000000
               ]
             },
-            "F15.heading.availableValue": {
+            "F15.HSI.availableValue": {
               "op": "coalesce",
               "args": [
                 "trueHeading",
                 -100000000000000000000
               ]
             },
-            "F15.heading.available": {
+            "F15.HSI.available": {
               "op": "greater",
               "args": [
-                "F15.heading.availableValue",
+                "F15.HSI.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.RPM-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.RPM-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.RPM-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.FTIT-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.FTIT-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.FTIT-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.nozzle-gauge-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.nozzle-gauge-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.nozzle-gauge-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.flow-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.flow-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.flow-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.OIL-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.OIL-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.OIL-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.HYD-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.HYD-1.available": {
+              "op": "greater",
+              "args": [
+                "F15.HYD-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.RPM-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.RPM-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.RPM-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.FTIT-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.FTIT-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.FTIT-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.nozzle-gauge-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.nozzle-gauge-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.nozzle-gauge-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.flow-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.flow-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.flow-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.OIL-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.OIL-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.OIL-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.HYD-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "F15.HYD-2.available": {
+              "op": "greater",
+              "args": [
+                "F15.HYD-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.quantity.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "F15.fuelThousands",
+                -100000000000000000000
+              ]
+            },
+            "F15.quantity.available": {
+              "op": "greater",
+              "args": [
+                "F15.quantity.availableValue",
                 -100000000000000000000
               ]
             },
@@ -4565,17 +5494,17 @@
                 -100000000000000000000
               ]
             },
-            "F15.standby-altitude-0.availableValue": {
+            "F15.standby-altitude-2.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "F15.standby-altitude-0.available": {
+            "F15.standby-altitude-2.available": {
               "op": "greater",
               "args": [
-                "F15.standby-altitude-0.availableValue",
+                "F15.standby-altitude-2.availableValue",
                 -100000000000000000000
               ]
             },
@@ -4593,17 +5522,31 @@
                 -100000000000000000000
               ]
             },
-            "F15.standby-altitude-2.availableValue": {
+            "F15.standby-altitude-0.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "F15.standby-altitude-2.available": {
+            "F15.standby-altitude-0.available": {
               "op": "greater",
               "args": [
-                "F15.standby-altitude-2.availableValue",
+                "F15.standby-altitude-0.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F15.cabin-altitude.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F15.cabin-altitude.available": {
+              "op": "greater",
+              "args": [
+                "F15.cabin-altitude.availableValue",
                 -100000000000000000000
               ]
             },
@@ -4649,11 +5592,10 @@
             {
               "node": "F15-ADI-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.11025,
-              "min": -0.0315,
-              "max": 0.0315,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -4682,11 +5624,10 @@
             {
               "node": "F15-standby-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.05775,
-              "min": -0.0165,
-              "max": 0.0165,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -6689,16 +7630,406 @@
               "missing": "hide"
             },
             {
-              "node": "F15-heading",
+              "node": "F15-HSI-card",
               "source": "trueHeading",
               "property": "rotation",
               "axis": "z",
               "scale": -1,
-              "period": 6.283185307179586
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "F15-heading",
-              "source": "F15.heading.available",
+              "node": "F15-HSI-card",
+              "source": "F15.HSI.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-RPM-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  1.1,
+                  2.4
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-RPM-1",
+              "source": "F15.RPM-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-FTIT-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.28
+                ],
+                [
+                  0.65,
+                  -0.6399999999999999
+                ],
+                [
+                  0.9,
+                  0.40000000000000036
+                ],
+                [
+                  1,
+                  1.2799999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-FTIT-1",
+              "source": "F15.FTIT-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-nozzle-gauge-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.16
+                ],
+                [
+                  0.65,
+                  1.6320000000000001
+                ],
+                [
+                  0.9,
+                  -1.536
+                ],
+                [
+                  1,
+                  0.5760000000000001
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-nozzle-gauge-1",
+              "source": "F15.nozzle-gauge-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-flow-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -1.96
+                ],
+                [
+                  0.9,
+                  -0.3999999999999999
+                ],
+                [
+                  1,
+                  1.6
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-flow-1",
+              "source": "F15.flow-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-OIL-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -0.3839999999999999
+                ],
+                [
+                  1,
+                  0.6720000000000002
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-OIL-1",
+              "source": "F15.OIL-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-HYD-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.3,
+                  0.48
+                ],
+                [
+                  1,
+                  0.48
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-HYD-1",
+              "source": "F15.HYD-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-RPM-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  1.1,
+                  2.4
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-RPM-2",
+              "source": "F15.RPM-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-FTIT-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.28
+                ],
+                [
+                  0.65,
+                  -0.6399999999999999
+                ],
+                [
+                  0.9,
+                  0.40000000000000036
+                ],
+                [
+                  1,
+                  1.2799999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-FTIT-2",
+              "source": "F15.FTIT-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-nozzle-gauge-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.16
+                ],
+                [
+                  0.65,
+                  1.6320000000000001
+                ],
+                [
+                  0.9,
+                  -1.536
+                ],
+                [
+                  1,
+                  0.5760000000000001
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-nozzle-gauge-2",
+              "source": "F15.nozzle-gauge-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-flow-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -1.96
+                ],
+                [
+                  0.9,
+                  -0.3999999999999999
+                ],
+                [
+                  1,
+                  1.6
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-flow-2",
+              "source": "F15.flow-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-OIL-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -0.3839999999999999
+                ],
+                [
+                  1,
+                  0.6720000000000002
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-OIL-2",
+              "source": "F15.OIL-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-HYD-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.3,
+                  0.48
+                ],
+                [
+                  1,
+                  0.48
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-HYD-2",
+              "source": "F15.HYD-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-quantity",
+              "source": "F15.fuelThousands",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.5
+                ],
+                [
+                  14,
+                  2.5
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-quantity",
+              "source": "F15.quantity.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -6741,8 +8072,8 @@
               "missing": "hide"
             },
             {
-              "node": "F15-standby-altitude-0",
-              "source": "F15.standby-altitude-0.available",
+              "node": "F15-standby-altitude-2",
+              "source": "F15.standby-altitude-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -6755,8 +8086,8 @@
               "missing": "hide"
             },
             {
-              "node": "F15-standby-altitude-2",
-              "source": "F15.standby-altitude-2.available",
+              "node": "F15-standby-altitude-0",
+              "source": "F15.standby-altitude-0.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -6787,27 +8118,6 @@
               "scale": 0.00006283185307179586,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
-            },
-            {
-              "node": "F15-gear-lamp-0",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "F15-gear-lamp-1",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "F15-gear-lamp-2",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
             },
             {
               "node": "F15-stick",
@@ -6852,6 +8162,52 @@
               "axis": "x",
               "scale": 0.6,
               "offset": -0.3
+            },
+            {
+              "node": "F15-cabin-altitude",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.7
+                ],
+                [
+                  1,
+                  -1.7
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F15-cabin-altitude",
+              "source": "F15.cabin-altitude.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-gear-lamp-0",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-gear-lamp-1",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F15-gear-lamp-2",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
             },
             {
               "node": "F15-flap--1-0",

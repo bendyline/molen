@@ -391,6 +391,10 @@ export function obelisk(sink, s, level) {
     c = frame.c;
   const p = plan(frame);
   extrude(out, 'foundation', outline, -2, 0.38, cream);
+  // Two marbles, a shade apart: the lower third (1848–1854, Texas, Maryland) is the paler and
+  // cooler in every daylight photograph, the shaft above it (1879–1884) a little warmer.
+  const lower = rgb('e4e2dc'),
+    upper = rgb('ddd6c8');
   frustum(
     out,
     'stone',
@@ -399,7 +403,7 @@ export function obelisk(sink, s, level) {
       [0.35, 1],
       [46, 0.8883],
     ],
-    rgb('c3b29b'),
+    lower,
     c,
   );
   frustum(
@@ -410,7 +414,7 @@ export function obelisk(sink, s, level) {
       [46, 0.8883],
       [152.35, 0.6192],
     ],
-    marble,
+    upper,
     c,
   );
   frustum(
@@ -421,7 +425,7 @@ export function obelisk(sink, s, level) {
       [152.35, 0.6192],
       [169.294, 0.0015],
     ],
-    marble,
+    upper,
     c,
   );
   if (!level) return;

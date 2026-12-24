@@ -43,8 +43,8 @@ export function boxTruckModel(s) {
       nose: 1.15 / cabH,
       noseSlope: 0.05,
       roofFront: (front - 1.72) / L,
-      roofRear: (cabRear + 0.05) / L,
-      rearBase: (cabRear + 0.05) / L,
+      roofRear: (cabRear + 0.01) / L,
+      rearBase: (cabRear + 0.01) / L,
       windshieldBase: (front - 1.35) / L,
       roofWidth: 0.43,
       frontTaper: 0.97,
@@ -94,7 +94,29 @@ export function boxTruckModel(s) {
   const chassis = detailKit(root, 'chassis');
 
   // The cab's open back, closed by a painted wall with a small rear window above the seats.
-  box.box([cabW * 0.9, cabH - 0.42, 0.03], [0, 0.21 + (cabH - 0.42) / 2, cabRear + 0.015], paint);
+  // Its outline follows the doors in to the roof.
+  const wall = new T.Shape(
+    [
+      [0.93, 0.21],
+      [0.965, 0.8],
+      [0.93, 1.36],
+      [0.8, 2.16],
+      [0.62, 2.23],
+    ].flatMap(([k, y]) => [new T.Vector2((k * cabW) / 2, y)]),
+  );
+  for (const [k, y] of [
+    [0.62, 2.23],
+    [0.8, 2.16],
+    [0.93, 1.36],
+    [0.965, 0.8],
+    [0.93, 0.21],
+  ])
+    wall.lineTo((-k * cabW) / 2, y);
+  box.add(new T.ExtrudeGeometry(wall, { depth: 0.03, bevelEnabled: false }), paint, [
+    0,
+    0,
+    cabRear - 0.015,
+  ]);
 
   // Box shell: floor clears the dual tires; corner posts, rails and seams in bright alloy. The
   // rear sill and lamps stand 0.1 m behind the door panel, so the door sits that far inside the

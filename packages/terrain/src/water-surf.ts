@@ -65,6 +65,12 @@ const LAP = { foam: 0.6, wash: 0.35 } as const;
  * ripples showing the facades it mirrors rather than a sea's chop.
  */
 export const WATER_STILL_RIPPLES = 0.45;
+/**
+ * The share of the open water's roughness still water keeps: the sun lies on a pond as a bright
+ * patch among reflected sky, where a sea's glare filled a temple tank from bank to bank and drew
+ * it as a white slab from the sun's side.
+ */
+export const WATER_STILL_ROUGHNESS = 0.6;
 
 const fract = (value: number): number => value - Math.floor(value);
 const literal = (value: number): string => value.toFixed(6);
@@ -116,11 +122,18 @@ export const WATER_SURF_GLSL: string = /* glsl */ `
   uniform vec4 terrainWaterFoamOffset;
   varying vec4 vTerrainWaterShore;
   varying float vTerrainWaterCalm;
+  // Below zero is a pond, as still (see WATER_CALM_ATTRIBUTE).
+  float terrainWaterStill() {
+    return min(abs(vTerrainWaterCalm), 1.0);
+  }
   float terrainWaterSwell() {
-    return 1.0 - clamp(vTerrainWaterCalm, 0.0, 1.0);
+    return 1.0 - terrainWaterStill();
   }
   float terrainWaterRippleShare() {
-    return mix(1.0, ${literal(WATER_STILL_RIPPLES)}, clamp(vTerrainWaterCalm, 0.0, 1.0));
+    return mix(1.0, ${literal(WATER_STILL_RIPPLES)}, terrainWaterStill());
+  }
+  float terrainWaterRoughShare() {
+    return mix(1.0, ${literal(WATER_STILL_ROUGHNESS)}, terrainWaterStill());
   }
   vec4 terrainWaterSurf(vec2 position, float distanceFade) {
     float d = (1.0 - vTerrainWaterShore.x) * ${literal(WATER_SHORE_RANGE)};
@@ -183,7 +196,7 @@ type V3 = Node<'vec3'>;
 
 /**
  * The TSL of WATER_SURF_GLSL: foam, shallows and slope, the shares of the swell and of the wind
- * ripples' slope the water carries, plus the shore color function.
+ * ripples' slope the water carries, how much of it is a pond, plus the shore color function.
  */
 export function waterSurfNodes(
   tsl: Tsl,
@@ -191,16 +204,27 @@ export function waterSurfNodes(
   ripples: THREE.Texture,
   position: V2,
   distanceFade: F,
-): { foam: F; shallow: F; slope: V2; swell: F; rippleShare: F; color: (color: V3) => V3 } {
+): {
+  foam: F;
+  shallow: F;
+  slope: V2;
+  swell: F;
+  rippleShare: F;
+  /** The share of open water's roughness the water keeps (WATER_STILL_ROUGHNESS where still). */
+  roughShare: F;
+  pond: F;
+  color: (color: V3) => V3;
+} {
   const { attribute, exp, fract, fwidth, max, mix, smoothstep, texture, vec2, vec3, select } = tsl;
   const time = state.time as unknown as F;
   const offset = state.foam as unknown as Node<'vec4'>;
   const shore = attribute(WATER_SHORE_ATTRIBUTE, 'vec4') as unknown as Node<'vec4'>;
-  const calm = (attribute(WATER_CALM_ATTRIBUTE, 'float') as unknown as F)
-    .clamp(0, 1)
-    .toVar() as unknown as F;
+  const written = attribute(WATER_CALM_ATTRIBUTE, 'float') as unknown as F;
+  const pond = written.negate().clamp(0, 1).toVar() as unknown as F;
+  const calm = written.abs().min(1).toVar() as unknown as F;
   const swell = calm.oneMinus().toVar() as unknown as F;
   const rippleShare = mix(1, WATER_STILL_RIPPLES, calm).toVar() as unknown as F;
+  const roughShare = mix(1, WATER_STILL_ROUGHNESS, calm).toVar() as unknown as F;
   const d = shore.x.oneMinus().mul(WATER_SHORE_RANGE).toVar() as unknown as F;
   const surf = shore.y.toVar() as unknown as F;
   const awayLength = shore.zw.length();
@@ -280,5 +304,5 @@ export function waterSurfNodes(
       foam,
     ) as unknown as V3;
   };
-  return { foam, shallow, slope, swell, rippleShare, color };
+  return { foam, shallow, slope, swell, rippleShare, roughShare, pond, color };
 }

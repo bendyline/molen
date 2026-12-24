@@ -658,6 +658,37 @@ describe('transport graph', () => {
       expect(again[1]).toBeCloseTo(zs[1] as number, 2);
     }
   });
+  it('centres the lanes of a street with cars along both curbs', () => {
+    const net = new TransportNetwork();
+    net.registerTile({
+      key: 'both',
+      origin: [0, 0],
+      tileSize: 200,
+      features: [streetFeature([0, 0.5], [1, 0.5], { width: 10 })],
+    });
+    const lanesOf = (of: TransportNetwork): number[] =>
+      [...of.edgeList()]
+        .flatMap((edge) => [...edge.lanes])
+        .filter((id) => of.lane(id)?.class === 'road')
+        .map((id) => (of.sampleLane(id, (of.lane(id)?.length ?? 0) / 2)?.z ?? 0) - 100)
+        .sort((a, b) => a - b);
+    const edge = [...net.edgeList()][0];
+    expect(edge?.parking).toBeCloseTo(2.1, 5);
+    expect(edge?.parkingBoth).toBe(true);
+    // Two lanes share the 5.8 m between the rows, a quarter of it either side of the middle.
+    const lanes = lanesOf(net);
+    expect(lanes).toHaveLength(2);
+    expect(lanes[0]).toBeCloseTo(-1.45, 3);
+    expect(lanes[1]).toBeCloseTo(1.45, 3);
+    // A document of the network keeps both rows.
+    const restored = new TransportNetwork();
+    restored.addDocument(networkToDocument(net));
+    expect([...restored.edgeList()][0]?.parkingBoth).toBe(true);
+    const back = lanesOf(restored);
+    expect(back[0]).toBeCloseTo(lanes[0] as number, 2);
+    expect(back[1]).toBeCloseTo(lanes[1] as number, 2);
+  });
+
   it('parks no 6 m two-way street mapped without a width: its lanes would not fit a pickup', () => {
     const net = new TransportNetwork();
     net.registerTile({

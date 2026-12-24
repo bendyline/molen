@@ -130,7 +130,11 @@
     },
     "flatRoof": {
       "choices": [
-        { "ref": "matgraph:molen.worldgen.material.membrane", "weight": 2 },
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
+        },
         { "ref": "matgraph:molen.worldgen.material.gravel", "weight": 1 }
       ],
       "palette": "flatRoof",
@@ -166,6 +170,17 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        { "color": "#f1f6fb", "weight": 4 },
+        { "color": "#dbe1e6", "weight": 5 },
+        { "color": "#abb0b4", "weight": 4 },
+        { "color": "#767a80", "weight": 3 },
+        { "color": "#595d63", "weight": 2 },
+        { "color": "#867f70", "weight": 1 }
+      ],
+      "jitter": { "hue": 0.004, "saturation": 0.02, "lightness": 0.04 }
+    },
     "siding": {
       "entries": [
         { "color": "#a3b78f", "weight": 3, "name": "sage" },
@@ -185,11 +200,11 @@
     },
     "roof": {
       "entries": [
-        { "color": "#575c62", "weight": 4, "name": "charcoal shingle" },
-        { "color": "#725c49", "weight": 1, "name": "brown shingle" },
-        { "color": "#5a6d55", "weight": 1, "name": "moss green" },
-        { "color": "#66717c", "weight": 3, "name": "slate grey" },
-        { "color": "#6b665f", "weight": 1, "name": "weathered grey" }
+        { "color": "#767c84", "weight": 4, "name": "charcoal shingle" },
+        { "color": "#917c71", "weight": 1, "name": "brown shingle" },
+        { "color": "#768e7e", "weight": 1, "name": "moss green" },
+        { "color": "#87929e", "weight": 3, "name": "slate grey" },
+        { "color": "#888788", "weight": 1, "name": "weathered grey" }
       ],
       "jitter": { "hue": 0.01, "saturation": 0.04, "lightness": 0.05 }
     },

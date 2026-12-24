@@ -185,11 +185,11 @@ async function load(slug, id, version) {
 describe.each(['source', 'imported'])('joined aircraft (%s)', (version) => {
   // These shallow sightlines used to reach the painted inner nose beyond the dashboard.
   it.each([
-    ['a400m', 9, 'A400-instrument-black'],
+    ['a400m', 9, 'A400-coaming'],
     ['baron-g58', 7, 'Baron-trim'],
-    ['beech-18', 5, 'Beech18-dark'],
-    ['dhc-6', 7, 'TwinOtter-trim'],
-    ['king-air-350i', 11, 'KingAir-instrument-black'],
+    ['beech-18', 5, 'Beech18-padding'],
+    ['dhc-6', 7, 'TwinOtter-brow'],
+    ['king-air-350i', 11, 'KingAir-hood'],
   ])('carries the %s dashboard to the windscreen sill', async (slug, degrees, finish) => {
     const dir = new URL(`../../../content/entities/source/aircraft/${slug}/`, import.meta.url);
     const { types } = JSON.parse(await readFile(new URL('entity.types.json', dir)));

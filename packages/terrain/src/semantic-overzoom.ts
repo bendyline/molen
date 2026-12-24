@@ -36,6 +36,9 @@ export interface TerrainSemanticOverzoomOptions {
 
 type Box = [minU: number, minV: number, maxU: number, maxV: number];
 
+/** Clip margin of mapped cliffs, in tile units: how far past the edge one still matters. */
+const CLIFF_BUFFER = 1 / 8;
+
 function transformPoint(point: TerrainSemanticPoint, scale: number, ox: number, oy: number) {
   return [point[0] * scale - ox, point[1] * scale - oy] as TerrainSemanticPoint;
 }
@@ -358,6 +361,12 @@ export function overzoomTerrainSemanticTile(
     const point = heldPoint(feature.point);
     return point !== undefined ? [{ ...feature, point }] : [];
   });
+  // A cliff rules the ground for some way round it (cliff-lines.ts), so a line just past the
+  // edge comes too: an eighth of a tile holds its reach at the finest levels a map is drawn to.
+  const wide = Math.max(buffer, CLIFF_BUFFER);
+  const cliffs: TerrainSemanticLine[] = [];
+  for (const line of tile.cliffs ?? [])
+    clipRescaledLine(line, scale, ox, oy, [-wide, -wide, 1 + wide, 1 + wide], cliffs);
   return {
     format: tile.format,
     landcover,
@@ -366,6 +375,7 @@ export function overzoomTerrainSemanticTile(
     buildings,
     ...(pois !== undefined ? { pois } : {}),
     ...(places !== undefined && places.length > 0 ? { places } : {}),
+    ...(cliffs.length > 0 ? { cliffs } : {}),
     ...(tile.buildingsGeneralized !== undefined
       ? { buildingsGeneralized: tile.buildingsGeneralized }
       : {}),

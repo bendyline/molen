@@ -80,6 +80,7 @@ const LAND_GROUND: Readonly<Record<string, string>> = {
   quarry: 'gravel',
   industrial: 'gravel',
   barren: 'dirt',
+  bare_rock: 'dirt',
   farmyard: 'dirt',
   brownfield: 'dirt',
   landfill: 'dirt',

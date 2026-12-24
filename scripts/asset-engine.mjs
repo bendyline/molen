@@ -19,7 +19,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ENGINE_ENTRY, engineEntries, importClosure } from './asset-inputs.mjs';
+import { ENGINE_ENTRY, engineEntries, importClosure, lfText } from './asset-inputs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const JOBS = '.artifacts/asset-build/jobs';
@@ -34,7 +34,7 @@ export function engineDigest(root, job) {
     for (const file of importClosure(root, compiled, (base) => [base]))
       hash
         .update(`${file}\0`)
-        .update(readFileSync(join(root, file)))
+        .update(lfText(readFileSync(join(root, file))))
         .update('\0');
   }
   return hash.digest('hex');

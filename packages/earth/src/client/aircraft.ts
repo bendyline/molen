@@ -6,7 +6,7 @@
 // loaded; a host boarding the pilot at once `stage`s the model first and spawns when it is ready,
 // so nobody flies an aircraft that is not there yet.
 
-import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
+import { MOVING_CASTERS, readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
   type AircraftCockpitSession,
@@ -40,9 +40,12 @@ import {
   type AircraftContact,
   AircraftInput,
   AircraftState,
+  aircraftApproach,
   aircraftAutopilot,
   aircraftCollisionParts,
   aircraftCollisionProbes,
+  aircraftEngineRpm,
+  aircraftEngines,
   aircraftTotalFuelFlow,
   flyAircraft,
   IDLE_AIRCRAFT_INPUT,
@@ -78,6 +81,7 @@ import {
   type AircraftStateData,
   aircraftLightGroupOn,
   aircraftLightGroups,
+  aircraftPilotEye,
   type LiveryData,
   type VehicleSpec,
 } from '@bendyline/molen-schema';
@@ -167,7 +171,16 @@ export interface EarthAircraftPlacement {
    * helicopters) with `power` 0..1 set (default 0.72 airplane, 0.56 helicopter). Omit to start
    * parked with the engine off.
    */
-  airborne?: { speed?: number; power?: number };
+  airborne?: {
+    speed?: number;
+    power?: number;
+    /**
+     * `'landing'`: an airplane starts on an approach, wheels and flaps down, on a 3 degree path at
+     * 1.3 times its stall speed and the power that holds both. Helicopters and guided aircraft
+     * start as they always do.
+     */
+    configuration?: 'landing';
+  };
 }
 
 /** A mounted aircraft as a HUD sees it. SI units; angles in radians. */
@@ -385,6 +398,8 @@ export class EarthAircraft {
    */
   private readonly standing = new Map<string, { x: number; z: number; ground: number }>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** The stick has been forward since a launch run on foot ({@link carry}). */
+  private runHeld = false;
   /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
   private hold:
     | { id: string; target: AircraftAutopilotTarget; altitude?: number | undefined }
@@ -520,6 +535,7 @@ export class EarthAircraft {
         : new EarthMapScreen(options.map, { zoom: 'air', street: false });
     if (options.pilotMotion !== undefined) this.pilotMotion.configure(options.pilotMotion);
     this.object.name = 'earth:aircraft';
+    this.object.userData[MOVING_CASTERS] = true;
     // It never moves: recomposed every frame, it marked every aircraft under it to be recomputed.
     this.object.matrixAutoUpdate = false;
     this.root.add(this.object);
@@ -667,6 +683,7 @@ export class EarthAircraft {
     state: AircraftStateData | undefined,
     pitch: number,
     roll: number,
+    power: number,
   ): { pitch: number; roll: number; yaw: number } | undefined {
     const hold = this.hold;
     if (hold === undefined) return undefined;
@@ -694,15 +711,18 @@ export class EarthAircraft {
         if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
       }
     }
+    // A sleigh on guidance takes its stick differently from a wing: the autopilot is told.
+    const flight = this.world.get(id, Aircraft)?.spec.guidedFlight;
+    const guided = flight ? { guided: { flight, power } } : {};
     // An altitude is flown level while the ground ahead leaves room under it; nearer, the
     // ground's own rule climbs it away.
     if (hold.altitude !== undefined && t && clearance >= hold.target.height)
       return aircraftAutopilot(
         state,
         { heading: hold.target.heading, height: hold.altitude },
-        { clearance: t.pos[1] },
+        { clearance: t.pos[1], ...guided },
       );
-    return aircraftAutopilot(state, hold.target, { clearance });
+    return aircraftAutopilot(state, hold.target, { clearance, ...guided });
   }
 
   /**
@@ -856,7 +876,11 @@ export class EarthAircraft {
     if (visual === undefined || spec === undefined) return undefined;
     let views = this.instrumentViews.get(visual);
     if (views === undefined) {
-      views = createAircraftInstrumentViews({ model: visual.object, spec });
+      views = createAircraftInstrumentViews({
+        model: visual.object,
+        spec,
+        ...(visual.displays ? { displays: visual.displays } : {}),
+      });
       this.instrumentViews.set(visual, views);
     }
     return views;
@@ -1520,13 +1544,20 @@ export class EarthAircraft {
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
     // The autopilot has the stick until the pilot moves it; the pedals stay the pilot's to press.
-    const held = this.autopilotControls(id, state, next.pitch, next.roll);
+    const held = this.autopilotControls(
+      id,
+      state,
+      next.pitch,
+      next.roll,
+      next.engines?.main?.power ?? next.power,
+    );
     if (held !== undefined) {
       next.pitch = held.pitch;
       next.roll = held.roll;
       if (next.yaw === 0) next.yaw = held.yaw;
     }
     next.brake = controls.brake || this.cockpitBrake;
+    if (flownSpec?.airplane?.footLaunch) this.carry(next, controls.throttle, state);
     // The crew works the light switches the pilot has not taken over.
     if (flownSpec && state) {
       const actuators = this.lightCrew.apply(
@@ -1538,6 +1569,30 @@ export class EarthAircraft {
     }
     this.controls = next;
     flyAircraft(this.world, PLAYER, next);
+  }
+
+  /**
+   * A craft launched on foot has the pilot's legs for a power lever: on the ground the stick held
+   * forward (or the lever pushed) runs, and anything else stands still. The stick still held
+   * forward from the run does not pull the bar in: it has to be let go once first.
+   */
+  private carry(
+    next: AircraftInputData,
+    lever: number,
+    state: AircraftStateData | undefined,
+  ): void {
+    next.engine = false;
+    delete next.engines;
+    if (state?.grounded === false) {
+      next.power = 0;
+      if (next.pitch >= 0) this.runHeld = false;
+      else if (this.runHeld) next.pitch = 0;
+      return;
+    }
+    next.power = Math.min(1, Math.max(0, -next.pitch, lever));
+    next.brake ||= next.power === 0;
+    next.pitch = Math.max(0, next.pitch);
+    this.runHeld = next.power > 0;
   }
 
   /** Set the throttle/collective directly, 0..1 (e.g. from an on-screen lever). */
@@ -1635,6 +1690,9 @@ export class EarthAircraft {
       }
       visual.object.position.fromArray(t.pos);
       visual.object.quaternion.fromArray(t.rot);
+      const settle = this.world.get(id, Aircraft)?.spec.harness?.settle;
+      if (settle !== undefined && state.grounded && !this.manned(id))
+        visual.object.position.y -= settle;
       if (camera !== undefined) {
         const distantApron =
           apron &&
@@ -1797,10 +1855,13 @@ export class EarthAircraft {
       (model) =>
         spec === undefined
           ? undefined
-          : findCockpitMapDisplay(model, {
-              eye: spec.pilotEye,
-              bindings: spec.visual.interior?.bindings ?? [],
-            }),
+          : // A glass cockpit's own live page carries the map under its symbols.
+            visual?.displays !== undefined
+            ? visual.displays.mapScreen()
+            : findCockpitMapDisplay(model, {
+                eye: spec.pilotEye,
+                bindings: spec.visual.interior?.bindings ?? [],
+              }),
       t !== undefined && state !== undefined
         ? {
             x: t.pos[0],
@@ -1825,7 +1886,11 @@ export class EarthAircraft {
       this.pilotSeat = id;
       this.pilotMotion.reset();
     }
-    return aircraftCameraPose(t, aircraft.spec, {
+    const { spec } = aircraft;
+    // A pilot in a harness lies down once in the air: their eye goes with them.
+    const seen =
+      spec.harness === undefined ? spec : { ...spec, pilotEye: aircraftPilotEye(spec, state) };
+    return aircraftCameraPose(t, seen, {
       view: this.view,
       lookYaw: this.lookYaw,
       lookPitch: this.lookPitch,
@@ -1955,7 +2020,7 @@ export class EarthAircraft {
     };
   }
 
-  /** Give a (stopped, seated) aircraft flight speed with the engine running and gear up. */
+  /** Give a (stopped, seated) aircraft flight speed with the engine running and gear up (down on an approach). */
   private launch(
     id: string,
     spec: AircraftSpec,
@@ -1963,25 +2028,60 @@ export class EarthAircraft {
     airborne: NonNullable<EarthAircraftPlacement['airborne']>,
   ): void {
     const airplane = spec.model === 'airplane';
-    const speed = airborne.speed ?? (airplane ? 70 : 12);
+    const engines = aircraftEngines(spec);
+    const powered = engines.length > 0;
     const t = this.world.get(id, Transform);
     const ground = t ? this.sampleHeight(t.pos[0], t.pos[2]) : undefined;
     const altitude = t?.pos[1] ?? 0;
     const weather = weatherOf(this.world);
+    const approach =
+      airborne.configuration === 'landing' && !spec.guidedFlight
+        ? aircraftApproach(spec, {
+            altitude,
+            ...(weather ? { weather } : {}),
+            speed: airborne.speed,
+          })
+        : undefined;
+    const speed =
+      airborne.speed ??
+      approach?.speed ??
+      (airplane ? (powered ? 70 : 1.3 * (spec.airplane?.stallSpeed ?? 20)) : 12);
     const density = weather
       ? sampleAtmosphere(weather, altitude).densityKgM3
       : 1.225 * Math.exp(-Math.max(0, altitude) / 8500);
     // Trimmed at the angle of attack that carries the weight, so it holds level flight hands-off;
     // helicopters hover level.
-    const trim = airplane ? levelFlightAngleOfAttack(spec, speed, density) : 0;
+    const trim = approach?.alpha ?? (airplane ? levelFlightAngleOfAttack(spec, speed, density) : 0);
+    const slope = approach?.slope ?? 0;
+    const along = speed * Math.cos(slope);
     const state: AircraftStateData = {
       ...initialAircraftState(yaw),
-      velocity: [Math.sin(yaw) * speed, 0, Math.cos(yaw) * speed],
+      velocity: [Math.sin(yaw) * along, -speed * Math.sin(slope), Math.cos(yaw) * along],
       airspeed: speed,
-      pitch: trim,
+      pitch: trim - slope,
       ...(airplane ? { pitchTrim: trim } : {}),
-      rpm: 1,
+      // Wheels and flaps already out, and the engines wound down to the power they are flown at.
+      ...(approach
+        ? {
+            verticalSpeed: -speed * Math.sin(slope),
+            gearPosition: 1,
+            flapPosition: 1,
+            engines: Object.fromEntries(
+              engines.map((engine) => [
+                engine.id,
+                {
+                  rpm: aircraftEngineRpm(engine, approach.power),
+                  rotorAngle: 0,
+                  failed: false,
+                  thrust: 0,
+                },
+              ]),
+            ),
+          }
+        : {}),
+      rpm: powered ? 1 : 0,
       grounded: false,
+      ...(spec.harness ? { prone: 1 } : {}),
       altitudeAGL: t !== undefined && ground !== undefined ? t.pos[1] - ground : 0,
     };
     if (t) this.world.set(id, Transform, { ...t, rot: vehicleRotation(yaw, -state.pitch, 0) });
@@ -1990,15 +2090,23 @@ export class EarthAircraft {
       ...IDLE_AIRCRAFT_INPUT,
       power:
         airborne.power ??
+        approach?.power ??
         (spec.guidedFlight
           ? Math.sqrt(Math.min(1, Math.max(0, speed) / spec.guidedFlight.maxSpeed))
           : airplane
             ? 0.72
             : 0.56),
-      engine: true,
-      gear: !airplane || !!spec.guidedFlight,
+      engine: powered,
+      gear: !airplane || !!spec.guidedFlight || !!approach,
+      flaps: !!approach,
       brake: false,
     });
+  }
+
+  /** Whether anybody is aboard: the viewer, or an actor. */
+  private manned(id: string): boolean {
+    for (const [, mounted] of this.world.query(Mounted)) if (mounted.vehicle === id) return true;
+    return false;
   }
 
   private canOccupy(t: TransformData, spec: AircraftSpec, id: string): boolean {

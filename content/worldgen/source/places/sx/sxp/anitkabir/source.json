@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anitkabir",
+  "kind": "static-structure",
+  "title": "Anıtkabir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anitkabir",
+        "output": "assets/places/sx/sxp/anitkabir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7413cdf44585d5b4b9396cf13b405284644ca0e72d43a7a8f401fb64cd4e8794"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anitkabir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

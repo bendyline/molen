@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:Moscow, Kia Soul, Aug 2025 06.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_Kia_Soul,_Aug_2025_06.jpg) — Retired electrician, CC0 (shallow side profile)
 - [File:Kia colors at the New York International Auto Show (8612344442).jpg](https://commons.wikimedia.org/wiki/File:Kia_colors_at_the_New_York_International_Auto_Show_%288612344442%29.jpg) — Joseph Brent, CC BY-SA 2.0 (front three-quarter, colour samples)
 - [File:2017 Kia Soul EV (Cockpit).jpg](https://commons.wikimedia.org/wiki/File:2017_Kia_Soul_EV_%28Cockpit%29.jpg) — Chanokchon, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/kia-soul-2015.mjs`: a tall box with a black windshield surround, side glass that narrows towards a broad painted rear pillar, a blunt nose and tall tail lamps that climb beside the rear glass. The slim upper grille is a plain rounded slot and the badges are blank rings. The honeycomb in the lower mouth is reduced to a square grid. Heights and curves are read from the photos above, not measured.

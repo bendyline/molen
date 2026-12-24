@@ -14,6 +14,9 @@ import {
 import { projectWgs84 } from './projection';
 import type { StructureIndex, StructurePlacement } from './structure-index';
 
+/** The `source` of every placement a host's map overrides add. */
+export const MAP_OVERRIDE_STRUCTURE_SOURCE = 'molen:map-override';
+
 export interface MapOverrideStructureOptions {
   /**
    * Whether an asset ref is one the catalog's own model source streams with detail levels.
@@ -81,7 +84,7 @@ function placements(
             ? override.minLevel
             : Math.max(override.minLevel, MAP_OVERRIDE_HOST_MODEL_MIN_LEVEL)),
         status: 'preview',
-        source: 'molen:map-override',
+        source: MAP_OVERRIDE_STRUCTURE_SOURCE,
       };
     }),
   );

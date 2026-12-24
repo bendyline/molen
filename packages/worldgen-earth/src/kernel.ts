@@ -115,6 +115,7 @@ export type {
   ResolvedMapOverrideBuilding,
   ResolvedMapOverrideGround,
   ResolvedMapOverrideModel,
+  ResolvedMapOverridePart,
   ResolvedMapOverridePath,
   ResolvedMapOverridePolygon,
   ResolvedMapOverrideProp,
@@ -126,6 +127,7 @@ export {
   MAP_OVERRIDE_MIN_LEVEL,
   mapOverrideContains,
   mapOverrideFrame,
+  mapOverridePartContains,
   mapOverridePoint,
   resolveMapOverride,
 } from './kernel/map-overrides';
@@ -183,6 +185,7 @@ export type {
   RegionalMatch,
   RegionalProfile,
   RegionalSelection,
+  RegionalWater,
   RegionalWildlifePopulation,
 } from './kernel/regional-content';
 export {
@@ -196,6 +199,7 @@ export {
 } from './kernel/regional-content-schema';
 export type { RegionalEnvironment, RegionalEnvironmentDocs } from './kernel/regional-environment';
 export { createRegionalEnvironment } from './kernel/regional-environment';
+export type { RegionalWaterColors } from './kernel/regional-waters';
 export type { RoadsideBoardsInput } from './kernel/roadside-boards';
 export { roadsideBoards, signageRoad } from './kernel/roadside-boards';
 export type {

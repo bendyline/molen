@@ -300,7 +300,8 @@ function hinged(parent, name, a, b, axis) {
 
 /** Flat ribbons laid on a surface, batched into one mesh per material. */
 function decals() {
-  const batches = new Map();
+  const batches = new Map(),
+    oneSided = new Set();
   const batch = (material) => {
     if (!batches.has(material)) batches.set(material, { positions: [], indices: [] });
     return batches.get(material);
@@ -318,16 +319,21 @@ function decals() {
       for (let j = 0; j < ring.length; j++)
         b.indices.push(c, first + j, first + ((j + 1) % ring.length));
     },
+    /** A strip `width` to either side of a polyline. `up` is what it lies square to: the direction
+     * out of the body by default, one vector, or the skin's own normal at every point. With those
+     * it is wound to face out, and drawn from outside only. */
     ribbon(material, points, width, closed = false, up = null) {
       const b = batch(material),
         n = points.length,
-        first = b.positions.length / 3;
+        first = b.positions.length / 3,
+        normals = Array.isArray(up);
+      if (normals) oneSided.add(material);
       for (let i = 0; i < n; i++) {
         const p = new T.Vector3(...points[i]),
           t = new T.Vector3(...points[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]).sub(
             new T.Vector3(...points[closed ? (i + n - 1) % n : Math.max(0, i - 1)]),
           ),
-          radial = (up ?? new T.Vector3(p.x, p.y - 2, 0)).clone().normalize(),
+          radial = (normals ? up[i] : (up ?? new T.Vector3(p.x, p.y - 2, 0))).clone().normalize(),
           across = t.cross(radial).normalize().multiplyScalar(width);
         push(b, p.clone().add(across).toArray());
         push(b, p.clone().sub(across).toArray());
@@ -335,14 +341,15 @@ function decals() {
       for (let i = 0; i < n - (closed ? 0 : 1); i++) {
         const a = first + i * 2,
           c = first + ((i + 1) % n) * 2;
-        b.indices.push(a, a + 1, c + 1, a, c + 1, c);
+        if (normals) b.indices.push(a, c + 1, a + 1, a, c, c + 1);
+        else b.indices.push(a, a + 1, c + 1, a, c + 1, c);
       }
     },
     finish(parent) {
       let i = 0;
       for (const [material, { positions, indices }] of batches) {
-        // Orientation is not assured for a ribbon; these materials are double sided.
-        material.side = T.DoubleSide;
+        // Orientation is not assured for the rest; those materials are double sided.
+        material.side = oneSided.has(material) ? T.FrontSide : T.DoubleSide;
         indexedMesh(parent, `skin-detail-${i++}`, positions, indices, material);
       }
     },
@@ -446,6 +453,36 @@ function deckFit(A, M) {
   };
 }
 
+/** Outward normal of the skin at station u and section angle a: the nose slopes fore and aft too. */
+function skinNormal(M, zOf, u, a, side) {
+  const e = 1e-3,
+    at = (v, b) => {
+      const [x, h] = M.point(v, b, side);
+      return new T.Vector3(x, h, zOf(v));
+    },
+    n = at(u, a + e)
+      .sub(at(u, Math.max(0, a - e)))
+      .cross(at(u + e, a).sub(at(u - e, a)))
+      .normalize(),
+    [x, h] = M.point(u, a, side);
+  return n.x * x + n.y * (h - M.section(u).m) < 0 ? n.negate() : n;
+}
+
+/** Section angles of the glass edges, and the last station whose header is still on the centreline:
+ * where the centre post ends. */
+function glassEdge(M, ck, stations) {
+  const low = (u) => M.angle(u, ck.low(u)),
+    top = (u) => Math.min(low(u), M.angle(u, ck.top(u)));
+  return {
+    low,
+    top,
+    head: Math.max(
+      0,
+      stations.findLastIndex((u) => top(u) < 1e-6),
+    ),
+  };
+}
+
 /** The inside of the nose ahead of the glass and under its sill, dark, so that it reads as the
  * coaming the windscreen stands on and not as bare skin. Offset just inside the skin. */
 function coaming(parent, A, M, ck, zOf, material) {
@@ -456,7 +493,8 @@ function coaming(parent, A, M, ck, zOf, material) {
     edge = ck.uStart,
     us = [edge - 1e-3];
   for (let u = edge - 0.1; u > 0.04 && us.length < 40; u -= 0.1) us.unshift(u);
-  for (let u = edge; u < A.eye.u - 0.45; u += 0.08) us.push(u);
+  // The shared deck trims its own walls aft of the panel board.
+  for (let u = edge; u < A.eye.u - (A.deck ? 0.72 : 0.45); u += 0.08) us.push(u);
   const n = 10,
     positions = [],
     indices = [];
@@ -487,39 +525,43 @@ function coaming(parent, A, M, ck, zOf, material) {
   return indexedMesh(parent, 'cockpit-coaming', positions, indices, material);
 }
 
-/** The flight deck window structure seen from the seats: boxed members on the inside of the skin
- * under each outer frame ribbon (pillars, sill, header, the aft frame and the centre post), so a
- * post reads as one lined member rather than as the thin outside ribbon through the glass. */
-function windowFrames(parent, M, ck, zOf, material) {
+/** The flight deck window structure seen from the seats: one lined member on the inside of the skin
+ * along every edge of the glass (posts, sill, header, the aft frame and the centre post). Header
+ * and sill run unbroken from one side to the other, over the windscreen and round its foot, on the
+ * very chords the glass is cut along (`stations`), so no gap or free end shows beside a pane.
+ * A member's width follows its distance from the nearer crew eye. A lining of one width all along
+ * is right at the panel, but the raked posts run back past the pilot's head, where it filled the
+ * view like a wall: there the post is slim, as it reads in the photographs of the real decks. */
+export function windowFrames(parent, A, M, ck, zOf, stations, material) {
   const positions = [],
     indices = [];
-  const onSkin = (u, y, side) => {
-    const a = M.angle(u, y),
-      [x, h] = M.point(u, a, side),
-      [nx, nh] = M.point(u, a, side, 0.1);
-    return {
-      p: new T.Vector3(x, h, zOf(u)),
-      n: new T.Vector3(nx - x, nh - h, 0).normalize(),
+  const eye = new T.Vector3(A.eye.x, A.eye.h, zOf(A.eye.u)),
+    onSkin = (u, a, side) => {
+      const [x, h] = M.point(u, a, side);
+      return { p: new T.Vector3(x, h, zOf(u)), n: skinNormal(M, zOf, u, a, side) };
     };
-  };
-  const member = (path, half, depth, inset = 0.012) => {
+  const member = (path, { width = 0.05, depth = 0.03, inset = 0.006, most = 0.036 } = {}) => {
     if (path.length < 2) return;
     const first = positions.length / 3;
     path.forEach(({ p, n }, i) => {
-      const t = path[Math.min(i + 1, path.length - 1)].p
+      const reach = Math.hypot(Math.abs(p.x) - eye.x, p.y - eye.y, p.z - eye.z),
+        half = clamp(width * reach, 0.017, most),
+        deep = depth * clamp(reach / 0.7, 0.5, 1),
+        t = path[Math.min(i + 1, path.length - 1)].p
           .clone()
           .sub(path[Math.max(i - 1, 0)].p)
           .normalize(),
-        across = t.clone().cross(n).normalize().multiplyScalar(half),
-        a = p.clone().add(across).addScaledVector(n, -inset),
-        e = p.clone().sub(across).addScaledVector(n, -inset);
-      for (const v of [
-        a,
-        a.clone().addScaledVector(n, -depth),
-        e.clone().addScaledVector(n, -depth),
-        e,
-      ])
+        across = t.clone().cross(n).normalize();
+      // A shallow trapezium: flat face to the crew, its sides drawn in from the glass.
+      for (const [w, d] of [
+        [half, inset],
+        [half * 0.72, inset + deep],
+        [-half * 0.72, inset + deep],
+        [-half, inset],
+      ]) {
+        const v = p.clone().addScaledVector(across, w).addScaledVector(n, -d);
         positions.push(v.x, v.y, v.z);
+      }
     });
     for (let i = 0; i < path.length - 1; i++)
       for (let j = 0; j < 4; j++) {
@@ -532,38 +574,47 @@ function windowFrames(parent, M, ck, zOf, material) {
     indices.push(first, first + 2, first + 1, first, first + 3, first + 2);
     indices.push(last, last + 1, last + 2, last, last + 2, last + 3);
   };
-  const steps = (from, to, n) => Array.from({ length: n + 1 }, (_, k) => lerp(from, to, k / n));
-  for (const side of [-1, 1]) {
-    for (const [uLow, uTop] of [...ck.posts, [ck.uEnd, ck.uEnd]]) {
-      const y0 = ck.low(uLow),
-        y1 = ck.top(uTop);
-      member(
-        steps(0, 1, 8)
-          .map((t) => [lerp(uLow, uTop, t), lerp(y0, y1, t)])
-          .filter(([u, y]) => M.crown(u) > y + 0.01)
-          .map(([u, y]) => onSkin(u, y, side)),
-        // Wide, shallow flat-faced posts (737, Q400 and CJ4 flight deck photographs), not tubes.
-        0.045,
-        0.03,
-      );
-    }
-    // Sill and header, where they run along the side of the nose (not across the crown).
-    const edge = (fn, from) =>
-      steps(from, ck.uEnd, Math.max(2, Math.round((ck.uEnd - from) / 0.08)))
-        .filter((u) => M.crown(u) > fn(u) + 0.03)
-        .map((u) => onSkin(u, fn(u), side));
-    member(edge(ck.low, ck.uStart + 0.04), 0.03, 0.04);
-    member(edge(ck.top, ck.uStart), 0.03, 0.04);
-  }
-  if (ck.centerPost)
+  const { low: lowAt, top: topAt, head } = glassEdge(M, ck, stations),
+    around = (half) => [...half(1).reverse(), ...half(-1).slice(half(1)[0].p.x < 1e-6 ? 1 : 0)];
+  // Halved chords: the width is set at the points of the path.
+  const fine = (path) =>
+    path.flatMap((q, i) => {
+      const r = path[i + 1];
+      return r ? [q, { p: q.p.clone().lerp(r.p, 0.5), n: q.n.clone().add(r.n).normalize() }] : [q];
+    });
+  member(
+    around((side) => fine(stations.slice(head).map((u) => onSkin(u, topAt(u), side)))),
+    { depth: 0.034 },
+  );
+  // The sill comes round the foot of the windscreen on the first station.
+  const foot = stations[0];
+  member(
+    around((side) => [
+      ...(lowAt(foot) - topAt(foot) > 1e-6
+        ? Array.from({ length: 6 }, (_, k) =>
+            onSkin(foot, lerp(topAt(foot), lowAt(foot), k / 6), side),
+          )
+        : []),
+      ...fine(stations.map((u) => onSkin(u, lowAt(u), side))),
+    ]),
+    { depth: 0.034 },
+  );
+  if (head > 0)
     member(
-      steps(ck.uStart + 0.03, ck.centerPost, 8).map((u) => {
-        const [x, h] = M.point(u, 0, 1);
-        return { p: new T.Vector3(x, h, zOf(u)), n: new T.Vector3(0, 1, 0) };
-      }),
-      0.034,
-      0.04,
+      stations.slice(0, head + 1).map((u) => onSkin(u, 0, 1)),
+      ck.centreHalf ? { width: 1, most: ck.centreHalf } : { width: 0.036 },
     );
+  // A window running out to a point aft has no upright there: header and sill already meet.
+  const aft = ck.top(ck.uEnd) - ck.low(ck.uEnd) > 0.02 ? [[ck.uEnd, ck.uEnd]] : [];
+  for (const side of [-1, 1])
+    for (const [uLow, uTop] of [...ck.posts, ...aft])
+      member(
+        Array.from({ length: 11 }, (_, k) => {
+          const u = lerp(uLow, uTop, k / 10),
+            y = lerp(ck.low(uLow), ck.top(uTop), k / 10);
+          return M.crown(u) > y + 0.01 ? onSkin(u, M.angle(u, y), side) : null;
+        }).filter(Boolean),
+      );
   // Creased normals keep each member's faces flat: averaged across the box corners they shaded
   // as round tubes from the seats.
   const frames = indexedMesh(parent, 'cockpit-window-frames', positions, indices, material);
@@ -606,6 +657,12 @@ function fuselage(body, A, M, ck, m, zOf) {
   add(aft - 12, aft, 0.75);
   stations.add(ck.uStart);
   stations.add(ck.uEnd);
+  // The header leaves the crown square to the centreline: cut there on 0.11 m chords it met the
+  // centre post in a deep V, from outside and over the crew's heads.
+  let head = ck.uStart;
+  while (head < ck.uEnd && M.crown(head) <= ck.top(head)) head += 0.005;
+  if (head > ck.uStart && head < ck.uEnd)
+    for (const du of [-0.005, 0.01, 0.04]) stations.add(Math.round((head + du) * 1000) / 1000);
   const us = [...stations].sort((p, q) => p - q);
   const positions = [],
     rings = [];
@@ -627,7 +684,11 @@ function fuselage(body, A, M, ck, m, zOf) {
   const quad = (list, i, j) => {
     const k = (j + 1) % (2 * H),
       p = i * 2 * H;
-    list.push(p + j, p + k, p + 2 * H + k, p + j, p + 2 * H + k, p + 2 * H + j);
+    // Along the glass both sides are cut the same way, on the diagonal that stays convex where the
+    // header sweeps in to the crown; the other one folded slivers of dark pane inward.
+    if (j < H && i >= first && i < last)
+      list.push(p + j, p + k, p + 2 * H + j, p + k, p + 2 * H + k, p + 2 * H + j);
+    else list.push(p + j, p + k, p + 2 * H + k, p + j, p + 2 * H + k, p + 2 * H + j);
   };
   for (let i = 0; i < us.length - 1; i++)
     for (let j = 0; j < 2 * H; j++) {
@@ -666,6 +727,7 @@ function fuselage(body, A, M, ck, m, zOf) {
       inner.push(used.get(v));
     }
   indexedMesh(body, 'cockpit-canopy-glazing-inner', at, inner, m.innerGlass);
+  return us.slice(first, last + 1);
 }
 const orientationOf = (list, positions) => {
   // Sign of the outward test on a quad well away from the axis.
@@ -681,7 +743,7 @@ const orientationOf = (list, positions) => {
 };
 
 /** Everything traced on the skin: windows, door and hatch outlines, seams. */
-function skinDetail(A, M, ck, m, dec, zOf) {
+function skinDetail(A, M, ck, m, dec, zOf, stations) {
   const onSkin = (u, y, side, off = 0.012) => {
     const [x, h] = M.point(u, M.angle(u, y), side, off);
     return [x, h, zOf(u)];
@@ -737,47 +799,56 @@ function skinDetail(A, M, ck, m, dec, zOf) {
         true,
       );
     }
-    // Windscreen frames: the two glazing edges, then each post from lower to upper edge.
-    const edge = (fn) => {
-      const out = [];
-      for (let u = ck.uStart; u <= ck.uEnd + 1e-6; u += 0.08) {
-        const y = fn(u);
-        if (M.crown(u) > y + 1e-3) out.push(onSkin(u, y, side, 0.018));
-      }
-      return out;
+    // Windscreen frames: the two glazing edges, then each post from lower to upper edge. They lie
+    // on the skin's own normals and face out only: the crew sees the lined members of windowFrames,
+    // not the back of this dark frame beside them in parallax.
+    const frame = (list, width) => {
+      if (list.length > 1)
+        dec.ribbon(
+          m.frame,
+          list.map(([u, a]) => {
+            const [x, h] = M.point(u, a, side, 0.018);
+            return [x, h, zOf(u)];
+          }),
+          width,
+          false,
+          list.map(([u, a]) => skinNormal(M, zOf, u, a, side)),
+        );
     };
-    dec.ribbon(m.frame, edge(ck.low), 0.03);
-    dec.ribbon(m.frame, edge(ck.top), 0.03);
+    const { low, top, head } = glassEdge(M, ck, stations);
+    frame(
+      stations.map((u) => [u, low(u)]).filter(([, a]) => a > 1e-6),
+      0.03,
+    );
+    frame(
+      stations.slice(head).map((u) => [u, top(u)]),
+      0.03,
+    );
     // A sill or header that crosses the nose on one station, from height y over to the centerline.
     for (const [u, y] of ck.arcs ?? [])
-      dec.ribbon(
-        m.frame,
-        Array.from({ length: 9 }, (_, k) => {
-          const [x, h] = M.point(u, (M.angle(u, y) * (8 - k)) / 8, side, 0.018);
-          return [x, h, zOf(u)];
-        }),
+      frame(
+        Array.from({ length: 9 }, (_, k) => [u, (M.angle(u, y) * (8 - k)) / 8]),
         0.03,
       );
-    for (const [uLow, uTop] of [...ck.posts, [ck.uEnd, ck.uEnd]]) {
-      const y0 = ck.low(uLow),
-        y1 = ck.top(uTop),
-        points = Array.from({ length: 7 }, (_, k) => {
-          const t = k / 6,
-            u = lerp(uLow, uTop, t),
-            y = lerp(y0, y1, t);
-          return M.crown(u) > y ? onSkin(u, y, side, 0.018) : null;
-        }).filter(Boolean);
-      if (points.length > 1) dec.ribbon(m.frame, points, 0.034);
-    }
+    for (const [uLow, uTop] of [...ck.posts, [ck.uEnd, ck.uEnd]])
+      frame(
+        Array.from({ length: 7 }, (_, k) => {
+          const u = lerp(uLow, uTop, k / 6),
+            y = lerp(ck.low(uLow), ck.top(uTop), k / 6);
+          return M.crown(u) > y ? [u, M.angle(u, y)] : null;
+        }).filter(Boolean),
+        0.034,
+      );
   }
   if (ck.centerPost) {
-    const a = ck.uStart + 0.02,
-      b = ck.centerPost,
-      points = Array.from({ length: 8 }, (_, k) => {
-        const u = lerp(a, b, k / 7);
-        return [0, M.crown(u) + 0.018, zOf(u)];
-      });
-    dec.ribbon(m.frame, points, 0.04, false, new T.Vector3(0, 1, 0));
+    const us = Array.from({ length: 8 }, (_, k) => lerp(ck.uStart + 0.02, ck.centerPost, k / 7));
+    dec.ribbon(
+      m.frame,
+      us.map((u) => [0, M.crown(u) + 0.018, zOf(u)]),
+      0.04,
+      false,
+      us.map((u) => skinNormal(M, zOf, u, 0, 1)),
+    );
   }
   for (const u of seams)
     dec.ribbon(
@@ -1321,8 +1392,8 @@ export function buildTransport(s, A) {
     bindings = [],
     enginePoints = [];
   const dec = decals();
-  fuselage(body, A, M, ck, m, zOf);
-  skinDetail(A, M, ck, m, dec, zOf);
+  const glassStations = fuselage(body, A, M, ck, m, zOf);
+  skinDetail(A, M, ck, m, dec, zOf, glassStations);
   // Flight deck bulkhead: the cabin tube behind the crew stays closed.
   const bulkU = A.eye.bulkhead;
   pod(
@@ -1406,6 +1477,8 @@ export function buildTransport(s, A) {
           layout: A.deck,
           shell: {
             glass: [zOf(ck.uEnd), zOf(ck.uStart)],
+            // Where the glass is cut, so the trim beside it is cut on the same chords.
+            stations: glassStations.map(zOf),
             bulkhead: zOf(A.eye.bulkhead),
             skin: (z, y) => skinHalf(A, M, zNose - z, y),
             sill: (z) => ck.low(zNose - z),
@@ -1420,6 +1493,10 @@ export function buildTransport(s, A) {
           },
         })
       : addAircraftCockpit(body, s, { ...frame.body, deck: deckFit(A, M) });
+  if (A.deck?.colors) {
+    const { lining, ceiling = lining, floor } = A.deck.colors;
+    root.userData.cabinLining = { frame: lining, ceiling, wall: lining, floor };
+  }
   coaming(
     body.getObjectByName('cockpit'),
     A,
@@ -1430,9 +1507,11 @@ export function buildTransport(s, A) {
   );
   windowFrames(
     body.getObjectByName('cockpit'),
+    A,
     M,
     ck,
     zOf,
+    glassStations,
     mat(`${A.prefix}-window-trim`, A.windowTrim ?? '#7d868b', {
       side: T.DoubleSide,
       roughness: 0.85,

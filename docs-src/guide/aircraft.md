@@ -945,7 +945,9 @@ Wing position remains metadata rather than a distributed lift model.
 
 `levelFlightAngleOfAttack(spec, airspeed, density?)` returns the angle of attack that carries an
 airplane's weight. Start an airplane in flight with that as its pitch and `pitchTrim` (the Earth
-view's airborne launch does) and it holds level flight hands-off.
+view's airborne launch does) and it holds level flight hands-off. `aircraftApproach(spec, {
+altitude, weather, speed, slope })` does the same for a landing: the speed (1.3 times the stall by
+default), angle of attack and power that hold a 3 degree path with the wheels and flaps down.
 
 ### Wind and turbulence
 
@@ -970,7 +972,7 @@ altitude, vertical speed, attitude, power and engine/gear/flap state for a HUD, 
 [Autopilot](autopilot.md).
 Hosts composing their own view use `EarthAircraft` from `@bendyline/molen-earth/client`: it
 spawns any aircraft type into the vehicles' ECS world, on the ground or with
-`airborne: { speed, power }`, boards and releases the pilot, applies `EarthPilotControls` and
+`airborne: { speed, power, configuration }`, boards and releases the pilot, applies `EarthPilotControls` and
 draws the models. A spawn's model loads in the background, so an aircraft boarded at once would
 fly undrawn for a few seconds: call `stage(type)` each frame until it reports `'ready'` (or
 `'failed'`), then `spawn(type, placement, { staged: true })`, which takes that model and draws it

@@ -159,12 +159,8 @@ describe('merging a car for traffic', () => {
     model.updateMatrixWorld(true);
     const casting = meshes(model).filter((mesh) => mesh.castShadow);
     expect(casting).toHaveLength(1);
-    const material = casting[0]?.material as THREE.MeshBasicMaterial;
-    expect(material).toMatchObject({
-      colorWrite: false,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
+    expect(casting[0]?.layers.test(new THREE.PerspectiveCamera().layers)).toBe(false);
+    expect(casting[0]?.material).toMatchObject({ side: THREE.DoubleSide });
     near(bounds(casting).min, all.min);
     near(bounds(casting).max, all.max);
     // The sun still falls through its windows: glass is drawn, but is no part of the shape.

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madison_square_garden",
+  "kind": "static-structure",
+  "title": "Madison Square Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madison_square_garden",
+        "output": "assets/places/dr/dr5/madison_square_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1843c027a1b9833c85a7a0a3a37196191be0afe6ae123809ac5c04e783d95d3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madison_square_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

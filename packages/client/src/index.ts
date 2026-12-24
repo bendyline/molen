@@ -92,11 +92,26 @@ export { computeClipTime, ThreeSceneBackend } from './three/backend';
 export type { EnvironmentData } from './three/environment';
 export { applyEnvironment, defaultEnvironment } from './three/environment';
 export type { FarShadowInfo } from './three/far-shadow';
+export type { BloomSettings, ContactShadowSettings } from './three/frame-effects';
+export {
+  BLOOM_DEFAULTS,
+  CONTACT_SHADOW_DEFAULTS,
+  resolveBloom,
+  resolveContactShadows,
+} from './three/frame-effects';
 export type { GpuFrameTimer, GpuFrameTimerOptions } from './three/gpu-frame-timer';
 export { createGpuFrameTimer } from './three/gpu-frame-timer';
+export type { GradeSettings } from './three/grade';
+export { GRADE_DEFAULTS, resolveGrade } from './three/grade';
 export type { GroupDrawListInfo } from './three/group-draw-lists';
 export type { HazeSettings } from './three/haze';
 export { HAZE_DEFAULTS } from './three/haze';
+export {
+  type HiddenCullingInfo,
+  RENDER_SOLIDS,
+  type RenderSolids,
+  SOLID_HEADER,
+} from './three/hidden-culling';
 export {
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,
@@ -136,6 +151,8 @@ export { LENS_DEFAULTS, resolveLens } from './three/lens';
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';
+export { castMoving, MOVING_CASTERS } from './three/moving-casters';
+export type { NearShadowInfo } from './three/near-shadow';
 export type {
   NightScheduleClass,
   NightState,
@@ -170,6 +187,17 @@ export {
   RENDER_MATRICES_STALE,
   viewProjection,
 } from './three/render-bounds';
+export {
+  castStructure,
+  type PartitionOptions,
+  partitionIndex,
+  partsBounds,
+  partsOf,
+  RENDER_PARTS,
+  type RenderLevel,
+  type RenderParts,
+  type ShadowLevel,
+} from './three/render-parts';
 export type {
   AutoWorldOriginOptions,
   CameraPose,
@@ -180,16 +208,41 @@ export type {
   TopDownOrtho,
 } from './three/renderer';
 export { nextWorldOrigin, orthoFrustum, Renderer } from './three/renderer';
+export type { ScreenReflectionSettings, ScreenReflectionSurface } from './three/screen-reflections';
+export {
+  enableScreenReflections,
+  resolveScreenReflections,
+  SCREEN_REFLECTION_DEFAULTS,
+} from './three/screen-reflections';
 export type { ShadowFocus, ShadowQuality } from './three/shadow-focus';
+export { castOnly, SHADOW_ONLY_LAYER } from './three/shadow-only';
 export type { SkyReflectionFilter, SkyReflectionState } from './three/sky-reflections';
 export {
   createWebGlSkyReflectionFilter,
+  mirroredSky,
   reflectionStateFromLights,
+  SKY_MIRROR_GRADIENT,
   SkyReflections,
 } from './three/sky-reflections';
+export {
+  SMALL_CASTER,
+  type SmallCastersInfo,
+  type SmallCastersSetInfo,
+} from './three/small-casters';
 export type { StaticBatchOptions } from './three/static-batches';
 export type { ShadowSubject, SubjectShadowInfo } from './three/subject-shadow';
 export { measureShadowSubject } from './three/subject-shadow';
+export type {
+  MaterialLayers,
+  TextureLayerFormat,
+  TextureLayersOptions,
+} from './three/texture-layers';
+export {
+  createMaterialLayers,
+  supportsTextureLayers,
+  TextureLayers,
+} from './three/texture-layers';
+export type { AmbientOcclusionOptions } from './three/webgpu-ambient-occlusion';
 export type { CloudPeak } from './weather/cloud-formations';
 export type { CloudQuality } from './weather/clouds';
 export {

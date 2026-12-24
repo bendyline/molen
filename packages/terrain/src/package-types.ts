@@ -1,7 +1,9 @@
 import type { TerrainAgricultureSource } from './agriculture-grid';
 import type { TerrainBuiltUpSource } from './built-up-grid';
 import type { TerrainCanopySource } from './canopy-grid';
+import type { TerrainCoverSource } from './cover-grid';
 import type { TerrainLayer } from './descriptor-types';
+import type { TerrainGroundToneSource } from './ground-tone-grid';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import type { TerrainSemanticTile } from './semantic-types';
 
@@ -109,6 +111,10 @@ export interface TerrainPackageDescriptor {
   builtUp?: TerrainBuiltUpSource;
   /** Observed tree canopy, which street trees read to tell planted streets from bare ones (canopy-grid.ts). */
   canopy?: TerrainCanopySource;
+  /** Classified land cover for ground the map leaves unnamed (cover-grid.ts). */
+  cover?: TerrainCoverSource;
+  /** The measured color of open ground, which regional palettes move to (ground-tone-grid.ts). */
+  groundTone?: TerrainGroundToneSource;
   preset?: '1gb' | '5gb' | '20gb';
   attribution: TerrainPackageAttribution[];
   provenance: {

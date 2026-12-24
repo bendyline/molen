@@ -1,17 +1,23 @@
 import { enableSnowCover, snowCoverAmount } from '@bendyline/molen-client/snow';
 import * as THREE from 'three';
 import type { GlbSharedSurface } from '../kernel/glb';
+import { knownTextureMean, tintHueOnce } from '../kernel/material-means';
 import type { ModelNight } from '../kernel/model-night';
 import type { ModelLoader } from './instanced-models';
 import type { NightWindowLighting } from './night-windows';
 import type { OperatingStructureClock } from './structure-animation';
 
 /**
- * Let lying snow settle on a landmark's own opaque surfaces (see `enableSnowCover`): its roofs,
- * decks and ledges whiten above the weather's snow line as generated buildings' do. Glass and
- * glowing parts stay clear; shared surfaces borrowed from a material set come already marked.
+ * What a landmark's own opaque surfaces share with generated buildings: the host's finish (fine
+ * grain close by), and lying snow (see `enableSnowCover`), under which roofs, decks and ledges
+ * whiten above the weather's snow line. Glass and glowing parts stay clear; surfaces `borrowed`
+ * from a material set come already finished.
  */
-function settleSnow(scene: THREE.Object3D): void {
+function finishSurfaces(
+  scene: THREE.Object3D,
+  borrowed: ReadonlySet<THREE.Material> | undefined,
+  finish: ((material: THREE.MeshStandardMaterial) => void) | undefined,
+): void {
   scene.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -19,6 +25,7 @@ function settleSnow(scene: THREE.Object3D): void {
       const standard = material as THREE.MeshPhysicalMaterial;
       if (
         !standard.isMeshStandardMaterial ||
+        borrowed?.has(standard) ||
         standard.transparent ||
         (standard.transmission ?? 0) > 0 ||
         standard.userData.molenNightLight !== undefined ||
@@ -26,9 +33,73 @@ function settleSnow(scene: THREE.Object3D): void {
         snowCoverAmount(standard) > 0
       )
         continue;
+      finish?.(standard);
       enableSnowCover(standard);
     }
   });
+}
+
+type VertexColors = THREE.BufferAttribute | THREE.InterleavedBufferAttribute;
+
+/**
+ * A mesh's vertex colors as its shared texture should be tinted: the texture's hue counts once,
+ * not once in the texture and again in the tint (see {@link tintHueOnce}). Always a copy, since
+ * meshes of other materials may share the attribute. A model's colors are few, so each distinct
+ * one is worked out once.
+ */
+function hueOnce(colors: VertexColors, mean: readonly [number, number, number]): VertexColors {
+  const result = colors.clone() as VertexColors;
+  const known = new Map<number, readonly [number, number, number]>();
+  for (let i = 0; i < colors.count; i++) {
+    const r = colors.getX(i);
+    const g = colors.getY(i);
+    const b = colors.getZ(i);
+    const key = Math.round(r * 1023) * 1048576 + Math.round(g * 1023) * 1024 + Math.round(b * 1023);
+    let tint = known.get(key);
+    if (tint === undefined) {
+      const once = tintHueOnce([r, g, b], mean);
+      // Normalized integers hold nothing past one.
+      tint = [Math.min(once[0], 1), Math.min(once[1], 1), Math.min(once[2], 1)];
+      known.set(key, tint);
+    }
+    result.setXYZ(i, tint[0], tint[1], tint[2]);
+  }
+  return result;
+}
+
+/**
+ * Tint the meshes that took a shared texture so its hue counts once. A geometry drawn with two
+ * different textures gets a copy for the second, sharing everything but its colors.
+ */
+function settleTints(meshes: ReadonlyMap<THREE.Mesh, string>): void {
+  const tinted = new Map<THREE.BufferGeometry, Map<string, THREE.BufferGeometry>>();
+  for (const [mesh, ref] of meshes) {
+    const mean = knownTextureMean(ref);
+    const source = mesh.geometry;
+    const colors = source.getAttribute('color') as VertexColors | undefined;
+    if (mean === undefined || colors === undefined) continue;
+    let byRef = tinted.get(source);
+    if (byRef === undefined) {
+      byRef = new Map();
+      tinted.set(source, byRef);
+    }
+    let geometry = byRef.get(ref);
+    if (geometry === undefined) {
+      geometry = new THREE.BufferGeometry();
+      geometry.name = source.name;
+      geometry.setIndex(source.index);
+      for (const [name, attribute] of Object.entries(source.attributes))
+        geometry.setAttribute(name, attribute);
+      for (const group of source.groups)
+        geometry.addGroup(group.start, group.count, group.materialIndex);
+      geometry.boundingBox = source.boundingBox;
+      geometry.boundingSphere = source.boundingSphere;
+      geometry.userData = source.userData;
+      geometry.setAttribute('color', hueOnce(colors, mean));
+      byRef.set(ref, geometry);
+    }
+    mesh.geometry = geometry;
+  }
 }
 
 export interface StructureModelLibraryOptions {
@@ -44,6 +115,9 @@ export interface StructureModelLibraryOptions {
   /** Borrow a shared material owned by the caller. Undefined preserves the GLB's fallback.
    * The returned material must outlive acquired models and may upgrade progressively. */
   resolveSurface?: (surface: GlbSharedSurface) => THREE.Material | undefined;
+  /** Called once for each opaque lit material a model owns, before it is first drawn: the place
+   * to add shader detail (`LayeredMaterialSet.grainModel`). Not for borrowed surfaces. */
+  finishSurface?: (material: THREE.MeshStandardMaterial) => void;
   /** The loader transfers its decoded ImageBitmaps too (default false). A predicate can opt in
    * individual freshly parsed scenes after inspecting their image sources. Return false for URI
    * images shared with a host cache; never infer ownership from a cache-enabled snapshot.
@@ -80,6 +154,11 @@ export interface StructureModelSource {
   acquire(ref: string, options?: StructureAcquireOptions): Promise<StructureModel>;
   instantiate(model: StructureModel, options?: StructureInstanceOptions): THREE.Object3D;
   release(ref: string): void;
+  /**
+   * A model's native extent [x, y, z] in metres, read without loading its geometry; absent, or
+   * undefined for a ref, where only the loaded model tells.
+   */
+  size?(ref: string): Promise<readonly [number, number, number] | undefined>;
 }
 
 function imagesOf(materials: Set<THREE.Material>): Set<ImageBitmap> {
@@ -223,6 +302,8 @@ export class StructureModelLibrary {
     // Also preserve borrowed aliases if a later surface resolver fails before assignment.
     this.borrowed.set(scene, borrowed);
     const resolved = new Map<THREE.Material, THREE.Material>();
+    // Glass is drawn untinted once its texture is ready, so only the other slots' tints settle.
+    const tinted = new Map<THREE.Mesh, string>();
     const assignments: Array<{ mesh: THREE.Mesh; material: THREE.Material | THREE.Material[] }> =
       [];
     scene.traverse((object) => {
@@ -247,6 +328,8 @@ export class StructureModelLibrary {
           }
         }
         const result = replacement ?? material;
+        if (replacement && surface && surface.slot !== 'window' && !Array.isArray(mesh.material))
+          tinted.set(mesh, surface.ref);
         retained.add(result);
         return result;
       };
@@ -271,6 +354,7 @@ export class StructureModelLibrary {
       }
       mesh.material = material;
     }
+    settleTints(tinted);
     this.releaseImages(scene, disposeMaterials(original, retained));
   }
 
@@ -324,7 +408,7 @@ export class StructureModelLibrary {
                 );
               }
               this.bindSurfaces(scene);
-              settleSnow(scene);
+              finishSurfaces(scene, this.borrowed.get(scene), this.options.finishSurface);
               markModelWater(scene);
             } catch (error) {
               this.disposeOwnedScene(scene);
@@ -416,6 +500,7 @@ export function routeStructureModels(
   return {
     acquire: (ref, acquire) => sourceOf(ref).acquire(ref, acquire),
     instantiate: (model, instance) => sourceOf(model.ref).instantiate(model, instance),
+    size: async (ref) => sourceOf(ref).size?.(ref),
     release(ref) {
       if (isPrimary(ref)) {
         primary.release(ref);

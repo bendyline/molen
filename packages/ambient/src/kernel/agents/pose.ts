@@ -69,7 +69,7 @@ export function chooseVesselNext(
 }
 
 /** A point on a lane, or on the connector `move` onto it where `s` is negative. */
-function sampleOnLane(
+export function sampleOnLane(
   lane: TransportLane,
   edge: TransportEdge,
   move: LaneMovement | undefined,

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { COLOR_RE, MODEL_REF_RE } from './schema-common';
+import { ARCH_ROOF_TYPES } from './archstyle-types';
+import { COLOR_RE, MATERIAL_REF_RE, MODEL_REF_RE } from './schema-common';
 import type {
   BoardFace,
   BoardGraphic,
@@ -12,9 +13,33 @@ import type {
 } from './types';
 
 const point = z.tuple([z.number().finite(), z.number().finite()]);
+const knownSurface = z.strictObject({
+  color: z
+    .string()
+    .regex(COLOR_RE)
+    .optional()
+    .describe('The color the surface shows; its texture is allowed for.'),
+  material: z
+    .string()
+    .regex(MATERIAL_REF_RE)
+    .optional()
+    .describe("Material reference in place of the style's choices."),
+  uvScale: z
+    .tuple([z.number().positive(), z.number().positive()])
+    .optional()
+    .describe('Meters per repeat of `material`.'),
+});
 export const buildingAppearanceSchema: z.ZodType<BuildingAppearance> = z.strictObject({
   wall: z.string().regex(COLOR_RE).optional(),
   trim: z.string().regex(COLOR_RE).optional(),
+  roofType: z
+    .enum([...ARCH_ROOF_TYPES])
+    .optional()
+    .describe('The roof this building is known to have, whatever its style would choose.'),
+  known: z
+    .strictObject({ wall: knownSurface.optional(), roof: knownSurface.optional() })
+    .optional()
+    .describe('What its walls and roof are known to be made of, or their color.'),
 });
 const signFont = z.string().min(1).max(100).optional().describe('Glyph atlas role or face id.');
 const signSpacing = z.number().min(-0.1).max(0.5).optional();

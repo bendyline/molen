@@ -6,8 +6,10 @@ import type {
 } from '@bendyline/molen-schema';
 import { aircraftLightGroupOn } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { createAircraftCabinFill } from './aircraft-cabin-fill';
 import { type AircraftCockpit, createAircraftCockpit } from './aircraft-controls';
 import { createAircraftDamageVisual } from './aircraft-damage';
+import { type AircraftDisplays, createAircraftDisplays } from './aircraft-displays';
 import { createAircraftExhaust, jetNozzleOpening, NOZZLE_RESPONSE } from './aircraft-exhaust';
 import { type AircraftGearVisual, createAircraftGearVisual } from './aircraft-gear';
 import { type AircraftHud, type AircraftHudFrame, createAircraftHud } from './aircraft-hud';
@@ -21,6 +23,7 @@ import { createAircraftPropellers } from './aircraft-propellers';
 export * from './aircraft-cockpit-pointer';
 export * from './aircraft-collision';
 export * from './aircraft-controls';
+export type { AircraftDisplays, AircraftTapeView } from './aircraft-displays';
 export * from './aircraft-exhaust';
 export * from './aircraft-gear';
 export * from './aircraft-hud';
@@ -34,6 +37,7 @@ import {
   createModelSignalVisual,
   type ModelSignals,
   type ModelSignalVisual,
+  readModelSignals,
 } from './model-signals';
 import { createRotorBlur, type RotorBlur } from './rotor-blur';
 import { composeOnlyWhenMoved } from './three/still-matrices';
@@ -85,6 +89,11 @@ export interface AircraftVisual {
    */
   hud?: AircraftHud;
   /**
+   * The live screens of `spec.visual.displays`, painted while the camera is near the pilot's eye
+   * (`updateView` first, then `update`); absent when the type has none.
+   */
+  displays?: AircraftDisplays;
+  /**
    * The readings the cockpit and exterior were last posed with: telemetry, pilot input and the
    * host's own signals, before derived expressions. A copy of a cockpit part posed from them (the
    * vehicle console) moves exactly as the cockpit does.
@@ -130,12 +139,22 @@ export interface AircraftVisual {
  *
  * The gear and flaps follow `state.gearPosition` and `state.flapPosition` as they travel, or the
  * selection in `input` when the state has no positions (helicopters, hosts that animate only).
+ *
+ * Signals a model names for itself (`visual.interior.sources`, `visual.animation.sources`) that
+ * read the aircraft's state, input, spec or transform are filled in from what `update` is given,
+ * unless the host passes them. A host that only calls `update` (ambient traffic, a stage) then
+ * moves the same gear legs as the flown aircraft; without this an ATR 72 had no wheels there.
  */
 export function createAircraftVisual(
   model: THREE.Object3D,
   spec: AircraftSpec,
   livery?: LiveryData,
 ): AircraftVisual {
+  // First, while nothing else holds the materials: it copies those the skin outside shares.
+  const cabinFill = createAircraftCabinFill(
+    model,
+    new Set([...(spec.visual.interior?.nodes ?? []), FLIGHT_CONTROLS_NODE]),
+  );
   const cockpit = createAircraftCockpit(model, spec);
   const interior =
     cockpit.interior === undefined
@@ -189,6 +208,12 @@ export function createAircraftVisual(
   const cabinLights = createAircraftCabinLights(model, spec);
   // Head-up display symbology, posed in update() from the camera updateView last gave.
   const hud = createAircraftHud(model, spec);
+  // Glass-cockpit screens, painted in update() while updateView last put the camera at the seat.
+  const displays = createAircraftDisplays(model, spec);
+  let seatDistance = Infinity;
+  const ownSources = { ...spec.visual.interior?.sources, ...spec.visual.animation?.sources };
+  const ownNames = Object.keys(ownSources);
+  const ownComponents: Record<string, unknown> = { aircraft: { spec } };
   // Each variable nozzle's opening as its actuators carry it, and when that was last read.
   const nozzles: Record<string, number | undefined> = Object.create(null);
   let nozzleTime: number | undefined;
@@ -315,6 +340,7 @@ export function createAircraftVisual(
     ...(struts ? { gear: struts } : {}),
     ...(lights ? { lights } : {}),
     ...(hud ? { hud } : {}),
+    ...(displays ? { displays } : {}),
     get signals() {
       return lastSignals;
     },
@@ -390,6 +416,13 @@ export function createAircraftVisual(
         engineSignals[keys.shaftPowerW] = reading?.shaftPower;
         engineSignals[keys.combustion] = reading?.combustion;
       }
+      let own: ModelSignals | undefined;
+      if (ownNames.length > 0 && !(signals !== undefined && ownNames.every((n) => n in signals))) {
+        ownComponents.aircraftState = state;
+        ownComponents.aircraftInput = input;
+        ownComponents.transform = { pos: [model.position.x, altitude, model.position.z] };
+        own = readModelSignals(ownSources, (name) => ownComponents[name]);
+      }
       const telemetry: ModelSignals = {
         airspeed: state.airspeed,
         trueAirspeed: state.airspeed,
@@ -434,12 +467,15 @@ export function createAircraftVisual(
         elevator: state.elevator ?? input.pitch,
         gear,
         flaps,
+        // Kilograms on board; nothing written yet means full tanks.
+        fuel: state.fuel ?? spec.fuel?.capacity,
         thrustVector: state.thrustVectorPosition ?? 0,
         engine: Number(input.engine),
         brake: Number(input.brake),
         grounded: Number(state.grounded),
         ...state.actuators,
         ...engineSignals,
+        ...own,
         ...signals,
       };
       const written = telemetry as Record<string, number | undefined>;
@@ -490,6 +526,8 @@ export function createAircraftVisual(
         heading: signals?.trueHeading ?? Math.PI - state.yaw,
         night: signals?.night ?? 0,
       });
+      displays?.update(telemetry, seatDistance, time);
+      if (cabinShown) cabinFill?.update();
       cabinLights?.update(
         aircraftLightGroupOn('cabin', state.actuators, input.actuators),
         signals?.night ?? 0,
@@ -513,9 +551,11 @@ export function createAircraftVisual(
         cabinShown = shown;
         for (const node of cabin) node.visible = shown;
       }
+      seatDistance = Infinity;
       if (!shown) return;
       eye.fromArray(spec.pilotEye).applyQuaternion(model.quaternion).add(p);
-      const near = Math.hypot(eye.x - camera[0], eye.y - camera[1], eye.z - camera[2]) / lens;
+      seatDistance = Math.hypot(eye.x - camera[0], eye.y - camera[1], eye.z - camera[2]);
+      const near = seatDistance / lens;
       // The same hysteresis per part: drawn again within its reach, left out beyond a tenth more.
       for (let next = details[detailed]; next !== undefined && near < next.reach; ) {
         next.mesh.layers.mask = next.layers;
@@ -529,6 +569,7 @@ export function createAircraftVisual(
     },
     dispose() {
       damage.reset();
+      displays?.dispose();
       propellers.dispose();
       appearance?.dispose();
       const geometries = new Set<THREE.BufferGeometry>(),

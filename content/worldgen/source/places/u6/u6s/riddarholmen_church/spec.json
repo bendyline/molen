@@ -1,0 +1,433 @@
+{
+  "id": "riddarholmen_church",
+  "planId": "riddarholmen_church",
+  "title": "Riddarholmen Church",
+  "assetId": "molen.worldgen.structure.riddarholmen_church",
+  "wikidataId": "Q657118",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.064722,
+    "latitude": 59.324722
+  },
+  "visualBrief": "Stockholm's royal burial church on Riddarholmen, a Franciscan brick church of about 1300. A square west tower carries an openwork cast-iron spire, 42 m of black arcades and lozenges between four iron needles. Along the nave's steep green copper roof stand the burial chapels, each with its own bell-shaped roof and lantern: on the north the Caroline mausoleum of grey stone with paired columns, a black dome, gilded stars and a gold crown, two brick chapels with sandstone corners and a stepped-gable portal between them, and a small one beside the tower; on the south four more. A slender fleche marks the choir.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/riddarholmen_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:NZ7_3452_(52488883459).jpg",
+    "https://commons.wikimedia.org/wiki/File:NZ7_3446_(52488883229).jpg",
+    "https://commons.wikimedia.org/wiki/File:Riddarholmskyrkan_helikopter.JPG",
+    "https://commons.wikimedia.org/wiki/File:Riddarholmskyrkan,_1290_and_after,_Stockholm_(7)_(36094580932).jpg",
+    "https://commons.wikimedia.org/wiki/File:Riddarholmskyrkan,_1290_and_after,_Stockholm_(5)_(36127364251).jpg",
+    "https://commons.wikimedia.org/wiki/File:Riddarholmskyrkan_september_2011a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Riddarholmskyrkan_norra_fasaden.jpg",
+    "https://sv.wikipedia.org/wiki/Riddarholmskyrkan"
+  ],
+  "dimensions": [
+    {
+      "fact": "Church 63.2 m long and 34 m wide over its chapels, tower 10.2 x 10.3 m, Caroline mausoleum 12.8 m wide, nave and choir 10.9 m wide",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "90.8 m from the lowest ground at the choir to the top of the cross; cast-iron spire 42 m high, 1838-41, largely rebuilt 1967-70",
+      "source": "https://sv.wikipedia.org/wiki/Riddarholmskyrkan"
+    },
+    {
+      "fact": "Eaves 12.9 m, ridge 21.6 m, chapel walls 8 to 12.1 m, mausoleum cornice 11.6 m and dome 20.9 m, tower cornice 34 m and parapet 47.3 m, solved from a square-on photograph of the north side with the mapped widths of the chapels and the tower as scale, the upper tower fitted to the published height",
+      "source": "https://commons.wikimedia.org/wiki/File:NZ7_3452_(52488883459).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 17.4,
+    "anchor": [
+      18.064722,
+      59.324722
+    ],
+    "heading": 0.251327,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      18.0639801,
+      59.3244789,
+      18.0651681,
+      59.3248818
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -42.5,
+          -3.9
+        ],
+        [
+          -37.7,
+          -3.9
+        ],
+        [
+          -37.7,
+          -8.6
+        ],
+        [
+          -26.5,
+          -8.6
+        ],
+        [
+          -26.5,
+          -12
+        ],
+        [
+          -22,
+          -14
+        ],
+        [
+          16.5,
+          -14.1
+        ],
+        [
+          20.1,
+          -10.4
+        ],
+        [
+          20.3,
+          -2
+        ],
+        [
+          24.2,
+          2.4
+        ],
+        [
+          24.1,
+          8
+        ],
+        [
+          20,
+          12.3
+        ],
+        [
+          20,
+          19.8
+        ],
+        [
+          16,
+          23.5
+        ],
+        [
+          -17.2,
+          23
+        ],
+        [
+          -21.8,
+          22.3
+        ],
+        [
+          -22.2,
+          16.4
+        ],
+        [
+          -42.5,
+          16
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped church with its tower, which the model replaces, drawn round the chapels."
+    },
+    "source": "https://www.openstreetmap.org/?mlat=59.324722&mlon=18.064722",
+    "notes": "The site is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u6/u6s/riddarholmen_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.3
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-side",
+      "position": [
+        -8,
+        6,
+        -88
+      ],
+      "lookAt": [
+        -10,
+        26,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "choir-and-mausoleum",
+      "position": [
+        62,
+        4,
+        -34
+      ],
+      "lookAt": [
+        8,
+        13,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "spire",
+      "position": [
+        -85,
+        30,
+        -50
+      ],
+      "lookAt": [
+        -35.5,
+        58,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-chapels",
+      "position": [
+        30,
+        30,
+        62
+      ],
+      "lookAt": [
+        -4,
+        10,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The two westernmost chapels on the south, in a narrow lane, are seen only from above in the open photographs; their windows and heights are approximate.",
+    "Runestones, coats of arms, relief carving and inscriptions are left out or reduced to plain panels.",
+    "The spire's lozenges and arcades are drawn as flat plates with fewer rows than the casting has; ornament and crockets are simplified.",
+    "The mausoleum's sculptured trophy is a simplified group of banners, shield and crown.",
+    "The lettered tie irons and patched brickwork of the tower are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -41.13999938964844,
+      -1.2000000476837158,
+      -12.850000381469727
+    ],
+    "max": [
+      23.52552032470703,
+      89.30000305175781,
+      22.200000762939453
+    ]
+  },
+  "size": [
+    64.66551971435547,
+    90.50000309944153,
+    35.05000114440918
+  ],
+  "mesh": {
+    "triangles": 22891,
+    "vertices": 44515,
+    "materials": 7,
+    "bytes": 1881236,
+    "sha256": "sha256:1d1d8b6cfedf682e2e11a08361239b0c60c8cdf595acdd4d224a5ad65fd17020"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

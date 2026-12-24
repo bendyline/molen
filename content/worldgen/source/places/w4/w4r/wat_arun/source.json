@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_arun",
+  "kind": "static-structure",
+  "title": "Wat Arun (Temple of Dawn)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_arun",
+        "output": "assets/places/w4/w4r/wat_arun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cfa3427502482bd01c231a440b8aba89337db68cb3d09a8cbf1f7d5a80c10762"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_arun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "thai",
+        "path": "models/thai.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

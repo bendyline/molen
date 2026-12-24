@@ -21,7 +21,10 @@
       "cabin",
       "dormitory"
     ],
-    "contextClasses": ["residential", "none"]
+    "contextClasses": [
+      "residential",
+      "none"
+    ]
   },
   "massing": {
     "floorHeight": {
@@ -170,8 +173,9 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.membrane",
-          "weight": 2
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
         },
         {
           "ref": "matgraph:molen.worldgen.material.gravel",
@@ -226,6 +230,39 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        {
+          "color": "#f1f6fb",
+          "weight": 4
+        },
+        {
+          "color": "#dbe1e6",
+          "weight": 5
+        },
+        {
+          "color": "#abb0b4",
+          "weight": 4
+        },
+        {
+          "color": "#767a80",
+          "weight": 3
+        },
+        {
+          "color": "#595d63",
+          "weight": 2
+        },
+        {
+          "color": "#867f70",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.004,
+        "saturation": 0.02,
+        "lightness": 0.04
+      }
+    },
     "adobe": {
       "entries": [
         {
@@ -263,12 +300,12 @@
     "roof": {
       "entries": [
         {
-          "color": "#9a9384",
+          "color": "#9e9b95",
           "weight": 3,
           "name": "membrane"
         },
         {
-          "color": "#b5ad9d",
+          "color": "#b9b5ae",
           "weight": 1,
           "name": "gravel"
         }
@@ -315,7 +352,9 @@
         "max": 6
       },
       "perAreaM2": 40,
-      "roof": ["flat"],
+      "roof": [
+        "flat"
+      ],
       "spacing": 3,
       "margin": 1,
       "scale": {
@@ -330,15 +369,26 @@
     "tiers": [
       {
         "minTier": 0,
-        "keep": ["roof-shape", "roof-features", "facade-texture", "facade-bands", "props"]
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
       },
       {
         "minTier": 1,
-        "keep": ["roof-shape", "facade-texture"]
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
       },
       {
         "minTier": 2,
-        "keep": ["roof-shape"]
+        "keep": [
+          "roof-shape"
+        ]
       }
     ]
   }

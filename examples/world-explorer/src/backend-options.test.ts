@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-  selectedAmbientOcclusion,
   selectedAntialias,
   selectedLogarithmicDepth,
   selectedRendererBackend,
+  selectedScreenEffects,
+  selectedWebGpuOcclusion,
 } from './backend-options';
 
 describe('explorer rendering backend selection', () => {
@@ -22,12 +23,39 @@ describe('explorer rendering backend selection', () => {
     expect(() => selectedRendererBackend(new URLSearchParams('backend='))).toThrow();
   });
 
-  it('leaves ambient occlusion off unless asked: with it on, near buildings lose their facades', () => {
-    expect(selectedAmbientOcclusion(new URLSearchParams())).toBe(false);
-    expect(selectedAmbientOcclusion(new URLSearchParams({ backend: 'webgpu' }))).toBe(false);
-    expect(selectedAmbientOcclusion(new URLSearchParams({ ao: '0' }))).toBe(false);
-    expect(selectedAmbientOcclusion(new URLSearchParams({ ao: '1' }))).toBe(true);
-    expect(() => selectedAmbientOcclusion(new URLSearchParams({ ao: 'on' }))).toThrow(
+  it('leaves WebGPU occlusion off unless asked: with it on, near buildings lose their facades', () => {
+    expect(selectedWebGpuOcclusion(new URLSearchParams())).toBe(false);
+    expect(selectedWebGpuOcclusion(new URLSearchParams({ ao: '0' }))).toBe(false);
+    expect(selectedWebGpuOcclusion(new URLSearchParams({ ao: '1' }))).toBe(true);
+    expect(() => selectedWebGpuOcclusion(new URLSearchParams({ ao: 'on' }))).toThrow(
+      'expected 0 or 1',
+    );
+  });
+
+  it('draws the WebGL effects unless one is left out, and reflections when asked', () => {
+    const all = {
+      occlusion: true,
+      contactShadows: true,
+      bloom: true,
+      grade: true,
+      reflections: false,
+    };
+    expect(selectedScreenEffects(new URLSearchParams())).toEqual(all);
+    expect(selectedScreenEffects(new URLSearchParams({ ao: '0', bloom: '1' }))).toEqual({
+      ...all,
+      occlusion: false,
+    });
+    expect(selectedScreenEffects(new URLSearchParams({ contact: '0', grade: '0' }))).toEqual({
+      ...all,
+      contactShadows: false,
+      grade: false,
+    });
+    expect(selectedScreenEffects(new URLSearchParams({ bloom: '0' })).bloom).toBe(false);
+    expect(selectedScreenEffects(new URLSearchParams({ reflect: '1' }))).toEqual({
+      ...all,
+      reflections: true,
+    });
+    expect(() => selectedScreenEffects(new URLSearchParams({ bloom: 'soft' }))).toThrow(
       'expected 0 or 1',
     );
   });

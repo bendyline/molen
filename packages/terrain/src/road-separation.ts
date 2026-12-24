@@ -33,14 +33,14 @@ export const ROAD_SEPARATION_SPACING = 6;
 export const ROAD_SEPARATION_END_TOLERANCE = 1.5;
 /**
  * Numbers to a station of a graded way (`RoadSeparationResult.ways`): world x and z, elevation,
- * flatness, anchor, ground.
+ * flatness, anchor, ground, bank in x and in z, and where its ground is in x and in z.
  */
-export const ROAD_SEPARATION_WAY_STRIDE = 6;
+export const ROAD_SEPARATION_WAY_STRIDE = 10;
 /**
  * Numbers to a sample of a profile (`RoadSeparationResult.profiles`): the point's u and v,
- * elevation, flatness, ground, anchor.
+ * elevation, flatness, ground, anchor, bank in x and in z, and where its ground is in x and in z.
  */
-export const ROAD_SEPARATION_PROFILE_STRIDE = 6;
+export const ROAD_SEPARATION_PROFILE_STRIDE = 10;
 /** Meters to a cell of a result's index of segments, and how near a segment a point is on it. */
 export const ROAD_SEPARATION_CELL = 32;
 export const ROAD_SEPARATION_REACH = 0.5;
@@ -284,6 +284,10 @@ export function* gradeRoadSeparationSteps(
           data[at + 3] = sample.flatness;
           data[at + 4] = sample.anchor ?? 0;
           data[at + 5] = sample.ground ?? 0;
+          data[at + 6] = sample.bankX ?? 0;
+          data[at + 7] = sample.bankZ ?? 0;
+          data[at + 8] = sample.anchorX ?? 0;
+          data[at + 9] = sample.anchorZ ?? 0;
         });
         signatures.push(roadSeparationSignature(feature));
         stations.push(data);
@@ -316,6 +320,10 @@ export function* gradeRoadSeparationSteps(
           sample.flatness,
           sample.ground ?? Number.NaN,
           sample.anchor ?? Number.NaN,
+          sample.bankX ?? Number.NaN,
+          sample.bankZ ?? Number.NaN,
+          sample.anchorX ?? Number.NaN,
+          sample.anchorZ ?? Number.NaN,
         );
       profileEnds.push(values.length / ROAD_SEPARATION_PROFILE_STRIDE);
     });
@@ -395,13 +403,21 @@ export function roadSeparationProfile(
   for (let s = from; s < to; s++) {
     const at = s * ROAD_SEPARATION_PROFILE_STRIDE;
     const ground = data[at + 4] as number,
-      anchor = data[at + 5] as number;
+      anchor = data[at + 5] as number,
+      bankX = data[at + 6] as number,
+      bankZ = data[at + 7] as number,
+      anchorX = data[at + 8] as number,
+      anchorZ = data[at + 9] as number;
     samples[s - from] = {
       point: [data[at] as number, data[at + 1] as number],
       elevation: data[at + 2] as number,
       flatness: data[at + 3] as number,
       ...(Number.isNaN(ground) ? {} : { ground }),
       ...(Number.isNaN(anchor) ? {} : { anchor }),
+      ...(Number.isNaN(bankX) ? {} : { bankX }),
+      ...(Number.isNaN(bankZ) ? {} : { bankZ }),
+      ...(Number.isNaN(anchorX) ? {} : { anchorX }),
+      ...(Number.isNaN(anchorZ) ? {} : { anchorZ }),
     };
   }
   return samples;

@@ -95,14 +95,15 @@ it('keeps MV-22 conversion, independent rotor axes and live displays consistent 
     },
     70,
   );
-  expect(node('rpm-1-2').visible).toBe(false);
-  expect(node('rpm-1-1').visible).toBe(true);
+  expect(node('rpm-2').visible).toBe(false);
+  expect(node('rpm-1').visible).toBe(true);
   expect(node('nacelle-1').visible).toBe(true);
-  expect(node('alt-0-minus').visible).toBe(true);
+  // A hundred feet below the sea the hundreds hand stands a tenth of a turn before the zero.
+  expect(Math.sin(node('standby-altitude-0').rotation.z)).toBeCloseTo(-Math.sin(0.2 * Math.PI), 7);
+  expect(Math.cos(node('standby-altitude-0').rotation.z)).toBeCloseTo(Math.cos(0.2 * Math.PI), 7);
   expect(node('standby-speed').visible).toBe(false);
-  for (let digit = 0; digit < 3; digit++)
-    for (let segment = 0; segment < 7; segment++)
-      expect(node(`tas-0-${digit}-${segment}`).visible).toBe(false);
+  // Without a thrust vector the nacelle needle is hidden rather than resting on zero.
+  expect(node('nacelle').visible).toBe(false);
   // Earth calls the dedicated aircraft renderer with explicit component source readings.
   const earthScene = await load(),
     earth = createAircraftVisual(earthScene, c.aircraft.spec);

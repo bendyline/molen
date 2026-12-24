@@ -52,6 +52,8 @@ export const SURFACE_STACK_DEPTH: number = STACK_STEP * (STACK_LEVELS - 1);
  * (`SurfaceNetwork.joinsAcross`): a mapped sidewalk beside a bridge runs well inside it.
  */
 const JOIN_ANGLE = (25 * Math.PI) / 180;
+/** Meters between two roads' surfaces under which they are one pavement. */
+const LEVEL_HEIGHT = 0.35;
 /** Meters within which a way joining a deck's edge stands at the deck's height. */
 const JOIN_HEIGHT = 0.6;
 
@@ -133,6 +135,9 @@ export interface SurfaceJunctionCorner {
   /** Bisector angle between the two arms (away from the junction center). */
   direction: number;
 }
+
+/** Meters a post may be moved to stand clear of a cycle track. */
+const POST_SHIFT = 4;
 
 /** A junction's arms in angle order, the order `surfaceJunctionCorners` expects. */
 export function sortedJunctionArms(node: SurfaceJunction): SurfaceJunctionArm[] {
@@ -254,9 +259,9 @@ export class SurfaceNetwork {
   readonly turningCircles: SurfaceTurningCircle[] = [];
   private readonly cells = new Map<number, Segment[]>();
   private readonly cellSize = 32;
-  private readonly footprints = new WeakMap<
-    Segment,
-    { points: TerrainSemanticPoint[]; bounds: TerrainSemanticBounds }
+  private readonly footprints = new Map<
+    number,
+    WeakMap<Segment, { points: TerrainSemanticPoint[]; bounds: TerrainSemanticBounds }>
   >();
   /** `subtractRoads`' scan count, stamped on the segments it meets (`Segment.seen`). */
   private visit = 0;
@@ -443,6 +448,32 @@ export class SurfaceNetwork {
   }
 
   /**
+   * Where a post put at (x, z) can stand clear of the mapped cycle tracks: there, or up to
+   * {@link POST_SHIFT} m on in `direction` (radians, as a corner's: away from its junction). A
+   * track beside a street runs over the very corners that signals and name posts stand on, and
+   * a mast in the middle of one stops every rider. Where nothing is clear the post stays put.
+   */
+  offCycleways(x: number, z: number, direction: number, padding = 0.6): TerrainSemanticPoint {
+    for (let shift = 0; shift <= POST_SHIFT; shift += 0.4) {
+      const px = x + Math.cos(direction) * shift,
+        pz = z + Math.sin(direction) * shift;
+      if (!this.onCycleway(px, pz, padding)) return [px, pz];
+    }
+    return [x, z];
+  }
+
+  /** Whether a mapped cycle track's paving reaches within `padding` of a point. */
+  onCycleway(x: number, z: number, padding = 0): boolean {
+    return (this.cellAt(x, z) ?? NO_SEGMENTS).some(
+      (s) =>
+        s.road.kind === 'path' &&
+        s.road.feature.subclass === 'cycleway' &&
+        !s.road.feature.bridge &&
+        distanceToSegment(x, z, s) < s.road.width / 2 + padding,
+    );
+  }
+
+  /**
    * Whether a mapped footway runs alongside a point: within `radius` of it and within about 30°
    * of parallel to the direction (dx, dz). Many cities map their sidewalks as separate ways; where
    * one runs beside a street, the street's own inferred sidewalk on that side would double it.
@@ -473,7 +504,7 @@ export class SurfaceNetwork {
         s.road.kind !== 'path' &&
         s.road.kind !== 'rail' &&
         distanceToSegment(x, z, s) < s.road.width / 2 + 0.15 &&
-        Math.abs(heightAt(s.road, x, z) - heightAt(road, x, z)) < 0.35
+        Math.abs(heightAt(s.road, x, z) - heightAt(road, x, z)) < LEVEL_HEIGHT
       )
         return true;
     return false;
@@ -671,11 +702,50 @@ export class SurfaceNetwork {
     return this.subtractRoads([[...points]], (other) => over.includes(other));
   }
 
-  /** `pieces` less the carriageway footprint of every nearby segment of a road `accept` takes. */
+  /**
+   * Convex `points` of what `road` draws less the carriageways, of those `accept` takes, that lie
+   * at its own height there: where roads up on bridges and their approaches meet, as convex
+   * pieces. Roads on the ground are draped on the same ground and need only stack; two decks are
+   * planes of their own that agree to a few centimeters, enough for the shoulder of one to stand
+   * out of the other's lanes. What is left reaches `overlap` meters into those carriageways: cut
+   * at their very edge, the same few centimeters were a crack to see through.
+   */
+  clipLevel(
+    points: readonly TerrainSemanticPoint[],
+    road: SurfaceRoad,
+    heightAt: (road: SurfaceRoad, x: number, z: number) => number,
+    accept: (road: SurfaceRoad) => boolean,
+    overlap = 0,
+  ): TerrainSemanticPoint[][] {
+    let x = 0,
+      z = 0;
+    for (const p of points) {
+      x += p[0] / points.length;
+      z += p[1] / points.length;
+    }
+    let own: number | undefined;
+    return this.subtractRoads(
+      [[...points]],
+      (other) => other !== road && other.kind !== 'path' && other.kind !== 'rail' && accept(other),
+      undefined,
+      (other) => {
+        own ??= heightAt(road, x, z);
+        return Math.abs(heightAt(other, x, z) - own) < LEVEL_HEIGHT;
+      },
+      overlap,
+    );
+  }
+
+  /**
+   * `pieces` less the carriageway footprint of every nearby segment of a road `accept` takes, and
+   * `level` too, which is asked only of those whose footprint is within `bounds`.
+   */
   private subtractRoads(
     pieces: TerrainSemanticPoint[][],
     accept: (road: SurfaceRoad) => boolean,
     bounds = piecesBounds(pieces),
+    level?: (road: SurfaceRoad) => boolean,
+    inset = 0,
   ): TerrainSemanticPoint[][] {
     // Each nearby segment once, in the order the cells first list it (as a set kept them). The
     // paths and sidewalks of a tile ask this for every quad: a set of a few hundred segments
@@ -705,7 +775,7 @@ export class SurfaceNetwork {
       }
     for (let i = 0; i < candidates.length; i++) {
       const segment = candidates[i] as Segment;
-      const { points: footprint, bounds: other } = this.footprint(segment);
+      const { points: footprint, bounds: other } = this.footprint(segment, inset);
       if (
         other[0] >= bounds[2] ||
         other[2] <= bounds[0] ||
@@ -713,32 +783,45 @@ export class SurfaceNetwork {
         other[3] <= bounds[1]
       )
         continue;
+      if (level !== undefined && !level(segment.road)) continue;
       pieces = pieces.flatMap((piece) => subtractFootprint(piece, footprint));
       if (!pieces.length) break;
     }
     return pieces;
   }
 
-  /** A segment's carriageway, as a quad, and its bounds (cached). */
-  private footprint(segment: Segment): {
+  /**
+   * A segment's carriageway, as a quad, and its bounds (cached), short of the road's edges and
+   * ends by `inset` meters.
+   */
+  private footprint(
+    segment: Segment,
+    inset = 0,
+  ): {
     points: TerrainSemanticPoint[];
     bounds: TerrainSemanticBounds;
   } {
-    let footprint = this.footprints.get(segment);
+    let footprints = this.footprints.get(inset);
+    if (!footprints) {
+      footprints = new WeakMap();
+      this.footprints.set(inset, footprints);
+    }
+    let footprint = footprints.get(segment);
     if (!footprint) {
       const road = segment.road;
+      const half = Math.max(0, road.width / 2 - inset);
+      const start = Math.max(segment.start, Math.min(inset, road.path.length / 2));
+      const end = Math.max(
+        start,
+        Math.min(segment.start + segment.length, road.path.length - inset),
+      );
       const edge = (distance: number, side: number): TerrainSemanticPoint => {
-        const p = sampleTerrainLine(road.path, distance, (side * road.width) / 2);
+        const p = sampleTerrainLine(road.path, distance, side * half);
         return [p.x, p.z];
       };
-      const points = [
-        edge(segment.start, 1),
-        edge(segment.start + segment.length, 1),
-        edge(segment.start + segment.length, -1),
-        edge(segment.start, -1),
-      ];
+      const points = [edge(start, 1), edge(end, 1), edge(end, -1), edge(start, -1)];
       footprint = { points, bounds: polygonBounds({ outer: points }) };
-      this.footprints.set(segment, footprint);
+      footprints.set(segment, footprint);
     }
     return footprint;
   }

@@ -78,6 +78,16 @@ test('a step runs once, then only when a file it read, listed or wrote changes',
   assert.deepEqual(await content({ only: ['other'] }), []);
 });
 
+test('other line endings alone do not run a step again', async () => {
+  const { root, content } = await fixture();
+  await writeFile(join(root, 'in.txt'), 'one\ntwo\n');
+  assert.deepEqual(await content(), ['fixture:step']);
+  await writeFile(join(root, 'in.txt'), 'one\r\ntwo\r\n');
+  assert.deepEqual(await content(), []);
+  await writeFile(join(root, 'in.txt'), 'one\r\n\r\ntwo\r\n');
+  assert.deepEqual(await content(), ['fixture:step']);
+});
+
 test('check runs a stale step’s own check and writes nothing', async () => {
   const { root, content } = await fixture();
   assert.deepEqual(await content({ check: true }), ['fixture:step'], 'no output yet');

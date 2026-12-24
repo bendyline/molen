@@ -14,12 +14,14 @@ import {
 } from '@bendyline/molen-ambient/client';
 import {
   type AmbientBox,
+  type AmbientClosureKind,
   type AmbientConsistCar,
   type AmbientHandle,
   type AmbientKind,
   type AmbientOccupant,
   type AmbientOccupantSeat,
   type AmbientRoleData,
+  type AmbientSolid,
   type AmbientTileInput,
   type AmbientTypes,
   type AmbientVehicleType,
@@ -76,6 +78,16 @@ function plateDressing(plates: EarthPlates): Pick<DetailOptions, 'dress' | 'undr
     },
     undress: (visual) => plates.undress(visual),
   };
+}
+
+/** A street, or any strip of ground, kept clear of traffic (`EarthView.setTrafficClosures`). */
+export interface EarthTrafficClosure {
+  /** The middle of the strip, WGS84 [longitude, latitude]; ending where it starts makes a loop. */
+  line: readonly (readonly [longitude: number, latitude: number])[];
+  /** Meters from edge to edge. */
+  width: number;
+  /** Who keeps off it; default both cars and pedestrians. */
+  kinds?: readonly AmbientClosureKind[];
 }
 
 /** What `mountEarthView({ ambient })` accepts. */
@@ -614,7 +626,7 @@ export class EarthAmbient implements SemanticTileObserver {
       position: readonly [number, number, number];
       direction: readonly [number, number, number];
     },
-    solids: readonly { x: number; z: number; radius: number }[] = [],
+    solids: readonly AmbientSolid[] = [],
   ): void {
     if (this.disposed) return;
     // Solids apply from the next tick: a car a walker takes out of traffic holds the cars queued
@@ -754,6 +766,20 @@ export class EarthAmbient implements SemanticTileObserver {
    */
   setDensity(density: number): void {
     this.handle.setPolicy(densityPolicy(Math.max(0, Math.min(1, density))));
+  }
+
+  /** The ground kept clear of traffic, in place of what was before. */
+  setClosures(
+    closures: readonly EarthTrafficClosure[],
+    toWorld: (latitude: number, longitude: number) => readonly [number, number],
+  ): void {
+    this.handle.setClosures(
+      closures.map(({ line, width, kinds }) => ({
+        points: line.map(([longitude, latitude]) => toWorld(latitude, longitude)),
+        width,
+        ...(kinds !== undefined ? { kinds } : {}),
+      })),
+    );
   }
 
   private applyBudget(): void {

@@ -32,6 +32,7 @@ beforeEach(stubFrameGlobals);
 afterEach(() => vi.unstubAllGlobals());
 
 const SEDAN = 'molen.entities.vehicle.sedan';
+const HELICOPTER = 'molen.entities.aircraft.bell_407';
 const PERSON = { preset: 'human.adult' as const, height: 1.72 };
 const START = { latitude: 47.6, longitude: -122.33 };
 
@@ -463,6 +464,48 @@ describe('Earth view actors', () => {
     expect(view.vehicles.pose(car)?.occupied).toBe(true);
     view.dispose();
   });
+
+  it('boards a helicopter with its engine running only when told it may', async () => {
+    const { view, changes } = await mountView();
+    const [x, z] = await startWalking(view);
+    const helicopter = view.vehicles.spawn({
+      id: 'heli-1',
+      type: HELICOPTER,
+      ...view.toGeo(x, z - 12),
+      heading: 0,
+    });
+    const placed = view.vehicles.whenPlaced(helicopter);
+    await pump(30);
+    await placed;
+    expect(view.vehicles.board(helicopter, { force: true })).toBe(true);
+    // The viewer at the controls with a little collective: the rotor turns, the skids stay down.
+    const flight = () => {
+      const status = view.vehicleStatus();
+      if (status?.kind !== 'aircraft') throw new Error('not in the helicopter');
+      return status;
+    };
+    await pump(5);
+    view.input.map.press('KeyI');
+    await pump(2);
+    view.input.map.release('KeyI');
+    view.setThrottle(0.1);
+    await until(() => flight().rpm > 0.3, 900);
+    expect(flight().rpm).toBeGreaterThan(0.3);
+    expect(flight().grounded).toBe(true);
+    view.actors.add({ id: 'passenger', figure: PERSON, ...view.toGeo(x + 7, z - 12) });
+    await until(() => view.actors.pose('passenger')?.placed === true);
+    view.actors.setBehaviour('passenger', { kind: 'board', vehicle: helicopter });
+    await pump(60);
+    expect(changes).toContain('passenger:stuck:moving');
+    expect(view.actors.pose('passenger')?.mounted).toBeUndefined();
+    view.actors.setBehaviour('passenger', { kind: 'board', vehicle: helicopter, running: true });
+    await pump(20);
+    // On foot to the door first, not straight into the seat.
+    expect(view.actors.pose('passenger')?.mode).toBe('walk');
+    await until(() => changes.includes('passenger:boarded'), 900);
+    expect(view.actors.pose('passenger')?.mounted?.vehicle).toBe(helicopter);
+    view.dispose();
+  }, 20_000);
 
   it('keeps actors through a long re-anchor, seated ones back in their seats', async () => {
     const { view, changes } = await mountView();

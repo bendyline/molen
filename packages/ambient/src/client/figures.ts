@@ -7,6 +7,7 @@
  * point (`lookAt`), which is how a host draws its own characters with the same bodies.
  */
 
+import { MOVING_CASTERS } from '@bendyline/molen-client/instancing';
 import {
   applyPose,
   createFigureMaterial,
@@ -68,6 +69,11 @@ export interface WalkerView {
   /** Saddle-relative cycle contact points, shared with the kernel pose evaluator. */
   riding?: import('@bendyline/molen-figures/client').PoseEvalOptions['riding'];
   /**
+   * In a harness under a wing, `pos` being the seat the points are relative to (see
+   * `PoseEvalOptions.hanging`); `mode` is then how it goes on its feet. Replaces `anchor`.
+   */
+  hanging?: import('@bendyline/molen-figures/client').PoseEvalOptions['hanging'];
+  /**
    * Seated and anchored: the floor's depth below `pos`, meters. Legs too long to hang above it
    * rest on it, stretched out in front, instead of passing through.
    */
@@ -96,6 +102,7 @@ function swimShare(walker: WalkerView): number {
 function posed(walker: WalkerView): boolean {
   return (
     walker.mode === 'sit' ||
+    walker.hanging !== undefined ||
     swimShare(walker) > 0 ||
     (walker.anchor !== undefined && walker.anchor !== 'origin')
   );
@@ -184,6 +191,7 @@ export class AmbientFigures {
     private readonly figureStyle: FigureStyle = 'classic',
   ) {
     this.group.name = 'ambient:figures';
+    this.group.userData[MOVING_CASTERS] = true;
   }
 
   setBudget(budget: Partial<FigureBudget>): void {
@@ -488,6 +496,7 @@ export class AmbientFigures {
           tickRate,
           seed: entry.seed,
           riding: walker.riding,
+          ...(walker.hanging !== undefined ? { hanging: walker.hanging } : {}),
           ...(lookTarget !== undefined ? { lookTarget } : {}),
           ...(walker.ik !== undefined ? { ik: walker.ik as PoseIk } : {}),
           ...(walker.ikBend !== undefined ? { ikBend: walker.ikBend as PoseIk } : {}),

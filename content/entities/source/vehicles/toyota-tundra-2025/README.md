@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2022 Toyota Tundra CrewMax SR5, rear 6.7.22](https://commons.wikimedia.org/wiki/File:2022_Toyota_Tundra_CrewMax_SR5,_rear_6.7.22.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
 - [Toyota Tundra Las Vegas Fall 2024](https://commons.wikimedia.org/wiki/File:Toyota_Tundra_Las_Vegas_Fall_2024.jpg) — TaurusEmerald, CC BY-SA 4.0 (side profile)
 - [2023 Toyota Tundra interior](https://commons.wikimedia.org/wiki/File:2023_Toyota_Tundra_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard, 1794 trim)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/toyota-tundra-2025.mjs`: a towering eight-sided grille, lamps under the hood's edge with a dark duct dropping beside the grille, blistered arches, a long four-door cab, a black lip on the tailgate and a dark middle in the rear bumper. The lamps are plain lenses in place of the maker's own running-light shape. The cabin has a tall black centre stack, a satin band and warm grey seats; the seat colours are estimated.

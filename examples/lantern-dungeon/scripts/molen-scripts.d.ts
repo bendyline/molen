@@ -169,6 +169,11 @@ type MolenAircraftData = {
       tailwheel?: boolean;
       gearRebound?: number;
       pilotGTolerance?: number;
+      footLaunch?: {
+        runSpeed: number;
+        acceleration: number;
+      };
+      trimIncidence?: number;
       surfaces?: {
         dihedral: number;
         aileron: number;
@@ -262,6 +267,15 @@ type MolenAircraftData = {
       quadraticDrag: number;
       groundDeceleration: number;
     };
+    harness?: {
+      settle?: number;
+      eye: [number, number, number];
+      seats: Record<string, {
+          hips: [number, number, number];
+          grips: [[number, number, number], [number, number, number]];
+          carry?: [[number, number, number], [number, number, number]];
+        }>;
+    };
     gear?: {
       wheelbase?: number;
       track?: number;
@@ -331,6 +345,18 @@ type MolenAircraftData = {
         closedRadius?: number;
         direction?: [number, number, number];
         aspect?: number;
+      }[];
+      displays?: {
+        page: 'pfd' | 'nd' | 'mfd' | 'engine' | 'systems' | 'standby' | 'text' | 'hsd' | 'radar' | 'status';
+        style: 'garmin' | 'airbus' | 'boeing' | 'epic' | 'collins' | 'efis' | 'fighter' | 'mono';
+        center: [number, number, number];
+        normal: [number, number, number];
+        up?: [number, number, number];
+        size: [number, number];
+        engine?: 'piston' | 'turboprop' | 'turbofan' | 'turboshaft' | 'fighter';
+        engines?: number;
+        title?: string;
+        lines?: string[];
       }[];
       hud?: {
         profile: 'us-gen4' | 'us-gen5' | 'euro' | 'soviet';
@@ -504,6 +530,7 @@ type MolenAircraftStateData = {
   yawRate?: number;
   elevator?: number;
   gearPosition?: number;
+  prone?: number;
   flapPosition?: number;
   pitchTrim?: number;
   elevatorTrim?: number;
@@ -954,7 +981,7 @@ type MolenControllerData = {
   speed?: number;
   enabled?: boolean;
 };
-/** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. */
+/** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail. */
 type MolenCoupledData = {
   leader: string;
   offset: number;
@@ -2093,6 +2120,8 @@ type MolenVehicleStateData = {
   surfaceGrip?: number;
   surfaceRoughness?: number;
   snowDepth?: number;
+  floating?: number;
+  fallen?: number;
   stuck?: boolean;
   held?: number;
   track?: {
@@ -2100,7 +2129,13 @@ type MolenVehicleStateData = {
     prefer: -1 | 0 | 1;
     ended?: boolean;
     ref?: string;
+    turned?: boolean;
+    emergency?: boolean;
   };
+  derailed?: {
+    lean: number;
+  };
+  uncoupledFrom?: string;
 };
 /** Opt-in per-tick body velocity mirror (presence = subscription; plugin-written). */
 type MolenVelocityData = {
@@ -2188,6 +2223,19 @@ type MolenWorldgenBuildingData = {
   appearance?: {
     wall?: string;
     trim?: string;
+    roofType?: 'flat' | 'gable' | 'hip' | 'half-hip' | 'gablet' | 'pyramid' | 'shed' | 'mansard' | 'gambrel';
+    known?: {
+      wall?: {
+        color?: string;
+        material?: string;
+        uvScale?: [number, number];
+      };
+      roof?: {
+        color?: string;
+        material?: string;
+        uvScale?: [number, number];
+      };
+    };
   };
   storefronts?: {
     identity: string;
@@ -2283,7 +2331,7 @@ interface MolenComponentData {
   'collider3d': MolenCollider3dData;
   /** Bind declared commands (move { dir: [x, y] }, jump { held }) to this entity: kinematicBody.vel, platformIntent, or moveIntent. */
   'controller': MolenControllerData;
-  /** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. */
+  /** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. Written by installVehicles too, as cars couple, uncouple and derail. */
   'coupled': MolenCoupledData;
   /** Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. */
   'cues': MolenCuesData;

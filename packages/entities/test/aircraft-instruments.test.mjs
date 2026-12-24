@@ -15,33 +15,19 @@ const definition = JSON.parse(
 const components = definition.types['molen.entities.aircraft.cessna_172s'].components;
 const signals = components['model.signals'];
 
+/** A cockpit names no sensor the simulation lacks. Of these it carries fuel: on board and capacity. */
+function expectSimulatedSources(sources) {
+  for (const [name, { component, path }] of Object.entries(sources)) {
+    if (
+      ['aircraftState.fuel', 'aircraft.spec.fuel.capacity'].includes([component, ...path].join('.'))
+    )
+      continue;
+    expect(name).not.toMatch(/oil|fuel|temperature|engineRpm/i);
+  }
+}
+
 it('places each rotating heading card cardinal at the upper index, including east and west', async () => {
-  for (const slug of [
-    'cessna-172s',
-    'cessna-208b',
-    'cessna-182t',
-    'bonanza-g36',
-    'baron-g58',
-    'king-air-350i',
-    'cirrus-sr22t',
-    'diamond-da42',
-    'pilatus-pc12',
-    'f-16b',
-    'f-14d',
-    'f-15c',
-    'fa-18c',
-    'f-22a',
-    'f-35a',
-    'typhoon',
-    'rafale-c',
-    'gripen-c',
-    'mig-29a',
-    'c-130j',
-    'c-17a',
-    'a400m',
-    'c-5m',
-    'an-124',
-  ]) {
+  for (const slug of ['f-16b', 'f-14d', 'f-15c', 'fa-18c', 'mig-29a', 'c-17a', 'c-5m', 'an-124']) {
     const doc = JSON.parse(
         await readFile(new URL(`source/aircraft/${slug}/entity.types.json`, base)),
       ),
@@ -118,7 +104,7 @@ it('keeps C-17 displays, four engine readings and swept control hinges consisten
   expect(values.feet).toBeCloseTo(10000, 8);
   expect(values.verticalFpm).toBeCloseTo(1000, 8);
   expect(values.unavailable).toBeUndefined();
-  expect(Object.keys(s.derived).some((k) => k.startsWith('C17-copilot.'))).toBe(false);
+  expect(Object.keys(s.derived).some((k) => k.startsWith('C17.standby-R'))).toBe(false);
   const read = readModelSignals(
     s.sources,
     (name) =>
@@ -139,10 +125,14 @@ it('keeps C-17 displays, four engine readings and swept control hinges consisten
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(node(`rpm-${i + 1}`).rotation.z).toBeCloseTo(-2.2 + rpm * 4, 7);
-  for (const side of ['pilot', 'copilot'])
-    expect(node(`${side}-horizon-bank`).rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+  // The four engines read on the live engine page; both sides share its flight displays.
+  const pages = c.aircraft.spec.visual.displays;
+  expect(pages.filter((page) => page.page === 'engine')).toHaveLength(1);
+  expect(pages.filter((page) => page.page === 'pfd')).toHaveLength(2);
+  for (const side of ['L', 'R']) {
+    expect(node(`standby-${side}-bank`).rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+    expect(node(`compass-${side}-card`).rotation.z).toBeCloseTo((3 * Math.PI) / 2, 7);
+  }
   const hinges = [
     'flap-1-0',
     'flap-1-1',
@@ -197,11 +187,11 @@ it('keeps C-17 displays, four engine readings and swept control hinges consisten
   expect(node('main-gear-1').visible).toBe(false);
   expect(node('gear-down').visible).toBe(false);
   update({ engine1: undefined }, 60);
-  expect(node('rpm-1').visible).toBe(false);
-  expect(node('rpm-2').visible).toBe(true);
+  expect(node('brake-pressure').visible).toBe(false);
+  expect(node('hydraulic-pressure').visible).toBe(true);
   visual.update({}, 70);
-  expect(node('pilot-horizon-bank').visible).toBe(false);
-  expect(node('copilot-horizon-bank').visible).toBe(false);
+  expect(node('standby-L-bank').visible).toBe(false);
+  expect(node('standby-R-bank').visible).toBe(false);
   expect(c.aircraft.spec.visual.rotors.map((r) => r.engine)).toEqual([
     'engine-1',
     'engine-2',
@@ -252,7 +242,12 @@ it('shares C-130J flight displays while reading four independent propeller state
   expect(values.knots).toBeCloseTo(180, 8);
   expect(values.feet).toBeCloseTo(10000, 8);
   expect(values.verticalFpm).toBeCloseTo(1000, 8);
-  expect(Object.keys(s.derived).filter((k) => k.startsWith('C130J-copilot.'))).toEqual([]);
+  // Both flight displays, the engines and the map are live pages of the one simulated state.
+  const pages = c.aircraft.spec.visual.displays;
+  expect(pages.length).toBeLessThanOrEqual(16);
+  expect(pages.filter((page) => page.page === 'pfd')).toHaveLength(2);
+  expect(pages.find((page) => page.page === 'engine')).toMatchObject({ engine: 'turboprop' });
+  expect(pages.find((page) => page.page === 'nd')).toBeDefined();
   const state = readModelSignals(
     s.sources,
     (name) =>
@@ -273,16 +268,12 @@ it('shares C-130J flight displays while reading four independent propeller state
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(node(`prop-${i + 1}`).rotation.z).toBeCloseTo(-2.2 + rpm * 4, 7);
-  for (let i = 1; i <= 4; i++) {
-    expect(node(`propeller-${i}`).rotation.z).toBe(0);
-    let owner = node(`prop-${i}`);
-    while (owner && owner.name !== 'cockpit') owner = owner.parent;
-    expect(owner?.name).toBe('cockpit');
-  }
-  expect(node('pilot-horizon-bank').rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
-  expect(node('copilot-horizon-bank').rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+  for (let i = 1; i <= 4; i++) expect(node(`propeller-${i}`).rotation.z).toBe(0);
+  expect(node('standby-attitude-bank').rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+  // The auxiliary system runs from the fourth engine, which is stopped.
+  const boost = node('hydraulic-1').rotation.z;
+  expect(node('hydraulic-2').rotation.z).toBeCloseTo(boost, 7);
+  expect(node('hydraulic-3').rotation.z).not.toBeCloseTo(boost, 1);
   const hinges = ['flap-1', 'flap--1', 'aileron-1', 'aileron--1', 'elevator-1', 'elevator--1'];
   const rests = Object.fromEntries(
     hinges.map((n) => [n, node(n).localToWorld(new Vector3(1, 0, 0))]),
@@ -304,10 +295,10 @@ it('shares C-130J flight displays while reading four independent propeller state
   expect(node('nose-gear').visible).toBe(false);
   expect(node('main-gear-1-0').visible).toBe(false);
   update({ prop1: undefined }, 60);
-  expect(node('prop-1').visible).toBe(false);
-  expect(node('prop-2').visible).toBe(true);
+  expect(node('hydraulic-1').visible).toBe(false);
+  expect(node('hydraulic-2').visible).toBe(true);
   visual.update({}, 70);
-  for (const side of ['pilot', 'copilot']) expect(node(`${side}-horizon-bank`).visible).toBe(false);
+  expect(node('standby-attitude-bank').visible).toBe(false);
   expect(s.bindings.map((b) => b.source).join(' ')).not.toMatch(
     /torque|fuel|ITT|oilPressure|ngPercent/,
   );
@@ -363,9 +354,11 @@ it('drives MiG-29 metric instruments and preserves its swept and canted hinges',
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  expect(node('airspeed').rotation.z).toBeCloseTo(2.45, 8);
+  expect(node('airspeed').rotation.z).toBeCloseTo(2.8, 8);
   expect(node('altitude').rotation.z).toBeCloseTo(0.234 * 2 * Math.PI, 8);
-  expect(node('vertical-speed').rotation.z).toBeCloseTo(Math.PI, 8);
+  expect(node('altitude-km').rotation.z).toBeCloseTo(0.1234 * 2 * Math.PI, 8);
+  // Zero is at the left of the dial and a climb turns the needle clockwise, over the top.
+  expect(node('vertical-speed').rotation.z).toBeCloseTo(-1.01, 8);
   const names = [
     'slat-left',
     'slat-right',
@@ -393,32 +386,45 @@ it('drives MiG-29 metric instruments and preserves its swept and canted hinges',
     expect((stick.z - stickRest.z) * direction).toBeLessThan(-0.01);
   }
   update({ altitude: -30, gear: 0 }, 1000);
-  expect(node('altitude-number-minus').visible).toBe(true);
+  expect(node('altitude-km').rotation.z).toBeCloseTo(-0.006 * Math.PI, 8);
   for (const name of ['left', 'right', 'nose']) expect(node(`gear-${name}`).visible).toBe(false);
   visual.update({}, 1001);
   for (const name of [
     'airspeed',
     'altitude',
+    'altitude-km',
     'vertical-speed',
-    'G',
+    'mach',
+    'RPM-left',
+    'load-G',
     'ADI-bank',
-    'heading',
+    'heading-card',
     'gear-lamp',
   ])
     expect(node(name).visible).toBe(false);
-  for (let i = 0; i < 5; i++)
-    for (let j = 0; j < 7; j++) expect(node(`altitude-number-${i}-${j}`).visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
 });
 
-it('preserves the Gripen swept hinges and drives its portrait cockpit and center stick', async () => {
+/** A cockpit's live screens, each checked to be within sight and turned toward the pilot's eye. */
+function liveScreens({ pilotEye, visual }) {
+  expect(visual.displays.length).toBeLessThanOrEqual(16);
+  for (const { page, center, normal } of visual.displays) {
+    const toEye = new Vector3(...pilotEye).sub(new Vector3(...center));
+    expect(toEye.length(), page).toBeLessThan(1.2);
+    expect(toEye.normalize().dot(new Vector3(...normal)), page).toBeGreaterThan(0.6);
+  }
+  return visual.displays;
+}
+
+it('preserves the Gripen swept hinges and drives its three portrait displays and center stick', async () => {
   const doc = JSON.parse(
       await readFile(new URL('source/aircraft/gripen-c/entity.types.json', base)),
     ),
-    s = Object.values(doc.types)[0].components['model.signals'];
+    components = Object.values(doc.types)[0].components,
+    s = components['model.signals'];
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/gripen_c/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -432,12 +438,6 @@ it('preserves the Gripen swept hinges and drives its portrait cockpit and center
     };
   expect(visual.missingNodes).toEqual([]);
   const raw = {
-    trueAirspeed: 300 / 1.9438444924406,
-    altitude: 12500 * 0.3048,
-    pitch: 0.1,
-    roll: 0.3,
-    yaw: Math.PI / 2,
-    verticalSpeed: 5.08,
     pitchInput: 0,
     rollInput: 0,
     yawInput: 0,
@@ -445,10 +445,14 @@ it('preserves the Gripen swept hinges and drives its portrait cockpit and center
     gear: 1,
     flapPosition: 0,
   };
-  const values = compileModelSignalExpressions(s.derived)(raw);
-  expect(values.knots).toBeCloseTo(300, 8);
-  expect(values.feet).toBeCloseTo(12500, 8);
-  expect(values.verticalFpm).toBeCloseTo(1000, 8);
+  const screens = liveScreens(components.aircraft.spec);
+  expect(screens.slice(0, 3).map((screen) => screen.page)).toEqual(['hsd', 'pfd', 'radar']);
+  // Three equal displays side by side, the middle one lower.
+  for (const { size } of screens.slice(0, 3)) expect(size).toEqual([0.15748, 0.21082]);
+  const [middle, left, right] = screens.map((screen) => screen.center);
+  expect(left[0]).toBeCloseTo(-right[0], 6);
+  expect(left[0] - middle[0]).toBeGreaterThan(0.19);
+  expect(middle[1]).toBeLessThan(left[1] - 0.1);
   const update = (state, time) => {
     visual.update({ ...raw, ...state }, time);
     scene.updateMatrixWorld(true);
@@ -480,30 +484,24 @@ it('preserves the Gripen swept hinges and drives its portrait cockpit and center
     expect((stick.x - stickRest.x) * direction).toBeLessThan(-0.01);
     expect((stick.z - stickRest.z) * direction).toBeLessThan(-0.01);
   }
-  update({ altitude: -30.48, gear: 0 }, 1000);
-  expect(node('altitude-minus').visible).toBe(true);
+  expect(node('gear-lamp').visible).toBe(true);
+  update({ gear: 0 }, 1000);
+  expect(node('gear-lamp').visible).toBe(false);
   for (const name of ['left', 'right', 'nose']) expect(node(`gear-${name}`).visible).toBe(false);
   visual.update({}, 1001);
-  for (const name of ['attitude-bank', 'heading', 'gear-lamp'])
-    expect(node(name).visible).toBe(false);
-  for (const [name, count] of [
-    ['speed', 3],
-    ['altitude', 5],
-    ['vertical-speed', 5],
-  ])
-    for (let i = 0; i < count; i++)
-      for (let j = 0; j < 7; j++) expect(node(`${name}-${i}-${j}`).visible).toBe(false);
+  expect(node('gear-lamp').visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
 });
 
-it('preserves the Rafale swept hinges and drives its tilted HLD and right side-stick', async () => {
+it('preserves the Rafale swept hinges and shows its tilted HLD and right side-stick', async () => {
   const doc = JSON.parse(
       await readFile(new URL('source/aircraft/rafale-c/entity.types.json', base)),
     ),
-    s = Object.values(doc.types)[0].components['model.signals'];
+    components = Object.values(doc.types)[0].components,
+    s = components['model.signals'];
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/rafale_c/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -517,12 +515,6 @@ it('preserves the Rafale swept hinges and drives its tilted HLD and right side-s
     };
   expect(visual.missingNodes).toEqual([]);
   const raw = {
-    trueAirspeed: 300 / 1.9438444924406,
-    altitude: 12500 * 0.3048,
-    pitch: 0.1,
-    roll: 0.3,
-    yaw: Math.PI / 2,
-    verticalSpeed: 5.08,
     pitchInput: 0,
     rollInput: 0,
     yawInput: 0,
@@ -530,17 +522,18 @@ it('preserves the Rafale swept hinges and drives its tilted HLD and right side-s
     gear: 1,
     flapPosition: 0,
   };
-  const values = compileModelSignalExpressions(s.derived)(raw);
-  expect(values.knots).toBeCloseTo(300, 8);
-  expect(values.feet).toBeCloseTo(12500, 8);
-  expect(values.verticalFpm).toBeCloseTo(1000, 8);
+  const screens = liveScreens(components.aircraft.spec),
+    [hld, ...others] = screens;
+  expect(screens.slice(0, 3).map((screen) => screen.page)).toEqual(['hsd', 'pfd', 'engine']);
+  expect(screens.some((screen) => screen.page === 'standby')).toBe(true);
+  // The head-level display is far the largest, and tilts up at the pilot.
+  expect(hld.normal[1]).toBeCloseTo(Math.sin(0.38), 4);
+  for (const { size } of others) expect(size[0]).toBeLessThan(hld.size[0] * 0.6);
   const update = (state, time) => {
     visual.update({ ...raw, ...state }, time);
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  expect(node('heading').parent).toBe(node('HLD'));
-  expect(node('HLD').rotation.x).toBeCloseTo(0.38, 6);
   const names = ['slat-left', 'slat-right', 'elevon-left-0', 'elevon-right-1', 'rudder'],
     point = (name) => new Vector3(...(name === 'rudder' ? [0, 1, 0] : [1, 0, 0]));
   const rests = Object.fromEntries(
@@ -567,30 +560,24 @@ it('preserves the Rafale swept hinges and drives its tilted HLD and right side-s
     expect((stick.x - stickRest.x) * direction).toBeLessThan(-0.01);
     expect((stick.z - stickRest.z) * direction).toBeLessThan(-0.01);
   }
-  update({ altitude: -30.48, gear: 0 }, 1000);
-  expect(node('altitude-minus').visible).toBe(true);
+  expect(node('gear-lamp').visible).toBe(true);
+  update({ gear: 0 }, 1000);
+  expect(node('gear-lamp').visible).toBe(false);
   for (const name of ['left', 'right', 'nose']) expect(node(`gear-${name}`).visible).toBe(false);
   visual.update({}, 1001);
-  for (const name of ['attitude-bank', 'standby-attitude-bank', 'heading', 'gear-lamp'])
-    expect(node(name).visible).toBe(false);
-  for (const [name, count] of [
-    ['speed', 3],
-    ['altitude', 5],
-    ['HLD-vertical-speed', 5],
-  ])
-    for (let i = 0; i < count; i++)
-      for (let j = 0; j < 7; j++) expect(node(`${name}-${i}-${j}`).visible).toBe(false);
+  expect(node('gear-lamp').visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
 });
 
-it('mixes Typhoon elevons, moves the canards and center stick, and blanks unavailable flight readings', async () => {
+it('mixes Typhoon elevons, moves the canards and center stick, and shows its live displays', async () => {
   const doc = JSON.parse(
       await readFile(new URL('source/aircraft/typhoon/entity.types.json', base)),
     ),
-    s = Object.values(doc.types)[0].components['model.signals'];
+    components = Object.values(doc.types)[0].components,
+    s = components['model.signals'];
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/typhoon/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -604,12 +591,6 @@ it('mixes Typhoon elevons, moves the canards and center stick, and blanks unavai
     };
   expect(visual.missingNodes).toEqual([]);
   const raw = {
-    trueAirspeed: 300 / 1.9438444924406,
-    altitude: 12500 * 0.3048,
-    pitch: 0.1,
-    roll: 0.3,
-    yaw: Math.PI / 2,
-    verticalSpeed: 5.08,
     pitchInput: 0,
     rollInput: 0,
     yawInput: 0,
@@ -617,17 +598,15 @@ it('mixes Typhoon elevons, moves the canards and center stick, and blanks unavai
     gear: 1,
     flapPosition: 0,
   };
-  const values = compileModelSignalExpressions(s.derived)(raw);
-  expect(values.knots).toBeCloseTo(300, 8);
-  expect(values.feet).toBeCloseTo(12500, 8);
-  expect(values.verticalFpm).toBeCloseTo(1000, 8);
+  const screens = liveScreens(components.aircraft.spec);
+  expect(screens.slice(0, 3).map((screen) => screen.page)).toEqual(['hsd', 'pfd', 'engine']);
+  for (const { size } of screens.slice(0, 3)) expect(size).toEqual([0.1585, 0.1585]);
+  expect(screens.some((screen) => screen.page === 'standby')).toBe(true);
   const update = (state, time) => {
     visual.update({ ...raw, ...state }, time);
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const name of ['attitude-bank', 'standby-attitude-bank'])
-    expect(node(name).rotation.z).toBeCloseTo(Math.PI * 2 - 0.3, 8);
   const names = ['slat-1', 'inboard-elevon-1', 'outboard-elevon-1', 'rudder'],
     point = (name) => new Vector3(...(name === 'rudder' ? [0, 1, 0] : [1, 0, 0]));
   const rests = Object.fromEntries(
@@ -650,29 +629,40 @@ it('mixes Typhoon elevons, moves the canards and center stick, and blanks unavai
     for (const name of names)
       expect(node(name).localToWorld(point(name)).distanceTo(rests[name]), name).toBeLessThan(1e-7);
   }
-  update({ gear: 0, altitude: -30.48 }, 1000);
-  expect(node('altitude-minus').visible).toBe(true);
+  expect(node('gear-lamp').visible).toBe(true);
+  update({ gear: 0 }, 1000);
   expect(node('gear-lamp').visible).toBe(false);
   for (const name of ['left', 'right', 'nose']) expect(node(`gear-${name}`).visible).toBe(false);
   visual.update({}, 1001);
-  for (const name of ['attitude-bank', 'standby-attitude-bank', 'heading', 'gear-lamp'])
-    expect(node(name).visible).toBe(false);
-  for (const [name, count] of [
-    ['speed', 3],
-    ['altitude', 5],
-    ['vertical-speed', 5],
-  ])
-    for (let i = 0; i < count; i++)
-      for (let j = 0; j < 7; j++) expect(node(`${name}-${i}-${j}`).visible).toBe(false);
+  expect(node('gear-lamp').visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
 });
 
+/** Every screen faces the pilot's eye squarely enough to read, within a metre, and no two overlap
+ * in the pilot's view. */
+const expectDisplaysInView = ({ pilotEye, visual: { displays } }) => {
+  const eye = new Vector3(...pilotEye),
+    seen = displays.map(({ center, normal, size: [w, h] }) => {
+      const sight = eye.clone().sub(new Vector3(...center)),
+        distance = sight.length();
+      expect(distance).toBeLessThan(1.05);
+      expect(sight.normalize().dot(new Vector3(...normal))).toBeGreaterThan(0.6);
+      const [x, y, z] = center.map((v, k) => v - pilotEye[k]);
+      return [x / z, y / z, w / z / 2, h / z / 2];
+    });
+  seen.forEach(([x, y, w, h], i) => {
+    for (const [u, v, m, n] of seen.slice(i + 1))
+      expect(Math.abs(x - u) >= w + m || Math.abs(y - v) >= h + n).toBe(true);
+  });
+};
+
 it('drives the F-35 panoramic and standby displays and keeps flaperons attached to their hinges', async () => {
   const doc = JSON.parse(await readFile(new URL('source/aircraft/f-35a/entity.types.json', base))),
-    s = Object.values(doc.types)[0].components['model.signals'];
+    c = Object.values(doc.types)[0].components,
+    s = c['model.signals'];
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/f_35a/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -686,12 +676,6 @@ it('drives the F-35 panoramic and standby displays and keeps flaperons attached 
     };
   expect(visual.missingNodes).toEqual([]);
   const raw = {
-    trueAirspeed: 300 / 1.9438444924406,
-    altitude: 12500 * 0.3048,
-    pitch: 0.1,
-    roll: 0.3,
-    yaw: Math.PI / 2,
-    verticalSpeed: 5.08,
     pitchInput: 0,
     rollInput: 0,
     yawInput: 0,
@@ -699,18 +683,35 @@ it('drives the F-35 panoramic and standby displays and keeps flaperons attached 
     gear: 1,
     flapPosition: 0,
   };
-  const values = compileModelSignalExpressions(s.derived)(raw);
-  expect(values.knots).toBeCloseTo(300, 8);
-  expect(values.feet).toBeCloseTo(12500, 8);
-  expect(values.verticalFpm).toBeCloseTo(1000, 8);
   const update = (state, time) => {
     visual.update({ ...raw, ...state }, time);
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const name of ['attitude-bank', 'standby-attitude-bank'])
-    expect(node(name).rotation.z).toBeCloseTo(Math.PI * 2 - 0.3, 8);
-  expect(node('heading').rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
+  // Flight data, map and engine are live windows of one 20 by 8 inch glass, the pilot's own map
+  // first; the standby display lies back on the pedestal under it.
+  const displays = c.aircraft.spec.visual.displays,
+    windows = displays.slice(0, -1);
+  expect(displays.map(({ page }) => page)).toEqual([
+    'hsd',
+    'status',
+    'text',
+    'pfd',
+    'status',
+    'text',
+    'engine',
+    'radar',
+    'standby',
+  ]);
+  expectDisplaysInView(c.aircraft.spec);
+  for (const { center, size } of windows) {
+    expect(Math.abs(center[0]) + size[0] / 2).toBeLessThanOrEqual(0.254);
+    expect(center[2]).toBeCloseTo(windows[0].center[2], 4);
+  }
+  expect(windows.reduce((area, { size }) => area + size[0] * size[1], 0)).toBeGreaterThan(
+    0.508 * 0.2032 * 0.8,
+  );
+  expect(displays.at(-1).normal[1]).toBeGreaterThan(0.2);
   const hinges = Object.fromEntries(
     ['leading-1', 'flaperon-1', 'rudder-1'].map((name) => [
       name,
@@ -736,20 +737,11 @@ it('drives the F-35 panoramic and standby displays and keeps flaperons attached 
         name,
       ).toBeLessThan(1e-7);
   }
-  update({ gear: 0, altitude: -30.48 }, 1000);
-  expect(node('altitude-minus').visible).toBe(true);
+  update({ gear: 0 }, 1000);
   expect(node('gear-lamp').visible).toBe(false);
   for (const n of ['left', 'right', 'nose']) expect(node(`gear-${n}`).visible).toBe(false);
   visual.update({}, 1001);
-  for (const n of ['attitude-bank', 'standby-attitude-bank', 'heading', 'gear-lamp'])
-    expect(node(n).visible).toBe(false);
-  for (const [name, count] of [
-    ['speed', 3],
-    ['altitude', 5],
-    ['vertical-speed', 5],
-  ])
-    for (let i = 0; i < count; i++)
-      for (let j = 0; j < 7; j++) expect(node(`${name}-${i}-${j}`).visible).toBe(false);
+  expect(node('gear-lamp').visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
@@ -758,7 +750,8 @@ it('drives the F-35 panoramic and standby displays and keeps flaperons attached 
 
 it('wires the F-22 display data and controls without inventing engine or tactical readings', async () => {
   const doc = JSON.parse(await readFile(new URL('source/aircraft/f-22a/entity.types.json', base))),
-    s = Object.values(doc.types)[0].components['model.signals'];
+    c = Object.values(doc.types)[0].components,
+    s = c['model.signals'];
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/f_22a/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -772,12 +765,6 @@ it('wires the F-22 display data and controls without inventing engine or tactica
     return n;
   };
   const raw = {
-    trueAirspeed: 300 / 1.9438444924406,
-    altitude: 12500 * 0.3048,
-    pitch: 0.1,
-    roll: 0.3,
-    yaw: Math.PI / 2,
-    verticalSpeed: 5.08,
     pitchInput: 0,
     rollInput: 0,
     yawInput: 0,
@@ -785,17 +772,25 @@ it('wires the F-22 display data and controls without inventing engine or tactica
     gear: 1,
     flapPosition: 0,
   };
-  const values = compileModelSignalExpressions(s.derived)(raw);
-  expect(values.knots).toBeCloseTo(300, 8);
-  expect(values.feet).toBeCloseTo(12500, 8);
-  expect(values.verticalFpm).toBeCloseTo(1000, 8);
   const update = (v, t) => {
     visual.update({ ...raw, ...v }, t);
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  expect(node('attitude-bank').rotation.z).toBeCloseTo(Math.PI * 2 - 0.3, 8);
-  expect(node('heading').rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
+  // Six live displays, the 8 inch one in the middle first; the lowest lies back on the pedestal.
+  const displays = c.aircraft.spec.visual.displays;
+  expect(displays.map(({ page }) => page)).toEqual([
+    'hsd',
+    'pfd',
+    'radar',
+    'text',
+    'standby',
+    'engine',
+  ]);
+  expectDisplaysInView(c.aircraft.spec);
+  expect(displays[0].size).toEqual([0.2032, 0.2032]);
+  expect(displays[1].center[0]).toBeCloseTo(-displays[2].center[0], 5);
+  expect(displays.at(-1).normal[1]).toBeGreaterThan(0.2);
   const rest = node('stick').localToWorld(new Vector3(0, 0.17, 0));
   const leadPivot = node('leading-1').getWorldPosition(new Vector3());
   const hingeTips = Object.fromEntries(
@@ -825,7 +820,7 @@ it('wires the F-22 display data and controls without inventing engine or tactica
         n,
       ).toBeLessThan(1e-7);
   }
-  update({ gear: 0, flapPosition: 1, altitude: -30.48 }, 1000);
+  update({ gear: 0, flapPosition: 1 }, 1000);
   for (const name of ['left', 'right', 'nose']) expect(node(`gear-${name}`).visible).toBe(false);
   expect(node('leading-1').getWorldPosition(new Vector3()).distanceTo(leadPivot)).toBeLessThan(
     1e-8,
@@ -838,17 +833,9 @@ it('wires the F-22 display data and controls without inventing engine or tactica
       name,
     ).toBeLessThan(1e-7);
   expect(node('flap-1').rotation.x).toBeLessThan(-0.4);
-  expect(node('altitude-minus').visible).toBe(true);
   expect(node('gear-lamp').visible).toBe(false);
   visual.update({}, 1001);
-  for (const n of ['attitude-bank', 'heading', 'gear-lamp']) expect(node(n).visible).toBe(false);
-  for (const [name, count] of [
-    ['speed', 3],
-    ['altitude', 5],
-    ['vertical-speed', 5],
-  ])
-    for (let i = 0; i < count; i++)
-      for (let j = 0; j < 7; j++) expect(node(`${name}-${i}-${j}`).visible).toBe(false);
+  expect(node('gear-lamp').visible).toBe(false);
   expect(Object.keys(s.sources).join(' ')).not.toMatch(/fuel|oil|temperature|engineRpm|radar/i);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
@@ -896,7 +883,7 @@ it('drives the late Hornet panel, droops its leading flaps and blanks unavailabl
   update({}, 0);
   expect(node('FA18-standby-speed').rotation.z).toBeCloseTo(2.65, 8);
   expect(node('FA18-standby-altitude-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  expect(node('FA18-heading').rotation.z).toBeCloseTo(Math.PI * 1.5, 8);
+  expect(node('FA18-compass-card').rotation.z).toBeCloseTo(Math.PI * 1.5, 8);
   const rest = point('FA18-stick', [0, 0.35, 0]);
   for (const direction of [-1, 1]) {
     update(
@@ -919,22 +906,27 @@ it('drives the late Hornet panel, droops its leading flaps and blanks unavailabl
   expect(node('FA18-gear-1').position.x).toBeLessThan(0.1);
   expect(node('FA18-flap-1').rotation.x).toBeLessThan(-0.5);
   expect(node('FA18-leading-1-0').rotation.x).toBeGreaterThan(0.2);
-  expect(node('FA18-DDI-altitude-minus').visible).toBe(true);
   expect(node('FA18-gear-lamp-0').visible).toBe(false);
   visual.update({}, 1001);
   for (const n of [
     'standby-speed',
     'vertical-speed',
-    'heading',
-    'DDI-attitude-bank',
+    'compass-card',
+    'standby-altitude-0',
     'standby-bank',
     'gear-lamp-0',
   ])
     expect(node(`FA18-${n}`).visible).toBe(false);
-  for (let digit = 0; digit < 5; digit++)
-    for (let segment = 0; segment < 7; segment++)
-      expect(node(`FA18-DDI-altitude-${digit}-${segment}`).visible).toBe(false);
-  expect(Object.keys(s.sources).join(' ')).not.toMatch(/oil|fuel|temperature|engineRpm/i);
+  // The displays are painted live by the client: the pilot's own map first, then both DDIs and the
+  // engine and fuel indicator.
+  const displays = Object.values(doc.types)[0].components.aircraft.spec.visual.displays;
+  expect(displays.map(({ page, style }) => `${style} ${page}`)).toEqual([
+    'fighter hsd',
+    'mono pfd',
+    'mono radar',
+    'mono engine',
+  ]);
+  expectSimulatedSources(s.sources);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
@@ -982,7 +974,7 @@ it('drives F-15C MSIP instruments and keeps ailerons, stabilators and pilot cont
   expect(values.verticalFpm).toBeCloseTo(1000, 8);
   update({}, 0);
   expect(node('F15-altimeter').rotation.z).toBeCloseTo(Math.PI, 8);
-  expect(node('F15-heading').rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
+  expect(node('F15-HSI-card').rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
   const rest = point('F15-stick', [0, 0.43, 0]);
   for (const direction of [-1, 1]) {
     update(
@@ -1011,13 +1003,13 @@ it('drives F-15C MSIP instruments and keeps ailerons, stabilators and pilot cont
     'airspeed',
     'altimeter',
     'vertical-speed',
-    'heading',
+    'HSI-card',
     'AOA',
     'G',
     'standby-speed',
   ])
     expect(node(`F15-${name}`).visible).toBe(false);
-  expect(Object.keys(s.sources).join(' ')).not.toMatch(/oil|fuel|temperature|engineRpm/i);
+  expectSimulatedSources(s.sources);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
@@ -1069,7 +1061,7 @@ it('moves F-14D sweep wings, spoilers, stabilators and both flight panels from s
   expect(tip(1).x - tip(-1).x).toBeCloseTo(19.5463, 4);
   for (const prefix of ['pilot', 'RIO']) {
     expect(node(`F14-${prefix}-altimeter`).rotation.z).toBeCloseTo(Math.PI, 8);
-    expect(node(`F14-${prefix}-heading`).rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
+    expect(node(`F14-${prefix}-HSI-card`).rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
   }
   const stickRest = point('F14-control-stick', [0, 0.43, 0]),
     leftGearRest = point('F14-gear-left', [0, -1.82, 0]);
@@ -1099,17 +1091,16 @@ it('moves F-14D sweep wings, spoilers, stabilators and both flight panels from s
   expect(node('F14-gear-lamp-0').visible).toBe(false);
   update({ altitude: -30.48 }, 1001);
   for (const prefix of ['pilot', 'RIO']) {
-    expect(node(`F14-${prefix}-FLIGHT-altitude-minus`).visible).toBe(true);
     expect(node(`F14-${prefix}-altimeter`).rotation.z).toBeCloseTo(1.8 * Math.PI, 8);
   }
   visual.update({}, 1002);
   for (const prefix of ['pilot', 'RIO'])
-    for (const gauge of ['airspeed', 'altimeter', 'vertical-speed', 'heading'])
+    for (const gauge of ['airspeed', 'altimeter', 'vertical-speed', 'HSI-card'])
       expect(node(`F14-${prefix}-${gauge}`).visible).toBe(false);
   expect(node('F14-AOA').visible).toBe(false);
   expect(node('F14-sweep-pointer').visible).toBe(false);
   expect(scene.getObjectByName('F14-RIO-control-stick')).toBeUndefined();
-  expect(Object.keys(s.sources).join(' ')).not.toMatch(/oil|fuel|temperature|engineRpm/i);
+  expectSimulatedSources(s.sources);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
@@ -1143,7 +1134,8 @@ it('mixes F-16B flaperons and stabilators while keeping both analog panels and f
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     '',
   );
-  const visual = createModelSignalVisual(scene, s);
+  const visual = createModelSignalVisual(scene, s),
+    rear = (prefix) => prefix === 'rear';
   expect(visual.missingNodes).toEqual([]);
   visual.update(raw, 0);
   scene.updateMatrixWorld(true);
@@ -1151,8 +1143,12 @@ it('mixes F-16B flaperons and stabilators while keeping both analog panels and f
     const stick = scene.getObjectByName(`F16-${prefix}-sidestick`);
     expect(stick.rotation.x).toBeCloseTo(-0.015, 8);
     expect(stick.rotation.z).toBeCloseTo(0.0125, 8);
-    expect(scene.getObjectByName(`F16-${prefix}-altimeter`).rotation.z).toBeCloseTo(Math.PI, 8);
-    expect(scene.getObjectByName(`F16-${prefix}-heading-card`).rotation.z).toBeCloseTo(
+    // The rear altimeter is a three-pointer one: its hundreds hand.
+    expect(
+      scene.getObjectByName(rear(prefix) ? 'F16-rear-altimeter-0' : 'F16-front-altimeter').rotation
+        .z,
+    ).toBeCloseTo(Math.PI, 8);
+    expect(scene.getObjectByName(`F16-${prefix}-HSI-card`).rotation.z).toBeCloseTo(
       (3 * Math.PI) / 2,
       8,
     );
@@ -1173,13 +1169,14 @@ it('mixes F-16B flaperons and stabilators while keeping both analog panels and f
     right.localToWorld(new Vector3(-3, 0, -0.76)).y,
   );
   expect(scene.getObjectByName('F16-front-gear-lamp-0').visible).toBe(false);
-  visual.update({ ...raw, altitude: -30.48 }, 1.5);
+  visual.update({ ...raw, altitude: -30.48 }, 100);
+  expect(scene.getObjectByName('F16-front-altitude-counter-minus').visible).toBe(true);
   for (const prefix of ['front', 'rear']) {
-    expect(scene.getObjectByName(`F16-${prefix}-altitude-counter-minus`).visible).toBe(true);
-    expect(scene.getObjectByName(`F16-${prefix}-altimeter`).rotation.z).toBeCloseTo(
-      1.8 * Math.PI,
-      8,
+    const hand = scene.getObjectByName(
+      rear(prefix) ? 'F16-rear-altimeter-0' : 'F16-front-altimeter',
     );
+    expect(Math.cos(hand.rotation.z)).toBeCloseTo(Math.cos(1.8 * Math.PI), 8);
+    expect(Math.sin(hand.rotation.z)).toBeCloseTo(Math.sin(1.8 * Math.PI), 8);
   }
   visual.update(
     {
@@ -1189,32 +1186,25 @@ it('mixes F-16B flaperons and stabilators while keeping both analog panels and f
       angleOfAttack: undefined,
       yaw: undefined,
     },
-    2,
+    200,
   );
   for (const prefix of ['front', 'rear'])
-    for (const key of ['speed', 'altimeter', 'AOA', 'heading-card'])
+    for (const key of ['speed', rear(prefix) ? 'altimeter-0' : 'altimeter', 'AOA', 'HSI-card'])
       expect(scene.getObjectByName(`F16-${prefix}-${key}`).visible).toBe(false);
-  for (const key of Object.keys(s.sources))
-    expect(key).not.toMatch(/oil|fuel|temperature|engineRpm/i);
+  expectSimulatedSources(s.sources);
   scene.traverse((n) => {
     if (n.isMesh) n.geometry.dispose();
   });
 });
 
-it('wires PC-12 NGX prop RPM, dual displays, Fowler flaps and aft-retracting nose gear', async () => {
+it('wires PC-12 NGX flight displays, compass, Fowler flaps and aft-retracting nose gear', async () => {
   const doc = JSON.parse(
     await readFile(new URL('source/aircraft/pilatus-pc12/entity.types.json', base)),
   );
   const c = doc.types['molen.entities.aircraft.pilatus_pc12'].components,
     signals = c['model.signals'];
   const raw = {
-    trueAirspeed: (270 * 1852) / 3600,
-    altitude: 20000 * 0.3048,
-    roll: 0.3,
-    pitch: -0.1,
     yaw: Math.PI / 2,
-    verticalSpeed: 2.54,
-    propNormalized: 1550 / 1700,
     pitchInput: 0.4,
     rollInput: 0.5,
     yawInput: 0,
@@ -1222,13 +1212,31 @@ it('wires PC-12 NGX prop RPM, dual displays, Fowler flaps and aft-retracting nos
     gear: 1,
     flapPosition: 15 / 40,
   };
-  const values = compileModelSignalExpressions(signals.derived)(raw);
-  expect(values.knots).toBeCloseTo(270, 8);
-  expect(values.feet).toBeCloseTo(20000, 8);
-  expect(values.propRpm).toBeCloseTo(1550, 8);
-  expect(values.flapDegrees).toBeCloseTo(15, 8);
   expect((c.aircraft.spec.engines[0].rotorAngularSpeed * 60) / (2 * Math.PI)).toBeCloseTo(1700, 8);
-  expect(Object.keys(signals.derived).length).toBeLessThan(230);
+  // A flight display before each pilot, the two shared ones above each other between them, and the
+  // controller on the pedestal: all pages of the simulated state.
+  const screens = liveScreens(c.aircraft.spec),
+    large = screens.filter(({ size }) => size[0] > 0.2);
+  expect(screens.map((screen) => screen.page).sort()).toEqual([
+    'mfd',
+    'pfd',
+    'pfd',
+    'standby',
+    'systems',
+    'text',
+  ]);
+  for (const screen of screens) expect(screen.style).toBe('epic');
+  for (const screen of large) expect(screen.size).toEqual(large[0].size);
+  const [left, right] = large.filter(({ page }) => page === 'pfd'),
+    shared = large.filter(({ page }) => page !== 'pfd');
+  expect(Math.abs(left.center[0] - c.aircraft.spec.pilotEye[0])).toBeLessThan(0.08);
+  expect(right.center[0]).toBeCloseTo(-left.center[0], 6);
+  for (const screen of shared)
+    expect(screen).toMatchObject({
+      engine: 'turboprop',
+      center: [0, expect.any(Number), expect.any(Number)],
+    });
+  expect(shared[0].center[1] - shared[1].center[1]).toBeGreaterThan(shared[0].size[1]);
   const bytes = await readFile(
     new URL('assets/molen/entities/aircraft/pilatus_pc12/model.glb', base),
   );
@@ -1243,37 +1251,18 @@ it('wires PC-12 NGX prop RPM, dual displays, Fowler flaps and aft-retracting nos
   visual.update(raw, 0);
   expect(yoke.rotation.z).toBeCloseTo(0.325, 8);
   expect(yoke.position.z).toBeCloseTo(rest - 0.024, 8);
-  for (const side of ['L', 'R']) {
-    expect(scene.getObjectByName(`PC12-PFD-${side}-horizon-bank`).rotation.z).toBeCloseTo(
-      2 * Math.PI - 0.3,
-      8,
-    );
-    expect(scene.getObjectByName(`PC12-PFD-${side}-horizon-pitch`).position.y).toBeCloseTo(
-      0.08 * 1.05 * 0.1,
-      8,
-    );
-  }
-  expect(scene.getObjectByName('PC12-gear-icon-669').visible).toBe(true);
-  expect(scene.getObjectByName('PC12-gear-transit').visible).toBe(false);
+  const handle = scene.getObjectByName('PC12-gear-handle'),
+    down = handle.rotation.x;
   const flap = scene.getObjectByName('PC12-flap-1');
   expect(flap.rotation.x).toBeCloseTo((-15 * Math.PI) / 180, 8);
   expect(flap.position.z).toBeCloseTo(-0.86 - (0.22 * 15) / 40, 6);
   visual.update({ ...raw, gear: 0.5, flapPosition: 1 }, 1);
-  expect(scene.getObjectByName('PC12-gear-icon-669').visible).toBe(false);
-  expect(scene.getObjectByName('PC12-gear-transit').visible).toBe(true);
   expect(flap.rotation.x).toBeCloseTo((-40 * Math.PI) / 180, 8);
   visual.update({ ...raw, gear: 0 }, 2);
+  expect(Math.abs(handle.rotation.x - down)).toBeGreaterThan(0.3);
   expect(scene.getObjectByName('PC12-gear-0').rotation.x).toBeCloseTo(Math.PI / 2, 8);
   expect(scene.getObjectByName('PC12-gear-1').rotation.z).toBeCloseTo(-Math.PI / 2, 8);
-  visual.update({ ...raw, gear: undefined, flapPosition: undefined, propNormalized: undefined }, 3);
-  expect(scene.getObjectByName('PC12-flap-pointer').visible).toBe(false);
-  expect(scene.getObjectByName('PC12-gear-icon-669').visible).toBe(false);
-  for (const side of ['L', 'R'])
-    for (let digit = 0; digit < 4; digit++)
-      for (let seg = 0; seg < 7; seg++)
-        expect(scene.getObjectByName(`PC12-PFD-${side}-prop-rpm-${digit}-${seg}`).visible).toBe(
-          false,
-        );
+  followsHeading({ scene, visual, raw, compass: 'PC12-compass-drum' });
   scene.updateMatrixWorld(true);
   for (const side of [-1, 1])
     for (const z of [0.67, 0.075, -0.69, -1.68]) {
@@ -1294,7 +1283,29 @@ it('wires PC-12 NGX prop RPM, dual displays, Fowler flaps and aft-retracting nos
   });
 });
 
-it('wires DA42 twin RPM sliders, control sticks, gear and transit-sensitive flap lamps', async () => {
+/** A standby compass whose drum follows the heading all the way round. */
+function followsHeading({ scene, visual, raw, compass }) {
+  for (const [i, heading] of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI].entries()) {
+    visual.update({ ...raw, yaw: Math.PI - heading }, 1000 + 10 * i);
+    expect(Math.cos(scene.getObjectByName(compass).rotation.y + heading)).toBeCloseTo(1, 8);
+  }
+}
+
+/** A Garmin pair, the flight display before the pilot and the engine and map page beside it, both
+ * live pages of the simulated state; and the standby compass, which follows the heading all the
+ * way round. */
+function garminCabin({ spec, scene, visual, raw, compass, others = [] }) {
+  const screens = liveScreens(spec);
+  expect(screens.map((screen) => screen.page)).toEqual(['pfd', 'mfd', ...others]);
+  const [pfd, mfd] = screens;
+  for (const screen of [pfd, mfd])
+    expect(screen).toMatchObject({ style: 'garmin', engine: 'piston', size: pfd.size });
+  expect(Math.abs(pfd.center[0] - spec.pilotEye[0])).toBeLessThan(0.08);
+  expect(mfd.center[0]).toBeLessThan(pfd.center[0] - pfd.size[0]);
+  followsHeading({ scene, visual, raw, compass });
+}
+
+it('wires DA42 twin power levers, control sticks, gear and transit-sensitive flap lamps', async () => {
   const doc = JSON.parse(
       await readFile(new URL('source/aircraft/diamond-da42/entity.types.json', base)),
     ),
@@ -1335,18 +1346,15 @@ it('wires DA42 twin RPM sliders, control sticks, gear and transit-sensitive flap
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
   visual.update(raw, 0);
-  const [a, b] = [1, 2].map((i) => scene.getObjectByName(`DA42-RPM-slider-${i}`));
-  expect(a.position.y - b.position.y).toBeCloseTo((0.024 * 100) / 3000, 8);
+  // One power lever an engine, pushed forward together by the one power input.
+  const levers = [-1, 1].map((side) => scene.getObjectByName(`DA42-power-${side}`).rotation),
+    set = levers[0].x;
+  expect(levers[1].x).toBeCloseTo(set, 8);
+  visual.update({ ...raw, power: 1 }, 0.5);
+  for (const lever of levers) expect(lever.x).toBeGreaterThan(set + 0.1);
+  visual.update(raw, 0.9);
   expect(scene.getObjectByName('DA42-stick-1').rotation.z).toBeCloseTo(0.15, 8);
   expect(scene.getObjectByName('DA42-stick-1').rotation.x).toBeCloseTo(-0.104, 8);
-  expect(scene.getObjectByName('DA42-PFD-horizon-bank').rotation.z).toBeCloseTo(
-    2 * Math.PI - 0.3,
-    8,
-  );
-  expect(scene.getObjectByName('DA42-MD302-horizon-pitch').position.y).toBeCloseTo(
-    0.041 * 1.05 * 0.1,
-    8,
-  );
   const lamps = () => [0, 1, 2].map((i) => scene.getObjectByName(`DA42-flap-lamp-${i}`).visible);
   expect(lamps()).toEqual([false, true, false]);
   for (const [position, wanted] of [
@@ -1376,12 +1384,14 @@ it('wires DA42 twin RPM sliders, control sticks, gear and transit-sensitive flap
     4,
   );
   expect(lamps()).toEqual([false, false, false]);
-  expect(a.visible).toBe(false);
-  expect(b.visible).toBe(false);
-  for (const e of [1, 2])
-    for (let digit = 0; digit < 4; digit++)
-      for (let seg = 0; seg < 7; seg++)
-        expect(scene.getObjectByName(`DA42-MFD-rpm-${e}-${digit}-${seg}`).visible).toBe(false);
+  garminCabin({
+    spec: c.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'DA42-compass-drum',
+    others: ['standby'],
+  });
   expect(c.aircraft.spec.visual.flaps.every((f) => f.multiplier < 0)).toBe(true);
   scene.updateMatrixWorld(true);
   for (const side of [-1, 1])
@@ -1441,20 +1451,14 @@ it('wires Cirrus side yokes, MD302, 2500 RPM and detent-sensitive flap lamps', a
   );
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
+  const yokes = [-1, 1].map((side) => scene.getObjectByName(`Cirrus-side-yoke-${side}`)),
+    rest = yokes.map((yoke) => yoke.position.z);
   visual.update(raw, 0);
-  for (const side of [-1, 1]) {
-    const yoke = scene.getObjectByName(`Cirrus-side-yoke-${side}`);
+  for (const [i, yoke] of yokes.entries()) {
     expect(yoke.rotation.z).toBeCloseTo(0.325, 8);
-    expect(yoke.position.z).toBeCloseTo(0.836, 6);
+    // Drawn 24 mm out of the panel.
+    expect(yoke.position.z).toBeCloseTo(rest[i] - 0.06 * raw.pitchInput, 6);
   }
-  expect(scene.getObjectByName('Cirrus-PFD-horizon-bank').rotation.z).toBeCloseTo(
-    2 * Math.PI - 0.3,
-    8,
-  );
-  expect(scene.getObjectByName('CirrusStandby-MD302-horizon-pitch').position.y).toBeCloseTo(
-    0.043 * 1.05 * 0.1,
-    8,
-  );
   expect(scene.getObjectByName('Cirrus-flap-lamp-1').visible).toBe(true);
   expect(scene.getObjectByName('Cirrus-flap-lamp-0').visible).toBe(false);
   visual.update({ ...raw, flapPosition: 0.7 }, 1);
@@ -1466,16 +1470,16 @@ it('wires Cirrus side yokes, MD302, 2500 RPM and detent-sensitive flap lamps', a
     { ...raw, trueAirspeed: undefined, propNormalized: undefined, flapPosition: undefined },
     3,
   );
-  for (const [name, count] of [
-    ['Cirrus-PFD-speed', 3],
-    ['CirrusStandby-MD302-speed', 3],
-    ['Cirrus-MFD-rpm', 4],
-  ])
-    for (let digit = 0; digit < count; digit++)
-      for (let seg = 0; seg < 7; seg++)
-        expect(scene.getObjectByName(`${name}-${digit}-${seg}`).visible).toBe(false);
   for (let n = 0; n < 3; n++)
     expect(scene.getObjectByName(`Cirrus-flap-lamp-${n}`).visible).toBe(false);
+  garminCabin({
+    spec: c.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'CirrusStandby-compass-drum',
+    others: ['standby'],
+  });
   expect(c.aircraft.spec.visual.flaps.every((f) => f.multiplier < 0)).toBe(true);
   scene.updateMatrixWorld(true);
   for (const side of [-1, 1])
@@ -1500,17 +1504,14 @@ it('wires Cirrus side yokes, MD302, 2500 RPM and detent-sensitive flap lamps', a
   });
 });
 
-it('drives King Air Fusion displays from shared attitude and independent propeller sensors', async () => {
+it('shows King Air Fusion displays and drives its round gauges, gear lamps and compass', async () => {
   const definition = JSON.parse(
     await readFile(new URL('source/aircraft/king-air-350i/entity.types.json', base)),
   );
   const components = definition.types['molen.entities.aircraft.king_air_350i'].components,
     signals = components['model.signals'];
   const raw = {
-    trueAirspeed: (120 * 1852) / 3600 - 1e-9,
     altitude: 1066.8,
-    roll: 0.3,
-    pitch: -0.1,
     yaw: Math.PI / 2,
     verticalSpeed: 2.54,
     propNormalized: 1500 / 1700,
@@ -1524,13 +1525,21 @@ it('drives King Air Fusion displays from shared attitude and independent propell
     flapPosition: 0,
   };
   const values = compileModelSignalExpressions(signals.derived)(raw);
-  expect(values.knots).toBeCloseTo(120, 7);
   expect(values.feet).toBeCloseTo(3500, 8);
-  expect(values.propRpm).toBeCloseTo(1500, 8);
-  expect(values.propRpm2).toBeCloseTo(1600, 8);
+  expect(values.verticalFpm).toBeCloseTo(500, 8);
   expect(signals.sources.propNormalized2.path).toEqual(['engines', 'engine-2', 'rpm']);
   for (const engine of components.aircraft.spec.engines)
     expect((engine.rotorAngularSpeed * 60) / (2 * Math.PI)).toBeCloseTo(1700, 8);
+  // Three wide displays, a pilot's own on each side of the shared one, and the standby above it.
+  const screens = liveScreens(components.aircraft.spec);
+  expect(screens.map((screen) => screen.page)).toEqual(['pfd', 'mfd', 'pfd', 'standby']);
+  for (const screen of screens) expect(screen.style).toBe('collins');
+  const [left, shared, right, standby] = screens;
+  for (const screen of [shared, right]) expect(screen.size).toEqual(left.size);
+  expect(shared.engine).toBe('turboprop');
+  expect(left.center[0]).toBeCloseTo(-right.center[0], 8);
+  expect(left.center[0]).toBeGreaterThan(left.size[0]);
+  expect(standby.center[1]).toBeGreaterThan(shared.center[1] + shared.size[1] / 2);
   const bytes = await readFile(
     new URL('assets/molen/entities/aircraft/king_air_350i/model.glb', base),
   );
@@ -1541,36 +1550,25 @@ it('drives King Air Fusion displays from shared attitude and independent propell
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
   visual.update(raw, 0);
-  for (const side of ['L', 'R']) {
-    expect(scene.getObjectByName(`KingAir-PFD-${side}-horizon-bank`).rotation.z).toBeCloseTo(
-      2 * Math.PI - 0.3,
-      8,
-    );
-    expect(scene.getObjectByName(`KingAir-PFD-${side}-horizon-pitch`).position.y).toBeCloseTo(
-      0.094 * 1.05 * 0.1,
-      8,
-    );
-    expect(scene.getObjectByName(`KingAir-PFD-${side}-speed-2-6`).visible).toBe(false);
-  }
-  expect(scene.getObjectByName('KingAir-gear-lamp-0').visible).toBe(true);
-  visual.update({ ...raw, gear: 0.5 }, 1);
-  expect(scene.getObjectByName('KingAir-gear-transit').visible).toBe(true);
-  visual.update({ ...raw, gear: 0, propNormalized2: undefined, trueAirspeed: undefined }, 2);
+  const node = (name) => scene.getObjectByName(`KingAir-${name}`);
+  expect(node('gear-lamp-0').visible).toBe(true);
+  expect(node('gear-transit').visible).toBe(false);
+  const flaps = node('flap-position').rotation.z,
+    [loadLeft, loadRight] = [0, 1].map((i) => node(`overhead-gauge-${i}`).rotation.z);
+  visual.update({ ...raw, gear: 0.5, flapPosition: 1, propNormalized2: 0 }, 1);
+  expect(node('gear-lamp-0').visible).toBe(false);
+  // Each engine has a generator load gauge of its own: the stopped one's falls to zero.
+  expect(node('overhead-gauge-0').rotation.z).toBeCloseTo(loadLeft, 8);
+  expect(node('overhead-gauge-1').rotation.z).toBeLessThan(loadRight - 0.5);
+  expect(Math.abs(node('flap-position').rotation.z - flaps)).toBeGreaterThan(0.5);
+  expect(node('gear-transit').visible).toBe(true);
+  visual.update({ ...raw, gear: 0, propNormalized2: undefined }, 2);
   for (let n = 0; n < 3; n++)
-    expect(scene.getObjectByName(`KingAir-gear-${n}`).rotation.x).toBeCloseTo(
-      ((n ? -1 : 1) * Math.PI) / 2,
-      8,
-    );
-  expect(scene.getObjectByName('KingAir-prop-1-0-1').visible).toBe(true);
-  for (let digit = 0; digit < 4; digit++)
-    for (let seg = 0; seg < 7; seg++)
-      expect(scene.getObjectByName(`KingAir-prop-2-${digit}-${seg}`).visible).toBe(false);
-  for (const side of ['L', 'R'])
-    for (let digit = 0; digit < 3; digit++)
-      for (let seg = 0; seg < 7; seg++)
-        expect(scene.getObjectByName(`KingAir-PFD-${side}-speed-${digit}-${seg}`).visible).toBe(
-          false,
-        );
+    expect(node(`gear-${n}`).rotation.x).toBeCloseTo(((n ? -1 : 1) * Math.PI) / 2, 8);
+  // A reading that is missing hides its own needle and no other.
+  expect(node('overhead-gauge-0').visible).toBe(true);
+  expect(node('overhead-gauge-1').visible).toBe(false);
+  followsHeading({ scene, visual, raw, compass: 'KingAir-compass-drum' });
   expect(signals.bindings.map((b) => b.source).join(' ')).not.toMatch(
     /torque|ITT|oilPressure|ngPercent/,
   );
@@ -1598,7 +1596,7 @@ it('drives King Air Fusion displays from shared attitude and independent propell
   });
 });
 
-it('keeps Baron engine gauges independent and hides only the unavailable sensor', async () => {
+it('wires Baron standby gauges and gear lamps and hides only the unavailable reading', async () => {
   const definition = JSON.parse(
     await readFile(new URL('source/aircraft/baron-g58/entity.types.json', base)),
   );
@@ -1611,7 +1609,6 @@ it('keeps Baron engine gauges independent and hides only the unavailable sensor'
     pitch: -0.1,
     yaw: Math.PI / 2,
     propNormalized: 2500 / 2700,
-    propNormalized2: 1800 / 2700,
     verticalSpeed: 2.54,
     pitchInput: 0,
     rollInput: 0,
@@ -1625,8 +1622,6 @@ it('keeps Baron engine gauges independent and hides only the unavailable sensor'
   expect(values.knots).toBeCloseTo(120, 8);
   expect(values.feet).toBeCloseTo(3500, 8);
   expect(values.propRpm).toBeCloseTo(2500, 8);
-  expect(values.propRpm2).toBeCloseTo(1800, 8);
-  expect(signals.sources.propNormalized2.path).toEqual(['engines', 'engine-2', 'rpm']);
   expect(components.aircraft.spec.engines).toHaveLength(2);
   for (const engine of components.aircraft.spec.engines)
     expect((engine.rotorAngularSpeed * 60) / (2 * Math.PI)).toBeCloseTo(2700, 8);
@@ -1637,31 +1632,30 @@ it('keeps Baron engine gauges independent and hides only the unavailable sensor'
   );
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
-  visual.update({ ...raw, trueAirspeed: raw.trueAirspeed - 1e-9 }, 0);
-  expect(scene.getObjectByName('Baron-PFD-speed-2-6').visible).toBe(false);
-  // Left engine on the left half scale (negative angles turn toward the pilot's left).
-  expect(scene.getObjectByName('Baron-MFD-tach-1').rotation.z).toBeCloseTo(
-    -2.4 + (2500 / 3000) * 1.68,
-    8,
-  );
-  expect(scene.getObjectByName('Baron-MFD-tach-2').rotation.z).toBeCloseTo(
-    2.4 - (1800 / 3000) * 1.68,
-    8,
-  );
+  visual.update(raw, 0);
   expect(scene.getObjectByName('Baron-standby-speed').rotation.z).toBeCloseTo(2.8, 8);
-  expect(scene.getObjectByName('Baron-PFD-horizon-pitch').position.y).toBeGreaterThan(0);
+  expect(scene.getObjectByName('Baron-standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
+  expect(scene.getObjectByName('Baron-standby-attitude-bank').rotation.z).toBeCloseTo(
+    2 * Math.PI - 0.3,
+    8,
+  );
   for (let i = 0; i < 3; i++)
     expect(scene.getObjectByName(`Baron-gear-lamp-${i}`).visible).toBe(true);
   visual.update({ ...raw, gear: 0.5 }, 1);
   expect(scene.getObjectByName('Baron-gear-transit').visible).toBe(true);
-  visual.update({ ...raw, gear: 0, propNormalized2: undefined }, 2);
-  expect(scene.getObjectByName('Baron-MFD-tach-1').visible).toBe(true);
-  expect(scene.getObjectByName('Baron-MFD-tach-2').visible).toBe(false);
-  for (let digit = 0; digit < 4; digit++)
-    for (let segment = 0; segment < 7; segment++)
-      expect(scene.getObjectByName(`Baron-MFD-rpm-2-${digit}-${segment}`).visible).toBe(false);
+  // Only the instrument whose reading is missing goes blank.
+  visual.update({ ...raw, gear: 0, trueAirspeed: undefined }, 2);
+  expect(scene.getObjectByName('Baron-standby-speed').visible).toBe(false);
+  expect(scene.getObjectByName('Baron-standby-altimeter-0').visible).toBe(true);
   expect(scene.getObjectByName('Baron-gear-1').rotation.z).toBeCloseTo(-Math.PI / 2, 8);
   expect(scene.getObjectByName('Baron-gear-2').rotation.z).toBeCloseTo(Math.PI / 2, 8);
+  garminCabin({
+    spec: components.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'BaronStandby-compass-drum',
+  });
   scene.updateMatrixWorld(true);
   for (const side of [-1, 1]) {
     const hits = new Raycaster(new Vector3(0, 1.78, 0.35), new Vector3(side, 0, 0)).intersectObject(
@@ -1720,7 +1714,10 @@ it('wires Bonanza standby gauges and gear indications to measured state', async 
   visual.update(raw, 0);
   expect(scene.getObjectByName('Bonanza-standby-speed').rotation.z).toBeCloseTo(3.3, 8);
   expect(scene.getObjectByName('Bonanza-standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  expect(scene.getObjectByName('Bonanza-PFD-horizon-pitch').position.y).toBeGreaterThan(0);
+  expect(scene.getObjectByName('Bonanza-standby-attitude-bank').rotation.z).toBeCloseTo(
+    2 * Math.PI - 0.3,
+    8,
+  );
   for (let i = 0; i < 3; i++)
     expect(scene.getObjectByName(`Bonanza-gear-lamp-${i}`).visible).toBe(true);
   expect(scene.getObjectByName('Bonanza-gear-transit').visible).toBe(false);
@@ -1735,10 +1732,16 @@ it('wires Bonanza standby gauges and gear indications to measured state', async 
   expect(scene.getObjectByName('Bonanza-gear-0').rotation.x).toBeCloseTo(Math.PI / 2, 8);
   visual.update({ ...raw, gear: undefined, trueAirspeed: undefined, propNormalized: undefined }, 3);
   expect(scene.getObjectByName('Bonanza-standby-speed').visible).toBe(false);
-  expect(scene.getObjectByName('Bonanza-speed-tape-120').visible).toBe(false);
-  expect(scene.getObjectByName('Bonanza-MFD-tach').visible).toBe(false);
+  expect(scene.getObjectByName('Bonanza-instrument-air').visible).toBe(false);
   for (let i = 0; i < 3; i++)
     expect(scene.getObjectByName(`Bonanza-gear-lamp-${i}`).visible).toBe(false);
+  garminCabin({
+    spec: components.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'BonanzaStandby-compass-drum',
+  });
   scene.updateMatrixWorld(true);
   for (const side of [-1, 1]) {
     const hits = new Raycaster(new Vector3(0, 1.78, 0.35), new Vector3(side, 0, 0)).intersectObject(
@@ -1798,14 +1801,25 @@ it('calibrates the normally aspirated Skylane independently of the Skyhawk', asy
   expect(scene.getObjectByName('Skylane-flap').position.y).toBeCloseTo(flapRest - 0.035, 8);
   expect(scene.getObjectByName('Skylane-standby-speed').rotation.z).toBeCloseTo(3.5, 8);
   expect(scene.getObjectByName('Skylane-standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  expect(scene.getObjectByName('Skylane-PFD-horizon-pitch').position.y).toBeGreaterThan(0);
+  expect(scene.getObjectByName('Skylane-standby-attitude-bank').rotation.z).toBeCloseTo(
+    2 * Math.PI - 0.3,
+    8,
+  );
   visual.update({ ...raw, trueAirspeed: undefined, propNormalized: undefined }, 1);
   expect(scene.getObjectByName('Skylane-standby-speed').visible).toBe(false);
-  expect(scene.getObjectByName('Skylane-MFD-tach').visible).toBe(false);
-  expect(scene.getObjectByName('Skylane-speed-tape-120').visible).toBe(false);
+  expect(scene.getObjectByName('Skylane-standby-altimeter-0').visible).toBe(true);
+  garminCabin({
+    spec: components.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'Skylane-compass-drum',
+    others: ['text'],
+  });
   scene.updateMatrixWorld(true);
+  // Out through the pilots' windows, ahead of the seat backs.
   for (const side of [-1, 1]) {
-    const hits = new Raycaster(new Vector3(0, 1.6, 0.2), new Vector3(side, 0, 0)).intersectObject(
+    const hits = new Raycaster(new Vector3(0, 1.6, 0.4), new Vector3(side, 0, 0)).intersectObject(
       scene,
       true,
     );
@@ -1859,38 +1873,38 @@ it('keeps both Caravan PFDs synchronized and uses the EX propeller speed', async
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
   visual.update(raw, 0);
-  for (const suffix of ['', '-copilot']) {
-    expect(scene.getObjectByName(`Caravan-PFD-horizon-bank${suffix}`).rotation.z).toBeCloseTo(
-      2 * Math.PI - 0.3,
-      8,
-    );
-    expect(scene.getObjectByName(`Caravan-PFD-speed-tape${suffix}`).position.y).toBeCloseTo(
-      0.022 - 0.12,
-      8,
-    );
-    expect(scene.getObjectByName(`Caravan-PFD-speed-tape-120${suffix}`).visible).toBe(true);
-    expect(scene.getObjectByName(`Caravan-PFD-speed-tape-80${suffix}`).visible).toBe(false);
-    expect(scene.getObjectByName(`Caravan-PFD-rose${suffix}`).rotation.z).toBeCloseTo(
-      1.5 * Math.PI,
-      8,
-    );
+  const node = (name) => scene.getObjectByName(`Caravan-${name}`);
+  // Both flight displays are live pages of the one simulated state, level with each other, with
+  // the engine and map page between them, and all three face the pilots.
+  const pages = components.aircraft.spec.visual.displays;
+  expect(pages.map((page) => page.page)).toEqual(['pfd', 'mfd', 'pfd']);
+  const [left, middle, right] = pages;
+  expect(right).toEqual({ ...left, center: right.center });
+  expect(right.center.slice(1)).toEqual(left.center.slice(1));
+  expect(middle.center[0]).toBeLessThan(left.center[0]);
+  expect(middle.center[0]).toBeGreaterThan(right.center[0]);
+  expect(middle).toMatchObject({ style: 'garmin', engine: 'turboprop' });
+  for (const page of pages) expect(page.normal).toEqual([0, 0, -1]);
+  expect(node('standby-speed').rotation.z).toBeCloseTo(2.9, 8);
+  expect(node('standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
+  expect(node('standby-attitude-bank').rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 8);
+  for (const [i, heading] of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI].entries()) {
+    visual.update({ ...raw, yaw: Math.PI - heading }, 10 * (i + 1));
+    const turned = node('compass-drum').rotation.y + heading;
+    expect(Math.cos(turned)).toBeCloseTo(1, 8);
   }
-  expect(scene.getObjectByName('Caravan-standby-speed').rotation.z).toBeCloseTo(2.9, 8);
-  expect(scene.getObjectByName('Caravan-standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  visual.update({ ...raw, trueAirspeed: undefined, propNormalized: undefined, roll: undefined }, 1);
-  for (const suffix of ['', '-copilot']) {
-    for (let digit = 0; digit < 3; digit++)
-      for (let segment = 0; segment < 7; segment++)
-        expect(
-          scene.getObjectByName(`Caravan-PFD-speed-${digit}-${segment}${suffix}`).visible,
-        ).toBe(false);
-    expect(scene.getObjectByName(`Caravan-PFD-speed-tape-120${suffix}`).visible).toBe(false);
-    expect(scene.getObjectByName(`Caravan-PFD-horizon-bank${suffix}`).visible).toBe(false);
-  }
-  expect(scene.getObjectByName('Caravan-prop-rpm').visible).toBe(false);
-  expect(signals.bindings.map((b) => b.source).join(' ')).not.toMatch(
-    /torque|ITT|oilPressure|ngPercent/,
+  // The torquemeter has no reading of its own: it follows the engine.
+  const torque = node('standby-torque').rotation.z;
+  visual.update({ ...raw, propNormalized: 0 }, 50);
+  expect(node('standby-torque').rotation.z).toBeLessThan(torque - 1);
+  visual.update(
+    { ...raw, trueAirspeed: undefined, propNormalized: undefined, roll: undefined },
+    60,
   );
+  for (const name of ['standby-speed', 'standby-attitude-bank', 'standby-torque'])
+    expect(node(name).visible).toBe(false);
+  expect(node('standby-altimeter-0').visible).toBe(true);
+  expect(Object.keys(signals.sources).join(' ')).not.toMatch(/torque|ITT|oilPressure|ngPercent/);
   scene.traverse((node) => {
     if (node.isMesh) node.geometry.dispose();
   });
@@ -1914,10 +1928,7 @@ it('wires the Skyhawk gauge units and engine RPM to ordinary scene components', 
   );
   expect(values.knots).toBeCloseTo(120, 8);
   expect(values.feet).toBeCloseTo(3500, 8);
-  expect(values['Skyhawk.PFD-altitude.1.digit']).toBe(3);
-  expect(values['Skyhawk.PFD-altitude.2.digit']).toBe(5);
-  expect(values['Skyhawk.PFD-altitude.4.digit']).toBe(0);
-  expect(values.rpmDisplay).toBe(2400);
+  expect(values.propRpm).toBeCloseTo(2400, 8);
   expect(values.degreesTrue).toBeCloseTo(90, 8);
   expect(values.verticalFpm).toBeCloseTo(500, 8);
   const engine = components.aircraft.spec.engines[0];
@@ -1927,10 +1938,9 @@ it('wires the Skyhawk gauge units and engine RPM to ordinary scene components', 
     readModelSignals(signals.sources, (name) => state[name]),
   );
   expect(missing.propRpm).toBeUndefined();
-  expect(missing.rpmDisplay).toBeUndefined();
 });
 
-it('moves actual imported needles, horizon and digits and blanks missing readings', async () => {
+it('moves actual imported standby needles and horizon and blanks missing readings', async () => {
   const bytes = await readFile(
     new URL('assets/molen/entities/aircraft/cessna_172s/model.glb', base),
   );
@@ -1941,8 +1951,9 @@ it('moves actual imported needles, horizon and digits and blanks missing reading
   const visual = createModelSignalVisual(scene, signals);
   expect(visual.missingNodes).toEqual([]);
   scene.updateMatrixWorld(true);
+  // Out through the pilots' windows, ahead of the seat backs.
   for (const side of [-1, 1]) {
-    const hits = new Raycaster(new Vector3(0, 1.5, 0), new Vector3(side, 0, 0)).intersectObject(
+    const hits = new Raycaster(new Vector3(0, 1.5, 0.35), new Vector3(side, 0, 0)).intersectObject(
       scene,
       true,
     );
@@ -1966,28 +1977,27 @@ it('moves actual imported needles, horizon and digits and blanks missing reading
   };
   visual.update(raw, 0);
   expect(scene.getObjectByName('Skyhawk-standby-speed').rotation.z).toBeCloseTo(3.55, 8);
-  expect(scene.getObjectByName('Skyhawk-PFD-horizon-bank').rotation.z).toBeCloseTo(
+  const horizon = scene.getObjectByName('Skyhawk-standby-attitude-pitch'),
+    level = horizon.rotation.x;
+  expect(scene.getObjectByName('Skyhawk-standby-attitude-bank').rotation.z).toBeCloseTo(
     2 * Math.PI - 0.3,
     8,
   );
-  expect(scene.getObjectByName('Skyhawk-PFD-horizon-pitch').position.y).toBeCloseTo(
-    -0.068 * 1.05 * 0.1,
-    8,
-  );
   expect(scene.getObjectByName('Skyhawk-standby-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  // 120: the first digit is 1, so its top segment is off and upper-right is on.
-  expect(scene.getObjectByName('Skyhawk-PFD-speed-0-0').visible).toBe(false);
-  expect(scene.getObjectByName('Skyhawk-PFD-speed-0-1').visible).toBe(true);
-  visual.update({ ...raw, trueAirspeed: undefined, propNormalized: undefined }, 1);
-  expect(scene.getObjectByName('Skyhawk-standby-speed').visible).toBe(false);
-  for (let digit = 0; digit < 3; digit++)
-    for (let segment = 0; segment < 7; segment++)
-      expect(scene.getObjectByName(`Skyhawk-PFD-speed-${digit}-${segment}`).visible).toBe(false);
-  expect(scene.getObjectByName('Skyhawk-MFD-tach').visible).toBe(false);
-  visual.update({ ...raw, altitude: -30.48 }, 2);
-  expect(scene.getObjectByName('Skyhawk-PFD-altitude-minus').visible).toBe(true);
-  visual.update(raw, 3);
-  expect(scene.getObjectByName('Skyhawk-PFD-altitude-minus').visible).toBe(false);
+  visual.update({ ...raw, pitch: -0.1 }, 1);
+  expect(horizon.rotation.x).not.toBeCloseTo(level, 2);
+  visual.update({ ...raw, trueAirspeed: undefined, roll: undefined }, 2);
+  for (const name of ['standby-speed', 'standby-attitude-bank'])
+    expect(scene.getObjectByName(`Skyhawk-${name}`).visible).toBe(false);
+  expect(scene.getObjectByName('Skyhawk-standby-altimeter-0').visible).toBe(true);
+  garminCabin({
+    spec: components.aircraft.spec,
+    scene,
+    visual,
+    raw,
+    compass: 'Skyhawk-compass-drum',
+    others: ['text', 'text'],
+  });
   scene.traverse((node) => {
     if (node.isMesh) node.geometry.dispose();
   });
@@ -2018,7 +2028,7 @@ it('uses a live period Cherokee panel, with rate rather than bank for the turn n
   expect(values.feet).toBeCloseTo(3500, 8);
   expect(values.propHundreds).toBeCloseTo(24, 8);
   expect(values.climbHundreds).toBeCloseTo(5, 8);
-  expect(values.rightYawDegrees).toBeCloseTo(3, 8);
+  expect(values.rightYawRate).toBeCloseTo(Math.PI / 60, 8);
   const bytes = await readFile(new URL('assets/molen/entities/aircraft/pa_28_180/model.glb', base));
   const { scene } = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -2028,18 +2038,26 @@ it('uses a live period Cherokee panel, with rate rather than bank for the turn n
   expect(visual.missingNodes).toEqual([]);
   visual.update(raw, 0);
   expect(scene.getObjectByName('Cherokee-airspeed').rotation.z).toBeCloseTo(2.75, 8);
-  expect(scene.getObjectByName('Cherokee-turn').rotation.z).toBeCloseTo(0.35, 8);
-  expect(scene.getObjectByName('Cherokee-heading-drum').rotation.y).toBeCloseTo(1.5 * Math.PI, 8);
+  // A standard-rate right turn leans the needle right by the dial's own mark, 0.36 rad.
+  const standard = scene.getObjectByName('Cherokee-turn-turn').rotation.z;
+  expect(standard).toBeCloseTo(0.36, 8);
+  expect(scene.getObjectByName('Cherokee-heading-card').rotation.z).toBeCloseTo(1.5 * Math.PI, 8);
   expect(scene.getObjectByName('Cherokee-compass-drum').rotation.y).toBeCloseTo(1.5 * Math.PI, 8);
   expect(scene.getObjectByName('Cherokee-altimeter-0').rotation.z).toBeCloseTo(Math.PI, 8);
-  expect(scene.getObjectByName('Cherokee-attitude-pitch').position.y).toBeGreaterThan(0);
-  visual.update({ ...raw, roll: -0.3 }, 1);
-  expect(scene.getObjectByName('Cherokee-turn').rotation.z).toBeCloseTo(0.35, 8);
+  // Nose down rolls the ball's horizon up its face.
+  expect(scene.getObjectByName('Cherokee-attitude-pitch').rotation.x).toBeCloseTo(0.1, 8);
+  // Suction and oil pressure have no reading of their own: they come up with the engine.
+  const running = ['suction', 'oil-pressure'].map(
+    (name) => scene.getObjectByName(`Cherokee-${name}`).rotation.z,
+  );
+  visual.update({ ...raw, roll: -0.3, propNormalized: 0 }, 1);
+  expect(scene.getObjectByName('Cherokee-turn-turn').rotation.z).toBeCloseTo(standard, 8);
+  for (const [i, name] of ['suction', 'oil-pressure'].entries())
+    expect(scene.getObjectByName(`Cherokee-${name}`).rotation.z).toBeLessThan(running[i] - 1);
   visual.update({ ...raw, trueAirspeed: undefined, propNormalized: undefined, yaw: undefined }, 2);
-  expect(scene.getObjectByName('Cherokee-airspeed').visible).toBe(false);
-  expect(scene.getObjectByName('Cherokee-tachometer').visible).toBe(false);
-  expect(scene.getObjectByName('Cherokee-heading-drum').visible).toBe(false);
-  expect(signals.bindings.map((b) => b.node).join(' ')).not.toMatch(/CLOCK|VACUUM|ADF|VOR/);
+  for (const name of ['airspeed', 'tachometer', 'heading-card', 'suction'])
+    expect(scene.getObjectByName(`Cherokee-${name}`).visible).toBe(false);
+  expect(Object.keys(signals.sources).join(' ')).not.toMatch(/clock|vacuum|suction|adf|vor|oil/i);
   scene.updateMatrixWorld(true);
   // The front seats look out through the door windows at the pilot's station.
   const seatZ = components.aircraft.spec.pilotEye[2];

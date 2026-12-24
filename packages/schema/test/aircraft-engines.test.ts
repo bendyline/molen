@@ -138,8 +138,10 @@ describe('aircraft engine authoring', () => {
     ).toBe(true);
   });
   it('rejects missing, ambiguous, empty, duplicate or unsupported engine banks', () => {
+    // An airplane without any is a glider; nothing else flies without one.
+    expect(valid(airframe)).toBe(true);
     for (const spec of [
-      airframe,
+      { ...airframe, model: 'helicopter' },
       { ...twin, engine },
       { ...airframe, engines: [] },
       { ...twin, engines: [twin.engines[0], twin.engines[0]] },

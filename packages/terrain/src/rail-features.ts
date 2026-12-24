@@ -10,6 +10,7 @@ import type {
   TerrainSemanticPoint,
   TerrainTransportationFeature,
 } from './semantic-types';
+import { isTracklessRail } from './transport-features';
 
 /**
  * Which tracks carry overhead catenary: `light` (default) electrifies light rail, trams and
@@ -60,8 +61,7 @@ export function terrainRailTrack(
   heavyGauge: number = STANDARD_GAUGE,
 ): TerrainRailTrack | undefined {
   const detail = (feature.subclass ?? feature.class).toLowerCase();
-  if (/abandon|razed|proposed|construction|station|platform|halt|dismantled/.test(detail))
-    return undefined;
+  if (isTracklessRail(feature)) return undefined;
   const disused = /disused/.test(detail);
   const mode: TerrainRailMode = /light_rail|light rail/.test(detail)
     ? 'light'

@@ -3,9 +3,8 @@
  * +Y up, +Z forward, +X pilot left. Ground-contact datum.
  */
 
-import { cockpitBulkhead, windscreenHood } from './cockpit-fit.mjs';
+import { windscreenHood } from './cockpit-fit.mjs';
 import {
-  bar,
   contour,
   lathe,
   leverGeometry,
@@ -16,6 +15,17 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import {
+  artBox,
+  artDisc,
+  artLine,
+  artText,
+  consolePanels,
+  controlPanel,
+  hood,
+} from './console-panels.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
@@ -31,6 +41,7 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+import { breakers, fighterCell, sillLug, wallPanel } from './us-fighter-kit.mjs';
 
 export const mig29Frame = () => ({
   heli: false,
@@ -648,7 +659,7 @@ export function buildMiG29A(s) {
     surface('slat', slat, 0, 1, 'flapPosition', 0.24);
     const split = [3.38, 1.96, z(655), z(827), 0.06];
     surface('flap', [stations[0], split], 0.76, 1, 'flapPosition', -0.4);
-    surface('aileron', [split, stations[1], stations[2]], 0.76, 1, 'rollInput', side * 0.28);
+    surface('aileron', [split, stations[1], stations[2]], 0.76, 1, 'rollInput', side * -0.28);
     for (const f of [0.13, 0.76])
       outline(
         d,
@@ -955,24 +966,49 @@ export function buildMiG29A(s) {
 
 function mig29Cockpit(root, m, canopy) {
   const cabin = group(root, 'cockpit', [0, 0, -0.72]),
-    ins = instrumentGeometry(cabin, 'MiG29'),
-    { bindings, derived, ink, black, amber } = ins;
-  // Soviet cockpit blue-gray (GAF T.O. 1F-MIG29-1 photographs, Commons MiG-29 cockpit set). The
-  // panel behind the stick in the Commons close-up (refs c1.jpg) samples #82939f-#a2acb4, a light
-  // blue-gray rather than the darker green-teal used before.
-  const panel = mat('MiG29-panel', '#97a5ab', { side: T.DoubleSide }),
-    trim = mat('MiG29-panel-trim', '#384346'),
-    cushion = mat('MiG29-seat-cushion', '#61534a'),
-    belt = mat('MiG29-harness', '#aba99c'),
-    red = mat('MiG29-handles', '#bf493b');
-  let d = detailKit(cabin, 'MiG29-panel');
+    d = detailKit(cabin, 'MiG29-panel'),
+    ins = instrumentGeometry(cabin, 'MiG29', { style: 'soviet' }),
+    { bindings, derived, black } = ins;
+  // Turquoise-grey panel, walls and consoles round black instruments (GAF T.O. 1F-MIG29-1
+  // photographs, Commons "MiG-29 cockpit 1" and "3").
+  const panel = mat('MiG29-panel', '#73868a', { side: T.DoubleSide }),
+    trim = mat('MiG29-panel-trim', '#2f383a', { roughness: 0.9, side: T.DoubleSide }),
+    wall = mat('MiG29-wall', '#617073', { roughness: 0.85, side: T.DoubleSide }),
+    floorGrey = mat('MiG29-floor', '#3f484b', { roughness: 0.9, side: T.DoubleSide }),
+    red = mat('MiG29-handles', '#c23f33'),
+    yellow = mat('MiG29-yellow', '#d9b02f');
+  root.userData.cabinLining = {
+    frame: '#384346',
+    ceiling: '#384346',
+    wall: '#617073',
+    floor: '#3f484b',
+  };
+  const GREY = {
+      face: '#66787c',
+      ink: '#f3f4ee',
+      line: '#3c4a4c',
+      edge: '#5c6d71',
+      knob: '#15191b',
+      key: '#262d30',
+    },
+    BLACK = {
+      face: '#1d2224',
+      ink: '#eef0e8',
+      line: '#0b0d0e',
+      edge: '#191d1f',
+      knob: '#101314',
+      key: '#3b4346',
+      metal: '#d5d9d6',
+    };
   const sources = Object.fromEntries(
     [
       'airspeed',
       'pitch',
       'roll',
       'yaw',
+      'yawRate',
       'verticalSpeed',
+      'altitudeAGL',
       'gearPosition',
       'flapPosition',
       'loadFactor',
@@ -983,6 +1019,8 @@ function mig29Cockpit(root, m, canopy) {
     ]),
   );
   sources.altitude = { component: 'transform', path: ['pos', 1] };
+  for (const i of [1, 2])
+    sources[`engine${i}`] = { component: 'aircraftState', path: ['engines', `engine-${i}`, 'rpm'] };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -994,50 +1032,50 @@ function mig29Cockpit(root, m, canopy) {
     kph: { op: 'multiply', args: ['trueAirspeed', 3.6] },
     altitudeKm: { op: 'divide', args: ['altitude', 1000] },
     altitudeRemainder: { op: 'modulo', args: ['altitude', 1000] },
+    // The standard atmosphere's speed of sound, falling to the tropopause.
+    soundLoss: { op: 'multiply', args: ['altitude', 0.0041] },
+    soundFalling: { op: 'subtract', args: [340.3, 'soundLoss'] },
+    soundSpeed: { op: 'max', args: ['soundFalling', 295.1] },
+    mach: { op: 'divide', args: ['trueAirspeed', 'soundSpeed'] },
     aoaDegrees: { op: 'multiply', args: ['angleOfAttack', 180 / Math.PI] },
+    rightYawRate: { op: 'multiply', args: ['yawRate', -1] },
     headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
     trueHeading: { op: 'modulo', args: ['headingRaw', 2 * Math.PI] },
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
   });
   const z = 4.92,
-    rect = (x, y, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([u, v]) => [x + u * w, y + v * h, z + dz]),
-    circle = (x, y, r, dz = 0) =>
-      Array.from({ length: 40 }, (_, i) => [
-        x + Math.cos((i * Math.PI) / 20) * r,
-        y + Math.sin((i * Math.PI) / 20) * r,
-        z + dz,
-      ]),
-    text = (t, x, y, h = 0.008, color = ink, dz = -0.03) =>
-      d.text(t, [x, y, z + dz], h, Math.PI, color);
+    deck = 2.26,
+    floor = 1.8,
+    face = (x, y, out = 0.004) => [x, y, z - out],
+    /** A unit on the panel's face. */
+    unit = (name, x, y, w, h, options, out = 0.001) =>
+      controlPanel(cabin, `MiG29-${name}`, {
+        at: face(x, y, out),
+        rotation: [0, 0, 0],
+        size: [w, h],
+        look: BLACK,
+        legend: 3,
+        ...options,
+      });
   const edge = [
-    [-0.4, 2.12],
-    [-0.398, 2.66],
-    [-0.335, 2.735],
+    [-0.4, 2.2],
+    [-0.396, 2.54],
+    [-0.372, 2.68],
+    [-0.325, 2.737],
     [0, 2.79],
-    [0.335, 2.735],
-    [0.398, 2.66],
-    [0.4, 2.12],
+    [0.325, 2.737],
+    [0.372, 2.68],
+    [0.396, 2.54],
+    [0.4, 2.2],
   ];
   sheet(
     d,
     edge.map((p) => [...p, z]),
     panel,
     [0, 0, -1],
-    [circle(0.185, 2.51, 0.064)],
   );
-  outline(
-    d,
-    edge.map((p) => [...p, z - 0.005]),
-    0.008,
-    trim,
-  );
+  d.box([0.6, 0.014, 0.03], [0, 2.2, z + 0.008], panel);
   // Follow the sill rails all the way to the nose. The crest hides their junction
   // from the seat. Convert the airframe's glass stations to the cabin frame.
   windscreenHood(
@@ -1056,201 +1094,443 @@ function mig29Cockpit(root, m, canopy) {
     trim,
     {
       brow: edge
-        .slice(1, -1)
+        .slice(2, -2)
         .toReversed()
         .map((p) => [...p, z]),
       deck: 2.6,
     },
   );
-  // HUD controls and upper flight-warning modules fill the stepped upper panel seen in the photo.
-  sheet(d, rect(0.035, 2.68, 0.205, 0.16, -0.017), trim, [0, 0, -1]);
-  text('HUD', 0.035, 2.736, 0.008);
-  for (const [xx, yy] of [
-    [-0.035, 2.67],
-    [0.03, 2.67],
-    [0.1, 2.67],
-  ]) {
-    d.add(new T.CylinderGeometry(0.012, 0.014, 0.023, 12).rotateX(Math.PI / 2), black, [
-      xx,
-      yy,
-      z - 0.036,
-    ]);
-    d.rod([xx, yy, z - 0.05], [xx, yy + 0.008, z - 0.05], 0.001, ink);
-  }
-  for (const [xx, label] of [
-    [0.23, 'ATT'],
-    [0.16, 'WARN'],
-  ]) {
-    sheet(d, rect(xx, 2.675, 0.058, 0.095, -0.018), black, [0, 0, -1]);
-    text(label, xx, 2.7, 0.005);
-    text('--', xx, 2.66, 0.009, amber);
-  }
-  for (const [xx, yy] of [
-    [-0.38, 2.18],
-    [0.38, 2.18],
-    [-0.4, 2.56],
-    [0.4, 2.56],
-    [-0.26, 2.7],
-    [0.26, 2.7],
-    [-0.04, 2.2],
-    [0.08, 2.2],
-  ]) {
-    d.add(new T.CylinderGeometry(0.0035, 0.0035, 0.002, 8).rotateX(Math.PI / 2), m.metal, [
-      xx,
-      yy,
-      z - 0.006,
-    ]);
-    d.rod([xx - 0.002, yy, z - 0.008], [xx + 0.002, yy, z - 0.008], 0.00045, black);
-  }
-  ins.horizon('ADI', [0.185, 2.51, z + 0.008], 0.125, 0.125, { round: true, blankBackdrop: true });
+  const rim = [
+    [0.348, 2.712],
+    [0.325, 2.737],
+    [0, 2.79],
+    [-0.325, 2.737],
+    [-0.348, 2.712],
+  ];
+  hood(d, {
+    edge: rim,
+    z,
+    over: 0.045,
+    thick: 0.016,
+    front: rim.map(([x, y]) => [x * 0.98, y + 0.012, z + 0.03]),
+    material: trim,
+  });
+
+  // The six flight instruments: airspeed over altimeter on the left, attitude over the heading
+  // indicator, vertical speed over the Mach meter on the right, beside the white stripe that shows
+  // where to hold the stick in a spin.
+  const row = [2.56, 2.437, 2.318];
+  ins.attitude('ADI', face(0.165, row[0]), 0.053);
+  ins.directional('heading', face(0.165, row[1]), 0.052, 'trueHeading', { cdi: true });
   ins.dial(
     'airspeed',
-    [0.335, 2.51, z - 0.009],
-    0.055,
+    face(0.272, row[0]),
+    0.045,
     'kph',
     [
-      [0, -0.35],
-      [200, 0.55],
-      [400, 1.5],
-      [600, 2.45],
-      [800, 3.45],
-      [1000, 4.45],
-      [1200, 5.4],
+      [0, 0],
+      [200, 0.7],
+      [400, 1.75],
+      [600, 2.8],
+      [800, 3.7],
+      [1200, 4.7],
+      [1600, 5.7],
     ],
-    [0, 200, 400, 600, 800, 1000, 1200],
-    'TAS KMH',
-    { minorStep: 50, tickLabels: { 0: 0, 200: 2, 400: 4, 600: 6, 800: 8, 1000: 10, 1200: 12 } },
+    [0, 200, 400, 600, 800, 1000, 1200, 1400, 1600],
+    'KM/H',
+    {
+      minorStep: 50,
+      tickLabels: { 0: 0, 200: 2, 400: 4, 600: 6, 800: 8, 1000: 10, 1200: 12, 1400: '', 1600: 16 },
+    },
   );
+  // Hundreds of metres on the long hand, kilometres on the short one, both ten to a turn.
   ins.dial(
     'altitude',
-    [0.335, 2.37, z - 0.009],
-    0.052,
+    face(0.264, row[1]),
+    0.043,
     'altitudeRemainder',
     [
       [0, 0],
       [1000, 2 * Math.PI],
     ],
     [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
-    'GEO M',
+    'M',
     {
       period: 2 * Math.PI,
       tickLabels: Object.fromEntries(Array.from({ length: 10 }, (_, i) => [i * 100, i])),
     },
   );
-  ins.readout('altitude-number', [0.335, 2.347, z - 0.026], 'altitude', 5, 0.0065, ink, true, true);
+  ins.pointer(
+    'altitude-km',
+    face(0.264, row[1], 0.0098),
+    0.021,
+    'altitudeKm',
+    [
+      [-1, -0.2 * Math.PI],
+      [30, 6 * Math.PI],
+    ],
+    { kind: 'broad' },
+  );
+  // Combined instrument: vertical speed round the rim from zero at the left, the turn needle from
+  // the top and the slip ball below.
   ins.dial(
     'vertical-speed',
-    [0.025, 2.51, z - 0.009],
-    0.052,
+    face(0.059, row[0]),
+    0.045,
     'verticalSpeed',
     [
-      [-100, -Math.PI / 2],
-      [-50, 0],
-      [0, Math.PI / 2],
-      [50, Math.PI],
-      [100, 1.5 * Math.PI],
+      [-200, -1.5 * Math.PI + 0.35],
+      [-100, -2.05 * 1.25],
+      [-50, -1.5 * 1.42],
+      [-20, -1.32 * 1.42],
+      [0, -Math.PI / 2],
+      [20, -1.27],
+      [50, -1.01],
+      [100, -0.58],
+      [200, Math.PI / 2 - 0.35],
     ],
-    [-100, -50, 0, 50, 100],
+    [-200, -100, -50, -20, 0, 20, 50, 100, 200],
     'M/S',
+    {
+      minorStep: 0,
+      captionAt: -0.4,
+      tickLabels: {
+        '-200': 200,
+        '-100': 100,
+        '-50': 50,
+        '-20': '',
+        0: 0,
+        20: '',
+        50: 50,
+        100: 100,
+        200: 200,
+      },
+    },
   );
-  // Rotating HSI compass card; no fabricated course or navigation deviations.
-  const rose = group(cabin, 'MiG29-heading', [0.185, 2.355, z - 0.025]),
-    rd = detailKit(rose, rose.name);
-  d.add(new T.CylinderGeometry(0.07, 0.07, 0.014, 40).rotateX(Math.PI / 2), black, [
-    0.185,
-    2.355,
-    z - 0.012,
-  ]);
-  for (let i = 0; i < 72; i++) {
-    const a = (i * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    rd.rod(p(i % 6 ? 0.059 : 0.054), p(0.064), 0.0008, ink);
-    if (i % 6 === 0) rd.text(String(i / 2), p(0.045), 0.008, Math.PI, ink);
-  }
-  rd.finish();
-  bindings.push({
-    node: rose.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
-  });
-  ins.available('heading', 'trueHeading', rose.name);
-  d.rod([0.185, 2.425, z - 0.03], [0.185, 2.409, z - 0.03], 0.0018, amber);
-  text('TRUE', 0.185, 2.347, 0.007, amber);
-  text('SIM', 0.185, 2.325, 0.006, amber);
-  const blankDial = (name, x, y, r) => {
-    d.add(new T.CylinderGeometry(r, r, 0.012, 32).rotateX(Math.PI / 2), black, [x, y, z - 0.009]);
-    d.ring(r * 0.97, r * 0.04, [x, y, z - 0.017], m.metal);
-    for (let j = 0; j < 36; j++) {
-      const a = (j * Math.PI) / 18;
-      d.rod(
-        [x - Math.sin(a) * r * 0.8, y + Math.cos(a) * r * 0.8, z - 0.019],
-        [x - Math.sin(a) * r * 0.91, y + Math.cos(a) * r * 0.91, z - 0.019],
-        0.0005,
-        ink,
-      );
-    }
-    text(name, x, y + r * 0.25, r * 0.12);
-    text('--', x, y - r * 0.15, r * 0.25, amber);
-  };
-  for (const [yy, l] of [
-    [2.51, 'RPM'],
-    [2.38, 'EGT'],
-  ])
-    for (const xx of [-0.105, -0.235]) blankDial(l, xx, yy, 0.047);
-  blankDial('CLOCK', 0.025, 2.25, 0.048);
-  ins.dial(
-    'G',
-    [0.335, 2.65, z - 0.009],
-    0.031,
-    'loadFactor',
+  ins.pointer(
+    'turn',
+    face(0.059, row[0], 0.0098),
+    0.022,
+    'rightYawRate',
     [
-      [-3, -1.6],
-      [0, -0.5],
-      [3, 0.6],
-      [6, 1.7],
-      [9, 2.8],
+      [-0.1, -0.62],
+      [0.1, 0.62],
+    ],
+    { material: ins.amber },
+  );
+  ins.dial(
+    'mach',
+    face(0.058, row[1]),
+    0.041,
+    'mach',
+    [
+      [0, -2.5],
+      [0.4, -1.75],
+      [1, 0],
+      [2, 1.6],
+      [2.5, 2.4],
+    ],
+    [0, 0.4, 0.6, 0.8, 1, 1.5, 2, 2.5],
+    'M',
+    { minorStep: 0.1 },
+  );
+  ins.clock('clock', face(0.056, row[2] + 0.008), 0.036, 9.4);
+  d.box([0.011, 0.082, 0.0012], face(0.004, row[0], 0.0006), mat('MiG29-stripe', '#e9ebe4'));
+  // Acceleration and angle of attack share the small gauge at the top left.
+  ins.twin(
+    'load',
+    face(0.205, 2.708),
+    0.029,
+    [
+      { label: 'G', source: 'loadFactor' },
+      {
+        label: 'alpha',
+        source: 'aoaDegrees',
+        kind: 'broad',
+        material: ins.amber,
+        reads: [
+          [-10, -3],
+          [0, 0],
+          [30, 9],
+        ],
+      },
+    ],
+    [
+      [-3, -1.9],
+      [0, -0.9],
+      [9, 2.3],
     ],
     [-3, 0, 3, 6, 9],
     'G',
+    { minorStep: 1 },
   );
-  // Tall fuel scale and four-channel system gauges retain their characteristic shapes.
-  for (const [xx, yy, w, h, label] of [
-    [-0.35, 2.43, 0.065, 0.26, 'FUEL'],
-    [-0.105, 2.255, 0.105, 0.075, 'HYD'],
-    [-0.235, 2.255, 0.105, 0.075, 'OXY'],
-    [-0.35, 2.245, 0.065, 0.075, 'RAMP'],
-  ]) {
-    sheet(d, rect(xx, yy, w, h, -0.016), black, [0, 0, -1]);
-    outline(d, rect(xx, yy, w, h, -0.019), 0.003, m.metal);
-    text(label, xx, yy + h * 0.34, 0.005);
-    text('--', xx, yy, 0.009, amber);
-    for (let j = 0; j < 10; j++)
-      d.rod(
-        [xx - w * 0.4, yy - h * 0.36 + j * h * 0.072, z - 0.022],
-        [xx - w * 0.26, yy - h * 0.36 + j * h * 0.072, z - 0.022],
-        0.0006,
-        ink,
-      );
-  }
-  // Original right-hand CRT with a deep hood, not a modern multi-function display.
-  sheet(d, rect(-0.235, 2.655, 0.19, 0.17, -0.035), trim, [0, 0, -1]);
-  sheet(d, rect(-0.235, 2.655, 0.145, 0.125, -0.041), black, [0, 0, -1]);
-  text('RADAR', -0.235, 2.69, 0.009);
-  text('INOP', -0.235, 2.64, 0.011, amber);
-  for (const side of [-1, 1])
-    quad(
-      d,
-      [-0.235 + side * 0.105, 2.57, z - 0.03],
-      [-0.235 + side * 0.105, 2.77, z - 0.03],
-      [-0.235 + side * 0.105, 2.77, z - 0.15],
-      [-0.235 + side * 0.105, 2.57, z - 0.15],
-      trim,
-      [side, 0, 0],
+  // Engine speed, both engines on one dial, over the two turbine temperature gauges.
+  const speeds = [
+    [0, -2.5],
+    [60, -0.7],
+    [110, 2.5],
+  ];
+  ins.twin(
+    'RPM',
+    face(-0.05, row[0]),
+    0.043,
+    [
+      {
+        label: 'left',
+        source: 'engine1',
+        reads: [
+          [0, 0],
+          [0.65, 70],
+          [1.1, 104],
+        ],
+      },
+      {
+        label: 'right',
+        source: 'engine2',
+        kind: 'broad',
+        reads: [
+          [0, 0],
+          [0.65, 70],
+          [1.1, 104],
+        ],
+      },
+    ],
+    speeds,
+    [0, 20, 40, 60, 70, 80, 90, 100, 110],
+    'RPM %',
+    {
+      minorStep: 5,
+      bands: [[100, 105, '#d8402f']],
+      tickLabels: { 0: 0, 20: 2, 40: 4, 60: 6, 70: 7, 80: 8, 90: 9, 100: 10, 110: '' },
+    },
+  );
+  // Radio height, on its stop above a kilometre.
+  ins.dial(
+    'radio-height',
+    face(-0.13, row[0]),
+    0.0305,
+    'altitudeAGL',
+    [
+      [0, -2.5],
+      [100, -1],
+      [300, 0.5],
+      [1000, 2.3],
+      [1100, 2.75],
+    ],
+    [0, 50, 100, 200, 300, 500, 700, 1000],
+    'M',
+    {
+      minorStep: 0,
+      tickLabels: { 0: 0, 50: 5, 100: 10, 200: '', 300: 30, 500: 50, 700: '', 1000: 100 },
+      marks: [[60, '#ff8a2b']],
+    },
+  );
+  for (const [i, x] of [
+    [1, -0.052],
+    [2, -0.123],
+  ])
+    ins.dial(
+      `EGT-${i}`,
+      face(x, row[1]),
+      0.032,
+      `engine${i}`,
+      [
+        [200, -2],
+        [1000, 2],
+      ],
+      [200, 400, 600, 800, 1000],
+      'C X100',
+      {
+        reads: [
+          [0, 210],
+          [0.3, 520],
+          [0.65, 480],
+          [1, 760],
+        ],
+        bands: [[850, 1000, '#d8402f']],
+        tickLabels: { 200: 2, 400: 4, 600: 6, 800: 8, 1000: 10 },
+      },
     );
-  d.box([0.21, 0.02, 0.13], [-0.235, 2.765, z - 0.09], trim);
+  // Tall fuel scale under the radar hood: total on the left, the consumption order beside it.
+  unit('fuel', -0.193, 2.482, 0.036, 0.15, {
+    screws: false,
+    draw: () =>
+      Array.from({ length: 12 }, (_, i) =>
+        [
+          artLine([-3, 56 - i * 10], [i % 2 ? 0 : 3, 56 - i * 10], 1, BLACK.ink),
+          i % 2 ? '' : artText(String(i / 2), 8, 56 - i * 10, 5),
+        ].join(''),
+      ).join('') +
+      artBox(-9, 13, 6, 86, '#e9ebe2') +
+      artBox(-9, -43, 6, 24, '#26302f') +
+      artText('T', 8, -67, 5),
+  });
+  // The dark recess at the right edge, with the radar warning receiver at its foot: an aircraft
+  // seen from above in a ring of lamps.
+  unit('warning-recess', -0.257, 2.422, 0.078, 0.27, {
+    screws: false,
+    look: { ...BLACK, face: '#14181a' },
+    rows: [
+      { row: 'k:BRT k:CONT', h: 1 },
+      { row: 't t t', h: 0.8 },
+      { row: 'x', h: 2.6 },
+    ],
+    draw: () => {
+      let art = artBox(0, 48, 64, 68, '#090b0c', 'stroke="#4b5456" stroke-width="1.2"');
+      for (const [sx, y, len] of [
+        [1, 47, 15],
+        [1, 58, 7],
+      ])
+        for (const s of [-1, 1]) art += artLine([0, y - 4], [s * len * sx, y + 3], 2.6, '#7d8a87');
+      art += artLine([0, 32], [0, 62], 4, '#7d8a87');
+      for (let i = 0; i < 10; i++) {
+        const a = -2.2 + (i * 4.4) / 9;
+        art += artDisc(
+          2.4,
+          i === 5 ? '#e8b53a' : '#4a3a1c',
+          Math.sin(a) * 25,
+          48 - Math.cos(a) * 26,
+        );
+      }
+      for (let i = 0; i < 6; i++) art += artDisc(2, '#3f1c17', -20 + i * 8, 76);
+      return art;
+    },
+  });
+  // Coloured pressure strips, the intake-ramp comb, and the switches under the heading indicator.
+  const bars = (colours) => () =>
+    colours
+      .map(
+        (c, i) =>
+          artBox((i - (colours.length - 1) / 2) * 8.4, 0, 6.6, 26, c) +
+          artLine(
+            [(i - (colours.length - 1) / 2) * 8.4 - 3.3, i % 2 ? -4 : -1],
+            [(i - (colours.length - 1) / 2) * 8.4 + 3.3, i % 2 ? -4 : -1],
+            1.6,
+            '#f4f4ee',
+          ),
+      )
+      .join('');
+  unit('hydraulics', -0.045, row[2] + 0.028, 0.056, 0.038, {
+    screws: false,
+    draw: bars(['#c9b23a', '#3f86c4', '#3f86c4', '#3f86c4', '#4d9a63']),
+  });
+  unit('oxygen', -0.108, row[2] + 0.028, 0.056, 0.038, {
+    screws: false,
+    draw: bars(['#b8402f', '#2a3032', '#c9b23a', '#2a3032', '#b8402f']),
+  });
+  unit('ramps', -0.17, row[2] + 0.028, 0.046, 0.05, {
+    screws: false,
+    draw: () =>
+      Array.from({ length: 10 }, (_, i) =>
+        artBox(i % 2 ? 8 : -8, -16 + Math.floor(i / 2) * 8, 13, 5.4, '#d9dcd4'),
+      ).join(''),
+  });
+  unit('course', 0.165, 2.362, 0.106, 0.028, { look: GREY, screws: false, rows: ['k t o t k'] });
+  unit('lower-switches', -0.11, 2.253, 0.19, 0.05, {
+    look: GREY,
+    rows: ['t:NAV t:ILS k:QFE b/red t:LAMP'],
+  });
+  unit('annunciator', 0.056, 2.253, 0.09, 0.04, { rows: ['c:GEAR c:FLAP', 'c:PITOT c:TRIM'] });
+  // Gear, flaps and airbrake on the outline of an aircraft; the three lamps are lit gear-down.
+  unit('position', 0.266, 2.352, 0.072, 0.066, {
+    screws: false,
+    draw: () =>
+      artLine([-26, 2], [26, 2], 3.4, '#8d9896') +
+      artLine([0, -20], [0, 22], 5, '#8d9896') +
+      artLine([-11, 18], [11, 18], 3, '#8d9896') +
+      artBox(-17, 9, 12, 4, '#4a5452') +
+      artBox(17, 9, 12, 4, '#4a5452'),
+  });
+  const lamp = group(cabin, 'MiG29-gear-lamp', face(0.266, 2.352, 0.0056)),
+    ld = detailKit(lamp, lamp.name);
+  for (const [x, y] of [
+    [0, 0.013],
+    [0.012, -0.002],
+    [-0.012, -0.002],
+  ])
+    ld.box([0.0062, 0.0062, 0.0015], [x, y, 0], d.green);
+  ld.finish();
+  bindings.push({
+    node: lamp.name,
+    source: 'gearDown',
+    property: 'visible',
+    scale: 1,
+    missing: 'hide',
+  });
+  // Under the head-up display its control panel, a drum indicator either side of it.
+  unit(
+    'HUD-control',
+    0,
+    2.688,
+    0.19,
+    0.115,
+    {
+      look: { ...GREY, face: '#5c6b70', edge: '#4e5b60' },
+      rows: [
+        { row: 'K:MODE x:HUD k:BRT', h: 1 },
+        { row: 't:NIGHT b k:SCALE t:TEST', h: 0.9 },
+      ],
+    },
+    0.02,
+  );
+  d.box([0.19, 0.115, 0.02], face(0, 2.688, 0.01), trim);
+  for (const x of [0.128, -0.128]) {
+    d.box([0.048, 0.1, 0.05], face(x, 2.69, 0.025), black);
+    unit(
+      `drum-${x > 0 ? 'left' : 'right'}`,
+      x,
+      2.69,
+      0.044,
+      0.092,
+      {
+        screws: false,
+        draw: () =>
+          artBox(0, 2, 20, 52, '#e4e6da') +
+          Array.from({ length: 9 }, (_, i) =>
+            artLine([-9, -20 + i * 5.4], [i % 2 ? -3 : 1, -20 + i * 5.4], 1, '#15181a'),
+          ).join('') +
+          artLine([-10, 6], [10, 6], 1.8, '#c23f33'),
+      },
+      0.05,
+    );
+  }
+  // The weapons panel at the upper left, and the grey caution lights down the right corner.
+  unit('weapons', 0.31, 2.652, 0.13, 0.092, {
+    rows: ['b/yellow t:SEL k:RATE', 't t/white K:MODE'],
+  });
+  const caution = group(cabin, 'MiG29-caution', [-0.366, 2.572, z - 0.028]);
+  caution.rotation.set(0, -0.62, 0);
+  controlPanel(caution, 'MiG29-caution-lights', {
+    rotation: [0, 0, 0],
+    size: [0.068, 0.2],
+    thick: 0.012,
+    screws: false,
+    look: { ...BLACK, key: '#8b9592' },
+    rows: Array.from({ length: 8 }, () => 'c/#87918e*2'),
+  });
+  // The radar display, a green tube deep in its hood at the upper right.
+  const scope = [-0.244, 2.662];
+  glassScreen(cabin, 'MiG29-radar', {
+    at: face(...scope, 0.034),
+    size: [0.128, 0.122],
+    page: 'radar',
+    style: 'mono',
+    bezel: { width: 0.012, depth: 0.03, colour: '#202628' },
+  });
+  for (const s of [-1, 1])
+    sheet(
+      d,
+      [
+        [scope[0] + s * 0.08, scope[1] - 0.078, z - 0.004],
+        [scope[0] + s * 0.08, scope[1] + 0.082, z - 0.004],
+        [scope[0] + s * 0.08, scope[1] + 0.082, z - 0.115],
+        [scope[0] + s * 0.08, scope[1] + 0.02, z - 0.085],
+        [scope[0] + s * 0.08, scope[1] - 0.078, z - 0.05],
+      ],
+      trim,
+      [s, 0, 0],
+    );
+  d.box([0.163, 0.009, 0.112], [scope[0], scope[1] + 0.084, z - 0.06], trim);
   // ILS-31 HUD (Ukrainian Air Force in-flight frames from the seat, CC BY 4.0): one glass a little
   // wider than tall, about 25° by 22° from the eye, between heavy lattice side frames under a wide
   // curved black hood that droops past the frames. The projector's round lens shows below the
@@ -1296,149 +1576,214 @@ function mig29Cockpit(root, m, canopy) {
   );
   hd.finish();
   // The photographs put this box in the windscreen beside the right combiner post, on a bracket.
-  d.box([0.13, 0.18, 0.07], [-0.24, 2.9, z + 0.005], trim);
+  d.box([0.126, 0.17, 0.06], [-0.24, 2.9, z + 0.005], trim);
   d.box([0.05, 0.03, 0.03], [-0.16, 2.87, z + 0.01], trim);
-  for (let i = 0; i < 3; i++)
-    for (let j = 0; j < 3; j++)
-      d.add(new T.CylinderGeometry(0.009, 0.011, 0.014, 10).rotateX(Math.PI / 2), black, [
-        -0.28 + i * 0.04,
-        2.96 - j * 0.05,
-        z - 0.035,
-      ]);
-  // Lower switch strips and gray consoles are angled toward the pilot.
-  for (const side of [-1, 1]) {
-    const g = group(cabin, `MiG29-console-${side}`, [side * 0.37, 2.24, 3.94]);
-    g.rotation.x = Math.PI / 2;
-    const gd = detailKit(g, g.name);
-    for (let i = 0; i < 4; i++) {
-      const yy = 0.54 - i * 0.31;
-      beveledBox(gd, [0.19, 0.285, 0.024], [0, yy, 0], panel, 0.008);
-      gd.text(
-        (side === 1 ? ['ENGINE', 'FUEL', 'RADIO', 'POWER'] : ['OXYGEN', 'CANOPY', 'ECS', 'LIGHTS'])[
-          i
-        ],
-        [0, yy + 0.105, -0.019],
-        0.006,
-        Math.PI,
-        ink,
-      );
-      // ENGINE (left) and CANOPY (right) carry stations; the throttle quadrant covers FUEL.
-      const station = (side === 1 && i < 2) || (side === -1 && i === 1);
-      for (let j = 0; j < 3; j++) {
-        const xx = -0.06 + j * 0.06;
-        gd.add(new T.CylinderGeometry(0.009, 0.01, 0.01, 16).rotateX(Math.PI / 2), black, [
-          xx,
-          yy + 0.04,
-          -0.017,
-        ]);
-        if (station) continue;
-        gd.add(bar([xx, yy - 0.04, -0.012], [xx, yy - 0.028, -0.03], 0.0018, 10, 0.0026), m.metal);
-        gd.add(
-          roundedBox([0.008, 0.01, 0.006], 0.002).translate(xx, yy - 0.027, -0.033),
-          i === 3 ? red : ink,
-        );
-      }
-      for (const xx of [-0.083, 0.083])
-        for (const vv of [-0.12, 0.12])
-          gd.add(new T.SphereGeometry(0.0035, 6, 4), m.metal, [xx, yy + vv, -0.017]);
-    }
-    gd.finish();
-    // Join the forward ends of the consoles to the warning strips. The inner
-    // edges sweep outwards so the lower dials stay clear from the seat.
-    const shoulder = (zz, inner, top) => ({
-      z: zz,
-      points: [
-        [side * inner, top - 0.012],
-        [side * (inner + 0.012), top],
-        [side * 0.423, top],
-        [side * 0.423, 2.22],
-        [side * inner, 2.22],
-      ],
+  controlPanel(cabin, 'MiG29-HUD-side', {
+    at: [-0.24, 2.9, z - 0.025],
+    rotation: [0, 0, 0],
+    size: [0.126, 0.17],
+    look: BLACK,
+    rows: ['w:0325 w:18', 't:RDR t:IR t:HMS', 'k:TGT k:SPAN', 't K:MODE t'],
+  });
+
+  // The tub: walls and sills from the canopy rails down, consoles, floor and bulkheads.
+  const rails = canopy
+      .map(([zz, w, y]) => [zz - cabin.position.z, w - 0.012, y + 0.004])
+      .filter(([zz]) => zz > 3 && zz < 5.3)
+      .reverse(),
+    aft = 3.3,
+    {
+      trim: side,
+      ledgeAt,
+      wallAt,
+    } = fighterCell(cabin, d, {
+      rails,
+      floor,
+      deck,
+      outer: 0.424,
+      foot: 0.29,
+      inner: 0.252,
+      z: { aft, seat: 3.52, console: 4.72, front: 5.2 },
+      ledge: {
+        wide: (zz) => 0.052 - 0.044 * Math.max(0, Math.min(1, (zz - 4.5) / 0.38)),
+        drop: 0.022,
+        lip: 0.028,
+      },
+      paint: { wall, sill: trim, deck: panel, floor: floorGrey, bulkhead: trim },
     });
-    loft(
+  // The shelf behind the headrest, under the rear of the canopy.
+  quad(
+    d,
+    [0.3, 2.83, aft],
+    [0.12, 2.83, 2.92],
+    [-0.12, 2.83, 2.92],
+    [-0.3, 2.83, aft],
+    trim,
+    [0, 1, 0],
+  );
+  // The right sill carries the row of guarded emergency toggles, red and yellow-tipped.
+  for (let i = 0; i < 9; i++) {
+    const [x, y, zz] = ledgeAt(-1, 4.14 + i * 0.056, 0.012);
+    side.rod([x, y, zz], [x + 0.012, y + 0.02, zz], 0.0085, red);
+    side.rod([x + 0.012, y + 0.02, zz], [x + 0.021, y + 0.035, zz], 0.0075, i % 2 ? yellow : black);
+  }
+  for (const s of [-1, 1])
+    for (const zz of [3.72, 4.62]) sillLug(side, ledgeAt(s, zz, 0.03), m.metal, black, 0.8);
+  side.finish();
+  for (const [name, s, zz, y, size, options] of [
+    [
+      'cabin-air',
+      1,
+      4.22,
+      2.52,
+      [0.24, 0.13],
+      { look: GREY, title: 'CANOPY SEAL', rows: ['K t d'] },
+    ],
+    ['lights', 1, 3.82, 2.52, [0.24, 0.13], { look: BLACK, rows: ['t t t t', 'k k k'] }],
+    [
+      'breakers',
+      -1,
+      4.22,
+      2.52,
+      [0.24, 0.15],
+      { look: GREY, draw: breakers(9, 5, 23), screws: true },
+    ],
+    ['cover-left', 1, 4.14, 2.67, [0.5, 0.1], { look: GREY }],
+    ['cover-right', -1, 4.14, 2.67, [0.5, 0.1], { look: GREY }],
+    [
+      'oxygen-supply',
+      -1,
+      3.82,
+      2.52,
+      [0.24, 0.13],
+      { look: GREY, title: 'OXYGEN', rows: ['d K o'] },
+    ],
+  ])
+    wallPanel(cabin, `MiG29-wall-${name}`, s, wallAt(s, zz, y), { size, ...options });
+  // Quarter panels slope from the consoles up to the panel's lower corners: the gear lever and
+  // stores switches on the left, the amber-lit electrical and systems panel on the right.
+  const tilt = 0.92,
+    quarter = (s, u, v, out = 0) => [
+      s * 0.366 + u,
+      2.36 + v * Math.cos(tilt) + out * Math.sin(tilt),
+      4.728 + v * Math.sin(tilt) - out * Math.cos(tilt),
+    ];
+  for (const s of [-1, 1]) {
+    sheet(
       d,
       [
-        shoulder(z - 0.305, 0.28, 2.25),
-        shoulder(z - 0.025, 0.392, 2.417),
-        shoulder(z, 0.392, 2.417),
-      ],
-      trim,
-    );
-    // Vertical shoulder warning strips alongside the instrument panel.
-    beveledBox(d, [0.054, 0.224, 0.025], [side * 0.394, 2.526, z - 0.009], trim, 0.005);
-    for (let j = 0; j < 8; j++) {
-      d.box([0.047, 0.018, 0.005], [side * 0.394, 2.62 - j * 0.027, z - 0.024], trim);
-      d.box(
-        [0.036, 0.011, 0.005],
-        [side * 0.394, 2.62 - j * 0.027, z - 0.029],
-        j === 7 ? black : panel,
-      );
-    }
-  }
-  const lamp = group(cabin, 'MiG29-gear-lamp', [0.335, 2.245, z - 0.03]),
-    ld = detailKit(lamp, lamp.name);
-  ld.box([0.018, 0.012, 0.004], [0, 0, 0], d.green);
-  ld.finish();
-  bindings.push({
-    node: lamp.name,
-    source: 'gearDown',
-    property: 'visible',
-    scale: 1,
-    missing: 'hide',
-  });
-  text('GEAR', 0.335, 2.22, 0.006);
-  d.finish();
-  // The tub stays inside the narrow forebody and LERX underside: a full-width floor at 1.57 m
-  // hung below the belly, and vertical walls down to it showed under the LERX from outside.
-  d = detailKit(cabin, 'MiG29-tub');
-  // Fit: bulkheads (drawn in the model frame; the cabin sits 0.72 m aft) close the forebody around
-  // and above the panel and across the footwell's nose, so no painted skin shows beside it.
-  const fit = detailKit(group(cabin, 'MiG29-fit', [0, 0, 0.72]), 'MiG29-fit');
-  cockpitBulkhead(fit, root, { z: 4.215, yFrom: 2.0, yTo: 2.66, material: trim });
-  cockpitBulkhead(fit, root, { z: 4.495, yFrom: 1.66, yTo: 2.06, material: trim });
-  fit.finish();
-  d.box([0.6, 0.035, 1.9], [0, 1.7, 3.98], panel);
-  d.box([0.6, 0.32, 0.025], [0, 1.86, 5.2], panel);
-  for (const side of [-1, 1]) {
-    quad(
-      d,
-      [side * 0.42, 2.02, 3.02],
-      [side * 0.42, 2.02, 5.1],
-      [side * 0.42, 2.5, 5.1],
-      [side * 0.42, 2.5, 3.02],
-      trim,
-      [-side, 0, 0],
-    );
-    quad(
-      d,
-      [side * 0.3, 1.7, 3.02],
-      [side * 0.3, 1.7, 5.1],
-      [side * 0.42, 2.02, 5.1],
-      [side * 0.42, 2.02, 3.02],
+        quarter(s, 0, -0.142),
+        quarter(s, 0, 0.142),
+        [0, 2.446, z],
+        [0, deck, z],
+        [0, deck, 4.62],
+      ].map(([, y, zz]) => [s * 0.313, y, zz]),
       panel,
-      [-side, 1, 0],
+      [-s, 0, 0],
     );
-    d.box([0.13, 0.28, 1.5], [side * 0.345, 2.08, 3.94], panel);
+    // Its bed runs on to the wall and to the main panel.
+    quad(
+      d,
+      [s * 0.313, ...quarter(s, 0, -0.142, -0.002).slice(1)],
+      [s * 0.313, ...quarter(s, 0, 0.19, -0.002).slice(1)],
+      [s * 0.425, ...quarter(s, 0, 0.19, -0.002).slice(1)],
+      [s * 0.425, ...quarter(s, 0, -0.142, -0.002).slice(1)],
+      panel,
+      [0, 1, -1],
+    );
+    controlPanel(cabin, `MiG29-quarter-${s}`, {
+      at: quarter(s, 0, 0),
+      rotation: [tilt, 0, 0],
+      size: [0.104, 0.284],
+      look: s > 0 ? GREY : BLACK,
+      rows:
+        s > 0
+          ? [
+              { row: 't/white t/white t/white', h: 1 },
+              { row: 'g t/white g', h: 1 },
+              { row: 'x', h: 1.7 },
+              { row: 'k:DIM b/yellow', h: 0.8 },
+            ]
+          : [
+              { row: 'c:GEN/#e0922c c:DC/#e0922c c:AC/#e0922c', h: 0.55 },
+              { row: 'c:HYD/#e0922c c:OIL/#e0922c c:FUEL/#e0922c', h: 0.55 },
+              { row: 'c:ICE/#e0922c c c:ECS/#e0922c', h: 0.55 },
+              { row: 't:BAT t:GEN_L t:GEN_R', h: 1 },
+              { row: 'k:PNL k:FLD', h: 1 },
+              { row: 'd:VOLT o', h: 1.2 },
+            ],
+    });
   }
-  // K-36 style seat, prominent side head supports and two red lower ejection handles.
-  const seat = group(cabin, 'MiG29-K36-seat', [0, 2.03, 4.06]),
+  // Consoles: grey plates and black units crowded with knobs, switches and small lamps. The twin
+  // throttles stand forward on the left with the engine switches ahead of them.
+  const bank = (s, list) =>
+    consolePanels(
+      cabin,
+      `MiG29-console-${s > 0 ? 'left' : 'right'}`,
+      { x: s * 0.338, y: deck, front: 4.6, width: 0.164, look: GREY },
+      list,
+    );
+  bank(1, [
+    [0.12, { title: 'ENGINE START', rows: ['x'] }],
+    [
+      0.26,
+      {
+        rows: [
+          { row: 't:AB t:FLAP h', h: 0.55 },
+          { row: 'x', h: 2 },
+          { row: 'b/red b/yellow b/red k', h: 0.5 },
+        ],
+        draw: () => [27, -37].map((x) => artBox(x, 4, 9, 128, '#0c0e0f', 'rx="4"')).join(''),
+      },
+    ],
+    [0.17, { look: BLACK, title: 'RADIO', rows: ['k:CHAN w:12 k:VOL', 't t K:MODE t'] }],
+    [0.17, { rows: ['b/green b/red o', 'K:NAV k k'] }],
+    [0.17, { look: BLACK, title: 'IFF', rows: ['k k t', 'w:4 t t/orange'] }],
+    [0.18, { rows: ['o o', 't:PUMP t:TANK t:VENT'] }],
+  ]);
+  bank(-1, [
+    [0.16, { look: GREY, title: 'START APU', rows: ['b/red t t', 't:L t:R g'] }],
+    [0.15, { title: 'CANOPY', rows: ['x'] }],
+    [0.19, { look: BLACK, title: 'NAVIGATION', rows: ['K:MODE w:03 k', 'b b b b', 't k t'] }],
+    [0.2, { title: 'CABIN AIR', rows: ['k:TEMP K:FLOW', 'd k d'] }],
+    [0.19, { look: BLACK, title: 'LIGHTS', rows: ['k:PNL k:FLD k:NAV', 't t/red t'] }],
+    [0.18, { rows: ['K o', 't t g'] }],
+  ]);
+  // Hoses from the left console to the pilot's harness block.
+  for (const [dx, material] of [
+    [0, floorGrey],
+    [0.022, black],
+  ])
+    d.path(
+      [
+        [0.4 - dx, deck + 0.02, 3.74],
+        [0.36 - dx, deck + 0.12, 3.82],
+        [0.29 - dx, deck + 0.12, 3.94],
+        [0.246 - dx, deck + 0.04, 3.99],
+      ],
+      0.013 - dx * 0.2,
+      material,
+    );
+  // The footwell: ribbed heel plates and the dark front of it.
+  for (const s of [-1, 1]) {
+    d.box([0.15, 0.006, 0.42], [s * 0.15, floor + 0.004, 4.78], trim);
+    for (let i = 0; i < 4; i++)
+      d.box([0.008, 0.006, 0.34], [s * (0.105 + i * 0.03), floor + 0.01, 4.78], floorGrey);
+  }
+  // K-36 seat in brown leather, its twin red loop handles between the thighs.
+  const seat = group(cabin, 'MiG29-K36-seat', [0, 2.25, 3.84]),
     sd = detailKit(seat, seat.name);
-  seat.rotation.x = -0.26;
-  beveledBox(sd, [0.48, 0.14, 0.56], [0, 0.06, 0.04], trim, 0.03);
-  beveledBox(sd, [0.42, 0.09, 0.51], [0, 0.16, 0.07], cushion, 0.03);
-  beveledBox(sd, [0.46, 0.69, 0.15], [0, 0.51, -0.18], trim, 0.025);
-  beveledBox(sd, [0.37, 0.59, 0.1], [0, 0.5, -0.08], cushion, 0.025);
-  beveledBox(sd, [0.3, 0.29, 0.24], [0, 0.99, -0.18], trim, 0.04);
-  for (const side of [-1, 1]) {
-    beveledBox(sd, [0.1, 0.26, 0.28], [side * 0.21, 0.94, -0.12], trim, 0.02);
-    sd.box([0.035, 0.7, 0.16], [side * 0.24, 0.51, -0.18], panel);
-    sd.box([0.05, 0.55, 0.016], [side * 0.1, 0.51, -0.018], belt);
-    sd.box([0.17, 0.025, 0.045], [side * 0.09, 0.22, 0.27], belt);
-    sd.ring(0.052, 0.008, [side * 0.065, 0.24, 0.37], red);
-  }
-  sd.box([0.065, 0.045, 0.025], [0, 0.24, 0.22], m.metal);
+  crewSeat(sd, 'zvezda', {
+    floor: 2.25 - floor,
+    palette: {
+      cushion: mat('MiG29-seat-cushion', '#5a4338', { roughness: 0.8 }),
+      shell: mat('MiG29-seat-shell', '#2f3638', { roughness: 0.75 }),
+      strap: mat('MiG29-harness', '#8f8c7c', { roughness: 0.95 }),
+      handle: red,
+    },
+  });
   sd.finish();
-  const stick = group(cabin, 'MiG29-stick', [0, 1.72, 4.55]),
+  const stick = group(cabin, 'MiG29-stick', [0, floor, 4.55]),
     st = detailKit(stick, stick.name);
   mig29StickGeometry(st, { blue: ins.sky, pink: mat('MiG29-stick-pink', '#d9907f') });
   st.finish();
@@ -1447,7 +1792,7 @@ function mig29Cockpit(root, m, canopy) {
     { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.14 },
   );
   for (const side of [-1, 1]) {
-    const th = group(cabin, `MiG29-throttle-${side}`, [0.36 + side * 0.032, 2.25, 4.16]),
+    const th = group(cabin, `MiG29-throttle-${side}`, [0.343 + side * 0.032, deck, 4.335]),
       td = detailKit(th, th.name);
     // Twin RUD throttles: round-headed levers side by side, the switches outboard on each.
     leverGeometry(td, { style: 'mig', height: 0.1, rake: -0.012, side, scale: 1.15 });
@@ -1460,7 +1805,7 @@ function mig29Cockpit(root, m, canopy) {
       scale: 0.6,
       offset: -0.3,
     });
-    const pg = group(cabin, `MiG29-pedal-${side}`, [side * 0.15, 1.8, 4.78]),
+    const pg = group(cabin, `MiG29-pedal-${side}`, [side * 0.15, 1.9, 4.82]),
       pd = detailKit(pg, pg.name);
     // Stirrup pedals with toe straps, as Soviet fighters have.
     pedalGeometry(pd, { style: 'warbird', side, drop: 0.026, scale: 1.1, lean: 0.3 });
@@ -1475,19 +1820,20 @@ function mig29Cockpit(root, m, canopy) {
   }
   d.finish();
   // Where the controls are (GAF T.O. 1F-MIG29-1; MiG-29 cockpit photographs on Wikimedia Commons,
-  // CC BY-SA 4.0): the gear lever and the flap switch low on the panel's left, the parking brake
-  // handle low on its right, the airbrake on the left throttle, the engine start button and the
-  // engine switches forward on the left console, the canopy handle on the right console. Station
-  // positions are in the model frame: the cabin group sits 0.72 m aft.
-  const panelAt = (x, yy) => [x, yy, 4.92 - 0.72 - 0.002],
+  // CC BY-SA 4.0): the gear lever on the left quarter panel, the flap switch by the throttles, the
+  // parking brake handle low on the panel's right, the airbrake on the left throttle, the engine
+  // start button and the engine switches forward on the left console, the canopy handle on the
+  // right console. Station positions are in the model frame: the cabin group sits 0.72 m aft.
+  const model = ([x, y, zz]) => [x, y, zz + cabin.position.z],
     top = [Math.PI / 2, 0, 0],
-    plate = (side, i, dx) => [side * 0.37 + dx, 2.2525, 3.94 + 0.54 - i * 0.31 - 0.72 - 0.03];
+    plate = (s, zz, dx = 0) => model([s * 0.338 + dx, deck + 0.004, zz]);
   const stations = [
     {
       action: 'gear',
       style: 'lever',
       scale: 0.85,
-      at: panelAt(0.25, 2.18),
+      at: model(quarter(1, 0, -0.03, 0.004)),
+      rotation: [tilt, 0, 0],
       label: 'LDG GEAR',
       labelAt: [0, 0.034, -0.002],
       labelHeight: 0.006,
@@ -1496,7 +1842,8 @@ function mig29Cockpit(root, m, canopy) {
       action: 'flaps',
       style: 'toggle',
       scale: 1.15,
-      at: panelAt(0.12, 2.165),
+      at: plate(1, 4.375, 0.066),
+      rotation: top,
       label: 'FLAPS',
       labelAt: [0, -0.026, -0.002],
       labelHeight: 0.006,
@@ -1505,48 +1852,35 @@ function mig29Cockpit(root, m, canopy) {
       action: 'brake',
       style: 'tee',
       scale: 0.75,
-      at: panelAt(-0.235, 2.165),
+      at: model(face(-0.235, 2.252, 0.002)),
       label: 'PARK BRK',
-      labelAt: [0.05, 0, -0.002],
+      labelAt: [0, 0.024, -0.002],
       labelHeight: 0.006,
     },
     {
       action: 'speedBrake',
       style: 'slider',
       parent: 'MiG29-throttle-1',
-      at: [0.392, 2.39, 3.3975],
+      at: model([0.375, deck + 0.14, 4.2925]),
       rotation: [-0.12, 0, 0],
     },
-    {
+    ...[
+      [undefined, 'START', -0.052, 'button'],
+      [1, 'ENG R', 0, 'guarded'],
+      [0, 'ENG L', 0.052, 'guarded'],
+    ].map(([engine, label, dx, style]) => ({
       action: 'engine',
-      style: 'button',
-      at: plate(1, 0, -0.06),
+      ...(engine === undefined ? {} : { engine }),
+      style,
+      at: plate(1, 4.532, dx),
       rotation: top,
-      label: 'START',
-      labelAt: [0, 0.032, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 1,
-      style: 'guarded',
-      at: plate(1, 0, 0),
-      rotation: top,
-      label: 'ENG R',
-      labelAt: [0, 0.032, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 0,
-      style: 'guarded',
-      at: plate(1, 0, 0.06),
-      rotation: top,
-      label: 'ENG L',
-      labelAt: [0, 0.032, -0.002],
-    },
+      label,
+      labelAt: [0, 0.03, -0.002],
+    })),
     {
       action: 'canopy',
       style: 'canopy',
-      at: plate(-1, 1, 0),
+      at: plate(-1, 4.36),
       rotation: top,
       label: 'CANOPY',
       labelAt: [0, -0.045, -0.002],

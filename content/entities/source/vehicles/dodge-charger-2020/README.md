@@ -21,3 +21,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2021 Dodge Charger Scat Pack, rear right (Cruisin' the River Lowellville Car Show, June 19th, 2023)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
 - [2021 Dodge Charger in Triple Nickel 1of2](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg) — CZmarlin (Christopher Ziemnowicz), CC BY-SA 4.0 (front three-quarter)
 - [Dodge Charger (2015) Sindelfingen 2020 IMG 2401](https://commons.wikimedia.org/wiki/File:Dodge_Charger_(2015)_Sindelfingen_2020_IMG_2401.jpg) — Alexander Migl, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/dodge-charger-2020.mjs`: a low full-width dark band that holds the grille and smoked lamps under the hood's brow, a hood scoop, a fast roof, a body side that dips through the doors and rises into the rear haunch, and a wide dark tail panel. The cabin is black, with two dials in a squared hood and a screen set in one framed panel. The tail is a level red bar with a block at each end, not the maker's unbroken loop of light, and the grille is plain hexagon mesh with a blank ring for a badge. The scoop, mesh and section shapes are simplified or estimated.

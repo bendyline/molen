@@ -33,8 +33,9 @@ solid underfoot) or swim up to a moored speedboat, sailboat, fishing boat or tug
 reads **R · Board** with its name: a boat is boarded from anywhere beside its hull (within 1.6 m
 of it), off its bow at a bow-in slip as well as alongside. Pressing **R** puts a drivable boat of
 the same type and paint at the berth and seats you at its helm; the berth's drawn boat gives way
-once the real model shows, so the harbor never shows both or neither. Back it off the berth with
-**S** and away you go.
+once the real model shows, so the harbor never shows both or neither. Until then the boat is held
+at its berth and the status line says it is loading; a download that fails is tried again, after
+one second and then at longer waits up to 30. Back it off the berth with **S** and away you go.
 
 Out on open water, the boats under way give way to you while you swim. One that comes within 30 m
 of you heaves to: it stops and holds its heading (farther off, when it is coming straight at you

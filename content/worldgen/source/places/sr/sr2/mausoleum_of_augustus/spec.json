@@ -1,0 +1,477 @@
+{
+  "id": "mausoleum_of_augustus",
+  "planId": "mausoleum_of_augustus",
+  "title": "Mausoleum of Augustus",
+  "assetId": "molen.worldgen.structure.mausoleum_of_augustus",
+  "wikidataId": "Q770847",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.476425,
+    "latitude": 41.906014
+  },
+  "visualBrief": "The dynastic tomb begun by Octavian in 28 BC, as it stands after the restoration finished in 2021: a low ruined ring wall of tufa 89 m across, an earth terrace planted with cypresses, and on it the great brick drum with a tall arched door and an arched window over it, crowned by a set-back upper ring with square openings. The drum is open to the sky; in its court stands the round burial chamber under a shallow roof round its central pillar.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/mausoleum_of_augustus/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_di_Augusto_16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Augustus_(48500829356).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_di_Augusto_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_di_Augusto_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_di_Augusto_8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausol%C3%A9e_Auguste_-_Rome_(IT62)_-_2021-08-29_-_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Augustus,_Rome.jpg",
+    "https://en.wikipedia.org/wiki/Mausoleum_of_Augustus"
+  ],
+  "dimensions": [
+    {
+      "fact": "Ring wall 89.4 m across with a 5.3 m wide entrance gap on the south side; open court 40 m across and burial chamber 18 m across from the holes in the mapped building",
+      "source": "footprint.json and OpenStreetMap"
+    },
+    {
+      "fact": "Begun in 28 BC; about 90 m in diameter and once some 42 m high with its mound",
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Augustus"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 18.5,
+    "anchor": [
+      12.476425,
+      41.906014
+    ],
+    "heading": -0.045379,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.4758655,
+      41.9055969,
+      12.4769845,
+      41.9064311
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          0,
+          46.4
+        ],
+        [
+          -8.06,
+          45.7
+        ],
+        [
+          -15.87,
+          43.6
+        ],
+        [
+          -23.2,
+          40.18
+        ],
+        [
+          -29.83,
+          35.54
+        ],
+        [
+          -35.54,
+          29.83
+        ],
+        [
+          -40.18,
+          23.2
+        ],
+        [
+          -43.6,
+          15.87
+        ],
+        [
+          -45.7,
+          8.06
+        ],
+        [
+          -46.4,
+          0
+        ],
+        [
+          -45.7,
+          -8.06
+        ],
+        [
+          -43.6,
+          -15.87
+        ],
+        [
+          -40.18,
+          -23.2
+        ],
+        [
+          -35.54,
+          -29.83
+        ],
+        [
+          -29.83,
+          -35.54
+        ],
+        [
+          -23.2,
+          -40.18
+        ],
+        [
+          -15.87,
+          -43.6
+        ],
+        [
+          -8.06,
+          -45.7
+        ],
+        [
+          0,
+          -46.4
+        ],
+        [
+          8.06,
+          -45.7
+        ],
+        [
+          15.87,
+          -43.6
+        ],
+        [
+          23.2,
+          -40.18
+        ],
+        [
+          29.83,
+          -35.54
+        ],
+        [
+          35.54,
+          -29.83
+        ],
+        [
+          40.18,
+          -23.2
+        ],
+        [
+          43.6,
+          -15.87
+        ],
+        [
+          45.7,
+          -8.06
+        ],
+        [
+          46.4,
+          0
+        ],
+        [
+          45.7,
+          8.06
+        ],
+        [
+          43.6,
+          15.87
+        ],
+        [
+          40.18,
+          23.2
+        ],
+        [
+          35.54,
+          29.83
+        ],
+        [
+          29.83,
+          35.54
+        ],
+        [
+          23.2,
+          40.18
+        ],
+        [
+          15.87,
+          43.6
+        ],
+        [
+          8.06,
+          45.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The anchor is the center of the mapped ring wall; +Z runs down the axis of the entrance, 2.6 degrees west of south. One grade lowers the pit round the ruin."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/mausoleum_of_augustus/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "tufa": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.95
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.8,
+        "metallic": 0.05
+      },
+      "green": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        8,
+        14,
+        104
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-east-above",
+      "position": [
+        80,
+        62,
+        85
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -75,
+        45,
+        -95
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "entrance",
+      "position": [
+        2,
+        3.2,
+        56
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        28
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The outer radius of the drum and all heights are scaled from ground photographs against the mapped ring wall and may be off by 1 m.",
+    "The surface of the burial chamber's roof is estimated; no openly licensed view from above was found.",
+    "The cypresses stand in the photographed groups, but their number and places are approximate.",
+    "The pit is graded about 1 to 5 m below the streets round it, and the square laid out on the south side since 2021 is left to the map.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.790000915527344,
+      -1.2599999904632568,
+      -44.78203201293945
+    ],
+    "max": [
+      44.72987365722656,
+      24.214872360229492,
+      45.5
+    ]
+  },
+  "size": [
+    89.5198745727539,
+    25.47487235069275,
+    90.28203201293945
+  ],
+  "mesh": {
+    "triangles": 7400,
+    "vertices": 15978,
+    "materials": 6,
+    "bytes": 667676,
+    "sha256": "sha256:1a11e84ef18ed1ef55ff742d66eaf17633cd0c49cebae274550f3c9e36ac3c0a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palazzo_pitti",
+  "kind": "static-structure",
+  "title": "Palazzo Pitti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palazzo_pitti",
+        "output": "assets/places/sr/srb/palazzo_pitti/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93dac2fe1d8d21d66a6fa0e5495da2b62e32f2be1bed1571c82ac255ad73d1e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palazzo_pitti",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

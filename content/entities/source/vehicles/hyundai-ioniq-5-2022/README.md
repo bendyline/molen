@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Hyundai Ioniq 5 (2021, Weymouth, UK - side & rear)](https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_(2021,_Weymouth,_UK_-_side_%26_rear).jpg) — Andrew Bone, CC BY 2.0 (rear three-quarter and side)
 - [Hyundai Ioniq 5 (rear)](https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_(rear).jpg) — crash71100, CC0 (rear three-quarter)
 - [Hyundai IONIQ5 interior in Japan](https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ5_interior_in_Japan.jpg) — 東経待機, CC0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/hyundai-ioniq-5-2022.mjs`: a flat clamshell hood, a level window line cut off by a slanting rear pillar, one diagonal crease across both doors and a dark band across each end. The car's square pixel lamps are the maker's signature, so plain level lamps in front and level red lines behind replace them, and the badges are blank rings. The ribbed silver sill panel has four ribs, fewer than on the car. The front floor is drawn open, without the sliding console.

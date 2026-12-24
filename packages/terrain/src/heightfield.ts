@@ -44,6 +44,7 @@ export class Heightfield {
   private readonly hrange: number;
   private extent: { min: number; max: number } | undefined;
   private finite: boolean | undefined;
+  private grade: number | undefined;
 
   /** grid holds normalized [0,1] heights, row-major, length = cols*rows. */
   constructor(
@@ -129,6 +130,28 @@ export class Heightfield {
       this.finite = finite;
     }
     return this.extent;
+  }
+
+  /**
+   * At least the steepest grade anywhere in this field (rise over run, from its samples' steps
+   * along rows and columns): under it, nothing here slopes. Remembered.
+   */
+  steepestGrade(): number {
+    if (this.grade === undefined) {
+      const { cols, rows, grid } = this;
+      let across = 0;
+      let along = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const here = grid[r * cols + c] as number;
+          if (c > 0) across = Math.max(across, Math.abs(here - (grid[r * cols + c - 1] as number)));
+          if (r > 0) along = Math.max(along, Math.abs(here - (grid[(r - 1) * cols + c] as number)));
+        }
+      }
+      this.grade =
+        Math.sqrt((across / this.cellSize[0]) ** 2 + (along / this.cellSize[1]) ** 2) * this.hrange;
+    }
+    return this.grade;
   }
 
   /**

@@ -69,8 +69,19 @@ it('keeps centimeter-scale High shadows after boarding an aircraft in the explor
         expect(state.vehicle).toBe('aircraft-p51d');
         expect(state.shadowMode).toBe('fly');
         expect(Number(state.shadowMap)).toBe(4096);
-        // Check the applied projection, not just the selected quality or requested radius.
-        expect(Number(state.shadowSpan) / Number(state.shadowMap)).toBeLessThan(0.025);
+        // Check the applied projections, not just the selected quality or requested radius.
+        const focusedTexel = Number(state.shadowSpan) / Number(state.shadowMap);
+        if (backend === 'webgl') {
+          // Near the ground WebGL nests a finer map around the aircraft in a street-wide focused
+          // one. The near map alone would not tell flying from driving (both are about 2 cm a
+          // texel), but driving's focused square is 560 m across, 14 cm a texel.
+          expect(Number(state.shadowNearTexel)).toBeGreaterThan(0);
+          expect(Number(state.shadowNearTexel)).toBeLessThan(0.025);
+          expect(focusedTexel).toBeLessThan(0.1);
+        } else {
+          expect(state.shadowNearTexel).toBe('');
+          expect(focusedTexel).toBeLessThan(0.025);
+        }
       } finally {
         await page.close();
       }

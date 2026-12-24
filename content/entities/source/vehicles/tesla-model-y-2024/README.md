@@ -20,3 +20,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2022 Tesla Model Y Long Range AWD Rear](https://commons.wikimedia.org/wiki/File:2022_Tesla_Model_Y_Long_Range_AWD_Rear.jpg) — Vauxford, CC BY-SA 4.0 (rear three-quarter)
 - [Moscow, Tesla white, Sept 2025 01](https://commons.wikimedia.org/wiki/File:Moscow,_Tesla_white,_Sept_2025_01.jpg) — Retired electrician, CC0 (side profile, Pearl White with aero covers)
 - [Tesla Model 3 DCA 08 2018 0269](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_DCA_08_2018_0269.jpg) — Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0 (dashboard shared with the 2020–24 Model Y)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/tesla-model-y-2024.mjs` draws one unbroken arc from hood to tail, a closed nose with a low slot, leaf-shaped lamps, corner vents, a window outline that ends in a point, a lip across the tail and a small camera wedge behind the front wheel. The cabin has a bare shelf dash with one centre screen, shell seats and a low console. The lamp graphics are simplified, and the glass roof is drawn as dark panels. Section shapes were matched by eye to the photos listed above.

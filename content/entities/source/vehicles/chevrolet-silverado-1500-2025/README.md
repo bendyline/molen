@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2022 Chevrolet Silverado LTZ rear view](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_LTZ_rear_view.jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter)
 - [Chevrolet Silverado High Country 2025](https://commons.wikimedia.org/wiki/File:Chevrolet_Silverado_High_Country_2025.jpg) — RL GNZLZ, CC BY-SA 4.0 (side profile)
 - [2022 Chevrolet Silverado facelift interior](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_facelift_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/chevrolet-silverado-1500-2025.mjs`: a tall square hood with a wide raised middle, stacked lamps joined by a bright upper bar, a level-barred grille running down to a bright bumper, nearly square arches and dark step corners in the rear bumper. The bar and grille are plain, without emblem or lettering. The cabin has an upright black dash with a satin strip and grey seat centres; its colours are estimated.

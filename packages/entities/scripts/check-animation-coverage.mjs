@@ -108,6 +108,9 @@ export async function auditAnimationCoverage({ runtime = false } = {}) {
         if (kind === 'vehicles' && !open && !actuators.some((n) => n.startsWith('door')))
           issues.push('Missing doors');
         if (kind === 'aircraft') {
+          // A foot-launched wing has no engine or control surfaces: the pilot steers by shifting
+          // their weight in the harness, and the host poses that figure.
+          const weightShift = spec.airplane?.footLaunch !== undefined;
           if (spec.guidedFlight) {
             if (
               !Object.entries(visual.animation?.sources ?? {}).some(
@@ -118,12 +121,14 @@ export async function auditAnimationCoverage({ runtime = false } = {}) {
               )
             )
               issues.push('Missing drive animation');
+          } else if (weightShift) {
+            if (!spec.harness) issues.push('Missing harness');
           } else if (!visual.rotors.length) issues.push('Missing propeller/rotor/turbine');
           for (const rotor of visual.rotors)
             if (!names.includes(rotor.node)) issues.push(`Missing rotor: ${rotor.node}`);
           if (!fixed && !channels.has('gear') && !channels.has('gearPosition'))
             issues.push('Missing retractable gear binding');
-          if (spec.airplane) {
+          if (spec.airplane && !weightShift) {
             if (!visual.flaps.length && !channels.has('flapPosition') && !channels.has('flaps'))
               issues.push('Missing flaps');
             if (!visual.ailerons.length && !channels.has('rollInput'))

@@ -142,6 +142,12 @@ A second infill seed scores within 0.003 of these in every frame (mean 0.143), s
 does not depend on one draw of synthetic buildings. Margins are small in Seattle, Sammamish and
 Sydney; read the per-class report, not only the total.
 
+The Pacific greens have been moved off this match since (22 December 2026). Copied from NAIP, whose
+Washington imagery has a cyan cast and holds the shade between the trees, they drew teal lawns and
+nearly black conifers at street level. They are now the plants' own colors, as the
+[style guide](../../docs-src/guide/medium-fi.md) asks, and the three Washington rows above were not
+measured again.
+
 ### What changed
 
 - **Light.** `EARTH_LIGHTING` gains `referenceElevation` (26°, the rig's design sun): above it,

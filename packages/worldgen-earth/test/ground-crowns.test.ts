@@ -16,6 +16,8 @@ import { scatterRequestFromTile, semanticTileToBatch } from '../src/kernel/seman
 import { worldgenTileBudgetForQuality } from '../src/kernel/tile-budgets';
 import { loadDefaultAtlas, loadDefaultPack } from './helpers/pack';
 
+// Loaded once and outside a test's time limit: a thousand style documents.
+const [pack, atlas] = await Promise.all([loadDefaultPack(), loadDefaultAtlas()]);
 const json = async (name: string) =>
   JSON.parse(await readFile(new URL(`../../../content/ecology/${name}`, import.meta.url), 'utf8'));
 const catalog = regionalCatalogSchema.parse(await json('regional.catalog.json'));
@@ -197,13 +199,14 @@ describe('shrubs on the painted crowns', () => {
   });
 
   it('plants every crown of a whole zoom-13 tile, past any scatter cap', () => {
-    // Buena, Washington, in the steppe: a zoom-13 tile there is about 3.4 km across. Its open
-    // ground paints about 42,000 crowns; the rule's own cap once planted 2,180 to 8,910 of them,
-    // and the rest faded from dark discs to bare ground as a driver reached them.
-    const buena = crownsAt(-120.3092, 46.4156, 3370, 'high');
-    expect(buena.painted).toBeGreaterThan(30_000);
-    expect(buena.planted).toBe(buena.painted);
-    expect(buena.layered).toBe(0);
+    // Worcester, South Africa, in the fynbos: a zoom-13 tile there is about 4 km across, and its
+    // open ground paints tens of thousands of crowns. The rule's own cap once planted 2,180 to
+    // 8,910 of 42,000, and the rest faded from dark discs to bare ground as a driver reached them.
+    const worcester = crownsAt(19.44, -33.65, 3370, 'high');
+    expect(worcester.painted).toBeGreaterThan(30_000);
+    expect(worcester.planted).toBe(worcester.painted);
+    // Among so many, a plant of another rule may stand within centimeters of a crown by chance.
+    expect(worcester.layered).toBeLessThan(10);
   });
 });
 
@@ -285,7 +288,6 @@ describe('wild plants on paved ground', () => {
   });
 
   it("stands no wild trees on a Tokyo container yard's unmapped ground", async () => {
-    const pack = await loadDefaultPack();
     // Shinagawa's container terminal: no land use mapped, 40-50% built by the settlement layer.
     const [x, z] = projectWgs84(139.7585, 35.6235);
     const size = 250;
@@ -320,7 +322,6 @@ describe('wild plants on paved ground', () => {
   });
 
   it('guesses no garden round a shed on a paved yard nobody mapped', async () => {
-    const [pack, atlas] = await Promise.all([loadDefaultPack(), loadDefaultAtlas()]);
     const regions = createRegionResolver(atlas, { metersPerUnit: 1 });
     const [x, z] = projectWgs84(139.7585, 35.6235);
     const geom = {

@@ -59,7 +59,8 @@ function drive(
 ): Drive {
   let result = start;
   // Stand the vehicle on its ground first.
-  result.transform.pos[1] = env.groundHeight(0, 0) ?? 0;
+  const { pos } = result.transform;
+  pos[1] = env.groundHeight(pos[0], pos[2]) ?? 0;
   for (let tick = 0; tick < Math.round(seconds * 60); tick++) {
     result = stepVehicle(
       result.transform,
@@ -248,15 +249,136 @@ describe('runners', () => {
   });
 
   it('turn across the fall line and lose their speed', () => {
-    const start = drive(6, coasting, skis, snowy(20));
+    // The real pair: edges with a sidecut, on a rider who leans as far as skiers do.
+    const carvers = molenVehicle('molen.entities.cycle.skis').spec;
+    const start = drive(6, coasting, carvers, snowy(20));
     const turned = drive(
       6,
       () => ({ throttle: 0, steering: 1, brake: false }),
-      skis,
+      carvers,
       snowy(20),
       start,
     );
     expect(Math.abs(turned.state.yaw)).toBeGreaterThan(1);
     expect(turned.state.speed).toBeLessThan(start.state.speed);
+  });
+});
+
+describe('runners in the air', () => {
+  const weather = { snowCover: snow(0.5) };
+  /** A 20 degree run with a kicker: over its last 8 m the snow turns up, `lip` meters at its end. */
+  const kicker =
+    (lip: number) =>
+    (_x: number, z: number): number => {
+      const run = -z * Math.tan((20 * Math.PI) / 180);
+      return z < 40 || z > 48 ? run : run + ((z - 40) / 8) ** 2 * lip;
+    };
+  /** Already sliding down that run. */
+  const skiing = (speed: number): Drive => {
+    const start = parked(speed);
+    start.state.vy = -speed * Math.tan((20 * Math.PI) / 180);
+    return start;
+  };
+  const flight = (ground: VehicleEnvironment['groundHeight'], start: Drive, seconds = 8) => {
+    let air = 0;
+    let highest = 0;
+    let fell = 0;
+    const end = drive(seconds, coasting, skis, { groundHeight: ground, weather }, start, (r) => {
+      const over = r.transform.pos[1] - (ground(r.transform.pos[0], r.transform.pos[2]) ?? 0);
+      if (!r.state.grounded) air += 1 / 60;
+      highest = Math.max(highest, over);
+      fell = Math.max(fell, r.state.fallen ?? 0);
+    });
+    return { air, highest, fell, end };
+  };
+
+  it('take off from a lip with the climb it gave them, and land on the slope below on their feet', () => {
+    const jump = flight(kicker(1.2), skiing(9));
+    expect(jump.air).toBeGreaterThan(0.9);
+    expect(jump.air).toBeLessThan(1.4);
+    expect(jump.highest).toBeGreaterThan(1.8);
+    expect(jump.fell).toBe(0);
+    expect(jump.end.state.grounded).toBe(true);
+    expect(jump.end.state.speed).toBeGreaterThan(12);
+  });
+
+  it('fall when a jump drops them on the slope from far above it', () => {
+    const jump = flight(kicker(3), skiing(9));
+    expect(jump.air).toBeGreaterThan(1.8);
+    expect(jump.fell).toBeGreaterThan(0);
+  });
+
+  it('keep to snow whose slope only breaks a little, however fast', () => {
+    // A height map: a point every 12 m, half a meter up or down, straight between them.
+    const bumpy = (_x: number, z: number): number => {
+      const at = z / 12;
+      const low = Math.floor(at);
+      const bump = (i: number): number => 0.5 * Math.sin(i * 2.4);
+      return -z * 0.3 + bump(low) + (bump(low + 1) - bump(low)) * (at - low);
+    };
+    const run = flight(bumpy, parked(6), 20);
+    expect(run.air).toBeLessThan(0.8);
+    expect(run.fell).toBe(0);
+    expect(run.end.transform.pos[2]).toBeGreaterThan(250);
+  });
+
+  it('go off a cliff instead of stopping dead at its edge, and fall at the bottom', () => {
+    const cliff = (_x: number, z: number): number => (z < 20 ? 0 : -8);
+    let down = false;
+    const end = drive(9, coasting, skis, { groundHeight: cliff, weather }, parked(8), (r) => {
+      down ||= (r.state.fallen ?? 0) > 0;
+    });
+    expect(down).toBe(true);
+    // Up again, and beyond the foot of it.
+    expect(end.state.fallen).toBeUndefined();
+    expect(end.state.grounded).toBe(true);
+    expect(end.transform.pos[1]).toBe(-8);
+    expect(end.transform.pos[2]).toBeGreaterThan(24);
+  });
+
+  it('slide down ground steeper than they can lie on', () => {
+    // 60 degrees for 12 m of drop, between two gentler slopes.
+    const steep = (_x: number, z: number): number =>
+      z < 20 ? -z * 0.2 : z < 27 ? -4 - (z - 20) * 1.73 : -16.1 - (z - 27) * 0.3;
+    const run = flight(steep, parked(4), 14);
+    expect(run.air).toBeGreaterThan(0.3);
+    // The drop ends on much flatter ground: they fall there, slide on, and are up again.
+    expect(run.fell).toBeGreaterThan(0);
+    expect(run.end.state.fallen).toBeUndefined();
+    expect(run.end.transform.pos[2]).toBeGreaterThan(45);
+  });
+
+  it('fall when they run into something, lie there without steering, and get up', () => {
+    const wall: VehicleEnvironment = {
+      groundHeight: slope(12),
+      weather,
+      canOccupy: (pos) => pos[2] < 25,
+    };
+    const leans: number[] = [];
+    let fell = 0;
+    const end = drive(
+      9,
+      () => ({ throttle: 0, steering: 0, brake: false }),
+      skis,
+      wall,
+      parked(9),
+      (r) => {
+        fell = Math.max(fell, r.state.fallen ?? 0);
+        if (r.state.fallen) leans.push(Math.abs(r.state.bodyRoll ?? 0));
+      },
+    );
+    expect(fell).toBeGreaterThan(1);
+    expect(Math.max(...leans)).toBeGreaterThan(1);
+    expect(Math.abs(end.state.bodyRoll ?? 0)).toBeLessThan(0.3);
+    expect(end.transform.pos[2]).toBeLessThan(25);
+  });
+
+  it('stay up after a bump at a walking pace', () => {
+    const wall: VehicleEnvironment = {
+      groundHeight: flat,
+      weather,
+      canOccupy: (pos) => pos[2] < 3,
+    };
+    drive(5, coasting, skis, wall, parked(3), (r) => expect(r.state.fallen).toBeUndefined());
   });
 });

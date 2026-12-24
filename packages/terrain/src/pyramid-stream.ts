@@ -18,6 +18,7 @@ import {
   RENDER_BOUNDS_STALE,
   RENDER_MATRICES_STALE,
   recoverGeometry,
+  SMALL_CASTER,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { TerrainDescriptor } from './descriptor-types';
@@ -322,7 +323,8 @@ export interface TerrainPyramidStreamOptions
   /**
    * Sun shadows: every tile surface and layer mesh receives them, and layer meshes standing
    * taller than `shadowCasterHeight` meters (default 1.5: buildings, trees, landmarks) cast
-   * them; flat roads and landcover do not. A layer part can opt in or out explicitly with
+   * them; flat roads and landcover do not. Instanced things lower than that (shrubs, racks) cast
+   * near the camera on a WebGL renderer. A layer part can opt in or out explicitly with
    * `userData.shadowCaster` = true or false (inherited by its children), and out of receiving
    * with `userData.shadowReceiver = false` (water does).
    */
@@ -1125,6 +1127,24 @@ function intersectsHorizontalView(
   return angle <= horizontalFov / 2 + angularRadius + guardRadians;
 }
 
+/**
+ * How far a view looking down sees over level ground, per unit of its height over it: Infinity once
+ * any corner of the picture (with the guard band) reaches the horizon. The horizontal test cannot
+ * tell this: past the pitch where the picture holds the ground under the camera, every tile of
+ * the circle round it passes.
+ */
+function groundReach(view: TerrainPyramidView): number {
+  if (view.direction === undefined || view.aspect === undefined) return Infinity;
+  const tanHalf = Math.tan(view.verticalFov / 2);
+  const diagonal = Math.atan(tanHalf * hypot2(1, view.aspect));
+  const down = -view.direction[1] / Math.hypot(...view.direction);
+  const lowest = Math.asin(Math.max(-1, Math.min(1, down))) - diagonal - VIEW_GUARD_RADIANS;
+  return lowest <= 0 ? Infinity : 1 / Math.tan(lowest);
+}
+
+/** Rank of ground a steep view does not reach, when the tile budget runs short of the view. */
+const UNREACHED_RANK = 0.25;
+
 function childAddresses(address: TerrainPyramidTileAddress): TerrainPyramidTileAddress[] {
   const level = address.level + 1;
   const x = address.x * 2;
@@ -1335,17 +1355,33 @@ export function selectTerrainPyramidTiles(
     priority: number;
     /** Refined in the previous selection. */
     refined: boolean;
+    /** Order in which the tile budget is spent: `priority`, less for ground out of the picture. */
+    rank: number;
+  };
+  // Looking down, the budget goes to the picture first. Every tile round the camera counted as in
+  // view, and the far ones, whose needs are the larger, spent it all: at 96 tiles the ground under
+  // a camera a kilometre up stayed a level short of the buildings it asked for.
+  const reach = groundReach(view);
+  const unreached = (tile: TerrainPyramidTileAddress): boolean => {
+    if (reach === Infinity) return false;
+    const drop = view.position[1] - heightOf(tile).min;
+    const [west, north, east, south] = tileBounds(descriptor, tile);
+    const x = Math.max(west - view.position[0], 0, view.position[0] - east);
+    const z = Math.max(north - view.position[2], 0, view.position[2] - south);
+    return drop > 0 && hypot2(x, z) > drop * reach;
   };
   const heap: Candidate[] = [];
   const push = (tile: TerrainPyramidTileAddress): void => {
     const error = excess(tile);
     const refined = previousRefined.has(terrainPyramidTileKey(tile));
-    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1), refined };
+    const priority = error / (refined ? 1 - hysteresis : 1);
+    const rank = unreached(tile) ? priority * UNREACHED_RANK : priority;
+    const item = { tile, error, priority, refined, rank };
     let index = heap.length;
     heap.push(item);
     while (index > 0) {
       const parent = (index - 1) >> 1;
-      if ((heap[parent]?.priority ?? 0) >= item.priority) break;
+      if ((heap[parent]?.rank ?? 0) >= item.rank) break;
       heap[index] = heap[parent] as Candidate;
       index = parent;
     }
@@ -1358,9 +1394,8 @@ export function selectTerrainPyramidTiles(
       let i = 0;
       while (i * 2 + 1 < heap.length) {
         let child = i * 2 + 1;
-        if ((heap[child + 1]?.priority ?? -Infinity) > (heap[child]?.priority ?? -Infinity))
-          child++;
-        if ((heap[child]?.priority ?? 0) <= last.priority) break;
+        if ((heap[child + 1]?.rank ?? -Infinity) > (heap[child]?.rank ?? -Infinity)) child++;
+        if ((heap[child]?.rank ?? 0) <= last.rank) break;
         heap[i] = heap[child] as Candidate;
         i = child;
       }
@@ -1569,10 +1604,17 @@ interface ObjectGeometryStats {
  */
 const casterBox = new THREE.Box3();
 
+/** Whether a mesh is drawn as something solid, not a glow or a pane blended over what is behind. */
+function isSolid(mesh: THREE.Mesh): boolean {
+  const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  return materials.every((material) => !material.transparent && material.depthWrite);
+}
+
 /**
- * Mark tile content for sun shadows: everything receives, and tall parts cast. An object's
- * `userData.shadowCaster` (true or false) decides for it and everything beneath it; draped
- * ground (landcover, water, road surfaces) is marked false where it is built.
+ * Mark tile content for sun shadows: everything receives, tall parts cast, and batches of lower
+ * things cast near the camera (`SMALL_CASTER`). An object's `userData.shadowCaster` (true or
+ * false) decides for it and everything beneath it; draped ground (landcover, water, road surfaces)
+ * is marked false where it is built.
  */
 function markShadows(
   root: THREE.Object3D,
@@ -1598,6 +1640,9 @@ function markShadows(
       // Instances stand at their own heights; their shared shape decides.
       if (!(mesh as THREE.InstancedMesh).isInstancedMesh) casterBox.applyMatrix4(matrix);
       mesh.castShadow = casterBox.max.y - casterBox.min.y > casterHeight;
+      // Batches of what is lower cast where the camera is close enough to see it.
+      if (!mesh.castShadow && (mesh as THREE.InstancedMesh).isInstancedMesh && isSolid(mesh))
+        mesh.userData[SMALL_CASTER] = true;
     }
   }
   for (const child of root.children) markShadows(child, casterHeight, decided, matrix);
@@ -1725,9 +1770,11 @@ function objectGeometryStats(
         }
     }
     const baseTriangles =
-      mesh.geometry.index !== null
-        ? mesh.geometry.index.count / 3
-        : (mesh.geometry.getAttribute('position')?.count ?? 0) / 3;
+      Math.min(
+        // Past the draw range lie coarser versions of the same triangles (mesh-levels.ts).
+        mesh.geometry.drawRange.count,
+        mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position')?.count ?? 0,
+      ) / 3;
     triangles += baseTriangles * count;
     if (!countBytes || seen.has(mesh.geometry)) return;
     seen.add(mesh.geometry);

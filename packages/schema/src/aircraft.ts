@@ -322,6 +322,18 @@ export interface AirplanePhysicsSpec extends JsonObject {
    * g-suit) when `maxLoadFactor` is 7.5 or more.
    */
   pilotGTolerance?: number;
+  /**
+   * Launched and landed on foot (a hang glider): on the ground the power lever is the pilot's
+   * legs, a run at up to `runSpeed` (m/s) that gathers at `acceleration` (m/s²) and stops with
+   * the brakes. In the air it does nothing.
+   */
+  footLaunch?: { runSpeed: number; acceleration: number };
+  /**
+   * Angle of attack in radians this wing trims itself to, hands off, in place of holding the path
+   * the pilot left it on: a weight-shift wing, whose bar sets a speed. Full stick back is its
+   * slowest flight short of the stall, full stick forward `pitchAuthority` less incidence (fast).
+   */
+  trimIncidence?: number;
 }
 
 /** A helicopter's anti-torque rotor (a tail rotor, or a shrouded fan). */
@@ -567,8 +579,64 @@ export interface AircraftHudSpec extends JsonObject {
   center?: number;
 }
 
+/** The look a cockpit display is drawn in: the family of its layout, colours and scales. */
+export type AircraftDisplayStyle =
+  | 'garmin'
+  | 'airbus'
+  | 'boeing'
+  | 'epic'
+  | 'collins'
+  | 'efis'
+  | 'fighter'
+  | 'mono';
+/** What a cockpit display shows. */
+export type AircraftDisplayPage =
+  | 'pfd'
+  | 'nd'
+  | 'mfd'
+  | 'engine'
+  | 'systems'
+  | 'standby'
+  | 'text'
+  | 'hsd'
+  | 'radar'
+  | 'status';
+/** The engine readings a display shows. */
+export type AircraftDisplayEngine = 'piston' | 'turboprop' | 'turbofan' | 'turboshaft' | 'fighter';
+
+/**
+ * One screen of a glass cockpit, painted live by the client (`aircraft-displays.ts`) from the
+ * aircraft's telemetry while someone is in the seat. The model carries the bezel and the glass.
+ * Model coordinates (+Z forward, +X left), meters.
+ */
+export interface AircraftDisplaySpec extends JsonObject {
+  page: AircraftDisplayPage;
+  style: AircraftDisplayStyle;
+  /** Middle of the glass. */
+  center: [number, number, number];
+  /** Out of the glass toward its reader. */
+  normal: [number, number, number];
+  /** Up the glass; default model up. */
+  up?: [number, number, number];
+  /** Width and height of the lit area. */
+  size: [number, number];
+  /** Kind of engine on `engine` and `mfd` pages; default a turbofan's, or a piston's on an `mfd`. */
+  engine?: AircraftDisplayEngine;
+  /**
+   * Engines shown on those pages, where the flight model joins them in one: a twin helicopter's
+   * engines read alike. Default the engines the aircraft declares.
+   */
+  engines?: number;
+  /** Heading of a `systems`, `mfd` or `status` page. */
+  title?: string;
+  /** Lines of a `text` page. */
+  lines?: string[];
+}
+
 export interface AircraftVisualSpec extends JsonObject {
   rotors: AircraftRotorBinding[];
+  /** Screens the client paints live; omit for round gauges or displays built as geometry. */
+  displays?: AircraftDisplaySpec[];
   /** Collimated head-up display drawn for the pilot; omit for none. */
   hud?: AircraftHudSpec;
   /** Jet nozzle exits for the afterburner flame and tailpipe glow; omit for none. */
@@ -649,6 +717,40 @@ export interface AircraftDebris extends JsonObject {
 }
 
 /** Complete data-driven tuning consumed by the generic aircraft solver and client. */
+/**
+ * The pilot's eye as they are now, in model coordinates: `pilotEye`, or in a `harness` on the way
+ * between standing and lying down.
+ */
+export function aircraftPilotEye(
+  spec: AircraftSpec,
+  state?: Pick<AircraftStateData, 'prone'>,
+): [number, number, number] {
+  const share = spec.harness === undefined ? 0 : (state?.prone ?? 0);
+  if (spec.harness === undefined || share <= 0) return spec.pilotEye;
+  const eased = share * share * (3 - 2 * share);
+  const [x, y, z] = spec.pilotEye;
+  const [lx, ly, lz] = spec.harness.eye;
+  return [x + (lx - x) * eased, y + (ly - y) * eased, z + (lz - z) * eased];
+}
+
+/** Somebody hanging in a harness, in model coordinates; hands are left then right. */
+export interface AircraftHarnessSeat extends JsonObject {
+  /** Their hips in flight. On the ground they stand over the same spot. */
+  hips: [number, number, number];
+  /** Where their hands hold the control bar in flight. */
+  grips: [[number, number, number], [number, number, number]];
+  /** Where they hold the frame on their feet (default `grips`). */
+  carry?: [[number, number, number], [number, number, number]];
+}
+export interface AircraftHarnessSpec extends JsonObject {
+  /** Meters the craft is set down lower with nobody under it (default 0): on its bar and tail. */
+  settle?: number;
+  /** The pilot's eye lying down; `pilotEye` is it standing. */
+  eye: [number, number, number];
+  /** By seat id. */
+  seats: Record<string, AircraftHarnessSeat>;
+}
+
 export interface AircraftSpec extends JsonObject {
   actuators?: ActuatorSpecs;
   label: string;
@@ -661,7 +763,10 @@ export interface AircraftSpec extends JsonObject {
   height: number;
   centerOfMass: [number, number, number];
   pilotEye: [number, number, number];
-  /** Single-engine form, identified as "main". Supply this or engines, never both. */
+  /**
+   * Single-engine form, identified as "main". Supply this or engines, never both; an airplane with
+   * neither is a glider.
+   */
   engine?: AircraftEngineSpec;
   /** Named independent propeller engines. Currently supported by the airplane model. */
   engines?: AircraftNamedEngineSpec[];
@@ -678,6 +783,11 @@ export interface AircraftSpec extends JsonObject {
     hoverClimb: number;
   };
   helicopter?: HelicopterPhysicsSpec;
+  /**
+   * People hanging under the wing instead of sitting in it: on their feet while the craft is on
+   * the ground, lying face down in flight (`AircraftStateData.prone` says how far).
+   */
+  harness?: AircraftHarnessSpec;
   /** Dimensions of the undercarriage; omitted, they follow from the airframe's size. */
   gear?: AircraftGearSpec;
   /** Assisted powered-lift controls for tiltrotors and vectored jets, blended into wing flight. */
@@ -827,6 +937,8 @@ export interface AircraftStateData extends JsonObject {
    * The solver starts it at the commanded position; fixed undercarriages stay down.
    */
   gearPosition?: number;
+  /** With a `harness`: how far its people are from standing (0) to lying face down (1). */
+  prone?: number;
   /** Flap position as a fraction of full travel, 0..1. Airplanes only; starts as commanded. */
   flapPosition?: number;
   /** Actual powered-lift lever position, 0 forward to 1 vertical, after actuator travel. */

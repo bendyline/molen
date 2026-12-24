@@ -1,6 +1,6 @@
 /**
- * Beech 18 liveries: the US Navy's SNB-1 Kansan, a Royal Canadian Navy Expeditor, a USAAF C-45F
- * in olive drab, and an executive D18S in its real colors (fictional registration, no names).
+ * Beech 18 liveries: an executive D18S in its real colors (fictional registration, no names), the
+ * US Navy's SNB-1 Kansan, a Royal Canadian Navy Expeditor, and a USAAF C-45F in olive drab.
  *
  * The model stands in its three-point attitude: pitched 12.283 degrees nose-up and lowered
  * 0.613 m (beech-18.mjs). Markings are authored in that posed frame with the posed "up" so
@@ -44,6 +44,15 @@ export default function design({ kit: k, space, slots: all }) {
     });
     at(`fus-aft-${side}`, SHELL, {
       center: [x * 0.26, 0.98, -3.45],
+      facing: [x, 0, 0],
+      up: UP,
+      width: 1.1,
+      height: 0.24,
+      depth: 0.5,
+    });
+    // Below the executive cheatline, on the yellow.
+    at(`reg-${side}`, SHELL, {
+      center: frame.pose([x * 0.38, 1.93, -2]),
       facing: [x, 0, 0],
       up: UP,
       width: 1.1,
@@ -164,10 +173,67 @@ export default function design({ kit: k, space, slots: all }) {
   };
 
   return {
-    selected: 'us-navy-snb-1',
+    // The model is the solid-nosed D18S. The SNB-1 is the glass-nosed bombing trainer.
+    selected: 'executive-white-and-yellow',
     anchors,
     graphics: g,
     variants: [
+      {
+        id: 'executive-white-and-yellow',
+        label: 'Executive D18S white and yellow (N7618B)',
+        provenance: {
+          kind: 'inspired',
+          note: 'D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.',
+          references: [references.exec],
+        },
+        paints: (() => {
+          const p = paintAll({ color: YELLOW, roughness: 0.35 });
+          // Side lines in the datum frame, read off the photograph: the teal cheatline opens from
+          // a point on the nose, runs under the windows and narrows to the tail, over yellow that
+          // starts behind a white nose.
+          const NOSE = [4.5, 1.8],
+            TOP = [-4.5, 2.42],
+            SILL = [2.8, 1.72],
+            FOOT = [-4.5, 2.33];
+          const skin = (slot) => {
+            const line = (from, to, side) => frame.line(space, slot, from, to, side),
+              fuselage = [
+                space.plane(slot, [-1, 0, 0], [0.75, 0, 0]),
+                space.plane(slot, [1, 0, 0], [-0.75, 0, 0]),
+              ];
+            return {
+              color: YELLOW,
+              roughness: 0.35,
+              zones: [
+                { color: WHITE, planes: [...fuselage, line(NOSE, TOP, 1)] },
+                { color: WHITE, planes: [...fuselage, line([3.4, 1.75], [1.9, 1.2], -1)] },
+                { color: WHITE, planes: [space.behind(slot, -3.9), space.above(slot, 0.62)] },
+                {
+                  color: TEAL,
+                  planes: [
+                    ...fuselage,
+                    line(NOSE, TOP, -1),
+                    line(NOSE, SILL, 1),
+                    line(SILL, FOOT, 1),
+                  ],
+                },
+              ],
+            };
+          };
+          p[SHELL] = skin(SHELL);
+          // The baked cheatline takes the skin's paint: its own run cut into the nose and crossed
+          // the registration. The window and windscreen frames in this slot go white with it.
+          p[CHEAT] = skin(CHEAT);
+          for (const n of FINS) p[n] = { color: WHITE, roughness: 0.35 };
+          for (const n of blue.filter((b) => /rudder|elevator/.test(b)))
+            p[n] = { color: WHITE, roughness: 0.35 };
+          return p;
+        })(),
+        markings: [
+          { anchor: 'reg-1', graphic: 'reg-exec' },
+          { anchor: 'reg--1', graphic: 'reg-exec' },
+        ],
+      },
       {
         id: 'us-navy-snb-1',
         label: 'US Navy SNB-1 Kansan C-55',
@@ -232,50 +298,6 @@ export default function design({ kit: k, space, slots: all }) {
           ...sides.map((s) => ({ anchor: `fus-insignia-${s}`, graphic: 'us-bar' })),
           { anchor: 'wing-upper-left', graphic: 'us-bar-wing' },
           { anchor: 'wing-lower-right', graphic: 'us-bar-wing' },
-        ],
-      },
-      {
-        id: 'executive-white-and-yellow',
-        label: 'Executive D18S white and yellow (N7618B)',
-        provenance: {
-          kind: 'inspired',
-          note: 'D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.',
-          references: [references.exec],
-        },
-        paints: (() => {
-          const p = paintAll({ color: YELLOW, roughness: 0.35 });
-          const fuselage = [
-            space.plane(SHELL, [-1, 0, 0], [0.75, 0, 0]),
-            space.plane(SHELL, [1, 0, 0], [-0.75, 0, 0]),
-          ];
-          p[SHELL] = {
-            color: YELLOW,
-            roughness: 0.35,
-            zones: [
-              {
-                color: WHITE,
-                planes: [...fuselage, frame.line(space, SHELL, [5, 1.95], [-5, 1.48], 1)],
-              },
-              { color: WHITE, planes: [space.behind(SHELL, -3.9), space.above(SHELL, 0.62)] },
-              {
-                color: TEAL,
-                planes: [
-                  ...fuselage,
-                  frame.line(space, SHELL, [5, 1.95], [-5, 1.48], 1),
-                  frame.line(space, SHELL, [5, 2.05], [-5, 1.58], -1),
-                ],
-              },
-            ],
-          };
-          for (const n of FINS) p[n] = { color: WHITE, roughness: 0.35 };
-          p[CHEAT] = { color: TEAL, roughness: 0.35 };
-          for (const n of blue.filter((b) => /rudder|elevator/.test(b)))
-            p[n] = { color: WHITE, roughness: 0.35 };
-          return p;
-        })(),
-        markings: [
-          { anchor: 'fus-aft-1', graphic: 'reg-exec' },
-          { anchor: 'fus-aft--1', graphic: 'reg-exec' },
         ],
       },
     ],

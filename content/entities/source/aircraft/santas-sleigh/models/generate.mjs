@@ -150,7 +150,7 @@ json('source.json', {
     scripts: [],
     textures: [],
     sounds: [],
-    documents: ['README.md', 'preview.png'],
+    documents: ['README.md', 'preview.png', 'reference-review.json'],
   },
 });
 console.log(title, bytes.length, sha256, bounds);

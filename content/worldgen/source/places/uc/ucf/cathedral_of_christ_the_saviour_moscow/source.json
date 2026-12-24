@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_christ_the_saviour_moscow",
+  "kind": "static-structure",
+  "title": "Cathedral of Christ the Saviour",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_christ_the_saviour_moscow",
+        "output": "assets/places/uc/ucf/cathedral_of_christ_the_saviour_moscow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3287c667211610324fb69ab5c92ca7bef80835dbef0c09ef71aac9e1241ac911"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_christ_the_saviour_moscow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

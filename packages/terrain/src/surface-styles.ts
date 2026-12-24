@@ -64,11 +64,20 @@ export interface TerrainSurfaceStyle {
   pavingTone?: number;
 }
 
+/**
+ * Asphalt some years old, bleached and polished: L* 52. Read over mapped roads in open aerial
+ * photographs (57 square-kilometre tiles of 19 towns in the Netherlands, Germany, Switzerland and
+ * Spain, and Qualla's area reviews of six American and two Japanese places), paving stands 10 to
+ * 20 L* above the greenery beside it. Until December 2026 it was drawn L* 43, 5 above, and every
+ * highway read as newly laid. Antwerp's narrow, shaded streets read darker, as they are in shade.
+ */
+export const TERRAIN_ASPHALT = '#7b7c7b';
+
 const MODERN: Readonly<TerrainSurfaceStyle> = Object.freeze({
   id: 'modern',
   label: 'Modern traffic',
-  road: '#646766',
-  parking: '#6e7170',
+  road: TERRAIN_ASPHALT,
+  parking: '#81817f',
   dirt: '#a18a64',
   path: '#bab3a3',
   plaza: '#afa89b',
@@ -167,6 +176,11 @@ export interface TerrainSurfaceDetails {
   curbParking?: boolean;
   /** Fraction of curbside spaces taken, [0,1], default 0.45; block by block it varies about it. */
   curbParkingOccupancy?: number;
+  /**
+   * Limit of cars standing in lots per tile, default 4 × maxFixturesPerTile. A tile with more
+   * bays taken keeps an even share of them in every lot.
+   */
+  maxLotCarsPerTile?: number;
   /** Curbside car limit per tile, default 2 × maxFixturesPerTile. */
   maxCurbCarsPerTile?: number;
   /**
@@ -174,7 +188,7 @@ export interface TerrainSurfaceDetails {
    * worldgen): utility poles, mailboxes and bins keep clear of their sites. Default true.
    */
   streetTrees?: boolean;
-  /** Fixture and car count limit per tile, default 160. */
+  /** Signal, sign and equipment limit per tile, default 160. */
   maxFixturesPerTile?: number;
   /** Separate lamp budget, default 1.5 × maxFixturesPerTile; lamps do not displace parked cars. */
   maxStreetlightsPerTile?: number;
@@ -274,6 +288,7 @@ export function resolveTerrainSurfaceStyle(
     'maxFixturesPerTile',
     'maxStreetlightsPerTile',
     'maxCurbCarsPerTile',
+    'maxLotCarsPerTile',
     'maxDetailElements',
     'detailLevelsBelowMax',
   ] as const) {

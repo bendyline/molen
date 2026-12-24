@@ -46,10 +46,14 @@ jobs:
     if: needs.key.outputs.published != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 355
-    # One build of a bundle, whoever asks for it: a pull request, its merge to main, a rerun. The
-    # others wait here, then find it published.
+    # One build at a time for a branch. A push waits here for the one before it, then finds its own
+    # bundle published, or starts from the one just published instead of repeating that build beside
+    # it. main's builds queue by bundle: GitHub keeps one waiting job per group, so in a group for
+    # the whole branch a push could cancel the build a release waits for.
     concurrency:
-      group: asset-bundle-${{ needs.key.outputs.release }}
+      group: >-
+        asset-bundle-${{ github.head_ref || (github.ref != 'refs/heads/main' && github.ref_name) ||
+        needs.key.outputs.release }}
       cancel-in-progress: false
     permissions:
       # Publish the bundle. Only the publishing steps are given the token.

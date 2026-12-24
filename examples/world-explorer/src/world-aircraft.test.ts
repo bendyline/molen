@@ -366,7 +366,7 @@ describe('world aircraft', () => {
       loads.push(id);
       return new THREE.Group();
     });
-    expect(flight.choices).toHaveLength(55);
+    expect(flight.choices).toHaveLength(56);
     expect(loads).toHaveLength(3);
     await flight.request('f_16b');
     await flight.request('f_16b');

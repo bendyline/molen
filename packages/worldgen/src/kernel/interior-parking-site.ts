@@ -10,7 +10,8 @@ import type {
   ParkingLayout,
   ParkingRamp,
 } from './interior-types';
-import type { BuildingRequest, HeightSampler, Vec2, Vec3 } from './types';
+import type { BuildingRequest, HeightSampler, KeepClearStretch, Vec2, Vec3 } from './types';
+import { roomBefore } from './wall-room';
 
 /** Wall clearance of drive lanes, and the turnaround at each end of the ramp lanes. */
 const EDGE = 0.45;
@@ -32,6 +33,16 @@ const BEAM = 0.45;
 const DOOR_HEIGHT = 2.5;
 const MAX_DOORS = 3;
 const MAX_OPENINGS = 900;
+/** The ramp outside a door: its run per meter it climbs, its least and most length, meters. */
+const APRON_RUN = 6;
+const APRON_LEAST = 3;
+export const APRON_MOST = 20;
+/** Steeper than this no car would take it: another door is looked for first. */
+const APRON_STEEP = 1 / 3;
+/** What is left of a ramp with no room in front of its wall. */
+const APRON_STUB = 0.6;
+/** Meters between a ramp's foot and the road it stops short of. */
+const APRON_MARGIN = 0.25;
 
 type Frame = Pick<InteriorSite, 'outline' | 'holes' | 'entrance' | 'inward'>;
 interface Door {
@@ -265,6 +276,8 @@ function doorCandidates(
     };
   };
   const doors: Door[] = [];
+  const drivable = (door: Door): boolean =>
+    apronOf(door, doorWidth, floor, ground, request.keepClear).slope <= APRON_STEEP;
   for (const at of request.parking?.entrances ?? []) {
     let best: { wall: (typeof walls)[number]; distance: number } | undefined;
     for (const wall of walls) {
@@ -293,7 +306,8 @@ function doorCandidates(
       continue;
     doors.push(candidate);
   }
-  if (doors.length > 0) return doors;
+  // Mapped doors, unless the ramp up to every one of them would have to lie in the street.
+  if (doors.some(drivable)) return doors;
   const ranked = walls
     .map((wall) => {
       const mid: Vec2 = [
@@ -304,7 +318,10 @@ function doorCandidates(
       return { wall, score: gap * 6 - Math.min(wall.length, 60) * 0.25 };
     })
     .sort((a, b) => a.score - b.score || a.wall.edge - b.wall.edge);
-  return ranked.slice(0, 4).map(({ wall }) => door(wall, wall.length / 2));
+  return [
+    ...doors.slice(0, 2),
+    ...ranked.slice(0, 4).map(({ wall }) => door(wall, wall.length / 2)),
+  ];
 }
 
 /**
@@ -332,7 +349,12 @@ export function planParkingSite(
   const storeys = parking.levels + 1;
   const doors = doorCandidates(request, outline, holes, floor, doorWidth, ground, seams);
   let best: { layout: ParkingLayout; door: Door; score: number } | undefined;
+  const steep = (door: Door): boolean =>
+    apronOf(door, doorWidth, floor, ground, request.keepClear).slope > APRON_STEEP;
   for (const [index, door] of doors.slice(0, 6).entries()) {
+    const ramp = apronOf(door, doorWidth, floor, ground, request.keepClear);
+    // Ground given to a long ramp counts against a door as a few lost stalls would.
+    const approach = (ramp.slope > APRON_STEEP ? 0 : 1e5) - (ramp.depth - APRON_LEAST) * 4;
     const local = ringBounds(outline.map((p) => interiorToLocal(door.frame, p)));
     const long = local[2] - local[0] >= local[3] - local[1] ? 'x' : 'z';
     const laneOffset = (aisleWidth + stallDepth) / 2;
@@ -354,9 +376,10 @@ export function planParkingSite(
         aisleWidth,
       );
       if (!layout) continue;
-      // Reachable upper decks outrank everything; then capacity; then the mapped order of doors.
+      // Reachable upper decks outrank everything; then a door a car can drive up to; then
+      // capacity; then the mapped order of doors.
       const { capacity, ...plan } = layout;
-      const score = (plan.ramps.length > 0 ? 1e6 : 0) + capacity - index * 2;
+      const score = (plan.ramps.length > 0 ? 1e6 : 0) + approach + capacity - index * 2;
       if (!best || score > best.score) best = { layout: plan, door, score };
     }
   }
@@ -370,7 +393,7 @@ export function planParkingSite(
   const half = doorWidth / 2;
   for (const other of doors) {
     if (chosen.length >= MAX_DOORS) break;
-    if (chosen.some((d) => d === other)) continue;
+    if (chosen.some((d) => d === other) || steep(other)) continue;
     // A further door counts only if a straight lane reaches the aisles from it.
     const inward = interiorToLocal(door.frame, [
       door.frame.entrance[0] + other.frame.inward[0],
@@ -464,7 +487,9 @@ export function createParkingSite(
       }
     }
   }
-  layout.aprons = plan.doors.map((door) => apron(door, doorWidth, floor, ground));
+  layout.aprons = plan.doors.map((door) =>
+    apron(door, doorWidth, floor, ground, request.keepClear),
+  );
   const roof = storeys.at(-1) as InteriorStorey;
   return {
     identity: request.identity,
@@ -493,7 +518,47 @@ export function createParkingSite(
   };
 }
 
-function apron(door: Door, width: number, floor: number, ground: HeightSampler): Vec3[] {
+/**
+ * How far the ramp outside a door runs and how steep that leaves it. On a hill the way in can stand
+ * a storey above the pavement, and the easy ramp up to it is longer than the sidewalk is wide: it
+ * stops short of the carriageway the wall faces (`BuildingRequest.keepClear`) and climbs steeper. A
+ * road that runs up to the door is its own driveway, not one to keep clear of.
+ */
+function apronOf(
+  door: Door,
+  width: number,
+  floor: number,
+  ground: HeightSampler,
+  keepClear: readonly KeepClearStretch[] | undefined,
+): { depth: number; slope: number } {
+  const { entrance, inward } = door.frame;
+  const [ux, uz]: Vec2 = [inward[1], -inward[0]];
+  const from: Vec2 = [entrance[0] - (ux * width) / 2, entrance[1] - (uz * width) / 2];
+  let room = Number.POSITIVE_INFINITY;
+  for (const stretch of keepClear ?? []) {
+    const dx = stretch.b[0] - stretch.a[0],
+      dz = stretch.b[1] - stretch.a[1];
+    if (Math.abs(dx * ux + dz * uz) < Math.abs(dx * inward[0] + dz * inward[1])) continue;
+    room = Math.min(room, roomBefore(from, ux, uz, width, stretch) - APRON_MARGIN);
+  }
+  const gapAt = (out: number): number =>
+    Math.abs(
+      floor - ground.sampleHeight(entrance[0] - inward[0] * out, entrance[1] - inward[1] * out),
+    );
+  const depth = Math.max(
+    APRON_STUB,
+    Math.min(APRON_MOST, Math.max(APRON_LEAST, gapAt(APRON_LEAST) * APRON_RUN), room),
+  );
+  return { depth, slope: gapAt(depth) / depth };
+}
+
+function apron(
+  door: Door,
+  width: number,
+  floor: number,
+  ground: HeightSampler,
+  keepClear: readonly KeepClearStretch[] | undefined,
+): Vec3[] {
   const { entrance, inward } = door.frame;
   const tangent: Vec2 = [inward[1], -inward[0]];
   const outside = (side: number, depth: number): Vec3 => {
@@ -501,8 +566,7 @@ function apron(door: Door, width: number, floor: number, ground: HeightSampler):
     const z = entrance[1] + tangent[1] * side - inward[1] * depth;
     return [x, depth === 0 ? floor + 0.04 : ground.sampleHeight(x, z) + 0.04, z];
   };
-  const gap = Math.abs(floor - outside(0, 3)[1]);
-  const depth = Math.min(20, Math.max(3, gap * 6));
+  const { depth } = apronOf(door, width, floor, ground, keepClear);
   return [
     outside(-width / 2, 0),
     outside(width / 2, 0),

@@ -1,0 +1,319 @@
+{
+  "format": "molen/types@1",
+  "namespace": "molen.entities",
+  "owner": "@bendyline/molen-entities",
+  "types": {
+    "molen.entities.aircraft.hang_glider": {
+      "doc": "Foot-launched, weight-shift wing for a pilot and a passenger. No engine: it needs a slope, a tow or height, and climbs in rising air.",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.aircraft.hang_glider",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "aircraft": {
+          "kind": "molen.entities.aircraft.hang_glider",
+          "spec": {
+            "label": "Hang glider",
+            "genericLabel": "Hang glider",
+            "model": "airplane",
+            "mass": 115,
+            "span": 9.6,
+            "length": 3.294,
+            "height": 2.623,
+            "centerOfMass": [
+              0,
+              1.15,
+              0
+            ],
+            "pilotEye": [
+              0,
+              1.64,
+              0.04
+            ],
+            "airplane": {
+              "wingPosition": [
+                0,
+                2.3,
+                0
+              ],
+              "wingArea": 18,
+              "controlAuthoritySpeed": 11,
+              "maxControlAuthority": 1.3,
+              "pitchAuthority": 0.17,
+              "trimIncidence": 0.16,
+              "pitchResponse": 3,
+              "pitchFrequency": 5,
+              "stallPitchRate": 0.12,
+              "rollAuthority": 0.75,
+              "rollResponse": 1.6,
+              "rudderAuthority": 0.25,
+              "dihedralEffect": 2.5,
+              "groundSteerSpeed": 4,
+              "groundLevelRate": 3,
+              "maxGroundPitch": 0.5,
+              "camberAngle": 0.08,
+              "flapLift": 0,
+              "postStallFlapEffect": 0,
+              "stallAngle": 0.36,
+              "stallSpeed": 7.8,
+              "liftSlope": 4.6,
+              "postStallLift": 0.3,
+              "postStallDecay": 2,
+              "profileDrag": 0.045,
+              "inducedDrag": 0.068,
+              "gearDrag": 0,
+              "flapDrag": 0,
+              "stallDrag": 0.25,
+              "fixedGear": true,
+              "propellerEfficiency": 0,
+              "maxThrust": 1,
+              "minPropellerSpeed": 1,
+              "lateralDamping": 1.2,
+              "brakeDeceleration": 3,
+              "rollingDeceleration": 0.8,
+              "groundTrackRate": 6,
+              "gearRebound": 0,
+              "maxLoadFactor": 4,
+              "minLoadFactor": -1,
+              "maxEquivalentAirspeed": 24,
+              "footLaunch": {
+                "runSpeed": 7,
+                "acceleration": 3.5
+              }
+            },
+            "gear": {
+              "wheelbase": 1,
+              "track": 0.9,
+              "auxiliaryShare": 0.25,
+              "frequency": 3,
+              "damping": 0.9,
+              "travel": 0.18
+            },
+            "harness": {
+              "settle": 0.52,
+              "eye": [
+                0,
+                1.27,
+                0.6
+              ],
+              "seats": {
+                "driver": {
+                  "hips": [
+                    0,
+                    1.02,
+                    -0.1
+                  ],
+                  "grips": [
+                    [
+                      0.24,
+                      0.6,
+                      0.63
+                    ],
+                    [
+                      -0.2,
+                      0.6,
+                      0.63
+                    ]
+                  ],
+                  "carry": [
+                    [
+                      0.4,
+                      1.42,
+                      0.36
+                    ],
+                    [
+                      -0.4,
+                      1.42,
+                      0.36
+                    ]
+                  ]
+                },
+                "passenger": {
+                  "hips": [
+                    -0.56,
+                    1.08,
+                    -0.16
+                  ],
+                  "grips": [
+                    [
+                      -0.34,
+                      1.1,
+                      0.42
+                    ],
+                    [
+                      -0.62,
+                      0.61,
+                      0.6
+                    ]
+                  ],
+                  "carry": [
+                    [
+                      -0.22,
+                      1.3,
+                      0.12
+                    ],
+                    [
+                      -0.5,
+                      1.2,
+                      0.41
+                    ]
+                  ]
+                }
+              }
+            },
+            "hardLandingSpeed": 3.5,
+            "hardLandingRoll": 0.45,
+            "hardLandingPitch": 0.6,
+            "maxSupportStep": 0.5,
+            "collisionProbes": [
+              [
+                0,
+                2.35,
+                0.9
+              ],
+              [
+                0,
+                2.3,
+                -1.6
+              ],
+              [
+                4.6,
+                2.3,
+                -1
+              ],
+              [
+                -4.6,
+                2.3,
+                -1
+              ],
+              [
+                0,
+                1,
+                0.2
+              ]
+            ],
+            "visual": {
+              "rotors": [],
+              "gearNodes": [],
+              "flaps": [],
+              "ailerons": []
+            }
+          }
+        },
+        "aircraftInput": {
+          "power": 0,
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0,
+          "brake": true,
+          "engine": false,
+          "gear": true,
+          "flaps": false
+        },
+        "aircraftState": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "pitchRate": 0,
+          "rollRate": 0,
+          "yawRate": 0,
+          "rpm": 0,
+          "rotorAngle": 0,
+          "airspeed": 0,
+          "altitudeAGL": 0,
+          "verticalSpeed": 0,
+          "angleOfAttack": 0,
+          "stalled": false,
+          "grounded": true,
+          "crashed": false,
+          "waitingForTerrain": false,
+          "gearPosition": 1,
+          "flapPosition": 0
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "driver",
+              "role": "driver",
+              "position": [
+                0,
+                1.64,
+                0.04
+              ]
+            },
+            {
+              "id": "passenger",
+              "role": "passenger",
+              "position": [
+                -0.56,
+                1.62,
+                -0.1
+              ]
+            }
+          ],
+          "entries": [
+            [
+              0,
+              0,
+              -0.9
+            ],
+            [
+              -0.56,
+              0,
+              -0.9
+            ]
+          ],
+          "exits": [
+            [
+              1.05,
+              0,
+              -0.9
+            ],
+            [
+              -1.05,
+              0,
+              -0.9
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ]
+          ],
+          "reach": 3
+        },
+        "ambientRole": {
+          "role": "aircraft",
+          "length": 3.294,
+          "width": 9.6,
+          "height": 2.623,
+          "cruise": 10,
+          "max": 24,
+          "weight": 0
+        }
+      }
+    }
+  }
+}

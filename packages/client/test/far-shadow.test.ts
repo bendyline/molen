@@ -1,14 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { FarShadow, type FarShadowView, injectFarShadow } from '../src/three/far-shadow';
-import { createCloudShadowUniforms, injectCloudShadows } from '../src/weather/cloud-shadows';
-
-const litShader = (): THREE.WebGLProgramParametersWithUniforms =>
-  ({
-    vertexShader: THREE.ShaderLib.standard.vertexShader,
-    fragmentShader: THREE.ShaderLib.standard.fragmentShader,
-    uniforms: {},
-  }) as unknown as THREE.WebGLProgramParametersWithUniforms;
+import { FarShadow, type FarShadowView } from '../src/three/far-shadow';
+import { MOVING_CASTERS } from '../src/three/moving-casters';
 
 /** three's shadow pass, as far as the far map uses it: a map for each light it is given. */
 function fakeRenderer(): {
@@ -47,45 +40,6 @@ const view = (overrides: Partial<FarShadowView> = {}): FarShadowView => ({
 });
 
 describe('the far shadow map', () => {
-  it('adds itself to lit shaders only, with or without the cloud shadow before it', () => {
-    const far = new FarShadow(fakeRenderer().renderer);
-    const lit = litShader();
-    // Guards three upgrades: the chunks and the shadow lookup it wraps must still exist.
-    expect(injectFarShadow(lit, far.uniforms)).toBe(true);
-    expect(lit.vertexShader).toContain('vMolenFarShadowCoord = molenFarShadowMatrix');
-    expect(lit.fragmentShader).toContain(
-      'molenSunShadow( UNROLLED_LOOP_INDEX, getShadow( directionalShadowMap[ i ]',
-    );
-    expect(lit.uniforms.molenFarShadowMap).toBe(far.uniforms.molenFarShadowMap);
-
-    const clouded = litShader();
-    injectCloudShadows(clouded, createCloudShadowUniforms(new THREE.Texture()));
-    expect(injectFarShadow(clouded, far.uniforms)).toBe(true);
-    expect(clouded.fragmentShader).toContain('molenCloudShadowAt( geometryPosition');
-    expect(clouded.fragmentShader).toContain('molenSunShadow( UNROLLED_LOOP_INDEX');
-
-    const unlit = {
-      vertexShader: THREE.ShaderLib.basic.vertexShader,
-      fragmentShader: THREE.ShaderLib.basic.fragmentShader,
-      uniforms: {},
-    } as unknown as THREE.WebGLProgramParametersWithUniforms;
-    expect(injectFarShadow(unlit, far.uniforms)).toBe(false);
-    expect(unlit.fragmentShader).toBe(THREE.ShaderLib.basic.fragmentShader);
-    expect(unlit.uniforms).toEqual({});
-    far.dispose();
-  });
-
-  it('always gives its sampler a depth texture with a comparison', () => {
-    const far = new FarShadow(fakeRenderer().renderer);
-    // Without one every lit draw is rejected: a shadow sampler cannot read a color texture.
-    const none = far.uniforms.molenFarShadowMap.value as THREE.DepthTexture;
-    expect(none.isDepthTexture).toBe(true);
-    expect(none.compareFunction).toBe(THREE.LessEqualCompare);
-    expect(none.version).toBeGreaterThan(0);
-    expect(far.uniforms.molenFarShadow.value.x).toBe(0);
-    far.dispose();
-  });
-
   it('draws from the static root alone, and again only when it has to', () => {
     const { renderer, render, frame } = fakeRenderer();
     const far = new FarShadow(renderer);
@@ -138,6 +92,31 @@ describe('the far shadow map', () => {
     far.update(undefined);
     expect(state.x).toBe(0);
     expect(far.info).toBeUndefined();
+    far.dispose();
+  });
+
+  it('leaves out what moves, for its drawing alone', () => {
+    const { renderer, render, frame } = fakeRenderer();
+    const far = new FarShadow(renderer);
+    const scene = new THREE.Scene();
+    const casters = new THREE.Group();
+    const [ground, traffic, parked] = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
+    traffic.userData[MOVING_CASTERS] = true;
+    parked.userData[MOVING_CASTERS] = true;
+    parked.visible = false;
+    casters.add(ground, traffic, parked);
+    far.setCasters(scene, casters);
+    let drawn: boolean[] = [];
+    const draw = render.getMockImplementation() as (...args: unknown[]) => void;
+    render.mockImplementation((lights, root) => {
+      if (root === casters) drawn = casters.children.map((child) => child.visible);
+      draw(lights);
+    });
+    far.update(view());
+    frame(scene);
+    expect(drawn).toEqual([true, false, false]);
+    // On show again for the view, but for what its owner had hidden.
+    expect(casters.children.map((child) => child.visible)).toEqual([true, true, false]);
     far.dispose();
   });
 

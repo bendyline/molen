@@ -2,18 +2,30 @@
  * Gabriel Resende Veiga's CC BY-SA 4.0 Bell 206B panel photograph.
  * Mast z=0. Geometry follows the B-3 sheet; the Commons 206A drawing is secondary.
  */
-import {
-  contour,
-  lathe,
-  loftUp,
-  partPalette,
-  pedalGeometry,
-  place,
-  roundedBox,
-  switchGeometry,
-  tube,
-} from './cockpit-parts.mjs';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { smoothSurface } from '../surface-normals.mjs';
+import { avionicsStack } from './avionics-units.mjs';
+import { contour, lathe, loftUp, partPalette, place, roundedBox, tube } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { consoleBlock, headliner, smoothstep, whiskyCompass } from './ga-interior.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { switchPanel } from './heli-cockpit.mjs';
 import { partBatch, skinBacking } from './huey.mjs';
+import { fuelSignals, instrumentGeometry, JET_FUEL_KG } from './instrument-geometry.mjs';
+import {
+  crewControl,
+  doorCard,
+  doorFittings,
+  doorLining,
+  footPedals,
+  heliDials,
+  heliSignals,
+  instrumentCase,
+  overheadPanel,
+  placard,
+  postTrim,
+  treadPlate,
+} from './light-heli-cabin.mjs';
 import {
   cleanGeometry,
   detailKit,
@@ -26,6 +38,7 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+import { pchip } from './transport-kit.mjs';
 
 /** Smooth curve through stations; t runs evenly over the spans between them. */
 export const through = (points) => {
@@ -45,6 +58,102 @@ export const through = (points) => {
     });
   };
 };
+/**
+ * Collects lofts and sheets as one skin. Normals average across all of it, so a flat door wall runs
+ * into the rounded roof edge and sill without a step in the shading; each part keeps its material.
+ */
+export function smoothSkin(d, crease = 40) {
+  const parts = [];
+  return {
+    add: (geometry, material) => {
+      parts.push({ geometry, material });
+    },
+    finish() {
+      const merged = mergeGeometries(parts.map((part) => part.geometry)),
+        smooth = smoothSurface(merged, crease),
+        runs = new Map();
+      let start = 0;
+      for (const { geometry, material } of parts) {
+        const count = geometry.index.count;
+        if (!runs.has(material)) runs.set(material, []);
+        for (let i = 0; i < count; i++) runs.get(material).push(start + i);
+        start += count;
+        geometry.dispose();
+      }
+      for (const [material, index] of runs) {
+        const geometry = smooth.clone();
+        geometry.setIndex(index);
+        d.add(geometry.toNonIndexed(), material);
+        geometry.dispose();
+      }
+      merged.dispose();
+      smooth.dispose();
+    },
+  };
+}
+/** Rounded corner from a level edge at `from` to an upright one at `to`. */
+const corner = ([x0, y0], [x1, y1], spans) =>
+  Array.from({ length: spans + 1 }, (_, i) => {
+    const a = (i * Math.PI) / 2 / spans;
+    return [x0 + (x1 - x0) * Math.sin(a), y1 + (y0 - y1) * Math.cos(a)];
+  });
+/**
+ * The JetRanger family's cabin sections from stations [z, half width, belly, roof]: a level roof and
+ * belly rounded into upright sides. `roof` and `belly` are the shares of the half width where the
+ * corners start, `lip` and `tuck` their depths. Ring order: roof center, port roof edge (1-6), port
+ * sill (7-11), then the same mirrored, so the walls lie between points 6 and 7 and points 16 and 17.
+ */
+export const bellSections = (stations, { roof, belly, lip, tuck }) =>
+  stations.map(([z, w, b, t]) => {
+    const depth = (t - b) * 0.22,
+      crown = corner([w * roof, t - 0.015], [w, t - Math.min(lip, depth)], 5),
+      sill = corner([w * belly, b], [w, b + Math.min(tuck, depth)], 4).reverse(),
+      port = [...crown, ...sill];
+    return {
+      z,
+      crown: crown.map((q) => [...q, z]),
+      sill: sill.map((q) => [...q, z]),
+      points: [[0, t], ...port, ...port.map(([x, y]) => [-x, y]).reverse()],
+    };
+  });
+/** Ring faces of `bellSections`: the two walls, and the sills with the belly between them. */
+export const BELL_WALLS = [6, 16];
+export const bellBelly = (j) => j > 6 && j < 16;
+/** Stations [z, ...values] drawn out to smooth curves at each z of `at`. */
+export const faired = (stations, at) => {
+  const rows = [...stations].sort((a, b) => a[0] - b[0]),
+    zs = rows.map((row) => row[0]),
+    curves = rows[0].slice(1).map((_, k) =>
+      pchip(
+        zs,
+        rows.map((row) => row[k + 1]),
+      ),
+    );
+  return at.map((z) => [z, ...curves.map((f) => f(z))]);
+};
+/** Half width of the walls at z, on the panels between the sections. */
+export const wallAt = (sections, z) => {
+  const i = Math.max(
+      1,
+      sections.findIndex((q) => q.z <= z),
+    ),
+    a = sections[i - 1],
+    b = sections[i];
+  return a.sill[0][0] + ((b.sill[0][0] - a.sill[0][0]) * (a.z - z)) / (a.z - b.z);
+};
+/** One curve over several polylines, each taking an equal share of t. */
+export const chain =
+  (...runs) =>
+  (t) => {
+    const at = Math.min(runs.length - 1e-9, Math.max(0, t * runs.length)),
+      run = runs[Math.floor(at)],
+      along = (at - Math.floor(at)) * (run.length - 1),
+      // A step landing on a point must give that point, not a neighbor 1e-9 of a span away.
+      near = Math.round(along);
+    if (Math.abs(along - near) < 1e-6) return run[near];
+    const i = Math.floor(along);
+    return run[i].map((v, k) => v + (run[i + 1][k] - v) * (along - i));
+  };
 /** Coons patch: four edge curves shared with the neighboring panels, so seams cannot crack. */
 const coons = (low, high, left, right) => {
   const a = low(0),
@@ -98,12 +207,14 @@ function skin(parent, surface, nu, nv, side, pick) {
 /**
  * The JetRanger family's forward fuselage, shared by the 206 and 407: a one-piece windscreen that
  * wraps down to the door post, a blunt nose, and chin windows set low. Curves are station points
- * [x, y, z] on the +X side, read from the manufacturer's three views.
+ * [x, y, z] on the +X side, read from the manufacturer's three views. `roof` and `rear` are curves
+ * in thirds, the last of `roof` and the middle of `rear` being the cabin sections' own corners, so
+ * the rows and columns below meet the cabin skin point for point.
  */
 export function bellNose(d, s, m) {
   // Outside the detail kit, whose merge would flat-shade these curved panels.
   const shell = group(d.root.parent, 'forward-fuselage');
-  const windscreen = coons(through(s.lower), through(s.roof), through(s.center), through(s.post)),
+  const windscreen = coons(through(s.lower), s.roof, through(s.center), through(s.post)),
     bulged = (u, v) => {
       const p = windscreen(u, v),
         swell = s.bulge * Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
@@ -114,16 +225,16 @@ export function bellNose(d, s, m) {
       through(s.belt),
       through([...s.nose, ...s.lower.slice(1)]),
       tip,
-      through([s.rear[0], s.post[0]]),
+      through([s.belt.at(-1), s.post[0]]),
     ),
-    under = coons(through(s.belt), through(s.keel), tip, through(s.rear));
+    under = coons(through(s.belt), through(s.keel), tip, s.rear);
   const [u0, u1, v0, v1] = s.chin,
     nu = 12,
-    nv = 6;
+    nv = 12;
   for (const side of [-1, 1]) {
     const flip = (points) => points.map(([x, y, z]) => [x * side, y, z]),
       along = (f, n = 10) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
-    skin(shell, bulged, 14, 10, side, () => m.glass);
+    skin(shell, bulged, 15, 10, side, () => m.glass);
     skin(shell, top, nu, 4, side, () => m.upper);
     skin(shell, under, nu, nv, side, (i, j) =>
       i >= u0 && i < u1 && j >= v0 && j < v1 ? m.glass : m.lower,
@@ -136,7 +247,7 @@ export function bellNose(d, s, m) {
     ];
     outline(d, flip(pane), 0.012, m.frame);
     outline(d, flip(along(through(s.lower), 16)), 0.014, m.frame, false);
-    outline(d, flip(along(through(s.roof))), 0.017, m.upper, false);
+    outline(d, flip(along(s.roof, 15)), 0.017, m.upper, false);
     outline(d, flip(along(through(s.post))), 0.018, m.upper, false);
   }
   outline(
@@ -368,37 +479,33 @@ export function buildBell206(s) {
       side: T.DoubleSide,
       roughness: 0.18,
     }),
-    metal = mat('206-alloy', '#8b979b', { metalness: 0.65 }),
-    seat = mat('206-seat', '#697c83', { roughness: 0.92 });
+    metal = mat('206-alloy', '#8b979b', { metalness: 0.65 });
   const d = detailKit(root, '206-shell');
   // Each section is independently located against the dimensioned side, top and front outlines:
   // the sheet's front view makes the cabin 1.31 m wide and 1.35 m deep. The first section carries
-  // only the belly forward of the door post.
-  const sections = [
+  // only the belly forward of the door post. The bay behind the rear door is faired through its
+  // three measured frames.
+  const measured = [
     [1.74, 0.655, 0.43, 1.75],
     [1.33, 0.66, 0.4, 1.72],
     [0.35, 0.66, 0.33, 1.69],
     [-0.85, 0.645, 0.32, 1.63],
     [-1.65, 0.43, 0.62, 1.59],
     [-2.35, 0.22, 1.05, 1.58],
-  ].map(([z, w, b, t]) => ({
-    z,
-    points: [
-      [0, t],
-      [w * 0.83, t - 0.015],
-      [w, t - Math.min(0.12, (t - b) * 0.22)],
-      [w, b + Math.min(0.13, (t - b) * 0.22)],
-      [w * 0.68, b],
-      [-w * 0.68, b],
-      [-w, b + Math.min(0.13, (t - b) * 0.22)],
-      [-w, t - Math.min(0.12, (t - b) * 0.22)],
-      [-w * 0.83, t - 0.015],
+  ];
+  const sections = bellSections(
+    [
+      ...measured.slice(0, 4),
+      ...faired(measured, [-1.05, -1.25, -1.45, -1.65, -1.88, -2.12, -2.35]),
     ],
-  }));
-  const p = (i, j) => [...sections[i].points[j], sections[i].z];
-  loft(d, sections, paint, {
+    { roof: 0.83, belly: 0.68, lip: 0.12, tuck: 0.13 },
+  );
+  const p = (i, j) => [...sections[i].points[j], sections[i].z],
+    hull = smoothSkin(d);
+  loft(hull, sections, paint, {
     caps: false,
-    skip: (i, j) => (i === 0 && ![3, 4, 5].includes(j)) || (i < 3 && [2, 6].includes(j)),
+    smooth: false,
+    skip: (i, j) => (i === 0 && !bellBelly(j)) || (i < 3 && BELL_WALLS.includes(j)),
   });
   // Curved windscreen wrapping down to the door post, around a single center post, over a blunt
   // nose with paired chin windows and an opaque keel. Stations from the B-3 sheet, p. 2.
@@ -424,12 +531,14 @@ export function buildBell206(s) {
       [0.6, 0.93, 2.1],
       [0.652, 0.9, 1.68],
     ],
-    roof: [
-      [0, 1.72, 1.33],
-      [0.28, 1.715, 1.33],
-      [0.548, 1.705, 1.33],
-      [0.66, 1.6, 1.33],
-    ],
+    roof: chain(
+      [
+        [0, 1.72, 1.33],
+        [0.28, 1.715, 1.33],
+      ],
+      [[0.28, 1.715, 1.33], sections[1].crown[0]],
+      sections[1].crown,
+    ),
     post: [
       [0.652, 0.9, 1.68],
       [0.655, 1.13, 1.57],
@@ -453,41 +562,53 @@ export function buildBell206(s) {
       [0, 0.46, 1.95],
       [0, 0.43, 1.74],
     ],
-    rear: [
-      [0.652, 0.78, 1.7],
-      [0.655, 0.56, 1.74],
-      [0.445, 0.43, 1.74],
+    rear: chain([[0.652, 0.78, 1.7], sections[0].sill[0]], sections[0].sill, [
+      sections[0].sill.at(-1),
       [0, 0.43, 1.74],
-    ],
-    chin: [2, 9, 1, 5],
+    ]),
+    chin: [2, 9, 2, 10],
     bulge: 0.02,
   };
   bellNose(d, nose, { glass, upper: paint, lower: paint, frame: trim });
+  // Front and rear door windows and the doors round them, [z, y].
+  const windows = [
+    [
+      [1.27, 1.5],
+      [0.8, 1.48],
+      [0.95, 0.92],
+      [1.45, 0.96],
+    ],
+    [
+      [0.63, 1.45],
+      [-0.18, 1.4],
+      [-0.05, 0.84],
+      [0.74, 0.9],
+    ],
+  ];
+  const doors = [
+    [
+      [1.27, 1.56],
+      [0.72, 1.53],
+      [0.93, 0.53],
+      [1.74, 0.58],
+    ],
+    [
+      [0.69, 1.52],
+      [-0.26, 1.45],
+      [-0.13, 0.58],
+      [0.89, 0.52],
+    ],
+  ];
   d.rod([0, 0.82, 2.82], [0, 0.82, 2.96], 0.007, metal);
   for (const side of [-1, 1]) {
     // Four doors with transparent apertures, window gaskets, handles, hinges and drain seams.
-    const j = side === 1 ? 2 : 7,
-      k = side === 1 ? 3 : 6;
-    const sx = (z) =>
-      side *
-      (z > 1.33 ? 0.66 - (z - 1.33) * 0.0125 : z < 0.35 ? 0.66 - ((0.35 - z) / 1.2) * 0.015 : 0.66);
+    const j = side === 1 ? 6 : 17,
+      k = side === 1 ? 7 : 16;
+    const sx = (z) => side * wallAt(sections, z);
     const q = (z, y) => [sx(z), y, z];
-    const holes = [
-      [
-        [1.27, 1.5],
-        [0.8, 1.48],
-        [0.95, 0.92],
-        [1.45, 0.96],
-      ],
-      [
-        [0.63, 1.45],
-        [-0.18, 1.4],
-        [-0.05, 0.84],
-        [0.74, 0.9],
-      ],
-    ].map((h) => h.map(([z, y]) => q(z, y)));
+    const holes = windows.map((h) => h.map(([z, y]) => q(z, y)));
     sheet(
-      d,
+      hull,
       [
         p(1, j),
         p(2, j),
@@ -496,7 +617,7 @@ export function buildBell206(s) {
         p(2, k),
         p(1, k),
         p(0, k),
-        ...[nose.rear[0], ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]),
+        ...[nose.belt.at(-1), ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]),
       ],
       paint,
       [side, 0, 0],
@@ -506,20 +627,7 @@ export function buildBell206(s) {
       sheet(d, hole, glass, [side, 0, 0]);
       outline(d, hole, 0.014, trim);
     }
-    for (const door of [
-      [
-        [1.27, 1.56],
-        [0.72, 1.53],
-        [0.93, 0.53],
-        [1.74, 0.58],
-      ],
-      [
-        [0.69, 1.52],
-        [-0.26, 1.45],
-        [-0.13, 0.58],
-        [0.89, 0.52],
-      ],
-    ])
+    for (const door of doors)
       outline(
         d,
         door.map(([z, y]) => q(z, y)),
@@ -537,40 +645,60 @@ export function buildBell206(s) {
       );
     for (const [z, y] of [
       [1.67, 0.82],
-      [1.32, 1.4],
+      [1.388, 1.4],
       [0.87, 0.76],
       [0.71, 1.38],
     ])
-      d.box([0.035, 0.04, 0.06], [sx(z) + side * 0.019, y, z], metal);
-    // Blue lower fuselage stripe follows the measured contour; no photo texture.
+      d.box([0.026, 0.04, 0.052], [sx(z) + side * 0.014, y, z], metal);
+    // Blue lower fuselage stripe on the walls, rising aft in straight runs between the measured
+    // frames, as the liveries' own bands do; no photo texture.
     const stripe = sections
-      .slice(0, 5)
-      .map((q) => [side * (Math.abs(q.points[2][0]) + 0.003), q.points[3][1] + 0.06, q.z]);
+        .filter((q) => q.z > -1.66)
+        .map(({ z }) => {
+          const i = Math.max(
+              1,
+              measured.findIndex((q) => q[0] <= z + 1e-9),
+            ),
+            [a, b] = [measured[i - 1], measured[i]];
+          return [
+            sx(z) + side * 0.003,
+            a[2] + ((b[2] - a[2]) * (a[0] - z)) / (a[0] - b[0]) + 0.19,
+            z,
+          ];
+        }),
+      band = smoothSkin(d);
     for (let i = 0; i < stripe.length - 1; i++) {
       const a = stripe[i],
         b = stripe[i + 1];
-      quad(d, a, b, [b[0], b[1] + 0.095, b[2]], [a[0], a[1] + 0.095, a[2]], blue, [side, 0, 0]);
+      quad(band, a, b, [b[0], b[1] + 0.095, b[2]], [a[0], a[1] + 0.095, a[2]], blue, [side, 0, 0]);
     }
-    // Baggage hatch behind the rear door, placed on the tapered flank.
-    const hatch = [
-      [side * 0.593, 0.63, -1.04],
-      [side * 0.455, 0.72, -1.55],
-      [side * 0.455, 1.26, -1.55],
-      [side * 0.593, 1.28, -1.04],
-    ];
-    outline(d, hatch, 0.005, trim);
-    d.rod([side * 0.6, 0.94, -1.08], [side * 0.6, 0.94, -1.18], 0.012, metal);
+    band.finish();
+    // Baggage hatch behind the rear door, laid along the tapered flank.
+    const hatch = (y0, y1) =>
+      [-1.04, -1.05, -1.25, -1.45, -1.55].map((z) => [
+        sx(z),
+        y0 + ((y1 - y0) * (-1.04 - z)) / 0.51,
+        z,
+      ]);
+    outline(d, [...hatch(0.63, 0.72), ...hatch(1.28, 1.26).reverse()], 0.005, trim);
+    d.rod(
+      [sx(-1.08) + side * 0.012, 0.94, -1.08],
+      [sx(-1.18) + side * 0.012, 0.94, -1.18],
+      0.012,
+      metal,
+    );
     for (let j = 0; j < 4; j++) {
       const z = -1.37 - j * 0.055;
       d.rod([side * 0.29, 1.81, z], [side * 0.29, 1.67, z], 0.012, trim);
     }
   }
+  hull.finish();
   // Raised transmission/engine roof, with separate intake lip and two upward exhausts.
-  const engine = (z, w, b, t) => {
+  const engine = ([z, w, b, t]) => {
     const shoulder = Math.max(b + (t - b) * 0.4, t - 0.12),
       // Flat top with rounded edges over upright sides.
-      crown = Array.from({ length: 5 }, (_, k) => {
-        const a = (k * Math.PI) / 8;
+      crown = Array.from({ length: 9 }, (_, k) => {
+        const a = (k * Math.PI) / 16;
         return [
           w * Math.pow(Math.sin(a), 2 / 3.2),
           shoulder + (t - shoulder) * Math.pow(Math.cos(a), 2 / 3.2),
@@ -591,14 +719,20 @@ export function buildBell206(s) {
   };
   loft(
     d,
-    [
-      engine(1.23, 0.18, 1.72, 1.73),
-      engine(0.93, 0.29, 1.71, 1.96),
-      engine(0.62, 0.35, 1.7, 2.06),
-      engine(-0.7, 0.39, 1.64, 2.0),
-      engine(-1.37, 0.3, 1.59, 1.93),
-      engine(-2.35, 0.19, 1.57, 1.6),
-    ],
+    faired(
+      [
+        [1.23, 0.18, 1.72, 1.73],
+        [0.93, 0.29, 1.71, 1.96],
+        [0.62, 0.35, 1.7, 2.06],
+        [-0.7, 0.39, 1.64, 2.0],
+        [-1.37, 0.3, 1.59, 1.93],
+        [-2.35, 0.19, 1.57, 1.6],
+      ],
+      [
+        1.23, 1.08, 0.93, 0.78, 0.62, 0.3, -0.2, -0.7, -0.92, -1.15, -1.37, -1.62, -1.86, -2.1,
+        -2.35,
+      ],
+    ).map(engine),
     paint,
   );
   for (const side of [-1, 1]) {
@@ -615,8 +749,8 @@ export function buildBell206(s) {
   // Tail boom and the swept dorsal/ventral fin share the B-3 station geometry.
   const boom = (z, w, y, h) => ({
     z,
-    points: Array.from({ length: 10 }, (_, i) => {
-      const a = (i * Math.PI) / 5;
+    points: Array.from({ length: 20 }, (_, i) => {
+      const a = (i * Math.PI) / 10;
       return [Math.sin(a) * w, y + Math.cos(a) * h];
     }),
   });
@@ -761,11 +895,13 @@ export function buildBell206(s) {
   d.box([0.045, 0.045, 0.055], [0, 2.55, -6.2], d.red);
   d.finish();
   const { stations: controlStations, ...interior } = bell206Cockpit(root, {
+    doors,
     paint,
-    blue,
     trim,
     metal,
-    seat,
+    sections,
+    nose,
+    holes: windows,
   });
   cleanGeometry(root);
   return {
@@ -786,391 +922,616 @@ export function buildBell206(s) {
   };
 }
 
-function bell206Cockpit(root, m) {
-  // The face below is authored at twice life size, in the coordinates of the PT-HUR photograph.
-  // Half scale makes its large dials 85 mm over the bezel (3.125 in instruments), so the panel is
-  // 0.58 m wide and 0.40 m tall, centered on the aircraft, with its top 0.2 m below the eye.
-  const cabin = group(root, 'cockpit'),
-    panelGroup = group(cabin, '206-instrument-panel', [0.0375, 0.52, 0.74]),
-    bindings = [];
-  panelGroup.scale.setScalar(0.5);
-  const parts = partPalette();
-  // Line the painted skin inside the cabin: the nose round the footwells and chin windows, the
-  // doors and side walls round their windows in dark gray trim, the roof in a pale headliner.
-  // Without it the double-sided ivory paint showed round the panel, in the footwells and on the
-  // inside of every door.
-  {
-    const lining = mat('206-cabin-trim', '#3d4447', { roughness: 0.9 }),
-      headliner = mat('206-headliner', '#a3a69e', { roughness: 0.95 }),
-      ld = detailKit(cabin, '206-lining');
-    skinBacking(ld, root, {
-      materials: [m.paint],
-      inside: ([x, y, z]) =>
-        Math.abs(x) < 0.72 &&
-        z > -0.66 &&
-        y < 1.78 &&
-        (y < 1.02 || (z > 1.6 && y < 1.12 && Math.abs(x) > 0.03)
-          ? z < 2.9
-          : Math.abs(x) > 0.5
-            ? z < 1.75
-            : z < 1.28 && y > 1.6),
-      lining: ([x, y]) => (y > 1.6 && Math.abs(x) < 0.56 ? headliner : lining),
-      toward: ([, y, z]) => (z > 1.62 ? [0, 0.82, 1.45] : [0, y > 1.5 ? 1.1 : 1.05, z]),
+/**
+ * The inside of a JetRanger family cabin, from its sections and nose curves (see `bellNose`):
+ * `ring` gives the roof edge at a station and `half` the wall's half width there.
+ */
+export function bellInside(sections) {
+  const ring = (z) => {
+    const i = Math.max(
+        1,
+        sections.findIndex((q) => q.z <= z),
+      ),
+      [a, b] = [sections[i - 1], sections[i]],
+      t = (a.z - z) / (a.z - b.z);
+    return a.crown.map((p, k) => p.map((v, c) => v + (b.crown[k][c] - v) * t));
+  };
+  const half = (z) => wallAt(sections, Math.min(z, sections[0].z));
+  return {
+    ring,
+    half,
+    /** One ceiling through the stations `zs`, 24 mm under the roof and rounded into the walls,
+     * which it meets `edge` inside the skin (behind the doors' lining). */
+    ceiling(d, zs, material, edge = 0.024) {
+      headliner(
+        d,
+        zs.map((z) => {
+          const crown = ring(z);
+          return {
+            z,
+            half: [
+              [0, crown[0][1] - 0.01],
+              ...crown.map(([x, y], k) => {
+                const a = (k * Math.PI) / 10;
+                return [x - edge * Math.sin(a), y - 0.024 * Math.cos(a)];
+              }),
+              [half(z) - edge, crown[5][1] - 0.03],
+            ],
+          };
+        }),
+        material,
+      );
+    },
+    /** The wall across the cabin at `z`, down to `foot`. */
+    bulkhead(d, z, foot, material) {
+      const crown = ring(z - 0.015),
+        w = half(z);
+      sheet(
+        d,
+        [
+          [0, crown[0][1]],
+          ...crown,
+          [w, foot + 0.11],
+          [w * 0.8, foot],
+          [-w * 0.8, foot],
+          [-w, foot + 0.11],
+          ...crown.toReversed().map(([x, y]) => [-x, y]),
+        ].map(([x, y]) => [x * 0.985, 1 + (y - 1) * 0.985, z - 0.01]),
+        material,
+        [0, 0, 1],
+      );
+    },
+  };
+}
+/** Trim over the airframe's painted windscreen tubes: posts and header in the doors' colour
+ * `wall`, the sill in the nose's `dark`. `foot` carries the door posts on down to the floor. */
+export function bellPosts(d, nose, middle, { wall, dark, foot }) {
+  const along = (f, n = 12) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+  postTrim(d, along(through(nose.center)), middle, wall, { width: 0.052, depth: 0.028 });
+  for (const side of [-1, 1]) {
+    const flip = (points) => points.map(([x, y, z]) => [x * side, y, z]);
+    postTrim(d, flip([...foot, ...along(through(nose.post))]), middle, wall, {
+      width: 0.08,
+      depth: 0.038,
+      inward: () => [-side, 0, 0.25],
     });
-    ld.finish();
+    postTrim(d, flip(along(nose.roof, 15)), middle, wall, {
+      width: 0.062,
+      depth: 0.03,
+      inward: () => [0, -1, -0.35],
+    });
+    postTrim(d, flip(along(through(nose.lower), 14)), middle, dark, {
+      width: 0.05,
+      depth: 0.018,
+      inward: () => [0, 1, -0.6],
+    });
   }
-  let d = detailKit(cabin, '206-floor');
-  const panel = mat('206-panel', '#7b8584'),
-    face = mat('206-dials', '#142027'),
-    ink = mat('206-ink', '#d2dbca'),
-    sky = mat('206-horizon-sky', '#558995'),
-    earth = mat('206-horizon-earth', '#675f40');
-  d.box([1.0, 0.03, 2.1], [0, 0.47, 0.35], m.trim);
-  d.box([0.76, 0.03, 0.5], [0, 0.56, 1.64], m.trim);
+}
+function bell206Cockpit(root, m) {
+  const cabin = group(root, 'cockpit'),
+    bindings = [],
+    parts = partPalette(),
+    { sections, nose } = m;
+  // Pale gray doors, posts and sills round a black nose, slim black cushions (PT-HUR and TAM
+  // photographs).
+  const wall = mat('206-cabin-wall', '#969a96', { roughness: 0.9 }),
+    ceiling = mat('206-headliner', '#b9b8ae', { roughness: 0.95 }),
+    footwell = mat('206-footwell', '#2f3538', { roughness: 0.92 }),
+    carpet = mat('206-floor', '#363c3f', { roughness: 0.97 }),
+    panel = mat('206-panel', '#868f8d'),
+    cushion = mat('206-cushion', '#2b2f32', { roughness: 0.93 }),
+    welt = mat('206-cushion-edge', '#3b4043', { roughness: 0.9 }),
+    shell = mat('206-seat-shell', '#5a605f', { roughness: 0.7 }),
+    tread = mat('206-tread', '#4d5455', { metalness: 0.25, roughness: 0.7 }),
+    belt = mat('206-belts', '#6d6f66', { roughness: 0.95 });
+  root.userData.cabinLining = {
+    frame: '#969a96',
+    ceiling: '#b9b8ae',
+    wall: '#969a96',
+    floor: '#363c3f',
+  };
+  const middle = [0, 1.3, 1],
+    AFT = -0.665;
+  const inside = bellInside(sections),
+    // The lining is one flat panel; the walls bow a few millimetres either way of this.
+    side206 = () => 0.655;
+
+  // The nose round the footwells and the chin windows, and the belly under the floor's edges.
+  let d = detailKit(cabin, '206-lining');
+  skinBacking(d, root, {
+    materials: [m.paint],
+    inside: ([x, y, z]) =>
+      z > -0.66 && z < 2.9 && (y < 0.56 || (z > 1.66 && y < (Math.abs(x) > 0.03 ? 1.12 : 1.02))),
+    lining: () => footwell,
+    toward: ([, , z]) => (z > 1.62 ? [0, 0.82, 1.45] : [0, 1.05, z]),
+  });
+  // Doors, sills and rear quarters: one lining a side, set in from the skin, with window reveals.
+  for (const side of [-1, 1])
+    doorLining(d, {
+      side,
+      wall: side206,
+      skin: inside.half,
+      inset: 0.03,
+      edge: [
+        [AFT, 1.53],
+        [0.35, 1.575],
+        [1.33, 1.605],
+        [1.45, 1.37],
+        [1.57, 1.13],
+        [1.68, 0.9],
+        [1.73, 0.78],
+        [1.74, 0.57],
+        [1.4, 0.5],
+        [1.2, 0.475],
+        [AFT, 0.47],
+      ],
+      holes: m.holes,
+      seams: m.doors,
+      material: wall,
+      gap: m.trim,
+    });
+  inside.ceiling(d, [1.315, 1.1, 0.7, 0.35, 0, -0.35, AFT], ceiling);
+  bellPosts(d, nose, middle, {
+    wall,
+    dark: footwell,
+    foot: [
+      [0.655, 0.56, 1.745],
+      [0.652, 0.78, 1.7],
+    ],
+  });
+  inside.bulkhead(d, AFT, 0.34, wall);
   d.finish();
-  d = detailKit(panelGroup, '206-panel');
-  // Compact full instrument face with the taller radio pedestal beneath its center.
-  const edge = [
-    [-0.65, 1.43, 1.98],
-    [-0.62, 1.53, 1.98],
-    [-0.54, 1.56, 1.98],
-    [0.37, 1.56, 1.98],
-    [0.47, 1.5, 1.98],
-    [0.5, 1.4, 1.98],
-    [0.5, 0.82, 1.98],
-    [0.44, 0.76, 1.98],
-    [-0.58, 0.76, 1.98],
-    [-0.65, 0.82, 1.98],
-  ];
-  sheet(d, edge, panel, [0, 0, -1]);
+
+  d = detailKit(cabin, '206-floor');
+  // The floor to the walls, dipping into the toe boards that carry the pedals.
+  const deck = 0.485;
   sheet(
     d,
-    edge.map(([x, y]) => [x, y, 2.22]),
+    [
+      [0.622, deck, AFT],
+      [0.622, deck, 1.3],
+      [0.585, deck, 1.5],
+      [-0.585, deck, 1.5],
+      [-0.622, deck, 1.3],
+      [-0.622, deck, AFT],
+    ],
+    carpet,
+    [0, 1, 0],
+  );
+  const toe = (z) => deck + Math.max(0, z - 1.5) * 0.1;
+  quad(
+    d,
+    [0.585, deck, 1.5],
+    [-0.585, deck, 1.5],
+    [-0.55, toe(1.96), 1.96],
+    [0.55, toe(1.96), 1.96],
+    carpet,
+    [0, 1, 0],
+  );
+  quad(
+    d,
+    [0.55, toe(1.96), 1.96],
+    [-0.55, toe(1.96), 1.96],
+    [-0.55, toe(1.96) - 0.05, 1.965],
+    [0.55, toe(1.96) - 0.05, 1.965],
     m.trim,
     [0, 0, 1],
   );
-  for (let i = 0; i < edge.length; i++) {
-    const a = edge[i],
-      b = edge[(i + 1) % edge.length];
-    quad(d, a, b, [b[0], b[1], 2.22], [a[0], a[1], 2.22], m.trim, [0, 1, 0]);
-  }
-  outline(d, edge.slice(0, 7), 0.022, m.trim, false);
-  // Relative arrangement from the photographed PT-HUR panel; physical size is cabin-fit.
-  for (let r = 0; r < 2; r++)
-    for (let c = 0; c < 9; c++)
-      d.box([0.064, 0.022, 0.005], [0.2 - c * 0.083, 1.484 - r * 0.03, 1.964], face);
-  const gauge = (name, x, y, r, source, attitude = false) => {
-    d.add(new T.CircleGeometry(r, 24).rotateY(Math.PI), face, [x, y, 1.96]);
-    d.ring(r, 0.007, [x, y, 1.955], m.trim);
-    if (attitude) {
-      d.add(new T.CircleGeometry(r * 0.89, 24, 0, Math.PI).rotateY(Math.PI), sky, [x, y, 1.95]);
-      d.add(new T.CircleGeometry(r * 0.89, 24, Math.PI, Math.PI).rotateY(Math.PI), earth, [
-        x,
-        y,
-        1.95,
-      ]);
-      for (const j of [-2, -1, 1, 2])
-        d.box([r * 0.55, 0.002, 0.002], [x, y + j * r * 0.18, 1.945], ink);
-    }
-    for (let i = 0; i < 24; i++) {
-      const a = (-0.25 + (i * 1.5) / 23) * Math.PI;
-      d.rod(
-        [x + Math.cos(a) * r * 0.76, y + Math.sin(a) * r * 0.76, 1.947],
-        [x + Math.cos(a) * r * 0.88, y + Math.sin(a) * r * 0.88, 1.947],
-        0.0013,
-        ink,
-      );
-    }
-    if (!attitude)
-      for (let i = 0; i < 5; i++) {
-        const a = (-0.25 + (i * 1.5) / 4) * Math.PI;
-        d.text(
-          source === 'heading' ? ['E', 'S', 'W', 'N', 'E'][i] : String(i * 2),
-          [x + Math.cos(a) * r * 0.59, y + Math.sin(a) * r * 0.59, 1.944],
-          r * 0.15,
-          Math.PI,
-          ink,
-        );
-      }
-    if (['power', 'rpm'].includes(source))
-      for (let i = 0; i < 10; i++) {
-        const a = 0.15 + i * 0.09,
-          b = a + 0.07;
-        d.rod(
-          [x + Math.cos(a) * r * 0.91, y + Math.sin(a) * r * 0.91, 1.943],
-          [x + Math.cos(b) * r * 0.91, y + Math.sin(b) * r * 0.91, 1.943],
-          0.0028,
-          d.green,
-        );
-      }
-    d.text(name, [x, y - r * 0.32, 1.943], r * 0.16, Math.PI, ink);
-    const n = group(panelGroup, `206-${name.replaceAll(' ', '-')}-pointer`, [x, y, 1.94]),
-      nd = detailKit(n, 'pointer');
-    if (attitude) nd.box([r * 1.15, 0.004, 0.003], [0, 0, 0], nd.amber);
-    else nd.rod([0, -r * 0.15, 0], [0, r * 0.69, 0], 0.002, ink);
-    nd.finish();
-    bindings.push({
-      node: n.name,
-      source,
-      property: 'rotation',
-      axis: 'z',
-      // +Z rotation is clockwise on these -Z faces: the horizon bar turns against the bank.
-      scale: attitude
-        ? -1
-        : source === 'airspeed'
-          ? 0.044
-          : source === 'altitude'
-            ? 0.0206
-            : source === 'heading'
-              ? -1
-              : 3.8,
-      offset: attitude ? 0 : -1.8,
-    });
-    for (const sx of [-1, 1])
-      for (const sy of [-1, 1])
-        d.add(new T.CircleGeometry(0.002, 5).rotateY(Math.PI), m.metal, [
-          x + sx * r * 0.98,
-          y + sy * r * 0.98,
-          1.959,
-        ]);
-  };
-  const gauges = [
-    ['ENG OIL', 0.18, 1.334, 0.064, 'rpm'],
-    ['TORQUE', 0.027, 1.333, 0.064, 'power'],
-    ['KNOTS', -0.153, 1.307, 0.085, 'airspeed'],
-    ['ATT', -0.346, 1.307, 0.085, 'roll', true],
-    ['ALT', -0.535, 1.307, 0.077, 'altitude'],
-    ['XMSN', 0.169, 1.187, 0.064, 'rpm'],
-    ['TEMP', 0.011, 1.191, 0.064, 'power'],
-    ['RPM', -0.176, 1.128, 0.085, 'rpm'],
-    ['HDG', -0.382, 1.127, 0.085, 'heading'],
-    ['CLIMB', -0.576, 1.151, 0.061, 'verticalSpeed'],
-    ['FUEL', 0.156, 1.035, 0.07, 'power'],
-    ['N1', 0.006, 1.045, 0.064, 'rpm'],
-    ['VOR', -0.204, 0.928, 0.081, 'heading'],
-    ['ADF', -0.41, 0.938, 0.081, 'heading'],
-    ['TURN', -0.588, 1.022, 0.054, 'yaw'],
-    ['FUEL PSI', 0.149, 0.876, 0.065, 'power'],
-  ];
-  for (const g of gauges) gauge(...g);
-  d.box([0.13, 0.09, 0.006], [-0.019, 0.898, 1.96], face);
-  d.text('12.00', [-0.019, 0.91, 1.951], 0.022, Math.PI, ink);
-  // Hydraulic-boost and governor switches on a small plate. The panel is drawn at twice life size,
-  // so these life-size parts are scaled up to match it. The engine's fuel valve switch is a control
-  // station at the panel's lower right corner (end of this function).
-  d.box([0.17, 0.12, 0.004], [0.37, 1.29, 1.96], m.trim);
-  for (const [x, label] of [
-    [0.41, 'HYD SYS'],
-    [0.33, 'GOV'],
-  ]) {
-    const sw = group(panelGroup, `206-${label.replace(' ', '-').toLowerCase()}-switch`, [
-      x,
-      1.28,
-      1.958,
-    ]);
-    sw.scale.setScalar(2);
-    const swd = detailKit(sw, sw.name);
-    switchGeometry(swd, { style: label === 'GOV' ? 'toggle' : 'guarded', palette: parts });
-    swd.finish();
-    d.text(label, [x, 1.335, 1.955], 0.014, Math.PI, d.ivory);
-  }
-  d.box([0.22, 0.16, 0.004], [0.37, 1.04, 1.959], d.ivory);
-  d.text('DANGER', [0.37, 1.07, 1.949], 0.024, Math.PI, d.red);
-  d.text('TAIL ROTOR', [0.37, 1.025, 1.949], 0.016, Math.PI, m.trim);
-  // The FUEL VALVE plate in the corner right of the ADF and under the turn coordinator (PT-HUR
-  // panel photo, and the TH-57C and AB-206 photographs): the guarded switch itself is a station.
-  d.box([0.11, 0.13, 0.004], [-0.565, 0.88, 1.976], mat('206-valve-plate', '#a3aaa8'));
-  // The glare-shield hood over the panel: deepest over the top and down the pilot's side, shallow
-  // on the left, closed off at the panel's foot (PT-HUR, PS-67 and TAM photographs). Drawn both
-  // sides so it reads from the seats and through the windscreen.
-  {
-    const rim = [
-      [-0.65, 0.9, 0.02],
-      [-0.65, 1.16, 0.13],
-      [-0.65, 1.43, 0.26],
-      [-0.62, 1.53, 0.29],
-      [-0.54, 1.56, 0.3],
-      [0.37, 1.56, 0.26],
-      [0.47, 1.5, 0.2],
-      [0.5, 1.4, 0.12],
-      [0.5, 1.12, 0.02],
-    ];
-    const cx = -0.075,
-      cy = 1.16,
-      out = ([x, y, deep], k) => {
-        const l = Math.hypot(x - cx, y - cy);
-        return [x + ((x - cx) / l) * deep * k, y + ((y - cy) / l) * deep * k, 1.98 - deep];
-      },
-      lip = rim.map((p) => out(p, 0.12));
-    for (let i = 0; i < rim.length - 1; i++) {
-      const a = [rim[i][0], rim[i][1], 1.98],
-        b = [rim[i + 1][0], rim[i + 1][1], 1.98],
-        c = lip[i + 1],
-        e = lip[i],
-        n = new T.Vector3(...b)
-          .sub(new T.Vector3(...a))
-          .cross(new T.Vector3(...c).sub(new T.Vector3(...a)));
-      quad(d, a, b, c, e, m.trim, n.toArray());
-      quad(d, a, b, c, e, m.trim, n.negate().toArray());
-    }
-    outline(d, lip, 0.018, m.trim, false);
-  }
-  const radio = group(cabin, '206-radio-pedestal', [0, 0.69, 1.61]);
-  radio.rotation.x = 0.55;
-  const rd = detailKit(radio, '206-radio');
-  rd.box([0.29, 0.42, 0.18], [0, 0, 0.065], m.trim);
-  for (let i = 0; i < 3; i++) {
-    const y = 0.13 - i * 0.125;
-    rd.box([0.26, 0.105, 0.012], [0, y, -0.034], panel);
-    rd.box([0.16, 0.037, 0.006], [0.012, y + 0.02, -0.044], face);
-    rd.text(
-      i === 0 ? '118.00' : i === 1 ? '110.50' : '1200',
-      [0, y + 0.021, -0.05],
-      0.016,
-      Math.PI,
-      rd.amber,
-    );
-    for (const x of [-0.105, 0.105])
-      rd.add(new T.CylinderGeometry(0.014, 0.014, 0.018, 8).rotateX(Math.PI / 2), m.trim, [
-        x,
-        y - 0.026,
-        -0.05,
-      ]);
-  }
-  rd.finish();
-  d.finish();
-  d = detailKit(cabin, '206-cabin');
-  for (const side of [-1, 1]) {
-    const x = side * 0.34;
-    d.box([0.43, 0.12, 0.48], [x, 0.66, 0.98], m.seat);
-    const back = d.box([0.43, 0.55, 0.09], [x, 0.97, 0.74], m.seat);
-    back.rotation.x = -0.13;
-    for (const sx of [-1, 1]) {
-      d.rod([x + sx * 0.18, 0.43, 0.79], [x + sx * 0.18, 0.62, 0.79], 0.018, m.metal);
-      d.rod([x + sx * 0.13, 1.2, 0.69], [x + sx * 0.025, 0.74, 1.12], 0.015, m.trim);
-    }
-    d.box([0.065, 0.04, 0.025], [x, 0.75, 1.12], m.metal);
-    // Bent cream-painted cyclic tube out of a floor gaiter, the black Bell grip on top (AB-206B
-    // PS-67 cockpit photo).
-    const stick = group(cabin, `206-cyclic-${side}`, [x, 0.44, 1.39]),
-      sd = detailKit(stick, 'cyclic');
-    bellCyclic(sd, {
-      path: [
-        [0, 0, 0],
-        [0, 0.2, 0.005],
-        [0, 0.33, -0.07],
-        [0, 0.44, -0.165],
-        [0, 0.52, -0.182],
-      ],
-      floor: 0.045,
-      tubeMaterial: parts.white,
-      palette: parts,
-    });
-    sd.finish();
-    bindings.push(
-      { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
-      { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.15 },
-    );
-    // Cream collective beside the seat, black twist-grip throttle and switch box on its end.
-    const collective = group(cabin, `206-collective-${side}`, [x + 0.24, 0.5, 0.82]),
-      cd = detailKit(collective, 'collective');
-    bellCollective(cd, { end: [0, 0.15, 0.44], tubeMaterial: parts.white, palette: parts });
-    cd.finish();
-    bindings.push({
-      node: collective.name,
-      source: 'power',
-      property: 'rotation',
-      axis: 'x',
-      scale: -0.4,
-    });
-    for (const k of [-1, 1]) {
-      // Paddle pedals on posts from the forward floor, raised to stand clear of it.
-      const pg = group(cabin, `206-pedal-${side}-${k}`, [x + k * 0.11, 0.68, 1.86]),
-        pd = detailKit(pg, 'pedal');
-      pedalGeometry(pd, { style: 'heli', side: k, drop: 0.06, scale: 0.92, palette: parts });
-      pd.finish();
-      bindings.push({
-        node: pg.name,
-        source: 'yawInput',
-        property: 'position',
-        axis: 'z',
-        scale: -k * 0.04,
-      });
-    }
-  }
-  // Three-place rear bench and roof switch strip, separate from the engine cowling.
-  d.box([1.22, 0.11, 0.44], [0, 0.65, -0.4], m.seat);
-  d.box([1.22, 0.55, 0.08], [0, 0.96, -0.63], m.seat);
-  // Aft cabin bulkhead behind the bench, on the fuselage section at that station: without it
-  // the cabin looked straight back through the baggage bay to the tail boom root.
-  {
-    const [w, b, t] = [0.6471, 0.3214, 1.6385],
-      upper = t - Math.min(0.12, (t - b) * 0.22),
-      lower = b + Math.min(0.13, (t - b) * 0.22);
-    sheet(
+  // The seat structure right across the cabin, and behind it the bulkhead with the control
+  // column that takes the push-pull rods up to the rotor.
+  consoleBlock(d, {
+    profile: [
+      [0.66, deck - 0.01],
+      [1.2, deck - 0.01],
+      [1.17, 0.598],
+      [0.66, 0.6],
+    ],
+    width: 1.236,
+    bevel: 0.012,
+    material: wall,
+  });
+  consoleBlock(d, {
+    profile: [
+      [0.615, deck - 0.01],
+      [0.662, deck - 0.01],
+      [0.625, 1.06],
+      [0.585, 1.06],
+    ],
+    width: 1.236,
+    bevel: 0.012,
+    material: wall,
+  });
+  consoleBlock(d, {
+    profile: [
+      [0.47, deck - 0.01],
+      [0.64, deck - 0.01],
+      [0.6, 1.08],
+      [0.6, 1.69],
+      [0.47, 1.69],
+    ],
+    width: 0.2,
+    bevel: 0.014,
+    material: wall,
+  });
+  for (const side of [-1, 1])
+    treadPlate(
       d,
       [
-        [0, t],
-        [w * 0.83, t - 0.015],
-        [w, upper],
-        [w, lower],
-        [w * 0.68, b],
-        [-w * 0.68, b],
-        [-w, lower],
-        [-w, upper],
-        [-w * 0.83, t - 0.015],
-      ].map(([x, y]) => [x * 0.985, 1.0 + (y - 1.0) * 0.985, -0.68]),
-      m.seat,
-      [0, 0, 1],
+        [side * 0.34 - 0.17, 1.24],
+        [side * 0.34 + 0.17, 1.24],
+        [side * 0.34 + 0.17, 1.48],
+        [side * 0.34 - 0.17, 1.48],
+      ],
+      deck,
+      tread,
+      welt,
     );
-  }
-  for (const x of [-0.4, 0, 0.4])
-    d.rod([x - 0.12, 1.2, -0.67], [x + 0.12, 0.72, -0.16], 0.018, m.trim);
-  // Overhead console just under the roof (at 1.68 its top edge showed through the skin): two rows
-  // of circuit-breaker buttons aft, the battery, generator and lighting switches forward.
-  d.box([0.19, 0.035, 0.46], [0, 1.665, 0.58], m.trim);
-  for (let i = 0; i < 7; i++)
-    for (const x of [-0.045, 0.045])
-      d.add(new T.CylinderGeometry(0.0055, 0.0055, 0.008, 10), m.metal, [
-        x,
-        1.644,
-        0.38 + i * 0.033,
-      ]);
+  for (const side of [-1, 1])
+    crewSeat(d, 'bench', {
+      at: [side * 0.34, 0.72, 0.87],
+      places: 1,
+      width: 0.42,
+      floor: 0.13,
+      back: 0.58,
+      headrest: false,
+      palette: { cushion, trim: welt, shell, strap: belt },
+    });
+  crewSeat(d, 'bench', {
+    at: [0, 0.72, -0.5],
+    places: 3,
+    width: 0.385,
+    floor: 0.235,
+    back: 0.56,
+    headrest: false,
+    palette: { cushion, trim: welt, shell, strap: belt },
+  });
   d.finish();
-  const over = detailKit(cabin, '206-overhead-switches'),
-    down = [Math.PI / 2, Math.PI, 0];
-  for (const [x, z] of [
-    [-0.055, 0.66],
-    [-0.055, 0.73],
-    [0.055, 0.66],
-  ]) {
-    const sw = group(cabin, `206-overhead-switch-${x}-${z}`, [x, 1.6475, z]);
-    sw.rotation.set(...down);
-    const swd = detailKit(sw, sw.name);
-    switchGeometry(swd, { style: 'toggle', palette: parts });
-    swd.finish();
+
+  // The instrument panel, laid out from the PT-HUR photograph: `at` takes its positions in the
+  // half-metre board's own units, 1 across being 0.5 m.
+  d = detailKit(cabin, '206-instrument-panel');
+  const z = 1.73,
+    at = (x, y, dz = -0.004) => [0.0375 + x / 2, 0.52 + y / 2, z + dz],
+    board = [
+      [0.255, 0.9],
+      [0.281, 0.904],
+      [0.2875, 0.93],
+      [0.2875, 1.235],
+      [0.281, 1.27],
+      [0.262, 1.293],
+      [0.23, 1.304],
+      [0, 1.308],
+      [-0.218, 1.304],
+      [-0.25, 1.293],
+      [-0.27, 1.27],
+      [-0.277, 1.235],
+      [-0.277, 0.93],
+      [-0.27, 0.904],
+      [-0.245, 0.9],
+    ];
+  // The hood is a deep shell over the top and all down the copilot's side; on the pilot's side
+  // it ends in a rounded corner two thirds of the way down.
+  instrumentCase(d, {
+    outline: board,
+    z,
+    deep: 0.16,
+    thickness: 0.016,
+    face: panel,
+    hood: m.trim,
+    over: (x, y) =>
+      x > 0 ? 0.03 + 0.065 * smoothstep(0.92, 1.0, y) : 0.004 + 0.091 * smoothstep(1.0, 1.09, y),
+  });
+  // The black strip under the hood with the annunciators.
+  sheet(
+    d,
+    [[0.2865, 1.236], ...board.slice(3, 12).map(([x, y]) => [x * 0.996, y]), [-0.276, 1.236]].map(
+      ([x, y]) => [x, y, z - 0.001],
+    ),
+    m.trim,
+    [0, 0, -1],
+  );
+  switchPanel(cabin, '206-annunciators', {
+    at: [-0.018, 1.268, z - 0.004],
+    size: [0.375, 0.038],
+    rows: [
+      [
+        '!ENG OUT',
+        '!ROTOR LOW',
+        'TRANS PRESS',
+        'TRANS TEMP',
+        'BATT TEMP',
+        '!BATT HOT',
+        'GEN FAIL',
+        'FUEL FILTER',
+        'FUEL LOW',
+      ],
+      [
+        'TRANS CHIP',
+        'ENG CHIP',
+        'T/R CHIP',
+        'FUEL PUMP',
+        'BAGG DOOR',
+        'LITTER DOOR',
+        'SC FAIL',
+        'ENG ICE',
+        'SPARE',
+      ],
+    ].map((row) => row.map((text) => `A ${text}`)),
+    colour: '#1b2022',
+    screws: false,
+    depth: 0.003,
+    detail: 0.65,
+  });
+  const ins = instrumentGeometry(cabin, '206'),
+    signals = heliSignals('206', ins.derived),
+    dials = heliDials(ins, signals);
+  placard(cabin, '206-radio-call', [0.213, 1.268, z - 0.0025], 0.066, 0.031, {
+    face: '#111516',
+    ink: '#e6e6dc',
+    lines: [
+      ['OPERATION', 4.6, -7],
+      ['DAY / NIGHT VFR', 6, 5.5],
+    ],
+  });
+  dials.oil('engine-oil', at(0.18, 1.32), 0.032);
+  dials.torque('torque', at(0.027, 1.32), 0.032);
+  dials.airspeed('airspeed', at(-0.151, 1.303), 0.0405);
+  ins.attitude('attitude', at(-0.341, 1.303), 0.0405);
+  ins.altimeter('altimeter', at(-0.512, 1.303, -0.004), 0.0385, signals.feet);
+  dials.oil('transmission-oil', at(0.18, 1.178), 0.032, {
+    caption: 'XMSN OIL',
+    pressure: 5.5,
+    temperature: 7,
+  });
+  dials.temperature('turbine-temperature', at(0.027, 1.178), 0.032);
+  dials.dualTach('tachometer', at(-0.166, 1.121), 0.0405);
+  ins.directional('heading', at(-0.359, 1.121), 0.0405, signals.trueHeading);
+  dials.climb('climb', at(-0.518, 1.151), 0.029);
+  const sources = fuelSignals('206', ins.derived, { fuelGallons: 1 / JET_FUEL_KG });
+  dials.quantity('fuel-quantity', at(0.17, 1.03), 0.034, '206.fuelGallons', {
+    caption: 'FUEL GAL',
+    max: 100,
+    step: 20,
+    green: [10, 91],
+    limit: 0,
+  });
+  dials.gasProducer('gas-producer', at(0.02, 1.036), 0.032);
+  ins.navigation('vor', at(-0.18, 0.937), 0.0395, 'VOR');
+  ins.navigation('adf', at(-0.37, 0.943), 0.0395, 'ADF');
+  ins.turnAndSlip('turn', at(-0.518, 1.026), 0.027, {
+    turn: signals.rightYawRate,
+    slip: 'sideslip',
+    coordinator: false,
+  });
+  dials.steady('fuel-pressure', at(0.16, 0.882), 0.0325, {
+    caption: 'FUEL PSI',
+    max: 30,
+    step: 10,
+    reading: 14,
+    green: [4, 25],
+    limit: 25,
+  });
+  // The digital clock in its round case.
+  d.add(
+    place(new T.CylinderGeometry(0.0265, 0.0285, 0.007, 24), at(0.004, 0.888, -0.0035), [
+      -Math.PI / 2,
+      0,
+      0,
+    ]),
+    m.trim,
+  );
+  glassScreen(cabin, '206-chronometer', {
+    at: at(0.004, 0.9, -0.0085),
+    size: [0.034, 0.013],
+    page: 'text',
+    style: 'mono',
+    lines: ['10:24'],
+    bezel: {
+      width: 0.002,
+      depth: 0.002,
+      buttons: [
+        [-0.009, -0.0155, 0.006, 0.005],
+        [0.009, -0.0155, 0.006, 0.005],
+      ],
+      keyColour: '#3c6f9a',
+    },
+  });
+  // Down the copilot's edge: locator beacon, caution test, the tail rotor and weight placards.
+  switchPanel(cabin, '206-elt', {
+    at: [0.255, 1.186, z - 0.003],
+    size: [0.038, 0.07],
+    rows: [['P ELT'], ['G ARM'], ['P 121.5']],
+    weights: [0.5, 1.4, 0.4],
+    colour: '#1b2022',
+    screws: false,
+    depth: 0.003,
+  });
+  switchPanel(cabin, '206-hydraulics', {
+    at: [0.206, 1.17, z - 0.003],
+    size: [0.044, 0.1],
+    rows: [['T HYD SYS'], ['T GOV'], ['B TOT TEST']],
+    colour: '#7c8583',
+    ink: '#14191a',
+    screws: false,
+    depth: 0.003,
+  });
+  placard(cabin, '206-tail-rotor-placard', [0.2275, 1.066, z - 0.0015], 0.1, 0.07, {
+    lines: [
+      ['DANGER', 9, -26, '#a92a20'],
+      ['TAIL ROTOR', 4.6, -15],
+    ],
+    // The boom and the disc to keep clear of.
+    art: `<g fill="none" stroke="#1b1f20" stroke-width="1.3"><ellipse cx="-22" cy="13" rx="17" ry="11"/><path d="M-8 9L26 1M-8 17L26 5"/></g><circle cx="33" cy="4" r="10" fill="none" stroke="#a92a20" stroke-width="3"/>`,
+  });
+  placard(cabin, '206-limits-placard', [0.2055, 0.964, z - 0.0015], 0.112, 0.044, {
+    face: '#9c332a',
+    ink: '#efece2',
+    lines: [
+      ['THIS HELICOPTER MUST BE OPERATED', 3.6, -13],
+      ['IN COMPLIANCE WITH THE OPERATING', 3.6, -4.5],
+      ['LIMITATIONS IN THE FLIGHT MANUAL', 3.6, 4],
+      ['MINIMUM PILOT WEIGHT 170 LB', 3.6, 13],
+    ],
+  });
+  placard(cabin, '206-fuel-valve-plate', [0.0375 - 0.545 / 2, 0.955, z - 0.0008], 0.052, 0.062, {
+    face: '#a9afac',
+    lines: [],
+  });
+  d.finish();
+
+  // The T's stem: a console from the foot of the panel to the floor with the radios on its slope.
+  d = detailKit(cabin, '206-console');
+  const top = [1.7, 0.895],
+    foot = [1.43, 0.535],
+    lean = Math.atan2(top[0] - foot[0], top[1] - foot[1]);
+  consoleBlock(d, {
+    profile: [foot, top, [1.86, 0.9], [1.93, 0.7], [1.93, 0.47], [1.415, 0.47]],
+    x: 0.018,
+    width: 0.196,
+    bevel: 0.01,
+    material: m.trim,
+  });
+  const stack = group(cabin, '206-radio-console', [0.018, top[1], top[0]]);
+  stack.rotation.x = lean;
+  avionicsStack(
+    stack,
+    '206-radio',
+    [
+      ['audio', {}],
+      ['gns430', {}],
+      ['navcom', { lines: ['118.30 121.90  110.50 113.90'] }],
+      ['adf', {}],
+      ['transponder', {}],
+    ],
+    { at: [0, -0.018, -0.004], rotation: [0, 0, 0], gap: 0.003, colour: '#1c2022' },
+  );
+  switchPanel(stack, '206-console-switches', {
+    at: [0, -0.345, -0.004],
+    size: [0.159, 0.1],
+    rows: [
+      ['T PITOT HT', 'T ANTI ICE', 'T DEFOG', 'T CAUT DIM'],
+      ['C ADF', 'C NAV', 'C COM', 'C XPDR'],
+    ],
+    detail: 0.5,
+  });
+  d.finish();
+
+  for (const side of [-1, 1]) {
+    const x = side * 0.34;
+    // Bent cream-painted cyclic tube out of a floor gaiter, the black Bell grip on top (AB-206B
+    // PS-67 cockpit photo).
+    crewControl(cabin, bindings, 'cyclic', `206-cyclic-${side}`, [x, 0.44, 1.39], (kit) =>
+      bellCyclic(kit, {
+        path: [
+          [0, 0, 0],
+          [0, 0.2, 0.005],
+          [0, 0.33, -0.07],
+          [0, 0.44, -0.165],
+          [0, 0.52, -0.182],
+        ],
+        floor: 0.045,
+        tubeMaterial: parts.white,
+        palette: parts,
+      }),
+    );
+    // Collective out of the seat structure at the pilot's left, black twist grip and switch box.
+    crewControl(
+      cabin,
+      bindings,
+      'collective',
+      `206-collective-${side}`,
+      [x + 0.24, 0.63, 0.78],
+      (kit) =>
+        bellCollective(kit, { end: [0, 0.12, 0.44], tubeMaterial: parts.white, palette: parts }),
+    );
+    footPedals(cabin, bindings, (k) => `206-pedal-${side}-${k}`, [x, 0.68, 1.84], 0.105, {
+      tubular: { drop: 0.14, steel: m.metal, rubber: parts.tread },
+    });
   }
-  for (const [x, z, label] of [
-    [-0.055, 0.7, 'BATT  GEN'],
-    [0.055, 0.7, 'LTS'],
-  ]) {
-    // Facing down, read with the nose up the page.
-    over.text(label, [x, 1.646, z], 0.008, 0, over.ivory).rotation.set(Math.PI / 2, 0, 0);
+  // What the pedals stand in: a low housing across each toe board.
+  d = detailKit(cabin, '206-pedal-housings');
+  for (const side of [-1, 1])
+    d.add(
+      place(roundedBox([0.32, 0.055, 0.13], 0.012, 1, 2), [side * 0.34, toe(1.84) + 0.024, 1.85]),
+      m.trim,
+    );
+  d.finish();
+
+  // Door fittings stay below the eye line, clear of the glass.
+  d = detailKit(cabin, 'cockpit-side-trim');
+  for (const side of [-1, 1]) {
+    doorCard(d, {
+      side,
+      wall: side206,
+      inset: 0.03,
+      corners: [
+        [1.6, 0.6],
+        [1.52, 0.8],
+        [1.0, 0.79],
+        [1.0, 0.56],
+      ],
+      material: welt,
+    });
+    doorFittings(d, {
+      side,
+      wall: side206,
+      inset: 0.03,
+      pull: [
+        [1.2, 0.845],
+        [1.02, 0.845],
+      ],
+      latch: [1.34, 0.86, -0.1],
+      pocket: [1.48, 1.12, 0.6, 0.77],
+      metal: m.metal,
+      dark: m.trim,
+      material: welt,
+    });
   }
-  over.finish();
+  d.finish();
+
+  // Overhead console between the crew, aft against the control column: breakers and switches.
+  d = detailKit(cabin, '206-overhead');
+  overheadPanel(cabin, d, '206-overhead-panel', {
+    at: [0, 1.638, 0.86],
+    size: [0.2, 0.42],
+    drop: 0.045,
+    box: m.trim,
+    title: 'ELECTRICAL',
+    rows: [
+      ['C START', 'C IGN', 'C FUEL', 'C GEN', 'C XMSN', 'C TRQ'],
+      ['C LTS', 'C ANTI', 'C NAV', 'C COM', 'C ICS', 'C XPDR'],
+      ['C TEMP', 'C HYD', 'C CAUT', 'C DEFOG', 'C AUX', 'C HOIST'],
+      ['T BATT', 'T GEN', 'T AVION', 'T INV'],
+      ['T POS LT', 'T A-COLL', 'k INSTR', 'T FUEL PUMP'],
+    ],
+    weights: [1, 1, 1, 1.25, 1.25],
+    detail: 0.34,
+  });
+  d.finish();
+  whiskyCompass(cabin, '206', ins, {
+    at: [-0.03, 1.5, 1.86],
+    size: 0.027,
+    mount: [0, 1.575, 1.86],
+    source: signals.trueHeading,
+  });
   // The fuel valve switch, guarded under its red cover, on its plate at the instrument panel's
   // lower right corner in front of the pilot (PT-HUR panel photograph; the TH-57C and AB-206
-  // photographs agree): the engine runs only with it open. The panel group's half scale puts the
-  // plate's face at z 1.974 there at 0.74 + 1.974 / 2.
+  // photographs agree): the engine runs only with it open.
   const stations = [
     {
       action: 'engine',
       style: 'guarded',
-      at: [0.0375 - 0.565 / 2, 0.52 + 0.905 / 2, 0.74 + 1.974 / 2],
+      at: [0.0375 - 0.545 / 2, 0.964, z - 0.004],
       label: 'FUEL VALVE',
       labelAt: [0, -0.024, -0.001],
       labelHeight: 0.0055,
     },
   ];
-  return { nodes: ['cockpit'], bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...ins.bindings, ...bindings],
+    derived: ins.derived,
+    sources,
+    stations,
+  };
 }

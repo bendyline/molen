@@ -69,10 +69,12 @@ it('keeps C-5M displays, four engine readings and swept control hinges consisten
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(node(`rpm-${i + 1}`).rotation.z).toBeCloseTo(-2.2 + rpm * 4, 7);
-  for (const side of ['pilot', 'copilot'])
-    expect(node(`${side}-horizon-bank`).rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+  // The engines, attitude and heading are pages on the six displays; the dials beside them turn.
+  const pages = c.aircraft.spec.visual.displays.map((d) => d.page);
+  expect(pages.filter((p) => p === 'engine')).toHaveLength(1);
+  for (const page of ['pfd', 'nd']) expect(pages.filter((p) => p === page)).toHaveLength(2);
+  expect(node('standby-speed').rotation.z).toBeCloseTo(-1.7 + (4.1 * 150) / 300, 7);
+  expect(node('standby-compass-card').visible).toBe(true);
   const hinges = [
     'flap-1-0',
     'flap-1-1',
@@ -130,11 +132,11 @@ it('keeps C-5M displays, four engine readings and swept control hinges consisten
     for (const j of [0, 1]) expect(node(`main-gear-${side}-${j}`).visible).toBe(false);
   expect(node('gear-down').visible).toBe(false);
   update({ engine1: undefined }, 60);
-  expect(node('rpm-1').visible).toBe(false);
-  expect(node('rpm-2').visible).toBe(true);
+  expect(node('brake-pressure').visible).toBe(false);
+  expect(node('hydraulic-pressure').visible).toBe(true);
   visual.update({}, 70);
-  expect(node('pilot-horizon-bank').visible).toBe(false);
-  expect(node('copilot-horizon-bank').visible).toBe(false);
+  for (const n of ['standby-speed', 'standby-vsi', 'standby-compass-card'])
+    expect(node(n).visible, n).toBe(false);
   expect(c.aircraft.spec.visual.rotors.map((r) => r.engine)).toEqual([
     'engine-1',
     'engine-2',

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abu_simbel",
+  "kind": "static-structure",
+  "title": "Abu Simbel temples",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abu_simbel",
+        "output": "assets/places/se/sey/abu_simbel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:206ccaadec14ab9dbaeeb3518e6ec65f32413b0a3dfa59258e0f3447ac03d079"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abu_simbel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

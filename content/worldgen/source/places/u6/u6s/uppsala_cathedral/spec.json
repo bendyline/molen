@@ -1,0 +1,403 @@
+{
+  "id": "uppsala_cathedral",
+  "planId": "uppsala_cathedral",
+  "title": "Uppsala Cathedral",
+  "assetId": "molen.worldgen.structure.uppsala_cathedral",
+  "wikidataId": "Q850042",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 17.633661,
+    "latitude": 59.858153
+  },
+  "visualBrief": "Sweden's great brick cathedral, French High Gothic in plan, with the twin spires Helgo Zettervall gave it in 1893. Two buttressed west towers with deep belfry openings carry black octagonal needles, sprinkled with stars and ringed with lucarnes, over brick gables; the bay between them holds the gabled limestone portal, a great rose and an open arcade under a small gable. The nave stands between aisles with sloping brick flyers over dark green copper roofs, the transept rises as high as the nave with a tall recessed window to the south and a limestone front with a portal and a second rose to the north, a slender black flèche stands on the crossing, and five polygonal chapels ring the choir.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/uppsala_cathedral/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Uppsala_domkyrka,_flygbild.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_fa%C3%A7ade_of_the_Uppsala_Cathedral.jpg",
+    "https://commons.wikimedia.org/wiki/File:0063Uppsala_domkyrka.jpg",
+    "https://commons.wikimedia.org/wiki/File:Uppsala_Cathedral_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023_Exterior_of_Uppsala_Cathedral_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Uppsala_Cathedral_(51515351388).jpg",
+    "https://en.wikipedia.org/wiki/Uppsala_Cathedral"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and heights of the mapped OpenStreetMap building and its parts: towers 59.7 m (35185142075263, 35185142075267), spires 118.7 m (35185142431755, 35185142431756), nave, transept and choir 37 m (35185142431764, 35185142431763, 35185142431766), aisles 19 m, chapels 17 m, fleche 77 m (35185142075265); buttresses in the outline 35185142030378",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Height 118.7 m, length 118.7 m, width 45 m; brick with limestone details, 1270s to 1435, west spires and fleche by Helgo Zettervall 1885-1893",
+      "source": "https://en.wikipedia.org/wiki/Uppsala_Cathedral"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 24.3,
+    "anchor": [
+      17.633661,
+      59.858153
+    ],
+    "heading": -0.004049,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      17.6324964,
+      59.8578873,
+      17.6347169,
+      59.858417
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -65,
+          -24.5
+        ],
+        [
+          -10,
+          -24.5
+        ],
+        [
+          -10,
+          -29.3
+        ],
+        [
+          8.6,
+          -29.3
+        ],
+        [
+          8.6,
+          -26.5
+        ],
+        [
+          34,
+          -26.5
+        ],
+        [
+          44.5,
+          -21.5
+        ],
+        [
+          49.8,
+          -11.5
+        ],
+        [
+          59,
+          -6
+        ],
+        [
+          59,
+          6
+        ],
+        [
+          50,
+          16.5
+        ],
+        [
+          44.5,
+          21.5
+        ],
+        [
+          34.5,
+          26.5
+        ],
+        [
+          12.5,
+          26.5
+        ],
+        [
+          7.5,
+          29.5
+        ],
+        [
+          -7.5,
+          29.5
+        ],
+        [
+          -12.5,
+          24.6
+        ],
+        [
+          -65,
+          24.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/?mlat=59.85815&mlon=17.63366",
+    "notes": "The crossing stands at the anchor; the heading runs along the mapped nave. Towers, transept, choir chapels and buttresses follow the mapped parts (footprint.json). The site is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u6/u6s/uppsala_cathedral/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "spire": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "spire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -190,
+        35,
+        -60
+      ],
+      "lookAt": [
+        -40,
+        48,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast-choir",
+      "position": [
+        120,
+        45,
+        105
+      ],
+      "lookAt": [
+        5,
+        30,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-transept",
+      "position": [
+        -10,
+        30,
+        -120
+      ],
+      "lookAt": [
+        -5,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "towers",
+      "position": [
+        -120,
+        75,
+        70
+      ],
+      "lookAt": [
+        -48,
+        65,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights of the fronts are read from photographs and scaled between the mapped levels, not surveyed.",
+    "The spires' stars, lucarnes and crockets are reduced in number; portal sculpture, window glass and brick ornament finer than about 0.2 m are omitted.",
+    "The church is drawn without the scaffolding of the renovation that began in 2021.",
+    "The ground around the church slopes about 4 m in the elevation data, part of it the church itself; the site is levelled, so the lawns at the northeast corner bank down by 2 to 3 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63.400001525878906,
+      -1.2000000476837158,
+      -27.399999618530273
+    ],
+    "max": [
+      57.262359619140625,
+      118.69999694824219,
+      26.799999237060547
+    ]
+  },
+  "size": [
+    120.66236114501953,
+    119.8999969959259,
+    54.19999885559082
+  ],
+  "mesh": {
+    "triangles": 22819,
+    "vertices": 45085,
+    "materials": 6,
+    "bytes": 1900528,
+    "sha256": "sha256:bcc48e0071f101d94871dfb881261c4005445729361a2ef56c81a491983d2314"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

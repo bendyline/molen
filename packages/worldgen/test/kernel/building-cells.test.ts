@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { generateBuilding } from '../../src/kernel/building';
 import {
   CELL_VERTEX_STRIDE,
@@ -7,9 +7,12 @@ import {
   QUANTIZED_MAX,
 } from '../../src/kernel/building-cells';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
-import { FLAT_GROUND, type Vec2 } from '../../src/kernel/types';
+import { FLAT_GROUND, type RGB, type Vec2 } from '../../src/kernel/types';
 import { createTestPack } from '../helpers/pack';
 import { SHAPES, translate } from '../helpers/shapes';
+
+/** Node 22, which CI also runs, has no `Float16Array`: cells there keep 32-bit coordinates. */
+const HALF_FLOATS = 'Float16Array' in globalThis;
 
 const pack = await createTestPack();
 const style = pack.archstyles['test.pack.house'];
@@ -86,7 +89,7 @@ describe('prepared building cells', () => {
         expect(length).toBeLessThan(1.02);
       }
     }
-    expect(bytes / vertices).toBe(24);
+    expect(bytes / vertices).toBe(HALF_FLOATS ? 20 : 24);
     // Every source position survives to within half a quantization step.
     const decodedSet: number[][] = cells.flatMap((cell) =>
       Array.from({ length: cell.positions.length / CELL_VERTEX_STRIDE }, (_, vertex) =>
@@ -121,5 +124,93 @@ describe('prepared building cells', () => {
         .reduce((sum, group) => sum + group.count, 0);
       expect(cell.structuralIndices.length).toBe(structural);
     }
+  });
+
+  describe('texture coordinates', () => {
+    const color: RGB = [1, 1, 1];
+    /** A wall's quad `width` x 3 m whose texture starts at (u, v), one repeat a meter. */
+    function wall(out: MeshBufferBuilder, slot: 'wall' | 'window', x: number, u: number, v = 0) {
+      const width = 4;
+      out.addQuad(
+        slot,
+        `test:${slot}`,
+        [
+          [x, 0, 0],
+          [x + width, 0, 0],
+          [x + width, 3, 0],
+          [x, 3, 0],
+        ],
+        [0, 0, 1],
+        [
+          [u, v],
+          [u + width, v],
+          [u + width, v + 3],
+          [u, v + 3],
+        ],
+        color,
+      );
+    }
+    /** Each vertex's coordinates in its cell, by the position it is at. */
+    function coordinates(cell: PreparedBuildingCell, slot: string): Map<string, number[]> {
+      const found = new Map<string, number[]>();
+      for (const group of cell.groups.filter((g) => g.slot === slot))
+        for (const v of cell.indices.subarray(group.start, group.start + group.count)) {
+          const at = [0, 1].map((axis) =>
+            Math.round(
+              (cell.center[axis] as number) +
+                ((cell.positions[v * CELL_VERTEX_STRIDE + axis] as number) / QUANTIZED_MAX) *
+                  cell.positionScale,
+            ),
+          );
+          found.set(at.join(), [cell.uvs[v * 2] as number, cell.uvs[v * 2 + 1] as number]);
+        }
+      return found;
+    }
+    const only = (cells: PreparedBuildingCell[]): PreparedBuildingCell => {
+      expect(cells).toHaveLength(1);
+      return cells[0] as PreparedBuildingCell;
+    };
+
+    it('moves each piece by whole repeats to around 0, and all of it together', () => {
+      const out = new MeshBufferBuilder();
+      wall(out, 'wall', 0, 1000.3, -700.6);
+      wall(out, 'wall', 10, 0.25);
+      const found = coordinates(only(prepareBuildingCells(out.finalize(), 512)), 'wall');
+      expect(found.size).toBe(8);
+      for (const [x, u, v] of [
+        [0, 1000.3, -700.6],
+        [10, 0.25, 0],
+      ] as const) {
+        const [u0, v0] = found.get(`${x},0`) as [number, number];
+        // The same place in the texture, as near as a half float of a few repeats tells.
+        expect(Math.abs(u0 - u - Math.round(u0 - u))).toBeLessThan(1 / 512);
+        expect(Math.abs(v0 - v - Math.round(v0 - v))).toBeLessThan(1 / 512);
+        const [u1, v1] = found.get(`${x + 4},3`) as [number, number];
+        expect(u1 - u0).toBeCloseTo(4, 2);
+        expect(v1 - v0).toBeCloseTo(3, 2);
+        for (const value of [u0, v0, u1, v1]) expect(Math.abs(value)).toBeLessThanOrEqual(2.5);
+      }
+    });
+
+    it('keeps the numbers of window cells, which the night lights by', () => {
+      const out = new MeshBufferBuilder();
+      wall(out, 'window', 0, 288, 41);
+      wall(out, 'window', 10, -37, 0);
+      const found = coordinates(only(prepareBuildingCells(out.finalize(), 512)), 'window');
+      expect(found.get('0,0')).toEqual([288, 41]);
+      expect(found.get('4,3')).toEqual([292, 44]);
+      expect(found.get('10,0')).toEqual([-37, 0]);
+      expect(found.get('14,3')).toEqual([-33, 3]);
+    });
+
+    it('keeps 32-bit coordinates where the engine has no half floats', () => {
+      vi.stubGlobal('Float16Array', undefined);
+      try {
+        for (const cell of prepareBuildingCells(street(), 256))
+          expect(cell.uvs).toBeInstanceOf(Float32Array);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
   });
 });

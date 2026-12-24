@@ -1,3 +1,36 @@
+## @bendyline/molen-ambient [0.0.32](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.31...@bendyline/molen-ambient@0.0.32) (2026-12-24)
+
+### Bug Fixes
+
+* Architecture updates ([d406a07](https://github.com/bendyline/molen/commit/d406a07c388867f734859029b8108270af61604b))
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.30
+* **@bendyline/molen-kernel:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+* **@bendyline/molen-terrain:** upgraded to 0.0.31
+* **@bendyline/molen-client:** upgraded to 0.0.30
+
+## @bendyline/molen-ambient [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.30...@bendyline/molen-ambient@0.0.31) (2026-12-24)
+
+### Bug Fixes
+
+* Content updates ([834fcfa](https://github.com/bendyline/molen/commit/834fcfab25c7495fd38f204dd0f162656b7bf143))
+* Graphics updates ([8badaf8](https://github.com/bendyline/molen/commit/8badaf83066f83af8254ecbaa1961d88ef186045))
+* More gfx work ([001a158](https://github.com/bendyline/molen/commit/001a1582d257d5b658a3533621a7b5314a2d2353))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.29
+* **@bendyline/molen-kernel:** upgraded to 0.0.22
+* **@bendyline/molen-schema:** upgraded to 0.0.20
+* **@bendyline/molen-terrain:** upgraded to 0.0.30
+* **@bendyline/molen-client:** upgraded to 0.0.29
+
 ## @bendyline/molen-ambient [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.29...@bendyline/molen-ambient@0.0.30) (2026-12-22)
 
 ### Bug Fixes

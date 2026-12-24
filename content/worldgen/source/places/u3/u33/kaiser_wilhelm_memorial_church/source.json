@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaiser_wilhelm_memorial_church",
+  "kind": "static-structure",
+  "title": "Kaiser Wilhelm Memorial Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaiser_wilhelm_memorial_church",
+        "output": "assets/places/u3/u33/kaiser_wilhelm_memorial_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93aa9bdb20eef321c0d34174a37690ac9e4a58c5d2834d0a145c068654072444"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaiser_wilhelm_memorial_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

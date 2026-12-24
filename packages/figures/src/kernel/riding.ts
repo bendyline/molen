@@ -1,8 +1,42 @@
 /** Shared by the kernel, mirrored figure kind and Earth avatar renderer. No host state. */
 import { dmath as m, type Vec3 } from '@bendyline/molen-kernel/determinism';
 import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
-import type { VehicleData } from '@bendyline/molen-schema';
+import type { AircraftData, AircraftStateData, VehicleData } from '@bendyline/molen-schema';
 import type { PoseEvalOptions } from './pose';
+
+/** Meters a hanging pilot's body moves for a full pull or push of the bar, and in a brisk roll. */
+const WEIGHT_SHIFT = 0.2;
+
+/**
+ * How somebody in an aircraft's `harness` hangs (see `AircraftSpec.harness`), relative to their
+ * seat: on their feet on the ground, face down in flight, a pilot's weight following the bar.
+ * Undefined for any other aircraft or seat.
+ */
+export function harnessPose(
+  aircraft: AircraftData | undefined,
+  state: AircraftStateData | undefined,
+  seat: SeatData | undefined,
+): PoseEvalOptions['hanging'] {
+  const held = seat === undefined ? undefined : aircraft?.spec.harness?.seats[seat.id];
+  if (seat === undefined || held === undefined) return undefined;
+  const relative = (p: Vec3): Vec3 => [
+    p[0] - seat.position[0],
+    p[1] - seat.position[1],
+    p[2] - seat.position[2],
+  ];
+  const pair = ([left, right]: [Vec3, Vec3]): [Vec3, Vec3] => [relative(left), relative(right)];
+  return {
+    prone: state?.prone ?? 0,
+    hips: relative(held.hips),
+    ground: -seat.position[1],
+    grips: pair(held.grips),
+    ...(held.carry !== undefined ? { carry: pair(held.carry) } : {}),
+    shift: [
+      -WEIGHT_SHIFT * m.clamp(2 * (state?.rollRate ?? 0), -1, 1),
+      -WEIGHT_SHIFT * m.clamp(state?.elevator ?? 0, -1, 1),
+    ],
+  };
+}
 
 /**
  * The pushing foot's path beside the board, in model space, at push phase `phase` (0–1): planted

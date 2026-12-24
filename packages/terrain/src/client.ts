@@ -118,6 +118,7 @@ export {
 } from './linear-features';
 export type { ChunkGeometry, ChunkMeshOptions } from './mesh';
 export { buildChunkGeometry, lodStepForDistance } from './mesh';
+export type { TerrainMeshSimplifier } from './mesh-levels';
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
@@ -171,6 +172,7 @@ export {
   createTerrainPackageSemanticLayers,
   type TerrainPackageSemanticLayerStyle,
   type TerrainPackageSemanticLayers,
+  type TerrainStreetFitOptions,
 } from './package-semantic-client';
 export type {
   TerrainArchiveEntryInfo,
@@ -184,6 +186,7 @@ export type {
   TerrainTileArchive,
 } from './package-types';
 export {
+  TERRAIN_CONCRETE_DECK,
   TERRAIN_PAVED_AREA_TONE,
   TERRAIN_PAVED_CHROMA,
   TERRAIN_PAVING_CLASSES,
@@ -250,6 +253,7 @@ export {
   type DefaultTerrainSemanticRendererOptions,
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
+  TERRAIN_STEEP_GROUND,
   type TerrainAirfieldGround,
   type TerrainBuildingWalls,
   type TerrainSemanticMeshMaterials,
@@ -257,6 +261,7 @@ export {
   type TerrainSemanticPyramidLayerOptions,
   type TerrainSemanticTileRenderer,
   type TerrainSemanticTileSource,
+  type TerrainSteepGround,
   type TerrainUrbanGround,
   type TerrainWaterFeatureStyle,
   type TerrainWaterMaterial,
@@ -268,6 +273,7 @@ export {
   assertTerrainSemanticTile,
   createEmptyTerrainSemanticTile,
   type TerrainBridgeProfileSample,
+  type TerrainBuildingAppearance,
   type TerrainBuildingFeature,
   type TerrainLandcoverFeature,
   type TerrainPlaceFeature,
@@ -349,9 +355,11 @@ export {
   sampleTerrainTunnel,
   sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
+  type TerrainTunnelBranch,
   type TerrainTunnelClearance,
   type TerrainTunnelObjectOptions,
   type TerrainTunnelOptions,
+  type TerrainTunnelRouteSection,
   terrainTunnelCeiling,
   updateTerrainTunnelFittings,
   withTerrainTunnels,
@@ -434,6 +442,7 @@ export {
   sampleTerrainCanopy,
   type TerrainCanopyCoverage,
   type TerrainCanopyGrid,
+  type TerrainCanopyHeights,
   type TerrainCanopySource,
   terrainCanopyCoverage,
   withTerrainCanopy,
@@ -449,6 +458,21 @@ export {
   terrainClassifiedFillFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
+export {
+  TERRAIN_CLIFF_GROUND,
+  TERRAIN_CLIFF_REACH,
+  type TerrainCliffField,
+  terrainCliffField,
+} from './cliff-lines';
+export { createCoverTileEnricher, createDryBedTileEnricher } from './cover-client';
+export {
+  decodeCoverGrid,
+  TERRAIN_COVER_CLASSES,
+  type TerrainCoverGrid,
+  type TerrainCoverSource,
+  terrainCoverFeatures,
+} from './cover-grid';
+export { withTerrainDryBeds } from './dry-beds';
 export type {
   ElevationStageTiming,
   ElevationWorkerLike,
@@ -464,6 +488,18 @@ export {
   type TerrainGroundCorrection,
   terrainGroundCapsCorrection,
 } from './ground-caps';
+export { createGroundToneTileEnricher } from './ground-tone-client';
+export {
+  decodeGroundToneGrid,
+  sampleTerrainGroundTone,
+  TERRAIN_GROUND_TONE,
+  type TerrainGroundTone,
+  type TerrainGroundToneGrid,
+  type TerrainGroundToneSource,
+  terrainGroundTone,
+  terrainGroundToneShare,
+  withTerrainGroundTone,
+} from './ground-tone-grid';
 export { retireTerrainObjects } from './retire';
 export {
   createTerrainRoadGrading,
@@ -541,6 +577,7 @@ export {
   terrainWaterShoreDepth,
   terrainWaterShores,
 } from './water-depth';
+export type { TerrainBankKind } from './water-shoreline';
 export {
   createTerrainWaterStages,
   isTerrainStandingWater,
@@ -551,3 +588,12 @@ export {
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
 } from './water-stages';
+export {
+  createTerrainWaterTone,
+  decodeGroundToneWater,
+  TERRAIN_WATER_TONE,
+  type TerrainWaterTone,
+  type TerrainWaterToneCells,
+  type TerrainWaterToneOptions,
+  terrainWaterTone,
+} from './water-tone';

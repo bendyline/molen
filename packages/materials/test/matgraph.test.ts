@@ -256,6 +256,33 @@ describe('bakeMatGraph', () => {
     expect(bake([8, 4])).toBeCloseTo(bake([64, 32]), 0);
   });
 
+  it('draws a joint as wide and as deep at another size', () => {
+    const doc = validatedGraph({
+      format: 'molen/matgraph@1',
+      size: [32, 32],
+      nodes: [
+        {
+          id: 'b',
+          type: 'bricks',
+          params: { rows: 1, cols: 1, mortarWidth: 0.25, offset: 0, output: 'mask' },
+        },
+        { id: 'n', type: 'height-to-normal', input: 'b', params: { strength: 0.02 } },
+      ],
+      outputs: { normal: 'n' },
+    });
+    /** Share of a row that leans, and how far. */
+    const lean = (size: number): [number, number] => {
+      const data = bakeMatGraph(doc, { size: [size, size] }).slots.normal
+        ?.data as Uint8ClampedArray;
+      const row = Array.from({ length: size }, (_, x) =>
+        Math.abs((data[((size * size) / 2 + x) * 4] as number) - 128),
+      );
+      return [row.filter((value) => value > 1).length / size, Math.max(...row)];
+    };
+    expect(lean(32)[0]).toBeGreaterThan(0);
+    expect(lean(128)).toEqual(lean(32));
+  });
+
   it('keeps nested normal samples distinct from the center and from other outputs', () => {
     const graph = validatedGraph({
       format: 'molen/matgraph@1',

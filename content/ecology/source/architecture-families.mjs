@@ -31,29 +31,43 @@
 // graph's own color through. How a family lays out the lots it invents is in architecture-lots.mjs.
 
 /**
- * Fired clay tile in sun: orange, mottled and weathered, never tan and never brick red. Sunlit
- * roofs in photographs of Nafplio and Lisbon measure 43-55% lightness at a hue of 15-23 degrees;
- * the engine draws a tinted roof at about six tenths of its palette, so these sit at the top of
- * what a roof can be, with pale weathered tiles among them.
+ * Fired clay tile as it lies on a town: orange-brown, mottled and weathered. Every clay palette here
+ * was set in December 2026 from Sentinel-2 surface reflectance over Venice, Istanbul, Caracas and
+ * Florianopolis, whose most tiled pixels read a* 9 to 12 and b* 12 to 16, once lifted to the
+ * lightness roofs are drawn at. The palettes before it, matched to photographs (which a camera
+ * saturates), drew them at a* 26 and b* 28: towns of new orange tile.
  */
 const terracotta = [
-  '#c9774f',
-  '#c06c48',
-  '#b9603f',
-  '#cf8660',
-  '#b8755a',
-  '#d1946f',
-  '#c47a55',
-  '#a85a3e',
+  '#b38164',
+  '#aa775c',
+  '#a26c53',
+  '#bb8e73',
+  '#a57d69',
+  '#c09a80',
+  '#b08368',
+  '#93644f',
 ];
-/** Northern clay tile and concrete tile: deeper red, brown, and dark engobe. */
-const clayRed = ['#b06650', '#a25c48', '#b8735a', '#8f5f50', '#625e5c'];
-const slate = ['#5f6468', '#6b6f72', '#565b60', '#5d6a75', '#6a6068'];
+/** Northern clay tile and concrete tile: redder brown, and dark engobe. */
+const clayRed = ['#9c705e', '#8f6555', '#a57b68', '#816459', '#625e5c'];
+const slate = ['#5f6468', '#6b6f72', '#565b60', '#5d6a75', '#656264'];
 const asphalt = ['#64676b', '#716d64', '#5a5e63', '#7b7c78', '#6a5d52', '#76665a'];
-/** Painted and bare sheet: weathered zinc, oxide red, rust, green and blue. */
-const sheet = ['#7b8387', '#868c8c', '#8e4f44', '#8a5a48', '#5f7a66', '#5f7791', '#70777b'];
+/** Bare sheet, weathered from bright to dull, and some faded paint: oxide red, rust, green, blue. */
+const sheet = [
+  '#7b8387',
+  '#868c8c',
+  '#9a9f9e',
+  '#8f9492',
+  '#70777b',
+  '#845850',
+  '#846053',
+  '#667a69',
+  '#64768a',
+];
+/** Fiber-cement sheet, a common cheap roof in Brazil: pale grey new, dark with lichen old. */
+const fiberCement = ['#9c9b95', '#8b8a84', '#a9a79f', '#75756f', '#7f7d76'];
 const greyTile = ['#62686e', '#70767a', '#5a6066', '#7c8083', '#6b6660'];
 const paleDeck = ['#e4e2da', '#d6d4cb', '#c9c6ba', '#b9b3a4', '#a9a698'];
+const brightDeck = ['#f4f3ef', '#eae8e2', '#dfddd5', '#d3d1c9', '#c6c5be'];
 const dustyDeck = ['#a8987c', '#988a73', '#b8a88d', '#82786a', '#c6b79c'];
 
 export const architectureFamilies = [
@@ -181,11 +195,11 @@ export const architectureFamilies = [
       { material: 'stucco', weight: 2, colors: ['#e2dccb', '#d9c9a2', '#cfc9bc'] },
     ],
     roofs: [
-      { material: 'tile_pantile', weight: 3, colors: ['#5e5a58', '#8f5142', '#55585c', '#7d5347'] },
+      { material: 'tile_pantile', weight: 3, colors: ['#5e5a58', '#7e594d', '#55585c', '#71584e'] },
       {
         material: 'metal_standing_seam',
         weight: 3,
-        colors: ['#626b70', '#55595d', '#8e4f44', '#70777b'],
+        colors: ['#626b70', '#55595d', '#845850', '#70777b'],
       },
     ],
     pitch: [34, 45],
@@ -223,7 +237,7 @@ export const architectureFamilies = [
     ],
     roofs: [
       { material: 'slate', weight: 5, colors: slate },
-      { material: 'tile_pantile', weight: 2, colors: ['#7d5347', '#8f5142', '#6b5a52'] },
+      { material: 'tile_pantile', weight: 2, colors: ['#71584e', '#7e594d', '#6b5a52'] },
     ],
     pitch: [34, 44],
     eaves: [0.12, 0.3],
@@ -236,6 +250,115 @@ export const architectureFamilies = [
     attachedLevels: [2, 3],
     urban: 'traditional',
     pitchedLevels: 4,
+  },
+  {
+    id: 'scottish',
+    title: 'Scottish sandstone, harl and slate',
+    roofForms: { gable: 6, hip: 1 },
+    crossGable: 0.25,
+    glazing: 'sash',
+    regions: ['gb.scotland'],
+    // Grey and buff sandstone tenements and terraces, some of it red in the west, and houses in
+    // pale harl, all under slate. Brick is what is behind the harl, not what shows: the British
+    // family's drew the Old Town of Edinburgh in orange.
+    walls: [
+      {
+        material: 'stone_sandstone',
+        weight: 6,
+        colors: ['#dcdad5', '#cfcdc8', '#c2c0bb', '#e3dfd6', '#b9b6b0', '#d9cfc2', '#cfa79a'],
+      },
+      { material: 'stucco', weight: 4, colors: ['#e6e3da', '#d9d5ca', '#cbc8c0', '#e8dfca'] },
+      { material: 'masonry_rubble', weight: 1.5, colors: ['#cfccc6', '#bfbcb6', '#d8d2c8'] },
+    ],
+    roofs: [
+      { material: 'slate', weight: 8, colors: slate },
+      { material: 'tile_pantile', weight: 1, colors: ['#7e594d', '#71584e', '#6b5a52'] },
+    ],
+    pitch: [36, 45],
+    eaves: [0.1, 0.25],
+    bay: 2.7,
+    window: 1.15,
+    dormers: true,
+    chimneys: 0.9,
+    paint: ['#2e3338', '#27394a', '#5e2a27', '#2f4a3a', '#e9e6dc'],
+    partyRidge: 'between',
+    attachedLevels: [2, 3],
+    blockLevels: [3, 5],
+    urban: 'traditional',
+    pitchedLevels: 5,
+  },
+  {
+    id: 'welsh',
+    title: 'Welsh stone, render and slate',
+    roofForms: { gable: 6, hip: 1 },
+    crossGable: 0.2,
+    glazing: 'sash',
+    regions: ['gb.wales'],
+    // Pebbledash and painted render, coloured in the harbour towns, over dark local stone: slate
+    // country, so slate roofs almost without exception. Brick only as dressings.
+    walls: [
+      {
+        material: 'stucco',
+        weight: 6,
+        colors: ['#ebe8de', '#dedacd', '#cfccc2', '#e9dfc4', '#c9d2d4', '#e3c9bb', '#d8d4a8'],
+      },
+      {
+        material: 'masonry_rubble',
+        weight: 4,
+        colors: ['#c4c2be', '#b5b3b0', '#d0ccc4', '#a9a8a8'],
+      },
+      { material: 'brick', weight: 1.2, colors: ['#a86a52', '#9c5f4e', '#b98a6a'] },
+    ],
+    roofs: [
+      {
+        material: 'slate',
+        weight: 9,
+        colors: ['#5f6468', '#565b60', '#675f65', '#5a5860', '#6b6f72'],
+      },
+      { material: 'tile_pantile', weight: 0.7, colors: ['#6b5a52', '#5e5a58'] },
+    ],
+    pitch: [34, 43],
+    eaves: [0.12, 0.3],
+    bay: 2.6,
+    window: 1.15,
+    chimneys: 0.9,
+    porch: { probability: 0.25, depth: 0.9, canopy: 'flat' },
+    paint: ['#2e3338', '#27394a', '#5e2a27', '#2f4a3a', '#1f2a44', '#e9e6dc'],
+    partyRidge: 'between',
+    attachedLevels: [2, 2],
+    urban: 'traditional',
+    pitchedLevels: 4,
+  },
+  {
+    id: 'federal',
+    title: 'Washington limestone and marble',
+    glazing: 'sash',
+    regions: ['us.federal_core'],
+    // The Mall and the Federal Triangle: limestone, marble and pale granite blocks of five to
+    // seven floors under flat roofs. The Northeast's brick stops at the edge of the monumental
+    // core.
+    walls: [
+      {
+        material: 'stone_limestone',
+        weight: 8,
+        colors: ['#efeae0', '#e6e0d4', '#f3efe7', '#ded8cc', '#e9e4da'],
+      },
+      { material: 'stucco', weight: 1.5, colors: ['#dedad0', '#cfcbc2', '#e8e4da'] },
+    ],
+    // From above the great blocks are white and near white: 29 of 30 large roofs on the Mall's tiles
+    // photograph light, and none is a dark deck.
+    roofs: [{ material: 'membrane_coated', weight: 1, colors: brightDeck }],
+    flatRoof: brightDeck,
+    pitch: null,
+    flat: 1,
+    eaves: [0.1, 0.2],
+    bay: 3.2,
+    window: 1.3,
+    paint: ['#2e3338', '#3b4248', '#4a4f45'],
+    partyRidge: 'between',
+    attachedLevels: [3, 4],
+    blockLevels: [5, 7],
+    urban: 'traditional',
   },
   {
     id: 'lowland',
@@ -253,14 +376,18 @@ export const architectureFamilies = [
       { material: 'stucco', weight: 2, colors: ['#e6e1d2', '#d8d0bb', '#cfc8b8'] },
     ],
     roofs: [
+      // From above an old town is grey and brown, weathered tile, slate and roofing felt, with an
+      // orange roof here and there: under a tenth of Antwerp's, where a third were drawn.
       {
         material: 'tile_pantile',
         weight: 5,
-        colors: ['#b8694b', '#a85f48', '#5e5a58', '#55585c', '#4f5357', '#6b5f58'],
+        colors: ['#9d7966', '#7a7470', '#6e7073', '#66686b', '#857a72', '#76706c', '#8c8580'],
       },
       { material: 'slate', weight: 2, colors: slate },
     ],
-    pitch: [40, 52],
+    // Behind its front a terrace is mostly a flat-roofed house, and its extensions all are.
+    flat: 0.4,
+    pitch: [38, 50],
     eaves: [0.1, 0.25],
     bay: 2.3,
     window: 1.25,
@@ -289,7 +416,7 @@ export const architectureFamilies = [
       { material: 'slate', weight: 5, colors: ['#5f6468', '#6b6f72', '#565b60', '#5d6a75'] },
       // Zinc: the pale blue-grey sheet of a town's mansards.
       { material: 'metal_standing_seam', weight: 3, colors: ['#7f8a92', '#77828a', '#8a9399'] },
-      { material: 'tile_pantile', weight: 1, colors: ['#8f5142', '#7d5347', '#9c5a47'] },
+      { material: 'tile_pantile', weight: 1, colors: ['#7e594d', '#71584e', '#8a6253'] },
     ],
     pitch: [38, 48],
     eaves: [0.15, 0.35],
@@ -377,14 +504,7 @@ export const architectureFamilies = [
     title: 'Mediterranean render, stone and clay tile',
     roofForms: { gable: 3, hip: 3 },
     glazing: 'casement',
-    regions: [
-      'library.italy',
-      'library.iberia',
-      'library.greece',
-      'library.adriatic',
-      'library.anatolia',
-      'fr.midi',
-    ],
+    regions: ['library.italy', 'library.iberia', 'library.greece', 'library.adriatic', 'fr.midi'],
     // Warm render and pale stone under low terracotta roofs, in towns as much as in the country.
     walls: [
       {
@@ -470,7 +590,7 @@ export const architectureFamilies = [
     walls: [
       { material: 'stucco', weight: 1, colors: ['#e3cfaf', '#d4b99b', '#e8dcca', '#d7b5a1'] },
     ],
-    roofs: [{ material: 'tile_barrel', weight: 1, colors: ['#a5674b', '#b47c5e', '#856f5c'] }],
+    roofs: [{ material: 'tile_barrel', weight: 1, colors: ['#946e5a', '#a4826d', '#856f5c'] }],
     pitch: [18, 28],
     eaves: [0.35, 0.6],
     bay: 3,
@@ -499,7 +619,7 @@ export const architectureFamilies = [
       },
       { material: 'earth_adobe', weight: 2, colors: ['#c9ab84', '#bb9a7c', '#d2b48f'] },
     ],
-    roofs: [{ material: 'membrane', weight: 1, colors: ['#d6cbb4', '#c2b79f'] }],
+    roofs: [{ material: 'membrane_coated', weight: 1, colors: ['#d6cbb4', '#c2b79f'] }],
     flat: 1,
     flatRoof: ['#e4dccb', '#d6ccb6', '#c8bda5', '#ece6d8', '#b9ad95'],
     pitch: null,
@@ -591,7 +711,7 @@ export const architectureFamilies = [
       {
         material: 'tile_pantile',
         weight: 4,
-        colors: ['#8f5142', '#7d5347', '#a26350', '#6b5a52', '#5e5a58'],
+        colors: ['#7e594d', '#71584e', '#906b5c', '#6b5a52', '#5e5a58'],
       },
       { material: 'metal_corrugated', weight: 3, colors: sheet },
     ],
@@ -687,21 +807,23 @@ export const architectureFamilies = [
     id: 'andean',
     title: 'Andean adobe, brick and clay tile',
     regions: ['library.andes'],
-    // Whitewashed and bare adobe and brick; clay tile in the old towns, sheet and slab elsewhere.
+    // Whitewash, bare adobe, brick and block; clay tile in the old towns, sheet and slab elsewhere.
     walls: [
       {
         material: 'stucco',
         weight: 4,
         colors: ['#ece6d6', '#e6dccb', '#dcc9a3', '#d9b59a', '#c9d2d6'],
       },
-      { material: 'earth_adobe', weight: 3, colors: ['#c2a07c', '#b8926f', '#cdb08a'] },
-      { material: 'brick', weight: 2, colors: ['#b3765d', '#a86a52', '#bf8a6c'] },
+      { material: 'earth_adobe', weight: 2, colors: ['#c2a07c', '#b8926f', '#cdb08a'] },
+      { material: 'brick', weight: 1.5, colors: ['#b3765d', '#a86a52', '#bf8a6c'] },
+      { material: 'concrete_plain', weight: 1, colors: ['#b1ada3', '#a5a198'] },
     ],
     roofs: [
-      { material: 'tile_barrel', weight: 5, colors: terracotta },
-      { material: 'metal_corrugated', weight: 3, colors: sheet },
+      { material: 'tile_barrel', weight: 3, colors: terracotta },
+      { material: 'metal_corrugated', weight: 4, colors: sheet },
     ],
-    flat: 0.25,
+    // Half a town's houses wait for another floor under a slab.
+    flat: 0.45,
     flatRoof: ['#bdb3a0', '#aca290', '#cbc3b2', '#a0937f'],
     pitch: [20, 30],
     eaves: [0.45, 0.8],
@@ -737,7 +859,10 @@ export const architectureFamilies = [
         ],
       },
     ],
-    roofs: [{ material: 'tile_barrel', weight: 1, colors: terracotta }],
+    roofs: [
+      { material: 'tile_barrel', weight: 5, colors: terracotta },
+      { material: 'metal_corrugated', weight: 3, colors: fiberCement },
+    ],
     flat: 0.2,
     flatRoof: ['#c6bfb0', '#b3ab9a', '#d2ccbf', '#a39a8a'],
     pitch: [18, 28],
@@ -798,6 +923,25 @@ export const architectureFamilies = [
       },
     ],
     roofs: [{ material: 'tile_pantile', weight: 1, colors: ['#626a72', '#747b7b'] }],
+    // Halls of dark weathered timber and white plaster under deep eaves; grey tile, a few of
+    // copper gone green.
+    temple: {
+      walls: [
+        {
+          material: 'wood_vertical',
+          weight: 3,
+          colors: ['#6f5545', '#604a3b', '#7e6552', '#8a7460'],
+        },
+        { material: 'plaster_lime', weight: 1, colors: ['#e2ddd0', '#d8d2c3'] },
+      ],
+      roofs: [
+        { material: 'tile_pantile', weight: 6, colors: ['#5d646a', '#696f74', '#545a5f'] },
+        { material: 'metal_copper', weight: 1, colors: ['#7ba08c', '#86a893'] },
+      ],
+      roofForms: { gablet: 4, hip: 1, gable: 1 },
+      pitch: [28, 34],
+      eaves: [1.5, 2.1],
+    },
     pitch: [20, 30],
     eaves: [0.5, 0.85],
     bay: 2.2,
@@ -821,6 +965,22 @@ export const architectureFamilies = [
       { material: 'brick', weight: 2, colors: ['#a9a59c', '#b3765d', '#9a958c'] },
     ],
     roofs: [{ material: 'tile_barrel', weight: 1, colors: greyTile }],
+    // Halls between red and brown timber posts, plastered in ochre or red, grey tile over them.
+    temple: {
+      walls: [
+        {
+          material: 'wood_vertical',
+          weight: 4,
+          colors: ['#8b705c', '#7b6352', '#96785f', '#6f5d4e'],
+        },
+        { material: 'stucco', weight: 1, colors: ['#d3bd92', '#c9b28a', '#a56a55'] },
+      ],
+      roofs: [{ material: 'tile_barrel', weight: 1, colors: ['#5f666c', '#6b7177', '#585d62'] }],
+      roofForms: { gablet: 4, gable: 2, hip: 1 },
+      pitch: [29, 35],
+      eaves: [1.5, 2.1],
+      paint: ['#4a6f5d', '#5e3a2e', '#7a3a33'],
+    },
     flat: 0.6,
     flatByUse: { detached: 0.2 },
     flatRoof: ['#b9bdb4', '#a9b3a2', '#c9c9c0', '#9aa89a', '#d6d6ce'],
@@ -856,7 +1016,7 @@ export const architectureFamilies = [
         ],
       },
     ],
-    roofs: [{ material: 'membrane', weight: 1, colors: ['#a8a795', '#c1b9a5'] }],
+    roofs: [{ material: 'membrane_coated', weight: 1, colors: ['#a8a795', '#c1b9a5'] }],
     flat: 1,
     flatRoof: dustyDeck,
     pitch: null,
@@ -903,10 +1063,25 @@ export const architectureFamilies = [
       {
         material: 'tile_pantile',
         weight: 5,
-        colors: ['#c06c48', '#b9603f', '#c9774f', '#a85a3e', '#b8755a', '#955a48', '#7d5347'],
+        colors: ['#aa775c', '#a26c53', '#b38164', '#93644f', '#a57d69', '#846153', '#71584e'],
       },
       { material: 'metal_corrugated', weight: 4, colors: sheet },
     ],
+    // White halls under steep roofs of orange and green glazed tile.
+    temple: {
+      walls: [{ material: 'stucco', weight: 1, colors: ['#efe9dc', '#e8dfca', '#ebe5d6'] }],
+      roofs: [
+        {
+          material: 'tile_ceramic',
+          weight: 1,
+          colors: ['#b8673f', '#c27748', '#a95a3d', '#b36a44', '#5c7a5e'],
+        },
+      ],
+      roofForms: { gable: 1 },
+      pitch: [42, 50],
+      eaves: [0.9, 1.3],
+      paint: ['#7a3a33', '#3f6a55', '#8a6a34'],
+    },
     flat: 0.15,
     flatRoof: ['#bdb6a6', '#aaa294', '#c9c3b6'],
     pitch: [24, 34],
@@ -945,12 +1120,12 @@ export const architectureFamilies = [
       {
         material: 'tile_pantile',
         weight: 5,
-        colors: ['#a8654a', '#9d5d45', '#8f5142', '#6b5a52', '#62686e'],
+        colors: ['#966d59', '#8b6553', '#7e594d', '#6b5a52', '#62686e'],
       },
       {
         material: 'metal_corrugated',
         weight: 4,
-        colors: ['#7b8387', '#868c8c', '#70777b', '#8e4f44', '#5f6f66'],
+        colors: ['#7b8387', '#868c8c', '#70777b', '#845850', '#5f6f66'],
       },
     ],
     pitch: [22, 32],
@@ -989,7 +1164,7 @@ export const architectureFamilies = [
       {
         material: 'metal_corrugated',
         weight: 1,
-        colors: ['#758589', '#958679', '#8e4f44', '#5f7a66', '#70777b', '#5f6f80'],
+        colors: ['#758589', '#958679', '#845850', '#5f7a66', '#70777b', '#5f6f80'],
       },
     ],
     pitch: [22, 34],
@@ -1018,7 +1193,7 @@ export const architectureFamilies = [
     ],
     roofs: [
       { material: 'slate', weight: 3, colors: ['#5f6468', '#6b665f', '#565b60', '#6f6a62'] },
-      { material: 'tile_pantile', weight: 2, colors: ['#7d5347', '#8f5f50', '#625e5c'] },
+      { material: 'tile_pantile', weight: 2, colors: ['#71584e', '#816459', '#625e5c'] },
     ],
     pitch: [22, 32],
     eaves: [0.9, 1.4],
@@ -1054,7 +1229,7 @@ export const architectureFamilies = [
         weight: 5,
         colors: ['#7d7668', '#8a8272', '#746e62', '#6f6a60', '#5f646a', '#565b61'],
       },
-      { material: 'tile_pantile', weight: 1, colors: ['#7d5347', '#6b5a52'] },
+      { material: 'tile_pantile', weight: 1, colors: ['#71584e', '#6b5a52'] },
     ],
     pitch: [42, 52],
     eaves: [0.1, 0.25],
@@ -1117,7 +1292,7 @@ export const architectureFamilies = [
       },
       { material: 'stucco', weight: 2, colors: ['#e3d6bd', '#d9c7a6', '#e9e0cc'] },
     ],
-    roofs: [{ material: 'membrane', weight: 1, colors: ['#c2a882', '#b59a74'] }],
+    roofs: [{ material: 'membrane_coated', weight: 1, colors: ['#c2a882', '#b59a74'] }],
     flat: 1,
     flatRoof: ['#c7ae88', '#b9a07a', '#d2bb96', '#ad946e'],
     pitch: null,
@@ -1293,7 +1468,7 @@ export const architectureFamilies = [
       {
         material: 'tile_barrel',
         weight: 3,
-        colors: ['#c06c48', '#b8755a', '#cf8660', '#a8785f', '#b59a82'],
+        colors: ['#aa775c', '#a57d69', '#bb8e73', '#9a7d6b', '#b59a82'],
       },
       {
         material: 'tile_pantile',
@@ -1301,6 +1476,8 @@ export const architectureFamilies = [
         colors: ['#8f8a82', '#a39a8c', '#7b756d', '#a0806a'],
       },
     ],
+    // Duplexes, courts and small flats of the close-built blocks under a coated deck.
+    flatByUse: { attached: 0.5, detached: 0.15 },
     pitch: [18, 26],
     eaves: [0.45, 0.75],
     bay: 3.1,
@@ -1341,7 +1518,7 @@ export const architectureFamilies = [
       {
         material: 'metal_corrugated',
         weight: 2.5,
-        colors: ['#5f7a66', '#8e4f44', '#7b8387', '#868c8c', '#5f7791'],
+        colors: ['#5f7a66', '#845850', '#7b8387', '#868c8c', '#5f7791'],
       },
       { material: 'metal_standing_seam', weight: 1.5, colors: ['#626b70', '#5f7a66', '#70777b'] },
     ],
@@ -1376,7 +1553,7 @@ export const architectureFamilies = [
       {
         material: 'tile_pantile',
         weight: 7,
-        colors: ['#c06c48', '#b9603f', '#a85a3e', '#955a48', '#7d5347', '#c9774f'],
+        colors: ['#aa775c', '#a26c53', '#93644f', '#846153', '#71584e', '#b38164'],
       },
       { material: 'metal_corrugated', weight: 1.5, colors: sheet },
       { material: 'thatch', weight: 0.6, colors: ['#a3957a', '#958870', '#8a7e68'] },
@@ -1415,7 +1592,7 @@ export const architectureFamilies = [
       {
         material: 'tile_pantile',
         weight: 6,
-        colors: ['#b9603f', '#a85a3e', '#c06c48', '#9d5d45', '#8f5142'],
+        colors: ['#a26c53', '#93644f', '#aa775c', '#8b6553', '#7e594d'],
       },
       { material: 'metal_corrugated', weight: 1.5, colors: sheet },
     ],
@@ -1432,5 +1609,41 @@ export const architectureFamilies = [
     rooftop: 'tanks',
   },
 ];
+
+// Turkey builds as its western neighbors do, with less of their clay: blocks of flats painted white,
+// cream and pastel, some under a terrace and some under sheet. Seen from orbit, Istanbul's old
+// districts have a third of the red of Venice's and half the yellow (Sentinel-2, December 2026), and
+// drawn as one more Italian town they were a carpet of orange tile.
+const mediterranean = architectureFamilies.find(({ id }) => id === 'mediterranean');
+architectureFamilies.push({
+  ...mediterranean,
+  id: 'anatolian',
+  title: 'Anatolian painted render, tile and terrace',
+  regions: ['library.anatolia'],
+  walls: [
+    {
+      material: 'stucco',
+      weight: 8,
+      colors: [
+        '#ece8de',
+        '#e6e2d8',
+        '#e6dcc3',
+        '#dfd2b4',
+        '#d9d4c8',
+        '#dcc3b0',
+        '#cfd6cf',
+        '#c9c4b8',
+        '#d6b9a4',
+      ],
+    },
+    { material: 'masonry_rubble', weight: 1, colors: ['#e4dccb', '#d9d0bd', '#d2c8b4'] },
+  ],
+  roofs: [
+    { material: 'tile_barrel', weight: 5, colors: terracotta },
+    { material: 'metal_standing_seam', weight: 2, colors: sheet },
+  ],
+  flat: 0.3,
+  flatRoof: ['#c6c2b8', '#b3aea3', '#d4d0c6', '#a09b90'],
+});
 
 export { asphalt, clayRed, dustyDeck, paleDeck, slate, terracotta };

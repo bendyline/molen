@@ -19,6 +19,7 @@ const courtyards = [
   'sienese',
   'portuguese',
   'mediterranean',
+  'anatolian',
   'south_asian',
   'malabar',
   'balinese',
@@ -34,6 +35,8 @@ const compact = [
   'lowland',
   'atlantic',
   'cotswold',
+  'scottish',
+  'welsh',
   'german',
 ];
 const masonryYards = ['southwestern', 'east_asian', ...courtyards, 'sinic'];
@@ -88,6 +91,8 @@ const patterns = {
   // three in ten), as the region's mapped houses are guessed (houseLevels).
   southwestern: { upper: 0.12 },
   atlantic: row(0.65, [2, 3], [1, 3.5], [8, 10], [2, 2]),
+  scottish: row(0.6, [2, 3], [0.5, 3], [8, 11], [2, 3]),
+  welsh: row(0.65, [2, 3], [0.5, 3], [8, 10], [2, 2]),
   cotswold: row(0.55, [2, 3], [0.5, 2.5], [7, 9], [2, 2]),
   lowland: row(0.85, [2, 3], [0, 1.5], [9, 12], [2, 4]),
   french: row(0.55, [2, 2], [0, 2], [9, 12], [2, 3]),

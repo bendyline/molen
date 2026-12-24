@@ -43,8 +43,10 @@ import {
   finishAircraftCockpit,
   writeCockpitTextures,
 } from '../../../../../../packages/entities/scripts/aircraft/cockpit-surfaces.mjs';
+import { finishGauges } from '../../../../../../packages/entities/scripts/aircraft/gauge-atlas.mjs';
+import { declareDisplays } from '../../../../../../packages/entities/scripts/aircraft/glass-screens.mjs';
 import { addRivetRows } from '../../../../../../packages/entities/scripts/vehicle-detail.mjs';
-import { addInterior } from './interior.mjs';
+import { addInterior, joinStillParts } from './interior.mjs';
 
 // GLTFExporter uses FileReader only to pack its binary buffer in Node.
 globalThis.FileReader = class {
@@ -1868,7 +1870,7 @@ function mustang() {
     rows.push(row);
   }
   addRivetRows(g, [g.getObjectByName('fuselage')], rows);
-  addInterior(g, interiorLayout, {
+  const interior = addInterior(g, interiorLayout, {
     // Sidewall fittings follow the inner skin, including the narrowing below the canopy rail.
     cabinWidth: (y, z) => halfWidth(station(z), y, -0.018),
     group,
@@ -1889,7 +1891,7 @@ function mustang() {
     red,
     glass,
   });
-  return g;
+  return { model: g, interior };
 }
 /** Pose the flight-datum airframe in its three-point ground attitude. */
 function standUp(model) {
@@ -1910,17 +1912,31 @@ const controlSpec = Object.values(definition.types)[0].components.aircraft.spec;
 // The shared control builder mounts the Mustang's added switch module at fixed flight-datum
 // coordinates, so it runs in that frame (interior.json's eye) before the airframe is posed.
 const authoredSpec = { ...controlSpec, pilotEye: interiorLayout.eye };
+const { model, interior } = mustang();
+// The builder owns the gauges and what turns them, so the definition follows it.
+controlSpec.visual.interior = interior;
 const controlledModel = standUp(
-  completeCockpitControls(mustang(), authoredSpec, {
+  completeCockpitControls(model, authoredSpec, {
     panelZ: interiorLayout.panelZ,
     letteringFont: 'period',
   }),
 );
+declareDisplays(controlledModel, controlSpec);
+await finishGauges(controlledModel, controlSpec);
 finishAircraftCockpit(controlledModel, controlSpec, 'p-51');
 const { completeAircraftArticulation } = await import(
   '../../../../../../packages/entities/scripts/aircraft-articulation.mjs'
 );
 completeAircraftArticulation(controlledModel, controlSpec, { slug: 'p-51' });
+joinStillParts(
+  controlledModel.getObjectByName(interiorLayout.root),
+  new Set(
+    [
+      ...controlSpec.visual.interior.bindings,
+      ...(controlSpec.visual.animation?.bindings ?? []),
+    ].map(({ node }) => node),
+  ),
+);
 const bytes = embedCockpitTextures(
   Buffer.from(
     await new GLTFExporter().parseAsync(controlledModel, { binary: true, onlyVisible: false }),

@@ -1,3 +1,4 @@
+import { MOVING_CASTERS } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { WildlifeAgent } from '../kernel/wildlife';
 import type { WildlifeSpecies } from '../kernel/wildlife-types';
@@ -39,6 +40,7 @@ export class WildlifeRenderer {
    */
   constructor(private readonly prepare?: (object: THREE.Object3D) => unknown) {
     this.group.name = 'ambient:wildlife';
+    this.group.userData[MOVING_CASTERS] = true;
   }
   setBudget(budget: Partial<WildlifeRenderBudget>): void {
     this.budget = { ...this.budget, ...budget };

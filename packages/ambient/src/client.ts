@@ -14,6 +14,7 @@ export type { FigureBudget, WalkerView } from './client/figures';
 export { AmbientFigures } from './client/figures';
 export type { AmbientVehicleKindOptions } from './client/kind';
 export { ambientVehicleKind } from './client/kind';
+export { inSlices } from './client/merge';
 export { OccupantBatches } from './client/occupants';
 export type { ProxyDimensions, ProxyShape } from './client/proxies';
 export { proxyGeometry, proxyHeight, proxyShapeFor } from './client/proxies';
@@ -25,6 +26,7 @@ export type {
   AmbientRider,
 } from './client/renderer';
 export { createAmbientRenderer } from './client/renderer';
+export { type CastByPartOptions, castByPart } from './client/shadow-caster';
 export { type WildlifeRenderBudget, WildlifeRenderer } from './client/wildlife';
 export {
   type WildlifeGeometry,

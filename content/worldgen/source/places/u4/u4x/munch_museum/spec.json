@@ -1,0 +1,334 @@
+{
+  "id": "munch_museum",
+  "planId": "munch_museum",
+  "title": "Munch Museum",
+  "assetId": "molen.worldgen.structure.munch_museum",
+  "wikidataId": "Q844926",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.755306,
+    "latitude": 59.90575
+  },
+  "visualBrief": "MUNCH, the museum of Edvard Munch's work in Oslo, by Estudio Herreros, opened in 2021 on the quay beside the Opera House. A low podium with a planted roof and a glass ground floor carries a narrow slab of thirteen storeys whose top third bends about twenty degrees towards the city. The whole is wrapped in wavy sheets of perforated recycled aluminium in uneven bands, darker where the sheet is more open, and the bent front is one great window that turns both corners. On the water side podium and slab are a single wall standing on the quay's edge; a terrace is cut into the top corner towards the fjord, and the word MUNCH leans in white capitals near the city corner of the podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u4/u4x/munch_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Munchmuseet_%22Lambda%22_-_Oslo,_Norway_2020-09-16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Munchmuseet_%22Lambda%22_-_Oslo,_Norway_2020-08-12.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-09-28-Munch-Museum-Bjorvika-Nye-Munchmuseet-Oslo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Munch_museum,_Oslo.png",
+    "https://commons.wikimedia.org/wiki/File:Lambda,_Munchmuseet,_Bj%C3%B8rvika.jpg",
+    "https://commons.wikimedia.org/wiki/File:Munchmuseet_sett_fra_Bispevika,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_Munch_Museum_in_Bj%C3%B8rvika_seen_from_south.jpg",
+    "https://commons.wikimedia.org/wiki/File:Detail_wall_of_Lambda_Munch_Museum.jpg",
+    "https://munch.no/en/this-is-munch/built-for-the-future/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Podium 86.6 m long and 44.8 to 52.9 m deep; slab 66.2 x 24.2 m, shifted 5.0 m towards the city from 37 m up and 7.5 m from 50 m up",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Slab 55 m above the quay, podium roof 13.2 m, skirt 3.3 m, bend beginning at about 33 m, great window from 39.1 to 52.6 m, end panes about 7 m deep, measured in a square-on photograph of the fjord end with the mapped width of the slab as scale (the map says 57 m, the museum about sixty)",
+      "source": "https://commons.wikimedia.org/wiki/File:Munchmuseet_%22Lambda%22_-_Oslo,_Norway_2020-09-16.jpg"
+    },
+    {
+      "fact": "Thirteen floors, about sixty metres high, clad in recycled perforated aluminium panels of varying translucency, with a leaning top section",
+      "source": "https://munch.no/en/this-is-munch/built-for-the-future/"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0.6,
+    "anchor": [
+      10.755306,
+      59.90575
+    ],
+    "heading": -2.014983,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      10.754521,
+      59.9052452,
+      10.7559926,
+      59.9061982
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.6,
+          32.7
+        ],
+        [
+          50.9,
+          24.3
+        ],
+        [
+          50.9,
+          -23.6
+        ],
+        [
+          -39.6,
+          -23.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its podium and the three shifted parts of its slab, all of which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/?mlat=59.90575&mlon=10.755306",
+    "notes": "The site is raised to a level quay in terrain/site-grades.json; the water side stands at the quay's edge."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u4/u4x/munch_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "skin": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "base": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "city-corner",
+      "position": [
+        -95,
+        9,
+        92
+      ],
+      "lookAt": [
+        2,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "fjord-end",
+      "position": [
+        190,
+        14,
+        20
+      ],
+      "lookAt": [
+        20,
+        26,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "entrance-and-sign",
+      "position": [
+        -62,
+        3,
+        55
+      ],
+      "lookAt": [
+        -26,
+        8,
+        16
+      ],
+      "fov": 60
+    },
+    {
+      "name": "water-side",
+      "position": [
+        -70,
+        30,
+        -120
+      ],
+      "lookAt": [
+        8,
+        22,
+        -8
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The waves are real geometry, but their order and heights are typical, not counted; the perforations are not drawn and the skin is opaque.",
+    "The darker patches of the city front follow a photograph; those of the other sides are approximate.",
+    "The quay wall is drawn 1.2 m high, lower than it is, because the ground here lies at sea level.",
+    "The steps, planters and jetties of the quay and the red M at the entrance are not modelled.",
+    "The glass is opaque: floors, stairs and exhibits behind the great window are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.290000915527344,
+      -3,
+      -22.850000381469727
+    ],
+    "max": [
+      50.4900016784668,
+      55.349998474121094,
+      31.644554138183594
+    ]
+  },
+  "size": [
+    88.78000259399414,
+    58.349998474121094,
+    54.49455451965332
+  ],
+  "mesh": {
+    "triangles": 6940,
+    "vertices": 13808,
+    "materials": 5,
+    "bytes": 583592,
+    "sha256": "sha256:e439da14a11d7dc23e4fd4dfe440c740d70c945554b84552ae1d6ecc55719fb3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

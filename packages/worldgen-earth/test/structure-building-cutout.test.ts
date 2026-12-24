@@ -15,6 +15,7 @@ import {
   structureBuildingCutout,
   structureBuildingCutoutMask,
   structureBuildingCutouts,
+  structureGroundMask,
   withoutBuildingCutouts,
 } from '../src/client/structure-building-cutout';
 import type { WorldgenGenerateRequest } from '../src/client/worker-bridge';
@@ -52,6 +53,44 @@ const tile = () => ({
     { id: 'part', height: 35, polygons: [{ outer: rect(0.23, 0.28, 0.27, 0.32) }] },
     { id: 'neighbor', height: 14, polygons: [{ outer: rect(0.7, 0.1, 0.8, 0.2) }] },
   ],
+});
+
+describe('ground a model rebuilds', () => {
+  const mound = structureGroundMask(
+    {
+      ...entry,
+      groundCutout: { outline: rect(-60, -60, 170, 170), basis: 'Modeled mound' },
+    },
+    1,
+  );
+  const part = (id: string, outer: [number, number][], kind = 'building_part') => ({
+    id,
+    class: kind,
+    height: 21,
+    polygons: [{ outer }],
+  });
+
+  it('takes the place of the mapped volume of that ground, by what each tile holds of it', () => {
+    // The mound runs past the tile: its mapped part is cut at the tile's edge as the mask is.
+    const source = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [
+        part('mound', rect(0, 0.02, 0.98, 1)),
+        part('house', rect(0.4, 0.4, 0.5, 0.5), 'house'),
+        part('gate', rect(0.1, 0.1, 0.2, 0.2)),
+        part('hall', rect(0, 0, 1, 1), 'building'),
+      ],
+    };
+    const ids = (generalized: boolean) =>
+      withoutBuildingCutouts(
+        { ...source, buildingsGeneralized: generalized },
+        context,
+        [],
+        mound ? [mound] : [],
+      ).buildings.map(({ id }) => id);
+    expect(ids(false)).toEqual(['house', 'gate', 'hall']);
+    expect(ids(true)).toEqual(['house', 'gate', 'hall']);
+  });
 });
 
 describe('explicit landmark building cutouts', () => {
@@ -130,6 +169,38 @@ describe('explicit landmark building cutouts', () => {
     expect(identityFor(derived, 2, [], geometry)).toBe(identityFor(original, 2, [], geometry));
     const clippedAgain = withoutBuildingCutouts(clipped, context, [], [mask(55, 75)]);
     expect(clippedAgain.buildings[0]?.sourcePolygonIndices).toEqual([3, 2]);
+  });
+  it('drops the slivers a cutout leaves of a generalized building, and only those', () => {
+    // A block 60 m wide whose simplified outline strays 1 m past the model on three sides, with a
+    // 12 m wing on the fourth; the tile is 200 m, so 0.005 of it is 1 m.
+    const sliver = { id: 'tower', height: 500, polygons: [{ outer: rect(0.2, 0.2, 0.5, 0.5) }] };
+    const winged = { id: 'winged', height: 90, polygons: [{ outer: rect(0.6, 0.2, 0.96, 0.5) }] };
+    const wall = { id: 'wall', height: 4, polygons: [{ outer: rect(0.1, 0.9, 0.9, 0.905) }] };
+    const source = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [sliver, winged, wall],
+    };
+    const masks = [{ outlines: [rect(41, 41, 99, 99)] }, { outlines: [rect(121, 39, 180, 101)] }];
+    const coarse = withoutBuildingCutouts(
+      { ...source, buildingsGeneralized: true },
+      context,
+      masks,
+    ).buildings;
+    expect(coarse.map((b) => b.id)).toEqual(['winged', 'wall']);
+    // The 1 m strip west of the mask goes; the wing east of it stays, as does the untouched wall.
+    expect(coarse[0]?.polygons).toHaveLength(1);
+    expect(polygonArea(coarse[0]?.polygons[0] as { outer: [number, number][] })).toBeCloseTo(
+      0.06 * 0.3,
+      9,
+    );
+    expect(coarse[1]).toBe(wall);
+    // Exact outlines are what the map says: nothing of theirs is dropped.
+    const exact = withoutBuildingCutouts(source, context, masks).buildings;
+    expect(exact.map((b) => [b.id, b.polygons.length])).toEqual([
+      ['tower', 1],
+      ['winged', 2],
+      ['wall', 1],
+    ]);
   });
   it('measures all components and holes, without counting overlapping masks twice', () => {
     const source = {

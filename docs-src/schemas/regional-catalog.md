@@ -182,6 +182,16 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "river": {
+                "description": "Still water's color where this rule set applies (rivers, canals, docks and basins), where it is not `water`'s: a river carries its silt and its algae past clear lakes and a blue sea. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "pond": {
+                "description": "A pond's color where this rule set applies (standing water a few hundred meters across at most), where it is neither `water`'s nor `river`'s: a village tank is dark green beside a brown river. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "fixed": {
                 "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
                 "type": "array",
@@ -239,6 +249,523 @@ Composable ecological and architectural channels with explicit dependency versio
             ],
             "additionalProperties": false
           },
+          "rules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "description": "Rule id; part of every placement seed."
+                },
+                "classes": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Labels this rule applies to (word match)."
+                },
+                "notClasses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Labels that exclude the rule."
+                },
+                "densityPerHectare": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20000,
+                  "description": "Target instances per hectare before clustering and polygon density."
+                },
+                "minSpacing": {
+                  "default": 2,
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Minimum spacing hint in meters. Plants stand one to a jittered cell 1/0.3 of it across, so it also caps the stand: at most 900 / minSpacing² plants a hectare."
+                },
+                "rows": {
+                  "type": "object",
+                  "properties": {
+                    "headland": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 30
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 100,
+                      "description": "Distance between cultivation rows, meters."
+                    },
+                    "interval": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 100,
+                      "description": "Distance between plants along a row, meters."
+                    },
+                    "angle": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 180,
+                      "description": "Grid rotation in degrees from world X."
+                    },
+                    "jitter": {
+                      "default": 0.04,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Fractional cell jitter; 0 gives exact rows."
+                    }
+                  },
+                  "required": [
+                    "spacing",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Optional world-anchored cultivation grid. Density may thin it, but cannot overfill it."
+                },
+                "nearWater": {
+                  "type": "object",
+                  "properties": {
+                    "maxDistance": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Maximum horizontal distance from mapped water edges, meters."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Optional water labels; omitted accepts any mapped water."
+                    }
+                  },
+                  "required": [
+                    "maxDistance"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Require mapped water nearby, at the exclusion raster resolution. Water itself remains excluded."
+                },
+                "awayFromWater": {
+                  "type": "object",
+                  "properties": {
+                    "minDistance": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Minimum horizontal distance from mapped water edges, meters."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Optional water labels; omitted counts any mapped water."
+                    }
+                  },
+                  "required": [
+                    "minDistance"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Require no mapped water within this distance, at the exclusion raster resolution: the complement of nearWater."
+                },
+                "clustering": {
+                  "type": "object",
+                  "properties": {
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Noise wavelength in meters."
+                    },
+                    "threshold": {
+                      "default": 0.35,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Noise value below which density is zero."
+                    },
+                    "contrast": {
+                      "default": 1.4,
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Steepness of the density ramp."
+                    },
+                    "seedOffset": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Decorrelates rules sharing a class."
+                    },
+                    "sharedSeed": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Shared density field across layers; does not change placement seeds."
+                    },
+                    "detailScale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Wavelength of smaller clumps inside density patches, meters."
+                    }
+                  },
+                  "required": [
+                    "scale"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Noise-modulated density for natural clumps and clearings."
+                },
+                "canopy": {
+                  "type": "object",
+                  "properties": {
+                    "full": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 0.95,
+                      "description": "Observed share of the ground under trees at which densityPerHectare stands."
+                    },
+                    "unknown": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of densityPerHectare planted where the host observes no canopy data."
+                    }
+                  },
+                  "required": [
+                    "full"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Plant to the tree cover observed from above, where the host has it (ScatterSampleInput.canopyAt): none on ground seen treeless, densityPerHectare on ground with `full` of it under trees, and between them the density whose crowns cover the observed share."
+                },
+                "standHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100,
+                  "description": "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size."
+                },
+                "edges": {
+                  "type": "object",
+                  "properties": {
+                    "within": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 60,
+                      "description": "Distance from the mapped edge of the ground that counts as its edge, meters."
+                    },
+                    "gain": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20,
+                      "description": "Cover planted at the edge, times the rule."
+                    },
+                    "inside": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Cover planted away from the edge, times the rule."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Labels this holds for; elsewhere the rule plants evenly. Omitted, all of its own."
+                    }
+                  },
+                  "required": [
+                    "within",
+                    "gain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field and not in it. Multiplies the observed cover of a rule with canopy, else its density."
+                },
+                "layer": {
+                  "default": "canopy",
+                  "type": "string",
+                  "enum": [
+                    "canopy",
+                    "understory",
+                    "groundcover",
+                    "agriculture",
+                    "garden"
+                  ],
+                  "description": "Budget pool: canopy uses the batch instance and model caps; understory (shrubs and thickets), groundcover (low patches) and garden (planted ornamental shrubs, hedges and small trees in yards, parks and verges) have independent caps and never thin canopy trees or each other."
+                },
+                "slopeMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Slope limit for this rule (0 = flat, 1 = vertical)."
+                },
+                "altitude": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number",
+                      "description": "Lowest ground height in meters."
+                    },
+                    "max": {
+                      "type": "number",
+                      "description": "Highest ground height in meters."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "avoid": {
+                  "type": "object",
+                  "properties": {
+                    "roads": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "buildings": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "water": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Overrides of the default clearances, meters."
+                },
+                "populations": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "pattern": "^(builtin:[a-z][a-z0-9_.]*|[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+)$",
+                        "description": "Model: an asset id (e.g. 'molen.entities.tree.conifer.fir') or 'builtin:<name>'."
+                      },
+                      "weight": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000,
+                        "description": "Relative weight among sibling entries; 0 disables the entry."
+                      },
+                      "variants": {
+                        "minItems": 1,
+                        "maxItems": 16,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string",
+                              "pattern": "^(builtin:[a-z][a-z0-9_.]*|[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+)$"
+                            },
+                            "weight": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 1000
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "weight"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "Interchangeable model forms sampled independently of species. Unretained forms fall back to model under the model budget; all must share habitat and scale bounds."
+                      },
+                      "scale": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "description": "Minimum uniform scale."
+                          },
+                          "max": {
+                            "type": "number",
+                            "description": "Maximum uniform scale (>= min)."
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max"
+                        ]
+                      },
+                      "widthScale": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "max": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Independent X/Z scale multiplier for crown width/bushiness; omitted means 1."
+                      },
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 50,
+                        "description": "Crown width in meters of the model at scale 1. A crowns rule fits the plant to its painted crown's width with it; scale then varies its height alone."
+                      },
+                      "yaw": {
+                        "default": "random",
+                        "type": "string",
+                        "enum": [
+                          "random",
+                          "none",
+                          "rows"
+                        ],
+                        "description": "Random, fixed, or aligned with cultivation rows."
+                      },
+                      "align": {
+                        "default": "up",
+                        "type": "string",
+                        "enum": [
+                          "up",
+                          "normal"
+                        ],
+                        "description": "Upright, or tilted to the ground normal."
+                      },
+                      "tint": {
+                        "type": "object",
+                        "properties": {
+                          "hue": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.5,
+                            "description": "Hue jitter ± (0..0.5)."
+                          },
+                          "saturation": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Saturation jitter ± (0..1)."
+                          },
+                          "lightness": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Lightness jitter ± (0..1)."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Per-instance HSL jitter applied as instance color."
+                      },
+                      "slopeMax": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Species-specific slope limit (0 = flat, 1 = vertical)."
+                      },
+                      "altitude": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number",
+                            "description": "Lowest ground height in meters."
+                          },
+                          "max": {
+                            "type": "number",
+                            "description": "Highest ground height in meters."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Species-specific ground height limits."
+                      }
+                    },
+                    "required": [
+                      "model",
+                      "weight",
+                      "scale"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Weighted species."
+                },
+                "crowns": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Stand one plant on each shrub crown the ground paints (see surface.detail), at its center and fitted to its width, in place of densityPerHectare. Maps a ground appearance class to the brush (0..1) the ground paints it with, normally that class's surface.detail brush. Up close the painted crown gives way to the plant. Crowns are kept whole: keepByTier only switches the rule off, and the plants come out apart from the rule's layer, for a host to draw near its camera (WorldgenBatchOutput.near), bounded only by the batch's maxNearInstances. Needs a host that supplies the ground's crowns; populations should give their width."
+                },
+                "lod": {
+                  "type": "object",
+                  "properties": {
+                    "keepByTier": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "maxInstancesPerBatch": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "coverGrowth": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 4
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Overrides of the default detail policy."
+                }
+              },
+              "required": [
+                "id",
+                "classes",
+                "densityPerHectare",
+                "populations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "omitRules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
           "shore": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
@@ -286,6 +813,15 @@ Composable ecological and architectural channels with explicit dependency versio
                         "minLength": 1
                       },
                       "description": "Reject when the surrounding label matches."
+                    },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -464,6 +1000,11 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "pasture": {
+                "description": "The color of the region's grazed and mown fields, in place of the crop's own.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "plots": {
                 "description": "Smallholdings: on the finest tiles each field is divided into plots about this size, laid along the field's edges, each with its own crop from the mixture. A visual prior, not surveyed parcels.",
                 "type": "object",
@@ -583,6 +1124,16 @@ Composable ecological and architectural channels with explicit dependency versio
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
+              "river": {
+                "description": "Still water's color where this rule set applies (rivers, canals, docks and basins), where it is not `water`'s: a river carries its silt and its algae past clear lakes and a blue sea. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "pond": {
+                "description": "A pond's color where this rule set applies (standing water a few hundred meters across at most), where it is neither `water`'s nor `river`'s: a village tank is dark green beside a brown river. Absent, `water`'s.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "fixed": {
                 "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
                 "type": "array",
@@ -649,7 +1200,7 @@ Composable ecological and architectural channels with explicit dependency versio
                   "roads": {
                     "type": "number",
                     "minimum": 0,
-                    "description": "Clearance from road edges, meters."
+                    "description": "Clearance from road edges, meters; from footpaths at most 1.5 of it."
                   },
                   "buildings": {
                     "type": "number",
@@ -754,7 +1305,7 @@ Composable ecological and architectural channels with explicit dependency versio
                   "default": 2,
                   "type": "number",
                   "minimum": 0,
-                  "description": "Minimum spacing hint in meters."
+                  "description": "Minimum spacing hint in meters. Plants stand one to a jittered cell 1/0.3 of it across, so it also caps the stand: at most 900 / minSpacing² plants a hectare."
                 },
                 "rows": {
                   "type": "object",
@@ -893,6 +1444,74 @@ Composable ecological and architectural channels with explicit dependency versio
                   ],
                   "additionalProperties": false,
                   "description": "Noise-modulated density for natural clumps and clearings."
+                },
+                "canopy": {
+                  "type": "object",
+                  "properties": {
+                    "full": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 0.95,
+                      "description": "Observed share of the ground under trees at which densityPerHectare stands."
+                    },
+                    "unknown": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of densityPerHectare planted where the host observes no canopy data."
+                    }
+                  },
+                  "required": [
+                    "full"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Plant to the tree cover observed from above, where the host has it (ScatterSampleInput.canopyAt): none on ground seen treeless, densityPerHectare on ground with `full` of it under trees, and between them the density whose crowns cover the observed share."
+                },
+                "standHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100,
+                  "description": "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size."
+                },
+                "edges": {
+                  "type": "object",
+                  "properties": {
+                    "within": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 60,
+                      "description": "Distance from the mapped edge of the ground that counts as its edge, meters."
+                    },
+                    "gain": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20,
+                      "description": "Cover planted at the edge, times the rule."
+                    },
+                    "inside": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Cover planted away from the edge, times the rule."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Labels this holds for; elsewhere the rule plants evenly. Omitted, all of its own."
+                    }
+                  },
+                  "required": [
+                    "within",
+                    "gain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field and not in it. Multiplies the observed cover of a rule with canopy, else its density."
                 },
                 "layer": {
                   "default": "canopy",
@@ -1463,6 +2082,396 @@ Composable ecological and architectural channels with explicit dependency versio
           "growingMonths"
         ],
         "additionalProperties": false
+      }
+    },
+    "waters": {
+      "description": "Named waters whose color is not their habitat's: a silty river, a clear lake. The nearest path within its own reach answers.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                {
+                  "type": "number",
+                  "minimum": -85,
+                  "maximum": 85
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "The water's course as coarse [longitude, latitude] points."
+          },
+          "reach": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200000,
+            "description": "Metres to either side of the path within which water is this one."
+          },
+          "water": {
+            "description": "Open water's color there, over the habitat's `surface.water`.",
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "river": {
+            "description": "Still water's color there, over the habitat's `surface.river`.",
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "path",
+          "reach"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "styleMixes": {
+      "description": "Architectural styles and their shares in a region or a city, read ahead of the profile's own `buildings`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regions": {
+            "description": "Architectural atlas region IDs it answers for.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "places": {
+            "description": "Cities it answers for, ahead of any region. The nearest for its reach wins.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "at": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -85,
+                      "maximum": 85
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Its middle, [longitude, latitude]."
+                },
+                "reach": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100000,
+                  "description": "Meters around it."
+                },
+                "centre": {
+                  "description": "Meters around it that are downtown (a style rule's `setting` of `downtown`) however few of their buildings the map has. Omitted, only built-up ground makes a centre.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "title",
+                "at",
+                "reach"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "plan": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "description": "The `stylePlans` entry that says which buildings read which table."
+          },
+          "tables": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "description": "Weights by archstyle id, per table; `local` is the region's own family."
+          },
+          "local": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "The region's own archstyles by building type, drawn evenly."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "plan",
+          "tables",
+          "local"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stylePlans": {
+      "description": "Which buildings read which table of a style mix: conditions that mixes share.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "when": {
+                  "type": "object",
+                  "properties": {
+                    "class": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match when any label equals or contains one of these words; \"house\" matches \"semidetached_house\" but not \"warehouse\"."
+                    },
+                    "notClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when any label matches one of these words."
+                    },
+                    "contextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match the surrounding label (e.g. the land class); 'none' matches an absent context."
+                    },
+                    "notContextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when the surrounding label matches."
+                    },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
+                    },
+                    "areaMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum footprint area in m²."
+                    },
+                    "areaMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum footprint area in m²."
+                    },
+                    "heightMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum known height in meters; never matches an unknown height."
+                    },
+                    "heightMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum known height in meters; never matches an unknown height."
+                    },
+                    "hasHeight": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) a known source height."
+                    },
+                    "levelsMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum floor count; roof choices also use resolved estimates."
+                    },
+                    "levelsMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum floor count; roof choices also use resolved estimates."
+                    },
+                    "elongationMin": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Minimum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "elongationMax": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Maximum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "rectangularityMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Minimum area / (width * depth), 0..1."
+                    },
+                    "rectangularityMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Maximum area / (width * depth), 0..1."
+                    },
+                    "verticesMax": {
+                      "type": "integer",
+                      "minimum": 3,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum outline vertex count after cleaning."
+                    },
+                    "holes": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) holes (courtyards)."
+                    },
+                    "wingsMin": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Minimum roof wing count (archstyle rules only)."
+                    },
+                    "wingsMax": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum roof wing count (archstyle rules only)."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "shares": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "description": "How much a building draws from each of a mix's tables; `local` is its region's own family. A rule none of whose tables a mix has is not read."
+                },
+                "storeys": {
+                  "description": "Draw only on styles built at least this many storeys high, by `styleStoreys`. A rule this leaves nothing of is not read.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "local": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The entry of the mix's `local` that stands for the family here."
+                }
+              },
+              "required": [
+                "shares",
+                "local"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The first match wins."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "rules"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "styleStoreys": {
+      "description": "The most storeys a style was built to, by archstyle id, for a plan rule's `storeys`. A style with no entry is built to any height.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
       }
     },
     "animals": {

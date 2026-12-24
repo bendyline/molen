@@ -17,10 +17,11 @@
  * derived from models and source data, in the order below. Each of those steps runs its script in
  * write mode under a tracer (scripts/trace-content-step.mjs) that records every repository file it
  * read, listed, probed and wrote, kept in `.artifacts/content/steps/`. The next run skips a step
- * while those files are unchanged (same size and mtime, else same SHA-256), and so are its command,
- * the tracer, Node's version, the lockfile and biome.json. A step that writes an asset input (an
- * entity definition, the livery catalog) changes the bundle's inputs, so the bundle is brought up
- * to date again and the steps are looked at again, until a pass runs nothing.
+ * while those files are unchanged (same size and mtime, else same SHA-256, where a text file's CRLF
+ * line endings count as LF), and so are its command, the tracer, Node's version, the lockfile and
+ * biome.json. A step that writes an asset input (an entity definition, the livery catalog) changes
+ * the bundle's inputs, so the bundle is brought up to date again and the steps are looked at again,
+ * until a pass runs nothing.
  *
  * `--check` runs no write: a step whose record is current passes, any other runs its own `--check`,
  * and the bundle fails when the build that installed it reported such metadata.
@@ -33,6 +34,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { lfText } from './asset-inputs.mjs';
 import { readStamp } from './asset-packs.mjs';
 import { spawnCommand } from './exec-command.mjs';
 import { regenerateMetadata } from './regenerate-metadata.mjs';
@@ -49,6 +51,7 @@ const SHARED_INPUTS = ['pnpm-lock.yaml', 'biome.json'];
 const PASSES = 3;
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const fileSha = (path) => sha(lfText(readFileSync(path)));
 const gone = (error) => ['ENOENT', 'ENOTDIR'].includes(error.code);
 
 /** A step that runs `script` with node in `cwd`: `write` arguments to update, `check` to verify. */
@@ -134,13 +137,14 @@ export function snapshot(root, entry) {
   if (entry.kind === 'probe') return { ...entry, type: stats.isDirectory() ? 'directory' : 'file' };
   if (stats.isDirectory()) return { ...entry, names: listingHash(full, entry.recursive === true) };
   if (entry.kind === 'listing') return { ...entry, type: 'file' };
-  return { ...entry, size: stats.size, mtimeMs: stats.mtimeMs, sha256: sha(readFileSync(full)) };
+  return { ...entry, size: stats.size, mtimeMs: stats.mtimeMs, sha256: fileSha(full) };
 }
 
 /**
  * Whether a recorded path is as it was. A file whose size and mtime match is taken as unchanged;
- * otherwise its hash decides, and an equal hash refreshes the recorded mtime (`refreshed`), so a
- * rewrite with the same bytes (every package compile, a checkout) costs one hash, not one a run.
+ * otherwise its hash decides, and an equal hash refreshes the recorded size and mtime
+ * (`refreshed`), so a rewrite with the same content (every package compile, a checkout, other line
+ * endings) costs one hash, not one a run.
  */
 function unchanged(root, recorded, refreshed) {
   const full = join(root, recorded.path);
@@ -157,17 +161,17 @@ function unchanged(root, recorded, refreshed) {
   if (recorded.names !== undefined)
     return stats.isDirectory() && listingHash(full, recorded.recursive === true) === recorded.names;
   if (recorded.type === 'file') return stats.isFile();
-  if (!stats.isFile() || stats.size !== recorded.size) return false;
-  if (stats.mtimeMs === recorded.mtimeMs) return true;
-  if (sha(readFileSync(full)) !== recorded.sha256) return false;
-  refreshed.push([recorded, stats.mtimeMs]);
+  if (!stats.isFile()) return false;
+  if (stats.size === recorded.size && stats.mtimeMs === recorded.mtimeMs) return true;
+  if (fileSha(full) !== recorded.sha256) return false;
+  refreshed.push([recorded, { size: stats.size, mtimeMs: stats.mtimeMs }]);
   return true;
 }
 
 function stepKey(root, step) {
   const shared = SHARED_INPUTS.map((path) => {
     try {
-      return sha(readFileSync(join(root, path)));
+      return fileSha(join(root, path));
     } catch (error) {
       if (gone(error)) return null;
       throw error;
@@ -177,7 +181,7 @@ function stepKey(root, step) {
     JSON.stringify([
       FORMAT,
       process.version,
-      sha(readFileSync(TRACER)),
+      fileSha(TRACER),
       shared,
       step.cwd,
       step.script,
@@ -204,14 +208,14 @@ async function writeRecord(path, record) {
   await rename(temporary, path);
 }
 
-/** Whether a step's record still describes the repository, refreshing mtimes it can. */
+/** Whether a step's record still describes the repository, refreshing sizes and mtimes it can. */
 async function current(root, step, path) {
   const record = await readRecord(path);
   if (record?.format !== FORMAT || record.key !== stepKey(root, step)) return false;
   const refreshed = [];
   for (const entry of record.entries) if (!unchanged(root, entry, refreshed)) return false;
   if (refreshed.length) {
-    for (const [entry, mtimeMs] of refreshed) entry.mtimeMs = mtimeMs;
+    for (const [entry, stats] of refreshed) Object.assign(entry, stats);
     await writeRecord(path, record);
   }
   return true;

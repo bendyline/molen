@@ -249,6 +249,12 @@
                       "yawRate"
                     ]
                   },
+                  "sideslip": {
+                    "component": "aircraftState",
+                    "path": [
+                      "sideslip"
+                    ]
+                  },
                   "flapPosition": {
                     "component": "aircraftState",
                     "path": [
@@ -286,9 +292,37 @@
                     "path": [
                       "power"
                     ]
+                  },
+                  "Beaver.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "Beaver.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
                   }
                 },
                 "derived": {
+                  "Beaver.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "Beaver.fuelKg",
+                      "Beaver.fuelCapacity"
+                    ]
+                  },
+                  "Beaver.tankGallons": {
+                    "op": "multiply",
+                    "args": [
+                      "Beaver.fuelOnBoard",
+                      0.1354489164086687
+                    ]
+                  },
                   "mph": {
                     "op": "multiply",
                     "args": [
@@ -331,11 +365,11 @@
                       2300
                     ]
                   },
-                  "turnDegrees": {
+                  "rightYawRate": {
                     "op": "multiply",
                     "args": [
                       "yawRate",
-                      -57.29577951308232
+                      -1
                     ]
                   },
                   "Beaver.speed.availableValue": {
@@ -380,45 +414,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Beaver.vsi.availableValue": {
+                  "Beaver.turn-turn.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "verticalFpm",
+                      "rightYawRate",
                       -100000000000000000000
                     ]
                   },
-                  "Beaver.vsi.available": {
+                  "Beaver.turn-turn.available": {
                     "op": "greater",
                     "args": [
-                      "Beaver.vsi.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beaver.altimeter-0.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beaver.altimeter-0.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beaver.altimeter-0.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beaver.altimeter-1.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beaver.altimeter-1.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beaver.altimeter-1.availableValue",
+                      "Beaver.turn-turn.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -436,6 +442,34 @@
                       -100000000000000000000
                     ]
                   },
+                  "Beaver.altimeter-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.altimeter-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.altimeter-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.altimeter-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.altimeter-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.altimeter-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
                   "Beaver.heading.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -450,17 +484,59 @@
                       -100000000000000000000
                     ]
                   },
-                  "Beaver.turn.availableValue": {
+                  "Beaver.vsi.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "turnDegrees",
+                      "verticalFpm",
                       -100000000000000000000
                     ]
                   },
-                  "Beaver.turn.available": {
+                  "Beaver.vsi.available": {
                     "op": "greater",
                     "args": [
-                      "Beaver.turn.availableValue",
+                      "Beaver.vsi.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.ammeter.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.ammeter.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.ammeter.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.suction.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.suction.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.suction.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.manifold.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.manifold.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.manifold.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -475,6 +551,90 @@
                     "op": "greater",
                     "args": [
                       "Beaver.rpm.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.oil-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.oil-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.oil-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.fuel-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.carburetor.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.carburetor.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.carburetor.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.cylinder.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.cylinder.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.cylinder.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-front.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "Beaver.tankGallons",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-front.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.fuel-front.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-center.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "Beaver.tankGallons",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beaver.fuel-center.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beaver.fuel-center.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -540,44 +700,40 @@
                         0
                       ],
                       [
-                        25,
+                        40,
                         0.5
                       ],
                       [
-                        50,
-                        1.1
+                        60,
+                        1.05
                       ],
                       [
-                        75,
-                        1.7
+                        80,
+                        1.65
                       ],
                       [
                         100,
                         2.3
                       ],
                       [
-                        125,
-                        2.9
+                        120,
+                        2.95
                       ],
                       [
-                        150,
-                        3.5
+                        140,
+                        3.6
                       ],
                       [
-                        175,
-                        4.1
+                        160,
+                        4.25
+                      ],
+                      [
+                        180,
+                        4.9
                       ],
                       [
                         200,
-                        4.7
-                      ],
-                      [
-                        225,
-                        5.3
-                      ],
-                      [
-                        250,
-                        5.9
+                        5.5
                       ]
                     ],
                     "responseSeconds": 0.2,
@@ -602,11 +758,10 @@
                   {
                     "node": "Beaver-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.08715,
-                    "min": -0.024900000000000002,
-                    "max": 0.024900000000000002,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -624,37 +779,35 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Beaver-vsi",
-                    "source": "verticalFpm",
+                    "node": "Beaver-turn-turn",
+                    "source": "rightYawRate",
                     "property": "rotation",
                     "axis": "z",
-                    "keys": [
-                      [
-                        -2000,
-                        -2.4
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        2000,
-                        2.4
-                      ]
-                    ],
-                    "responseSeconds": 0.5,
-                    "missing": "hold"
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
                   },
                   {
-                    "node": "Beaver-vsi",
-                    "source": "Beaver.vsi.available",
+                    "node": "Beaver-turn-turn",
+                    "source": "Beaver.turn-turn.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "Beaver-altimeter-0",
-                    "source": "Beaver.altimeter-0.available",
+                    "node": "Beaver-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.068,
+                    "min": -0.012750000000000001,
+                    "max": 0.012750000000000001,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "Beaver-altimeter-2",
+                    "source": "Beaver.altimeter-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -667,8 +820,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Beaver-altimeter-2",
-                    "source": "Beaver.altimeter-2.available",
+                    "node": "Beaver-altimeter-0",
+                    "source": "Beaver.altimeter-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -701,46 +854,145 @@
                     "responseSeconds": 0.15
                   },
                   {
-                    "node": "Beaver-heading-drum",
+                    "node": "Beaver-heading-card",
                     "source": "trueHeading",
                     "property": "rotation",
-                    "axis": "y",
+                    "axis": "z",
                     "scale": -1,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
                   },
                   {
-                    "node": "Beaver-heading-drum",
+                    "node": "Beaver-heading-card",
                     "source": "Beaver.heading.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "Beaver-turn",
-                    "source": "turnDegrees",
+                    "node": "Beaver-vsi",
+                    "source": "verticalFpm",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
-                        -6,
-                        -0.6
+                        -2000,
+                        -4.2
                       ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        2000,
+                        1.05
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-vsi",
+                    "source": "Beaver.vsi.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-ammeter",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
                       [
                         0,
                         0
                       ],
                       [
-                        6,
-                        0.6
+                        0.25,
+                        0.0733333333333337
+                      ],
+                      [
+                        0.85,
+                        0.5133333333333336
+                      ],
+                      [
+                        1,
+                        0.5133333333333336
                       ]
                     ],
-                    "responseSeconds": 0.2,
+                    "responseSeconds": 0,
                     "missing": "hold"
                   },
                   {
-                    "node": "Beaver-turn",
-                    "source": "Beaver.turn.available",
+                    "node": "Beaver-ammeter",
+                    "source": "Beaver.ammeter.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-suction",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -0.7040000000000002
+                      ],
+                      [
+                        0.85,
+                        -0.17600000000000016
+                      ],
+                      [
+                        1,
+                        -0.08800000000000008
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-suction",
+                    "source": "Beaver.suction.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-manifold",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.01100000000000012
+                      ],
+                      [
+                        0.25,
+                        -1.7600000000000002
+                      ],
+                      [
+                        0.85,
+                        -0.11000000000000032
+                      ],
+                      [
+                        1,
+                        0.5499999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-manifold",
+                    "source": "Beaver.manifold.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -753,27 +1005,11 @@
                     "keys": [
                       [
                         0,
-                        0
+                        -2.2
                       ],
                       [
-                        500,
-                        0.9
-                      ],
-                      [
-                        1000,
-                        1.8
-                      ],
-                      [
-                        1500,
-                        2.7
-                      ],
-                      [
-                        2000,
-                        3.6
-                      ],
-                      [
-                        2500,
-                        4.5
+                        3000,
+                        2.2
                       ]
                     ],
                     "responseSeconds": 0.2,
@@ -787,11 +1023,186 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Beaver-quadrant-0",
-                    "source": "power",
+                    "node": "Beaver-oil-pressure",
+                    "source": "engine1",
                     "property": "rotation",
-                    "axis": "x",
-                    "scale": 0.65
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -1.21
+                      ],
+                      [
+                        0.85,
+                        -0.39600000000000013
+                      ],
+                      [
+                        1,
+                        -0.30800000000000005
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-oil-pressure",
+                    "source": "Beaver.oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-fuel-pressure",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -0.43999999999999995
+                      ],
+                      [
+                        0.85,
+                        0
+                      ],
+                      [
+                        1,
+                        0.08800000000000008
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-fuel-pressure",
+                    "source": "Beaver.fuel-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-carburetor",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        0.6600000000000001
+                      ],
+                      [
+                        0.25,
+                        0.43999999999999995
+                      ],
+                      [
+                        0.85,
+                        0.26400000000000023
+                      ],
+                      [
+                        1,
+                        0.2200000000000002
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-carburetor",
+                    "source": "Beaver.carburetor.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-cylinder",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.0114285714285716
+                      ],
+                      [
+                        0.25,
+                        -0.5657142857142856
+                      ],
+                      [
+                        0.85,
+                        0.3771428571428572
+                      ],
+                      [
+                        1,
+                        0.6914285714285713
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-cylinder",
+                    "source": "Beaver.cylinder.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-fuel-front",
+                    "source": "Beaver.tankGallons",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        35,
+                        2.2
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-fuel-front",
+                    "source": "Beaver.fuel-front.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-fuel-center",
+                    "source": "Beaver.tankGallons",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        35,
+                        2.2
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beaver-fuel-center",
+                    "source": "Beaver.fuel-center.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
                     "node": "Beaver-flap-indicator",
@@ -801,11 +1212,11 @@
                     "keys": [
                       [
                         0,
-                        -1.1
+                        -1.6
                       ],
                       [
                         1,
-                        1.1
+                        1.6
                       ]
                     ],
                     "responseSeconds": 0,
@@ -817,6 +1228,22 @@
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
+                  },
+                  {
+                    "node": "Beaver-quadrant-0",
+                    "source": "power",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.65
+                  },
+                  {
+                    "node": "Beaver-compass-drum",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
                     "node": "Beaver-column",
@@ -868,7 +1295,84 @@
                     "scale": -0.04
                   }
                 ]
-              }
+              },
+              "displays": [
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.122,
+                    0.021
+                  ],
+                  "lines": [
+                    "118.30 121.90  110.50 113.90"
+                  ],
+                  "center": [
+                    -0.30832,
+                    2.10934,
+                    2.74406
+                  ],
+                  "normal": [
+                    0,
+                    -0.16391,
+                    -0.98648
+                  ],
+                  "up": [
+                    0,
+                    0.98648,
+                    -0.16391
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.084,
+                    0.018
+                  ],
+                  "lines": [
+                    "1200  ALT  FL045"
+                  ],
+                  "center": [
+                    -0.29632,
+                    2.06115,
+                    2.75206
+                  ],
+                  "normal": [
+                    0,
+                    -0.16391,
+                    -0.98648
+                  ],
+                  "up": [
+                    0,
+                    0.98648,
+                    -0.16391
+                  ]
+                },
+                {
+                  "page": "nd",
+                  "style": "garmin",
+                  "size": [
+                    0.081,
+                    0.061
+                  ],
+                  "center": [
+                    -0.32718,
+                    2.32775,
+                    2.66303
+                  ],
+                  "normal": [
+                    -0.17903,
+                    -0.10277,
+                    -0.97846
+                  ],
+                  "up": [
+                    0,
+                    0.99453,
+                    -0.10446
+                  ]
+                }
+              ]
             },
             "airplane": {
               "wingPosition": [
@@ -1186,6 +1690,12 @@
                 "yawRate"
               ]
             },
+            "sideslip": {
+              "component": "aircraftState",
+              "path": [
+                "sideslip"
+              ]
+            },
             "flapPosition": {
               "component": "aircraftState",
               "path": [
@@ -1223,9 +1733,37 @@
               "path": [
                 "power"
               ]
+            },
+            "Beaver.fuelKg": {
+              "component": "aircraftState",
+              "path": [
+                "fuel"
+              ]
+            },
+            "Beaver.fuelCapacity": {
+              "component": "aircraft",
+              "path": [
+                "spec",
+                "fuel",
+                "capacity"
+              ]
             }
           },
           "derived": {
+            "Beaver.fuelOnBoard": {
+              "op": "coalesce",
+              "args": [
+                "Beaver.fuelKg",
+                "Beaver.fuelCapacity"
+              ]
+            },
+            "Beaver.tankGallons": {
+              "op": "multiply",
+              "args": [
+                "Beaver.fuelOnBoard",
+                0.1354489164086687
+              ]
+            },
             "mph": {
               "op": "multiply",
               "args": [
@@ -1268,11 +1806,11 @@
                 2300
               ]
             },
-            "turnDegrees": {
+            "rightYawRate": {
               "op": "multiply",
               "args": [
                 "yawRate",
-                -57.29577951308232
+                -1
               ]
             },
             "Beaver.speed.availableValue": {
@@ -1317,45 +1855,17 @@
                 -100000000000000000000
               ]
             },
-            "Beaver.vsi.availableValue": {
+            "Beaver.turn-turn.availableValue": {
               "op": "coalesce",
               "args": [
-                "verticalFpm",
+                "rightYawRate",
                 -100000000000000000000
               ]
             },
-            "Beaver.vsi.available": {
+            "Beaver.turn-turn.available": {
               "op": "greater",
               "args": [
-                "Beaver.vsi.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beaver.altimeter-0.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beaver.altimeter-0.available": {
-              "op": "greater",
-              "args": [
-                "Beaver.altimeter-0.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beaver.altimeter-1.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beaver.altimeter-1.available": {
-              "op": "greater",
-              "args": [
-                "Beaver.altimeter-1.availableValue",
+                "Beaver.turn-turn.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1373,6 +1883,34 @@
                 -100000000000000000000
               ]
             },
+            "Beaver.altimeter-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.altimeter-1.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.altimeter-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.altimeter-0.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.altimeter-0.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.altimeter-0.availableValue",
+                -100000000000000000000
+              ]
+            },
             "Beaver.heading.availableValue": {
               "op": "coalesce",
               "args": [
@@ -1387,17 +1925,59 @@
                 -100000000000000000000
               ]
             },
-            "Beaver.turn.availableValue": {
+            "Beaver.vsi.availableValue": {
               "op": "coalesce",
               "args": [
-                "turnDegrees",
+                "verticalFpm",
                 -100000000000000000000
               ]
             },
-            "Beaver.turn.available": {
+            "Beaver.vsi.available": {
               "op": "greater",
               "args": [
-                "Beaver.turn.availableValue",
+                "Beaver.vsi.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.ammeter.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.ammeter.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.ammeter.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.suction.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.suction.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.suction.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.manifold.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.manifold.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.manifold.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1412,6 +1992,90 @@
               "op": "greater",
               "args": [
                 "Beaver.rpm.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.oil-pressure.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.oil-pressure.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.oil-pressure.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-pressure.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-pressure.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.fuel-pressure.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.carburetor.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.carburetor.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.carburetor.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.cylinder.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.cylinder.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.cylinder.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-front.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "Beaver.tankGallons",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-front.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.fuel-front.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-center.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "Beaver.tankGallons",
+                -100000000000000000000
+              ]
+            },
+            "Beaver.fuel-center.available": {
+              "op": "greater",
+              "args": [
+                "Beaver.fuel-center.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1477,44 +2141,40 @@
                   0
                 ],
                 [
-                  25,
+                  40,
                   0.5
                 ],
                 [
-                  50,
-                  1.1
+                  60,
+                  1.05
                 ],
                 [
-                  75,
-                  1.7
+                  80,
+                  1.65
                 ],
                 [
                   100,
                   2.3
                 ],
                 [
-                  125,
-                  2.9
+                  120,
+                  2.95
                 ],
                 [
-                  150,
-                  3.5
+                  140,
+                  3.6
                 ],
                 [
-                  175,
-                  4.1
+                  160,
+                  4.25
+                ],
+                [
+                  180,
+                  4.9
                 ],
                 [
                   200,
-                  4.7
-                ],
-                [
-                  225,
-                  5.3
-                ],
-                [
-                  250,
-                  5.9
+                  5.5
                 ]
               ],
               "responseSeconds": 0.2,
@@ -1539,11 +2199,10 @@
             {
               "node": "Beaver-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.08715,
-              "min": -0.024900000000000002,
-              "max": 0.024900000000000002,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -1561,37 +2220,35 @@
               "missing": "hide"
             },
             {
-              "node": "Beaver-vsi",
-              "source": "verticalFpm",
+              "node": "Beaver-turn-turn",
+              "source": "rightYawRate",
               "property": "rotation",
               "axis": "z",
-              "keys": [
-                [
-                  -2000,
-                  -2.4
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  2000,
-                  2.4
-                ]
-              ],
-              "responseSeconds": 0.5,
-              "missing": "hold"
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
             },
             {
-              "node": "Beaver-vsi",
-              "source": "Beaver.vsi.available",
+              "node": "Beaver-turn-turn",
+              "source": "Beaver.turn-turn.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "Beaver-altimeter-0",
-              "source": "Beaver.altimeter-0.available",
+              "node": "Beaver-turn-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.068,
+              "min": -0.012750000000000001,
+              "max": 0.012750000000000001,
+              "responseSeconds": 0.3
+            },
+            {
+              "node": "Beaver-altimeter-2",
+              "source": "Beaver.altimeter-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1604,8 +2261,8 @@
               "missing": "hide"
             },
             {
-              "node": "Beaver-altimeter-2",
-              "source": "Beaver.altimeter-2.available",
+              "node": "Beaver-altimeter-0",
+              "source": "Beaver.altimeter-0.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1638,46 +2295,145 @@
               "responseSeconds": 0.15
             },
             {
-              "node": "Beaver-heading-drum",
+              "node": "Beaver-heading-card",
               "source": "trueHeading",
               "property": "rotation",
-              "axis": "y",
+              "axis": "z",
               "scale": -1,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
             },
             {
-              "node": "Beaver-heading-drum",
+              "node": "Beaver-heading-card",
               "source": "Beaver.heading.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "Beaver-turn",
-              "source": "turnDegrees",
+              "node": "Beaver-vsi",
+              "source": "verticalFpm",
               "property": "rotation",
               "axis": "z",
               "keys": [
                 [
-                  -6,
-                  -0.6
+                  -2000,
+                  -4.2
                 ],
+                [
+                  0,
+                  -1.5707963267948966
+                ],
+                [
+                  2000,
+                  1.05
+                ]
+              ],
+              "responseSeconds": 0.5,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-vsi",
+              "source": "Beaver.vsi.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-ammeter",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
                 [
                   0,
                   0
                 ],
                 [
-                  6,
-                  0.6
+                  0.25,
+                  0.0733333333333337
+                ],
+                [
+                  0.85,
+                  0.5133333333333336
+                ],
+                [
+                  1,
+                  0.5133333333333336
                 ]
               ],
-              "responseSeconds": 0.2,
+              "responseSeconds": 0,
               "missing": "hold"
             },
             {
-              "node": "Beaver-turn",
-              "source": "Beaver.turn.available",
+              "node": "Beaver-ammeter",
+              "source": "Beaver.ammeter.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-suction",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -0.7040000000000002
+                ],
+                [
+                  0.85,
+                  -0.17600000000000016
+                ],
+                [
+                  1,
+                  -0.08800000000000008
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-suction",
+              "source": "Beaver.suction.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-manifold",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.01100000000000012
+                ],
+                [
+                  0.25,
+                  -1.7600000000000002
+                ],
+                [
+                  0.85,
+                  -0.11000000000000032
+                ],
+                [
+                  1,
+                  0.5499999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-manifold",
+              "source": "Beaver.manifold.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1690,27 +2446,11 @@
               "keys": [
                 [
                   0,
-                  0
+                  -2.2
                 ],
                 [
-                  500,
-                  0.9
-                ],
-                [
-                  1000,
-                  1.8
-                ],
-                [
-                  1500,
-                  2.7
-                ],
-                [
-                  2000,
-                  3.6
-                ],
-                [
-                  2500,
-                  4.5
+                  3000,
+                  2.2
                 ]
               ],
               "responseSeconds": 0.2,
@@ -1724,11 +2464,186 @@
               "missing": "hide"
             },
             {
-              "node": "Beaver-quadrant-0",
-              "source": "power",
+              "node": "Beaver-oil-pressure",
+              "source": "engine1",
               "property": "rotation",
-              "axis": "x",
-              "scale": 0.65
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -1.21
+                ],
+                [
+                  0.85,
+                  -0.39600000000000013
+                ],
+                [
+                  1,
+                  -0.30800000000000005
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-oil-pressure",
+              "source": "Beaver.oil-pressure.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-fuel-pressure",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -0.43999999999999995
+                ],
+                [
+                  0.85,
+                  0
+                ],
+                [
+                  1,
+                  0.08800000000000008
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-fuel-pressure",
+              "source": "Beaver.fuel-pressure.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-carburetor",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  0.6600000000000001
+                ],
+                [
+                  0.25,
+                  0.43999999999999995
+                ],
+                [
+                  0.85,
+                  0.26400000000000023
+                ],
+                [
+                  1,
+                  0.2200000000000002
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-carburetor",
+              "source": "Beaver.carburetor.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-cylinder",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.0114285714285716
+                ],
+                [
+                  0.25,
+                  -0.5657142857142856
+                ],
+                [
+                  0.85,
+                  0.3771428571428572
+                ],
+                [
+                  1,
+                  0.6914285714285713
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-cylinder",
+              "source": "Beaver.cylinder.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-fuel-front",
+              "source": "Beaver.tankGallons",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  35,
+                  2.2
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-fuel-front",
+              "source": "Beaver.fuel-front.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beaver-fuel-center",
+              "source": "Beaver.tankGallons",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  35,
+                  2.2
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beaver-fuel-center",
+              "source": "Beaver.fuel-center.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
             },
             {
               "node": "Beaver-flap-indicator",
@@ -1738,11 +2653,11 @@
               "keys": [
                 [
                   0,
-                  -1.1
+                  -1.6
                 ],
                 [
                   1,
-                  1.1
+                  1.6
                 ]
               ],
               "responseSeconds": 0,
@@ -1754,6 +2669,22 @@
               "property": "visible",
               "scale": 1,
               "missing": "hide"
+            },
+            {
+              "node": "Beaver-quadrant-0",
+              "source": "power",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.65
+            },
+            {
+              "node": "Beaver-compass-drum",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
               "node": "Beaver-column",

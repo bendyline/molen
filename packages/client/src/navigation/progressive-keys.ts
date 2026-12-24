@@ -1,6 +1,6 @@
 // Progressive keys: the keyboard works a stick, wheel or pedals the way a hand does. Keys push
 // their axis straight to the stop and let it spring back to centre, as they always did, unless a
-// press is progressive (the host decides when a key goes down: Caps Lock on, say). A progressive
+// press is progressive (the host decides when a key goes down: Shift held, say). A progressive
 // press moves its axis gradually and the axis stays where the key lets go; a progressive tap
 // (down and up within `tapMs`) eases the axis back to centre. A press keeps its kind until it is
 // let go, so the order a modifier and a key come up in does not matter. Gamepads, joysticks and

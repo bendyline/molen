@@ -12,15 +12,34 @@ import {
   tube,
 } from '../../../../../../packages/entities/scripts/aircraft/cockpit-parts.mjs';
 import { finishCockpit } from '../../../../../../packages/entities/scripts/aircraft/cockpit-surfaces.mjs';
+import { controlPanel } from '../../../../../../packages/entities/scripts/aircraft/console-panels.mjs';
+import {
+  artArc,
+  artDisc,
+  artText,
+  faceDisc,
+  printed,
+} from '../../../../../../packages/entities/scripts/aircraft/gauge-atlas.mjs';
 import { detailKit } from '../../../../../../packages/entities/scripts/aircraft/mesh-kit.mjs';
-import { instrumentParts } from './instruments.mjs';
+import { addGauges, instrumentParts } from './instruments.mjs';
 
+/** Printed plates on the walls: black crackle with cream legends. */
+const PLATE = { face: '#17191a', ink: '#e4ddc4', line: '#070808', metal: '#a9afad' };
+
+/** Builds the cockpit and returns its `visual.interior`: nodes, bindings and what drives them. */
 export function addInterior(parent, layout, api) {
-  const { group, box, rod, sphere, mesh, silver, dark, green, rubber, yellow, red } = api;
-  const { plate, gauge, screw, placard, toggle, text } = instrumentParts(api);
+  const { group, box, rod, mesh, silver, dark, green, rubber, yellow, red } = api;
+  const { plate, screw, placard, toggle, text } = instrumentParts(api);
   const cabin = group(parent, layout.root);
   plate(cabin, 'instrument-panel', layout.panelOutline, layout.panelZ);
-  for (const instrument of layout.gauges) gauge(cabin, instrument);
+  const interior = addGauges(cabin, layout, api);
+  // The two gyros share one plate on its own shock mounts, standing off the panel.
+  mesh(
+    cabin,
+    'gyro-panel',
+    place(roundedBox([0.158, 0.31, 0.004], 0.006, 1), [0.025, 1.948, layout.panelZ - 0.004]),
+    dark,
+  );
   for (const [i, [x, y]] of layout.panelOutline.entries())
     screw(
       cabin,
@@ -29,7 +48,7 @@ export function addInterior(parent, layout, api) {
       y > 2 ? y - 0.018 : y + 0.013,
       layout.panelZ - 0.007,
     );
-  box(cabin, 'lower-switch-panel', [0.76, 0.11, 0.035], [0, 1.49, 0.555], dark);
+  box(cabin, 'lower-switch-panel', [0.7, 0.11, 0.035], [0, 1.49, 0.555], dark);
   for (const [i, label] of ['BAT', 'GEN', 'LIGHT', 'FUEL', 'PITOT', 'GUN'].entries())
     toggle(cabin, `panel-switch-${i}`, [0.32 - i * 0.105, 1.49, 0.531], label);
   placard(cabin, 'landing-check', 'GEAR DOWN', [0.185, 1.735, 0.524], 0.13, 0.0011);
@@ -46,14 +65,6 @@ export function addInterior(parent, layout, api) {
     place(roundedBox([0.062, 0.016, 0.017], 0.006), [0, 0, -0.06]),
     yellow,
   );
-  for (const [i, color] of [green, red, yellow].entries())
-    sphere(
-      cabin,
-      `gear-indicator-${i}`,
-      [0.008, 0.008, 0.004],
-      [0.25 + i * 0.035, 1.955, 0.522],
-      color,
-    );
   // Narrow flat crown and long sloping legs follow the reference's A-shaped support. Panel,
   // coaming, gunsight, pedals and their fittings sit 0.25 m aft of the first fit, under the
   // windscreen the 3-view places at z 0.82; their z is given relative to the panel.
@@ -75,34 +86,98 @@ export function addInterior(parent, layout, api) {
   mesh(cabin, 'windscreen-support-frame', new T.TubeGeometry(coaming, 48, 0.018, 8, false), silver);
   // No checklist card on the coaming: the K-14 sight stands alone above the panel centre in
   // every P-51D cockpit photograph, and the card hid it from the seat.
-  const sight = group(cabin, 'k14-gunsight', [0, 2.19, panelZ + 0.1]);
-  box(sight, 'sight-mount', [0.09, 0.07, 0.11], [0, -0.085, 0.04], dark);
-  const body = mesh(
+  // The K-14: a leather-padded hood over the sight body, the range scale round its top edge and
+  // the reflector plate in the pilot's line of sight. It stands on the panel's face, in front of
+  // the crown, as in the USAAF cockpit photograph.
+  const sight = group(cabin, 'k14-gunsight', [0, 2.178, panelZ - 0.07]);
+  mesh(
     sight,
-    'sight-optical-housing',
-    new T.CylinderGeometry(0.079, 0.065, 0.11, 24),
+    'sight-body',
+    place(roundedBox([0.136, 0.05, 0.068], 0.008, 1), [0, -0.022, 0.034]),
     dark,
   );
-  body.rotation.x = Math.PI / 2;
-  box(sight, 'sight-range-dial', [0.155, 0.025, 0.032], [0, 0.036, -0.062], dark);
-  text(sight, 'sight-range-scale', '100 200 400', 0, 0.038, -0.08, 0.0013);
-  const reflector = box(
+  mesh(
     sight,
-    'canopy-gunsight-glass',
-    [0.14, 0.083, 0.003],
-    [0, 0.085, -0.035],
-    api.glass,
+    'sight-hood',
+    new T.SphereGeometry(1, 20, 7, 0, Math.PI * 2, 0, Math.PI / 2)
+      .scale(0.081, 0.064, 0.046)
+      .translate(0, 0, 0.012),
+    rubber,
   );
-  reflector.rotation.x = -0.16;
-  for (const side of [-1, 1])
+  mesh(
+    sight,
+    'sight-hood-lip',
+    place(roundedBox([0.158, 0.008, 0.086], 0.004, 1), [0, 0.001, 0.012]),
+    rubber,
+  );
+  mesh(
+    sight,
+    'sight-cover-plate',
+    place(roundedBox([0.112, 0.032, 0.006], 0.003, 1), [0, -0.023, -0.002]),
+    silver,
+  );
+  for (const x of [-0.021, 0.021])
+    box(sight, `sight-cover-catch-${x}`, [0.008, 0.013, 0.007], [x, -0.019, -0.007], dark);
+  // Range in hundreds of feet round the rim behind the hood.
+  const scale = printed(
+    faceDisc(0.088, 0, { segments: 32 }),
+    artDisc(1.02, '#1b1e1f') +
+      artArc(-1.2, 1.2, 0.965, 0.02, PLATE.ink) +
+      [24, 20, 16, 12, 10, 8, 6]
+        .map((range, i) => {
+          const a = (i - 3) * 0.36;
+          return artText(range, Math.sin(a) * 0.86, -Math.cos(a) * 0.86, 0.1, {
+            fill: PLATE.ink,
+            spin: a,
+          });
+        })
+        .join(''),
+    0.176,
+  );
+  scale.name = 'sight-range-scale';
+  scale.position.set(0, 0, 0.03);
+  sight.add(scale);
+  for (const side of [-1, 1]) {
+    // Wingspan and dimmer drums at the sides, and the reflector's posts.
+    mesh(
+      sight,
+      `sight-drum-${side}`,
+      place(
+        new T.CylinderGeometry(0.02, 0.02, 0.014, 14),
+        [side * 0.075, -0.022, 0.03],
+        [0, 0, Math.PI / 2],
+      ),
+      silver,
+    );
     rod(
       sight,
       `sight-reflector-post-${side}`,
-      [side * 0.072, 0.025, 0],
-      [side * 0.072, 0.127, -0.042],
-      0.004,
-      dark,
+      [side * 0.077, -0.002, 0.042],
+      [side * 0.077, 0.108, 0.024],
+      0.0036,
+      silver,
     );
+  }
+  const reflector = box(
+    sight,
+    'canopy-gunsight-glass',
+    [0.148, 0.068, 0.003],
+    [0, 0.122, 0.026],
+    api.glass,
+  );
+  reflector.rotation.x = -0.16;
+  // The plate's ground edges catch the light.
+  for (const [name, size, y] of [
+    ['top', [0.148, 0.0016, 0.0036], 0.034],
+    ['foot', [0.158, 0.005, 0.006], -0.036],
+  ])
+    mesh(
+      sight,
+      `sight-reflector-${name}`,
+      place(new T.BoxGeometry(...size), [0, 0.122 + y, 0.026 - y * 0.16], [-0.16, 0, 0]),
+      silver,
+    );
+  box(sight, 'sight-mount', [0.05, 0.016, 0.05], [0, -0.053, 0.045], silver);
 
   // The wing crown reaches 1.38 m here; the cockpit floor sits above it.
   const floor = new T.BoxGeometry(1, 0.045, 1.79, 1, 1, 12);
@@ -221,30 +296,43 @@ export function addInterior(parent, layout, api) {
     );
   }
   for (const side of [-1, 1]) {
-    const lamp = group(cabin, `panel-lamp-${side}`, [side * 0.385, 2.07, 0.475]);
-    mesh(lamp, 'lamp-neck', bar([0, 0, 0], [-side * 0.03, 0.018, -0.017], 0.0045, 12), silver);
-    // A round spot-lamp hood aimed down at the panel face.
-    const hood = mesh(
+    // Fluorescent panel lamp on each shoulder of the panel: a black tube case with the ribbed
+    // shutter ring that dims it, on a bracket from the coaming, aimed down across the gauges.
+    const lamp = group(cabin, `panel-lamp-${side}`, [side * 0.335, 2.112, panelZ - 0.045]);
+    lamp.quaternion.setFromUnitVectors(
+      new T.Vector3(0, 1, 0),
+      new T.Vector3(-side * 0.62, -0.66, 0.2).normalize(),
+    );
+    mesh(
       lamp,
-      'lamp-shade',
+      'lamp-case',
       lathe(
         [
-          [0, -0.014],
-          [0.008, -0.014],
-          [0.011, -0.006],
-          [0.0125, 0.012],
-          [0.0105, 0.013],
-          [0.0095, 0.004],
-          [0, 0.004],
+          [0, -0.045],
+          [0.017, -0.045],
+          [0.021, -0.04],
+          [0.021, 0.012],
+          [0.026, 0.013],
+          [0.026, 0.034],
+          [0.022, 0.036],
+          [0, 0.034],
         ],
-        16,
+        18,
       ),
       dark,
-      [-side * 0.035, 0.02, -0.02],
     );
-    hood.quaternion.setFromUnitVectors(
-      new T.Vector3(0, 1, 0),
-      new T.Vector3(-side * 0.35, -0.55, 0.75).normalize(),
+    for (const y of [0.0155, 0.031])
+      mesh(
+        lamp,
+        `lamp-ring-${y}`,
+        place(new T.TorusGeometry(0.0258, 0.0016, 4, 18), [0, y, 0], [Math.PI / 2, 0, 0]),
+        silver,
+      );
+    mesh(
+      cabin,
+      `lamp-bracket-${side}`,
+      bar([side * 0.335, 2.112, panelZ - 0.045], [side * 0.372, 2.062, panelZ + 0.004], 0.006, 8),
+      silver,
     );
     for (const z of [-0.2, 0.11, 0.42]) {
       box(
@@ -258,14 +346,16 @@ export function addInterior(parent, layout, api) {
     }
   }
   box(cabin, 'radio-control-box', [0.09, 0.16, 0.29], [-0.373, 1.72, -0.04], dark);
-  for (let i = 0; i < 4; i++)
-    sphere(
-      cabin,
-      `radio-channel-${i}`,
-      [0.012, 0.012, 0.012],
-      [-0.322, 1.79 - i * 0.035, 0.065],
-      rubber,
-    );
+  // The VHF set's push-button control on the box's inboard face: channels A to D, each with its
+  // lamp, and OFF.
+  controlPanel(cabin, 'radio-control', {
+    at: [-0.3275, 1.72, -0.04],
+    rotation: [0, -Math.PI / 2, 0],
+    size: [0.27, 0.144],
+    title: 'VHF RADIO CONTROL',
+    look: PLATE,
+    rows: ['b:OFF b:A b:B b:C b:D', 'w w w w w', 'T:LAMPS x:T.R.REM t:MODE'],
+  });
   const selector = group(cabin, 'fuel-selector', [0, 1.49, 0.55]);
   const selectorPlate = mesh(
     selector,
@@ -378,6 +468,7 @@ export function addInterior(parent, layout, api) {
   }
   addLeftConsoleControls(cabin, api);
   addCanopyCrank(cabin, api);
+  addWallEquipment(cabin, api);
   for (const name of ['instrument-panel', 'lower-switch-panel']) {
     const panel = cabin.getObjectByName(name);
     panel.material = panel.material.clone();
@@ -395,9 +486,220 @@ export function addInterior(parent, layout, api) {
     )
       return 'paint';
   });
+  return {
+    ...interior,
+    nodes: [cabin.name],
+    bindings: [
+      ...interior.bindings,
+      {
+        node: 'control-stick',
+        source: 'pitchInput',
+        property: 'rotation',
+        axis: 'x',
+        scale: -0.22,
+      },
+      { node: 'control-stick', source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.22 },
+    ],
+  };
 }
 
-/** Two-column card and canopy-release warning transcribed from the supplied cockpit photo. */
+/** Switch panels on the bare wall above each console, and the oxygen regulator on the right. */
+function addWallEquipment(cabin, api) {
+  const { mesh, cabinWidth, dark, green, red, silver, rubber } = api;
+  const onWall = (name, side, y, z, { out = 0, ...options }) => {
+    const reach = (py, pz) => cabinWidth(py, pz) - 0.014,
+      mount = new T.Group();
+    mount.name = `${name}-mount`;
+    mount.position.set(side * (reach(y, z) - out), y, z);
+    // Lie on the wall: it leans out toward the sill and closes in toward the windscreen.
+    mount.rotation.order = 'YXZ';
+    mount.rotation.set(
+      Math.atan2(reach(y + 0.05, z) - reach(y - 0.05, z), 0.1),
+      side * (Math.PI / 2 + Math.atan2(reach(y, z + 0.1) - reach(y, z - 0.1), 0.2)),
+      0,
+    );
+    cabin.add(mount);
+    controlPanel(mount, name, { rotation: [0, 0, 0], look: PLATE, ...options });
+    return mount;
+  };
+  onWall('radiator-air-panel', 1, 1.876, 0.03, {
+    size: [0.25, 0.098],
+    title: 'RADIATOR AIR CONTROL',
+    rows: ['g:COOLANT g:OIL t:LDG_LIGHT k:PANEL_LT'],
+  });
+  // Map and data case: a shallow riveted pocket with its lid's edge standing proud.
+  const pocket = onWall('map-case', 1, 1.87, -0.27, {
+    out: 0.024,
+    size: [0.1, 0.026],
+    screws: false,
+    rows: ['x:MAPS_&_DATA'],
+  });
+  mesh(
+    pocket,
+    'map-case-pocket',
+    place(roundedBox([0.21, 0.11, 0.024], 0.006, 1), [0, 0, 0.016]),
+    green,
+  );
+  mesh(
+    pocket,
+    'map-case-lid',
+    place(roundedBox([0.218, 0.014, 0.03], 0.004, 1), [0, 0.053, 0.014]),
+    green,
+  );
+  onWall('recognition-lights-panel', -1, 1.876, 0.03, {
+    size: [0.25, 0.098],
+    title: 'RECOGNITION LIGHTS',
+    rows: ['b:KEY t:WHITE t:RED t:GREEN t:AMBER'],
+  });
+  onWall('iff-panel', -1, 1.876, -0.27, {
+    size: [0.22, 0.09],
+    title: 'IFF',
+    rows: ['k:CODE t:POWER g:EMERG'],
+  });
+  // Diluter-demand regulator on the console ahead of the radio, its hose at the lower rim.
+  const regulator = new T.Group();
+  regulator.name = 'oxygen-regulator';
+  regulator.position.set(-0.372, 1.728, 0.31);
+  regulator.rotation.set(0.3, -0.75, 0, 'YXZ');
+  cabin.add(regulator);
+  mesh(
+    regulator,
+    'regulator-body',
+    lathe(
+      [
+        [0, 0.03],
+        [0.058, 0.03],
+        [0.06, 0.0],
+        [0.054, -0.012],
+        [0.04, -0.017],
+        [0, -0.018],
+      ],
+      22,
+    ).rotateX(Math.PI / 2),
+    dark,
+  );
+  const face = printed(
+    faceDisc(0.037, 0, { segments: 24 }),
+    artDisc(1.02, '#202425') +
+      artArc(-0.9, 0.9, 0.86, 0.03, PLATE.ink) +
+      artText('OXYGEN', 0, -0.28, 0.2, { fill: PLATE.ink }) +
+      artText('AUTO-MIX', 0, 0.2, 0.17, { fill: PLATE.ink }),
+    0.074,
+  );
+  face.position.z = -0.0195;
+  regulator.add(face);
+  mesh(
+    regulator,
+    'regulator-emergency-knob',
+    place(
+      new T.CylinderGeometry(0.011, 0.011, 0.016, 12),
+      [0.046, 0.03, -0.016],
+      [Math.PI / 2, 0, 0],
+    ),
+    red,
+  );
+  mesh(
+    regulator,
+    'regulator-mix-lever',
+    bar([-0.044, 0.02, -0.014], [-0.062, 0.05, -0.024], 0.0045, 8),
+    silver,
+  );
+  mesh(
+    regulator,
+    'regulator-outlet',
+    bar([0.02, -0.045, 0.006], [0.03, -0.078, 0], 0.017, 12),
+    dark,
+  );
+  mesh(
+    cabin,
+    'regulator-foot',
+    place(roundedBox([0.05, 0.05, 0.05], 0.006, 1), [-0.392, 1.68, 0.325]),
+    green,
+  );
+  // The mask hose, corrugated along its length, from the regulator down to its clip by the seat.
+  regulator.updateMatrix();
+  const outlet = new T.Vector3(0.03, -0.074, 0).applyMatrix4(regulator.matrix),
+    path = new T.CatmullRomCurve3([
+      outlet,
+      new T.Vector3(-0.316, 1.6, 0.2),
+      new T.Vector3(-0.318, 1.5, 0.06),
+      new T.Vector3(-0.315, 1.435, -0.1),
+      new T.Vector3(-0.29, 1.4, -0.22),
+    ]),
+    hose = new T.TubeGeometry(path, 72, 0.0155, 9, false),
+    p = hose.getAttribute('position'),
+    v = new T.Vector3(),
+    middle = new T.Vector3();
+  // Every other ring of the tube drawn in: a ribbed rubber hose, not a smooth one with bands on it.
+  for (let ring = 1; ring <= 72; ring += 2) {
+    path.getPointAt(ring / 72, middle);
+    for (let k = 0; k <= 9; k++) {
+      const i = ring * 10 + k;
+      v.fromBufferAttribute(p, i).sub(middle).multiplyScalar(0.8).add(middle);
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+  }
+  hose.computeVertexNormals();
+  mesh(cabin, 'oxygen-hose', hose, rubber);
+}
+
+/**
+ * Join the cockpit's still parts: one mesh a material under each part that moves on its own.
+ * `moving` names the nodes that do. Runs last, on finished materials, so names and roles have
+ * served; the parts other code finds by name stay separate.
+ */
+export function joinStillParts(cabin, moving) {
+  const apart = new Set(['floor', 'instrument-panel', 'canopy-gunsight-glass']);
+  cabin.updateWorldMatrix(true, true);
+  const batches = new Map();
+  cabin.traverse((part) => {
+    if (!part.isMesh || apart.has(part.name) || part.children.length || moving.has(part.name))
+      return;
+    let owner = part.parent;
+    while (owner !== cabin && !moving.has(owner.name) && !owner.userData.aircraftControl)
+      owner = owner.parent;
+    const key = [
+      owner.uuid,
+      part.material.uuid,
+      ...Object.keys(part.geometry.attributes).sort(),
+    ].join();
+    if (!batches.has(key)) batches.set(key, { owner, parts: [] });
+    batches.get(key).parts.push(part);
+  });
+  for (const { owner, parts } of batches.values()) {
+    if (parts.length < 2) continue;
+    const inverse = owner.matrixWorld.clone().invert();
+    const geometry = mergeGeometries(
+      parts.map((part) => {
+        const g = part.geometry.clone();
+        if (!g.index)
+          g.setIndex(Array.from({ length: g.getAttribute('position').count }, (_, i) => i));
+        return g.applyMatrix4(new T.Matrix4().multiplyMatrices(inverse, part.matrixWorld));
+      }),
+    );
+    const { material, userData } = parts[0];
+    for (const part of parts) part.removeFromParent();
+    const joined = new T.Mesh(geometry, material);
+    joined.name = `${owner.name}-${material.name}`;
+    if (userData.molenCockpitTextRole)
+      joined.userData.molenCockpitTextRole = userData.molenCockpitTextRole;
+    owner.add(joined);
+  }
+  // Groups that held nothing else.
+  const empty = [];
+  cabin.traverse((node) => {
+    if (node === cabin || node.isMesh || moving.has(node.name) || node.userData.aircraftControl)
+      return;
+    let holds = false;
+    node.traverse((child) => {
+      holds ||= child.isMesh || moving.has(child.name) || !!child.userData.aircraftControl;
+    });
+    if (!holds) empty.push(node);
+  });
+  for (const node of empty) node.removeFromParent();
+}
+
+/** The tub's sides: curved skin panels, ribs, canopy channels, instruction plates and footboards. */
 function addSidewalls(cabin, api) {
   const { group, box, rod, mesh, cabinWidth, green, dark, rubber, silver, red } = api;
   const { plate, placard } = instrumentParts(api);
@@ -545,26 +847,6 @@ function addSidewalls(cabin, api) {
       i === 0 ? red : rubber,
       [-0.343, 1.628, -0.36 + i * 0.065],
     );
-  const hose = new T.CatmullRomCurve3(
-    [
-      [-0.3, 1.37, -0.2],
-      [-0.32, 1.41, 0.02],
-      [-0.335, 1.57, 0.3],
-      [-0.355, 1.81, 0.55],
-    ].map((p) => new T.Vector3(...p)),
-  );
-  mesh(walls, 'oxygen-hose', new T.TubeGeometry(hose, 24, 0.014, 8, false), green);
-  for (let i = 0; i < 28; i++) {
-    const t = i / 27;
-    const collar = mesh(
-      walls,
-      `hose-corrugation-${i}`,
-      new T.TorusGeometry(0.014, 0.0025, 4, 8),
-      rubber,
-      hose.getPoint(t).toArray(),
-    );
-    collar.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), hose.getTangent(t).normalize());
-  }
   finishCockpit(walls, (part) => (part.material === enamel ? 'paint' : undefined));
   // These fittings are static: retain only one draw per material, with controls outside this group.
   walls.updateMatrixWorld(true);

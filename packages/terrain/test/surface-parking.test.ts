@@ -136,6 +136,36 @@ it('honors parking_aisle metadata even without a site or building', () => {
   expect(pavement(t)([0.5, 0.36])).toBe(true);
 });
 
+it('paves a car park laid out inside a park, but not the planting between its aisles', () => {
+  // Three aisles 18 m apart, as a visitors' car park is drawn: nothing tags them, and the park they
+  // lie in is mapped as one outline.
+  const lines = (gap: number): TerrainSemanticTile['transportation'] => [
+    {
+      class: 'service',
+      lines: [0, 1, 2].map((i): TerrainSemanticPoint[] => [
+        [0.3, 0.3 + i * gap],
+        [0.7, 0.3 + i * gap],
+      ]),
+    },
+  ];
+  const t = createEmptyTerrainSemanticTile();
+  t.transportation = lines(18 / 200);
+  t.landcover = [
+    { class: 'park', polygons: [rectangle(0, 0, 1, 1)] },
+    { class: 'grass', polygons: [rectangle(0.45, 0.335, 0.1, 0.02)] },
+  ];
+  const paved = pavement(t);
+  expect(paved([0.35, 0.345])).toBe(true);
+  expect(paved([0.35, 0.435])).toBe(true);
+  expect(paved([0.5, 0.345])).toBe(false);
+  expect(paved([0.5, 0.8])).toBe(false);
+  // Roads 40 m apart are a cemetery's or a campsite's: their park stays green.
+  t.transportation = lines(40 / 200);
+  t.buildings = [{ class: 'building', polygons: [rectangle(0.72, 0.35, 0.2, 0.2)] }];
+  const wide = pavement(t);
+  expect(wide([0.5, 0.4])).toBe(false);
+});
+
 it('infers no lot across ground a host cleared', () => {
   const t = createEmptyTerrainSemanticTile();
   t.transportation = [

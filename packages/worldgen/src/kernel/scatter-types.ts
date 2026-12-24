@@ -2,6 +2,18 @@
 
 import type { NumberRange } from './archstyle-types';
 
+/**
+ * Least distance between two plants as a share of their cells' size: each is moved at random by up
+ * to the rest of its cell. A rule's `minSpacing` over this is the smallest cell it is sampled on.
+ */
+export const SPACING_PER_CELL = 0.3;
+
+/**
+ * How far plants of a rule with a `standHeight` shrink and grow to the height observed: a wood cut
+ * low by wind or cutting is a third of its species' height, and few outgrow it by a third.
+ */
+export const SCATTER_HEIGHT_FIT: readonly [number, number] = [0.3, 1.35];
+
 export interface ScatterAvoid {
   roads: number;
   buildings: number;
@@ -83,6 +95,27 @@ export interface ScatterRule {
    */
   awayFromWater?: { minDistance: number; classes?: string[] };
   clustering?: ScatterClustering;
+  /**
+   * Follow the tree cover the host observes: `densityPerHectare` is for ground with `full` of it
+   * under trees, thinner ground gets the share of it that covers as much, and ground nobody
+   * observed gets the share `unknown`.
+   */
+  canopy?: { full: number; unknown: number };
+  /**
+   * Height in meters of the rule's taller plants as authored. Where the host observes how tall the
+   * trees stand (`ScatterSampleInput.canopyHeightAt`), the plants scale by the ratio, from
+   * `SCATTER_HEIGHT_FIT[0]` to `[1]` of their size: a low one keeps a relatively wide crown (the
+   * square root of the ratio) and the stand closes up to cover as much, as far as
+   * `densityPerHectare` allows. Omitted, or where nothing was observed, plants keep their size.
+   */
+  standHeight?: number;
+  /**
+   * Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field
+   * and not in it: within `within` meters of the edge it plants for `gain` times the cover (of a
+   * `canopy` rule's observed trees, else of its density), and away from it for `inside` times. Only
+   * on ground of `classes`, where given: one rule can hedge fields and scatter over the rest.
+   */
+  edges?: { within: number; gain: number; inside: number; classes?: string[] };
   slopeMax?: number;
   altitude?: ScatterAltitude;
   avoid?: Partial<ScatterAvoid>;
@@ -157,6 +190,16 @@ export interface ScatterDoc {
      * tints its water with the region's under its camera, as the real-world view does.
      */
     water?: string;
+    /**
+     * Still water's color where this rule set applies (rivers, canals, docks and basins), where it
+     * is not `water`'s: a river carries its silt and algae past clear lakes and a blue sea.
+     */
+    river?: string;
+    /**
+     * A pond's color where this rule set applies, where it is neither: a village tank is dark
+     * green with algae beside a brown river, a park's pond olive beside a blue bay.
+     */
+    pond?: string;
     /**
      * Labels of `colors` a host's land palette does not repaint where this rule set applies: what
      * the ground is made of in the region rather than a shade of the usual material (a school

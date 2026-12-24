@@ -18,3 +18,7 @@ boxy `models/source.glb` is kept only as the archived legacy master; nothing bui
 
 Photo references (visual research only; no pixels are used in the model):
 - [File:Mazda3 SEDAN 20S L Package 2WD (5BA-BPFP) left.jpg](https://commons.wikimedia.org/wiki/File:Mazda3_SEDAN_20S_L_Package_2WD_(5BA-BPFP)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side; class proportions only)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/sedan.mjs`: a ridged hood down to an oval grille of upright bars, round-ended lamps with two level bars of light, six side windows and a trunk lid that falls gently to a round tail. The face, lamps and window line are a design of their own; the reference photo sets only the class proportions. The cabin has a twin-hooded dash, a slim four-spoke wheel and tan trim with a wood band, all invented for this car.

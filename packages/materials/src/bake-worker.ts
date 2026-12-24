@@ -2,11 +2,14 @@ import { bakeMatGraph } from './matgraph';
 import type { MatGraphDoc } from './matgraph-types';
 import { bakePixelGrid } from './pixelgrid';
 import type { PixelGridDoc } from './pixelgrid-types';
+import { bakeSurface, type SurfaceBake } from './surface-bake';
 import type { BakedMaterial } from './types';
 
 export interface MaterialBaker {
   bake(kind: 'matgraph', doc: MatGraphDoc): Promise<BakedMaterial>;
   bake(kind: 'pixelgrid', doc: PixelGridDoc): Promise<BakedMaterial>;
+  /** `bakeSurface` of a graph `isSurfaceGraph` accepts; without it, callers bake in thread. */
+  bakeSurface?(doc: MatGraphDoc, size: number): Promise<SurfaceBake>;
 }
 export interface MaterialBakeWorker {
   postMessage(message: unknown): void;
@@ -24,11 +27,12 @@ export interface MaterialBakeWorker {
 type Request = { kind: 'bake'; id: number } & (
   | { format: 'matgraph'; doc: MatGraphDoc }
   | { format: 'pixelgrid'; doc: PixelGridDoc }
+  | { format: 'surface'; doc: MatGraphDoc; size: number }
 );
 interface Reply {
   kind: 'baked';
   id: number;
-  material?: BakedMaterial;
+  material?: BakedMaterial | SurfaceBake;
   milliseconds: number;
   error?: string;
 }
@@ -44,11 +48,19 @@ export function installMaterialBakeWorker(
     if (request?.kind !== 'bake') return;
     const began = now();
     try {
-      const material =
-        request.format === 'matgraph' ? bakeMatGraph(request.doc) : bakePixelGrid(request.doc);
-      const buffers = [
-        ...new Set(Object.values(material.slots).map((image) => image.data.buffer)),
-      ] as ArrayBuffer[];
+      let material: BakedMaterial | SurfaceBake;
+      let arrays: ArrayBufferView[];
+      if (request.format === 'surface') {
+        const surface = bakeSurface(request.doc, request.size);
+        material = surface;
+        arrays = [surface.color, ...(surface.normal === undefined ? [] : [surface.normal])];
+      } else {
+        const baked =
+          request.format === 'matgraph' ? bakeMatGraph(request.doc) : bakePixelGrid(request.doc);
+        material = baked;
+        arrays = Object.values(baked.slots).map((image) => image.data);
+      }
+      const buffers = [...new Set(arrays.map((array) => array.buffer))] as ArrayBuffer[];
       port.postMessage(
         {
           kind: 'baked',
@@ -73,12 +85,12 @@ export function installMaterialBakeWorker(
 export function createMaterialBakeWorkerPool(
   workers: readonly MaterialBakeWorker[],
   options: { onTiming?: (milliseconds: number) => void } = {},
-): MaterialBaker & { dispose(): void } {
+): Required<MaterialBaker> & { dispose(): void } {
   if (workers.length === 0 || new Set(workers).size !== workers.length)
     throw new Error('Material baking needs distinct workers');
   interface Job {
     request: Request;
-    resolve: (value: BakedMaterial) => void;
+    resolve: (value: BakedMaterial | SurfaceBake) => void;
     reject: (error: Error) => void;
   }
   const queue: Job[] = [];
@@ -129,22 +141,27 @@ export function createMaterialBakeWorkerPool(
       worker.terminate?.();
     });
   }
+  const enqueue = <T extends BakedMaterial | SurfaceBake>(work: {
+    format: Request['format'];
+    doc: MatGraphDoc | PixelGridDoc;
+    size?: number;
+  }): Promise<T> => {
+    if (disposed || failure) return Promise.reject(failure ?? new Error('Material baker disposed'));
+    return new Promise((resolve, reject) => {
+      queue.push({
+        request: { kind: 'bake', id: ++nextId, ...work } as Request,
+        resolve: resolve as Job['resolve'],
+        reject,
+      });
+      pump();
+    });
+  };
   return {
-    bake(
+    bake: (
       format: 'matgraph' | 'pixelgrid',
       doc: MatGraphDoc | PixelGridDoc,
-    ): Promise<BakedMaterial> {
-      if (disposed || failure)
-        return Promise.reject(failure ?? new Error('Material baker disposed'));
-      return new Promise((resolve, reject) => {
-        queue.push({
-          request: { kind: 'bake', id: ++nextId, format, doc } as Request,
-          resolve,
-          reject,
-        });
-        pump();
-      });
-    },
+    ): Promise<BakedMaterial> => enqueue({ format, doc }),
+    bakeSurface: (doc, size) => enqueue({ format: 'surface', doc, size }),
     dispose() {
       if (disposed) return;
       disposed = true;

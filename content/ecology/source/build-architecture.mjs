@@ -15,7 +15,25 @@ import {
   architectureLotPattern,
   architectureLotPlans,
 } from './architecture-lots.mjs';
+import { architectureMixes } from './architecture-mix.mjs';
+import { cityMixes } from './architecture-mix-cities.mjs';
+import {
+  LOCAL_TYPES,
+  mixTables,
+  STYLE_PLANS,
+  stylePlan,
+  stylePlanOf,
+} from './architecture-rules.mjs';
+import {
+  architectureStyles,
+  precedentStoreys,
+  tallestStoreys,
+  worldStyleDocument,
+  worldStyleId,
+} from './architecture-styles.mjs';
 import { architectureVariants } from './architecture-variants.mjs';
+import { roofTints } from './roof-tones.mjs';
+import { wallTints } from './wall-tones.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../worldgen');
 const read = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
@@ -61,11 +79,15 @@ const repeat = {
   earth_adobe: [1.35, 0.75],
   stone_limestone: [2.4, 1.6],
   stone_sandstone: [1.8, 1.5],
+  stone_ashlar: [2.4, 1.5],
+  stone_granite: [2, 2],
+  stone_travertine: [2.4, 2.4],
   masonry_rubble: [1.8, 1.4],
   timber_frame: [3.6, 2.8],
   wood_board_batten: [1.8, 2],
   tile_mosaic: [0.6, 0.6],
   concrete_panel: [3, 2.5],
+  concrete_boardformed: [2.4, 2.4],
   shingle_asphalt: [2.5, 2.5],
   slate: [1.5, 1.6],
   tile_ceramic: [2.4, 2.4],
@@ -74,7 +96,9 @@ const repeat = {
   thatch: [1.6, 1.2],
   metal_standing_seam: [2.5, 3],
   metal_corrugated: [1.2, 2],
-  membrane: [6, 6],
+  metal_copper: [2.5, 3],
+  tile_glazed: [2.25, 2.1],
+  membrane_coated: [6, 6],
 };
 const sources = {
   detached: await read('styles/generic/house.archstyle.json'),
@@ -86,9 +110,20 @@ const sources = {
   industrial: await read('styles/generic/warehouse.archstyle.json'),
   farm: await read('styles/generic/box.archstyle.json'),
   worship: await read('styles/use/place_of_worship.archstyle.json'),
+  // Only where a family says how its temples are built (`family.temple`).
+  temple: await read('styles/use/place_of_worship.archstyle.json'),
 };
 const classes = {
-  detached: ['house', 'detached', 'semidetached', 'residential', 'bungalow', 'cabin', 'farmhouse'],
+  detached: [
+    'house',
+    'detached',
+    'semidetached',
+    'semidetached_house',
+    'residential',
+    'bungalow',
+    'cabin',
+    'farmhouse',
+  ],
   attached: ['terrace', 'townhouse', 'townhouses', 'rowhouse'],
   apartments: ['apartments', 'dormitory', 'residential'],
   commercial: ['commercial', 'office', 'retail', 'hotel', 'shop'],
@@ -99,12 +134,24 @@ const classes = {
     'hospital',
     'clinic',
     'university',
+    'college',
     'public',
     'civic',
     'government',
   ],
   industrial: ['industrial', 'warehouse', 'factory', 'workshop', 'hangar'],
-  farm: ['barn', 'farm_auxiliary', 'stable', 'cowshed', 'sty', 'agricultural'],
+  // Barns, and the sheds and garages of a yard: one low room under the region's own roof.
+  farm: [
+    'barn',
+    'farm_auxiliary',
+    'stable',
+    'cowshed',
+    'sty',
+    'agricultural',
+    'shed',
+    'garage',
+    'garages',
+  ],
   worship: [
     'place_of_worship',
     'church',
@@ -116,6 +163,7 @@ const classes = {
     'shrine',
     'monastery',
   ],
+  temple: ['temple', 'shrine', 'monastery'],
 };
 // What a map adds to a footprint it does not type: the Earth binding's label for a building that
 // shares its walls with neighbours, and land that says what stands on it.
@@ -179,14 +227,23 @@ const catalog = {
   scatters: [],
 };
 for (const key of Object.keys(pack.styles))
-  if (key.startsWith('molen.worldgen.regional.')) delete pack.styles[key];
+  if (key.startsWith('molen.worldgen.regional.') || key.startsWith('molen.worldgen.world.'))
+    delete pack.styles[key];
 
-/** Weighted material choices, each tinted from its own palette, plus the palettes themselves. */
+/**
+ * Weighted material choices, each tinted from its own palette, plus the palettes themselves. A list
+ * may name one material twice, in two sets of colors (red brick and buff): each keeps its own.
+ */
 function materialChoices(list, prefix, style) {
   const union = [];
+  const uses = new Map();
   const total = list.reduce((sum, entry) => sum + entry.weight, 0);
-  const choices = list.map((entry) => {
-    const key = `${prefix}_${entry.material}`;
+  const tints = prefix === 'roof' ? roofTints : wallTints;
+  const tinted = list.map((entry) => ({ ...entry, colors: tints(entry.colors, entry.material) }));
+  const choices = tinted.map((entry) => {
+    const use = (uses.get(entry.material) ?? 0) + 1;
+    uses.set(entry.material, use);
+    const key = `${prefix}_${entry.material}${use > 1 ? `_${use}` : ''}`;
     style.palettes[key] =
       prefix === 'roof' ? palette(entry.colors, roofJitter) : palette(entry.colors);
     // The whole part's palette, for readers that want one answer: every color at the weight it
@@ -208,16 +265,31 @@ function materialChoices(list, prefix, style) {
   return { choices, union };
 }
 
+/** A family's rule for a building type: its style and, where streets need one, its rhythms. */
+const familyRule = (family, type, when) => ({
+  when,
+  style: id(family.id, type),
+  variants: (rhythm.has(type) ? ['', '.compact', '.open'] : ['']).map((suffix) => ({
+    style: `${id(family.id, type)}${suffix}`,
+    weight: 1,
+  })),
+});
+// Where a town's big buildings are its houses' big sisters, an unexplained large footprint is
+// a block of flats; elsewhere it is a shop or an office.
+const largeType = (family) => (family.urban === 'traditional' ? 'apartments' : 'commercial');
+
 for (const family of architectureFamilies) {
   const traditional = family.urban === 'traditional';
   const flatShare = family.flat ?? (family.pitch === null ? 1 : 0);
   const pitchedLevels = family.pitch === null ? 0 : (family.pitchedLevels ?? 0);
   const aerial = (home) => aerialRoofPalette(family.id, home);
   for (const [type, source] of Object.entries(sources)) {
+    const temple = type === 'temple' ? family.temple : undefined;
+    if (type === 'temple' && temple === undefined) continue;
     const style = structuredClone(source);
     const home = type === 'detached' || type === 'attached';
     const shed = type === 'industrial' || type === 'farm';
-    const worship = type === 'worship';
+    const worship = type === 'worship' || temple !== undefined;
     // An old town's flats, shops and offices are built like its houses.
     const urbanType = type === 'apartments' || type === 'commercial' || type === 'civic';
     const likeHomes = home || type === 'farm' || worship || (urbanType && traditional);
@@ -359,7 +431,12 @@ for (const family of architectureFamilies) {
         { when: { class: ['hospital', 'university'] }, levels: range(2, 4) },
         { levels: range(1, 2) },
       ];
-    if (shed) style.massing.heightFallback = [{ levels: range(1) }];
+    if (shed)
+      style.massing.heightFallback = [
+        // A garage or a garden shed: nobody walks upright through a barn's door here.
+        { when: { areaMax: 60 }, height: range(2.4, 3.1) },
+        { levels: range(1) },
+      ];
     // A chapel is a room; a parish church is a tall one; a large church's walls rise higher, some
     // to an upper tier of windows.
     if (worship)
@@ -367,6 +444,13 @@ for (const family of architectureFamilies) {
         { when: { areaMax: 90 }, height: range(4.2, 5) },
         { when: { areaMax: 400 }, height: range(6.5, 8.5) },
         { height: range(12, 17) },
+      ];
+    // A hall of one low storey under a roof as tall as its walls.
+    if (temple)
+      style.massing.heightFallback = [
+        { when: { areaMax: 60 }, height: range(2.8, 3.4) },
+        { when: { areaMax: 250 }, height: range(3.6, 4.6) },
+        { height: range(4.8, 6.2) },
       ];
     style.massing.wings.secondaryHeightScale = range(1);
     // A block of flats' own footing is concrete like its neighbours', not the source recipe's
@@ -379,14 +463,17 @@ for (const family of architectureFamilies) {
       !likeHomes || boarded.has(family.walls[0].material)
         ? source.massing.foundation.exposeOnSlope
         : false;
-    style.palettes.regional_trim = palette(['#dcd8cc', '#8c918c']);
+    // A hall's frames and rails are its own dark timber; a house's are painted or aluminium.
+    style.palettes.regional_trim = palette(
+      temple ? ['#6a5445', '#5b483b'] : ['#dcd8cc', '#8c918c'],
+    );
     style.materials.trim.palette = 'regional_trim';
     if (worship) style.materials.trim.choices = [{ ref: 'palette:#ffffff', weight: 1 }];
     // Walls.
     style.materials.wall.palette = 'regional_wall';
     style.materials.wall.uvScale ??= [3, 2.5];
     if (likeHomes) {
-      const { choices, union } = materialChoices(family.walls, 'wall', style);
+      const { choices, union } = materialChoices(temple?.walls ?? family.walls, 'wall', style);
       style.materials.wall.choices = choices;
       style.palettes.regional_wall = palette(union);
     } else {
@@ -433,7 +520,10 @@ for (const family of architectureFamilies) {
         }),
         choices: material(`window_${family.glazing}`),
       };
-    const flatRoofColors = family.flatRoof ?? aerialFlatRoofPalette(family.id);
+    const flatRoofColors = roofTints(
+      family.flatRoof ?? aerialFlatRoofPalette(family.id),
+      'membrane_coated',
+    );
     const pitched = likeHomes && family.pitch !== null && (!urbanType || pitchedLevels > 0);
     if (pitched) {
       style.roof.overhang = range(...family.eaves);
@@ -451,9 +541,11 @@ for (const family of architectureFamilies) {
       // Houses keep a pitched roof through three storeys; a traditional town's larger blocks
       // through the height its roofs were built to.
       const levelsMax = worship ? 99 : Math.max(urbanType ? 1 : 3, pitchedLevels);
-      const pitch = worship
-        ? range(Math.min(52, family.pitch[0] + 8), Math.min(56, family.pitch[1] + 8))
-        : range(...family.pitch);
+      const pitch = temple
+        ? range(...temple.pitch)
+        : worship
+          ? range(Math.min(52, family.pitch[0] + 8), Math.min(56, family.pitch[1] + 8))
+          : range(...family.pitch);
       const forms =
         urbanType && family.urbanRoof === 'mansard'
           ? [
@@ -467,7 +559,11 @@ for (const family of architectureFamilies) {
               { type: 'gable', weight: 1, pitchDeg: pitch, when: { levelsMax } },
             ]
           : worship
-            ? [{ type: 'gable', weight: 1, pitchDeg: pitch }]
+            ? Object.entries(temple?.roofForms ?? { gable: 1 }).map(([form, weight]) => ({
+                type: form,
+                weight,
+                pitchDeg: pitch,
+              }))
             : urbanType
               ? [
                   { type: 'gable', weight: 1, pitchDeg: pitch, when: { levelsMax } },
@@ -485,7 +581,7 @@ for (const family of architectureFamilies) {
                 }));
       // Where nearly every roof is a terrace, so is the chapel's: its dome says what it is.
       const ownShare = family.flatByUse?.[type] ?? flatShare;
-      const share = urbanType ? 0 : worship ? (flatShare >= 0.8 ? 1 : 0) : ownShare;
+      const share = urbanType || temple ? 0 : worship ? (flatShare >= 0.8 ? 1 : 0) : ownShare;
       style.roof.choices = [
         ...forms.map((form) => ({ ...form, weight: form.weight * (1 - share) })),
         ...(share > 0
@@ -501,7 +597,7 @@ for (const family of architectureFamilies) {
       ].filter((choice) => choice.weight > 0);
       const override = aerial(home);
       const { choices, union } = materialChoices(
-        override ? [{ ...family.roofs[0], colors: override }] : family.roofs,
+        temple?.roofs ?? (override ? [{ ...family.roofs[0], colors: override }] : family.roofs),
         'roof',
         style,
       );
@@ -510,13 +606,15 @@ for (const family of architectureFamilies) {
       // A flat top on a pitched style is a terrace or a membrane, not tile laid level.
       style.materials.flatRoof = {
         ...style.materials.roof,
-        choices: material('membrane'),
+        choices: material('membrane_coated'),
         palette: 'regional_flat_roof',
         uvScale: [6, 6],
       };
       // Yuma's light roofs were matched as one palette, flat and tiled alike.
       style.palettes.regional_flat_roof = palette(
-        family.id === 'southwestern' && override ? override : flatRoofColors,
+        family.id === 'southwestern' && override
+          ? roofTints(override, 'membrane_coated')
+          : flatRoofColors,
       );
     } else if (likeHomes) {
       // A tradition of flat roofs: terraces in the family's own roof colors.
@@ -524,17 +622,21 @@ for (const family of architectureFamilies) {
       style.roof.perWing = true;
       style.roof.complexFootprint = 'wings';
       style.roof.choices = [structuredClone(flat)];
-      style.materials.roof.choices = material('membrane');
+      style.materials.roof.choices = material('membrane_coated');
       style.materials.roof.uvScale = [6, 6];
-      style.palettes.regional_roof = palette(aerial(home) ?? flatRoofColors);
+      style.palettes.regional_roof = palette(
+        aerial(home) ? roofTints(aerial(home), 'membrane_coated') : flatRoofColors,
+      );
       delete style.materials.flatRoof;
     } else {
       style.roof.choices = [structuredClone(flat)];
       style.roof.overhang = range(0, 0.12);
-      style.materials.roof.choices = material('membrane');
+      style.materials.roof.choices = material('membrane_coated');
       // A 6 m repeat holds 1 m rolls, seams a camera above the street can still resolve.
       style.materials.roof.uvScale = [6, 6];
-      style.palettes.regional_roof = palette(aerialFlatRoofPalette(family.id));
+      style.palettes.regional_roof = palette(
+        roofTints(aerialFlatRoofPalette(family.id), 'membrane_coated'),
+      );
       delete style.materials.flatRoof;
     }
     style.facade.bays.width = range(
@@ -560,6 +662,18 @@ for (const family of architectureFamilies) {
       style.facade.windows.sill = range(1.8, 2.4);
       style.facade.windows.probabilityPerBay = 1;
       style.facade.bands = { base: { height: range(0.5, 0.7) }, floorLines: false };
+    }
+    if (temple) {
+      // Bays of lattice doors and windows between timber posts, under eaves that shade them.
+      style.roof.overhang = range(...temple.eaves);
+      style.massing.floorHeight = range(4.8, 6.4);
+      style.facade.bays.width = range(2.7, 3.3);
+      style.facade.windows.width = range(1.6, 2);
+      style.facade.windows.height = range(1.7, 2.1);
+      style.facade.windows.sill = range(0.5, 0.7);
+      style.facade.details.entrance = { width: 2, height: 2.4, style: 'double' };
+      if (temple.paint) style.facade.details.paint = temple.paint;
+      style.facade.bands = { base: { height: range(0.2, 0.35) }, floorLines: false };
     }
     if (oldBlock) {
       // Windows taller than wide over a low sill, a plinth, a string course to each floor and a
@@ -642,18 +756,9 @@ for (const family of architectureFamilies) {
       await write(path, variant);
     }
   }
-  const use = (type, when) => ({
-    when,
-    style: id(family.id, type),
-    variants: (rhythm.has(type) ? ['', '.compact', '.open'] : ['']).map((suffix) => ({
-      style: `${id(family.id, type)}${suffix}`,
-      weight: 1,
-    })),
-  });
+  const use = (type, when) => familyRule(family, type, when);
   const residential = [...classes.detached, ...classes.attached];
-  // Where a town's big buildings are its houses' big sisters, an unexplained large footprint is
-  // a block of flats; elsewhere it is a shop or an office.
-  const large = traditional ? 'apartments' : 'commercial';
+  const large = largeType(family);
   // Type-specific rules precede context guesses. A school in a residential block stays a school.
   const rules = [
     // A caller's explicit named architectural precedent remains available in every region.
@@ -663,6 +768,7 @@ for (const family of architectureFamilies) {
     ...(family.shopShells
       ? [{ when: { class: ['shop_shell'] }, style: 'molen.worldgen.generic.store' }]
       : []),
+    ...(family.temple ? [use('temple', { class: classes.temple })] : []),
     use('worship', { class: classes.worship }),
     // Where towns are built in masonry to seven or eight storeys, a 35 m block is still one of
     // them (a palazzo, a cathedral nave); glass and panel start higher.
@@ -676,9 +782,9 @@ for (const family of architectureFamilies) {
       levelsMin: traditional ? 15 : 11,
       areaMin: TOWER_AREA,
     }),
-    ...['industrial', 'farm', 'civic', 'commercial'].map((type) =>
-      use(type, { class: classes[type] }),
-    ),
+    ...['industrial', 'farm', 'civic'].map((type) => use(type, { class: classes[type] })),
+    use('commercial', { class: classes.commercial, levelsMin: 4 }),
+    use('commercial', { class: classes.commercial, heightMin: 12 }),
     use('apartments', { class: ['apartments', 'dormitory'] }),
     use('apartments', { class: residential, levelsMin: 4 }),
     use('apartments', { class: residential, heightMin: 12 }),
@@ -699,6 +805,11 @@ for (const family of architectureFamilies) {
       notContextClass: [...workLand, ...civicLand, ...parkLand],
       areaMax: 450,
     }),
+    // After the rows: a shop or a small hotel in a terrace is one of its houses, whatever its
+    // ground floor sells. Tall, broad or alone, it is a commercial building.
+    use('commercial', { class: classes.commercial }),
+    // `residential` says only that people live there: at this size, that they are neighbours.
+    use('apartments', { class: ['residential'], areaMin: 500 }),
     use('detached', { class: classes.detached }),
     use('farm', { class: untyped, contextClass: ['farmyard'] }),
     // A large building standing in fields is a barn or a shed, not a shop or a block of flats:
@@ -729,20 +840,151 @@ for (const family of architectureFamilies) {
     buildings: rules,
   });
 }
-await write('regional.catalog.json', catalog);
-// Families come and go: a style file no family writes any more is stale, not content.
-const regionalDir = resolve(root, 'styles/regional');
-for (const entry of await readdir(regionalDir, { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue;
-  const full = resolve(entry.parentPath, entry.name);
-  if (written.has(full)) continue;
-  if (check) throw new Error(`Stale regional style: ${full}`);
-  await rm(full);
+
+// The world's named architectural styles (architecture-styles.mjs), one recipe each.
+const chimney = sources.detached.props.find((prop) => prop.id === 'chimney');
+const hvac = sources.commercial.props.find((prop) => prop.id === 'hvac');
+/** What stands on a style's roof: chimneys, plant, cisterns or solar heaters. */
+function roofProps({ chimneys, hvac: plant, tanks, solar }, style) {
+  const props = [];
+  const roofs = style.roof.choices.map((choice) => choice.type);
+  // A flat or mansard roof has no ridge to stand a stack on.
+  const ridged = !roofs.includes('flat') && !roofs.includes('mansard');
+  if (chimneys)
+    props.push({
+      ...structuredClone(chimney),
+      probability: chimneys,
+      count: range(1, 4),
+      perAreaM2: 110,
+      ...(ridged ? {} : { anchor: 'roof-flat' }),
+      roof: roofs,
+    });
+  if (plant)
+    props.push({
+      ...structuredClone(hvac),
+      count: range(1, 5),
+      perAreaM2: 280,
+      scale: range(1.1, 1.7),
+      lodTier: 0,
+    });
+  for (const [present, kind] of [
+    [tanks, 'tank'],
+    [solar, 'solar'],
+  ]) {
+    if (!present) continue;
+    if (kind === 'tank')
+      style.palettes.rooftop = palette(['#3a3b3e', '#ecece6', '#4f6f96', '#cfc6ae']);
+    props.push({
+      id: `rooftop-${kind}`,
+      model: `builtin:rooftop.${kind}`,
+      anchor: 'roof-flat',
+      probability: present,
+      count: range(1, 3),
+      perAreaM2: 90,
+      roof: ['flat'],
+      spacing: 2.4,
+      margin: 0.9,
+      scale: range(0.85, 1.15),
+      yaw: 'align-wall',
+      ...(kind === 'tank' ? { tintPalette: 'rooftop' } : {}),
+      lodTier: 0,
+    });
+  }
+  return props;
 }
-if (!check)
-  for (const entry of await readdir(regionalDir, { withFileTypes: true }))
-    if (entry.isDirectory() && (await readdir(resolve(regionalDir, entry.name))).length === 0)
-      await rm(resolve(regionalDir, entry.name), { recursive: true });
+const styleKit = {
+  base: sources.apartments,
+  materialChoices,
+  palette,
+  material,
+  flatRoofColors: roofTints(['#8f9190', '#7d7f7f', '#a3a29c', '#6f7171'], 'membrane_coated'),
+  props: roofProps,
+};
+for (const entry of architectureStyles) {
+  const path = `styles/world/${entry.id}.archstyle.json`;
+  pack.styles[worldStyleId(entry.id)] = path;
+  await write(path, worldStyleDocument(entry, styleKit));
+}
+
+// Where those styles stand, and in what share (architecture-mix.mjs).
+const familyOfRegion = new Map(
+  architectureFamilies.flatMap((family) => family.regions.map((region) => [region, family])),
+);
+const stylePlanId = (name) => `molen.worldgen.regional.plan.${name}`;
+catalog.stylePlans = Object.entries(STYLE_PLANS).map(([name, { title, ...town }]) => ({
+  id: stylePlanId(name),
+  title,
+  rules: stylePlan(town, {
+    classes,
+    untyped,
+    attachedLabel,
+    civicLand,
+    parkLand,
+    towerArea: TOWER_AREA,
+  }),
+}));
+// How high each style was built, for the plans' rules about tall buildings.
+catalog.styleStoreys = Object.fromEntries([
+  ...architectureStyles.map((entry) => [worldStyleId(entry.id), tallestStoreys(entry)]),
+  ...Object.entries(precedentStoreys),
+]);
+catalog.styleMixes = [...architectureMixes, ...cityMixes].flatMap((mix) => {
+  const byFamily = new Map();
+  const under = (region) => {
+    const family = familyOfRegion.get(region);
+    if (family === undefined) throw new Error(`Style mix ${mix.id}: no family builds ${region}`);
+    if (!byFamily.has(family)) byFamily.set(family, { regions: [] });
+    return byFamily.get(family);
+  };
+  for (const region of mix.regions ?? []) under(region).regions.push(region);
+  if (mix.places !== undefined) under(mix.within ?? mix.regions[0]).places = mix.places;
+  return [...byFamily].map(([family, { regions, places }], index) => ({
+    id: `molen.worldgen.regional.styles.${mix.id}${index > 0 ? `.${family.id}` : ''}`,
+    title: mix.title,
+    ...(regions.length > 0 ? { regions } : {}),
+    ...(places !== undefined
+      ? {
+          places: places.map(([title, longitude, latitude, km, centre]) => ({
+            title,
+            at: [longitude, latitude],
+            reach: km * 1000,
+            ...(centre !== undefined ? { centre: Math.round(centre * 1000) } : {}),
+          })),
+        }
+      : {}),
+    plan: stylePlanId(stylePlanOf(family)),
+    tables: mixTables(mix),
+    local: Object.fromEntries(
+      LOCAL_TYPES.map((type) => [
+        type,
+        familyRule(family, type).variants.map((variant) => variant.style),
+      ]),
+    ),
+  }));
+});
+for (const mix of catalog.styleMixes)
+  for (const style of [
+    ...Object.values(mix.tables).flatMap(Object.keys),
+    ...Object.values(mix.local).flat(),
+  ])
+    if (style !== 'local' && pack.styles[style] === undefined)
+      throw new Error(`Style mix ${mix.id} names a style the pack does not have: ${style}`);
+await write('regional.catalog.json', catalog);
+// Families and styles come and go: a style file nothing writes any more is stale, not content.
+for (const directory of ['styles/regional', 'styles/world']) {
+  const styleDir = resolve(root, directory);
+  for (const entry of await readdir(styleDir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const full = resolve(entry.parentPath, entry.name);
+    if (written.has(full)) continue;
+    if (check) throw new Error(`Stale regional style: ${full}`);
+    await rm(full);
+  }
+  if (!check)
+    for (const entry of await readdir(styleDir, { withFileTypes: true }))
+      if (entry.isDirectory() && (await readdir(resolve(styleDir, entry.name))).length === 0)
+        await rm(resolve(styleDir, entry.name), { recursive: true });
+}
 // Preserve the manifest's established formatter and unrelated authoring changes.
 const previous = await read('stylepack.json');
 if (check) {
@@ -757,6 +999,8 @@ console.log(
     families: architectureFamilies.length,
     styles: Object.keys(pack.styles).filter((key) => key.startsWith('molen.worldgen.regional.'))
       .length,
+    worldStyles: architectureStyles.length,
     profiles: catalog.profiles.length,
+    styleMixes: catalog.styleMixes.length,
   }),
 );

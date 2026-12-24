@@ -1,0 +1,346 @@
+{
+  "id": "oslo_opera_house",
+  "planId": "oslo_opera_house",
+  "title": "Oslo Opera House",
+  "assetId": "molen.worldgen.structure.oslo_opera_house",
+  "wikidataId": "Q43280",
+  "category": "opera-house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.752776,
+    "latitude": 59.90733
+  },
+  "visualBrief": "Snøhetta's white opera house rises out of the Oslofjord like tilted ice. A marble band slopes up from the water to a plaza, and one long white roof climbs from the plaza on both sides of a tall glass foyer to a terrace, all of it open to walk on. The roof's edges are white fascias with glass running to a point under them on the north-west and the south. A plain aluminium stage tower and a smaller one stand on the terrace. At the back, to the east, are the lower workshops: white panels with broken rows of windows, a grey finned front to the street and a raised storey round a courtyard. A white footbridge joins the plaza to the quay. The pale stone and blue-green glass are its colors. It opened in 2008.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u4/u4x/oslo_opera_house/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Oslo_Opera_House_on_a_rainy_day,_Oslo,_Norway_(PPL1-Corrected)_julesvernex2.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Oslo_Opera_House_(Operahuset)_(29844684136).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Oslo_Opera_House_(Operahuset)_(29585744210).jpg",
+    "https://commons.wikimedia.org/wiki/File:Climbing_the_Oslo_Opera_House_(Operahuset)_(29766165282).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Oslo_Opera_House_(Operahuset)_(29765948612).jpg",
+    "https://commons.wikimedia.org/wiki/File:Air_operaen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bjorvika_Aerial.jpg",
+    "https://www.openstreetmap.org/way/382745523",
+    "https://en.wikipedia.org/wiki/Oslo_Opera_House"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building and its parts (35185182348528; 35185182348525, 35184769449235 to 35184769449239, 35184769600423, 35185282252715, 35185282633892, 35185282677847 to 35185282677849, 35185282973127, 35185308028177): about 241 m along the south front and 123 m deep; mapped heights: roof terrace 20 m, foyer roof 23 m, stage tower 35 m, smaller tower 25 m, workshops 15, 18 and 23 m, marble wedge 11 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Exterior surfaces of white granite and white Carrara marble, stage tower clad in white aluminium, lobby windows 15 m tall",
+      "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0,
+    "anchor": [
+      10.752776,
+      59.90733
+    ],
+    "heading": -0.450295,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      10.7504455,
+      59.906614,
+      10.7548561,
+      59.9083498
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -140,
+          -58.2
+        ],
+        [
+          -91.5,
+          -64
+        ],
+        [
+          -22.6,
+          -72.2
+        ],
+        [
+          32.5,
+          -78.6
+        ],
+        [
+          32.5,
+          -80.8
+        ],
+        [
+          89.9,
+          -80.8
+        ],
+        [
+          96.3,
+          -43.8
+        ],
+        [
+          95,
+          -33.9
+        ],
+        [
+          101.7,
+          -33.9
+        ],
+        [
+          112.9,
+          33.8
+        ],
+        [
+          38,
+          33.8
+        ],
+        [
+          38,
+          46.5
+        ],
+        [
+          -122,
+          46.5
+        ],
+        [
+          -126,
+          20
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/810259696",
+    "notes": "Y = 0 is sea level: the anchor is by the stage tower and +X runs east-south-east along the south front. The outline replaces the mapped opera house (35185182348528) and its parts. No grading: the mapped ground is level at 0.1 m under the building and rises to 1.4 m at the workshops, below their floors; walls go down to -4 m. The west ramp runs 4 m past the mapped shoreline to 1.7 m under the water, and the footbridge comes down on the quay in the north."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u4/u4x/oslo_opera_house/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.82
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "dark": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "across-the-harbour",
+      "position": [
+        -245,
+        10,
+        20
+      ],
+      "lookAt": [
+        -40,
+        8,
+        -8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-west-plaza",
+      "position": [
+        -190,
+        32,
+        -120
+      ],
+      "lookAt": [
+        -40,
+        8,
+        -15
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-fjord",
+      "position": [
+        -70,
+        45,
+        190
+      ],
+      "lookAt": [
+        -10,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "workshops-east",
+      "position": [
+        210,
+        45,
+        95
+      ],
+      "lookAt": [
+        50,
+        10,
+        -15
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Roof heights are one tilted plane fitted to the mapped heights and to photographs taken from across the water; none is surveyed.",
+    "The plaza stands about 2 m over the water. Its edge is 0.45 m high at the mapped shore, a little more than in reality, because the ground is drawn at sea level there, and dips under the water within 4 m.",
+    "The east side towards the Akerselva and the courtyard walls were seen only from far off; their window rows follow the south front's.",
+    "The woven pattern pressed into the aluminium panels, the ribbed terraces cut into the roof's stone and the wooden wave wall inside the glass are left out.",
+    "Monica Bonvicini's sculpture on the water is under copyright and is not modelled.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -138.1999969482422,
+      -4,
+      -86.5
+    ],
+    "max": [
+      111.5999984741211,
+      35,
+      44.5
+    ]
+  },
+  "size": [
+    249.79999542236328,
+    39,
+    131
+  ],
+  "mesh": {
+    "triangles": 2374,
+    "vertices": 4762,
+    "materials": 4,
+    "bytes": 202640,
+    "sha256": "sha256:32c77e45f347f8bf1673376113b77374b47925608d0eecfa96ca1f3bf877e68e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -19,3 +19,7 @@ Photo references (visual research only; no pixels are used in the model):
 - ['06-'08 Dodge Ram 2500](https://commons.wikimedia.org/wiki/File:%2706-%2708_Dodge_Ram_2500.jpg) — Bull-Doser, public domain (front three-quarter, heavy-duty face and badges)
 - [2005 Dodge Ram Side View](https://commons.wikimedia.org/wiki/File:2005_Dodge_Ram_Side_View.jpg) — NickWilson1964, CC BY-SA 4.0 (side profile, third-generation Quad Cab proportions)
 - [Dodge Ram 2500 Quad Cab 2008 (14859130376)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg) — order_242 from Chile, CC BY-SA 2.0 (side, Brilliant Black paint; aftermarket lift and wheels)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/dodge-ram-2500-2007.mjs`: a hood that drops in a hard step to rounded fenders, a large framed grille, twin round lenses in each lamp, a deep bright bumper with round fog lamps, and tall bed sides. The grille has plain level bars in place of the maker's crossed bars. The cabin is slate grey with a silver centre stack and a bench console; the door cards are simplified.

@@ -1,6 +1,6 @@
 {
   "name": "@bendyline/molen-earth",
-  "version": "0.0.30",
+  "version": "0.0.32",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -35,6 +35,10 @@
     "./sites": {
       "types": "./dist/sites.d.mts",
       "default": "./dist/sites.mjs"
+    },
+    "./routes": {
+      "types": "./dist/routes.d.mts",
+      "default": "./dist/routes.mjs"
     },
     "./type-catalog": {
       "types": "./dist/type-catalog.d.mts",
@@ -89,6 +93,7 @@
     "@bendyline/molen-worldgen": "workspace:*",
     "@bendyline/molen-worldgen-earth": "workspace:*",
     "@bendyline/molen-dioramas": "workspace:*",
+    "meshoptimizer": "1.1.1",
     "zod": "catalog:"
   },
   "peerDependencies": {

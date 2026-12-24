@@ -452,6 +452,13 @@ describe('navigation input source', () => {
     expect(source.read(0).recover).toBe(1);
     expect(source.read(0).recover).toBeUndefined();
     surface.emit('keyup', { code: 'Backspace' });
+    // C uncouples a train's cars, once a press; it climbs only in the free cameras.
+    surface.emit('keydown', { code: 'KeyC' });
+    const uncoupling = source.read(0);
+    expect(uncoupling.uncouple).toBe(1);
+    expect(uncoupling.ascend).toBeUndefined();
+    expect(source.read(0).uncouple).toBeUndefined();
+    surface.emit('keyup', { code: 'KeyC' });
     // R leaves the vehicle; it repaired one before the exit key moved to it.
     surface.emit('keydown', { code: 'KeyR' });
     const leaving = source.read(0);

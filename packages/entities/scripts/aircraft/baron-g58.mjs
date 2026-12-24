@@ -1,8 +1,14 @@
 /** 2016 Baron G58, TH-2453 onward equipment. Main axle origin; +Z nose, +X pilot left.
  * Manufacturer three-view and panel diagram, with exterior/cabin photographic checks.
  */
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, dashboardCover } from './cockpit-fit.mjs';
+import {
+  beechCabin,
+  beechColours,
+  beechFinish,
+  beechPanel,
+  beechSkin,
+  sidewallPlate,
+} from './beech-cabin.mjs';
 import {
   bar,
   flapSelectorGeometry,
@@ -12,21 +18,29 @@ import {
   place,
   roundedBox,
 } from './cockpit-parts.mjs';
-import { addG1000Bezels, addG1000Readouts } from './g1000-panel.mjs';
+import { finishCockpit } from './cockpit-surfaces.mjs';
+import { g1000Screens, g1000Sources } from './g1000-panel.mjs';
 import {
   beechClimatePanel,
   beechQuadrantLever,
   beechYoke,
-  cabinHeadliner,
-  cabinLiner,
-  frameTrim,
   gaGearSwitch,
-  gaPedal,
   placedKit,
 } from './ga-cabin.mjs';
+import {
+  archOutline,
+  audioPanel,
+  breakers,
+  consoleBlock,
+  rocker,
+  rotaryKnobs,
+  toggles,
+  trimWheel,
+  ventOutlet,
+  whiskyCompass,
+} from './ga-interior.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
-  beveledBox,
   cleanGeometry,
   detailKit,
   ellipsoid,
@@ -175,12 +189,12 @@ export function buildBaron(s) {
   };
   for (const j of screen)
     quad(d, p(2, j), p(3, j), p(3, (j + 1) % N), p(2, (j + 1) % N), glass, [0, 1, 1]);
-  outline(
-    d,
-    [p(2, 19), ...[...screen, 3].map((j) => p(3, j)), ...[3, 2, 1, 0, 21, 20].map((j) => p(2, j))],
-    0.013,
-    paint,
-  );
+  const windscreen = [
+    p(2, 19),
+    ...[...screen, 3].map((j) => p(3, j)),
+    ...[3, 2, 1, 0, 21, 20].map((j) => p(2, j)),
+  ];
+  outline(d, windscreen, 0.013, paint);
   // Skin at a station: rings interpolated in z, so windows, doors and trim follow the dome.
   const ringAt = (z) => {
     let i = rings.findIndex((r, n) => n < rings.length - 1 && z <= r.z && z >= rings[n + 1].z);
@@ -338,12 +352,14 @@ export function buildBaron(s) {
       }),
     );
   }
-  const apertures = windows.map((w) => w.map(([z, y]) => [z, toV(z, y)]));
+  const panes = [],
+    apertures = windows.map((w) => w.map(([z, y]) => [z, toV(z, y)]));
   for (const side of [-1, 1]) {
     const pilotPoint = (z, y) => [side * halfWidth(z, y), y, z];
     band(side, apertures);
     for (const w of apertures) {
       const hole = aperture(side, w);
+      panes.push({ side, loop: hole });
       sheet(d, hole, glass, [side, 0, 0]);
       outline(d, hole, 0.006, dark);
     }
@@ -379,20 +395,18 @@ export function buildBaron(s) {
       for (let t = 0; t < 1; t += 0.13 / Math.abs(b[0] - a[0])) {
         const z = a[0] + (b[0] - a[0]) * t,
           yy = a[2] + (b[2] - a[2]) * t + 0.22;
-        d.add(new T.SphereGeometry(0.0025, 5, 3), metal, [
-          side * (halfWidth(z, yy) + 0.003),
-          yy,
-          z,
-        ]);
+        d.add(new T.OctahedronGeometry(0.0025), metal, [side * (halfWidth(z, yy) + 0.003), yy, z]);
       }
     }
-    for (const r of [noseRings[3], ...[2, 7, 8, 9, 10].map((i) => rings[i])])
-      outline(
-        d,
-        r.points.map((q) => [...q, r.z]),
-        0.0016,
-        metal,
-      );
+    // Whole rings: once, not once a side.
+    if (side > 0)
+      for (const r of [noseRings[3], ...[2, 7, 8, 9, 10].map((i) => rings[i])])
+        outline(
+          d,
+          r.points.map((q) => [...q, r.z]),
+          0.0016,
+          metal,
+        );
     if (side < 0) {
       outline(
         d,
@@ -543,7 +557,7 @@ export function buildBaron(s) {
       ]);
       outline(d, line, 0.0014, metal, false);
       for (let u = 0.1; u < 0.96; u += 0.11)
-        d.add(new T.SphereGeometry(0.0023, 5, 3), metal, [
+        d.add(new T.OctahedronGeometry(0.0023), metal, [
           side * x,
           y(x) + upper(u) + 0.003,
           le(x) - u * (le(x) - hinge(x)),
@@ -655,7 +669,7 @@ export function buildBaron(s) {
     );
     rd.rod([side * 0.038, 0.15, -0.22], [side * 0.038, 0.43, -0.28], 0.003, metal);
     for (let t = 0.05; t < 1; t += 0.055)
-      rd.add(new T.SphereGeometry(0.0025, 5, 3), metal, [side * 0.038, t * 1.24, -0.32 * t - 0.02]);
+      rd.add(new T.OctahedronGeometry(0.0025), metal, [side * 0.038, t * 1.24, -0.32 * t - 0.02]);
   }
   rd.finish();
   bindings.push({
@@ -722,7 +736,7 @@ export function buildBaron(s) {
       nd.rod([sign * 0.3, -0.32, 0.6], [sign * 0.32, -0.48, 0.37], 0.023, metal);
       nd.box([0.19, 0.014, 0.27], [sign * 0.22, -0.35, 0.38], paint);
       for (let zz = 0.72; zz < 1.65; zz += 0.12)
-        nd.add(new T.SphereGeometry(0.0028, 5, 3), metal, [sign * 0.457, 0.05, zz]);
+        nd.add(new T.OctahedronGeometry(0.0028), metal, [sign * 0.457, 0.05, zz]);
     }
     ellipsoid(nd, [0, -0.18, 1.87], [0.095, 0.045, 0.012], dark, 16);
     nd.add(new T.CircleGeometry(0.07, 16), d.ivory, [0, -0.24, 0.45]);
@@ -852,7 +866,10 @@ export function buildBaron(s) {
     accent,
     metal,
     dark,
-    ring: (i) => rings[i],
+    skin: beechSkin(ringAt),
+    rings,
+    windows: panes,
+    windscreen,
   });
   cleanGeometry(root);
   return {
@@ -878,15 +895,10 @@ export function buildBaron(s) {
 function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Baron-cabin'),
-    pt = panelTools(d),
     instruments = instrumentGeometry(cabin, 'Baron');
   const { bindings, derived, ink, black, red } = instruments,
-    face = mat('Baron-panel', '#383c40'),
-    seat = mat('Baron-leather', '#aaa99c'),
-    headliner = mat('Baron-headliner', '#d4d0c2'),
-    // Ivory side panels and posts (Textron 2022 Baron panel photograph); the taupe read as brown
-    // khaki round the windscreen.
-    sidewall = mat('Baron-sidewall', '#b9b2a3'),
+    colours = beechColours(root, 'Baron', { leather: '#b7a585', band: '#ae9d80' }),
+    { face } = colours,
     // The molded Beech wheel is satin titanium gray round its black hub plate, not black.
     yokeShell = mat('Baron-yoke', '#8f9395', { metalness: 0.35, roughness: 0.45 });
   // 2016 factory cockpit photo, 1376px page: bezel width 282px = 11.8in.
@@ -895,100 +907,39 @@ function cockpit(root, m) {
     py = (v) => 1.54 - (v - 1090) * k,
     z = 1.12,
     at = (u, v, dz = 0) => [px(u), py(v), z + dz];
-  const rect = (x, y, w, h, zz = z) => [
-    [x - w / 2, y - h / 2, zz],
-    [x + w / 2, y - h / 2, zz],
-    [x + w / 2, y + h / 2, zz],
-    [x - w / 2, y + h / 2, zz],
-  ];
-  const edge = [
-    [225, 1238],
-    [234, 1030],
-    [257, 949],
-    [310, 925],
-    [1030, 925],
-    [1085, 949],
-    [1112, 1028],
-    [1140, 1238],
+  const rect = (x, y, w, h) => [
+    [x - w / 2, y - h / 2, z],
+    [x + w / 2, y - h / 2, z],
+    [x + w / 2, y + h / 2, z],
+    [x - w / 2, y + h / 2, z],
   ];
   const centers = [
-    [px(436), py(1090)],
-    [px(779), py(1090)],
-  ];
-  const holes = centers.map(([x, y]) => rect(x, y, 0.213, 0.16));
-  holes.push(
-    Array.from({ length: 40 }, (_, i) => [
-      px(968) + Math.cos((i * Math.PI) / 20) * 0.035,
-      py(1084) + Math.sin((i * Math.PI) / 20) * 0.035,
-      z,
-    ]),
-  );
-  sheet(
-    d,
-    edge.map((p) => at(...p)),
-    face,
-    [0, 0, -1],
-    holes,
-  );
-  sheet(
-    d,
-    edge.map((p) => at(...p, 0.065)),
-    m.dark,
-    [0, 0, 1],
-  );
-  // Closed back behind the display cut-outs: at a slant the hairline between bezel and screen
-  // showed the nose gear bay.
-  sheet(
-    d,
-    edge.map((p) => at(...p, 0.03)),
-    m.dark,
-    [0, 0, -1],
-  );
-  const brow = edge.map((p) => at(...p));
-  // The hood overhangs the panel face by some 7 cm, its padded edge drooping at both ends
-  // (Textron Baron G58 panel photographs); the padded black edge rides on the lip.
-  const lip = brow.map(([x, y, zz], i) => [
-    x * 0.99,
-    y - (i === 0 || i === brow.length - 1 ? 0.012 : 0),
-    zz - 0.07,
-  ]);
-  for (let i = 0; i < brow.length - 1; i++) {
-    quad(d, brow[i], brow[i + 1], lip[i + 1], lip[i], m.dark, [0, 1, 0]);
-    quad(d, lip[i], lip[i + 1], brow[i + 1], brow[i], m.dark, [0, -1, 0]);
-  }
-  outline(d, lip, 0.014, m.dark, false);
-  // Carry the brow to the curved windscreen base on the second station of the dome.
-  const sill = m.ring(2);
-  dashboardCover(
-    d,
-    brow,
-    [3, 2, 1, 0, 21, 20, 19].map((j) => {
-      const [x, y] = sill.points[j];
-      return [x * 0.99, y - 0.007, sill.z - 0.008];
-    }),
-    m.dark,
-  );
-  addG1000Bezels(d, centers, z, black, m.dark);
-  const sources = addG1000Readouts({
-    cabin,
-    d,
-    instruments,
-    prefix: 'Baron',
-    pfd: centers[0],
-    mfd: centers[1],
+      [px(436), py(1090)],
+      [px(779), py(1090)],
+    ],
+    feet = 1.392;
+  const low = beechPanel(d, m, colours, {
     z,
-    maxRpm: 2700,
-    twinEngine: true,
+    outline: archOutline({ half: 0.556, base: feet, top: 1.718, corner: 0.125, arch: 0.01 }),
+    holes: [
+      ...centers.map(([x, y]) => rect(x, y, 0.213, 0.16)),
+      Array.from({ length: 24 }, (_, i) => [
+        px(968) + Math.cos((i * Math.PI) / 12) * 0.035,
+        py(1084) + Math.sin((i * Math.PI) / 12) * 0.035,
+        z,
+      ]),
+    ],
+    bottom: 1.232,
   });
+  // A place on the switch panel's face.
+  const on = (u, v, dz = 0) => [px(u), py(v), low + dz];
+  g1000Screens(cabin, 'Baron', { pfd: centers[0], mfd: centers[1], z: z - 0.004 });
+  const sources = g1000Sources(derived, 2700);
   Object.assign(sources, {
     gear: { component: 'aircraftState', path: ['gearPosition'] },
     flapPosition: { component: 'aircraftState', path: ['flapPosition'] },
   });
-  d.box([0.03302, 0.19558, 0.012], at(607, 1090, -0.008), black);
-  for (let row = 0; row < 11; row++)
-    for (const side of [-1, 1])
-      d.box([0.009, 0.005, 0.004], at(607 + side * 7, 1010 + row * 14, -0.018), m.dark);
-  pt.knob(px(607), py(1180), z - 0.02, 0.006);
+  audioPanel(d, { at: at(607, 1090, -0.002), colour: black, key: m.dark, ink, warn: red });
   instruments.dial(
     'standby-speed',
     at(968, 999, -0.006),
@@ -1005,83 +956,164 @@ function cockpit(root, m) {
     ],
     [40, 80, 120, 160, 200, 240],
     'TAS',
-    { responseSeconds: 0.2, minorStep: 10 },
+    {
+      responseSeconds: 0.2,
+      minorStep: 10,
+      // Published G58 speeds: flaps 74-122, normal 84-195, caution to 223 knots; the red and blue
+      // lines are the minimum control and best single-engine climb speeds.
+      bands: [
+        [74, 122, '#e9e9dc', 0.93],
+        [84, 195, '#3d9552', 0.85],
+        [195, 223, '#d8bb37', 0.85],
+        [223, 224.5, '#d74437', 0.93],
+        [83.5, 85, '#d74437', 0.93],
+        [100, 101.5, '#3f7fd0', 0.93],
+      ],
+    },
   );
   instruments.horizon('standby-attitude', at(968, 1084, 0.008), 0.06, 0.06, { round: true });
   d.ring(0.035, 0.004, at(968, 1084, -0.005), black);
   instruments.altimeter('standby-altimeter', at(968, 1164, -0.006), 0.038, 'feet');
-  d.box([0.035, 0.052, 0.015], at(1070, 1055, -0.015), m.metal);
-  d.box([0.018, 0.027, 0.02], at(1070, 1055, -0.027), red);
-  d.text('ELT', at(1070, 1024, -0.025), 0.005, Math.PI, ink);
-  instruments.headingDrum('compass', at(680, 895, -0.015), 0.025, 'trueHeading');
-  d.rod(at(680, 930, 0.01), at(680, 918, 0.01), 0.012, m.metal);
-  d.box([1.03, 0.16, 0.025], at(686, 1305, 0.006), face);
-  for (const u of [627, 675]) {
-    pt.gauge(px(u), py(1272), z - 0.01, 0.025, black, false);
-    d.text('INOP', at(u, 1272, -0.022), 0.005, Math.PI, ink);
-  }
-  for (const u of [675, 733, 790]) pt.vent(px(u), py(1327), z - 0.01, 'round', 0.036);
-  for (let row = 0; row < 2; row++)
-    for (let i = 0; i < 9; i++) {
-      const u = 260 + i * 29,
-        v = 1275 + row * 45;
-      pt.knob(px(u), py(v), z - 0.02, 0.005);
-      d.rod(at(u, v, -0.025), at(u, v - 8, -0.036), 0.0027, m.metal);
-    }
-  d.text('BAT ALT LIGHTS', at(380, 1252, -0.026), 0.005, Math.PI, ink);
-  for (let i = 0; i < 16; i++) pt.knob(px(819 + i * 19), py(1375), z - 0.025, 0.0045);
-  // Circuit-breaker panel on the pilot's sidewall at knee height, ahead of the seat (Baron 58
-  // photographs): a black plate on the sidewall trim with its breakers (they floated over the
-  // armrest).
-  d.box([0.006, 0.17, 0.3], [0.517, 0.99, 0.78], black);
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 7; col++)
-      d.add(new T.CylinderGeometry(0.004, 0.004, 0.006, 8).rotateZ(Math.PI / 2), m.metal, [
-        0.511,
-        0.93 + row * 0.04,
-        0.66 + col * 0.042,
-      ]);
+  // Emergency locator switch, hour meter and placard on the right; fresh air at both ends.
+  const sub = z - 0.002;
+  d.add(place(roundedBox([0.034, 0.05, 0.004], 0.002, 1, 1), at(1070, 1050, -0.001)), black);
+  rocker(d, {
+    at: [...at(1070, 1052).slice(0, 2), sub],
+    size: [0.014, 0.026],
+    colour: red,
+    frame: black,
+  });
+  d.text('ELT', at(1070, 1033, -0.004), 0.0045, Math.PI, ink);
+  for (const u of [244, 1120])
+    ventOutlet(d, { at: at(u, 1120), radius: 0.03, ring: m.metal, ball: black, vane: m.dark });
+  whiskyCompass(cabin, 'BaronStandby', instruments, { at: [0, 1.782, 1.13], size: 0.024 });
+  d.add(place(roundedBox([0.05, 0.026, 0.05], 0.008, 1, 2), [0, 1.734, 1.155]), black);
+  d.text('MANEUVERING SPEED 156 KIAS', at(300, 962, -0.001), 0.0036, Math.PI, ink);
+
+  // Left subpanel: two rows of toggles under their legends, the magneto keys and battery master
+  // (control stations, end of function) at the outboard end.
+  const upper = [
+      'L ALT',
+      'R ALT',
+      'AVIONICS',
+      'L PUMP',
+      'R PUMP',
+      'PROP',
+      'SURF',
+      'W/S HT',
+      'ICE LT',
+    ],
+    lower = ['LDG', 'TAXI', 'NAV', 'BEACON', 'STROBE', 'L PITOT', 'R PITOT', 'STALL', 'PANEL'];
+  for (const [labels, v] of [
+    [upper, 1275],
+    [lower, 1320],
+  ])
+    labels.forEach((text, i) => {
+      const u = 262 + i * 28;
+      toggles(d, [[px(u), py(v)]], low, { metal: m.metal });
+      d.text(text, on(u, v - 17, -0.001), 0.0034, Math.PI, ink);
+    });
+  // Right subpanel: breakers in two rows, with the propeller deice ammeter and the instrument
+  // air gauge over them.
+  for (const v of [1356, 1376])
+    breakers(
+      d,
+      Array.from({ length: 15 }, (_, i) => [px(838 + i * 22), py(v)]),
+      low,
+      { collar: m.metal, button: black, ink },
+    );
+  const small = 0.0235,
+    sweep = (lo, hi) => [
+      [lo, -2.2],
+      [hi, 2.2],
+    ];
+  instruments.dial(
+    'propeller-deice',
+    on(905, 1296, -0.004),
+    small,
+    'propNormalized',
+    sweep(0, 40),
+    [0, 10, 20, 30, 40],
+    'PROP AMPS',
+    {
+      reads: [
+        [0, 0],
+        [0.4, 0],
+        [0.7, 21],
+        [1, 22],
+      ],
+      bands: [[18, 24, '#3d9552']],
+    },
+  );
+  instruments.dial(
+    'instrument-air',
+    on(1108, 1296, -0.004),
+    small,
+    'propNormalized',
+    sweep(0, 8),
+    [0, 2, 4, 6, 8],
+    'INSTR AIR',
+    {
+      reads: [
+        [0, 0],
+        [0.25, 4.2],
+        [0.6, 5.1],
+        [1, 5.4],
+      ],
+      bands: [[4.3, 5.9, '#3d9552']],
+    },
+  );
+  for (const u of [675, 733, 790])
+    ventOutlet(d, { at: on(u, 1290), radius: 0.02, ring: m.metal, ball: black, vane: m.dark });
+  // Circuit-breaker panel on the pilot's side panel, over the armrest (Baron 58 photographs).
+  sidewallPlate(cabin, 'Baron-sidewall-breakers', m, {
+    z: 0.86,
+    y: 1.335,
+    size: [0.36, 0.13],
+    material: black,
+    draw: (sd, sz) => {
+      for (let row = 0; row < 4; row++)
+        breakers(
+          sd,
+          Array.from({ length: 12 }, (_, i) => [0.154 - i * 0.028, 0.042 - row * 0.029]),
+          sz,
+          { collar: m.metal, button: m.dark, ink },
+        );
+    },
+  });
+
   derived.gearLocked = { op: 'greater', args: ['gear', 0.999] };
   derived.gearOffStop = { op: 'greater', args: ['gear', 0.001] };
   derived.gearNotLocked = { op: 'less', args: ['gear', 0.999] };
   derived.gearInTransit = { op: 'and', args: ['gearOffStop', 'gearNotLocked'] };
-  for (const [index, u, v] of [
-    [0, 559, 1288],
-    [1, 551, 1300],
-    [2, 569, 1300],
-  ]) {
-    d.add(new T.CircleGeometry(0.006, 12).rotateY(Math.PI), black, at(u, v, -0.025));
-    const lamp = group(cabin, `Baron-gear-lamp-${index}`, at(u, v, -0.027)),
-      ld = detailKit(lamp, lamp.name);
-    ld.add(new T.CircleGeometry(0.005, 12).rotateY(Math.PI), d.green);
+  const lamp = (name, u, v, radius, material, source) => {
+    const g = group(cabin, name, on(u, v, -0.003)),
+      ld = detailKit(g, g.name);
+    ld.add(new T.CircleGeometry(radius, 12).rotateY(Math.PI), material);
     ld.finish();
-    bindings.push({
-      node: lamp.name,
-      source: 'gearLocked',
-      property: 'visible',
-      scale: 1,
-      missing: 'hide',
-    });
-  }
-  const transit = group(cabin, 'Baron-gear-transit', at(582, 1294, -0.027)),
-    td = detailKit(transit, transit.name);
-  td.add(new T.CircleGeometry(0.006, 12).rotateY(Math.PI), red);
-  td.finish();
-  bindings.push({
-    node: transit.name,
-    source: 'gearInTransit',
-    property: 'visible',
-    scale: 1,
-    missing: 'hide',
-  });
+    d.add(
+      new T.CylinderGeometry(radius * 1.25, radius * 1.45, 0.0025, 12).rotateX(-Math.PI / 2),
+      black,
+      on(u, v, -0.00125),
+    );
+    bindings.push({ node: g.name, source, property: 'visible', scale: 1, missing: 'hide' });
+  };
+  for (const [index, u, v] of [
+    [0, 559, 1284],
+    [1, 549, 1300],
+    [2, 569, 1300],
+  ])
+    lamp(`Baron-gear-lamp-${index}`, u, v, 0.005, d.green, 'gearLocked');
+  lamp('Baron-gear-transit', 585, 1292, 0.005, red, 'gearInTransit');
   // Landing-gear switch: the wheel-shaped knob on a short lever, on the subpanel face.
-  const gearLever = group(cabin, 'Baron-gear-handle', at(569, 1342, -0.007)),
+  const gearLever = group(cabin, 'Baron-gear-handle', on(569, 1340)),
     gd = detailKit(gearLever, gearLever.name);
   gaGearSwitch(placedKit(gd, [0, 0, 0], [-Math.PI / 4, 0, 0]), {
     palette: { black: partPalette().white },
   });
   gd.finish();
-  d.add(place(roundedBox([0.03, 0.05, 0.003], 0.003), at(569, 1348, -0.0075)), black);
+  d.add(place(roundedBox([0.03, 0.05, 0.003], 0.003, 1, 1), on(569, 1346, -0.0005)), black);
+  d.text('LDG GEAR', on(565, 1268, -0.001), 0.004, Math.PI, ink);
   bindings.push({
     node: gearLever.name,
     source: 'gear',
@@ -1090,28 +1122,25 @@ function cockpit(root, m) {
     offset: -0.7,
     scale: 0.7,
   });
-  for (const [value, v] of [
-    [0, 1275],
-    [0.4, 1288],
-    [1, 1300],
+  for (const [value, v, text] of [
+    [0, 1322, 'UP'],
+    [0.4, 1336, 'APH'],
+    [1, 1350, 'DN'],
   ]) {
     const key = `flap.${value}`;
     derived[`${key}.delta`] = { op: 'subtract', args: ['flapPosition', value] };
     derived[`${key}.distance`] = { op: 'abs', args: [`${key}.delta`] };
     derived[key] = { op: 'less', args: [`${key}.distance`, 0.02] };
-    const g = group(cabin, `Baron-flap-lamp-${Math.round(value * 100)}`, at(825, v, -0.023)),
-      dd = detailKit(g, g.name);
-    dd.add(new T.CircleGeometry(0.005, 12).rotateY(Math.PI), instruments.amber);
-    dd.finish();
-    bindings.push({ node: g.name, source: key, property: 'visible', scale: 1, missing: 'hide' });
+    lamp(`Baron-flap-lamp-${Math.round(value * 100)}`, 822, v, 0.004, instruments.amber, key);
+    d.text(text, on(808, v, -0.001), 0.0034, Math.PI, ink);
   }
   // Flap switch: an airfoil knob in a three-position gate (UP, APPROACH, DOWN).
-  const fl = group(cabin, 'Baron-flap-handle', at(845, 1335, -0.007)),
+  const fl = group(cabin, 'Baron-flap-handle', on(845, 1323)),
     fld = detailKit(fl, fl.name);
   flapSelectorGeometry(fld, { style: 'airfoil', scale: 0.9 });
   fld.finish();
-  leverGate(placedKit(d, at(845, 1348, -0.0065)), { size: [0.02, 0.045], marks: 3 });
-  d.text('FLAPS', at(845, 1305, -0.008), 0.0045, Math.PI, ink);
+  leverGate(placedKit(d, on(845, 1336)), { size: [0.02, 0.045], marks: 3 });
+  d.text('FLAPS', on(840, 1305, -0.001), 0.0042, Math.PI, ink);
   bindings.push({
     node: fl.name,
     source: 'flapPosition',
@@ -1129,24 +1158,26 @@ function cockpit(root, m) {
       dd = detailKit(g, g.name);
     beechYoke(placedKit(dd, [0, 0, -0.078]), { width: 0.26, material: yokeShell });
     dd.add(bar([0, 0, -0.063], [0, 0, 0.18], 0.0125, 16), black);
-    dd.add(
+    dd.text('BEECHCRAFT', [0, -0.034, -0.1048], 0.004, Math.PI, ink);
+    dd.finish();
+    // The boot the column slides through.
+    d.add(
       place(
         lathe(
           [
-            [0, 0],
-            [0.0135, 0],
-            [0.0135, 0.004],
-            [0, 0.004],
+            [0.014, 0],
+            [0.03, 0],
+            [0.028, 0.008],
+            [0.0165, 0.016],
+            [0.014, 0.016],
           ],
-          14,
+          16,
         ),
-        [0, 0, 0.18],
+        on(u, 1290),
         [-Math.PI / 2, 0, 0],
       ),
-      m.metal,
+      m.dark,
     );
-    dd.text('BEECHCRAFT', [0, -0.034, -0.1048], 0.004, Math.PI, ink);
-    dd.finish();
     bindings.push(
       { node: g.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.65 },
       { node: g.name, source: 'pitchInput', property: 'position', axis: 'z', scale: -0.055 },
@@ -1156,13 +1187,26 @@ function cockpit(root, m) {
   // barrels, the left one with the GO AROUND button; propellers fluted blue blocks; mixtures
   // fluted red barrels), the Digital Climate Control panel on its face over the rudder trim, the
   // elevator trim wheel on its left flank (Textron G58 panel photographs).
-  const pedestal = group(cabin, 'Baron-pedestal', [-0.02, 1.12, 1.04]),
+  const mid = -0.02,
+    pedestal = group(cabin, 'Baron-pedestal', [mid, 1.12, 1.04]),
     dd = detailKit(pedestal, pedestal.name);
-  beveledBox(dd, [0.25, 0.3, 0.37], [0, 0, 0], face, 0.02);
-  beveledBox(dd, [0.235, 0.02, 0.17], [0, 0.144, -0.01], black, 0.006);
+  consoleBlock(d, {
+    profile: [
+      [1.25, 0.76],
+      [1.25, 1.262],
+      [0.935, 1.262],
+      [0.88, 1.238],
+      [0.858, 1.2],
+      [0.858, 0.76],
+    ],
+    x: mid,
+    width: 0.25,
+    bevel: 0.012,
+    material: face,
+  });
+  dd.add(place(roundedBox([0.228, 0.006, 0.17], 0.003, 1, 1), [0, 0.144, -0.01]), black);
   for (const x of [0.104, 0.068, 0.018, -0.018, -0.068, -0.104])
-    dd.box([0.007, 0.003, 0.13], [x, 0.1545, -0.01], partPalette().black);
-  dd.ring(0.072, 0.009, [0.127, -0.02, -0.1], black, 'x');
+    dd.add(place(roundedBox([0.008, 0.003, 0.14], 0.001, 1, 1), [x, 0.1472, -0.01]), m.dark);
   for (const [pair, x, label] of [
     [0, 0.086, 'throttle'],
     [1, 0, 'propeller'],
@@ -1194,125 +1238,53 @@ function cockpit(root, m) {
           scale: 0.7,
         });
     }
-  beechClimatePanel(dd, [0, 0.075, -0.188], { width: 0.17 });
-  dd.ring(0.035, 0.006, [0, -0.02, -0.14], black, 'y');
-  dd.text('RUD TRIM', [0, 0.01, -0.2], 0.006, Math.PI, ink);
-  dd.finish();
-  // Cabin floor inside the tapering aft cabin skin (its corners poked out behind the wing).
-  d.box([1.02, 0.035, 2.98], [0, 0.75, -0.345], m.dark);
-  for (const [row, zz, facing] of [
-    [0, 0.17, 0],
-    [1, -0.53, Math.PI],
-    [2, -1.52, 0],
-  ])
-    for (const side of [-1, 1]) {
-      // The aft pair sits closer together where the cabin narrows under the rounded roof.
-      const g = group(cabin, `Baron-seat-${row}-${side}`, [
-        side * (row === 2 ? 0.24 : 0.275),
-        0.97,
-        zz,
-      ]);
-      g.rotation.y = facing;
-      const sd = detailKit(g, g.name);
-      beveledBox(sd, [0.45, 0.13, 0.48], [0, 0, 0], seat, 0.04);
-      beveledBox(sd, [0.43, 0.55, 0.12], [0, 0.32, -0.22], seat, 0.04);
-      beveledBox(sd, [0.31, 0.4, 0.014], [0, 0.35, -0.148], seat, 0.025);
-      beveledBox(sd, [0.28, 0.17, 0.1], [0, 0.67, -0.21], seat, 0.03);
-      for (const j of [-1, 1]) {
-        sd.rod([j * 0.08, 0.57, -0.21], [j * 0.08, 0.61, -0.21], 0.007, m.metal);
-        sd.rod([j * 0.16, -0.18, 0], [j * 0.16, -0.05, 0], 0.012, m.metal);
-        sd.rod([j * 0.19, 0.11, -0.13], [j * 0.19, 0.11, 0.13], 0.022, seat);
-      }
-      sd.rod([-0.16, 0.08, -0.11], [0.16, 0.08, 0.11], 0.014, black);
-      sd.box([0.04, 0.013, 0.034], [0, 0.09, 0], m.metal);
-      sd.finish();
-    }
-  for (const side of [-1, 1]) {
-    // Sidewall down to the floor line, over the wing root carry-through.
-    d.box([0.022, 0.3, 2.6], [side * 0.531, 0.965, -0.35], seat);
-    d.box([0.028, 0.035, 2.6], [side * 0.51, 1.12, -0.35], m.dark);
-    for (const zz of [-0.7, -1.4]) {
-      d.ring(0.033, 0.005, [side * 0.5, 1.145, zz], m.metal, 'y');
-      d.box([0.012, 0.04, 0.085], [side * 0.51, 1.02, zz], black);
-    }
-    for (const j of [-1, 1]) {
-      const g = group(cabin, `Baron-pedal-${side}-${j}`, [side * 0.28 + j * 0.075, 0.86, 1.25]),
-        dd = detailKit(g, g.name);
-      gaPedal(dd, { side: j, drop: 0.06, tread: partPalette().tread });
-      dd.finish();
-      bindings.push({
-        node: g.name,
-        source: 'yawInput',
-        property: 'position',
-        axis: 'z',
-        scale: -j * 0.035,
-      });
-    }
-    d.box([0.24, 0.025, 0.2], [side * 0.26, 2.02, 0.45], headliner);
-    for (const [zz, roof] of [
-      [0, 2.083],
-      [-0.8, 1.974],
-      [-1.4, 1.85],
-    ]) {
-      d.rod([side * 0.2, 1.98 + zz * 0.1, zz], [side * 0.2, roof, zz], 0.025, headliner);
-      d.ring(0.026, 0.005, [side * 0.2, 1.98 + zz * 0.1, zz], m.metal, 'y');
-      d.add(new T.SphereGeometry(0.014, 12, 8), black, [side * 0.2, 1.97 + zz * 0.1, zz]);
-    }
+  beechClimatePanel(dd, [0, 0.055, -0.184], { width: 0.17 });
+  for (const [x, text] of [
+    [0.055, 'RUDDER TRIM'],
+    [-0.055, 'AILERON TRIM'],
+  ]) {
+    rotaryKnobs(dd, [[x, -0.055]], -0.182, { knob: black, ink, radius: 0.024, height: 0.022 });
+    dd.text(text, [x, -0.018, -0.1835], 0.0048, Math.PI, ink);
   }
-  beveledBox(d, [0.022, 0.32, 0.46], [-0.505, 1.04, -0.98], headliner, 0.006);
-  // Returns from the instrument rack to the firewall.
-  for (const side of [-1, 1]) d.box([0.06, 0.18, 0.39], [side * 0.22, 1.245, 1.314], m.dark);
-  // Gray leather sidewalls round the windows, the headliner, a footwell floor on to the
-  // firewall and trim over the painted windscreen frame: from the seat the inside of the ivory
-  // skin showed white on every wall and under the panel.
-  cabinLiner(d, root, {
-    zFrom: 1.49,
-    zTo: -2.0,
-    yFrom: 0.66,
-    yTo: 1.46,
-    material: sidewall,
-    zSteps: 12,
-    rows: 4,
-    reach: 0.68,
+  dd.finish();
+  trimWheel(d, {
+    at: [mid + 0.137, 1.12, 0.95],
+    radius: 0.072,
+    width: 0.02,
+    material: black,
+    mark: ink,
   });
-  cabinLiner(d, root, {
-    zFrom: 1.45,
-    zTo: -2.0,
-    yFrom: 1.44,
-    yTo: 2.0,
-    material: sidewall,
-    zSteps: 12,
-    rows: 4,
-    reach: 0.68,
-    inset: 0.014,
+  // Fuel selectors for the two engines, on the floor ahead of the front seats.
+  const fuel = group(cabin, 'Baron-fuel-selectors', [mid, 0.7745, 0.7]),
+    fd = detailKit(fuel, fuel.name);
+  fuel.rotation.x = Math.PI / 2;
+  fd.add(place(roundedBox([0.2, 0.13, 0.014], 0.006, 1, 2), [0, 0, 0]), face);
+  for (const [x, text] of [
+    [0.05, 'LEFT ENGINE'],
+    [-0.05, 'RIGHT ENGINE'],
+  ]) {
+    fd.ring(0.03, 0.0014, [x, 0, -0.0085], ink);
+    fd.add(place(roundedBox([0.014, 0.056, 0.016], 0.004, 1, 2), [x, 0.004, -0.017]), red);
+    fd.text(text, [x, -0.045, -0.0085], 0.005, Math.PI, ink);
+    fd.text('ON', [x, 0.042, -0.0085], 0.005, Math.PI, ink);
+  }
+  fd.finish();
+  beechCabin(d, cabin, root, m, colours, {
+    prefix: 'Baron',
+    eye: baronFrame().eye,
+    bindings,
+    ink,
+    black,
   });
-  cabinHeadliner(d, root, {
-    zFrom: 0.62,
-    zTo: -2.0,
-    yFrom: 2.0,
-    material: headliner,
-    zSteps: 8,
-    margin: 0.002,
-  });
-  d.box([1.0, 0.035, 0.36], [0, 0.75, 1.32], m.dark);
-  cockpitBulkhead(d, root, { z: 1.5, yFrom: 0.7, yTo: 1.45, material: m.dark });
-  const ringPoint = (i, j) => [...m.ring(i).points[j], m.ring(i).z];
-  frameTrim(
-    d,
-    [3, 2, 1, 0, 21, 20, 19].map((j) => ringPoint(3, j)),
-    headliner,
-    { center: 1.3 },
-  );
-  frameTrim(d, [ringPoint(2, 3), ringPoint(3, 3)], sidewall, { center: 1.3 });
-  frameTrim(d, [ringPoint(2, 19), ringPoint(3, 19)], sidewall, { center: 1.3 });
   d.finish();
+  finishCockpit(cabin, beechFinish(colours));
   // Left subpanel: the red battery master rocker and the left and right magneto/start key
   // switches; the parking-brake pull handle below the pilot's subpanel.
   const stations = [
     {
       action: 'engine',
       style: 'rocker',
-      at: at(226, 1300, -0.007),
+      at: on(226, 1290, -0.001),
       label: 'BAT',
       labelAt: [0, 0.024, -0.002],
       labelHeight: 0.0045,
@@ -1322,27 +1294,27 @@ function cockpit(root, m) {
       action: 'engine',
       engine: 0,
       style: 'key',
-      at: at(232, 1355, -0.007),
+      at: on(232, 1352, -0.001),
       label: 'L MAG',
-      labelAt: [0, -0.026, -0.002],
-      labelHeight: 0.0045,
+      labelAt: [0, -0.021, -0.001],
+      labelHeight: 0.004,
     },
     {
       action: 'engine',
       engine: 1,
       style: 'key',
-      at: at(282, 1355, -0.007),
+      at: on(282, 1352, -0.001),
       label: 'R MAG',
-      labelAt: [0, -0.026, -0.002],
-      labelHeight: 0.0045,
+      labelAt: [0, -0.021, -0.001],
+      labelHeight: 0.004,
     },
     {
       action: 'brake',
       style: 'tee',
-      at: at(470, 1368, -0.007),
+      at: on(470, 1362, -0.001),
       label: 'PARK BRAKE',
-      labelAt: [0, 0.02, -0.002],
-      labelHeight: 0.0045,
+      labelAt: [0, 0.018, -0.001],
+      labelHeight: 0.0042,
     },
   ];
   return { nodes: ['cockpit'], sources, derived, bindings, stations };

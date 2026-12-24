@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2010 blue Smart ForTwo Passion Coupe side.JPG](https://commons.wikimedia.org/wiki/File:2010_blue_Smart_ForTwo_Passion_Coupe_side.JPG) — BrokenSphere, CC BY-SA 3.0 (side / front three-quarter)
 - [File:2010 blue Smart ForTwo Passion Coupe front.JPG](https://commons.wikimedia.org/wiki/File:2010_blue_Smart_ForTwo_Passion_Coupe_front.JPG) — BrokenSphere, CC BY-SA 3.0 (front)
 - [File:2010 Smart ForTwo Passion Coupe interior 1.JPG](https://commons.wikimedia.org/wiki/File:2010_Smart_ForTwo_Passion_Coupe_interior_1.JPG) — BrokenSphere, CC BY-SA 3.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/smart-fortwo-2009.mjs`: a one-box shape whose silver safety cell frames the door, from the windshield pillar over a rounded window and down behind the seat to the sill. Almond lamps sit on the wings and two round lamps on each rear corner. The cell's lower limb is a thin overlay on the body side, not a separate panel. The cabin has a rolled dash with a round instrument pod and two more dials on top; switches are simplified.

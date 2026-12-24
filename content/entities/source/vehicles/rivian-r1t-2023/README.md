@@ -17,3 +17,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2022 Rivian R1T in Launch Green, rear left, 05-20-2022](https://commons.wikimedia.org/wiki/File:2022_Rivian_R1T_in_Launch_Green,_rear_left,_05-20-2022.jpg) — Cutlass, CC0 (rear three-quarter, paint)
 - [Rivian R1T in Apalachicola](https://commons.wikimedia.org/wiki/File:Rivian_R1T_in_Apalachicola.jpg) — The Bushranger, CC BY-SA 4.0 (side profile)
 - [Rivian R1S - 6](https://commons.wikimedia.org/wiki/File:Rivian_R1S_-_6.jpg) — Oleg Yunakov, CC BY-SA 4.0 (dashboard, shared R1 cabin)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/rivian-r1t-2023.mjs`: a short smooth nose with one dark groove across it, dark cladding along the foot, a thick rear pillar, a short high-sided bed and one slim lamp across the tail. The upright front lamps hold two stacked round lenses in place of the maker's ring-shaped lamps and full-width light bar, and the outline of the storage tunnel behind the cab is left out. The cabin has a wood band across a dark shelf dash and green seats; the shades are estimated.

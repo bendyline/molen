@@ -93,7 +93,11 @@
     },
     "roof": {
       "choices": [
-        { "ref": "matgraph:molen.worldgen.material.membrane", "weight": 2 },
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 2,
+          "palette": "membrane"
+        },
         { "ref": "matgraph:molen.worldgen.material.gravel", "weight": 1 }
       ],
       "palette": "roof",
@@ -129,6 +133,17 @@
     }
   },
   "palettes": {
+    "membrane": {
+      "entries": [
+        { "color": "#f1f6fb", "weight": 4 },
+        { "color": "#dbe1e6", "weight": 5 },
+        { "color": "#abb0b4", "weight": 4 },
+        { "color": "#767a80", "weight": 3 },
+        { "color": "#595d63", "weight": 2 },
+        { "color": "#867f70", "weight": 1 }
+      ],
+      "jitter": { "hue": 0.004, "saturation": 0.02, "lightness": 0.04 }
+    },
     "adobe": {
       "entries": [
         { "color": "#c9a27a", "weight": 3, "name": "adobe" },
@@ -141,8 +156,8 @@
     },
     "roof": {
       "entries": [
-        { "color": "#9a9384", "weight": 3, "name": "membrane" },
-        { "color": "#b5ad9d", "weight": 1, "name": "gravel" }
+        { "color": "#9e9b95", "weight": 3, "name": "membrane" },
+        { "color": "#b9b5ae", "weight": 1, "name": "gravel" }
       ],
       "jitter": { "hue": 0, "saturation": 0.02, "lightness": 0.04 }
     },

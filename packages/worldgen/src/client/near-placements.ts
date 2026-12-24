@@ -28,7 +28,7 @@
  * (`NearPlacements`), `./instanced-lod.ts` (the rest of the scatter, and `levelMaterial`).
  */
 
-import { InstanceBatch, keepsViewLevels } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, keepsViewLevels, SMALL_CASTER } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { type NearPlacements, PLACEMENT_STRIDE } from '../kernel/types';
 import { type GroundOpenings, GroundOpeningsWatch } from './ground-openings';
@@ -244,6 +244,7 @@ export class NearPlacementObject extends THREE.LOD {
     // A host's shadow decision (made once, when it added the object) carries over to a larger batch.
     batch.castShadow = from?.castShadow ?? true;
     batch.receiveShadow = from?.receiveShadow ?? true;
+    if (from?.userData[SMALL_CASTER] === true) batch.userData[SMALL_CASTER] = true;
     batch.userData.walkIgnore = true;
     batch.position.set(this.anchorX, 0, this.anchorZ);
     batch.updateMatrix();

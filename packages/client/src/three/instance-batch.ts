@@ -11,14 +11,33 @@ export const INSTANCE_BATCH_MATRIX_COLUMNS: readonly string[] = [
 export const INSTANCE_BATCH_COLOR = 'instanceColor';
 
 /**
- * A batch's instance matrices: one interleaved buffer that WebGL reads as a `mat4` attribute and
- * WebGPU as four `vec4` columns, so either backend uploads it once. It keeps the `version` and
- * `usage` an `InstancedBufferAttribute` reports, which its buffer holds.
+ * A run of instances in a buffer that other batches may share, read as if it were all there is:
+ * `array` and `count` are the run's own, and an update range counts from its start. The `version`
+ * and `usage` an `InstancedBufferAttribute` reports are the whole buffer's: a change to any run
+ * uploads all of it, once.
  */
-export class InstanceMatrixAttribute extends THREE.InterleavedBufferAttribute {
-  readonly isInstanceMatrixAttribute = true;
-  constructor(buffer: THREE.InstancedInterleavedBuffer) {
-    super(buffer, 16, 0);
+class InstanceRun extends THREE.InterleavedBufferAttribute {
+  private view: THREE.TypedArray | undefined;
+  constructor(
+    buffer: THREE.InstancedInterleavedBuffer,
+    itemSize: number,
+    /** The run's first instance, and how many it has (default: from there to the buffer's end). */
+    readonly start = 0,
+    private readonly length: number = buffer.count - start,
+  ) {
+    super(buffer, itemSize, start * buffer.stride);
+  }
+  override get count(): number {
+    return this.length;
+  }
+  override get array(): THREE.TypedArray {
+    const whole = this.data.array;
+    if (this.start === 0 && this.length === this.data.count) return whole;
+    if (this.view?.buffer !== whole.buffer) {
+      const { stride } = this.data;
+      this.view = whole.subarray(this.start * stride, (this.start + this.length) * stride);
+    }
+    return this.view as THREE.TypedArray;
   }
   get version(): number {
     return this.data.version;
@@ -34,10 +53,21 @@ export class InstanceMatrixAttribute extends THREE.InterleavedBufferAttribute {
     return this.data.updateRanges;
   }
   addUpdateRange(start: number, count: number): void {
-    this.data.addUpdateRange(start, count);
+    this.data.addUpdateRange(this.offset + start, count);
   }
   clearUpdateRanges(): void {
     this.data.clearUpdateRanges();
+  }
+}
+
+/**
+ * A batch's instance matrices: one interleaved buffer that WebGL reads as a `mat4` attribute and
+ * WebGPU as four `vec4` columns, so either backend uploads it once.
+ */
+export class InstanceMatrixAttribute extends InstanceRun {
+  readonly isInstanceMatrixAttribute = true;
+  constructor(buffer: THREE.InstancedInterleavedBuffer, start?: number, count?: number) {
+    super(buffer, 16, start, count);
   }
 }
 
@@ -123,6 +153,31 @@ export class InstanceBatch<
     return this;
   }
 
+  /**
+   * Draw `count` instances from the `start`th of buffers this batch shares with others: matrices
+   * of sixteen floats and, if any, colors of three. One batch may draw a run that others draw
+   * parts of. What is written through this batch (`instanceMatrix.array`, `setMatrixAt`) is
+   * written there for all of them, and marking any of them changed uploads the buffer once. The
+   * buffers are released with the first batch disposed, so dispose of all of them together.
+   * WebGL only: WebGPU cannot start reading a vertex buffer past its first instance.
+   */
+  shareInstances(
+    matrices: THREE.InstancedInterleavedBuffer,
+    colors: THREE.InstancedInterleavedBuffer | null,
+    start: number,
+    count: number,
+  ): this {
+    const state = stateOf(this);
+    // Three reads an interleaved attribute wherever it reads an instanced one.
+    state.colors =
+      colors === null
+        ? null
+        : (new InstanceRun(colors, 3, start, count) as unknown as THREE.InstancedBufferAttribute);
+    adoptMatrices(state, new InstanceMatrixAttribute(matrices, start, count));
+    this.count = count;
+    return this;
+  }
+
   /** Every geometry of this batch's own, one per model it has drawn. */
   batchGeometries(): THREE.BufferGeometry[] {
     return [...stateOf(this).geometries.values()];
@@ -135,7 +190,7 @@ export class InstanceBatch<
     if (from.matrices !== undefined) {
       const buffer = from.matrices.data as THREE.InstancedInterleavedBuffer;
       const copied = new THREE.InstancedInterleavedBuffer(
-        new Float32Array(buffer.array),
+        new Float32Array(from.matrices.array),
         16,
         buffer.meshPerAttribute,
       );
@@ -143,7 +198,9 @@ export class InstanceBatch<
       state.matrices = new InstanceMatrixAttribute(copied);
     }
     this.instanceColor =
-      from.colors === null ? null : (from.colors.clone() as THREE.InstancedBufferAttribute);
+      from.colors === null
+        ? null
+        : new THREE.InstancedBufferAttribute(from.colors.array.slice(), from.colors.itemSize);
     this.count = from.count;
     for (const geometry of state.geometries.values()) attachInstances(geometry, state);
     this.boundingBox = source.boundingBox?.clone() ?? null;
@@ -153,13 +210,16 @@ export class InstanceBatch<
 
   /**
    * Release the batch's buffers. Its own geometries are released with it, but not the model
-   * geometry's buffers, which other batches share: a disposed batch is not drawn again.
+   * geometry's buffers, which other batches share: a disposed batch is not drawn again. Data an
+   * instance (rather than a vertex) reads from the model geometry is the batch's own too.
    */
   override dispose(): this {
     super.dispose();
     for (const geometry of stateOf(this).geometries.values()) {
-      const shared = Object.keys(geometry.attributes).filter((name) => !INSTANCED.has(name));
       const kept = { ...geometry.attributes };
+      const shared = Object.keys(kept).filter(
+        (name) => !INSTANCED.has(name) && !perInstance(kept[name] as THREE.BufferAttribute),
+      );
       const index = geometry.index;
       // Both renderers free what a geometry holds when it is disposed. Hide the model's buffers
       // while it is, and put them back after, so the geometry stays whole.
@@ -245,16 +305,25 @@ export function isInstanceBatchGeometry(geometry: THREE.BufferGeometry): boolean
   return (geometry as BatchGeometry)[SOURCE] !== undefined;
 }
 
+/** Whether an attribute is read once an instance. */
+function perInstance(attribute: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): boolean {
+  const { data } = attribute as {
+    data?: THREE.InterleavedBuffer & { isInstancedInterleavedBuffer?: boolean };
+  };
+  return (
+    (attribute as THREE.InstancedBufferAttribute).isInstancedBufferAttribute === true ||
+    data?.isInstancedInterleavedBuffer === true
+  );
+}
+
 function attachInstances(geometry: BatchGeometry, state: BatchState): void {
   const matrices = state.matrices;
   if (matrices !== undefined) {
     INSTANCE_BATCH_MATRIX_COLUMNS.forEach((name, column) => {
       const existing = geometry.getAttribute(name) as THREE.InterleavedBufferAttribute | undefined;
-      if (existing?.data !== matrices.data)
-        geometry.setAttribute(
-          name,
-          new THREE.InterleavedBufferAttribute(matrices.data, 4, column * 4),
-        );
+      const offset = matrices.offset + column * 4;
+      if (existing?.data !== matrices.data || existing.offset !== offset)
+        geometry.setAttribute(name, new THREE.InterleavedBufferAttribute(matrices.data, 4, offset));
     });
   }
   if (state.colors === null) geometry.deleteAttribute(INSTANCE_BATCH_COLOR);

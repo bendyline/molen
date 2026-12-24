@@ -23,6 +23,12 @@ export interface BridgeDeckOptions {
     /** The ground the sample was graded over, and how far it follows the ground drawn here. */
     ground?: number;
     anchor?: number;
+    /** Meters the surface rises per meter in x and in z off the path (see the sample's own). */
+    bankX?: number;
+    bankZ?: number;
+    /** Where `ground` was read, in meters from the point in x and z (default at it). */
+    anchorX?: number;
+    anchorZ?: number;
   }[];
   /**
    * Where `groundAt` is the real ground, `[minX, minZ, maxX, maxZ]` in the path's frame (a
@@ -123,7 +129,8 @@ export function bridgeDeckHeightFn(
     const bounds = options.bounds;
     const known = new Uint8Array(samples.length);
     samples.forEach((sample, i) => {
-      const [x, z] = sample.point;
+      const x = sample.point[0] + (sample.anchorX ?? 0),
+        z = sample.point[1] + (sample.anchorZ ?? 0);
       if (sample.ground === undefined) return;
       if (bounds && (x < bounds[0] || z < bounds[1] || x > bounds[2] || z > bounds[3])) return;
       known[i] = 1;
@@ -159,13 +166,20 @@ export function bridgeDeckHeightFn(
     }
     const a = profile[low] as (typeof profile)[number],
       b = profile[high] as (typeof profile)[number];
-    if (a.flatness === 0 && b.flatness === 0) return groundAt(x, z) + options.approachLift;
+    if (a.flatness === 0 && b.flatness === 0 && a.bankX === undefined && b.bankX === undefined)
+      return groundAt(x, z) + options.approachLift;
     const t = Math.max(0, Math.min(1, (p.station - a.station) / (b.station - a.station || 1)));
     const flatness = a.flatness + (b.flatness - a.flatness) * t;
+    const banked =
+      a.bankX === undefined && b.bankX === undefined
+        ? 0
+        : ((a.bankX ?? 0) * (1 - t) + (b.bankX ?? 0) * t) * (x - p.point[0]) +
+          ((a.bankZ ?? 0) * (1 - t) + (b.bankZ ?? 0) * t) * (z - p.point[1]);
     return (
       a.elevation +
       (b.elevation - a.elevation) * t +
-      (groundAt(x, z) - groundAt(...p.point)) * (1 - flatness)
+      (groundAt(x, z) - groundAt(...p.point)) * (1 - flatness) +
+      banked
     );
   };
   if (profile.length && !connections.length) return (x, z) => heightOnProfile(x, z, project(x, z));

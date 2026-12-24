@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-17,138 triangles; 51,414 vertices; 5 material groups; 2,059,732 bytes. Native bounds: -87.541, -7.921, -32.945 to 87.368, 35.800, 33.038. Source hash: `sha256:84ee65f4ece20d96b9cfeebe482ce0fe850fefe1e1f31abd10dd70828cae94eb`.
+17,138 triangles; 51,414 vertices; 5 material groups; 2,059,732 bytes. Native bounds: -87.541, -7.921, -32.945 to 87.368, 35.800, 33.038. Source hash: `sha256:1625d7c75ff2c6aef31c1d8c8bc677c6c43e3d4e901775d1460c0350cc19bd57`.
 
 {"up":"+Y","longitudinal":"+X east-northeast,10.88 degrees north of east","front":"-Z town-facing King's Gate; +Z Seiont river curtain","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

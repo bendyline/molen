@@ -27,7 +27,8 @@ export interface TerrainSignalHead extends TerrainTrafficSignal {
 }
 
 const LENS = new THREE.CircleGeometry(0.16, 16);
-const DARK = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+// Glass, though dark: an unlit lens still catches the sky.
+const DARK = new THREE.MeshStandardMaterial({ roughness: 0.3 });
 // An illuminated lens remains bright with no sun/ambient light. Basic material works on both
 // graphics backends and keeps all illuminated lenses in one instanced draw per tile.
 const LIT = new THREE.MeshBasicMaterial({ toneMapped: false });

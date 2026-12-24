@@ -1,0 +1,392 @@
+{
+  "id": "rotes_rathaus",
+  "planId": "rotes_rathaus",
+  "title": "Rotes Rathaus",
+  "assetId": "molen.worldgen.structure.rotes_rathaus",
+  "wikidataId": "Q155210",
+  "category": "town_hall",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.40824,
+    "latitude": 52.518506
+  },
+  "visualBrief": "Hermann Friedrich Waesemann's city hall of 1861-1869, a full block of red clinker brick and terracotta 99 m long and 89 m deep. Four round-arched fronts with raised corner pavilions close round two courts and the roofs of the council halls; a terracotta frieze of the city's history runs as a balcony over the ground floor. Above the great portal, between two octagonal stair turrets with open lanterns, stands the 74 m tower: open columned corner bays, four clocks, a corbelled parapet and an iron lattice mast with the city flag.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u33/rotes_rathaus/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Ayuntamiento_Rojo,_Berl%C3%ADn,_Alemania,_2026-05-02,_DD_54.jpg",
+    "https://commons.wikimedia.org/wiki/File:2018-08-09_DE_Berlin-Mitte,_Rathausstra%C3%9Fe,_Rotes_Rathaus_(49935307676).jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Rotes_Rathaus_NW-side_and_tower_0546.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Rotes_Rathaus_NW-side_main_entrance_0548.jpg",
+    "https://commons.wikimedia.org/wiki/File:At_Berlin_2024_279.jpg",
+    "https://commons.wikimedia.org/wiki/File:2018-08-09_DE_Berlin-Mitte,_Rathausstra%C3%9Fe,_Spandauer_Stra%C3%9Fe,_Rotes_Rathaus_(49935307826).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aussicht_Park_Inn_03.jpg",
+    "https://gdi.berlin.de/data/a_lod2/atom/",
+    "https://gdi.berlin.de/services/wms/truedop_2024",
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Rotes_Rathaus",
+    "https://en.wikipedia.org/wiki/Rotes_Rathaus"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 74 m high, 97 m with the flagpole",
+      "source": "https://de.wikipedia.org/wiki/Rotes_Rathaus"
+    },
+    {
+      "fact": "Main roof 60.8-61.5 m, tower eaves 103-106 m above sea level on a street at 33.5 m; tower body 14 m square",
+      "source": "https://gdi.berlin.de/data/a_lod2/atom/"
+    },
+    {
+      "fact": "Built 1861-1869 to designs of Hermann Friedrich Waesemann; rebuilt 1951-1956",
+      "source": "https://en.wikipedia.org/wiki/Rotes_Rathaus"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 40.3,
+    "anchor": [
+      13.40824,
+      52.518506
+    ],
+    "heading": -2.455155,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.4075287,
+      52.5176541,
+      13.4095819,
+      52.5188905
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -51.8,
+          12.8
+        ],
+        [
+          -51.8,
+          -80.2
+        ],
+        [
+          51.5,
+          -80.2
+        ],
+        [
+          51.8,
+          -46
+        ],
+        [
+          51.8,
+          12.8
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          9.6,
+          17.2
+        ],
+        [
+          -9.8,
+          17.2
+        ],
+        [
+          -11,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Heading along the main front. Y = 0 is the pavement, levelled at 40.3 m like the square round the television tower next to it; the true street is at 33.5 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u33/rotes_rathaus/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "terra": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "terra": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "terra": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "terra": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-square",
+      "position": [
+        34,
+        2,
+        92
+      ],
+      "lookAt": [
+        4,
+        28,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "corner-of-spandauer-strasse",
+      "position": [
+        86,
+        2,
+        48
+      ],
+      "lookAt": [
+        24,
+        18,
+        -10
+      ],
+      "fov": 60
+    },
+    {
+      "name": "portal",
+      "position": [
+        -14,
+        2,
+        46
+      ],
+      "lookAt": [
+        0,
+        15,
+        8
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roofs",
+      "position": [
+        -80,
+        95,
+        -140
+      ],
+      "lookAt": [
+        0,
+        26,
+        -28
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Terracotta reliefs, coats of arms, tracery and the pierced parapet are simplified shapes.",
+    "The back on Gustav-Böß-Strasse and the courts repeat the rhythm of the photographed fronts.",
+    "The World's ground is about 6.5 m too high here; the model stands on it, level at 40.3 m like the square round the television tower.",
+    "The flag hangs in one fixed position; street lamps, railings and flagpoles on the pavement are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -50.77000045776367,
+      -2.5,
+      -79.37000274658203
+    ],
+    "max": [
+      50.5,
+      94,
+      16.799999237060547
+    ]
+  },
+  "size": [
+    101.27000045776367,
+    96.5,
+    96.17000198364258
+  ],
+  "mesh": {
+    "triangles": 63799,
+    "vertices": 121295,
+    "materials": 7,
+    "bytes": 5136160,
+    "sha256": "sha256:12ef1eef2e59aa4bdbb302a30064fa8b8905444899a223e2396f7dfc65311a91"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

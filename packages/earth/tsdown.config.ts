@@ -4,6 +4,7 @@ export default defineConfig({
   entry: [
     'src/client.ts',
     'src/sites.ts',
+    'src/routes.ts',
     'src/type-catalog.ts',
     'src/workers/elevation.ts',
     'src/workers/landcover.ts',
@@ -39,6 +40,8 @@ export default defineConfig({
         { name: 'transit', test: /[/\\]client[/\\](portals|guideway)\.ts$/ },
         // Site fitting: the pure `/sites` code both entries share, which imports no three.js.
         { name: 'sites', test: /[/\\]sites[/\\][a-z-]+\.ts$/ },
+        // Driving a given line: the pure `/routes` code, which imports no three.js either.
+        { name: 'routes', test: /[/\\]client[/\\]route-driver\.ts$/ },
         // What a view adds for it: the survey's tile observer and override ghosts.
         { name: 'site-tools', test: /[/\\]client[/\\](site-survey|override-preview)\.ts$/ },
         // Replays: the recorder and its clips, their playback, the replay cameras, director and
@@ -52,6 +55,23 @@ export default defineConfig({
         {
           name: 'audio',
           test: /[/\\]client[/\\](audio[a-z-]*|vehicle-audio|soundscape-catalog|birdsong)\.ts$/,
+        },
+        // The sky over a view: its clock, climate, atmosphere, light and lightning.
+        {
+          name: 'sky',
+          test: /[/\\]client[/\\](sky-climate|sky-clock|atmosphere|look|strikes)\.ts$/,
+        },
+        // Airports: their catalog, graded ground, lights, and the aircraft on their stands.
+        { name: 'airports', test: /[/\\]client[/\\]airport[a-z-]*\.ts$/ },
+        // The ground a pack corrects or paints: roads and their signs, sites, water, land cover.
+        {
+          name: 'ground',
+          test: /[/\\]client[/\\](road-alignments|road-signs|site-grades|water-features|landcover-patches|ground-surface|regional-ground|regional-water)\.ts$/,
+        },
+        // What a view costs: quality levels, budgets and the resource report.
+        {
+          name: 'performance',
+          test: /[/\\]client[/\\](performance|detail-levels|resource-report)\.ts$/,
         },
       ],
     },

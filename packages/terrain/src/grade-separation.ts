@@ -21,6 +21,7 @@ import type {
 } from './semantic-types';
 import {
   isAeroway,
+  isTracklessRail,
   isTransportLink,
   PATH_SURFACE_LIFT,
   ROAD_SURFACE_LIFT,
@@ -60,10 +61,14 @@ const BESIDE_ALLOWANCE = 2.5;
 const ABREAST_GAP = 1;
 /** Meters along two decks from where they cross within which neither counts as beside the other. */
 const STACKED_HOLD = 40;
+/** Longest stretch (m), to either side of a crossing, that a deck is held clear of another. */
+const LONGEST_HOLD = 120;
 /** Meters along two decks from where they join within which their paving is one surface. */
 const MERGE_REACH = 150;
 /** Meters along two ways within which crossings of a way and its twin are one crossing. */
 const TWIN_REACH = 80;
+/** Times that decks crossing on the level are looked at for others they tie to them. */
+const LEVEL_ROUNDS = 4;
 /** Times a set of decks that cannot be placed is given another arrangement before it is left be. */
 const MAX_REMEDIES = 24;
 /** Meters from a bridge within which a way can cross it or climb to it, and the cell that sorts by. */
@@ -77,10 +82,39 @@ const LOCAL_DEPTH = 150;
 const ANCHOR_REACH = 40;
 /** Meters along two ways within which a join between them makes a crossing a junction. */
 const JUNCTION_REACH = 8;
+/**
+ * Meters along a deck from a join with a street within which what runs in that street, or on its
+ * sidewalk, crosses the deck on the level: half a wide avenue and its far sidewalk.
+ */
+const STREET_REACH = 24;
+/** Meters past the edge of a street's paving that a tram in it, or a footway along it, may lie. */
+const IN_STREET: Readonly<Record<TerrainGradeFamily, number>> = { road: 0, rail: 1, path: 6 };
+/** Share of a tram line's length in the paving of streets over which it is a street's tram. */
+const STREET_TRAM_SHARE = 0.5;
+/** Meters between the paving of a road's deck and of a sidewalk's under which the road carries it. */
+const SIDEWALK_GAP = 10;
 /** Lift (m) below which a ground road counts as lying on the ground. */
 const LIFT_EPSILON = 0.02;
 /** Lift (m) at which a climbing road's cross-section has left the ground's crossfall behind. */
 const FLAT_LIFT = 0.6;
+/**
+ * Height (m) between the surfaces of two roads whose paving overlaps, up to which the one is laid
+ * in the other's, and past which they are left as two: for roads joined nearby, and for others.
+ * No two roads pass over each other with so little between them.
+ */
+const JOINED_LEVEL: readonly [within: number, beyond: number] = [2.5, 4];
+const LOOSE_LEVEL: readonly [within: number, beyond: number] = [1, 1.6];
+/**
+ * Meters along a road over which it comes back to its own height from where it is laid in
+ * another's: at least, for each meter between the two (which adds 0.04 to its grade), and at most.
+ */
+const EASE_LEAST = 10;
+const EASE_RATE = 37;
+const EASE_MOST = 45;
+/** Meters past the end of a way within which another's paving still counts as over its own. */
+const END_REACH = 0.5;
+/** Meters a road at rest on the ground must be moved by to be given a profile for it. */
+const MOVED_EPSILON = 0.05;
 /**
  * Share of its class's grade by which a deck may fall steeper than the line between the ends of
  * its span, where that line is steep: what brings it back to the line after a crossing or the
@@ -150,6 +184,14 @@ interface Way {
    * first: footbridges and railways, freeway carriageways, streets, then ramps.
    */
   standing: number;
+  /** A marked crossing of a road: part of the road it crosses, at that road's height. */
+  crosswalk: boolean;
+  /** The sidewalk of a road, mapped as a way of its own. */
+  sidewalk: boolean;
+  /** Rails that may be laid in a street's paving. */
+  tram: boolean;
+  /** A tram whose rails do lie in streets, for most of its length: it stands where they do. */
+  inStreet: boolean;
   points: TerrainSemanticPoint[];
   /** Node of each point; nodes of a way are contiguous from `first`. */
   vertexNodes: number[];
@@ -203,7 +245,8 @@ function maxGrade(feature: TerrainTransportationFeature, kind: TransportKind): n
 
 /**
  * Whether a way takes part in grade separation at all: not a tunnel, a ferry or airside
- * pavement, and not a way whose heights were surveyed or authored. Of a way that does, the
+ * pavement, not a railway line without a track (a station's outline is no railway to clear), and
+ * not a way whose heights were surveyed or authored. Of a way that does, the
  * grading reads its lines and `class`, `subclass`, `service`, `link`, `width`, `lanes`, `oneway`,
  * `layer` and `bridge`, and nothing else: `RoadSeparationKind` (road-separation.ts) carries
  * exactly those to wherever a tile is graded, so a property read here must be added there.
@@ -216,8 +259,34 @@ export function gradeSeparationEligible(feature: TerrainTransportationFeature): 
     !feature.bridgeApproachProfile?.length &&
     feature.class !== 'ferry' &&
     feature.subclass !== 'ferry' &&
-    !isAeroway(feature)
+    !isAeroway(feature) &&
+    !(transportKind(feature) === 'rail' && isTracklessRail(feature))
   );
+}
+
+/**
+ * Which of two roads keeps its height where their paving meets, the greater first: a railway,
+ * then roads by class, then what lies in a street or beside it.
+ */
+function precedence(way: Way): number {
+  if (way.family === 'path') return way.crosswalk ? 0 : 1;
+  if (way.family === 'rail') return way.inStreet ? 2 : 20;
+  const detail = (way.feature.subclass ?? way.feature.class).toLowerCase();
+  const order =
+    way.kind === 'motorway'
+      ? 9
+      : /^trunk/.test(detail)
+        ? 8
+        : /^primary/.test(detail)
+          ? 7
+          : /^secondary/.test(detail)
+            ? 6
+            : /^tertiary/.test(detail)
+              ? 5
+              : way.kind === 'service' || /busway/.test(detail)
+                ? 3
+                : 4;
+  return isTransportLink(way.feature) ? order - 0.5 : order;
 }
 
 /** A binary max-heap of node numbers by a key captured on insertion. */
@@ -277,9 +346,15 @@ class Heap {
  *   well above the other's, then what each carries (ramps over streets over freeway
  *   carriageways and railways), then the one farther along its structure from where it lands.
  *   Carriageways side by side are one road to what crosses them: over both, or under both.
+ * - What belongs to a street is not separated from it: a crosswalk stands at the height of the
+ *   road it crosses, and a tram in a street, or a footway along it, crosses on the level
+ *   whatever the street itself is joined to there.
  * - Decks whose paving overlaps (carriageways mapped closer than they are wide, a ramp where
- *   it merges) are one surface, level with each other; decks a little apart are level as far
- *   as a few meters' difference goes.
+ *   it merges, the tram in a street and a road's own sidewalk) are one surface, level with each
+ *   other; decks a little apart are level as far as a few meters' difference goes.
+ * - Where roads meet, one surface: whichever ranks lower is laid in the plane of the other as far
+ *   as their paving overlaps, tilted across its own line if the other slopes there, and comes
+ *   back to its own height beyond it.
  * - A deck falls away from that height no faster than its class allows, or, between ends that
  *   stand farther apart than that grade covers, as steeply as the line between them and a margin
  *   more. Where it reaches its end still raised, the roads joined to it there carry the rest of
@@ -358,6 +433,7 @@ export function* gradeTransportSeparationSteps(
     if (!gradeSeparationEligible(feature)) return;
     const kind = transportKind(feature);
     const family: TerrainGradeFamily = kind === 'rail' ? 'rail' : kind === 'path' ? 'path' : 'road';
+    const detail = (feature.subclass ?? feature.class).toLowerCase();
     feature.lines.forEach((line, lineIndex) => {
       const points: TerrainSemanticPoint[] = [];
       for (const [u, v] of line) {
@@ -386,6 +462,14 @@ export function* gradeTransportSeparationSteps(
               : isTransportLink(feature)
                 ? 3
                 : 2,
+        crosswalk: family === 'path' && detail === 'crossing',
+        sidewalk: family === 'path' && detail === 'sidewalk',
+        // Light rail shares a street on the ground; on a bridge it has a deck of its own, over
+        // or under the road's.
+        tram:
+          family === 'rail' &&
+          (/tram|streetcar/.test(detail) || (!feature.bridge && /light_rail/.test(detail))),
+        inStreet: false,
         points,
         vertexNodes: [],
         first: xs.length,
@@ -529,11 +613,16 @@ export function* gradeTransportSeparationSteps(
   // An end that shares no vertex may still lie on another way: tile simplification drops the
   // vertex of a straight road where a side road meets it, and the two halves of a way cut at a
   // tile edge end a few decimeters apart. Join each loose end to the nearest way within reach,
-  // one of its own kind before any other.
+  // one of its own kind before any other. Where that vertex joined several side roads, they
+  // still share it with each other, and the road through it runs past them all: ends that meet
+  // only ends, on the ground, are joined to a road on the ground that runs through them.
   const reach = Math.max(0.6, options.endTolerance ?? 0);
+  const mended: [number, number][] = [];
   ways.forEach((way, w) => {
     for (const node of [way.first, way.first + way.count - 1]) {
-      if (links[node]) continue;
+      const met = links[node];
+      if (met && (way.bridge || met.some((other) => !isEnd(other) || wayAt(other).bridge)))
+        continue;
       const x = xs[node] as number,
         z = zs[node] as number;
       let best = -1,
@@ -571,6 +660,7 @@ export function* gradeTransportSeparationSteps(
             // A deck's loose end lands on a road; a road's loose end never climbs onto a deck
             // it merely passes beneath.
             if (!joins(way, true, other, isEnd(target))) continue;
+            if (met && (other.bridge || other.family !== way.family || isEnd(target))) continue;
             if (!way.bridge && other.bridge && !isEnd(target)) continue;
             const score =
               distance +
@@ -581,9 +671,116 @@ export function* gradeTransportSeparationSteps(
               best = target;
             }
           }
-      if (best >= 0) link(node, best);
+      if (best < 0) continue;
+      if (met) mended.push([node, best]);
+      else link(node, best);
     }
   });
+  for (const [node, on] of mended) link(node, on);
+
+  yield;
+  // --- Streets and what lies in them. ---
+  // Stations by cell, to find the roads around a point.
+  const stationCell = 20;
+  const stationCells = new Map<number, number[]>();
+  const stationKey = (x: number, z: number): number =>
+    (Math.floor(x / stationCell) + 0x100000) * 0x200000 + Math.floor(z / stationCell) + 0x100000;
+  const hasTrams = ways.some((way) => way.tram);
+  if (hasTrams || ways.some((way) => way.bridge && way.sidewalk))
+    for (const way of ways) {
+      if (way.family !== 'road') continue;
+      for (let node = way.first; node < way.first + way.count; node++) {
+        const key = stationKey(xs[node] as number, zs[node] as number);
+        const list = stationCells.get(key);
+        if (list) list.push(node);
+        else stationCells.set(key, [node]);
+      }
+    }
+  /**
+   * The station of road `other` runs with way `node` lies on and has it within `margin` meters of
+   * its paving: the distance between the paving of the two, else undefined.
+   */
+  const gapAlong = (node: number, other: number, margin: number): number | undefined => {
+    const road = wayAt(other);
+    const ox = (xs[other] as number) - (xs[node] as number),
+      oz = (zs[other] as number) - (zs[node] as number);
+    const tx = tangentX[other] as number,
+      tz = tangentZ[other] as number;
+    if (Math.abs(tx * (tangentX[node] as number) + tz * (tangentZ[node] as number)) < 0.9)
+      return undefined;
+    // Across from each other rather than ahead, to within a station's spacing.
+    if (Math.abs(ox * tx + oz * tz) > spacing) return undefined;
+    const gap = Math.abs(ox * tz - oz * tx) - road.halfWidth;
+    return gap <= margin ? gap : undefined;
+  };
+  /** The road station nearest across from `node`, its way as `accept` wants, within `margin`. */
+  const roadBeside = (node: number, margin: number, accept: (road: Way) => boolean): number => {
+    const x = xs[node] as number,
+      z = zs[node] as number;
+    let best = -1,
+      nearest = Number.POSITIVE_INFINITY;
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dz = -1; dz <= 1; dz++)
+        for (const other of stationCells.get(
+          stationKey(x + dx * stationCell, z + dz * stationCell),
+        ) ?? []) {
+          if (!accept(wayAt(other))) continue;
+          if (gapAlong(node, other, margin) === undefined) continue;
+          const distance =
+            Math.hypot((xs[other] as number) - x, (zs[other] as number) - z) -
+            wayAt(other).halfWidth;
+          if (distance >= nearest) continue;
+          best = other;
+          nearest = distance;
+        }
+    return best;
+  };
+  if (hasTrams)
+    for (const way of ways) {
+      if (!way.tram) continue;
+      let within = 0;
+      for (let node = way.first; node < way.first + way.count; node++)
+        if (roadBeside(node, IN_STREET.rail, (road) => road.bridge === way.bridge) >= 0) within++;
+      way.inStreet = within > way.count * STREET_TRAM_SHARE;
+    }
+  /**
+   * Whether what crosses `way` at arc distance `at` (way `w`, at its `wAt`) does so in a street
+   * that `way` is joined to there: the tram or the sidewalk of the avenue a bridge begins at runs
+   * across the bridge's mouth, and no bridge climbs over those in the few meters it has. Asked to,
+   * Seattle's 4th Avenue stood a railway's clearance over the streetcar in Jackson Street, 3 m
+   * from where the two streets meet, and dragged every street around it four stories up.
+   */
+  const inStreetJoined = (way: Way, at: number, w: number, wAt: number): boolean => {
+    const crossed = ways[w] as Way;
+    if (crossed.family === 'road' || (crossed.family === 'rail' && !crossed.tram)) return false;
+    const node = nodeNear(crossed, wAt);
+    const margin = IN_STREET[crossed.family];
+    const center = nodeNear(way, at);
+    for (const step of [-1, 1])
+      for (
+        let own = step < 0 ? center : center + 1;
+        own >= way.first &&
+        own < way.first + way.count &&
+        Math.abs((along[own] as number) - at) <= STREET_REACH;
+        own += step
+      )
+        for (const target of links[own] ?? []) {
+          const street = wayAt(target);
+          // A street up on a deck does not carry what runs on the ground beneath it.
+          if (street.family !== 'road' || street.bridge !== crossed.bridge) continue;
+          // The street as far along as the crossing can be from the join.
+          for (const side of [-1, 1])
+            for (
+              let n = side < 0 ? target : target + 1;
+              n >= street.first &&
+              n < street.first + street.count &&
+              Math.abs((along[n] as number) - (along[target] as number)) <= STREET_REACH;
+              n += side
+            )
+              if (gapAlong(node, n, margin) !== undefined) return true;
+        }
+    return false;
+  };
 
   yield;
   // --- Heights: the ground, read only where something asks. ---
@@ -662,16 +859,17 @@ export function* gradeTransportSeparationSteps(
   // --- Decks: spans between the roads at their ends. ---
   const depth = new Float64Array(nodeCount).fill(Number.POSITIVE_INFINITY);
   /**
-   * For each deck node, how far the ground its landing was graded over stands above the ground
-   * at the landing itself (see `sampleOf`): that of the landing nearest along the structure.
+   * For each deck node, the ground road's node where the structure lands nearest along it, or -1
+   * where that is a tunnel's portal or a loose end. (A bore's floor begins at the ground graded
+   * here, not at the ground a tile draws: a deck moved onto the drawn ground there, see
+   * `anchorOf`, stood a step below the tunnel's mouth.)
    */
-  const seat = new Float64Array(nodeCount);
-  /**
-   * For each deck node, whether the landing nearest along the structure is a tunnel's portal.
-   * The bore's floor begins at the ground graded here, not at the ground a tile draws: a deck
-   * moved onto the drawn ground there (see `sampleOf`) stood a step below the tunnel's mouth.
-   */
-  const portalSide = new Uint8Array(nodeCount);
+  const landing = new Int32Array(nodeCount).fill(-1);
+  /** For each deck node, meters from that landing within which the deck stays in its tile. */
+  const within = new Float64Array(nodeCount).fill(Number.POSITIVE_INFINITY);
+  const sameTile = (a: number, b: number): boolean =>
+    Math.floor((xs[a] as number) / tileSize) === Math.floor((xs[b] as number) / tileSize) &&
+    Math.floor((zs[a] as number) / tileSize) === Math.floor((zs[b] as number) / tileSize);
   /** The ground at a node itself, not leveled along its way. */
   const spot = (node: number): number => groundAt(xs[node] as number, zs[node] as number, 0, 0);
   /**
@@ -708,7 +906,7 @@ export function* gradeTransportSeparationSteps(
       return root;
     };
     const fixed = new Map<number, number>();
-    const sources: { node: number; start: number; seat: number; portal: boolean }[] = [];
+    const sources: { node: number; start: number; on: number }[] = [];
     for (const node of members) {
       const joined = links[node];
       if (!joined && !isEnd(node)) continue;
@@ -720,36 +918,30 @@ export function* gradeTransportSeparationSteps(
       }
     }
     for (const node of group.keys()) {
-      let landing = Number.NEGATIVE_INFINITY,
+      let lands = Number.NEGATIVE_INFINITY,
         on = -1;
       for (const other of links[node] ?? []) {
-        if (wayAt(other).bridge || floorOf(other) <= landing) continue;
-        landing = floorOf(other);
+        if (wayAt(other).bridge || floorOf(other) <= lands) continue;
+        lands = floorOf(other);
         on = other;
       }
       // An end at a tunnel's portal lands on the ground there, where the bore's road begins: the
       // ground at the portal itself, since the ground leveled along the way reads the hill.
-      const portal = landing === Number.NEGATIVE_INFINITY && isEnd(node) && atPortal(node);
-      if (portal) landing = spot(node) + wayAt(node).lift;
-      const free = landing === Number.NEGATIVE_INFINITY && !links[node];
-      if (free) landing = groundOf(node) + FREE_CLEARANCE[wayAt(node).family];
-      if (landing === Number.NEGATIVE_INFINITY) continue;
+      const portal = lands === Number.NEGATIVE_INFINITY && isEnd(node) && atPortal(node);
+      if (portal) lands = spot(node) + wayAt(node).lift;
+      const free = lands === Number.NEGATIVE_INFINITY && !links[node];
+      if (free) lands = groundOf(node) + FREE_CLEARANCE[wayAt(node).family];
+      if (lands === Number.NEGATIVE_INFINITY) continue;
       const root = find(node);
-      fixed.set(root, Math.max(fixed.get(root) ?? Number.NEGATIVE_INFINITY, landing));
-      sources.push({
-        node,
-        start: free ? FREE_END_DEPTH : 0,
-        seat: on >= 0 && options.anchored ? groundOf(on) - spot(node) : 0,
-        portal,
-      });
+      fixed.set(root, Math.max(fixed.get(root) ?? Number.NEGATIVE_INFINITY, lands));
+      sources.push({ node, start: free ? FREE_END_DEPTH : 0, on });
     }
     // How far along the structure each point is from the ground.
     const heap = new Heap();
     for (const source of sources) {
       if (source.start >= (depth[source.node] as number)) continue;
       depth[source.node] = source.start;
-      seat[source.node] = source.seat;
-      portalSide[source.node] = source.portal ? 1 : 0;
+      landing[source.node] = source.on;
       heap.push(source.node, -source.start);
     }
     while (heap.size) {
@@ -760,8 +952,12 @@ export function* gradeTransportSeparationSteps(
         const next = -key + length;
         if (next >= (depth[other] as number)) return;
         depth[other] = next;
-        seat[other] = seat[node] as number;
-        portalSide[other] = portalSide[node] as number;
+        const on = landing[node] as number;
+        landing[other] = on;
+        within[other] = Math.min(
+          within[node] as number,
+          on < 0 || sameTile(on, other) ? Number.POSITIVE_INFINITY : -key,
+        );
         heap.push(other, -next);
       });
     }
@@ -860,6 +1056,8 @@ export function* gradeTransportSeparationSteps(
     sine: number;
   }
   const meetings: Meeting[] = [];
+  /** Decks that cross on the level, as the node of each, in turn. */
+  const atGrade: number[] = [];
   // Each pair of segments is looked at once, however many cells they share.
   const seen = new Set<number>();
   const segmentBase: number[] = [];
@@ -929,6 +1127,22 @@ export function* gradeTransportSeparationSteps(
           // Nor do two ways joined right there: a ramp's last segment often overshoots the
           // centerline of the road it merges into.
           if (joinedNear(way, aAt, candidate.way, bAt)) continue;
+          // Nor does a road pass over what belongs to a street it meets there. A crosswalk
+          // beneath a viaduct is part of the road beneath it, which the deck clears.
+          if (!other.bridge) {
+            if (other.crosswalk) continue;
+            if (effectiveLayer(other) >= 0 && inStreetJoined(way, aAt, candidate.way, bAt))
+              continue;
+          } else if (
+            effectiveLayer(other) === effectiveLayer(way) &&
+            (other.crosswalk ||
+              way.crosswalk ||
+              inStreetJoined(way, aAt, candidate.way, bAt) ||
+              inStreetJoined(other, bAt, w, aAt))
+          ) {
+            atGrade.push(nodeNear(way, aAt), nodeNear(other, bAt));
+            continue;
+          }
           meetings.push({
             a: w,
             aAt,
@@ -982,18 +1196,32 @@ export function* gradeTransportSeparationSteps(
       if (ends === 1) carried[roadOf(w)] = roadOf(onto);
     }
   });
-  /** Where each pair of roads cross, as x and z in turn. */
+  /**
+   * Meters to either side of where two ways cross that their paving overlaps, where they cross at
+   * a slant; elsewhere none.
+   */
+  const slantOf = (meeting: Meeting): number =>
+    meeting.sine < 0.25
+      ? Math.min(
+          LONGEST_HOLD,
+          ((ways[meeting.a] as Way).halfWidth + (ways[meeting.b] as Way).halfWidth) /
+            Math.max(0.05, meeting.sine),
+        )
+      : 0;
+  /** Where each pair of roads cross, as x, z and how far along both the two are stacked. */
   const stackedAt = new Map<string, number[]>();
-  for (const meeting of meetings) {
+  const stack = (meeting: Meeting): void => {
     const node = nodeNear(ways[meeting.a] as Way, meeting.aAt);
     const a = roadOf(meeting.a),
       b = roadOf(meeting.b);
     for (const key of a === b ? [pairKey(a, b)] : [pairKey(a, b), pairKey(b, a)]) {
       const list = stackedAt.get(key);
-      if (list) list.push(xs[node] as number, zs[node] as number);
-      else stackedAt.set(key, [xs[node] as number, zs[node] as number]);
+      const at = [xs[node] as number, zs[node] as number, Math.max(STACKED_HOLD, slantOf(meeting))];
+      if (list) list.push(...at);
+      else stackedAt.set(key, at);
     }
-  }
+  };
+  for (const meeting of meetings) stack(meeting);
   /**
    * Whether two nodes lie where their roads cross: there the decks are stacked, however nearly
    * parallel they run, out to where the upper could have come down to the lower again.
@@ -1005,13 +1233,13 @@ export function* gradeTransportSeparationSteps(
     if (!list) return false;
     const a = wayAt(node),
       b = wayAt(other);
-    const reach =
-      STACKED_HOLD +
+    const fall =
       Math.max(TERRAIN_GRADE_SEPARATION[a.family], TERRAIN_GRADE_SEPARATION[b.family]) /
-        (a.grade + b.grade);
-    for (let i = 0; i < list.length; i += 2) {
+      (a.grade + b.grade);
+    for (let i = 0; i < list.length; i += 3) {
       const x = list[i] as number,
-        z = list[i + 1] as number;
+        z = list[i + 1] as number,
+        reach = (list[i + 2] as number) + fall;
       if (
         Math.hypot((xs[node] as number) - x, (zs[node] as number) - z) < reach &&
         Math.hypot((xs[other] as number) - x, (zs[other] as number) - z) < reach
@@ -1055,6 +1283,51 @@ export function* gradeTransportSeparationSteps(
   const abreast: (number[] | undefined)[] = new Array(nodeCount);
   /** Decks a little apart, in the same form: level as far as `BESIDE_ALLOWANCE` goes. */
   const beside: (number[] | undefined)[] = new Array(nodeCount);
+  const relate = (
+    lists: (number[] | undefined)[],
+    node: number,
+    other: number,
+    offset: number,
+  ): void => {
+    for (const [from, to] of [
+      [node, other],
+      [other, node],
+    ] as const) {
+      const list = lists[from];
+      if (list) list.push(to, offset);
+      else lists[from] = [to, offset];
+    }
+  };
+  /**
+   * Stations that would be abreast or beside but that their roads cross nearby, as node, other,
+   * meters along between the two and whether they would be one surface, in turn.
+   */
+  const apart: number[] = [];
+  for (let i = 0; i < atGrade.length; i += 2)
+    relate(abreast, atGrade[i] as number, atGrade[i + 1] as number, 0);
+  // A road's own sidewalk is carried by its deck, across however wide a verge, bridge rail or
+  // drawing error: by the nearest such deck only, or it would tie a ramp to the road beside it.
+  const carriedByRoad = new Uint8Array(nodeCount);
+  for (const way of ways) {
+    if (!way.bridge || !way.sidewalk) continue;
+    for (let node = way.first; node < way.first + way.count; node++) {
+      const other = roadBeside(
+        node,
+        SIDEWALK_GAP + way.halfWidth,
+        (road) => road.bridge && effectiveLayer(road) === effectiveLayer(way),
+      );
+      if (other < 0 || stackedNear(node, other)) continue;
+      carriedByRoad[node] = 1;
+      const ox = (xs[other] as number) - (xs[node] as number),
+        oz = (zs[other] as number) - (zs[node] as number);
+      relate(
+        abreast,
+        node,
+        other,
+        Math.abs(ox * (tangentX[node] as number) + oz * (tangentZ[node] as number)),
+      );
+    }
+  }
   for (const way of ways) {
     if (!way.bridge) continue;
     for (let node = way.first; node < way.first + way.count; node++) {
@@ -1067,17 +1340,37 @@ export function* gradeTransportSeparationSteps(
           for (const other of deckCells.get(`${cx + dx}/${cz + dz}`) ?? []) {
             if (other <= node) continue;
             const peer = wayAt(other);
-            if (peer === way || effectiveLayer(peer) !== effectiveLayer(way)) continue;
+            if (effectiveLayer(peer) !== effectiveLayer(way)) continue;
+            // The two sides of one way that doubles back on itself (the carriageways of a street
+            // mapped as a ring) run against each other; the turns of a helix, one over another,
+            // run the same way.
+            if (
+              peer === way &&
+              (way.family === 'path' ||
+                (tangentX[node] as number) * (tangentX[other] as number) +
+                  (tangentZ[node] as number) * (tangentZ[other] as number) >
+                  0)
+            )
+              continue;
+            if (
+              (carriedByRoad[node] && peer.family === 'road') ||
+              (carriedByRoad[other] && way.family === 'road')
+            )
+              continue;
             const ox = (xs[other] as number) - x,
               oz = (zs[other] as number) - z;
             const distance = Math.hypot(ox, oz);
             const gap = distance - way.halfWidth - peer.halfWidth;
             if (gap > 4) continue;
-            // One surface: the carriageways of one road, or a ramp and the road it joins.
+            // One surface: the carriageways of one road, a ramp and the road it joins, or a
+            // street and the tram in it.
             const one =
               gap < ABREAST_GAP &&
               (way.family !== 'path' || peer.family !== 'path') &&
-              (way.kind === peer.kind || mergingNear(node, other));
+              (way.kind === peer.kind ||
+                (way.inStreet && peer.family === 'road') ||
+                (peer.inStreet && way.family === 'road') ||
+                mergingNear(node, other));
             if (gap < -1 && !one) continue;
             const tx = tangentX[node] as number,
               tz = tangentZ[node] as number;
@@ -1088,26 +1381,21 @@ export function* gradeTransportSeparationSteps(
               continue;
             const offset = Math.abs(ox * tx + oz * tz);
             if (offset > 0.35 * distance + 1) continue;
-            if (stackedNear(node, other)) continue;
+            if (stackedNear(node, other)) {
+              apart.push(node, other, offset, one ? 1 : 0);
+              continue;
+            }
             // (The legs of a footbridge's switchback ramp lie side by side a story apart: two
             // paths are never one surface.)
-            const lists = one ? abreast : beside;
-            for (const [from, to] of [
-              [node, other],
-              [other, node],
-            ] as const) {
-              const list = lists[from];
-              if (list) list.push(to, offset);
-              else lists[from] = [to, offset];
-            }
+            relate(one ? abreast : beside, node, other, offset);
           }
     }
   }
 
   // A footway carried on a road's deck (its sidewalk, mapped on its own) stands where the road
-  // does, not where a footbridge would.
+  // does, not where a footbridge would, and the tram in a street where the street does.
   for (const way of ways) {
-    if (!way.bridge || way.family !== 'path') continue;
+    if (!way.bridge || (way.family !== 'path' && !way.inStreet)) continue;
     let carried = 0,
       standing = 0;
     for (let node = way.first; node < way.first + way.count; node++) {
@@ -1116,7 +1404,8 @@ export function* gradeTransportSeparationSteps(
         if (list)
           for (let i = 0; i < list.length; i += 2) {
             const peer = wayAt(list[i] as number);
-            if (peer.family !== 'path') best = Math.max(best, peer.standing);
+            if (peer.family === 'road' || (peer.family === 'rail' && way.family === 'path'))
+              best = Math.max(best, peer.standing);
           }
       if (best < 0) continue;
       carried++;
@@ -1279,6 +1568,9 @@ export function* gradeTransportSeparationSteps(
       lower = first ? meeting.b : meeting.a;
     const beneath = ways[lower] as Way;
     const skew = Math.max(0.25, meeting.sine);
+    // At a slant their paving overlaps far to either side of where they cross. Held clear for
+    // less of it, a ramp that crossed a freeway at 6° came down through its deck.
+    const slant = slantOf(meeting);
     crossing.first = first;
     crossing.upper = upper;
     crossing.at = first ? meeting.aAt : meeting.bAt;
@@ -1286,8 +1578,8 @@ export function* gradeTransportSeparationSteps(
     crossing.beneath = first ? meeting.bAt : meeting.aAt;
     crossing.lowerNode = nodeNear(beneath, crossing.beneath);
     crossing.separation = TERRAIN_GRADE_SEPARATION[beneath.family];
-    crossing.hold = Math.min(40, (beneath.halfWidth + 1.5) / skew);
-    crossing.under = Math.min(40, ((ways[upper] as Way).halfWidth + 1.5) / skew);
+    crossing.hold = Math.max(slant, Math.min(40, (beneath.halfWidth + 1.5) / skew));
+    crossing.under = Math.max(slant, Math.min(40, ((ways[upper] as Way).halfWidth + 1.5) / skew));
   };
   /** Let the two ways of a crossing meet on the level there. */
   const meetLevel = (crossing: Crossing): void => {
@@ -1306,9 +1598,11 @@ export function* gradeTransportSeparationSteps(
   /**
    * Whether the two decks of a crossing are joined so near it that neither could stand a
    * story over the other there: a crossover between two tracks, a ramp across the road it
-   * has only just left. Followed along the decks and through their joins from the upper way,
-   * every meter costs what its deck may fall in it; reaching the lower way for less than the
-   * clearance, the two cannot be separated, and cross on the level.
+   * has only just left. Followed along the decks, through their joins and from each to those it
+   * is one surface with, every meter costs what its deck may fall in it; reaching the lower way
+   * for less than the clearance, the two cannot be separated, and cross on the level. (I-90's
+   * carriageways into Seattle are mapped 5 m apart and paved as one deck; a ramp leaving the one
+   * across the other was put a story above it, and all three then climbed each other.)
    */
   const tied = (crossing: Crossing): boolean => {
     const from = nodeNear(ways[crossing.upper] as Way, crossing.at);
@@ -1328,6 +1622,16 @@ export function* gradeTransportSeparationSteps(
         cost.set(other, next);
         heap.push(other, -next);
       });
+      const level = abreast[node];
+      if (level)
+        for (let i = 0; i < level.length; i += 2) {
+          const other = level[i] as number;
+          const next = -key + grade * (level[i + 1] as number);
+          if (next >= crossing.separation || next >= (cost.get(other) ?? Number.POSITIVE_INFINITY))
+            continue;
+          cost.set(other, next);
+          heap.push(other, -next);
+        }
     }
     return false;
   };
@@ -1359,9 +1663,35 @@ export function* gradeTransportSeparationSteps(
       dropped: false,
     };
     orient(crossing, first);
-    if ((ways[crossing.lower] as Way).bridge && tied(crossing)) meetLevel(crossing);
     crossings.push(crossing);
   });
+  // Decks that cross on the level are one surface for as long as their paving overlaps, which may
+  // tie others to them in turn. Each round is found whole before any of it is leveled, so the
+  // order crossings are looked at in decides nothing.
+  for (let round = 0; round < LEVEL_ROUNDS; round++) {
+    const level = crossings.filter(
+      (crossing) => !crossing.dropped && (ways[crossing.lower] as Way).bridge && tied(crossing),
+    );
+    if (level.length === 0) break;
+    for (const crossing of level) meetLevel(crossing);
+    stackedAt.clear();
+    for (const crossing of crossings)
+      if (!crossing.dropped) stack(meetings[crossing.meeting] as Meeting);
+    let kept = 0;
+    for (let i = 0; i < apart.length; i += 4) {
+      const node = apart[i] as number,
+        other = apart[i + 1] as number,
+        offset = apart[i + 2] as number,
+        one = apart[i + 3] as number;
+      if (stackedNear(node, other)) {
+        apart[kept++] = node;
+        apart[kept++] = other;
+        apart[kept++] = offset;
+        apart[kept++] = one;
+      } else relate(one ? abreast : beside, node, other, offset);
+    }
+    apart.length = kept;
+  }
   indexCrossings();
 
   yield;
@@ -1689,8 +2019,10 @@ export function* gradeTransportSeparationSteps(
   // --- Approaches: the roads at a raised deck's ends carry the rest of the descent. ---
   // Lift passes down the ranks only: a road rises to stay with a railway it crosses on the
   // level and a footpath with the road it crosses, never the other way round, so a footbridge's
-  // steps come down to the street rather than lifting the street to the footbridge.
-  const rank = (way: Way): number => (way.family === 'rail' ? 0 : way.family === 'road' ? 1 : 2);
+  // steps come down to the street rather than lifting the street to the footbridge. The tram in
+  // a street climbs with the street, as its sidewalks do.
+  const rank = (way: Way): number =>
+    way.family === 'road' ? 1 : way.family === 'path' || way.inStreet ? 2 : 0;
   const lift = new Float64Array(nodeCount);
   /** Held to its lift: at a deck's end, or where it meets a way that outranks it. */
   const fixed = new Uint8Array(nodeCount);
@@ -1921,7 +2253,8 @@ export function* gradeTransportSeparationSteps(
       };
       if (tier === 2 && roadCells.size > 0) {
         // Footpaths beside a lifted road, within a sidewalk's reach of its edge and running
-        // with it, ride on its embankment (as far as the points holding them down allow).
+        // with it, and trams in it, ride on its embankment (as far as the points holding them
+        // down allow).
         const candidates = new Set<number>();
         for (const key of roadCells.keys())
           for (let dx = -1; dx <= 1; dx++)
@@ -2085,14 +2418,457 @@ export function* gradeTransportSeparationSteps(
   placeApproaches();
   yield;
 
+  // --- Junctions: where roads run into each other, one surface. ---
+  // Each road so far is level across its own line, so two that meet agree at the point they
+  // share and nowhere else: a street that climbs to a junction stood half a meter out of the
+  // avenue it joins at the avenue's edge, and the barriers along both, which open only where
+  // paving meets paving at one height, ran on across the junction.
+  //
+  // Roads are taken in order of precedence, and each is laid in the surface of those before it
+  // wherever their paving overlaps. So the surface of a junction is that of the one road through
+  // it that outranks the rest, and every road there reads the same one.
+  const climbsAt = (way: Way): boolean => {
+    if (way.bridge) return true;
+    for (let node = way.first; node < way.first + way.count; node++)
+      if ((lift[node] as number) > LIFT_EPSILON) return true;
+    return false;
+  };
+  const climbs = Uint8Array.from(ways, (way) => (climbsAt(way) ? 1 : 0));
+  const bankX = new Float64Array(nodeCount);
+  const bankZ = new Float64Array(nodeCount);
+  /** How level a road's cross-section is where it is laid in another's, else NaN. */
+  const laid = new Float64Array(nodeCount).fill(Number.NaN);
+  const flatnessOf = (node: number): number => {
+    if (wayAt(node).bridge) return 1;
+    const value = laid[node] as number;
+    return Number.isNaN(value)
+      ? Math.max(0, Math.min(1, (heightOf(node) - floorOf(node)) / FLAT_LIFT))
+      : value;
+  };
+  // What each station rests on, for whoever draws the roads on other ground than this (see
+  // `sampleOf`): how far it moves with that ground, the height of the ground here, and where that
+  // is, from the station. A road laid in another's surface rests on what the other rests on.
+  const anchor = new Float64Array(nodeCount).fill(Number.NaN);
+  const restsOn = new Float64Array(nodeCount);
+  const restX = new Float64Array(nodeCount);
+  const restZ = new Float64Array(nodeCount);
+  const anchorOf = (node: number): number => {
+    let value = anchor[node] as number;
+    if (!Number.isNaN(value)) return value;
+    if (wayAt(node).bridge) {
+      // A deck moves with the ground drawn where it lands, so that it lands on the road there,
+      // and less with it the farther along: read under each of its stations, the ground of the
+      // cutting a bridge spans moved the deck about with it. By the edge of the landing's tile
+      // it no longer moves, for the tile beyond cannot see the ground there. Nor does it move
+      // where it lands at a portal: the bore's floor does not either.
+      const on = landing[node] as number;
+      const far = depth[node] as number;
+      const reach =
+        far <= 0 ? 0 : Math.min(1, far / Math.min(ANCHOR_REACH, within[node] as number));
+      value = on < 0 ? 0 : 1 - reach * reach * (3 - 2 * reach);
+      if (on < 0) restsOn[node] = spot(node);
+      else {
+        restsOn[node] = groundOf(on);
+        restX[node] = (xs[on] as number) - (xs[node] as number);
+        restZ[node] = (zs[on] as number) - (zs[node] as number);
+      }
+    } else {
+      // A road on the ground moves with the ground under each station.
+      value = 1;
+      restsOn[node] = groundOf(node);
+    }
+    anchor[node] = value;
+    return value;
+  };
+  // Where each pair of ways join: arc distances along the one and along the other, in turn.
+  const meets = new Map<number, number[]>();
+  /** Ways that climb, and those joined to them: the rest lie on the ground, all of them alike. */
+  const near = Uint8Array.from(climbs);
+  for (let w = 0; w < ways.length; w++) {
+    const way = ways[w] as Way;
+    for (let node = way.first; node < way.first + way.count; node++)
+      for (const other of links[node] ?? []) {
+        const peer = wayOf[other] as number;
+        if (climbs[peer]) near[w] = 1;
+        if (!climbs[w] && !climbs[peer]) continue;
+        const list = meets.get(w * ways.length + peer);
+        if (list) list.push(along[node] as number, along[other] as number);
+        else meets.set(w * ways.length + peer, [along[node] as number, along[other] as number]);
+      }
+  }
+  yield;
+  const order = ways
+    .map((_, w) => w)
+    .sort((a, b) => {
+      const p = ways[a] as Way,
+        q = ways[b] as Way;
+      return (
+        precedence(q) - precedence(p) ||
+        q.halfWidth - p.halfWidth ||
+        Number(q.bridge) - Number(p.bridge) ||
+        (xs[p.first] as number) - (xs[q.first] as number) ||
+        (zs[p.first] as number) - (zs[q.first] as number)
+      );
+    });
+  /** Where each way comes in that order. */
+  const place = new Int32Array(ways.length);
+  order.forEach((w, i) => {
+    place[w] = i;
+  });
+  const layCell = 24;
+  // The stations of ways that climb, and of those at rest on the ground that they join: a way on
+  // the ground, as most are, is looked at for the first alone.
+  const liftedCells = new Map<number, number[]>();
+  const restingCells = new Map<number, number[]>();
+  const layKey = (cx: number, cz: number): number => (cx + 0x100000) * 0x200000 + cz + 0x100000;
+  /** For each way, its station nearest the one being looked at, and which look that was. */
+  const nearestNode = new Int32Array(ways.length);
+  const nearestAway = new Float64Array(ways.length);
+  const looked = new Int32Array(ways.length);
+  let look = 0;
+  let widest = 0;
+  /** What laying a station in another road's surface comes to. */
+  interface Lay {
+    /** Meters up to it from where the station stands. */
+    by: number;
+    bankX: number;
+    bankZ: number;
+    flatness: number;
+    /** Whether the station is past the other's end. */
+    ended?: boolean;
+    /** What it rests on there. */
+    anchor: number;
+    ground: number;
+    restX: number;
+    restZ: number;
+  }
+  /** What a station rests on for itself. */
+  const ownRest = (node: number): Pick<Lay, 'anchor' | 'ground' | 'restX' | 'restZ'> =>
+    options.anchored
+      ? {
+          anchor: anchorOf(node),
+          ground: restsOn[node] as number,
+          restX: restX[node] as number,
+          restZ: restZ[node] as number,
+        }
+      : { anchor: 0, ground: 0, restX: 0, restZ: 0 };
+  /**
+   * The surface of road `other`, by its station `at`, at station `node`; `onto` for a station
+   * just past the edge of its paving, whose neighbor lies on it. Undefined when they are apart.
+   * Joined at those very stations, the two stand at one height there, though a tile's edge may
+   * have cut the road between them a few decimeters apart.
+   */
+  const layIn = (node: number, at: number, onto: boolean): Lay | undefined => {
+    const met = links[node]?.includes(at) === true;
+    const way = wayAt(node),
+      other = wayAt(at);
+    const x = xs[node] as number,
+      z = zs[node] as number;
+    const ux = tangentX[node] as number,
+      uz = tangentZ[node] as number;
+    // The nearest point of its line, on either segment at its nearest station.
+    let best = Number.POSITIVE_INFINITY,
+      a = -1,
+      t = 0,
+      ended = false;
+    for (const from of [at - 1, at]) {
+      if (from < other.first || from + 1 >= other.first + other.count) continue;
+      const dx = (xs[from + 1] as number) - (xs[from] as number),
+        dz = (zs[from + 1] as number) - (zs[from] as number);
+      const length2 = dx * dx + dz * dz;
+      if (length2 < 1e-9) continue;
+      const s = ((x - (xs[from] as number)) * dx + (z - (zs[from] as number)) * dz) / length2;
+      const length = Math.sqrt(length2);
+      // Beyond its last station there is no road to lie in, but for what this road's own width
+      // reaches back over it, crossing past the end at a slant.
+      const beyond =
+        from === other.first && s < 0
+          ? -s * length
+          : from + 2 === other.first + other.count && s > 1
+            ? (s - 1) * length
+            : 0;
+      if (
+        beyond > END_REACH &&
+        beyond > way.halfWidth * Math.min(1, Math.abs(dx * uz - dz * ux) / length)
+      )
+        continue;
+      const clamped = Math.max(0, Math.min(1, s));
+      const away = Math.hypot(
+        x - (xs[from] as number) - dx * clamped,
+        z - (zs[from] as number) - dz * clamped,
+      );
+      if (away >= best) continue;
+      best = away;
+      a = from;
+      // Past the end its surface is carried on as it was.
+      t = beyond > 0 ? s : clamped;
+      ended = beyond > END_REACH;
+    }
+    if (a < 0) return undefined;
+    if (met) t = a === at ? 0 : 1;
+    const b = a + 1;
+    const tx =
+        ((xs[b] as number) - (xs[a] as number)) / ((along[b] as number) - (along[a] as number)),
+      tz = ((zs[b] as number) - (zs[a] as number)) / ((along[b] as number) - (along[a] as number));
+    const cosine = Math.min(1, Math.abs(tx * ux + tz * uz));
+    if (!onto && best > other.halfWidth + way.halfWidth * cosine) return undefined;
+    const mix = (values: (n: number) => number): number => values(a) + (values(b) - values(a)) * t;
+    const flat = mix(flatnessOf);
+    const flatness = way.bridge ? 1 : flat;
+    const length = (along[b] as number) - (along[a] as number);
+    // Its fall along its line, less what the ground under this road's own cross-section gives.
+    const slope =
+      (heightOf(b) - heightOf(a) - (1 - flatness) * (groundOf(b) - groundOf(a))) / length;
+    const ox = met ? 0 : x - (xs[a] as number) - tx * t * length,
+      oz = met ? 0 : z - (zs[a] as number) - tz * t * length;
+    const theirX = mix((n) => bankX[n] as number),
+      theirZ = mix((n) => bankZ[n] as number);
+    const height =
+      mix(heightOf) +
+      theirX * ox +
+      theirZ * oz +
+      (met ? 0 : (1 - flat) * (groundOf(node) - mix(groundOf))) +
+      way.lift -
+      other.lift;
+    const by = height - heightOf(node);
+    // Two roads one over the other are not one surface.
+    const pair = meets.get((wayOf[node] as number) * ways.length + (wayOf[at] as number));
+    let joined = false;
+    if (pair)
+      for (let i = 0; i < pair.length && !joined; i += 2)
+        joined =
+          Math.abs((along[node] as number) - (pair[i] as number)) < MERGE_REACH &&
+          Math.abs((along[at] as number) - (pair[i + 1] as number)) < MERGE_REACH;
+    // What lies in a street is part of it, joined or not; a railway beside a road is not.
+    if (!joined && other.family === 'rail' && !other.inStreet) return undefined;
+    // Nor are two roadways of a kind side by side, in each other's paving but nowhere crossing.
+    const level =
+      joined ||
+      way.family === 'path' ||
+      way.inStreet ||
+      (way.kind === other.kind && cosine > 0.94 && !stackedNear(node, at));
+    const [whole, none] = level ? JOINED_LEVEL : LOOSE_LEVEL;
+    const share = Math.max(0, Math.min(1, (none - Math.abs(by)) / (none - whole)));
+    if (share <= 0) return undefined;
+    const rest = ownRest(node);
+    if (options.anchored) {
+      const from = ownRest(a),
+        to = ownRest(b);
+      const toward = (own: number, first: number, second: number): number =>
+        own + (first + (second - first) * t - own) * share;
+      rest.anchor = toward(rest.anchor, from.anchor, to.anchor);
+      rest.ground = toward(rest.ground, from.ground, to.ground);
+      rest.restX = toward(
+        rest.restX,
+        (xs[a] as number) - x + from.restX,
+        (xs[b] as number) - x + to.restX,
+      );
+      rest.restZ = toward(
+        rest.restZ,
+        (zs[a] as number) - z + from.restZ,
+        (zs[b] as number) - z + to.restZ,
+      );
+    }
+    // Tilted across its own line only: along it, its stations have the height.
+    let tiltX = tx * slope + theirX,
+      tiltZ = tz * slope + theirZ;
+    const lengthwise = tiltX * ux + tiltZ * uz;
+    tiltX -= lengthwise * ux;
+    tiltZ -= lengthwise * uz;
+    // Less than a millimeter at its edge is none: a road carrying straight on is not tilted.
+    if (Math.hypot(tiltX, tiltZ) * way.halfWidth < 1e-3) tiltX = tiltZ = 0;
+    return {
+      by: by * share,
+      bankX: tiltX * share,
+      bankZ: tiltZ * share,
+      flatness: way.bridge ? 1 : flatnessOf(node) + (flatness - flatnessOf(node)) * share,
+      ended,
+      ...rest,
+    };
+  };
+  const ease = (distance: number, by: number): number => {
+    const v = 1 - distance / Math.max(EASE_LEAST, Math.min(EASE_MOST, EASE_RATE * Math.abs(by)));
+    return v <= 0 ? 0 : v * v * (3 - 2 * v);
+  };
+  for (let i = 0; i < order.length; i++) {
+    if ((i & 63) === 63) yield;
+    const w = order[i] as number;
+    const way = ways[w] as Way;
+    const lays: (Lay | undefined)[] = [];
+    let any = false;
+    const reach = widest + way.halfWidth + spacing;
+    const searched = climbs[w] ? [liftedCells, restingCells] : [liftedCells];
+    /** For each station, the station of the road it is laid in. */
+    const into: number[] = [];
+    for (let node = way.first; node < way.first + way.count; node++) {
+      const x = xs[node] as number,
+        z = zs[node] as number;
+      look++;
+      const found: number[] = [];
+      if (widest > 0)
+        for (
+          let cx = Math.floor((x - reach) / layCell);
+          cx <= Math.floor((x + reach) / layCell);
+          cx++
+        )
+          for (
+            let cz = Math.floor((z - reach) / layCell);
+            cz <= Math.floor((z + reach) / layCell);
+            cz++
+          )
+            for (const cells of searched)
+              for (const at of cells.get(layKey(cx, cz)) ?? []) {
+                const dx = (xs[at] as number) - x,
+                  dz = (zs[at] as number) - z;
+                const away = dx * dx + dz * dz;
+                if (away > reach * reach) continue;
+                const peer = wayOf[at] as number;
+                if (looked[peer] !== look) {
+                  looked[peer] = look;
+                  nearestNode[peer] = at;
+                  nearestAway[peer] = away;
+                  found.push(peer);
+                } else if (away < (nearestAway[peer] as number)) {
+                  nearestNode[peer] = at;
+                  nearestAway[peer] = away;
+                }
+              }
+      let lay: Lay | undefined,
+        chosen = -1;
+      // The first of them in order of precedence: the others lie in its surface themselves.
+      // One that ends short of here comes after any that does not.
+      let first = Number.POSITIVE_INFINITY;
+      for (const peer of found) {
+        if ((place[peer] as number) >= first) continue;
+        const candidate = layIn(node, nearestNode[peer] as number, false);
+        if (!candidate) continue;
+        const rank = (place[peer] as number) + (candidate.ended ? ways.length : 0);
+        if (rank >= first) continue;
+        first = rank;
+        lay = candidate;
+        chosen = nearestNode[peer] as number;
+      }
+      lays.push(lay);
+      into.push(chosen);
+      if (lay) any = true;
+    }
+    if (any) {
+      // The edge of the other's paving falls between two stations: the one past it lies in the
+      // same surface, carried on, so that the road reaches the edge in it.
+      const count = way.count;
+      const past: (Lay | undefined)[] = new Array(count);
+      for (let k = 0; k < count; k++) {
+        if (lays[k]) continue;
+        for (const step of [-1, 1]) {
+          const at = lays[k + step] ? (into[k + step] as number) : -1;
+          if (at < 0) continue;
+          const other = wayAt(at);
+          let closest = at;
+          for (const next of [at - 2, at - 1, at + 1, at + 2])
+            if (
+              next >= other.first &&
+              next < other.first + other.count &&
+              Math.hypot(
+                (xs[next] as number) - (xs[way.first + k] as number),
+                (zs[next] as number) - (zs[way.first + k] as number),
+              ) <
+                Math.hypot(
+                  (xs[closest] as number) - (xs[way.first + k] as number),
+                  (zs[closest] as number) - (zs[way.first + k] as number),
+                )
+            )
+              closest = next;
+          past[k] = layIn(way.first + k, closest, true) ?? past[k];
+        }
+      }
+      for (let k = 0; k < count; k++) lays[k] ??= past[k];
+      // Between, each comes back to its own height from the nearest such station to either side.
+      const before = new Int32Array(count).fill(-1);
+      const after = new Int32Array(count).fill(-1);
+      for (let k = 0, last = -1; k < count; k++) {
+        if (lays[k]) last = k;
+        before[k] = last;
+      }
+      for (let k = count - 1, last = -1; k >= 0; k--) {
+        if (lays[k]) last = k;
+        after[k] = last;
+      }
+      let moved = 0;
+      const results: Lay[] = [];
+      for (let k = 0; k < count; k++) {
+        const node = way.first + k;
+        let result = lays[k];
+        if (!result) {
+          // It rests on its own ground again: between that and the other's lies ground that is
+          // neither's.
+          result = { by: 0, bankX: 0, bankZ: 0, flatness: flatnessOf(node), ...ownRest(node) };
+          const sides: [Lay, number][] = [];
+          let total = 0;
+          for (const side of [before[k] as number, after[k] as number]) {
+            if (side < 0) continue;
+            const lay = lays[side] as Lay;
+            const share = ease(
+              Math.abs((along[way.first + side] as number) - (along[node] as number)),
+              lay.by,
+            );
+            if (share <= 0) continue;
+            sides.push([lay, share]);
+            total += share;
+          }
+          for (const [lay, share] of sides) {
+            const part = share / Math.max(1, total);
+            result.by += lay.by * part;
+            result.bankX += lay.bankX * part;
+            result.bankZ += lay.bankZ * part;
+            result.flatness += (lay.flatness - flatnessOf(node)) * part;
+          }
+        }
+        results.push(result);
+        moved = Math.max(
+          moved,
+          Math.abs(result.by),
+          Math.hypot(result.bankX, result.bankZ) * way.halfWidth,
+        );
+      }
+      if (climbs[w] || moved > MOVED_EPSILON) {
+        climbs[w] = 1;
+        near[w] = 1;
+        results.forEach((result, k) => {
+          const node = way.first + k;
+          const flatness = result.flatness;
+          height[node] = heightOf(node) + result.by;
+          bankX[node] = result.bankX;
+          bankZ[node] = result.bankZ;
+          laid[node] = Math.max(0, Math.min(1, flatness));
+          if (!options.anchored) return;
+          anchor[node] = Math.max(0, Math.min(1, result.anchor));
+          restsOn[node] = result.ground;
+          restX[node] = result.restX;
+          restZ[node] = result.restZ;
+        });
+      }
+    }
+    if (!near[w]) continue;
+    widest = Math.max(widest, way.halfWidth);
+    const cells = climbs[w] ? liftedCells : restingCells;
+    for (let node = way.first; node < way.first + way.count; node++) {
+      const key = layKey(
+        Math.floor((xs[node] as number) / layCell),
+        Math.floor((zs[node] as number) / layCell),
+      );
+      const list = cells.get(key);
+      if (list) list.push(node);
+      else cells.set(key, [node]);
+    }
+  }
+  yield;
+
   // --- Profiles for the decks and for every road that climbs. ---
   const profiled = new Map<number, Map<number, Way>>();
   const wanted: Way[] = [];
-  for (const way of ways) {
-    let climbs = way.bridge;
-    for (let node = way.first; !climbs && node < way.first + way.count; node++)
-      climbs = (lift[node] as number) > LIFT_EPSILON;
-    if (!climbs) continue;
+  for (let w = 0; w < ways.length; w++) {
+    if (!climbs[w]) continue;
+    const way = ways[w] as Way;
     wanted.push(way);
     if (way.output < 0) continue;
     const lines = profiled.get(way.output) ?? new Map<number, Way>();
@@ -2100,24 +2876,20 @@ export function* gradeTransportSeparationSteps(
     profiled.set(way.output, lines);
   }
   const sampleOf = (node: number): TerrainBridgeProfileSample => {
-    const way = wayAt(node);
-    const elevation = heightOf(node);
-    // A deck follows the ground drawn under its landing, and less of it the farther along.
-    const reach = Math.min(1, (depth[node] as number) / ANCHOR_REACH);
     return {
       point: [(xs[node] as number) / tileSize, (zs[node] as number) / tileSize],
-      elevation,
-      flatness: way.bridge ? 1 : Math.max(0, Math.min(1, (elevation - floorOf(node)) / FLAT_LIFT)),
-      // A road on the ground moves with the ground under each station. A deck moves with the
-      // ground under its landing, so that it lands on the road drawn there: its stations
-      // record the ground at each as that landing would find it. Recorded as the ground along
-      // the deck, a bridge over a road in a cutting read the cutting as ground that had sunk
-      // since it was graded, and came down into it by most of the cutting's depth.
+      elevation: heightOf(node),
+      flatness: flatnessOf(node),
+      ...(bankX[node] !== 0 || bankZ[node] !== 0
+        ? { bankX: bankX[node] as number, bankZ: bankZ[node] as number }
+        : {}),
       ...(options.anchored
         ? {
-            ground: way.bridge ? spot(node) + (seat[node] as number) : groundOf(node),
-            // Not where it lands at a portal: the bore's floor is not moved either.
-            anchor: way.bridge ? (portalSide[node] ? 0 : 1 - reach * reach * (3 - 2 * reach)) : 1,
+            anchor: anchorOf(node),
+            ground: restsOn[node] as number,
+            ...(restX[node] !== 0 || restZ[node] !== 0
+              ? { anchorX: restX[node] as number, anchorZ: restZ[node] as number }
+              : {}),
           }
         : {}),
     };

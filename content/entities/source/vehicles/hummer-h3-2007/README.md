@@ -17,3 +17,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:Hummer H3 rear 20070518.jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3_rear_20070518.jpg) — Rudolf Stricker, CC BY-SA 3.0 (rear three-quarter)
 - [File:Hummer H3, Bangladesh. (38362789992).jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3,_Bangladesh._%2838362789992%29.jpg) — Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0 (side)
 - [File:Hummer H3 Dash.jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3_Dash.jpg) — Enrico Stirl (Germaneon), CC BY-SA 3.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/hummer-h3-2007.mjs`: tall slab sides with three small painted-in windows, broad squared arch panels in body colour, square lamps beside a flat bright panel, tall narrow tail lamps and the spare on an upright tail. The bright panel is made generic: it has nine short slots, not the maker's count, and no lettering. The arch panels, window sizes and cabin are estimated from the photographs.

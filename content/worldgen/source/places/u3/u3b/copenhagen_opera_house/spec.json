@@ -1,0 +1,342 @@
+{
+  "id": "copenhagen_opera_house",
+  "planId": "copenhagen_opera_house",
+  "title": "Copenhagen Opera House",
+  "assetId": "molen.worldgen.structure.copenhagen_opera_house",
+  "wikidataId": "Q838297",
+  "category": "opera_house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.6006202,
+    "latitude": 55.68202
+  },
+  "visualBrief": "Denmark's national opera house, by Henning Larsen, opened in 2005 on the Dokoen in line with Amalienborg and the Marble Church across the harbour. A flat grey roof the length of a football field and a half reaches 60 m past the walls towards the water, its metal underside sweeping up to a thin bright edge. Under it the glass foyer swells between two wings of yellow Jura limestone, held by a dozen horizontal steel bands, with a set-back glass storey above; the wings carry three rows of broken ribbon windows over a recessed ground floor. A crescent of glass and the ribbed metal box of the stage tower stand on the roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/copenhagen_opera_house/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_Operaen_20130420_0459F_(8666627295).jpg",
+    "https://commons.wikimedia.org/wiki/File:Copenhagen-Drone-20160704-001-7_(28366042616).jpg",
+    "https://commons.wikimedia.org/wiki/File:Behind_the_opera_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House_2017-08-16_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House_(28698643525).jpg",
+    "https://en.wikipedia.org/wiki/Copenhagen_Opera_House"
+  ],
+  "dimensions": [
+    {
+      "fact": "Roof plate 88.6 x 153.1 m, stage tower 35 x 35.4 m, wings and stage block 88.4 m wide, crescent skylight 21.8 m in radius, stone wings beginning 60 m behind the roof's front edge",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Roof edge 24.2 m, stage tower 40 m, stone wings 17.1 m, foyer glass from 3.2 to 18.4 m above the square, measured in a square-on photograph with the mapped widths of the roof and the tower as scale (the map says 28 m and 41 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_Operaen_20130420_0459F_(8666627295).jpg"
+    },
+    {
+      "fact": "14 floors, 5 of them below ground; opened 15 January 2005; Henning Larsen; facade of Jura Gelb limestone",
+      "source": "https://en.wikipedia.org/wiki/Copenhagen_Opera_House"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2.2,
+    "anchor": [
+      12.6006202,
+      55.68202
+    ],
+    "heading": -2.013412,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.599302,
+      55.6813134,
+      12.6021789,
+      55.6826622
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -45.9,
+          69.8
+        ],
+        [
+          45.9,
+          69.8
+        ],
+        [
+          45.9,
+          45.8
+        ],
+        [
+          44.35,
+          45.8
+        ],
+        [
+          44.35,
+          31
+        ],
+        [
+          45.9,
+          31
+        ],
+        [
+          45.9,
+          -80.8
+        ],
+        [
+          45.9,
+          -86.5
+        ],
+        [
+          -45.9,
+          -86.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its roof, roof overhang, skylight and stage tower, all of which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/?mlat=55.68202&mlon=12.60062",
+    "notes": "The outline steps in at the south where the covered bridge of the Opera Park touches the roof's edge. The site is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u3b/copenhagen_opera_house/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -30,
+        10,
+        190
+      ],
+      "lookAt": [
+        0,
+        14,
+        30
+      ],
+      "fov": 40
+    },
+    {
+      "name": "under-the-roof",
+      "position": [
+        34,
+        3,
+        62
+      ],
+      "lookAt": [
+        4,
+        12,
+        30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roof-from-the-south",
+      "position": [
+        150,
+        95,
+        90
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-side-and-back",
+      "position": [
+        -130,
+        45,
+        -150
+      ],
+      "lookAt": [
+        0,
+        12,
+        -20
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The back wall, seen in no open photograph, is drawn with the same window ribbons as the sides.",
+    "The order and length of the ribbon windows are typical, not counted.",
+    "The steps down to the water and the granite square beyond the roof's edge are not modelled.",
+    "The foyer is opaque: its maple shell, stairs and lamps are not drawn.",
+    "The map gives the roof 28 m and the tower 41 m; the photograph gives 24 m and 40 m, which is what is drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.29999923706055,
+      -1.2000000476837158,
+      -84.9000015258789
+    ],
+    "max": [
+      44.29999923706055,
+      40,
+      68.19999694824219
+    ]
+  },
+  "size": [
+    88.5999984741211,
+    41.200000047683716,
+    153.0999984741211
+  ],
+  "mesh": {
+    "triangles": 11392,
+    "vertices": 22816,
+    "materials": 5,
+    "bytes": 961228,
+    "sha256": "sha256:31c35cd9a97e0b8d56f3d3d7c05dd5fd8e17572b1072738c5b5b5b2f0fa3517e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

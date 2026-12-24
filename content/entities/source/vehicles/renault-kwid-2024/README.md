@@ -24,3 +24,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Renault Kwid 1.0 Outsider 2024 (53459301692)](https://commons.wikimedia.org/wiki/File:Renault_Kwid_1.0_Outsider_2024_(53459301692).jpg) — RL GNZLZ from Chile, CC BY-SA 2.0 (side three-quarter)
 - [Empalme San Carlos Wikimania 2022- BugWarp 29](https://commons.wikimedia.org/wiki/File:Empalme_San_Carlos_Wikimania_2022-_BugWarp_29.jpg) — BugWarp, CC BY 4.0 (rear three-quarter, pre-facelift body)
 - [Renault Kwid catalogue, Brazil, January 2024](https://cdn.group.renault.com/ren/br/renault-new-cars/editorial/2024/catalogos/kwid/AF_RMA000724_Catalogo_Janeiro_Kwid.pdf.asset.pdf/15f0b3332e.pdf) — Renault do Brasil, manufacturer material, visual research only (dashboard and equipment)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/renault-kwid-2024.mjs`: a small hatch on tall dark arches, a window line climbing to a high rear corner, slim lights along the hood's edge and the headlamps low in the bumper. Lamp graphics are plain shapes and the badge is a blank ring. Paint is orange with a black roof, an approximation. The door cladding is a simplified wedge in two pieces.

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_gesu_rome",
+  "kind": "static-structure",
+  "title": "Church of the Gesù",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_gesu_rome",
+        "output": "assets/places/sr/sr2/church_of_the_gesu_rome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7de7caa702df60efaa31e6859c55e0a7294d368ad30263e37178436beeb56959"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_gesu_rome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

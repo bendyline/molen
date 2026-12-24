@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_thomas_church_leipzig",
+  "kind": "static-structure",
+  "title": "St. Thomas Church, Leipzig",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_thomas_church_leipzig",
+        "output": "assets/places/u3/u30/st_thomas_church_leipzig/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5080f8a6202a6b21d5f38f0d1c50be08d1ea4c5d5fb7f995295022ff0b8e60b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_thomas_church_leipzig",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

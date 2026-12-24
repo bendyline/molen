@@ -8,6 +8,7 @@ import { setTerrainWaterShores, tagTerrainObject } from '@bendyline/molen-terrai
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import type { EarthBerthState, EarthMooredBoat } from '../src/client/harbors';
+import { Livery } from '../src/client/liveries';
 import { EarthMovingMap } from '../src/client/moving-map';
 import { EarthVehicles } from '../src/client/vehicles';
 import { EarthWater } from '../src/client/water';
@@ -154,10 +155,19 @@ describe('Earth boats', () => {
       expect(h.pose(id)?.position).toEqual([0, 0, 0]);
       expect((h.world.get(id, Boat) as BoatData).color).toBe('#d9dfce');
       expect(berths.get(moored.key)).toBe('boarding');
+      // Until then it is held at the berth: driven off, the driver would ride an invisible double
+      // away from the boat still drawn there.
+      expect(h.message).toBe('Bendy Speedboat is loading…');
+      for (let i = 0; i < 90; i++) h.update(1 / 60, { throttle: -1, steering: 1, brake: false });
+      expect(h.pose(id)?.position[0]).toBeCloseTo(0, 3);
+      expect(h.pose(id)?.position[2]).toBeCloseTo(0, 3);
+      // The picker names the livery of its paint, not the type's default (a black hull).
+      expect(h.world.get(id, Livery)?.selected).toBe('ivory-hull');
       loaded();
       for (let i = 0; i < 4; i++) await Promise.resolve();
       await new Promise((resolve) => setTimeout(resolve, 0));
       expect(berths.get(moored.key)).toBe('away');
+      expect(h.message).toBe('');
       // Astern off the berth, then back alongside: the driver steps off over the bow onto the dock.
       for (let i = 0; i < 90; i++) h.update(1 / 60, { throttle: -0.6, steering: 0, brake: false });
       expect(h.pose(id)?.position[2]).toBeLessThan(-0.5);
@@ -183,6 +193,62 @@ describe('Earth boats', () => {
       h.dispose();
       dock.geometry.dispose();
       (dock.material as THREE.Material).dispose();
+    }
+  });
+  it('tries a boarded boat’s model again after a failed download, holding it at its berth meanwhile', async () => {
+    const berths = new Map<string, EarthBerthState>();
+    const moored: EarthMooredBoat = { key: 'slip', type: kind, position: [0, 0, 0], yaw: 0 };
+    let online = false;
+    let loads = 0;
+    const h = new EarthVehicles({
+      root: new THREE.Group(),
+      types,
+      sampleHeight: () => -10,
+      loadModel: async () => {
+        loads++;
+        if (!online) throw new TypeError('Failed to fetch');
+        return new THREE.Group();
+      },
+      water: { waves: [] },
+      waterAt: () => ({ height: 0, depth: 10 }),
+      moorings: () => ({
+        mooredNear: () => ((berths.get('slip') ?? 'moored') === 'moored' ? [moored] : []),
+        setBerth: (key, state) => berths.set(key, state),
+      }),
+    });
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(h.enter([0, 1.6, 0])).toBe(true);
+      const id = h.mountedId as string;
+      await settle();
+      expect(loads).toBe(1);
+      expect(h.message).toMatch(/could not load: TypeError: Failed to fetch\. Trying again/);
+      // Still drawn at its berth, and the drivable boat lies there with it whatever the helm does.
+      expect(berths.get('slip')).toBe('boarding');
+      for (let i = 0; i < 90; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      expect(h.pose(id)?.position[2]).toBeCloseTo(0, 3);
+      // Not before the wait is over, then again, longer each time.
+      const now = performance.now();
+      h.sync(now + 300, [0, 1.6, 0]);
+      await settle();
+      expect(loads).toBe(1);
+      h.sync(now + 1500, [0, 1.6, 0]);
+      await settle();
+      expect(loads).toBe(2);
+      online = true;
+      h.sync(now + 5000, [0, 1.6, 0]);
+      await settle();
+      expect(loads).toBe(3);
+      expect(berths.get('slip')).toBe('away');
+      expect(h.message).toBe('');
+      expect(h.drawsModel(id)).toBe(true);
+      for (let i = 0; i < 90; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      expect(h.pose(id)?.position[2]).toBeGreaterThan(0.5);
+      expect(errors).toHaveBeenCalledTimes(1);
+    } finally {
+      errors.mockRestore();
+      h.dispose();
     }
   });
   it('keeps the helm where the elevation under drawn water stands just above it, with no floor', () => {

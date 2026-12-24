@@ -18,7 +18,15 @@ export type BuildingCutoutMask = {
   /** Courtyards and enclosed ground whose mapped buildings stay. */
   holes?: readonly (readonly Point[])[];
 };
-export type WholeBuildingCutout = BuildingCutoutMask & { minimumCoverage: number };
+export type WholeBuildingCutout = BuildingCutoutMask & {
+  /** Least share of a building's plan inside the mask for the model to stand in its place. */
+  minimumCoverage: number;
+  /**
+   * The mask is ground, not a building: only a mapped building part goes, and only one that takes
+   * this share of the mask where the tile holds it (`structureGroundMask`).
+   */
+  minimumShare?: number;
+};
 
 /** Same scale/yaw/translation as the model, in absolute world coordinates. */
 export function structureToWorld(entry: StructurePlacement, metersPerUnit: number) {
@@ -68,6 +76,60 @@ export function structureBuildingCutoutMask(
   return cutout.holes?.length ? { outlines, holes: cutout.holes.map(world) } : { outlines };
 }
 
+/** Share of a mapped part inside the ground a model rebuilds for the part to be that ground. */
+const GROUND_COVERAGE = 0.8;
+/** And of that ground, within one tile, it takes: a house on a mound is not the mound. */
+const GROUND_SHARE = 0.6;
+
+/**
+ * The ground a model rebuilds (`groundCutout`), as a mask for the map's own volume of it. A mound,
+ * a bastion or a terrace is often mapped as a building part with a height: the tell of Erbil's
+ * citadel is one, 13 ha and 21 m high, and stood as a windowed block over the modeled tell and
+ * every house on it.
+ */
+export function structureGroundMask(
+  entry: StructurePlacement,
+  metersPerUnit: number,
+): WholeBuildingCutout | undefined {
+  const ground = entry.groundCutout;
+  if (!ground) return undefined;
+  const outlines = ground.outlines ?? [ground.outline, ...(ground.additionalOutlines ?? [])];
+  return {
+    outlines: outlines.map(structureToWorld(entry, metersPerUnit)),
+    minimumCoverage: GROUND_COVERAGE,
+    minimumShare: GROUND_SHARE,
+  };
+}
+
+const TILE_SQUARE: Polygon = [
+  [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ],
+];
+
+/**
+ * What a cutout leaves of a generalized building counts as a piece from this mean thickness, in
+ * world metres. Simplified outlines stray from the model's by a metre or so, and the difference
+ * stood as a full-height wall beside the model: 500 m tall and 0.4 m thick beside Taipei 101.
+ */
+const LEAST_PIECE_THICKNESS = 2;
+/** Nor is one thinner than a step of the tile's own grid (MVT's usual extent) an outline. */
+const TILE_GRID = 4096;
+
+/** Twice a polygon's area over its perimeter: a strip's width, whatever way it bends. */
+function meanThickness(polygon: TerrainSemanticPolygon): number {
+  let perimeter = 0;
+  for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+    ring.forEach(([x, z], i) => {
+      const [nextX, nextZ] = ring[(i + 1) % ring.length] as Point;
+      perimeter += Math.hypot(nextX - x, nextZ - z);
+    });
+  return perimeter > 0 ? (2 * polygonArea(polygon)) / perimeter : 0;
+}
+
 /** Input tiles remain intact, allowing eviction to restore their original buildings. */
 export function withoutBuildingCutouts(
   tile: TerrainSemanticTile,
@@ -110,11 +172,35 @@ export function withoutBuildingCutouts(
       cutout.minimumCoverage <= 1,
   );
   // Coarse sources merge the landmark with its neighbors; trim only the occupied area there.
-  const masks = normalize([...worldMasks, ...(tile.buildingsGeneralized ? validWhole : [])]);
-  const wholeMasks = (tile.buildingsGeneralized ? [] : validWhole).map((cutout) => ({
-    minimumCoverage: cutout.minimumCoverage,
-    masks: normalize([cutout]),
-  }));
+  const ground = validWhole.filter(({ minimumShare }) => minimumShare !== undefined);
+  const own = validWhole.filter(({ minimumShare }) => minimumShare === undefined);
+  const masks = normalize([...worldMasks, ...(tile.buildingsGeneralized ? own : [])]);
+  const wholeMasks = [...(tile.buildingsGeneralized ? [] : own), ...ground].map((cutout) => {
+    const group = normalize([cutout]);
+    // The least of the plan a building must take from the mask, of what this tile holds of it.
+    let least = 0;
+    if (cutout.minimumShare !== undefined)
+      try {
+        const held = polygonClipping.intersection(
+          group.map(({ polygon }): Polygon => polygon),
+          TILE_SQUARE,
+        );
+        least =
+          cutout.minimumShare *
+          held.reduce((sum, polygon) => sum + polygonArea(semantic(polygon)), 0);
+      } catch {
+        least = Number.POSITIVE_INFINITY;
+      }
+    return {
+      minimumCoverage: cutout.minimumCoverage,
+      masks: group,
+      partsOnly: cutout.minimumShare !== undefined,
+      least,
+    };
+  });
+  const leastThickness = tile.buildingsGeneralized
+    ? Math.max(LEAST_PIECE_THICKNESS / context.tileSize, 1 / TILE_GRID)
+    : 0;
   let changed = false;
   const buildings = tile.buildings.flatMap((feature) => {
     // What a host placed is not the map's to trim: a landmark beside it leaves it whole.
@@ -124,8 +210,9 @@ export function withoutBuildingCutouts(
     // all polygons and holes together, using the union of this placement's masks.
     if (
       wholeMasks.some((group) => {
+        if (group.partsOnly && feature.class !== 'building_part') return false;
         const originalArea = feature.polygons.reduce((sum, p) => sum + polygonArea(p), 0);
-        if (!(originalArea > 1e-12)) return false;
+        if (!(originalArea > 1e-12) || originalArea < group.least) return false;
         try {
           let remainingArea = 0;
           for (const polygon of feature.polygons) {
@@ -147,7 +234,8 @@ export function withoutBuildingCutouts(
             );
             remainingArea += remaining.reduce((sum, p) => sum + polygonArea(semantic(p)), 0);
           }
-          return (originalArea - remainingArea) / originalArea + 1e-12 >= group.minimumCoverage;
+          const covered = originalArea - remainingArea;
+          return covered >= group.least && covered / originalArea + 1e-12 >= group.minimumCoverage;
         } catch {
           return false;
         }
@@ -183,7 +271,12 @@ export function withoutBuildingCutouts(
           const area = result.reduce((sum, p) => sum + polygonArea(p), 0);
           if (Math.abs(area - polygonArea(polygon)) > 1e-12) {
             featureChanged = true;
-            for (const [fragment, piece] of result.entries()) {
+            const kept =
+              leastThickness > 0
+                ? result.filter((piece) => meanThickness(piece) >= leastThickness)
+                : result;
+            // The first piece that stays keeps the source polygon's identity.
+            for (const [fragment, piece] of kept.entries()) {
               polygons.push(piece);
               sourcePolygonIndices.push(fragment === 0 ? sourceIndex : nextIndex++);
             }

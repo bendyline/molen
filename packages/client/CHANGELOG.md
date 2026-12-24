@@ -1,3 +1,34 @@
+## @bendyline/molen-client [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.29...@bendyline/molen-client@0.0.30) (2026-12-24)
+
+### Bug Fixes
+
+* Architectural style improvements ([9aa7794](https://github.com/bendyline/molen/commit/9aa7794f4bf8b12832b4fd1e77fa92b256dee740))
+* Architecture updates ([d406a07](https://github.com/bendyline/molen/commit/d406a07c388867f734859029b8108270af61604b))
+* More models and updates ([b1728f4](https://github.com/bendyline/molen/commit/b1728f4d91c56efafae1ecec0ec464eeda91e023))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.22
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+
+## @bendyline/molen-client [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.28...@bendyline/molen-client@0.0.29) (2026-12-24)
+
+### Bug Fixes
+
+* Content updates ([834fcfa](https://github.com/bendyline/molen/commit/834fcfab25c7495fd38f204dd0f162656b7bf143))
+* Graphics updates ([8badaf8](https://github.com/bendyline/molen/commit/8badaf83066f83af8254ecbaa1961d88ef186045))
+* More gfx work ([001a158](https://github.com/bendyline/molen/commit/001a1582d257d5b658a3533621a7b5314a2d2353))
+* Test updates ([3c36efc](https://github.com/bendyline/molen/commit/3c36efce74c45279959ca097343e2831c973dcdc))
+* Update aircraft models ([181407e](https://github.com/bendyline/molen/commit/181407eef97acef68199b59a8090d5a5d2f5e1e1))
+* Vehicle updates ([d8bf41f](https://github.com/bendyline/molen/commit/d8bf41fff675f9b2cbfaadb03bc20fcd14851f66))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.21
+* **@bendyline/molen-schema:** upgraded to 0.0.20
+
 ## @bendyline/molen-client [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.27...@bendyline/molen-client@0.0.28) (2026-12-22)
 
 ### Bug Fixes

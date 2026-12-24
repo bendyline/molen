@@ -35,7 +35,7 @@ describe('region atlas', () => {
     expect(validateByKind('region-atlas' as never, REGION_ATLAS_EXAMPLE).ok).toBe(true);
     const styleIds = new Set(Object.keys(pack.archstyles));
     const scatterIds = new Set(Object.keys(pack.scatters));
-    expect(atlas.regions).toHaveLength(71);
+    expect(atlas.regions).toHaveLength(74);
     for (const region of atlas.regions) {
       for (const rule of region.bindings.buildings) {
         expect(styleIds.has(rule.style), rule.style).toBe(true);
@@ -185,6 +185,14 @@ describe('region atlas', () => {
     [2.35, 48.86, 'library.france'],
     // Stone belts, hill towns and earth towns inside a country's wider tradition.
     [-2.36, 51.38, 'gb.limestone'],
+    [-3.19, 55.95, 'gb.scotland'],
+    [-4.277, 53.139, 'gb.wales'],
+    [-1.61, 54.97, 'library.britain'],
+    [-2.98, 53.41, 'library.britain'],
+    // Washington: limestone at the Federal Triangle, brick again on Capitol Hill and U Street.
+    [-77.03, 38.893, 'us.federal_core'],
+    [-76.995, 38.887, 'us.northeast'],
+    [-77.03, 38.917, 'us.northeast'],
     [-0.12, 51.5, 'library.britain'],
     // Siena is brick inside a Tuscany of stone: Cortona, 60 km east, keeps the wider family.
     [11.33, 43.32, 'it.siena'],

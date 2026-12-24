@@ -221,10 +221,13 @@ In the engine repository, `content/entities/scenes/fleet.scene.json` displays th
 cycle models; `content/entities/scenes/harbor.scene.json` displays the water fleet with moving
 ferries. Each new bundle has an editable `models/recipe.json`; the shared authoring capability
 `packages/entities/scripts/generate-fleet.mjs --ids=sports-coupe,tugboat` rebuilds selected
-models. It preserves an artist-edited master that no longer matches its generator pin.
+models. It preserves an artist-edited master that no longer matches its generator pin. Each road
+vehicle also has a module of its own in `packages/entities/scripts/road/cars/`, which draws its
+body lines, lamps, grille and cabin; the README one folder up describes what a module can set.
 After importing, `node packages/entities/scripts/capture-fleet.mjs` renders four views of each
 model and both demo scenes; `--ids=sports-coupe,tugboat` narrows the review to selected models.
 Those captures stay local. `node packages/entities/scripts/preview-fleet.mjs` then composes the
 tracked summary artifacts from them: a `preview.png` beside each source bundle (exterior and
 operator view, linked from its README) and the per-collection contact sheets under
-`content/entities/`, such as `us-vehicles-preview.png`.
+`content/entities/`, such as `us-vehicles-preview.png`. `--sheets=aircraft` rewrites one
+collection's sheets when only its models have captures.

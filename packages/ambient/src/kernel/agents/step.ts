@@ -11,6 +11,7 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import { Transform, type TransformData, type World } from '@bendyline/molen-kernel/world';
 import { type SnowCoverData, snowCoverAt, snowWalkingPace } from '@bendyline/molen-schema';
 import { AmbientAgent, type AmbientAgentData } from '../components';
+import type { Closures } from '../graph/closures';
 import type { TransportNetwork } from '../graph/network';
 import { laneCoordinate, laneEdgeDistance, laneSample } from '../graph/sample';
 import type {
@@ -31,6 +32,7 @@ import {
   chooseVesselNext,
   consistOffset,
   routeSample,
+  sampleOnLane,
 } from './pose';
 import { allRed, type SignalTiming, signalColor, signalTiming } from './signals';
 
@@ -41,6 +43,15 @@ export interface AmbientSolid {
   x: number;
   z: number;
   radius: number;
+  /**
+   * It is a rail car (a circle of its width, one of a row along it): trains stop for it too. They
+   * pass any other solid, which keeps off the rails.
+   */
+  rail?: boolean;
+  /** Height, meters: a train passes over or under a rail car 4 m or more above or below it. */
+  y?: number;
+  /** Velocity on the ground, m/s, for a train to follow a moving one. Default standing. */
+  velocity?: readonly [number, number];
 }
 
 export interface AgentEnv {
@@ -53,6 +64,8 @@ export interface AgentEnv {
   solids: readonly AmbientSolid[];
   /** The weather's lying snow: pedestrians wade through it more slowly. */
   snowCover?: SnowCoverData;
+  /** Ground closed to traffic: drivers and walkers stop at its edge. */
+  closures?: Closures;
 }
 
 /** Share of lying snow left on a footway: trodden down, but not ploughed like a road. */
@@ -151,6 +164,7 @@ export function stepAgents(world: World, env: AgentEnv): void {
   }
 
   const granted = junctionGrants(refs, crossingArms, env);
+  const rails = railBodies(refs, env);
   const consistSize = new Map<string, number>();
   for (const ref of refs)
     if (ref.a.consist !== undefined)
@@ -162,7 +176,7 @@ export function stepAgents(world: World, env: AgentEnv): void {
     else if (ref.a.kind === 'boat') stepVessel(ref, occupancy, env);
     else if (ref.a.kind === 'pedestrian') stepWalker(ref, occupancy, env);
     else if (ref.a.kind === 'train' && ref.a.consist === undefined)
-      stepTrainLead(ref, occupancy, env, consistSize.get(ref.id) ?? 0);
+      stepTrainLead(ref, occupancy, env, consistSize.get(ref.id) ?? 0, rails);
   }
   // Train cars follow their (already moved) lead.
   const byId = new Map<string, Ref>();
@@ -252,7 +266,7 @@ function advanceLanes(ref: Ref, env: AgentEnv): void {
     const chosen =
       w.kind === 'boat'
         ? chooseVesselNext(net, nextLane, w.seed, w.hops, w.width, w.length)
-        : chooseNext(nextLane, w.seed, w.hops);
+        : chooseNext(env.closures?.open(w.kind, nextLane) ?? nextLane, w.seed, w.hops);
     if (w.kind === 'boat') delete w.served;
     if (chosen === undefined) delete w.next;
     else w.next = chosen;
@@ -295,7 +309,7 @@ function junctionGrants(
     }
     if (a.next === undefined) continue;
     const move = net.movement(a.lane, a.next);
-    if (move?.junction === undefined) continue;
+    if (move?.junction === undefined || env.closures?.blocks('car', move)) continue;
     const distance = lane.length - a.s - a.length / 2;
     const horizon = stoppingDistance(a.speed, policy.driver.brake) + a.speed * 2 + 6;
     if (distance > horizon) continue;
@@ -436,7 +450,10 @@ function stepRoad(
   } else if (a.next === undefined || move === undefined) {
     gap = remaining - a.length / 2;
     hardLimit = lane.length;
-  } else if (move.junction !== undefined && !granted.has(ref.id)) {
+  } else if (
+    (move.junction !== undefined && !granted.has(ref.id)) ||
+    env.closures?.blocks('car', move)
+  ) {
     gap = remaining - a.length / 2 - 0.5;
     hardLimit = dmath.max(a.s, lane.length - a.length / 2 - 0.2);
   } else {
@@ -456,6 +473,16 @@ function stepRoad(
     if (g < gap) {
       gap = g;
       leaderSpeed = 0;
+    }
+  }
+  // Ground closed to traffic, stopped short of like a red light.
+  if (env.closures !== undefined) {
+    const brink = env.closures.ahead('car', lane, a.s);
+    const g = brink - a.s - a.length / 2 - 1;
+    if (g < gap) {
+      gap = g;
+      leaderSpeed = 0;
+      hardLimit = dmath.min(hardLimit, dmath.max(a.s, brink - a.length / 2 - 0.3));
     }
   }
   // Solids (the player's car) near the lane ahead.
@@ -584,6 +611,23 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
     else if (gap < 1.4) v = dmath.min(v, leader.a.speed);
   }
   const s = a.s + v * dt;
+  // Ground closed to traffic: stand at its edge.
+  if (env.closures !== undefined) {
+    const brink = env.closures.ahead('pedestrian', lane, a.s);
+    const onward = a.next !== undefined ? net.movement(a.lane, a.next) : undefined;
+    const held =
+      s > brink
+        ? dmath.max(a.s, brink)
+        : s >= lane.length && onward !== undefined && env.closures.blocks('pedestrian', onward)
+          ? dmath.max(a.s, lane.length)
+          : undefined;
+    if (held !== undefined) {
+      w.s = held;
+      w.speed = 0;
+      setState(w, 'wait', tick);
+      return;
+    }
+  }
   // Bus stops: sometimes wait a while.
   for (const stop of lane.stops) {
     if (stop.kind !== 'bus' || a.served === stop.id) continue;
@@ -637,11 +681,141 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
   setState(w, v < 0.05 ? 'wait' : 'move', tick);
 }
 
+/** Something on the rails a train may not run through: a rail car's middle, axis and reach. */
+interface RailBody {
+  /** The ambient train it belongs to; undefined for a host's rail car. */
+  train?: string;
+  x: number;
+  y: number | undefined;
+  z: number;
+  /** Direction it faces, and half its length along that (0 for one circle of a host's car). */
+  dx: number;
+  dz: number;
+  half: number;
+  vx: number;
+  vz: number;
+}
+
+/** A train's route comes this near a rail car's axis, or a host circle's middle: it is in the way. */
+const RAIL_CLEAR = 1.8;
+const RAIL_CLEAR_CIRCLE = 2.4;
+/** Seconds a train waits for one coming the other way, or for standing cars, before it backs out. */
+const RAIL_STANDOFF = 45;
+
+/** Every rail car a train might meet; empty with no train to meet them. */
+function railBodies(refs: readonly Ref[], env: AgentEnv): RailBody[] {
+  const bodies: RailBody[] = [];
+  for (const { id, a, lane } of refs) {
+    if (a.kind !== 'train' || lane === undefined || a.hidden === true) continue;
+    const at = agentSample(env.net, a, scratchA);
+    if (at === undefined) continue;
+    bodies.push({
+      train: a.consist ?? id,
+      x: at.x,
+      y: at.y,
+      z: at.z,
+      dx: at.dx,
+      dz: at.dz,
+      half: a.length / 2,
+      vx: at.dx * a.speed,
+      vz: at.dz * a.speed,
+    });
+  }
+  if (bodies.length === 0) return bodies;
+  for (const solid of env.solids)
+    if (solid.rail === true)
+      bodies.push({
+        x: solid.x,
+        y: solid.y,
+        z: solid.z,
+        dx: 0,
+        dz: 0,
+        half: 0,
+        vx: solid.velocity?.[0] ?? 0,
+        vz: solid.velocity?.[1] ?? 0,
+      });
+  return bodies;
+}
+
+/**
+ * The first rail car on a train's route within `horizon` meters of its nose: how far off, and how
+ * fast it moves the way the train is going (negative when it is coming). `facing` when it is a
+ * train headed the other way.
+ */
+function railAhead(
+  ref: Ref,
+  rails: readonly RailBody[],
+  env: AgentEnv,
+  horizon: number,
+): { gap: number; speed: number; train?: string; facing?: boolean } | undefined {
+  const { net } = env;
+  const { a } = ref;
+  let lane = ref.lane as TransportLane;
+  let edge = ref.edge as TransportEdge;
+  const from = agentSample(net, a, scratchA);
+  if (from === undefined) return undefined;
+  const reach = horizon + a.length;
+  const near = rails.filter(
+    (body) =>
+      body.train !== ref.id &&
+      dmath.abs(body.x - from.x) < reach + body.half &&
+      dmath.abs(body.z - from.z) < reach + body.half,
+  );
+  if (near.length === 0) return undefined;
+  let move = net.movement(a.prev, a.lane);
+  let next = a.next;
+  let hops = a.hops;
+  let at = a.s + a.length / 2;
+  let walked = 0;
+  for (let guard = 0; walked <= horizon && guard < 1000; guard++) {
+    while (at > lane.length) {
+      const onward = next !== undefined ? net.lane(next) : undefined;
+      const onwardEdge = onward !== undefined ? net.edge(onward.edge) : undefined;
+      move = next !== undefined ? net.movement(lane.id, next) : undefined;
+      if (
+        onward === undefined ||
+        onwardEdge === undefined ||
+        move === undefined ||
+        move.turn === 'uturn'
+      )
+        return undefined;
+      at -= lane.length + move.length;
+      lane = onward;
+      edge = onwardEdge;
+      hops += 1;
+      next = chooseNext(lane, a.seed, hops);
+    }
+    const here = sampleOnLane(lane, edge, move, at, scratchA, 'point');
+    for (const body of near) {
+      if (body.y !== undefined && dmath.abs(body.y - here.y) > 4) continue;
+      const rx = here.x - body.x,
+        rz = here.z - body.z;
+      const along = dmath.clamp(rx * body.dx + rz * body.dz, -body.half, body.half);
+      const away = dmath.hypot(rx - body.dx * along, rz - body.dz * along);
+      if (away > (body.half > 0 ? RAIL_CLEAR : RAIL_CLEAR_CIRCLE)) continue;
+      const ahead = sampleOnLane(lane, edge, move, at, scratchA);
+      return {
+        gap: walked,
+        speed: body.vx * ahead.dx + body.vz * ahead.dz,
+        ...(body.train !== undefined
+          ? { train: body.train, facing: body.dx * ahead.dx + body.dz * ahead.dz < -0.5 }
+          : {}),
+      };
+    }
+    // Finer close by, where it decides where the train stands.
+    const step = walked < 60 ? 2 : 8;
+    walked += step;
+    at += step;
+  }
+  return undefined;
+}
+
 function stepTrainLead(
   ref: Ref,
   occupancy: ReadonlyMap<string, Ref[]>,
   env: AgentEnv,
   cars: number,
+  rails: readonly RailBody[],
 ): void {
   const { net, policy, dt, tick, tickRate } = env;
   const { a, w } = ref;
@@ -695,6 +869,33 @@ function stepTrainLead(
         leaderSpeed = 0;
       }
     }
+  }
+  // Whatever else stands or runs on the way ahead, however many lanes on: another train, or a
+  // host's rail cars.
+  const obstacle =
+    a.hidden === true
+      ? undefined
+      : railAhead(ref, rails, env, 60 + (a.speed * a.speed) / dmath.max(0.1, p.brake));
+  if (obstacle !== undefined && obstacle.gap < gap) {
+    gap = dmath.max(0.01, obstacle.gap);
+    leaderSpeed = obstacle.speed;
+  }
+  // Nose to nose, or against a host's standing cars: one of them has to back out. Of two trains it
+  // is the one whose id comes later, so they never both do.
+  if (
+    obstacle !== undefined &&
+    obstacle.speed < 0.1 &&
+    a.speed < 0.1 &&
+    a.state === 'wait' &&
+    tick - a.since > RAIL_STANDOFF * tickRate &&
+    (obstacle.train === undefined || (obstacle.facing === true && obstacle.train < ref.id))
+  ) {
+    ref.teleport = true;
+    reverseConsist(ref, env, cars);
+    w.speed = 0;
+    w.state = 'move';
+    w.since = tick;
+    return;
   }
   // Stations: stop at the next unserved one.
   let stationAt: { at: number; id: string } | undefined;

@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.rail.emd_gp38_2": {
-      "doc": "EMD GP38-2: four-axle road switcher for yards and locals, with a low short hood, standard cab, Blomberg B trucks with 40 in wheels, dynamic-brake blister and two radiator fans, in a generic two-tone livery. Full cab interior (AAR control stand, 26L brake stand, live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
+      "doc": "EMD GP38-2: four-axle road switcher for yards and locals, with a low short hood, standard cab, Blomberg B trucks with 40 in wheels, dynamic-brake blister and two radiator fans, in a generic two-tone livery. Full cab interior (upright AAR control stand with live throttle and automatic brake handles, engineer and conductor seats). Drives on track with locked steering.",
       "components": {
         "transform": {
           "pos": [
@@ -53,8 +53,8 @@
             "maxSteer": 0,
             "grip": 3,
             "driverEye": [
-              -0.72,
-              3.07,
+              -0.92,
+              3.3,
               5.4
             ],
             "steeringRate": 1,
@@ -74,7 +74,19 @@
               "power": 1400000,
               "gauge": 1.435,
               "profile": "locomotive"
-            }
+            },
+            "headlamps": [
+              [
+                1.265,
+                1.69,
+                8.66
+              ],
+              [
+                -1.265,
+                1.69,
+                8.66
+              ]
+            ]
           },
           "visual": {
             "wheelNodes": [
@@ -98,8 +110,8 @@
                   "node": "throttle-handle",
                   "source": "throttle",
                   "property": "rotation",
-                  "axis": "x",
-                  "scale": -0.45,
+                  "axis": "y",
+                  "scale": 0.5,
                   "min": -0.5,
                   "max": 0.5,
                   "responseSeconds": 0.2
@@ -109,7 +121,7 @@
                   "source": "brake",
                   "property": "rotation",
                   "axis": "y",
-                  "scale": -0.7,
+                  "scale": 0.7,
                   "responseSeconds": 0.3
                 }
               ]
@@ -138,8 +150,8 @@
               "id": "driver",
               "role": "driver",
               "position": [
-                -0.72,
-                3.07,
+                -0.92,
+                3.3,
                 5.4
               ]
             },
@@ -147,8 +159,8 @@
               "id": "conductor",
               "role": "passenger",
               "position": [
-                0.72,
-                3.07,
+                0.92,
+                3.3,
                 5.4
               ]
             }

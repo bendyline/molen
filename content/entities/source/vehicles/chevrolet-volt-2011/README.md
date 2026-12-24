@@ -19,3 +19,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Chevrolet Volt 2013 (rear quarter)](https://commons.wikimedia.org/wiki/File:Chevrolet_Volt_2013_(rear_quarter).JPG) — Overlaet, CC BY-SA 3.0 (rear three-quarter)
 - [Rear View - 2012 Chevrolet Volt (7686097274)](https://commons.wikimedia.org/wiki/File:Rear_View_-_2012_Chevrolet_Volt_(7686097274).jpg) — Michael Sheehan, CC BY 2.0 (straight rear)
 - [Front Interior - 2012 Chevrolet Volt (7686099030)](https://commons.wikimedia.org/wiki/File:Front_Interior_-_2012_Chevrolet_Volt_(7686099030).jpg) — Michael Sheehan, CC BY 2.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/chevrolet-volt-2011.mjs`: a tall rounded nose, long clear lamps, a dark band under the side windows and a high fastback tail with a lipped spoiler. The closed grille is drawn as two plain pewter panels between bright bars, and the tail lamps as plain red bars, not the maker's own graphics. The cabin carries the white center stack over a dark dash; its controls are simplified.

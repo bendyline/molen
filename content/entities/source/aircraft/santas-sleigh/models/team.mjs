@@ -1,7 +1,9 @@
 import {
   bake,
+  blend,
   cord,
   cream,
+  fur,
   gold,
   group,
   ink,
@@ -11,6 +13,7 @@ import {
   pine,
   ruby,
   sides,
+  smooth,
 } from './geometry.mjs';
 
 const up = [0, 1, 0],
@@ -35,12 +38,14 @@ const bib = '#ead4ad',
 // Palm, brow tine and the forks along the back-swept beam. Vary the spread
 // between animals so the antlers don't form a picket fence down the traces.
 function rack(deer, sign, spread) {
+  // Dark at the pedicle, bone at the tines.
+  const antler = blend('#9a6c43', horn, (_x, y) => (y - 1.58) / 0.35);
   const branch = (...p) =>
     loft(
       deer,
-      horn,
+      antler,
       p.map(([x, y, z, r]) => [sign * x * spread, y, z, r]),
-      6,
+      5,
     );
   branch(
     [0.073, 1.57, 0.62, 0.039],
@@ -63,59 +68,70 @@ function rack(deer, sign, spread) {
 }
 
 function head(deer, coat, scale) {
+  // One long face, darker along the bridge, paling to the lips and under the chin.
+  const tone = blend(coat, bib, (_x, y, z) => Math.max((1.4 - y) / 0.05, (z - 0.86) / 0.07) * 0.8);
   loft(
     deer,
-    coat,
-    [
-      [0, 1.47, 0.5, 0.085, 0.11],
-      [0, 1.49, 0.6, 0.15, 0.185],
-      [0, 1.48, 0.72, 0.137, 0.16],
-      [0, 1.44, 0.81, 0.106, 0.116],
-      [0, 1.415, 0.95, 0.09, 0.074],
-    ],
+    tone,
+    smooth(
+      [
+        [0, 1.468, 0.49, 0.075, 0.1],
+        [0, 1.495, 0.59, 0.146, 0.168],
+        [0, 1.478, 0.71, 0.134, 0.146],
+        [0, 1.441, 0.82, 0.098, 0.101],
+        [0, 1.419, 0.92, 0.086, 0.083],
+        [0, 1.412, 0.985, 0.056, 0.055],
+      ],
+      2,
+    ),
     10,
     forward,
   );
+  // The lower jaw, a hand narrower, leaves a soft line for the mouth.
   loft(
     deer,
     bib,
-    [
-      [0, 1.385, 0.71, 0.095, 0.07],
-      [0, 1.35, 0.85, 0.091, 0.059],
-      [0, 1.365, 0.98, 0.079, 0.044],
-    ],
+    smooth(
+      [
+        [0, 1.4, 0.68, 0.085, 0.06],
+        [0, 1.354, 0.8, 0.075, 0.049],
+        [0, 1.342, 0.9, 0.063, 0.036],
+        [0, 1.348, 0.955, 0.034, 0.022],
+      ],
+      2,
+    ),
     8,
     forward,
   );
-  oval(deer, soft, [0, 1.42, 0.933], [0.097, 0.078, 0.076], 8, 5);
-  oval(deer, ink, [0, 1.452, 0.984], [0.087, 0.056, 0.055], 10, 5);
+  oval(deer, ink, [0, 1.444, 0.985], [0.074, 0.052, 0.046], 9, 6);
   for (const s of sides) {
-    // A high cheek, a pale orbital patch and a single catchlight per eye.
-    oval(deer, soft, [s * 0.123, 1.517, 0.738], [0.028, 0.056, 0.065], 8, 4);
-    oval(deer, ink, [s * 0.14, 1.518, 0.746], [0.023, 0.036, 0.039], 8, 5);
-    oval(deer, cream, [s * 0.158, 1.532, 0.758], [0.007, 0.01, 0.01], 6, 4);
-    cord(
-      deer,
-      dark,
-      [
-        [s * 0.074, 1.36, 0.973],
-        [s * 0.089, 1.363, 0.911],
-        [s * 0.092, 1.377, 0.86],
-      ],
-      0.006,
-      5,
-    );
+    // A pale orbital patch, a dark eye with one catchlight, and a lid that softens it.
+    oval(deer, soft, [s * 0.118, 1.52, 0.735], [0.032, 0.054, 0.062], 8, 5);
+    oval(deer, ink, [s * 0.138, 1.518, 0.746], [0.022, 0.036, 0.038], 9, 6);
+    oval(deer, '#ffffff', [s * 0.156, 1.532, 0.76], [0.006, 0.0095, 0.0095], 5, 4);
     loft(
       deer,
       coat,
       [
-        [s * 0.095, 1.53, 0.558, 0.035],
-        [s * 0.209, 1.603, 0.495, 0.055, 0.078],
-        [s * 0.309, 1.685, 0.466, 0.008],
+        [s * 0.131, 1.532, 0.698, 0.01],
+        [s * 0.15, 1.558, 0.735, 0.0165],
+        [s * 0.141, 1.546, 0.785, 0.009],
       ],
-      7,
+      6,
     );
-    oval(deer, bib, [s * 0.216, 1.617, 0.536], [0.09, 0.035, 0.022], 7, 4, [0, s * 0.22, s * 0.61]);
+    // Cupped ears, pale within.
+    loft(
+      deer,
+      coat,
+      [
+        [s * 0.095, 1.545, 0.558, 0.032],
+        [s * 0.165, 1.585, 0.52, 0.045, 0.062],
+        [s * 0.235, 1.632, 0.492, 0.045, 0.06],
+        [s * 0.312, 1.688, 0.47, 0.006],
+      ],
+      8,
+    );
+    oval(deer, bib, [s * 0.206, 1.612, 0.54], [0.078, 0.032, 0.02], 7, 4, [0, s * 0.26, s * 0.6]);
     rack(deer, s, scale);
   }
 }
@@ -131,18 +147,23 @@ function leg(deer, coat, side, front, raised, bind) {
   );
   bind(joint, 'swing', sign * (front ? 0.48 : 0.4));
   let foot = joint;
+  // The coat darkens into the lower leg, so the joint shows no seam.
+  const stocking = (end) => blend(coat, dark, (_x, y) => (y / end - 0.62) / 0.3);
   if (front) {
     const y = raised ? -0.251 : -0.405,
       z = raised ? 0.332 : 0.151;
     loft(
       joint,
-      coat,
-      [
-        [0, 0.117, -0.035, 0.087, 0.132],
-        [0, -0.073, 0.014, 0.098, 0.107],
-        [0, y * 0.7, z * 0.69, 0.05],
-        [0, y, z, 0.049],
-      ],
+      stocking(y),
+      smooth(
+        [
+          [0, 0.117, -0.035, 0.087, 0.132],
+          [0, -0.073, 0.014, 0.098, 0.107],
+          [0, y * 0.7, z * 0.69, 0.05],
+          [0, y, z, 0.049],
+        ],
+        2,
+      ),
       8,
     );
     foot = group(joint, `${joint.name}-knee`, [0, y, z]);
@@ -152,14 +173,17 @@ function leg(deer, coat, side, front, raised, bind) {
   } else {
     loft(
       joint,
-      coat,
-      [
-        [0, 0.152, -0.026, 0.09, 0.134],
-        [0, -0.01, -0.03, 0.122, 0.16],
-        [0, -0.2, raised ? 0.083 : -0.025, 0.078, 0.084],
-        [0, -0.34, raised ? 0.062 : -0.16, 0.051],
-        [0, -0.46, raised ? -0.07 : -0.301, 0.046],
-      ],
+      stocking(-0.46),
+      smooth(
+        [
+          [0, 0.152, -0.026, 0.09, 0.134],
+          [0, -0.01, -0.03, 0.122, 0.16],
+          [0, -0.2, raised ? 0.083 : -0.025, 0.078, 0.084],
+          [0, -0.34, raised ? 0.062 : -0.16, 0.051],
+          [0, -0.46, raised ? -0.07 : -0.301, 0.046],
+        ],
+        2,
+      ),
       8,
     );
     foot = group(joint, `${joint.name}-hock`, [0, -0.46, raised ? -0.07 : -0.301]);
@@ -215,59 +239,90 @@ function animal(parent, index, x, y, z, animation) {
     animation.derived[id + index] = { op, args: [phase] };
   }
   function bind(part, channel, scale, property = 'rotation', axis = 'x') {
-    animation.bindings.push({ node: part.name, source: channel + index, property, axis, scale });
+    animation.bindings.push({
+      node: part.name,
+      source: channel + index,
+      property,
+      axis,
+      scale,
+    });
   }
   bind(deer, 'fold', 0.046, 'position', 'y');
   bind(deer, 'swing', 0.044);
 
-  loft(
-    deer,
+  // Paler under the belly and in the middle of the rump. The flanks keep the coat, so the thigh
+  // that swings through them shows no edge.
+  const hide = blend(
     coat,
-    [
-      [0, 0.987, -0.608, 0.088, 0.13],
-      [0, 0.967, -0.505, 0.201, 0.246],
-      [0, 0.955, -0.32, 0.223, 0.272],
-      [0, 0.968, -0.11, 0.197, 0.214],
-      [0, 0.94, 0.14, 0.219, 0.269],
-      [0, 0.951, 0.31, 0.24, 0.302],
-      [0, 1.003, 0.485, 0.17, 0.233],
-      [0, 1.07, 0.54, 0.08, 0.146],
-    ],
-    12,
-    forward,
+    soft,
+    (x, y, z) =>
+      Math.min(1, Math.max(0, 2.2 - Math.abs(x) / 0.075)) *
+      Math.max(0.75 * ((0.84 - y) / 0.13), 0.7 * ((-0.5 - z) / 0.12)),
   );
   loft(
     deer,
+    hide,
+    smooth(
+      [
+        [0, 0.99, -0.622, 0.07, 0.1],
+        [0, 0.968, -0.52, 0.19, 0.236],
+        [0, 0.957, -0.32, 0.224, 0.27],
+        [0, 0.962, -0.11, 0.203, 0.226],
+        [0, 0.942, 0.14, 0.219, 0.262],
+        [0, 0.951, 0.31, 0.236, 0.296],
+        [0, 1.003, 0.485, 0.17, 0.233],
+        [0, 1.07, 0.54, 0.08, 0.146],
+      ],
+      2,
+    ),
+    12,
+    forward,
+  );
+  // The winter ruff hangs from the throat to between the forelegs.
+  loft(
+    deer,
     bib,
-    [
-      [0, 0.901, 0.292, 0.159, 0.184],
-      [0, 1.025, 0.396, 0.209, 0.215],
-      [0, 1.192, 0.461, 0.178, 0.178],
-      [0, 1.371, 0.54, 0.135, 0.129],
-      [0, 1.488, 0.608, 0.109, 0.104],
-    ],
+    smooth(
+      [
+        [0, 0.79, 0.35, 0.05, 0.05],
+        [0, 0.86, 0.37, 0.14, 0.14],
+        [0, 1.0, 0.402, 0.204, 0.21],
+        [0, 1.192, 0.461, 0.176, 0.18],
+        [0, 1.371, 0.54, 0.136, 0.131],
+        [0, 1.47, 0.6, 0.11, 0.104],
+      ],
+      2,
+    ),
+    11,
+    up,
+    fur(0.075, 5, index),
+  );
+  loft(
+    deer,
+    coat,
+    smooth(
+      [
+        [0, 1.07, 0.315, 0.15, 0.115],
+        [0, 1.29, 0.428, 0.139, 0.104],
+        [0, 1.48, 0.543, 0.11, 0.088],
+      ],
+      2,
+    ),
     10,
     up,
   );
   loft(
     deer,
-    coat,
-    [
-      [0, 1.1, 0.345, 0.155, 0.117],
-      [0, 1.291, Math.LOG10E, 0.135, 0.099],
-      [0, 1.477, 0.543, 0.106, 0.083],
-    ],
-    9,
-    up,
-  );
-  loft(
-    deer,
     cream,
-    [
-      [0, 1.09, -0.51, 0.067],
-      [0, 1.032, -0.633, 0.075, 0.057],
-      [0, 0.937, -0.675, 0.02],
-    ],
+    smooth(
+      [
+        [0, 1.11, -0.54, 0.05],
+        [0, 1.09, -0.625, 0.064, 0.05],
+        [0, 1.0, -0.672, 0.056, 0.042],
+        [0, 0.92, -0.68, 0.01],
+      ],
+      2,
+    ),
     8,
   );
   head(deer, coat, 0.91 + 0.055 * (index % 4));
@@ -378,41 +433,55 @@ export function team(root, bindings, probes) {
     }
   }
   for (const s of sides) {
-    // Rein through both pairs of terrets and on to the leader.
+    // The reins leave the driver's mitten, clear the lanterns, open round the team and run
+    // from terret to terret on to the leader, slack enough to sag between them.
     const points = [
-      [0.367, 1.565, -4.986],
-      [s * 0.423, 1.468, -4.421],
-      [s * 0.803, 1.32, -4.025],
+      [0.35, 1.572, -4.93],
+      [0.33 + s * 0.035, 1.535, -4.78],
+      [0.05 + s * 0.36, 1.475, -4.42],
+      [s * 0.72, 1.425, -3.95],
+      [s * 0.95, 1.37, -3.4],
+      [s * 1.03, 1.305, -2.85],
     ];
     for (let row = 0; row <= 4; row++) {
       const z = -2.77 + 2.24 * row;
       const y = 1.32 + 0.038 * row + (s > 0 && row < 4 ? 0.047 : 0);
-      points.push(
-        [s * (row === 4 ? 0.65 : 1), y - 0.196, z - 0.69],
-        [s * (row === 4 ? 0.206 : 1), y, z + 0.44],
-      );
+      if (row === 4) points.push([s * 0.8, y - 0.115, z - 1.05], [s * 0.42, y - 0.09, z - 0.2]);
+      else if (row > 0)
+        points.push([s * 1.035, y - 0.115, z - 1.05], [s * 1.045, y - 0.095, z - 0.35]);
+      points.push([s * (row === 4 ? 0.212 : 1.002), y, z + 0.44]);
     }
-    cord(traces, '#883328', points, 0.018);
+    cord(traces, '#883328', smooth(points, 3), 0.013);
+    // Leather traces from the cross rail to each pair, and from pair to pair.
     cord(
       traces,
       leather,
-      [
-        [s * 0.565, 0.83, -4.68],
-        [s * 0.618, 0.792, -3.51],
-        [s * 0.59, 1.132, -2.61],
-      ],
-      0.021,
+      smooth(
+        [
+          [s * 0.565, 0.83, -4.62],
+          [s * 0.582, 0.79, -4.1],
+          [s * 0.592, 0.86, -3.4],
+          [s * 0.587, 0.99, -2.95],
+          [s * 0.58, 1.132, -2.61],
+        ],
+        2,
+      ),
+      0.019,
     );
     for (let i = 0; i < 3; i++) {
       const z = -2.77 + 2.24 * i;
       cord(
         traces,
         leather,
-        [
-          [s * 0.58, 1.26 + i * 0.038, z + 0.397],
-          [s * 0.51, 1.08 + i * 0.038, z + 1.37],
-          [s * 0.58, 1.25 + i * 0.038, z + 2.4],
-        ],
+        smooth(
+          [
+            [s * 0.58, 1.26 + i * 0.038, z + 0.397],
+            [s * 0.535, 1.12 + i * 0.038, z + 0.95],
+            [s * 0.525, 1.1 + i * 0.038, z + 1.6],
+            [s * 0.58, 1.25 + i * 0.038, z + 2.4],
+          ],
+          2,
+        ),
         0.016,
       );
     }

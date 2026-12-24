@@ -179,7 +179,7 @@ export function brushPlants(plant) {
       'columnar',
       3,
       1.8,
-      '#284a3b',
+      '#3a5f45',
       { crownBase: 0.08, stemRadius: 0.045 },
     ),
     plant(
@@ -200,6 +200,7 @@ export function brushComposition(name, surface) {
     'rainforest',
     'asian_moist_forest',
     'south_asian_monsoon',
+    'bengal_delta',
     'oceanic_tropical',
   ].includes(name);
   const polar = ['tundra', 'montane_grassland', 'nz_tussock'].includes(name);

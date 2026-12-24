@@ -3,7 +3,8 @@
 A ride is something moving in a [diorama](dioramas.md) that the Earth view's walker can board and be
 carried by: a Ferris wheel's gondola, a carousel's horse. It is an entity of a playing scene with a
 `mountable` component. The rider never joins the scene's own world: each frame the view reads where
-the seat is drawn and puts the rider's eyes (or, from outside, their figure) there.
+the seat is drawn and puts the rider's eyes (or, from outside, their figure) there. The chairs and
+cabins of [cableways](cableways.md) are rides too, with everything below.
 
 ```ts
 const view = await mountEarthView({ /* … */ portals: { shade: shadeElement } });
@@ -43,8 +44,9 @@ view re-anchors its frame), and when the host puts the walker somewhere else (`w
 `setMode`). While a rider is aboard, the scene is pinned: it plays whatever the distance, its
 schedule or the other scenes.
 
-While riding, `walker.pose()` is the seat's (not grounded), `walker.building()` is undefined,
-actors look at and follow the seat, and ambient traffic no longer stops for the walker.
+While riding, `walker.pose()`, `getCamera()` and the `frame` event's `viewer` are the seat's place
+(the walker's own feet stay where they boarded), `walker.building()` is undefined, actors look at
+and follow the seat, and ambient traffic no longer stops for the walker.
 
 ## Companions
 

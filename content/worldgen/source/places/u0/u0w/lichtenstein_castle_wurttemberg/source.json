@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lichtenstein_castle_wurttemberg",
+  "kind": "static-structure",
+  "title": "Lichtenstein Castle (Württemberg)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lichtenstein_castle_wurttemberg",
+        "output": "assets/places/u0/u0w/lichtenstein_castle_wurttemberg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4623fce543955b51f7c691099fa892ebafa8413a6e9f32ad66138a50efb2b695"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lichtenstein_castle_wurttemberg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

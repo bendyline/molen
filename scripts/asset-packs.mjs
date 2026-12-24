@@ -28,7 +28,7 @@ import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import * as tar from 'tar';
-import { assetInputs, changedInputs } from './asset-inputs.mjs';
+import { assetInputs, changedInputs, writeOnlyFiles } from './asset-inputs.mjs';
 import { listReleases } from './github-releases.mjs';
 import { httpError, isTransient, retryableError, retryTransient } from './release-download.mjs';
 
@@ -568,6 +568,30 @@ async function packRecords(root, releaseDir, { key, release, inputs }) {
 }
 
 /**
+ * Fail when a job depended on a file declared `writeOnly`. The bundle's name leaves those files out,
+ * so a change to one would then change a GLB under a name that is already published.
+ */
+async function checkWriteOnly(root) {
+  const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
+  const jobs = [...plan.generators, ...(plan.afterImport ?? [])];
+  const declared = new Set(jobs.flatMap(writeOnlyFiles));
+  const directory = join(root, BUILD, 'jobs');
+  if (!declared.size || !(await maybeStat(directory))?.isDirectory()) return;
+  const read = [];
+  await pool(await readdir(directory), 16, async (name) => {
+    if (!name.endsWith('.json')) return;
+    const text = await readFile(join(directory, name), 'utf8');
+    if (![...declared].some((path) => text.includes(path))) return;
+    for (const { path } of JSON.parse(text).dependencies ?? [])
+      if (declared.has(path)) read.push(`${path}: read by ${name.slice(0, -'.json'.length)}`);
+  });
+  if (read.length)
+    throw new Error(
+      `asset-build.json declares files "writeOnly" that jobs read; remove them there:\n${read.sort().join('\n')}`,
+    );
+}
+
+/**
  * Archive the installed bundle, exactly as it is on disk, as a publishable release: new archives
  * for the files no published bundle holds, and the list of those that one does.
  */
@@ -582,6 +606,7 @@ export async function packAssets({
     throw new Error('Invalid archive budget.');
   const { stamp, repository } = await checkAssets({ root, log: () => {} });
   if (stamp.prefix) throw new Error('Packing needs the whole bundle; fetch it without --prefix.');
+  await checkWriteOnly(root);
   const files = new Map(stamp.files.map((f) => [f.path, f]));
   await mkdir(outDir, { recursive: true });
   const { carried, rest } = carryArchives(

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createResolvedMaterialSet } from '../../src/client/materials';
 import { StructureModelLibrary } from '../../src/client/structure-models';
 import { encodeGlb, type GlbSharedSurface } from '../../src/kernel/glb';
+import { SHARED_MATERIAL_MEANS, tintHueOnce } from '../../src/kernel/material-means';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 
 const surface: GlbSharedSurface = { ref: 'matgraph:shared.planks', slot: 'wall', uv: 'repeats' };
@@ -166,6 +167,50 @@ describe('landmark shared-surface integration', () => {
     borrowed.dispose();
   });
 
+  it("counts a shared texture's hue once in the tints of the meshes that take it", async () => {
+    const limestone: GlbSharedSurface = {
+      ref: 'matgraph:molen.worldgen.material.stone_limestone',
+      slot: 'wall',
+      uv: 'repeats',
+    };
+    const mean = SHARED_MATERIAL_MEANS.stone_limestone as readonly [number, number, number];
+    const tint = [0.49, 0.45, 0.36] as const;
+    const geometry = new THREE.PlaneGeometry();
+    const colors = Float32Array.from({ length: 12 }, (_, i) => tint[i % 3] as number);
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const stone = new THREE.MeshStandardMaterial();
+    stone.userData.molenSurface = limestone;
+    const glass = new THREE.MeshStandardMaterial();
+    glass.userData.molenSurface = { ...limestone, slot: 'window' };
+    const own = new THREE.MeshStandardMaterial();
+    // One geometry under three materials: only the wall's copy settles.
+    const [wall, again, window, plain] = [stone, stone, glass, own].map(
+      (material) => new THREE.Mesh(geometry, material),
+    ) as [THREE.Mesh, THREE.Mesh, THREE.Mesh, THREE.Mesh];
+    const scene = new THREE.Group();
+    scene.add(wall, again, window, plain);
+    const borrowed = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const library = new StructureModelLibrary(async () => scene, {
+      resolveSurface: () => borrowed,
+    });
+    await library.acquire('stone');
+    expect(window.geometry).toBe(geometry);
+    expect(plain.geometry).toBe(geometry);
+    expect(geometry.getAttribute('color').getX(0)).toBeCloseTo(tint[0], 5);
+    expect(wall.geometry).not.toBe(geometry);
+    expect(again.geometry).toBe(wall.geometry);
+    expect(wall.geometry.getAttribute('position')).toBe(geometry.getAttribute('position'));
+    const settled = wall.geometry.getAttribute('color');
+    const expected = tintHueOnce(tint, mean);
+    for (let i = 0; i < 4; i++) {
+      expect(settled.getX(i)).toBeCloseTo(expected[0], 5);
+      expect(settled.getY(i)).toBeCloseTo(expected[1], 5);
+      expect(settled.getZ(i)).toBeCloseTo(expected[2], 5);
+    }
+    library.dispose();
+    borrowed.dispose();
+  });
+
   it('disposes owned resources after a resolver error without applying partial bindings or disposing borrowed resources', async () => {
     const a = new THREE.MeshStandardMaterial({ map: texture() });
     const b = new THREE.MeshStandardMaterial({ map: texture() });
@@ -202,5 +247,24 @@ describe('landmark shared-surface integration', () => {
     expect(borrowedTextureDispose).not.toHaveBeenCalled();
     borrowed.map?.dispose();
     borrowed.dispose();
+  });
+
+  it("finishes a landmark's own opaque surfaces once, never borrowed or clear ones", async () => {
+    const borrowed = new THREE.MeshPhysicalMaterial();
+    const stone = new THREE.MeshStandardMaterial({ name: 'stone' });
+    const pane = new THREE.MeshStandardMaterial({ name: 'pane', transparent: true });
+    const tagged = new THREE.MeshStandardMaterial({ name: 'tagged' });
+    tagged.userData.molenSurface = surface;
+    const scene = new THREE.Group();
+    for (const material of [stone, stone, pane, tagged])
+      scene.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+    const finishSurface = vi.fn();
+    const library = new StructureModelLibrary(async () => scene, {
+      resolveSurface: () => borrowed,
+      finishSurface,
+    });
+    await library.acquire('landmark');
+    expect(finishSurface.mock.calls).toEqual([[stone]]);
+    library.dispose();
   });
 });

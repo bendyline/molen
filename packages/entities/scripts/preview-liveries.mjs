@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { availableParallelism } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { biomeFormat } from '../../../scripts/biome-format.mjs';
@@ -43,6 +44,9 @@ await mkdir(output, { recursive: true });
 if (capture) await mkdir(shots, { recursive: true });
 const escapeXml = (s) =>
   s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+/** The catalog's order, whatever order the captures finish in. */
+const examples = new Map();
+const stale = [];
 for (const [type, data] of Object.entries(catalog)) {
   const key = type.split('.').at(-1),
     slug = aliases[key] ?? key;
@@ -75,12 +79,14 @@ for (const [type, data] of Object.entries(catalog)) {
       current = old.imageHash === hash(await readFile(resolve(output, entry.image)));
     } catch {}
   }
-  if (current) {
-    manifest.examples.push(old);
-    continue;
-  }
+  examples.set(type, current ? old : undefined);
+  if (current) continue;
   if (!capture || (selected && !selected.includes(type) && !selected.includes(key)))
     throw new Error(`${key}: stale preview; run preview-liveries.mjs --capture --ids=${key}`);
+  stale.push({ type, key, data, entry });
+}
+async function captureSheet({ type, key, data, entry }) {
+  const { camera, lookAt: center } = entry;
   // Four variants per row (aircraft carry up to eight); a sheet of four or fewer is one row,
   // as before.
   const perRow = 4;
@@ -150,9 +156,16 @@ for (const [type, data] of Object.entries(catalog)) {
     .png({ compressionLevel: 9 })
     .toBuffer();
   await writeFile(resolve(output, entry.image), png);
-  manifest.examples.push({ ...entry, imageHash: hash(png) });
+  examples.set(type, { ...entry, imageHash: hash(png) });
   console.log(`Captured ${type}`);
 }
+// Each sheet has a browser of its own, so several draw at once.
+await Promise.all(
+  Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 3)) }, async () => {
+    while (stale.length) await captureSheet(stale.shift());
+  }),
+);
+manifest.examples.push(...examples.values());
 if (capture) {
   // Format like `biome check` so a capture leaves the tracked manifest lint-clean.
   const path = resolve(output, 'manifest.json');

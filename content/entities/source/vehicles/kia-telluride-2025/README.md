@@ -20,3 +20,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [2023 Kia Telluride rear end (cropped)](https://commons.wikimedia.org/wiki/File:2023_Kia_Telluride_rear_end_(cropped).jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter, facelift)
 - [2022 Kia Telluride EX (facelift), front 4.16.23](https://commons.wikimedia.org/wiki/File:2022_Kia_Telluride_EX_(facelift),_front_4.16.23.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter and side, EX body)
 - [2023 Kia Telluride interior](https://commons.wikimedia.org/wiki/File:2023_Kia_Telluride_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+`packages/entities/scripts/road/cars/kia-telluride-2025.mjs` draws a tall, square body with a long level roof, upright corner lamps beside a wide framed grille, a bright window line that turns up round the last pane, and upright tail lamps with an arm running forward along the side. The cabin has its own upright dash, blade screens, lounge seats and second-row captain's chairs. The lamp graphics and grille mesh are simplified to plain bars and blocks. No true side view was available, so side proportions are estimated from three-quarter photos.

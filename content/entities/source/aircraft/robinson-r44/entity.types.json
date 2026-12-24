@@ -496,8 +496,8 @@
                 ],
                 "bindings": [
                   {
-                    "node": "R44-ALT-0",
-                    "source": "R44.ALT-0.available",
+                    "node": "R44-ALT-2",
+                    "source": "R44.ALT-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -510,8 +510,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "R44-ALT-2",
-                    "source": "R44.ALT-2.available",
+                    "node": "R44-ALT-0",
+                    "source": "R44.ALT-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -555,11 +555,10 @@
                   {
                     "node": "R44-ATT-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.0756,
-                    "min": -0.021599999999999998,
-                    "max": 0.021599999999999998,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -769,17 +768,21 @@
                   },
                   {
                     "node": "R44-VSI",
-                    "source": "R44.fpm",
+                    "source": "R44.climb",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
-                        -2000,
-                        -4.71238898038469
+                        -2,
+                        -4.6181412007769955
                       ],
                       [
-                        2000,
-                        1.5707963267948966
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        2,
+                        1.4765485471872026
                       ]
                     ],
                     "responseSeconds": 0.6,
@@ -803,23 +806,7 @@
                   },
                   {
                     "node": "R44-DG-card",
-                    "source": "R44.DG-card.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "R44-compass-card",
-                    "source": "R44.trueHeading",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "R44-compass-card",
-                    "source": "R44.compass-card.available",
+                    "source": "R44.DG.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -850,51 +837,183 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "R44-auxFuel-needle",
+                    "node": "R44-compass-card",
+                    "source": "R44.trueHeading",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "R44-compass-card",
+                    "source": "R44.compass.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-engine-amps",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        0.3599999999999999
+                      ],
+                      [
+                        1,
+                        0.3999999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-engine-amps",
+                    "source": "R44-engine.amps.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-engine-oil-pressure",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2
+                      ],
+                      [
+                        0.3,
+                        0.5527272727272727
+                      ],
+                      [
+                        1,
+                        0.8363636363636364
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-engine-oil-pressure",
+                    "source": "R44-engine.oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-engine-oil-temperature",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.619047619047619
+                      ],
+                      [
+                        0.3,
+                        0.30476190476190457
+                      ],
+                      [
+                        1,
+                        0.6666666666666665
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-engine-oil-temperature",
+                    "source": "R44-engine.oil-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-engine-aux-fuel",
                     "source": "R44.auxFuel",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
                         0,
-                        0.6632251157578453
+                        -2
                       ],
                       [
                         1,
-                        1.6580627893946132
+                        2
                       ]
                     ],
                     "responseSeconds": 0.5,
                     "missing": "hold"
                   },
                   {
-                    "node": "R44-auxFuel-needle",
-                    "source": "R44.auxFuel-needle.available",
+                    "node": "R44-engine-aux-fuel",
+                    "source": "R44-engine.aux-fuel.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "R44-mainFuel-needle",
+                    "node": "R44-engine-main-fuel",
                     "source": "R44.mainFuel",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
                         0,
-                        0.6632251157578453
+                        -2
                       ],
                       [
                         1,
-                        1.6580627893946132
+                        2
                       ]
                     ],
                     "responseSeconds": 0.5,
                     "missing": "hold"
                   },
                   {
-                    "node": "R44-mainFuel-needle",
-                    "source": "R44.mainFuel-needle.available",
+                    "node": "R44-engine-main-fuel",
+                    "source": "R44-engine.main-fuel.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-engine-cylinder-temperature",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2
+                      ],
+                      [
+                        0.3,
+                        0.0363636363636366
+                      ],
+                      [
+                        1,
+                        0.3636363636363633
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-engine-cylinder-temperature",
+                    "source": "R44-engine.cylinder-temperature.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -918,50 +1037,86 @@
                     "source": "power",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": -0.35
+                    "scale": -0.4
                   },
                   {
                     "node": "R44-pedal--1--1",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": 0.035
+                    "scale": 0.04
                   },
                   {
                     "node": "R44-pedal--1-1",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": -0.035
+                    "scale": -0.04
                   },
                   {
                     "node": "R44-collective-1",
                     "source": "power",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": -0.35
+                    "scale": -0.4
                   },
                   {
                     "node": "R44-pedal-1--1",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": 0.035
+                    "scale": 0.04
                   },
                   {
                     "node": "R44-pedal-1-1",
                     "source": "yawInput",
                     "property": "position",
                     "axis": "z",
-                    "scale": -0.035
+                    "scale": -0.04
                   }
                 ],
                 "derived": {
+                  "R44.knots": {
+                    "op": "multiply",
+                    "args": [
+                      "airspeed",
+                      1.9438444924406046,
+                      "R44.densityRoot"
+                    ]
+                  },
                   "R44.feet": {
                     "op": "divide",
                     "args": [
                       "altitude",
                       0.3048
+                    ]
+                  },
+                  "R44.northYaw": {
+                    "op": "subtract",
+                    "args": [
+                      3.141592653589793,
+                      "heading"
+                    ]
+                  },
+                  "R44.trueHeading": {
+                    "op": "modulo",
+                    "args": [
+                      "R44.northYaw",
+                      6.283185307179586
+                    ]
+                  },
+                  "R44.climb": {
+                    "op": "multiply",
+                    "args": [
+                      "verticalSpeed",
+                      0.19685039370078738
+                    ]
+                  },
+                  "R44.rightYawRate": {
+                    "op": "multiply",
+                    "args": [
+                      "yawRate",
+                      -1
                     ]
                   },
                   "R44.densityHeight": {
@@ -999,40 +1154,11 @@
                       "R44.padeBottom"
                     ]
                   },
-                  "R44.knots": {
-                    "op": "multiply",
-                    "args": [
-                      "airspeed",
-                      1.9438444924406046,
-                      "R44.densityRoot"
-                    ]
-                  },
-                  "R44.fpm": {
-                    "op": "multiply",
-                    "args": [
-                      "verticalSpeed",
-                      196.85039370078738
-                    ]
-                  },
                   "R44.rpmPercent": {
                     "op": "multiply",
                     "args": [
                       "rpm",
                       100
-                    ]
-                  },
-                  "R44.northYaw": {
-                    "op": "subtract",
-                    "args": [
-                      3.141592653589793,
-                      "heading"
-                    ]
-                  },
-                  "R44.trueHeading": {
-                    "op": "modulo",
-                    "args": [
-                      "R44.northYaw",
-                      6.283185307179586
                     ]
                   },
                   "R44.ambientLapse": {
@@ -1106,17 +1232,75 @@
                       "R44.mapDrop"
                     ]
                   },
-                  "R44.ALT-0.availableValue": {
+                  "R44.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "R44.fuelKg",
+                      "R44.fuelCapacity"
+                    ]
+                  },
+                  "R44.mainCapacity": {
+                    "op": "multiply",
+                    "args": [
+                      "R44.fuelCapacity",
+                      0.6171548117154813
+                    ]
+                  },
+                  "R44.auxCapacity": {
+                    "op": "subtract",
+                    "args": [
+                      "R44.fuelCapacity",
+                      "R44.mainCapacity"
+                    ]
+                  },
+                  "R44.mainRatio": {
+                    "op": "divide",
+                    "args": [
+                      "R44.fuelOnBoard",
+                      "R44.mainCapacity"
+                    ]
+                  },
+                  "R44.mainFuel": {
+                    "op": "clamp",
+                    "args": [
+                      "R44.mainRatio",
+                      0,
+                      1
+                    ]
+                  },
+                  "R44.auxKg": {
+                    "op": "subtract",
+                    "args": [
+                      "R44.fuelOnBoard",
+                      "R44.mainCapacity"
+                    ]
+                  },
+                  "R44.auxRatio": {
+                    "op": "divide",
+                    "args": [
+                      "R44.auxKg",
+                      "R44.auxCapacity"
+                    ]
+                  },
+                  "R44.auxFuel": {
+                    "op": "clamp",
+                    "args": [
+                      "R44.auxRatio",
+                      0,
+                      1
+                    ]
+                  },
+                  "R44.ALT-2.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "R44.feet",
                       -100000000000000000000
                     ]
                   },
-                  "R44.ALT-0.available": {
+                  "R44.ALT-2.available": {
                     "op": "greater",
                     "args": [
-                      "R44.ALT-0.availableValue",
+                      "R44.ALT-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1134,17 +1318,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "R44.ALT-2.availableValue": {
+                  "R44.ALT-0.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "R44.feet",
                       -100000000000000000000
                     ]
                   },
-                  "R44.ALT-2.available": {
+                  "R44.ALT-0.available": {
                     "op": "greater",
                     "args": [
-                      "R44.ALT-2.availableValue",
+                      "R44.ALT-0.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1221,7 +1405,7 @@
                   "R44.VSI.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "R44.fpm",
+                      "R44.climb",
                       -100000000000000000000
                     ]
                   },
@@ -1232,31 +1416,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "R44.DG-card.availableValue": {
+                  "R44.DG.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "R44.trueHeading",
                       -100000000000000000000
                     ]
                   },
-                  "R44.DG-card.available": {
+                  "R44.DG.available": {
                     "op": "greater",
                     "args": [
-                      "R44.DG-card.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "R44.compass-card.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "R44.trueHeading",
-                      -100000000000000000000
-                    ]
-                  },
-                  "R44.compass-card.available": {
-                    "op": "greater",
-                    "args": [
-                      "R44.compass-card.availableValue",
+                      "R44.DG.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1274,89 +1444,101 @@
                       -100000000000000000000
                     ]
                   },
-                  "R44.fuelOnBoard": {
+                  "R44-engine.amps.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "R44.fuelKg",
-                      "R44.fuelCapacity"
+                      "rpm",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.mainCapacity": {
-                    "op": "multiply",
+                  "R44-engine.amps.available": {
+                    "op": "greater",
                     "args": [
-                      "R44.fuelCapacity",
-                      0.6171548117154813
+                      "R44-engine.amps.availableValue",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.auxCapacity": {
-                    "op": "subtract",
+                  "R44-engine.oil-pressure.availableValue": {
+                    "op": "coalesce",
                     "args": [
-                      "R44.fuelCapacity",
-                      "R44.mainCapacity"
+                      "rpm",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.mainRatio": {
-                    "op": "divide",
+                  "R44-engine.oil-pressure.available": {
+                    "op": "greater",
                     "args": [
-                      "R44.fuelOnBoard",
-                      "R44.mainCapacity"
+                      "R44-engine.oil-pressure.availableValue",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.mainFuel": {
-                    "op": "clamp",
+                  "R44-engine.oil-temperature.availableValue": {
+                    "op": "coalesce",
                     "args": [
-                      "R44.mainRatio",
-                      0,
-                      1
+                      "rpm",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.auxKg": {
-                    "op": "subtract",
+                  "R44-engine.oil-temperature.available": {
+                    "op": "greater",
                     "args": [
-                      "R44.fuelOnBoard",
-                      "R44.mainCapacity"
+                      "R44-engine.oil-temperature.availableValue",
+                      -100000000000000000000
                     ]
                   },
-                  "R44.auxRatio": {
-                    "op": "divide",
-                    "args": [
-                      "R44.auxKg",
-                      "R44.auxCapacity"
-                    ]
-                  },
-                  "R44.auxFuel": {
-                    "op": "clamp",
-                    "args": [
-                      "R44.auxRatio",
-                      0,
-                      1
-                    ]
-                  },
-                  "R44.auxFuel-needle.availableValue": {
+                  "R44-engine.aux-fuel.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "R44.auxFuel",
                       -100000000000000000000
                     ]
                   },
-                  "R44.auxFuel-needle.available": {
+                  "R44-engine.aux-fuel.available": {
                     "op": "greater",
                     "args": [
-                      "R44.auxFuel-needle.availableValue",
+                      "R44-engine.aux-fuel.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "R44.mainFuel-needle.availableValue": {
+                  "R44-engine.main-fuel.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "R44.mainFuel",
                       -100000000000000000000
                     ]
                   },
-                  "R44.mainFuel-needle.available": {
+                  "R44-engine.main-fuel.available": {
                     "op": "greater",
                     "args": [
-                      "R44.mainFuel-needle.availableValue",
+                      "R44-engine.main-fuel.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "R44-engine.cylinder-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "R44-engine.cylinder-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "R44-engine.cylinder-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "R44.compass.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "R44.trueHeading",
+                      -100000000000000000000
+                    ]
+                  },
+                  "R44.compass.available": {
+                    "op": "greater",
+                    "args": [
+                      "R44.compass.availableValue",
                       -100000000000000000000
                     ]
                   }
@@ -1377,7 +1559,61 @@
                     ]
                   }
                 }
-              }
+              },
+              "displays": [
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.122,
+                    0.021
+                  ],
+                  "lines": [
+                    "118.30 121.90  110.50 113.90"
+                  ],
+                  "center": [
+                    0,
+                    0.82513,
+                    1.52062
+                  ],
+                  "normal": [
+                    0,
+                    0.59484,
+                    -0.80384
+                  ],
+                  "up": [
+                    0,
+                    0.80384,
+                    0.59484
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.084,
+                    0.018
+                  ],
+                  "lines": [
+                    "1200  ALT  FL045"
+                  ],
+                  "center": [
+                    0.012,
+                    0.78253,
+                    1.4891
+                  ],
+                  "normal": [
+                    0,
+                    0.59484,
+                    -0.80384
+                  ],
+                  "up": [
+                    0,
+                    0.80384,
+                    0.59484
+                  ]
+                }
+              ]
             },
             "engine": {
               "position": [

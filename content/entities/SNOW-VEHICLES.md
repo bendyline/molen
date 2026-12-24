@@ -37,7 +37,7 @@ repository with `node packages/entities/scripts/generate-fleet.mjs --ids=skis` (
   drives a lit lens (`headlights-lit`). It has no wipers; the animation coverage check asks a
   vehicle on runners for headlights only.
 
-Source GLBs are 2,900–7,800 triangles each (skis 3,656, snowboard 2,948, snowmobile 7,824), with
+Runtime GLBs are 2,300–7,600 triangles each (skis 3,344, snowboard 2,338, snowmobile 7,618), with
 flat PBR materials and no textures. Each type has two liveries whose paints were studied from
 linked Wikimedia Commons photographs ([source/liveries.json](source/liveries.json)): black and
 white topsheets for the skis, white and black decks for the board, trail red and trail blue for
@@ -69,7 +69,7 @@ a steady slope. With none they hold a straight line to their 38 m/s limit.
   stop on the brake, pole along the flat and scrape to a stop on bare ground.
 - `packages/entities/test/fleet.test.ts` and `test/cycles.test.ts` cover them with the rest of
   the fleet, with snow lying for the types on runners.
-- `packages/kernel/test/vehicle-snow.test.ts` covers the solver: grip, depth drag, cars held by
+- `packages/kernel/test/vehicle-snow.test.ts` covers the solver: grip, depth drag, jumps and falls, cars held by
   deep snow, ploughed roads, runners.
 - Seen with a rider in the Earth view example on Mount Rainier's north-east side
   (`?package=terrain/seattle-bellevue-sammamish/terrain-package.json&lat=46.8785&lon=-121.708&snow=2000`,

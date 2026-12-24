@@ -26,3 +26,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:GENESIS G80 (RG3) China (4).jpg](https://commons.wikimedia.org/wiki/File:GENESIS_G80_%28RG3%29_China_%284%29.jpg) — Dinkun Chen, CC BY-SA 4.0 (rear)
 - [File:Genesis G80 3.5T AWD RG3 PE Tasman Blue (10).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_3.5T_AWD_RG3_PE_Tasman_Blue_%2810%29.jpg) — Damian B Oh, CC BY-SA 4.0 (straight front, paint)
 - [File:GENESIS G80 (RG3) CHINA VERSION INTERIOR.jpg](https://commons.wikimedia.org/wiki/File:GENESIS_G80_%28RG3%29_CHINA_VERSION_INTERIOR.jpg) — Dinkun Chen, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/genesis-g80-2024.mjs`: a long hood, a roof that falls in one line to a low lifted tail, a window drawn out behind the rear door, a rising bright strip low on the doors and a bright blade on the wing. The cabin has a two-spoke wheel, a low digital cluster, a wide shallow screen and cream trim. The maker's paired lamp lines are left out: each corner has one deep lamp with square lenses, and the diamond-mesh grille is a wide flat-footed opening rather than a crest. Section shapes and the lower bumper are estimated.

@@ -1,0 +1,343 @@
+{
+  "id": "la_madeleine_paris",
+  "planId": "la_madeleine_paris",
+  "title": "La Madeleine, Paris",
+  "assetId": "molen.worldgen.structure.la_madeleine_paris",
+  "wikidataId": "Q330564",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.3244629,
+    "latitude": 48.8700249
+  },
+  "visualBrief": "The church that looks like a Roman temple: Pierre Vignon's Corinthian peristyle of 52 fluted columns begun for Napoleon's Grande Armee and consecrated in 1842, eight across and eighteen along with four more inside the south porch, on a podium of 4 m with broad flights of steps at both ends. A windowless cella with statues of saints in niches between the columns, Henri Lemaire's Last Judgement in the south pediment, a plain north pediment, bronze doors in a tall recess, and a pale green copper roof that hides three domes and shows only four skylights.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/la_madeleine_paris/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://data.geopf.fr/wms-r/wms",
+    "https://www.openstreetmap.org",
+    "https://en.wikipedia.org/wiki/La_Madeleine,_Paris",
+    "https://fr.wikipedia.org/wiki/%C3%89glise_de_la_Madeleine",
+    "https://commons.wikimedia.org/wiki/File:Façade_fronton_madeleine_Paris.jpg",
+    "https://commons.wikimedia.org/wiki/File:Église_Madeleine_Façade_principale_Paris_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:North_facade_of_Église_de_la_Madeleine,_Paris_13_June_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Église_de_la_Madeleine_(Paris)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Église_de_la_Madeleine,_façade_sud,_Paris_(36576955276).jpg",
+    "https://commons.wikimedia.org/wiki/File:La_Madeleine,_Paris,_France_(Ank_Kumar)_03.jpg",
+    "https://en.wikipedia.org/wiki/La_Madeleine,_Paris and https://fr.wikipedia.org/wiki/%C3%89glise_de_la_Madeleine"
+  ],
+  "dimensions": [
+    {
+      "fact": "Podium 4.1 m, eaves 28.1 m and ridge 36.3 m over the square; cornice 46 by 105 m; landing of the steps at 2.1 m; four skylights of about 7 m on the ridge",
+      "source": "https://data.geopf.fr/wms-r/wms"
+    },
+    {
+      "fact": "108 m long, 43 m wide; 52 Corinthian columns about 20 m high; 34 statues of saints in the niches; steps of the south front",
+      "source": "https://en.wikipedia.org/wiki/La_Madeleine,_Paris and https://fr.wikipedia.org/wiki/%C3%89glise_de_la_Madeleine"
+    },
+    {
+      "fact": "Plan of the podium, cheek walls, flights, colonnade edge and cella with its pilasters (35185831371565-73, building 35184426268878)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Column spacing 5.8 m; heights of capital, architrave, frieze and cornice as fractions between the surveyed floor and eaves",
+      "source": "https://commons.wikimedia.org/wiki/File:Façade_fronton_madeleine_Paris.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 45.7,
+    "anchor": [
+      2.3244629,
+      48.8700249
+    ],
+    "heading": -0.445865,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3237755,
+      48.8693919,
+      2.3251532,
+      48.870662
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -24,
+          -67
+        ],
+        [
+          24,
+          -67
+        ],
+        [
+          24,
+          66.5
+        ],
+        [
+          -24,
+          66.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org",
+    "notes": "Replaces the mapped church 35184426268878 with its parts. Levelled at 45.7 m in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/la_madeleine_paris/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "bronze": {
+        "slot": "door",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.6,
+        "metallic": 0.2
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.07
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        30,
+        8,
+        120
+      ],
+      "lookAt": [
+        0,
+        20,
+        40
+      ],
+      "fov": 55
+    },
+    {
+      "name": "porch",
+      "position": [
+        -26,
+        6,
+        74
+      ],
+      "lookAt": [
+        0,
+        16,
+        42
+      ],
+      "fov": 60
+    },
+    {
+      "name": "from-above",
+      "position": [
+        110,
+        75,
+        120
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-front",
+      "position": [
+        -28,
+        9,
+        -115
+      ],
+      "lookAt": [
+        0,
+        18,
+        -45
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The pediment's figures, saints and capitals are simplified shapes of the right size and place; the frieze's garlands are flat strips.",
+    "The bronze doors' reliefs, the railings round the church, the flower beds on the steps and the small stairs to the crypt are omitted.",
+    "Columns of the long sides are spaced evenly; the interior is not modelled.",
+    "The real square lies at 35 m; the engine's elevation tiles, which contain the buildings, put it at 43-48 m, so the site is levelled at 45.7 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23,
+      -1.399999976158142,
+      -64.3499984741211
+    ],
+    "max": [
+      23,
+      36.75,
+      64.3499984741211
+    ]
+  },
+  "size": [
+    46,
+    38.14999997615814,
+    128.6999969482422
+  ],
+  "mesh": {
+    "triangles": 43191,
+    "vertices": 90123,
+    "materials": 5,
+    "bytes": 3765988,
+    "sha256": "sha256:02517f109f19fe062964842e030bef5c3b622c217688a3ea3e2be2bceb252f15"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

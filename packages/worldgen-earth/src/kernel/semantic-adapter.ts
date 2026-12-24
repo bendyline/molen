@@ -13,6 +13,7 @@ import {
   type TerrainBuildingFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  transportKind,
   waterwayWidth,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -53,6 +54,7 @@ import {
   associateBuildingUses,
   type BuildingUseEvidence,
   buildingNightRow,
+  useStyleClass,
 } from './building-use';
 import { applyBusinessAppearance, associateBusinesses } from './businesses';
 import { type ContainerYardsAround, containerYards } from './container-yards';
@@ -71,7 +73,7 @@ import {
 } from './floating-homes';
 import { batchGroundCrowns, pavedOpenGroundGate } from './ground-crowns';
 import { corridor } from './infill-geometry';
-import { keepClearFor, roadsideIndex } from './keep-clear';
+import { GARAGE_CLEAR_REACH, keepClearFor, roadsideIndex } from './keep-clear';
 import {
   contextLabelForPolygon,
   isCemeteryOutline,
@@ -85,29 +87,35 @@ import {
   MAP_OVERRIDE_TRIM_TAG,
   MAP_OVERRIDE_WALL_TAG,
 } from './map-override-tags';
+import { mappedAppearance } from './mapped-appearance';
 import {
   mappedPropExclusions,
   mappedPropRequests,
   overrideBoardRequests,
   overridePropRequests,
 } from './mapped-props';
+import { observedCanopy } from './observed-canopy';
 import { applyParkingStructure, associateParkingStructures } from './parking-structures';
 import { associatePartyWalls, isAttached, type PartyWalls } from './party-walls';
 import type { PlacesContent } from './places';
 import { type RegionResolver, regionScatterId, regionStyleRules } from './region';
 import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
+import { applyRegionalDeck } from './regional-decks';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
 import { roadsideBoards } from './roadside-boards';
+import { streetFronts } from './street-fronts';
 import { streetTreeRequests } from './street-trees';
+import { buildsTemples, templePrecincts } from './temple-precincts';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
   buildingClipBuffer,
   PROTOMAPS_TILE_BUFFER,
 } from './tile-edges';
+import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from './town-setting';
 import { turfRequestFromTile } from './turf';
-import { worshipCrowns } from './worship';
+import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
 
 export interface TileGeometry {
   level: number;
@@ -129,6 +137,11 @@ export interface SemanticAdapterOptions {
   buildingInfill?: boolean | BuildingInfillOptions;
   /** Additional occupied map polygons, e.g. original footprints replaced by landmarks. */
   buildingInfillExclusions?: TerrainSemanticPolygon[];
+  /**
+   * The ground placed landmarks stand on, which the map may not know: plants keep farther from it
+   * than from an ordinary building (`SCATTER_LANDMARK_CLEARANCE`).
+   */
+  landmarkGround?: TerrainSemanticPolygon[];
   pack: ResolvedStylePack;
   atlas?: RegionAtlasDoc;
   regions?: RegionResolver;
@@ -229,6 +242,15 @@ export const ATTACHED_LABEL = 'attached';
  */
 export const SHOP_SHELL_CLASS = 'shop_shell';
 
+/** The styles of a region's construction family, by id. */
+const FAMILY_STYLE = /\.regional\./;
+
+/**
+ * Up to this footprint the houses of a core's street are one builder's row, alike in bays, walls
+ * and roof, m². It is where architecture-styles.mjs splits a plot from a block.
+ */
+const SAME_BUILDER_AREA = 140;
+
 /** Scatter label for ground that no mapped landcover or land-use polygon covers. */
 export const OPEN_GROUND_LABEL = 'open_ground';
 
@@ -316,12 +338,13 @@ export function scatterRequestFromTile(
   }
   for (const feature of tile.transportation) {
     if (feature.tunnel === true) continue;
+    const kind = transportKind(feature) === 'path' ? 'paths' : 'roads';
     for (const line of feature.lines) {
       exclusions.push({
         polyline: line.map((point): Vec2 => [point[0] * size, point[1] * size]),
         width: roadWidth(feature.class, feature.width),
         radius: avoid.roads,
-        kind: 'roads',
+        kind,
       });
     }
   }
@@ -340,6 +363,51 @@ export function scatterRequestFromTile(
 }
 
 /**
+ * The most storeys the styles of a place's dense centre are guessed at, by their shares, and at
+ * least `own` (its region's flats): a city's blocks are often taller than its region's (a
+ * Haussmann block in a country of three-storey streets).
+ */
+function coreGuessStoreys(
+  options: SemanticAdapterOptions,
+  x: number,
+  z: number,
+  own: number,
+): number {
+  const request: BuildingRequest = {
+    identity: 'f:core-storeys',
+    labels: ['apartments'],
+    setting: CORE_SETTING,
+    outline: STOREY_GUESS_OUTLINE,
+  };
+  const rule = selectRule(options.environment?.stylesAt(x, z) ?? [], request);
+  let storeys = 0;
+  let shares = 0;
+  for (const { style, weight } of rule?.variants ?? []) {
+    const guess = options.pack.archstyles[style]?.massing.heightFallback.at(-1)?.levels?.max;
+    if (guess === undefined) continue;
+    storeys += guess * weight;
+    shares += weight;
+  }
+  return shares > 0 ? Math.max(own, Math.round(storeys / shares)) : own;
+}
+
+/** A block of flats of an ordinary size, as a region's guess is asked for. */
+const STOREY_GUESS_OUTLINE: Vec2[] = [
+  [-15, 0],
+  [15, 0],
+  [15, 27],
+  [-15, 27],
+];
+
+/** The rule a building matches, or undefined for none. */
+function selectRule(rules: readonly StyleRule[], request: BuildingRequest): StyleRule | undefined {
+  if (rules.length === 0) return undefined;
+  return rules[
+    selectStyle(rules, buildingMetrics(request, analyzeFootprint(request.outline)), '').ruleIndex
+  ];
+}
+
+/**
  * The most storeys the region at a point guesses for one of its own blocks of flats: its towns'
  * ordinary upper bound, read off the style its rules give such a block. A pack with no word on
  * it leaves the default.
@@ -349,12 +417,7 @@ function regionalGuessStoreys(options: SemanticAdapterOptions, x: number, z: num
     identity: 'f:regional-storeys',
     labels: ['apartments'],
     context: 'residential',
-    outline: [
-      [-15, 0],
-      [15, 0],
-      [15, 27],
-      [-15, 27],
-    ],
+    outline: STOREY_GUESS_OUTLINE,
   };
   const rules = [
     ...(options.environment?.at(x, z).buildings ?? []),
@@ -397,11 +460,31 @@ const INFILL_STYLE_OUTLINE: Vec2[] = [
 ];
 
 /**
+ * How the unmapped blocks of a listed downtown are laid out: as rows at the back of the footway,
+ * whatever share of them its region builds so. Yards are for the town round it: the middle of
+ * Dakar was bungalows behind garden walls. All of them, since a block draws its pattern whole:
+ * a share left over is not a house here and there but a street of gardens.
+ */
+const DOWNTOWN_LOTS = { rows: 1, setback: { min: 0, max: 0.4 } };
+
+/** The storeys a style has where nothing says how many: its last rule, for a plot of any size. */
+function plotStoreys(style: ArchStyleDoc): { min: number; max: number } | undefined {
+  const { heightFallback } = style.massing;
+  return (heightFallback.find((rule) => rule.when?.areaMax !== undefined) ?? heightFallback.at(-1))
+    ?.levels;
+}
+
+/**
  * The style of an invented lot, as a mapped building of its use would be styled where it stands.
  * The infill asks once per lot and once per block for every frontage slot, tens of thousands of
  * times on a zoom-13 tile, but the answer only depends on the region, the regional profile's
  * rules, the use and the block: one tile remembers it by those, and measures the fixed outline
  * once per use (measuring it was most of each answer).
+ *
+ * In the middle of a listed city (`RegionalEnvironment.downtownAt`) a shop or a house of a row is
+ * one of the city's own styles, at that style's height, as the mapped plots beside it are. Half
+ * of Delhi's or Dakar's old streets are invented, and they were all their region's plain houses.
+ * A house is asked for first, for its block's pattern: there, that is `DOWNTOWN_LOTS`.
  */
 function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions): InfillStyleAt {
   const metrics = new Map<string, BuildingMetrics>();
@@ -412,7 +495,10 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
   return (point, use, identity) => {
     const world: Vec2 = [geom.originX + point[0], geom.originZ + point[1]];
     const region = options.regions?.resolve(...world);
-    const regional = options.environment?.at(...world).buildings;
+    const downtown = options.environment?.downtownAt(...world) === true;
+    const city = downtown && use !== 'house' ? options.environment?.stylesAt(...world) : undefined;
+    // A city's rules and its region's are different lists, so either tells the answers apart.
+    const regional = city?.length ? city : options.environment?.at(...world).buildings;
     let byRules = chosen.get(region);
     if (byRules === undefined) {
       byRules = new Map();
@@ -423,7 +509,7 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       styles = new Map();
       byRules.set(regional, styles);
     }
-    const key = `${use}|${identity}`;
+    const key = `${use}${downtown ? '|downtown' : ''}|${identity}`;
     if (styles.has(key)) return styles.get(key);
     let measured = metrics.get(use);
     if (measured === undefined) {
@@ -437,8 +523,24 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       measured = buildingMetrics(request, analyzeFootprint(request.outline));
       metrics.set(use, measured);
     }
+    if (city?.length) {
+      const { levels: _, ...plot } = measured;
+      const placed = selectStyle(
+        city,
+        { ...plot, setting: DOWNTOWN_SETTING },
+        options.pack.root.defaults.style,
+        `f:${identity}`,
+      );
+      const doc = placed.ruleIndex < 0 ? undefined : options.pack.archstyles[placed.style];
+      if (doc !== undefined && !FAMILY_STYLE.test(placed.style)) {
+        const levels = plotStoreys(doc);
+        const style = levels === undefined ? doc : { ...doc, lots: { ...doc.lots, levels } };
+        styles.set(key, style);
+        return style;
+      }
+    }
     const rules = [
-      ...(regional ?? []),
+      ...(options.environment?.at(...world).buildings ?? []),
       ...(options.atlas ? regionStyleRules(options.atlas, region) : []),
       ...options.pack.root.defaults.rules,
     ];
@@ -448,7 +550,11 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       options.pack.root.defaults.style,
       `f:${identity}`,
     );
-    const style = options.pack.archstyles[selected.style];
+    const own = options.pack.archstyles[selected.style];
+    const style =
+      downtown && use === 'house' && own !== undefined
+        ? { ...own, lots: { ...own.lots, ...DOWNTOWN_LOTS } }
+        : own;
     styles.set(key, style);
     return style;
   };
@@ -606,13 +712,13 @@ export function semanticTileToBatch(
   }
   // How tall an unmeasured building may be guessed here: what the region's own flats are
   // guessed at, or what the place's measured buildings reach where the map has enough of them.
-  const regionalStoreys = regionalGuessStoreys(
-    options,
-    geom.originX + geom.size / 2,
-    geom.originZ + geom.size / 2,
-  );
+  // A dense centre has a guess of its own, and the district prior speaks only of dense ground.
+  const middle: Vec2 = [geom.originX + geom.size / 2, geom.originZ + geom.size / 2];
+  const regionalStoreys = regionalGuessStoreys(options, middle[0], middle[1]);
+  const coreStoreys = coreGuessStoreys(options, middle[0], middle[1], regionalStoreys);
   const storeyCeiling = guessCeiling(tile, geom.size, regionalStoreys);
-  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], geom.size, regionalStoreys);
+  const coreCeiling = Math.max(storeyCeiling, coreStoreys);
+  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], geom.size, coreStoreys);
   const infillById = new Map(inferred.map((feature) => [feature.id, feature.infill]));
   const buffer = buildingClipBuffer(tile, geom.level, options.buffer ?? PROTOMAPS_TILE_BUFFER);
   const size = geom.size;
@@ -652,7 +758,7 @@ export function semanticTileToBatch(
       options,
       ground,
       buffer,
-      storeyCeiling,
+      coreCeiling,
     );
     const pieces = split.full;
     standIns = split.standIns;
@@ -685,6 +791,24 @@ export function semanticTileToBatch(
     const partyWalls: ReadonlyMap<BuildingPiece, PartyWalls> = tile.buildingsGeneralized
       ? new Map()
       : associatePartyWalls(mapped, size);
+    // The rest of a temple's halls, where the region builds temples its own way.
+    const [middleX, middleZ] = [geom.originX + size / 2, geom.originZ + size / 2];
+    const precinct: ReadonlySet<BuildingPiece> =
+      finest && buildsTemples(options.environment?.at(middleX, middleZ)?.buildings)
+        ? templePrecincts(
+            tile,
+            mapped,
+            buildingUses,
+            size,
+            (piece) =>
+              contextLabelForPolygon(
+                piece.polygon,
+                ringCentroid(piece.polygon.outer),
+                tile.landcover,
+              ),
+            (piece, area) => isAttached(partyWalls.get(piece), area),
+          )
+        : new Set();
     // Houses moored out on the water, read before any use or tenant: a floating home with an
     // office or a shop on it is still a houseboat.
     const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
@@ -695,6 +819,10 @@ export function semanticTileToBatch(
     // footprints are merged blocks, not walls.
     const roadside =
       tile.buildingsGeneralized || pieces.length === 0 ? undefined : roadsideIndex(tile, size);
+    // How dense the town is round each footprint, for the styles of its centre, and which walls of
+    // a dressed building in a row face the street.
+    const settingAt = townSettings(mappedTile, geom);
+    const streetEdgesOf = streetFronts(tile, mapped, size);
     for (const piece of pieces) {
       const { feature, labels, polygon: source, polygonIndex } = piece;
       const host = isMapOverrideFeature(feature);
@@ -730,7 +858,8 @@ export function semanticTileToBatch(
               ...(infill.yard ? { yard: infill.yard } : {}),
               groundOutline: infill.groundOutline,
               ...(infill.style ? { style: infill.style } : {}),
-              ...(infill.partyEdges ? { partyEdges: infill.partyEdges } : {}),
+              // A row's lot is laid out from its front edge back (frontage-infill.ts).
+              ...(infill.partyEdges ? { partyEdges: infill.partyEdges, streetEdges: [0] } : {}),
             }
           : {}),
         ...(piece.groundPolygon !== undefined
@@ -750,7 +879,10 @@ export function semanticTileToBatch(
       };
       // A building raised off the ground (a skybridge) has nothing at street level to keep back.
       if (roadside !== undefined && !((feature.minHeight ?? 0) > RAISED_OFF_THE_STREET)) {
-        const keepClear = keepClearFor(roadside, polygon);
+        // A garage's ramp reaches farther out from its wall than anything a style builds.
+        const keepClear = parkingStructures.has(piece)
+          ? keepClearFor(roadside, polygon, GARAGE_CLEAR_REACH)
+          : keepClearFor(roadside, polygon);
         if (keepClear !== undefined) request.keepClear = keepClear;
       }
       // Neither the map nor a host says how tall: the style's guess stays within its town.
@@ -799,13 +931,7 @@ export function semanticTileToBatch(
       }
       const use = buildingUses.get(piece);
       const parkingStructure = parkingStructures.get(piece);
-      // Named before the rules run, so a region's own place of worship can be chosen.
       const worship = use?.use === 'place_of_worship' && parkingStructure === undefined;
-      if (worship)
-        request.labels = [
-          'place_of_worship',
-          ...request.labels.filter((label) => label !== 'place_of_worship'),
-        ];
       // A storey count on a place of worship, the map's or a district's guess, counts ordinary
       // storeys, as a distant shell reads it: it says how tall the hall stands, and the style's
       // hall storeys are fitted within that height. Counted as hall storeys, a district's five
@@ -819,39 +945,98 @@ export function semanticTileToBatch(
         geom.originX + centroidUv[0] * size,
         geom.originZ + centroidUv[1] * size,
       ];
+      // A point of interest's own word for the faith, else the building's class. Named before the
+      // rules run, so a region's own place of worship can be chosen.
+      const faith = worship
+        ? (use?.detail ?? worshipReligion(labels, options.regions?.resolve(world[0], world[1])?.id))
+        : undefined;
+      if (worship) request.labels = worshipLabels(request.labels, faith);
+      else if (use === undefined && precinct.has(piece))
+        request.labels = [
+          'temple',
+          ...request.labels.filter((label) => label !== 'building' && label !== ATTACHED_LABEL),
+        ];
       const regional = options.environment?.at(world[0], world[1]);
+      // The styles of the place's periods are for buildings the map knows. An invented lot is a
+      // house of its region, and a host's building is what its host says.
+      const styles =
+        host || infill !== undefined || request.labels.includes('inferred')
+          ? []
+          : (options.environment?.stylesAt(world[0], world[1]) ?? []);
+      if (styles.length > 0) {
+        const setting = options.environment?.downtownAt(world[0], world[1])
+          ? DOWNTOWN_SETTING
+          : settingAt(centroidUv[0], centroidUv[1], areaM2, request.identity);
+        if (setting !== undefined) {
+          request.setting = setting;
+          if (request.fallbackLevelsMax !== undefined) request.fallbackLevelsMax = coreCeiling;
+        }
+      }
       const street =
         !host && decision.mode !== 'clipped' && regional?.architectureProfile !== undefined
           ? streetIdentityFor(world[0], world[1], geom.metersPerUnit, request.identity)
           : undefined;
       if (street !== undefined && infill !== undefined) request.streetIdentity = street;
+      // Whether the place built it in a named architectural style, not its family's plain ones.
+      let placed = false;
       if (
         request.style === undefined &&
         ((straddles && atlas !== undefined && options.regions !== undefined) ||
           options.environment !== undefined)
       ) {
         const region = options.regions?.resolve(world[0], world[1]);
-        const rules = [
-          ...(regional?.buildings ?? []),
-          ...(atlas !== undefined ? regionStyleRules(atlas, region) : []),
-          ...packRules,
-        ];
         const analysis = analyzeFootprint(outline, holes);
-        const selected = selectStyle(
-          rules,
-          buildingMetrics(request, analysis),
+        const metrics = buildingMetrics(request, analysis);
+        // The place's own styles first. What the building is for counts there as its class: its
+        // family's rules and `applyBuildingUse` have their own ways with a use.
+        const useClass =
+          styles.length > 0
+            ? useStyleClass(use, {
+                area: areaM2,
+                attached,
+                ...(height !== undefined ? { height } : {}),
+              })
+            : undefined;
+        let selected = selectStyle(
+          styles,
+          useClass === undefined
+            ? metrics
+            : { ...metrics, labels: [useClass, ...metrics.labels.filter((l) => l !== useClass)] },
           packFallback,
           street ?? request.identity,
         );
+        let rules = styles;
+        let own = styles.length;
+        if (selected.ruleIndex < 0) {
+          own = regional?.buildings?.length ?? 0;
+          rules = [
+            ...(regional?.buildings ?? []),
+            ...(atlas !== undefined ? regionStyleRules(atlas, region) : []),
+            ...packRules,
+          ];
+          selected = selectStyle(rules, metrics, packFallback, street ?? request.identity);
+        } else placed = !FAMILY_STYLE.test(selected.style);
         request.style = selected.style;
         if (
           street !== undefined &&
           selected.ruleIndex >= 0 &&
-          selected.ruleIndex < (regional?.buildings?.length ?? 0) &&
-          rules[selected.ruleIndex]?.variants?.length
+          selected.ruleIndex < own &&
+          rules[selected.ruleIndex]?.variants?.length &&
+          // A terrace was built in one go. The blocks of a centre share their period, and each
+          // has its own builder's bays, walls and roof.
+          (request.setting === undefined || areaM2 < SAME_BUILDER_AREA)
         )
           request.streetIdentity = street;
+        if (
+          walls !== undefined &&
+          options.pack.archstyles[selected.style]?.facade.details?.ornament !== undefined
+        ) {
+          const streetEdges = streetEdgesOf(piece, walls.edges);
+          if (streetEdges !== undefined) request.streetEdges = streetEdges;
+        }
       }
+      // The style its region gave it, before a business or a use gives it a worldwide one.
+      const regionStyle = request.style;
       // None of these maps holds a host's piece (see `mapped`).
       const occupants = businesses.get(piece);
       if (occupants !== undefined)
@@ -865,7 +1050,9 @@ export function semanticTileToBatch(
           options.places?.signs,
           // A region that builds its shops as store shells says so with a rule for the class;
           // there every low building with a business is a store, in a row or not.
-          regional?.buildings?.some((rule) => rule.when?.class?.includes(SHOP_SHELL_CLASS))
+          // A town's centre is not such a street: its shops are the ground floors of its blocks.
+          request.setting === undefined &&
+            regional?.buildings?.some((rule) => rule.when?.class?.includes(SHOP_SHELL_CLASS))
             ? undefined
             : {
                 attached,
@@ -882,17 +1069,25 @@ export function semanticTileToBatch(
         applyBuildingUse(request, use, options.pack.archstyles, {
           area: areaM2,
           attached,
+          placed,
           ...(height !== undefined ? { height } : {}),
         });
         if (worship) {
-          const crowns = worshipCrowns(
-            use.detail,
-            options.regions?.resolve(world[0], world[1])?.id,
-            areaM2,
-          );
+          const region = options.regions?.resolve(world[0], world[1])?.id;
+          const crowns = worshipCrowns(faith, region, areaM2);
           if (crowns.length > 0) request.crown = crowns;
         }
       }
+      if (feature.appearance !== undefined && !host) {
+        const appearance = mappedAppearance(
+          feature.appearance,
+          options.pack.archstyles[request.style ?? ''],
+          options.pack.materials,
+          request.identity,
+        );
+        if (appearance !== undefined) request.appearance = appearance;
+      }
+      if (!host) applyRegionalDeck(request, regionStyle, options.pack.archstyles);
       // Whose windows these are, for how many are lit by the hour.
       const row = buildingNightRow(use?.use);
       if (row !== 'home') request.night = { row };
@@ -901,7 +1096,7 @@ export function semanticTileToBatch(
         stackCandidates.push({
           request,
           area: areaM2,
-          ...(worship && use?.detail !== undefined ? { religion: use.detail } : {}),
+          ...(faith !== undefined ? { religion: faith } : {}),
           ...(levelsFromHeight ? { levelsFromHeight } : {}),
         });
     }
@@ -936,9 +1131,12 @@ export function semanticTileToBatch(
       : {
           ...composedEnvironment,
           crowns: batchGroundCrowns(tile, geom),
-          // The paving gate first: it is cheaper than the regional polygon lookup.
+          ...observedCanopy(tile, size),
+          // The paving gate first: it is cheaper than the regional polygon lookup. Trees that were
+          // seen stand, paved ground or not.
           acceptsRule: (rule: ScatterRule, x: number, z: number) =>
-            pavedGate(rule, x, z) && (regionalGate?.(rule, x, z) ?? true),
+            ((rule.canopy !== undefined && tile.canopy !== undefined) || pavedGate(rule, x, z)) &&
+            (regionalGate?.(rule, x, z) ?? true),
         };
   const ecologicalRegions = options.environment?.ecology?.intersecting(tileBounds);
   const profileAtCenter = options.environment?.at(
@@ -961,6 +1159,15 @@ export function semanticTileToBatch(
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
     scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
     scatter.exclusions.push(...yards.exclusions);
+    for (const polygon of options.landmarkGround ?? []) {
+      const { outline, holes } = toMeters(polygon, size);
+      scatter.exclusions.push({
+        ring: outline,
+        ...(holes.length > 0 ? { holes } : {}),
+        radius: 0,
+        kind: 'landmarks',
+      });
+    }
     for (const feature of inferred) {
       const access = feature.infill.access;
       scatter.exclusions.push({

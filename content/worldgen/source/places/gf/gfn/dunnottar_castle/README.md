@@ -15,7 +15,7 @@ Three existing256-square graphs supply weathered limestone, granite and gravel w
 
 ## Model and axes
 
-14,200 triangles; 42,600 vertices; 5 material groups; 1,707,212 bytes. Native bounds: -94.199, -5.225, -73.425 to 92.331, 43.600, 72.285. Source hash: `sha256:b5fa7321733aa3550ca731296b939d18fab85d04044b50a5ef866a0fd92b902e`.
+14,200 triangles; 42,600 vertices; 5 material groups; 1,707,212 bytes. Native bounds: -94.199, -5.225, -73.425 to 92.331, 43.600, 72.285. Source hash: `sha256:90364bb34307b3375ceb2f6cca24d20434490ba67f69e76ed7731873293c4ae0`.
 
 {"x":"ENE toward palace and sea","y":"up","z":"SSE along coastal flank"}
 

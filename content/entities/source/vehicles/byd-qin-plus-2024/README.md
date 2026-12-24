@@ -25,3 +25,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [BYD Qin Plus DM-i 2021061904](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061904.jpg) — Evnerd, CC BY-SA 4.0 (rear three-quarter)
 - [BYD Qin Plus DM-i 2021061905](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061905.jpg) — Evnerd, CC BY-SA 4.0 (rear)
 - [BYD Qin Plus DM-i facelift 003](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_facelift_003.jpg) — JustAnotherCarDesigner, CC0 (dashboard, later facelift)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/byd-qin-plus-2024.mjs`: a high short tail, a roof that runs almost to it, a window drawn out to a kick behind the rear door, a wide studded mouth that is broadest low down, and a dark strip joining smoked tail lamps. The cabin has a flat digital cluster, a large upright screen and pale trim on a dark dash. The mouth, the lamp blades and the wing blades are plain shapes, without the maker's scale pattern, knot tail lamps or lettering. The nose and the lower bumper are simplified, and section shapes are estimated.

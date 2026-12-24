@@ -86,6 +86,8 @@ interface ReportOptions {
   canvas: { width: number; height: number };
   terrain?: TerrainPyramidStreamPressure | undefined;
   worldgenCacheBytes?: number | undefined;
+  /** The worldgen's `materialLayerBytes()`: textures no material names, so no walk finds them. */
+  materialLayerBytes?: number | undefined;
   semanticCache?: SharedEarthWorkers['semanticCache'];
   buildings?: BuildingDetailBudget | undefined;
 }
@@ -193,6 +195,7 @@ export function earthResourceReport(options: ReportOptions): EarthResourceReport
       for (const material of mesh.material) inspect(owner, material);
     } else if (mesh.material) inspect(owner, mesh.material);
   });
+  if (options.materialLayerBytes) ownerFor('buildings').textureBytes += options.materialLayerBytes;
   const total: ResourceOwner = { cpuBufferBytes: 0, gpuBufferBytes: 0, textureBytes: 0 };
   for (const owner of Object.values(owners)) {
     total.cpuBufferBytes += owner.cpuBufferBytes;

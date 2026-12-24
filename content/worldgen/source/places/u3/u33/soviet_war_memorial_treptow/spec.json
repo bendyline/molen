@@ -1,0 +1,388 @@
+{
+  "id": "soviet_war_memorial_treptow",
+  "planId": "soviet_war_memorial_treptow",
+  "title": "Soviet War Memorial (Treptower Park)",
+  "assetId": "molen.worldgen.structure.soviet_war_memorial_treptow",
+  "wikidataId": "Q48441",
+  "category": "memorial",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.471937,
+    "latitude": 52.48614
+  },
+  "visualBrief": "The Soviet war memorial and military cemetery of 1949 in Treptower Park, Berlin. Two lowered flags of red granite, each with a bronze soldier kneeling before it, frame the terrace above a sunken field. Down the field lie five hedged common graves with bronze wreaths in a mosaic border, and on the raised sides stand sixteen white limestone sarcophagi with carved scenes between long grass graves. At the far end a grass mound carries a long stair, a round limestone mausoleum with a relief band, and the 12 m bronze soldier who holds a child on his left arm and a lowered sword over a broken swastika.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u33/soviet_war_memorial_treptow/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Sowjetisches_Ehrendenkmal_Klemm_Gesamtansicht.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sowjetisches_Ehrendenkmal_Klemm_Russischer_Soldat.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_Treptower_Park-_Sowjet_Monument.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_Treptower_Park_-_Main_Statue.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sovjet_war_memorial_treptower_park_berlin.JPG",
+    "https://commons.wikimedia.org/wiki/File:2011-09-09_135358_Sowjetisches_Ehrenmal_im_Treptower_Park.jpg",
+    "https://www.openstreetmap.org/way/442879072",
+    "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Treptower_Park)",
+    "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Treptower_Park)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the field, the mound (radius 30 m), the mausoleum (9 m high), the sixteen cenotaphs (4.6 by 1.6 m, 2.5 m high), the five graves (32 by 27 m), the flags (14 m high, 21 m long), the stairs with their step counts (55 on the mound, 12 to the field, 8 to the sides, 4 outside) and the kneeling soldiers: ways 142701713, 142701730, 142701784, 142701792, 1002636043, 352057084, 352058802 to 352058816, 142701696 to 142701703, 442880097 to 442880106",
+      "source": "https://www.openstreetmap.org/way/442879072"
+    },
+    {
+      "fact": "Bronze soldier 12 m high and 70 tonnes; 16 stone sarcophagi with reliefs; opened 8 May 1949; architect Yakov Belopolsky, sculptor Yevgeny Vuchetich",
+      "source": "https://en.wikipedia.org/wiki/Soviet_War_Memorial_(Treptower_Park)"
+    },
+    {
+      "fact": "Mound, mausoleum and statue together about 30 m",
+      "source": "https://de.wikipedia.org/wiki/Sowjetisches_Ehrenmal_(Treptower_Park)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 36.8,
+    "anchor": [
+      13.471937,
+      52.48614
+    ],
+    "heading": -2.205573,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.4682149,
+      52.4857021,
+      13.472655,
+      52.4879433
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -49,
+          0
+        ],
+        [
+          -47.3,
+          -12.7
+        ],
+        [
+          -42.4,
+          -24.5
+        ],
+        [
+          -34.6,
+          -34.6
+        ],
+        [
+          -24.5,
+          -42.4
+        ],
+        [
+          -12.7,
+          -47.3
+        ],
+        [
+          0,
+          -49
+        ],
+        [
+          12.7,
+          -47.3
+        ],
+        [
+          24.5,
+          -42.4
+        ],
+        [
+          34.6,
+          -34.6
+        ],
+        [
+          42.4,
+          -24.5
+        ],
+        [
+          47.3,
+          -12.7
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          49,
+          259.5
+        ],
+        [
+          38.5,
+          259.5
+        ],
+        [
+          38.5,
+          285
+        ],
+        [
+          -39,
+          285
+        ],
+        [
+          -39,
+          259.5
+        ],
+        [
+          -49,
+          259.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped mausoleum, and the paved field with the graves and the terrace of the flags, which the model draws, so that no trees grow in them."
+    },
+    "source": "https://www.openstreetmap.org/way/442879072",
+    "notes": "The axis of the mausoleum stands at the anchor and +Z runs down the field to the flags, as mapped. The elevation data here follows the tree tops, so the field is graded level and the terrace of the flags 1.6 m above it in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u33/soviet_war_memorial_treptow/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "red": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.72
+      },
+      "bronze": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.25
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "soldier-and-mausoleum",
+      "position": [
+        14,
+        24,
+        48
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "field-from-the-flags",
+      "position": [
+        0,
+        34,
+        345
+      ],
+      "lookAt": [
+        0,
+        2,
+        190
+      ],
+      "fov": 45
+    },
+    {
+      "name": "flag-and-kneeling-soldier",
+      "position": [
+        -22,
+        12,
+        305
+      ],
+      "lookAt": [
+        6,
+        7,
+        262
+      ],
+      "fov": 45
+    },
+    {
+      "name": "mound-from-behind",
+      "position": [
+        -70,
+        55,
+        -80
+      ],
+      "lookAt": [
+        0,
+        6,
+        60
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights of the mound, terraces and drum are worked out from step counts, the published total of about 30 m and photographs; they are not surveyed.",
+    "The figures are simplified bronzes in the right pose and size. The carved scenes of the sarcophagi and the relief band are reduced to rows of figures, wreaths and stars; inscriptions, the emblem on the flags and the mosaic patterns are left out.",
+    "The step between the field and the raised sides is not mapped; its line is estimated from photographs. The avenue to the entrance arches and the statue of the grieving mother are not part of the model.",
+    "Colours are estimated from daylight photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -47.529998779296875,
+      -1.2000000476837158,
+      -47.5
+    ],
+    "max": [
+      47.529998779296875,
+      30.25,
+      283.29998779296875
+    ]
+  },
+  "size": [
+    95.05999755859375,
+    31.450000047683716,
+    330.79998779296875
+  ],
+  "mesh": {
+    "triangles": 13038,
+    "vertices": 25982,
+    "materials": 5,
+    "bytes": 1094984,
+    "sha256": "sha256:2027aba031536cd77ae9e6250e38473e5b5adbad4241199a8171748b8bfc4ba1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

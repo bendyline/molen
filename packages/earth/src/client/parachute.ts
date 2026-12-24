@@ -13,6 +13,7 @@
 // Ported from the World Explorer sample (examples/world-explorer/src/world-parachute.ts), which
 // keeps its own copy. Related: earth-view.ts (eject, the parachute frame), aircraft.ts (bailOut).
 
+import { MOVING_CASTERS } from '@bendyline/molen-client';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import type { VehicleCameraPose } from '@bendyline/molen-client/vehicles';
 import {
@@ -287,6 +288,7 @@ export class EarthParachute {
     private readonly figureStyle: FigureStyle = 'classic',
   ) {
     this.object.name = 'earth:parachute';
+    this.object.userData[MOVING_CASTERS] = true;
     this.object.visible = false;
     this.build();
     root.add(this.object);

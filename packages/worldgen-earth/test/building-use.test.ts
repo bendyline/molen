@@ -245,6 +245,33 @@ describe('building use', () => {
     expect(itself?.shared).toBeUndefined();
   });
 
+  it("believes a building's own class where no point of interest names it", () => {
+    for (const [subclass, use] of [
+      ['church', 'place_of_worship'],
+      ['mosque', 'place_of_worship'],
+      ['religious', 'place_of_worship'],
+      ['school', 'school'],
+      ['education', 'school'],
+      ['hospital', 'hospital'],
+      ['hotel', 'hotel'],
+      ['museum', 'museum'],
+    ] as const)
+      expect(classify([building('a', 30, { subclass })], []), subclass).toBe(use);
+    // A chapel is one at a chapel's size; a school's shed is not a school.
+    expect(classify([building('a', 5, { subclass: 'chapel' })], [])).toBe('place_of_worship');
+    expect(classify([building('a', 5, { subclass: 'school' })], [])).toBeUndefined();
+  });
+
+  it('takes flats and offices at their word, whatever land they stand on', () => {
+    const block = (subclass: string, height: number, context?: string) =>
+      classify([building('a', 20, { subclass, height })], [], context);
+    expect(block('apartments', 60, 'commercial')).toBe('apartment_tower');
+    expect(block('apartments', 20, 'commercial')).toBe('apartments');
+    expect(block('office', 30, 'residential')).toBe('office');
+    // A hall of residence on a campus is flats, not a teaching block.
+    expect(block('dormitory', 20, 'university')).toBe('apartments');
+  });
+
   it('leaves the great majority of ordinary buildings to the style rules', () => {
     expect(classify([building('a', 8)], [], 'residential')).toBeUndefined();
     expect(classify([building('a', 30)], [])).toBeUndefined();
@@ -318,6 +345,43 @@ describe('applying a use', () => {
     );
     expect(garage.buildings[0]?.parking).toBeDefined();
     expect(garage.buildings[0]?.labels).not.toContain('hotel');
+  });
+  it("keeps an old town's own building for a hotel, an office or a museum", () => {
+    const italian = 'molen.worldgen.regional.mediterranean.commercial';
+    const styled = (
+      style: string,
+      evidence: Parameters<typeof applyBuildingUse>[1],
+      scale: { area: number; height?: number },
+    ) => {
+      const built = { ...request(), style };
+      applyBuildingUse(built, evidence, pack.archstyles, scale);
+      expect(built.labels[0]).toBe(evidence.use);
+      expect(built.interiorLabels?.[0]).toBe(evidence.use);
+      return built.style;
+    };
+    const hotel = { use: 'hotel', source: 'identity' } as const;
+    // A hotel on the Grand Canal, and an office argued from its height, stand under clay tiles.
+    expect(styled(italian, hotel, { area: 1400, height: 19 })).toBe(italian);
+    expect(styled(italian, hotel, { area: 1400 })).toBe(italian);
+    expect(styled(italian, { use: 'office', source: 'form' }, { area: 900, height: 17 })).toBe(
+      italian,
+    );
+    // Its public buildings are the region's public buildings.
+    for (const use of ['museum', 'library', 'civic', 'theatre'] as const)
+      expect(styled(italian, { use, source: 'identity' }, { area: 1400, height: 15 })).toBe(
+        'molen.worldgen.regional.mediterranean.civic',
+      );
+    // Above the storeys the region roofs with slopes, or as big as a resort, it is modern.
+    expect(styled(italian, hotel, { area: 1400, height: 40 })).toBe('molen.worldgen.use.hotel');
+    expect(styled(italian, hotel, { area: 9000, height: 15 })).toBe('molen.worldgen.use.hotel');
+    // A hospital is shaped by what it does; a town whose blocks are flat keeps the use's own.
+    expect(styled(italian, { use: 'hospital', source: 'identity' }, { area: 1400 })).toBe(
+      'molen.worldgen.use.hospital',
+    );
+    for (const family of ['federal', 'northeastern', 'levantine'])
+      expect(
+        styled(`molen.worldgen.regional.${family}.commercial`, hotel, { area: 1400, height: 12 }),
+      ).toBe('molen.worldgen.use.hotel');
   });
   it('leaves a block of flats its local look, changing only what is inside', () => {
     const built = request();

@@ -381,6 +381,36 @@ describe('cross gables', () => {
 });
 
 describe('flat and skillion roofs', () => {
+  it('carries the wall up a parapet of the wall, under a coping of trim', () => {
+    const parapet = (of?: 'trim' | 'wall') => {
+      const out = new MeshBufferBuilder();
+      buildFlatRoof(
+        [
+          [0, 0],
+          [10, 0],
+          [10, 8],
+          [0, 8],
+        ],
+        [],
+        6,
+        { height: 1, thickness: 0.3, ...(of ? { of } : {}) },
+        SURFACES,
+        0,
+        out,
+      );
+      const count = new Map<string, number>();
+      for (const group of out.finalize().groups)
+        count.set(group.slot, (count.get(group.slot) ?? 0) + group.count);
+      return count;
+    };
+    expect(parapet()).toEqual(parapet('trim'));
+    expect(parapet().get('wall')).toBeUndefined();
+    // Two of each side's three faces are the wall's; its coping stays trim.
+    const trim = parapet().get('trim') ?? 0;
+    expect(parapet('wall').get('wall')).toBe((trim * 2) / 3);
+    expect(parapet('wall').get('trim')).toBe(trim / 3);
+  });
+
   it('caps an outline with holes and adds a parapet ring', () => {
     const out = new MeshBufferBuilder();
     const ok = buildFlatRoof(

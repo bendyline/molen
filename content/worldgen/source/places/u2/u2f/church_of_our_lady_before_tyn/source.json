@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_our_lady_before_tyn",
+  "kind": "static-structure",
+  "title": "Church of Our Lady before Týn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_our_lady_before_tyn",
+        "output": "assets/places/u2/u2f/church_of_our_lady_before_tyn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57e16ef673a9ff341ba7cd18b3c85b92f5b3b8d46d2b171b8b08fc911fac55c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_our_lady_before_tyn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

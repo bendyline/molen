@@ -1,5 +1,5 @@
 /**
- * Curbside parking: which streets keep a parking lane along one curb, and on which side.
+ * Curbside parking: which streets keep a parking lane along their curbs, and along which.
  *
  * The surface (surface-client.ts) stands parked cars along that curb, and ambient traffic
  * (molen-ambient's graph) narrows its lanes to the rest of the carriageway, so a simulated car
@@ -9,13 +9,19 @@
  * edge's side by length (`curbParkingEdgeSide`), so wherever cars are parked the lanes have moved,
  * and they stay centred along a curb with none.
  *
- * Which streets: residential streets that are paved and on the ground (no bridge, tunnel or
- * ramp), mapped without a lane count (so with no painted lanes to move), and wide enough that
- * their lanes still fit beside a parking lane (`CURB_PARKING_LANE`): `CURB_TRAFFIC_LANE` each.
- * Two-way, that takes 7.1 m, so a residential street mapped without a width (6 m) parks only
- * when it is one-way.
+ * Which streets: residential streets and the streets like them (`unclassified`, `tertiary`) that
+ * are paved and on the ground (no bridge, tunnel or ramp), and wide enough that their lanes still
+ * fit beside the parked cars (`CURB_PARKING_LANE`): `CURB_TRAFFIC_LANE` each. A street with
+ * nothing measured is 6 m wide and parks only when it is one-way; one its frontages widen
+ * (street-fit.ts) has the room.
  *
- * Which side: one side per line, fixed in the world rather than by the way a line was drawn
+ * Both curbs, or one: from 9.2 m two-way, or 7 m one-way, cars stand along both, and the lanes
+ * stay centered between them. That is most streets of a North American city, and it moves no
+ * painted line, so a street with a center line (`lanes: 2`) parks this way too. Between that and
+ * 7.1 m (4.9 m one-way) there is room for one row, on a residential street mapped without a
+ * lane count: it has no center line, so no painted lanes to move.
+ *
+ * Which side, for one row: one side per line, fixed in the world rather than by the way a line was drawn
  * (a two-way street's line may run either way, and tiles join fragments as they please). The
  * curb whose outward normal points along `CURB_PARKING_AXIS` parks; a street's name, when it has
  * one, may swap that for the other curb, so neighboring streets differ. A line that bends far
@@ -45,7 +51,9 @@ export const CURB_PARKING_AXIS: readonly [number, number] = [0.9396926, 0.342020
  * them. At 1.95 m (two lanes in what a 6 m street leaves) a pickup's side stood on the far curb.
  */
 export const CURB_TRAFFIC_LANE = 2.5;
-/** Least carriageway left beside the parking lane: two-way (a lane each way), and one-way. */
+/** Classes a frontage lines with parked cars. Arterials keep their curbs clear for traffic. */
+const PARKING_CLASSES: ReadonlySet<string> = new Set(['residential', 'unclassified', 'tertiary']);
+/** Least carriageway left beside the parked cars: two-way (a lane each way), and one-way. */
 const TWO_WAY_LEFT = 2 * CURB_TRAFFIC_LANE;
 const ONE_WAY_LEFT = 2.75;
 /** Below this |normal . axis| a segment's side is ambiguous (about 15 degrees off the axis). */
@@ -56,19 +64,34 @@ const LIVE_RISE = 12;
 const MAX_LIVE = 48;
 
 /**
- * Meters a street reserves along one curb for parking: `CURB_PARKING_LANE` for a paved,
- * ground-level residential street with room for its lanes beside it, else 0. A street mapped
- * with a lane count keeps its painted lanes, so it parks nowhere.
+ * How many of a street's curbs cars park along, given its carriageway: 2 for both, 1 for the one
+ * `curbParkingLineSide` names, 0 for none. Each parking curb takes `CURB_PARKING_LANE`.
  */
-export function curbParkingReserve(feature: TerrainTransportationFeature, width: number): number {
+export function curbParkingCurbs(feature: TerrainTransportationFeature, width: number): 0 | 1 | 2 {
   const category = feature.subclass ?? feature.class;
-  if (category !== 'residential' || feature.lanes !== undefined) return 0;
+  if (!PARKING_CLASSES.has(category)) return 0;
   if (transportKind(feature) !== 'street') return 0;
   if (feature.bridge === true || feature.tunnel === true || isTransportLink(feature)) return 0;
   if (/dirt|ground|gravel|sand|unpaved|earth|grass/.test(feature.surface ?? '')) return 0;
-  const left = feature.oneway === true ? ONE_WAY_LEFT : TWO_WAY_LEFT;
+  const oneway = feature.oneway === true;
+  // Lanes painted off the center would run under a row of cars on one side, and one lane more
+  // than these would not fit between two rows.
+  if (feature.lanes !== undefined && feature.lanes > 2) return 0;
+  const lanes = oneway ? Math.max(1, feature.lanes ?? 1) : 1;
+  const left = oneway ? ONE_WAY_LEFT + (lanes - 1) * CURB_TRAFFIC_LANE : TWO_WAY_LEFT;
   // A street mapped at exactly the width it needs parks (7.1 - 2.1 is a hair under 5).
-  return width - CURB_PARKING_LANE >= left - 1e-9 ? CURB_PARKING_LANE : 0;
+  if (width - 2 * CURB_PARKING_LANE >= left - 1e-9) return 2;
+  // One row moves the lanes off the middle, so only where the painter draws no line down it.
+  const unlined = feature.lanes === undefined && category === 'residential';
+  return unlined && width - CURB_PARKING_LANE >= left - 1e-9 ? 1 : 0;
+}
+
+/**
+ * Meters a street reserves for parking along each curb it parks along (`curbParkingCurbs`):
+ * `CURB_PARKING_LANE`, or 0 where it parks along none.
+ */
+export function curbParkingReserve(feature: TerrainTransportationFeature, width: number): number {
+  return curbParkingCurbs(feature, width) > 0 ? CURB_PARKING_LANE : 0;
 }
 
 /** A street name's swap: +1 keeps the axis curb, -1 parks on the other. */

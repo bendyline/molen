@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponte_sant_angelo",
+  "kind": "static-structure",
+  "title": "Ponte Sant'Angelo, Rome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponte_sant_angelo",
+        "output": "assets/places/sr/sr2/ponte_sant_angelo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d20cc8335df773044074e70d0e78163540933fefdc40425b3d56a74975fcfcc4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponte_sant_angelo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

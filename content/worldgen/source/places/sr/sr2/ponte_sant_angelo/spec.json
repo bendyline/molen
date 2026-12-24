@@ -1,0 +1,506 @@
+{
+  "id": "ponte_sant_angelo",
+  "planId": "ponte_sant_angelo",
+  "title": "Ponte Sant'Angelo, Rome",
+  "assetId": "molen.worldgen.structure.ponte_sant_angelo",
+  "wikidataId": "Q870476",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4664624,
+    "latitude": 41.9018913
+  },
+  "visualBrief": "Hadrian's bridge to his tomb (134 AD): five round arches of pale travertine on square stone platforms, half-round turrets and pilasters on the piers, a parapet of stone posts and iron lattice, and on tall pedestals Bernini's ten marble angels with the instruments of the Passion, with Saints Peter and Paul at the city's end. Steps go down the quay walls at all four corners.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/ponte_sant_angelo/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/134399943",
+    "https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo",
+    "https://commons.wikimedia.org/wiki/File:Bridge_of_Angels.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo-Ponte_Sant'Angelo-Tiber-Rome.jpg",
+    "https://commons.wikimedia.org/wiki/File:0_Pont_et_ch%C3%A2teau_Sant'Angelo_-_Rome_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:0_Tibre_-_Ponte_Sant'Angelo_-_Rome_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:0_Ch%C3%A2teau_et_pont_Sant'Angelo_-_Rome_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:2016_-_Ponte_Sant'Angelo_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_dal_Ponte_Sant'Angelo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo,_Rome,_from_the_Ponte_Sant'Angelo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo-DSC_0080.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Deck 125.5 m long and 9.5 m wide between the walls, four piers 25.4 m apart, platforms reaching 7 to 11 m downstream and pointed ones upstream, steps along both quay walls",
+      "source": "https://www.openstreetmap.org/way/134399943"
+    },
+    {
+      "fact": "Arches of 18.4 m, their crowns 10.3 m, the deck 12.4 m and the parapet's top 13.95 m above the river, turrets to 5.4 m, statues about 3 m on pedestals of 2 m; scaled on the mapped span",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge_of_Angels.jpg"
+    },
+    {
+      "fact": "Built by Hadrian, completed 134 AD; the outer arches rebuilt with the embankments of 1892-94; ten angels to Bernini's design, 1667-1671",
+      "source": "https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 7.6,
+    "anchor": [
+      12.4664624,
+      41.9018913
+    ],
+    "heading": 1.634501,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 7.6 m. The engine's river stands at about 10.4 m, so piers, platforms and quay walls start under water; the deck (20.0 m) meets the Lungotevere at both ends, levelled at 19.7 m in terrain/site-grades.json.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "bounds": [
+      12.4659596,
+      41.9010625,
+      12.4669652,
+      41.9027201
+    ],
+    "groundCutout": {
+      "outline": [
+        [
+          53,
+          -31.2
+        ],
+        [
+          67.4,
+          -31.2
+        ],
+        [
+          67.4,
+          31.2
+        ],
+        [
+          53,
+          31.2
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            53,
+            -31.2
+          ],
+          [
+            67.4,
+            -31.2
+          ],
+          [
+            67.4,
+            31.2
+          ],
+          [
+            53,
+            31.2
+          ]
+        ],
+        [
+          [
+            -67.4,
+            -31.2
+          ],
+          [
+            -53,
+            -31.2
+          ],
+          [
+            -53,
+            31.2
+          ],
+          [
+            -67.4,
+            31.2
+          ]
+        ]
+      ],
+      "minHeight": 4.7,
+      "basis": "The model draws the quay walls, their steps and pavement for 31 m either side of the bridge; the ground in front of them and under the end arches is capped at 12.3 m, where the model's lower quay (12.6 m) carries the riverside paths through."
+    },
+    "source": "https://www.openstreetmap.org/way/134399943",
+    "notes": "Origin at the middle of the bridge, +X to Castel Sant'Angelo. replaceRoads takes the mapped walk over the bridge and its first metres on the quays off and hands the deck's height to the paths beyond.",
+    "replaceRoads": {
+      "length": 136.8,
+      "width": 9.4,
+      "outline": [
+        [
+          -68.4,
+          -4.7
+        ],
+        [
+          68.4,
+          -4.7
+        ],
+        [
+          68.4,
+          4.7
+        ],
+        [
+          -68.4,
+          4.7
+        ]
+      ],
+      "deckHeights": [
+        12.4,
+        12.4
+      ],
+      "deckEndpoints": [
+        [
+          -68.4,
+          0
+        ],
+        [
+          68.4,
+          0
+        ]
+      ],
+      "deckProfile": [
+        [
+          -68.4,
+          12.4,
+          0
+        ],
+        [
+          0,
+          12.4,
+          0
+        ],
+        [
+          68.4,
+          12.4,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184397841297,
+        25752465
+      ],
+      "approachFeatureIds": [
+        35184397841298,
+        25752466,
+        35184915841784,
+        543752952,
+        35184380124317,
+        8035485,
+        35184500333375,
+        128244543
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/ponte_sant_angelo/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.92
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.72
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "iron": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6,
+        "metallic": 0.3
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.72
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.72
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.72
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "downstream-from-the-castle",
+      "position": [
+        72,
+        20,
+        -62
+      ],
+      "lookAt": [
+        8,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "pier-and-angel",
+      "position": [
+        24,
+        12,
+        -24
+      ],
+      "lookAt": [
+        13,
+        10.5,
+        -3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "along-the-deck",
+      "position": [
+        -60,
+        14.6,
+        0.6
+      ],
+      "lookAt": [
+        0,
+        14.5,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "steps-castle-end",
+      "position": [
+        34,
+        9,
+        34
+      ],
+      "lookAt": [
+        62,
+        8,
+        14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "upstream-whole",
+      "position": [
+        -20,
+        22,
+        110
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The engine draws the river at about 10.4 m, some 5 m over its real summer level, and the bridge had to meet both banks: its base is set at 7.6 m, so the water stands 2.8 m up the piers and the platforms are drawn 2.5 m higher than they are, to stay in sight.",
+    "The angels are simple figures of one model with the instruments they hold; which angel stands where follows the pairs, partly assumed.",
+    "The same steps are drawn at all four corners; the quay walls end 31 m either side of the bridge, where the engine's own sloping banks go on.",
+    "The lower quay on both banks is a plain slab; the mapped riverside paths, which run a metre inside the abutments, are redrawn on it for 62 m.",
+    "The balustrades that curve out at the city's end are left out.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -68.43000030517578,
+      -1.5,
+      -31.899999618530273
+    ],
+    "max": [
+      68.43000030517578,
+      19.70853042602539,
+      31.899999618530273
+    ]
+  },
+  "size": [
+    136.86000061035156,
+    21.20853042602539,
+    63.79999923706055
+  ],
+  "mesh": {
+    "triangles": 30311,
+    "vertices": 64613,
+    "materials": 7,
+    "bytes": 2693940,
+    "sha256": "sha256:d20cc8335df773044074e70d0e78163540933fefdc40425b3d56a74975fcfcc4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

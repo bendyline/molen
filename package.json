@@ -14,6 +14,7 @@
     "vehicles:calibrate": "node packages/entities/scripts/update-vehicle-dynamics.mjs && node packages/entities/scripts/generate-models.mjs",
     "vehicles:bench": "node packages/entities/scripts/update-vehicle-dynamics.mjs --check --report",
     "vehicles:trials": "node packages/entities/scripts/run-trials.mjs vehicles",
+    "views": "node examples/world-explorer/scripts/test-views/run.mjs",
     "clean": "node scripts/clean.mjs",
     "clean:dist": "node scripts/clean.mjs --dist",
     "reinstall": "node scripts/clean.mjs && pnpm install && node scripts/workspace-run.mjs build && pnpm install",

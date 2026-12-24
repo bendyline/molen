@@ -3,7 +3,6 @@
  * separate tandem-canopy photograph, and distinct front/rear panel references.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
   bar,
@@ -15,10 +14,12 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artText, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
-import { instrumentGeometry } from './instrument-geometry.mjs';
+import { fuelSignals, instrumentGeometry, POUNDS } from './instrument-geometry.mjs';
 import {
-  beveledBox,
   cleanGeometry,
   detailKit,
   group,
@@ -30,8 +31,18 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
-import { mfdPage } from './mfd-page.mjs';
 import { petalNozzle } from './petal-nozzle.mjs';
+import {
+  CONSOLE,
+  fighterCell,
+  GULL,
+  sillLug,
+  tapeIndicator,
+  tapeScale,
+  throttleSlots,
+  wallPanel,
+  warningScope,
+} from './us-fighter-kit.mjs';
 
 /** Falcon rudder pedal, drawn at its pad center: a narrow plate with three tread ribs, a
  * heel cup and an outboard guard, on a short arm into the floor. Force-sensing, it barely
@@ -783,6 +794,7 @@ export function buildF16B(s) {
     dark,
     metal,
     glass,
+    canopy,
   });
   cleanGeometry(root);
   const derived = {
@@ -832,22 +844,24 @@ function f16Cockpits(root, m) {
   let hudOutline;
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'F16-cabin'),
-    pt = panelTools(d),
-    ins = instrumentGeometry(cabin, 'F16');
-  const { bindings, derived, ink, black, amber } = ins,
-    panel = mat('F16-panel-gray', '#545c5b', { side: T.DoubleSide }),
-    seat = mat('F16-seat-cushion', '#515747'),
-    belt = mat('F16-harness', '#aaa98f'),
+    ins = instrumentGeometry(cabin, 'F16', { style: 'military', flange: true });
+  // Dark gull grey plates and walls round black instruments, consoles and coamings (the NMUSAF
+  // F-16A panel photograph in the reference sheet).
+  const { bindings, derived, ink } = ins,
+    panel = mat('F16-panel', '#5b6469', { side: T.DoubleSide }),
+    wall = mat('F16-wall', '#565d61', { roughness: 0.85, side: T.DoubleSide }),
+    deckBlack = mat('F16-console', '#1f2325', { roughness: 0.85, side: T.DoubleSide }),
+    floorGrey = mat('F16-floor', '#383e42', { roughness: 0.9, side: T.DoubleSide }),
+    sill = mat('F16-sill', '#3a4043', { roughness: 0.8, side: T.DoubleSide }),
+    cowl = mat('F16-cowl', '#25282a', { roughness: 0.95, side: T.DoubleSide }),
+    black = mat('F16-case', '#1b1f21', { roughness: 0.7 }),
     P = partPalette();
-  // Console switch parts built once, protruding along +Y from a console top: a toggle's bushing.
-  const bushing = lathe(
-    [
-      [0.0045, 0],
-      [0.0045, 0.004],
-      [0, 0.004],
-    ],
-    10,
-  );
+  root.userData.cabinLining = {
+    frame: '#2a2e31',
+    ceiling: '#3a4043',
+    wall: '#565d61',
+    floor: '#383e42',
+  };
   const sources = {
     trueAirspeed: { component: 'aircraftState', path: ['airspeed'] },
     altitude: { component: 'transform', path: ['pos', 1] },
@@ -856,12 +870,15 @@ function f16Cockpits(root, m) {
     yaw: { component: 'aircraftState', path: ['yaw'] },
     verticalSpeed: { component: 'aircraftState', path: ['verticalSpeed'] },
     angleOfAttack: { component: 'aircraftState', path: ['angleOfAttack'] },
+    loadFactor: { component: 'aircraftState', path: ['loadFactor'] },
+    engine1: { component: 'aircraftState', path: ['engines', 'engine-1', 'rpm'] },
     pitchInput: { component: 'aircraftInput', path: ['pitch'] },
     rollInput: { component: 'aircraftInput', path: ['roll'] },
     yawInput: { component: 'aircraftInput', path: ['yaw'] },
     power: { component: 'aircraftInput', path: ['power'] },
     gear: { component: 'aircraftState', path: ['gearPosition'] },
     flapPosition: { component: 'aircraftState', path: ['flapPosition'] },
+    ...fuelSignals('F16', derived, { fuelThousands: POUNDS / 1000 }),
   };
   Object.assign(derived, {
     knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
@@ -873,57 +890,63 @@ function f16Cockpits(root, m) {
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     altitudeHundreds: { op: 'modulo', args: ['feet', 1000] },
   });
+  // The tub: grey walls under a narrow sill, black consoles, one floor a step above the other.
+  const rails = m.canopy
+      .filter(([z]) => z >= 2.6 && z <= 6.1)
+      .map(([z, w, y]) => [z, w - 0.014, y])
+      .reverse(),
+    paint = { wall, sill, deck: deckBlack, floor: floorGrey, bulkhead: wall },
+    floors = [1.5, 1.6],
+    decks = [1.856, 1.976],
+    ledge = { wide: 0.045, drop: 0.028, lip: 0.03 };
+  const front = fighterCell(cabin, d, {
+    rails,
+    floor: floors[0],
+    deck: decks[0],
+    outer: 0.5,
+    foot: 0.3,
+    inner: 0.287,
+    z: { aft: 3.99, seat: 4.24, console: 5.22, front: 5.92 },
+    ends: [true, false],
+    ledge,
+    paint,
+  });
+  const back = fighterCell(cabin, d, {
+    rails,
+    floor: floors[1],
+    deck: decks[1],
+    outer: 0.5,
+    foot: 0.36,
+    inner: 0.287,
+    z: { aft: 2.52, seat: 2.62, console: 3.47, front: 3.985 },
+    trim: front.trim,
+    ledge,
+    paint,
+  });
+  for (const side of [-1, 1])
+    for (const zz of [2.95, 3.45, 4.1, 4.65, 5.2])
+      sillLug(front.trim, (zz < 3.99 ? back : front).ledgeAt(side, zz, 0.024), m.metal, black, 0.7);
+  front.trim.finish();
   // A/B-front and B-rear arrangements are deliberately different, including the display positions.
   for (const rear of [false, true]) {
     const prefix = rear ? 'rear' : 'front',
+      cell = rear ? back : front,
       k = rear ? 0.00083 : 0.0008,
       cx = rear ? 634 : 769,
-      cy = rear ? 600 : 600,
       y0 = rear ? 2.45 : 2.34,
-      z = rear ? 3.78 : 5.54;
-    const at = (u, v, dz = 0) => [(cx - u) * k, y0 - (v - cy) * k, z + dz],
-      px = (u) => (cx - u) * k,
-      py = (v) => y0 - (v - cy) * k;
-    const edge = rear
-      ? [
-          [78, 710],
-          [165, 710],
-          [185, 550],
-          [390, 334],
-          [860, 334],
-          [1085, 550],
-          [1110, 710],
-          [1192, 710],
-          [1192, 676],
-          [1120, 670],
-          [1095, 540],
-          [865, 326],
-          [390, 326],
-          [175, 540],
-          [148, 670],
-          [78, 676],
-        ]
-      : [
-          [187, 795],
-          [304, 795],
-          [325, 576],
-          [462, 408],
-          [1050, 408],
-          [1194, 576],
-          [1220, 795],
-          [1320, 795],
-          [1320, 820],
-          [1155, 820],
-          [1125, 780],
-          [950, 780],
-          [900, 838],
-          [625, 838],
-          [585, 780],
-          [420, 780],
-          [402, 846],
-          [187, 846],
-        ];
-    // Main instrument face includes lower pedestal, with true horizon holes.
+      z = rear ? 3.78 : 5.54,
+      deck = decks[rear ? 1 : 0],
+      floor = floors[rear ? 1 : 0];
+    const at = (u, v, dz = 0) => [(cx - u) * k, y0 - (v - 600) * k, z + dz];
+    /** A unit bolted to the panel's face, given like everything here in foldout pixels. */
+    const unit = (name, u, v, w, h, options, dz = -0.001) =>
+      controlPanel(cabin, `F16-${prefix}-${name}`, {
+        at: at(u, v, dz),
+        rotation: [0, 0, 0],
+        size: [w * k, h * k],
+        look: CONSOLE,
+        ...options,
+      });
     const outlinePixels = rear
       ? [
           [185, 550],
@@ -932,14 +955,14 @@ function f16Cockpits(root, m) {
           [1085, 550],
           [1110, 710],
           [1040, 710],
-          [1000, 650],
-          [755, 650],
-          [755, 810],
-          [708, 932],
-          [560, 932],
-          [514, 810],
-          [514, 650],
-          [320, 650],
+          [1000, 700],
+          [775, 700],
+          [775, 810],
+          [775, 932],
+          [500, 932],
+          [500, 810],
+          [500, 700],
+          [320, 700],
           [280, 710],
           [165, 710],
         ]
@@ -952,50 +975,104 @@ function f16Cockpits(root, m) {
           [1155, 820],
           [1125, 780],
           [950, 780],
-          [900, 838],
-          [900, 1210],
-          [625, 1210],
-          [625, 838],
+          [908, 838],
+          [908, 1210],
+          [620, 1210],
+          [620, 838],
           [585, 780],
           [420, 780],
           [402, 846],
           [304, 846],
         ];
-    const ah = rear ? [697, 612, 92] : [837, 756, 92],
-      sh = rear ? [904, 486, 62] : [951, 481, 65],
-      holes = [ah, sh].map(([u, v, r]) =>
-        Array.from({ length: 40 }, (_, i) =>
-          at(
-            u + (Math.cos((i * Math.PI) / 20) * r) / 2,
-            v + (Math.sin((i * Math.PI) / 20) * r) / 2,
-          ),
-        ),
-      );
     sheet(
       d,
       outlinePixels.map((p) => at(...p)),
       panel,
       [0, 0, -1],
-      holes,
     );
-    outline(
-      d,
-      edge.map((p) => at(...p, -0.008)),
-      0.008,
-      m.dark,
-      false,
+    // Returns from the panel's edge to the walls, and the pedestal's sides.
+    for (const side of [-1, 1]) {
+      const low = rear ? 2.2 : 2.12,
+        reach = (y) => Math.abs(cell.wallAt(side, z, y).at[0]) - 0.001;
+      sheet(
+        d,
+        [
+          [side * 0.26, low, z + 0.004],
+          [side * reach(low), low, z + 0.004],
+          [side * reach(2.38), 2.38, z + 0.004],
+          [side * 0.465, 2.426, z + 0.004],
+          [side * 0.29, 2.426, z + 0.004],
+        ],
+        panel,
+        [0, 0, -1],
+      );
+      const half = (rear ? [134, 141] : [149, 139])[side > 0 ? 0 : 1] * k,
+        [top, foot] = rear ? [2.36, 2.174] : [2.15, 1.852];
+      quad(
+        d,
+        [side * half, top, z],
+        [side * half, foot, z],
+        [side * half, foot, z + 0.13],
+        [side * half, top, z + 0.13],
+        panel,
+        [side, 0, 0],
+      );
+    }
+    // The padded glareshield: black, falling away each side of the head-up display.
+    const rim = (
+      rear
+        ? [
+            [168, 668],
+            [180, 550],
+            [386, 330],
+            [864, 330],
+            [1090, 550],
+            [1104, 668],
+          ]
+        : [
+            [306, 720],
+            [320, 576],
+            [458, 404],
+            [1054, 404],
+            [1198, 576],
+            [1214, 720],
+          ]
+    ).map((p) => at(...p).slice(0, 2));
+    const ahead = rim.map(([x, y]) =>
+      rear
+        ? [x * 0.98, Math.min(y, 2.62), 3.985]
+        : [Math.max(-0.34, Math.min(0.34, x * 0.92)), Math.min(y, 2.43), 6.08],
     );
-    for (const [u, v, r] of [ah, sh])
-      ins.horizon(`${prefix}-attitude-${u}`, at(u, v, 0.015), r * k, r * k, {
-        round: true,
-        blankBackdrop: true,
-      });
-    // Airspeed dial follows the nonlinear analog layout; live value is explicitly TAS.
-    const speed = rear ? [574, 610] : [700, 755];
+    hood(d, { edge: rim, z, over: 0.06, thick: 0.024, front: ahead, material: cowl });
+    // Behind the front seat the rear panel is boxed in.
+    if (rear) sheet(d, [...ahead, [-0.44, 2.39, 3.985], [0.44, 2.39, 3.985]], cowl, [0, 0, 1]);
+
+    const [ball, standby, speed, alt, hsi, vsi, aoa] = rear
+      ? [
+          [697, 612],
+          [910, 484],
+          [574, 610],
+          [575, 735],
+          [698, 735],
+          [806, 607],
+          [884, 589],
+        ]
+      : [
+          [837, 756],
+          [951, 481],
+          [700, 755],
+          [697, 927],
+          [833, 927],
+          [952, 580],
+          [935, 700],
+        ];
+    ins.attitude(`${prefix}-attitude`, at(...ball, -0.004), 47 * k);
+    ins.attitude(`${prefix}-standby`, at(...standby, -0.004), 33 * k);
+    // Airspeed dial follows the nonlinear analog layout; the live value is true airspeed.
     ins.dial(
       `${prefix}-speed`,
-      at(...speed, -0.006),
-      55 * k,
+      at(...speed, -0.004),
+      50 * k,
       'knots',
       [
         [0, 0],
@@ -1009,7 +1086,7 @@ function f16Cockpits(root, m) {
         [800, 5.7],
       ],
       [0, 100, 200, 300, 400, 500, 600, 800],
-      'TAS KT',
+      'TAS',
       {
         minorStep: 20,
         tickLabels: Object.fromEntries(
@@ -1017,86 +1094,43 @@ function f16Cockpits(root, m) {
         ),
       },
     );
-    const alt = rear ? [575, 735] : [697, 927];
-    ins.dial(
-      `${prefix}-altimeter`,
-      at(...alt, -0.006),
-      54 * k,
-      'altitudeHundreds',
-      [
-        [0, 0],
-        [1000, Math.PI * 2],
-      ],
-      [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
-      'GEO FT',
-      {
-        period: Math.PI * 2,
-        minorStep: 20,
-        tickLabels: Object.fromEntries(Array.from({ length: 10 }, (_, i) => [i * 100, i])),
-      },
-    );
-    d.box([0.043, 0.014, 0.003], at(alt[0], alt[1] + 4, -0.022), black);
-    ins.readout(
-      `${prefix}-altitude-counter`,
-      at(alt[0], alt[1] + 4, -0.026),
-      'feet',
-      5,
-      0.009,
-      ink,
-      true,
-      true,
-    );
-    const hdg = rear ? [698, 735] : [833, 927];
-    pt.gauge(px(hdg[0]), py(hdg[1]), z - 0.005, 52 * k, black, false);
-    const hg = group(cabin, `F16-${prefix}-heading-card`, at(...hdg, -0.024)),
-      hgd = detailKit(hg, hg.name);
-    for (let deg = 0; deg < 360; deg += 10) {
-      const a = (deg * Math.PI) / 180,
-        p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-      hgd.rod(p(44 * k), p((deg % 30 ? 48 : 50) * k), 0.0006, ink);
-      if (deg % 30 === 0)
-        hgd.text(
-          deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90],
-          p(36 * k),
-          0.006,
-          Math.PI,
-          ink,
-        );
+    // The front altimeter has its counter; the instructor's is the older three-pointer kind.
+    if (rear) ins.altimeter('rear-altimeter', at(...alt, -0.004), 50 * k, 'feet');
+    else {
+      ins.dial(
+        'front-altimeter',
+        at(...alt, -0.004),
+        50 * k,
+        'altitudeHundreds',
+        [
+          [0, 0],
+          [1000, Math.PI * 2],
+        ],
+        [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
+        'FEET',
+        {
+          period: Math.PI * 2,
+          minorStep: 20,
+          captionAt: -0.42,
+          tickLabels: Object.fromEntries(Array.from({ length: 10 }, (_, i) => [i * 100, i])),
+        },
+      );
+      ins.readout(
+        'front-altitude-counter',
+        at(alt[0], alt[1] + 13, -0.0065),
+        'feet',
+        5,
+        0.0075,
+        ink,
+        true,
+        true,
+      );
     }
-    hgd.finish();
-    bindings.push({
-      node: hg.name,
-      source: 'trueHeading',
-      property: 'rotation',
-      axis: 'z',
-      scale: -1,
-      period: Math.PI * 2,
-    });
-    ins.available(`${prefix}-heading`, 'trueHeading', hg.name);
-    d.rod(at(hdg[0], hdg[1] - 9, -0.028), at(hdg[0], hdg[1] + 9, -0.028), 0.001, ink);
-    d.rod(at(hdg[0] - 10, hdg[1], -0.028), at(hdg[0] + 10, hdg[1], -0.028), 0.001, ink);
-    d.text('TRUE', at(hdg[0], hdg[1] + 24, -0.028), 0.0045, Math.PI, ink, 'display');
-    // Square instrument mounts and screws frame the round faces seen in the photographs.
-    for (const [u, v, r] of [
-      ...[ah, sh].map(([u, v, r]) => [u, v, r / 2 + 5]),
-      [...speed, 60],
-      [...alt, 60],
-      [...hdg, 58],
-    ]) {
-      const points = [
-        [-1, -1],
-        [1, -1],
-        [1, 1],
-        [-1, 1],
-      ].map(([x, y]) => at(u + x * r, v + y * r, -0.007));
-      outline(d, points, 0.0025, m.dark);
-      for (const p of points) d.add(new T.SphereGeometry(0.0027, 6, 4), m.metal, p);
-    }
-    const vsi = rear ? [806, 607] : [952, 580];
+    ins.directional(`${prefix}-HSI`, at(...hsi, -0.004), 50 * k, 'trueHeading', { cdi: true });
     ins.dial(
       `${prefix}-VSI`,
-      at(...vsi, -0.006),
-      38 * k,
+      at(...vsi, -0.004),
+      (rear ? 36 : 40) * k,
       'verticalFpm',
       [
         [-6000, -4.2],
@@ -1106,63 +1140,188 @@ function f16Cockpits(root, m) {
         [6000, 1.1],
       ],
       [-6000, -2000, 0, 2000, 6000],
-      '1000 FPM',
-      {
-        tickLabels: {
-          '-6000': '-6',
-          '-2000': '-2',
-          0: '0',
-          2000: '2',
-          6000: '6',
-        },
-      },
+      'CLIMB',
+      { tickLabels: { '-6000': 6, '-2000': 2, 0: 0, 2000: 2, 6000: 6 } },
     );
-    // Fixed front HUD controls; the rear has a handgrip and a second CRT, not a duplicate HUD.
+    tapeIndicator(ins, cabin, `F16-${prefix}-AOA-scale`, {
+      at: at(...aoa, -0.006),
+      size: [0.03, 0.094],
+      face:
+        artText('AOA', 0, -40, 4.6) + tapeScale(-6, -38, 32, [-10, 0, 10, 20, 30], { size: 5.4 }),
+      tapes: [
+        {
+          name: `F16-${prefix}-AOA`,
+          x: -0.009,
+          from: -0.038,
+          to: 0.032,
+          source: 'aoaDegrees',
+          width: 0.008,
+          keys: [
+            [-10, 0],
+            [30, 1],
+          ],
+        },
+      ],
+    });
+    // Engine and fuel gauges at the right: round, set into the plate without mounting flanges.
+    const small = (label, u, v, r, top, ticks, caption, reads, { source, ...options } = {}) =>
+      ins.dial(
+        `${prefix}-${label}`,
+        at(u, v, -0.004),
+        r * k,
+        source ?? 'engine1',
+        [
+          [0, -2.4],
+          [top, 2.4],
+        ],
+        ticks,
+        caption,
+        { reads, square: false, numeralHeight: 0.24, ...options },
+      );
+    const places = rear
+      ? {
+          FLOW: [983, 533, 33],
+          RPM: [950, 612, 32],
+          NOZ: [1030, 602, 23],
+          FTIT: [1016, 666, 33],
+          OIL: [1048, 553, 21],
+        }
+      : {
+          FLOW: [1044, 494, 37],
+          RPM: [1077, 648, 37],
+          NOZ: [1153, 684, 25],
+          FTIT: [1078, 733, 37],
+          OIL: [1150, 626, 23],
+          FUEL: [1152, 752, 33],
+        };
+    small('fuel-flow', ...places.FLOW, 80, [0, 20, 40, 60, 80], 'PPH', [
+      [0, 0],
+      [0.65, 9],
+      [1, 62],
+    ]);
+    small('RPM', ...places.RPM, 110, [0, 20, 40, 60, 80, 100], 'RPM', [
+      [0, 0],
+      [1, 100],
+    ]);
+    small('nozzle', ...places.NOZ, 100, [0, 50, 100], 'NOZ', [
+      [0, 100],
+      [0.65, 85],
+      [0.9, 12],
+      [1, 70],
+    ]);
+    small('FTIT', ...places.FTIT, 12, [0, 2, 4, 6, 8, 10, 12], 'FTIT', [
+      [0, 0.4],
+      [0.65, 5],
+      [1, 9.4],
+    ]);
+    small('oil', ...places.OIL, 100, [0, 50, 100], 'OIL', [
+      [0, 0],
+      [0.65, 34],
+      [1, 56],
+    ]);
+    if (!rear)
+      small('fuel', ...places.FUEL, 7, [0, 1, 2, 3, 4, 5, 6, 7], 'FUEL', undefined, {
+        source: 'F16.fuelThousands',
+        tickLabels: { 0: 0, 1: '', 2: 2, 3: '', 4: 4, 5: '', 6: 6, 7: '' },
+      });
+    else
+      ins.dial(
+        'rear-G',
+        at(462, 612, -0.004),
+        33 * k,
+        'loadFactor',
+        [
+          [-5, -2],
+          [0, 0],
+          [10, 4],
+        ],
+        [-5, 0, 5, 10],
+        'G',
+        { square: false },
+      );
+    // The threat-warning scope with its row of indicator lights.
+    const scope = rear ? [362, 501, 46] : [566, 496, 58];
+    warningScope(cabin, `F16-${prefix}-RWR`, at(scope[0], scope[1], -0.01), scope[2] * k);
+    if (rear) unit('threat', 262, 574, 84, 62, { rows: ['b b', 'b b'], screws: false }, -0.002);
+    else unit('threat', 456, 514, 78, 88, { rows: ['b b', 'b b', 'b b'], screws: false }, -0.002);
+    unit(
+      'radio',
+      ...(rear ? [362, 588, 104, 34] : [1062, 574, 112, 32]),
+      { rows: ['w:251.600'], screws: false },
+      -0.004,
+    );
+    // The stores control panel's screen and the radar display, cathode-ray green. The front one
+    // stands between the knees.
+    const displays = rear
+      ? [
+          ['radar', 752, 438, 160, 144, 'radar'],
+          ['stores', 522, 438, 176, 144, 'text'],
+        ]
+      : [
+          ['radar', 764, 1092, 171, 158, 'radar'],
+          ['stores', 505, 672, 176, 146, 'text'],
+        ];
+    for (const [name, u, v, w, h, page] of displays) {
+      const round = 0.019;
+      d.box([w * k + round * 2, h * k + round * 2, 0.05], at(u, v, 0.005), black);
+      glassScreen(cabin, `F16-${prefix}-${name}`, {
+        at: at(u, v, -0.026),
+        size: [w * k, h * k],
+        page,
+        style: 'mono',
+        engine: 'fighter',
+        // Two missiles on the wingtip rails and the gun: a clean training jet's stores page.
+        lines: ['A-A   SAFE', '', '1 AIM-9L    9 AIM-9L', '', 'GUN 510    SCP NORM'],
+        bezel: {
+          width: round,
+          depth: 0.012,
+          colour: '#24292b',
+          keyColour: '#6d7579',
+          keys: page === 'radar' ? { left: 5, right: 5 } : { left: 5, right: 5, bottom: 5 },
+        },
+      });
+    }
     if (!rear) {
-      d.box([0.177, 0.15, 0.025], at(770, 522, -0.025), m.dark);
-      for (const [u, v] of [
-        [706, 466],
-        [770, 462],
-        [830, 466],
-        [702, 576],
-        [830, 576],
-      ])
-        pt.knob(px(u), py(v), z - 0.045, 0.013);
-      for (const [u, v] of [
-        [709, 508],
-        [753, 508],
-        [796, 508],
-        [834, 508],
-        [735, 552],
-        [790, 552],
-      ]) {
-        d.rod(at(u, v, -0.04), at(u, v - 8, -0.052), 0.0025, m.metal);
-      }
-      d.text('HUD', at(770, 437, -0.046), 0.009, Math.PI, ink);
-      // The black U-shaped grab handle under the HUD control panel, ribbed across its middle
-      // (Commons "General Dynamics F-16A ... Cockpit FrontPanel Wide ... NMUSAF", Valder137).
+      unit('master-arm', 354, 716, 54, 176, {
+        legend: 3,
+        rows: ['b:RF', 't:LASER', 'b:ALT_REL', 't:MASTER'],
+      });
+      unit('mode', 1008, 708, 52, 96, { legend: 3, rows: ['K:MODE', 'k:SET'], screws: false });
+      // The HUD's control panel stands proud under the combiner, its grab handle below it: a
+      // black U ribbed across the middle.
+      d.box([0.177, 0.15, 0.028], at(770, 522, -0.015), black);
+      unit(
+        'HUD-control',
+        770,
+        522,
+        219,
+        186,
+        {
+          rows: [
+            'k:HUD k:W_SPAN k:STBY_RET',
+            't:ATT t:FPM t:CAS t:DAY',
+            'k:BRT t:MODE t:TEST k:DEPR',
+          ],
+          legend: 3.6,
+        },
+        -0.03,
+      );
       d.add(
         tube(
           [
             at(688, 600, -0.03),
-            at(688, 608, -0.066),
-            at(700, 615, -0.078),
-            at(840, 615, -0.078),
-            at(852, 608, -0.066),
+            at(688, 612, -0.066),
+            at(700, 622, -0.078),
+            at(840, 622, -0.078),
+            at(852, 612, -0.066),
             at(852, 600, -0.03),
           ],
           0.006,
           12,
         ),
-        m.dark,
+        black,
       );
-      d.add(bar(at(728, 615, -0.078), at(812, 615, -0.078), 0.0085, 12), black);
-      for (let j = 0; j < 7; j++)
-        d.add(
-          new T.TorusGeometry(0.0088, 0.0012, 4, 12).rotateY(Math.PI / 2),
-          m.dark,
-          at(734 + j * 12, 615, -0.078),
-        );
+      d.add(bar(at(728, 622, -0.078), at(812, 622, -0.078), 0.0085, 12), black);
       // The combiner is wider than it is tall: a rounded pillow of glass in a heavy frame, held by
       // a bracket at each lower corner (Marconi's in-flight photograph from the seat; the A/B HUD's
       // instantaneous field is 13.4° by 9°). Mount the frame at the near edge of the projector,
@@ -1180,24 +1339,14 @@ function f16Cockpits(root, m) {
       });
       sheet(d, hud, m.glass, [0, 0, -1]);
       hudOutline = [d.root, hud];
-      outline(d, hud, 0.008, m.dark);
+      outline(d, hud, 0.008, black);
       for (const side of [-1, 1])
-        d.box([0.016, 0.14, 0.025], at(769 + side * 198, 270, glassZ), m.dark);
-      d.box([0.09, 0.035, 0.12], at(769, 360, 0.08), m.dark);
-      d.box([0.27, 0.05, 0.1], at(770.5, 335, 0.1), m.dark);
-      // The glare shield wraps the panel and closes the forward cockpit well.
-      sheet(
-        d,
-        [
-          [-0.45, 2.49, z],
-          [0.45, 2.49, z],
-          [0.34, 2.45, 6.1],
-          [-0.34, 2.45, 6.1],
-        ],
-        m.dark,
-        [0, 1, 0],
-      );
-    } else
+        d.box([0.016, 0.15, 0.025], at(769 + side * 198, 276, glassZ), black);
+      // The projector's body fills the gap in the coaming, its lens on top.
+      d.add(place(roundedBox([0.27, 0.075, 0.3], 0.012), at(770.5, 352, 0.09)), black);
+      d.add(place(new T.CylinderGeometry(0.058, 0.062, 0.008, 24), at(770.5, 303, 0.1)), m.dark);
+    } else {
+      // The instructor's hand grip arches over the rear coaming.
       outline(
         d,
         [
@@ -1207,213 +1356,150 @@ function f16Cockpits(root, m) {
           [726, 210],
           [746, 250],
           [746, 334],
-        ].map((p) => at(...p, -0.02)),
-        0.012,
-        m.dark,
+        ].map((p) => at(...p, 0.0)),
+        0.011,
+        black,
         false,
       );
-    // The stores control panel's window and the radar/EO display between the knees (F-16A,
-    // NMUSAF photograph), as blank formats: neither is simulated.
-    const displays = rear
-      ? [
-          [526, 459, 188, 145],
-          [765, 451, 166, 166],
-        ]
-      : [
-          [515, 677, 186, 148],
-          [768, 1103, 171, 158],
-        ];
-    for (const [i, [u, v, w, h]] of displays.entries()) {
-      d.box([w * k + 0.025, h * k + 0.025, 0.022], at(u, v, -0.018), m.dark);
-      d.box([w * k, h * k, 0.004], at(u, v, -0.032), black);
-      mfdPage(d, at(u, v, -0.0352), w * k * 0.86, h * k * 0.86, i === 0 ? 'stores' : 'radar');
-      for (let j = 0; j < 5; j++)
-        for (const sign of [-1, 1])
-          d.box(
-            [0.007, 0.007, 0.005],
-            at(u + sign * (w / 2 + 10), v - h / 2 + (j * h) / 4, -0.034),
-            panel,
-          );
     }
-    const empty = rear
-      ? [
-          [362, 501, 44, 'RWR'],
-          [983, 533, 34, 'FLOW'],
-          [950, 603, 34, 'RPM'],
-          [1023, 595, 24, 'NOZ'],
-          [1024, 663, 34, 'FTIT'],
-          [1035, 555, 12, 'OIL'],
-          [470, 608, 32, 'G'],
-        ]
-      : [
-          [566, 500, 54, 'RWR'],
-          [1044, 494, 36, 'FLOW'],
-          [1077, 648, 36, 'RPM'],
-          [1153, 675, 24, 'NOZ'],
-          [1078, 733, 35, 'FTIT'],
-          [1155, 750, 35, 'FUEL'],
-          [1155, 618, 19, 'OIL'],
-        ];
-    for (const [u, v, r, label] of empty) {
-      pt.gauge(px(u), py(v), z - 0.008, r * k, black, false);
-      d.text(label, at(u, v - r * 0.35, -0.033), Math.min(0.007, r * k * 0.24), Math.PI, ink);
-      d.text('--', at(u, v + r * 0.2, -0.033), r * k * 0.4, Math.PI, amber);
-    }
-    const radio = rear ? [363, 585] : [1053, 578];
-    d.box([0.084, 0.023, 0.014], at(...radio, -0.012), m.dark);
-    d.text('--', at(...radio, -0.023), 0.009, Math.PI, ink);
-    const switches = rear
-      ? [
-          [350, 390],
-          [389, 390],
-          [350, 423],
-          [389, 423],
-        ]
-      : [
-          [427, 516],
-          [458, 516],
-          [483, 489],
-          [483, 516],
-          [483, 543],
-          [450, 543],
-        ];
-    for (const [u, v] of switches) {
-      d.box([0.017, 0.012, 0.009], at(u, v, -0.012), m.dark);
-      d.text('OFF', at(u, v, -0.019), 0.004, Math.PI, ink);
-    }
-    const aoa = rear ? [884, 589] : [935, 700];
-    d.box([0.027, 0.091, 0.01], at(...aoa, -0.014), black);
-    for (let i = 0; i <= 6; i++) {
-      d.rod(
-        at(aoa[0] - 8, aoa[1] - 45 + i * 15, -0.023),
-        at(aoa[0] + 7, aoa[1] - 45 + i * 15, -0.023),
-        0.0007,
-        ink,
+    // Side consoles: rows of black panels lying on the deck, the auxiliary consoles sloping up from
+    // their forward ends to the main panel.
+    const start = z - 0.32,
+      slope = Math.PI / 4,
+      onAux = (x, t, lift = 0) => [
+        x,
+        deck - 0.004 + t * 0.3 + lift * Math.SQRT1_2,
+        start + t * 0.3 - lift * Math.SQRT1_2,
+      ];
+    const bank = (side, list) =>
+      consolePanels(
+        cabin,
+        `F16-${prefix}-console-${side > 0 ? 'left' : 'right'}`,
+        { x: side * 0.391, y: deck, front: start, width: 0.2, look: CONSOLE },
+        list,
       );
+    const quadrant = [
+      0.3,
+      { rows: [], draw: throttleSlots([11], 215, 4, { words: ['MAX', 'MIL', 'IDLE', 'OFF'] }) },
+    ];
+    if (rear) {
+      bank(1, [
+        quadrant,
+        [0.13, { title: 'FUEL', rows: ['t:MASTER g:FEED'] }],
+        [0.14, { title: 'UHF', rows: ['w:251.600 k:CHAN', 'k:VOL K:MODE'] }],
+        [0.13, { title: 'ICS', rows: ['k:VOL K:MODE t:HOT_MIC'] }],
+        [0.12, { title: 'SEAT', rows: ['t:ADJ b:G_VALVE'] }],
+      ]);
+      bank(-1, [
+        [0.3, { rows: [] }],
+        [0.13, { title: 'INTERIOR LTS', rows: ['k:INSTR k:CONS k:FLOOD'] }],
+        [0.14, { title: 'TACAN', rows: ['w:37_X k:CHAN', 'k:VOL K:MODE'] }],
+        [0.17, { title: 'OXYGEN', rows: ['d:PSI o:FLOW', 't:SUPPLY t:DILUTE'] }],
+      ]);
+    } else {
+      bank(1, [
+        quadrant,
+        [0.15, { title: 'ENG & JET START', rows: [] }],
+        [0.13, { title: 'FUEL', rows: ['t:MASTER g:AIR_REFL k:FEED'] }],
+        [0.13, { title: 'FLT CONTROL', rows: ['t:SERVO t:LE_FLAP t:AOA', 't:BIT b:RESET'] }],
+        [0.12, { title: 'MANUAL TRIM', rows: ['k:ROLL k:PITCH k:YAW'] }],
+        [0.13, { title: 'EXT LIGHTING', rows: ['t:FLASH K:FORM t:WING', 'k:ANTI-COLL t:FUS'] }],
+      ]);
+      bank(-1, [
+        [0.3, { rows: [] }],
+        [0.13, { title: 'SNSR PWR', rows: ['t:FCR t:RDR_ALT t:HUD'] }],
+        [0.14, { title: 'INTERIOR LTS', rows: ['k:PRIMARY k:FLOOD', 'k:INSTR k:CONS'] }],
+        [0.13, { title: 'INS', rows: ['w:N_37_14 K:MODE'] }],
+        [0.12, { title: 'AIR COND', rows: ['k:TEMP K:SOURCE t:DEFOG'] }],
+        [0.14, { title: 'OXYGEN', rows: ['d:PSI o:FLOW', 't:SUPPLY t:DILUTE'] }],
+      ]);
     }
-    const ag = group(cabin, `F16-${prefix}-AOA`, at(...aoa, -0.027)),
-      ad = detailKit(ag, ag.name);
-    ad.box([0.012, 0.002, 0.001], [0, 0, 0], ink);
-    ad.finish();
-    bindings.push({
-      node: ag.name,
-      source: 'aoaDegrees',
-      property: 'position',
-      axis: 'y',
-      scale: 0.0024,
-      offset: -0.018,
-      min: -0.035,
-      max: 0.035,
+    const aux = (name, side, options) =>
+      controlPanel(cabin, `F16-${prefix}-${name}`, {
+        at: onAux(side * 0.381, 0.5),
+        rotation: [slope, 0, 0],
+        size: [0.184, 0.42],
+        look: CONSOLE,
+        ...options,
+      });
+    aux('gear-panel', 1, {
+      rows: [
+        { row: 't:HOOK h:STORES_JETT/yellow t:LDG_LT', h: 1 },
+        { row: 'x', h: 3 },
+      ],
     });
-    ins.available(`${prefix}-AOA`, 'aoaDegrees', ag.name);
-    for (const [u, v] of rear
-      ? [
-          [250, 590],
-          [285, 550],
-          [255, 650],
-          [985, 380],
-        ]
-      : [
-          [365, 700],
-          [365, 760],
-          [1005, 701],
-          [344, 805],
-        ])
-      pt.knob(px(u), py(v), z - 0.025, 0.012);
-    for (const sign of [-1, 1])
-      for (let j = 0; j < 4; j++) {
-        const u = (rear ? 400 : 470) + (sign === 1 ? j * 20 : 430 + j * 20),
-          v = rear ? 345 : 420;
-        d.box([0.012, 0.01, 0.004], at(u, v, -0.018), black);
-      }
-    // Side consoles, reclined seat, footwell and elbow-supported force-sensing sidestick.
-    const seatZ = rear ? 2.9 : 4.55,
-      base = rear ? 1.58 : 1.46;
-    // The floor stays inside the narrowing belly (a full-width plate poked out below it).
-    d.box([rear ? 0.86 : 0.56, 0.035, 1.34], [0, base, seatZ + 0.13], m.dark);
-    // Seat rails rise off the central floor. The aft fascia is supported by
-    // the two returns between the consoles and the rear instrument panel.
-    for (const side of [-1, 1]) {
-      d.box([0.046, 0.45, 0.32], [side * 0.16, base + 0.224, seatZ + (rear ? 0.45 : 0.32)], m.dark);
-      if (rear) d.box([0.046, 0.512, 0.33], [side * 0.37, base + 0.594, 3.644], panel);
+    aux('caution-panel', -1, {
+      rows: [
+        { row: 'd:FUEL d:LOX d:CABIN', h: 1.5 },
+        ...[
+          'c:FLT_CS/#79602a c:OVERHEAT c:INS',
+          'c:ELEC c:HYD_OIL c:EPU',
+          'c:ENGINE c:PROBE_HT c:IFF',
+          'c:CABIN c:OXY_LOW c:RADAR',
+        ].map((row) => ({ row, h: 0.62 })),
+      ],
+    });
+    for (const side of [-1, 1])
+      sheet(
+        d,
+        [
+          [side * 0.287, deck, start],
+          [side * 0.287, deck + 0.296, start + 0.3],
+          [side * 0.287, deck - 0.08, start + 0.3],
+          [side * 0.287, deck - 0.08, start],
+        ],
+        deckBlack,
+        [-side, 0, 0],
+      );
+    for (let j = 0; j < 3; j++) {
+      const lamp = group(
+          cabin,
+          `F16-${prefix}-gear-lamp-${j}`,
+          onAux(0.428 + (j - 1) * 0.021, j === 1 ? 0.67 : 0.6, 0.006),
+        ),
+        ld = detailKit(lamp, lamp.name);
+      lamp.rotation.x = slope;
+      ld.box([0.014, 0.014, 0.004], [0, 0, 0], d.green);
+      ld.finish();
+      bindings.push({ node: lamp.name, source: 'gearDown', property: 'visible', scale: 1 });
     }
-    const deck = base + 0.396;
-    for (const side of [-1, 1]) {
-      if (rear) d.box([0.1, 0.18, 1.01], [side * 0.37, base + 0.092, seatZ + 0.13], m.dark);
-      d.box([0.155, 0.23, 1.08], [side * 0.39, base + 0.27, seatZ + 0.13], panel);
-      for (let j = 0; j < 4; j++) {
-        const pz = seatZ - 0.22 + j * 0.23;
-        d.box([0.14, 0.012, 0.2], [side * 0.39, base + 0.39, pz], m.dark);
-        // The forward panels carry the throttle and the side-stick; the front cockpit's left
-        // middle panel carries the JFS and ALT FLAPS switches (control stations).
-        if (j === 3 || (!rear && side === 1 && j === 2)) continue;
-        for (let q = 0; q < 3; q++) {
-          const x = side * 0.39 + (q - 1) * 0.038;
-          d.add(place(bushing.clone(), [x, deck, pz]), m.metal);
-          d.add(
-            bar([x, deck + 0.003, pz], [x, deck + 0.019, pz + 0.007], 0.0015, 8, 0.0025),
-            m.metal,
-          );
-        }
-      }
-    }
-    // Throttle track on the left console, and the side-stick's housing and forearm rest on the
-    // right.
+    // The side-stick's housing at the front of the right console, and the forearm rest behind it.
     d.add(
-      place(roundedBox([0.016, 0.004, 0.26], 0.0015), [0.38, deck + 0.001, seatZ + 0.55]),
+      place(roundedBox([0.075, 0.034, 0.085], 0.008), [-0.365, deck + 0.017, start - 0.12]),
       black,
-    );
-    d.add(
-      place(roundedBox([0.075, 0.034, 0.085], 0.008), [-0.365, deck + 0.017, seatZ + 0.55]),
-      m.dark,
     );
     d.add(
       place(
         roundedBox([0.085, 0.03, 0.2], 0.012),
-        [-0.37, deck + 0.05, seatZ + 0.36],
+        [-0.37, deck + 0.05, start - 0.31],
         [0.06, 0, 0],
       ),
       black,
     );
     d.add(
-      place(roundedBox([0.03, 0.045, 0.05], 0.006), [-0.37, deck + 0.022, seatZ + 0.32]),
-      m.dark,
+      place(roundedBox([0.03, 0.045, 0.05], 0.006), [-0.37, deck + 0.022, start - 0.35]),
+      black,
     );
-    const sg = group(cabin, `F16-${prefix}-seat`, [
-      0,
-      base + (rear ? 0.48 : 0.49),
-      seatZ + (rear ? 0.4 : 0.27),
-    ]);
-    sg.rotation.x = -Math.PI / 6;
-    const sd = detailKit(sg, sg.name);
-    // The seat pan rises only slightly towards the knees, independently of back rake.
-    beveledBox(sd, [0.47, 0.1, 0.45], [0, -0.045, 0.12], seat).rotation.x = 0.39;
-    for (const side of [-1, 1]) {
-      beveledBox(sd, [0.054, 0.075, 0.39], [side * 0.208, 0.004, 0.108], seat, 0.014).rotation.x =
-        0.39;
-      sd.rod([side * 0.18, 0.093, -0.05], [side * 0.18, -0.04, 0.271], 0.004, belt);
-    }
-    beveledBox(sd, [0.49, 0.72, 0.1], [0, 0.39, -0.1], seat);
-    beveledBox(sd, [0.29, 0.24, 0.15], [0, 0.88, -0.1], m.dark);
-    for (const side of [-1, 1]) {
-      sd.rod([side * 0.25, -0.1, -0.14], [side * 0.25, 0.96, -0.14], 0.022, m.metal);
-      sheet(
-        sd,
-        [
-          [side * 0.13, 0.73, -0.035],
-          [side * 0.18, 0.73, -0.035],
-          [side * 0.08, 0.12, 0.04],
-          [side * 0.03, 0.12, 0.04],
-        ],
-        belt,
-        [0, 0, 1],
-      );
-    }
-    sd.box([0.07, 0.04, 0.02], [0, 0.12, 0.05], m.metal);
+    // ACES II, laid back 30 degrees, on its rails.
+    const ref = rear ? [0, 2.12, 3.24] : [0, 2.04, 4.82],
+      sg = group(cabin, `F16-${prefix}-seat`, ref),
+      sd = detailKit(sg, sg.name);
+    crewSeat(sd, 'aces', {
+      floor: ref[1] - floor,
+      recline: 0.52,
+      rake: 0.24,
+      palette: {
+        cushion: mat('F16-seat', '#4b5047', { roughness: 0.94 }),
+        shell: mat('F16-seat-shell', '#34393c', { roughness: 0.75 }),
+        strap: mat('F16-harness', '#7b8072', { roughness: 0.95 }),
+      },
+    });
     sd.finish();
+    const top = ref[1] - 0.17;
+    d.box([0.38, top - floor, 0.4], [0, (top + floor) / 2, ref[2] + 0.12], black);
     // Force-sensing side-stick: a short raked grip with the palm swell on the right, on a
     // rubber boot over its housing.
-    const stick = group(cabin, `F16-${prefix}-sidestick`, [-0.365, base + 0.43, seatZ + 0.55]),
+    const stick = group(cabin, `F16-${prefix}-sidestick`, [-0.365, deck + 0.034, start - 0.12]),
       dd = detailKit(stick, stick.name);
     dd.add(
       lathe(
@@ -1440,23 +1526,11 @@ function f16Cockpits(root, m) {
     dd.finish();
     // Force stick has only millimetres of visual deflection, not a center-stick arc.
     bindings.push(
-      {
-        node: stick.name,
-        source: 'pitchInput',
-        property: 'rotation',
-        axis: 'x',
-        scale: -0.025,
-      },
-      {
-        node: stick.name,
-        source: 'rollInput',
-        property: 'rotation',
-        axis: 'z',
-        scale: 0.025,
-      },
+      { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.025 },
+      { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.025 },
     );
     // The F-16 throttle: one big sculpted grip on a short arm that slides along its track.
-    const throttle = group(cabin, `F16-${prefix}-throttle`, [0.38, base + 0.4, seatZ + 0.45]),
+    const throttle = group(cabin, `F16-${prefix}-throttle`, [0.38, deck + 0.004, start - 0.22]),
       td = detailKit(throttle, throttle.name);
     leverGeometry(td, { style: 'hotas-f16', height: 0.022, side: 1 });
     td.finish();
@@ -1468,7 +1542,7 @@ function f16Cockpits(root, m) {
       scale: 0.15,
     });
     for (const side of [-1, 1]) {
-      const g = group(cabin, `F16-${prefix}-pedal-${side}`, [side * 0.13, base + 0.12, z + 0.09]),
+      const g = group(cabin, `F16-${prefix}-pedal-${side}`, [side * 0.13, floor + 0.08, z + 0.09]),
         pd = detailKit(g, g.name);
       falconPedal(pd, side);
       pd.finish();
@@ -1479,106 +1553,58 @@ function f16Cockpits(root, m) {
         axis: 'z',
         scale: -side * 0.055,
       });
-    }
-    // Left auxiliary console: a panel sloping from the console's forward end up to the main
-    // panel, carrying the gear lamps (and in front the gear handle and parking brake switch).
-    // The rear one stands upright just forward of its gear lamps.
-    const aux = (t) =>
-      rear ? [base + 0.375 + t * 0.405, 3.624] : [base + 0.375 + t * 0.3, seatZ + 0.67 + t * 0.3];
-    const auxEdge = [
-      [0.25, ...aux(0)],
-      [0.47, ...aux(0)],
-      [0.47, ...aux(1)],
-      [0.25, ...aux(1)],
-    ];
-    // A black panel face in a gray frame, like the consoles (the gray face stood out from them).
-    sheet(d, auxEdge, black, rear ? [0, 0, -1] : [0, 1, -1]);
-    outline(
-      d,
-      auxEdge.map(([x, y, zz]) => [x, y + (rear ? 0 : 0.002), zz - 0.002]),
-      0.003,
-      panel,
-    );
-    for (let j = 0; j < 3; j++) {
-      const lamp = group(cabin, `F16-${prefix}-gear-lamp-${j}`, [
-          0.34 + (j - 1) * 0.02,
-          base + 0.54,
-          z - 0.16,
-        ]),
-        ld = detailKit(lamp, lamp.name);
-      ld.box([0.012, 0.012, 0.004], [0, 0, 0], d.green);
-      ld.finish();
-      bindings.push({
-        node: lamp.name,
-        source: 'gearDown',
-        property: 'visible',
-        scale: 1,
+      wallPanel(cabin, `F16-${prefix}-cover-${side}`, side, cell.wallAt(side, z - 0.88, 2.15), {
+        size: [0.42, 0.2],
+        look: GULL,
+        rows: [],
       });
     }
   }
-  // Dark inner tub panels close the aperture down to the floor, leaving no view through skin
-  // seams. Below the consoles they slope in with the belly: a vertical wall down to floor level
-  // stood outside the skin and showed as a grey band above the intake from outside.
-  for (const side of [-1, 1]) {
-    sheet(
-      d,
-      [
-        [side * 0.52, 1.75, 2.45],
-        [side * 0.52, 1.75, 5.9],
-        [side * 0.52, 2.12, 5.9],
-        [side * 0.52, 2.12, 2.45],
-      ],
-      panel,
-      [-side, 0, 0],
-    );
-    quad(
-      d,
-      [side * 0.25, 1.46, 2.45],
-      [side * 0.25, 1.46, 5.9],
-      [side * 0.52, 1.75, 5.9],
-      [side * 0.52, 1.75, 2.45],
-      panel,
-      [-side, 1, 0],
-    );
-    d.rod([side * 0.48, 2.12, 2.5], [side * 0.48, 2.12, 5.8], 0.022, m.dark);
-  }
-  // Close the nose behind the front panel and its footwell, so no painted skin shows around the
-  // panel, the glare shield or past the pedals.
-  cockpitBulkhead(d, root, { z: 5.78, yFrom: 1.5, yTo: 2.44, material: panel });
-  // The footwell floor runs on from the cockpit floor to that bulkhead, under the pedals.
-  sheet(
+  // The deck behind the rear seat, up to the canopy's fairing.
+  quad(
     d,
-    [
-      [0.38, 1.505, 5.3],
-      [0.38, 1.505, 5.781],
-      [-0.38, 1.505, 5.781],
-      [-0.38, 1.505, 5.3],
-    ],
-    m.dark,
+    [0.42, 2.41, 2.76],
+    [-0.42, 2.41, 2.76],
+    [-0.42, 2.41, 2.5],
+    [0.42, 2.41, 2.5],
+    floorGrey,
     [0, 1, 0],
   );
+  quad(
+    d,
+    [0.44, 1.98, 2.76],
+    [-0.44, 1.98, 2.76],
+    [-0.42, 2.41, 2.76],
+    [0.42, 2.41, 2.76],
+    wall,
+    [0, 0, 1],
+  );
+  // Close the nose behind the front panel and its footwell, so no painted skin shows around the
+  // panel, the glare shield or past the pedals.
+  cockpitBulkhead(d, root, { z: 5.78, yFrom: 1.5, yTo: 2.44, material: wall });
   d.finish();
   // Front cockpit controls (F-16A/B -1 cockpit arrangement): the gear handle and the anti-skid /
   // parking brake switch on the left auxiliary console, JFS and ALT FLAPS switches on the left
   // console, speed brake on the throttle grip, canopy control on the right wall.
   const top = [Math.PI / 2, 0, 0],
-    slope = [Math.PI / 4, 0, 0];
+    slope = [Math.PI / 4, 0, 0],
+    canopySpot = front.wallAt(-1, 4.98, 2.22);
   const stations = [
     {
       action: 'gear',
       style: 'jet',
       scale: 0.9,
-      at: [0.29, 1.947, 5.33],
+      at: [0.335, 2.005, 5.372],
       rotation: slope,
       label: 'LDG GEAR',
-      labelAt: [0, -0.042, -0.002],
+      labelAt: [0, 0.03, -0.002],
       labelHeight: 0.0065,
     },
     {
       action: 'brake',
       style: 'paddle',
       scale: 1.2,
-      at: [0.43, 1.947, 5.33],
+      at: [0.435, 1.95, 5.317],
       rotation: slope,
       label: 'PARK BRK',
       labelAt: [0, 0.03, -0.002],
@@ -1587,7 +1613,7 @@ function f16Cockpits(root, m) {
     {
       action: 'engine',
       style: 'guarded',
-      at: [0.415, 1.857, 4.77],
+      at: [0.43, 1.8605, 4.84],
       rotation: top,
       label: 'JFS',
       labelAt: [0, 0.036, -0.002],
@@ -1597,7 +1623,7 @@ function f16Cockpits(root, m) {
       action: 'flaps',
       style: 'toggle',
       scale: 1.2,
-      at: [0.358, 1.857, 4.77],
+      at: [0.352, 1.8605, 4.84],
       rotation: top,
       label: 'ALT FLAPS',
       labelAt: [0, 0.036, -0.002],
@@ -1607,13 +1633,13 @@ function f16Cockpits(root, m) {
       action: 'speedBrake',
       style: 'slider',
       parent: 'F16-front-throttle',
-      at: [0.387, 1.994, 4.98],
+      at: [0.387, 1.998, 4.98],
       rotation: [Math.PI / 2 - 0.2, 0, 0],
     },
     {
       action: 'canopy',
       style: 'canopy',
-      at: [-0.515, 2.0, 4.95],
+      at: [canopySpot.at[0] + 0.004, canopySpot.at[1], canopySpot.at[2]],
       rotation: [0, -Math.PI / 2, 0],
       label: 'CANOPY',
       labelAt: [0, -0.03, -0.002],

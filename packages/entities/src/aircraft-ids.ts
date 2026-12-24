@@ -52,5 +52,6 @@ export const MOLEN_ADDITIONAL_AIRCRAFT_ENTITY_IDS = [
   'molen.entities.aircraft.citation_cj4',
   'molen.entities.aircraft.ov_10',
   'molen.entities.aircraft.santas_sleigh',
+  'molen.entities.aircraft.hang_glider',
 ] as const;
 export type MolenAdditionalAircraftEntityId = (typeof MOLEN_ADDITIONAL_AIRCRAFT_ENTITY_IDS)[number];

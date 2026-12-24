@@ -19,3 +19,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [Dodge RAM 2500 rear 20071031](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_rear_20071031.jpg) — Rudolf Stricker, CC BY-SA 3.0 (rear three-quarter, tail lamps, chrome step bumper)
 - [2000 Dodge Ram 1500, Rear Right, 07-20-2020](https://commons.wikimedia.org/wiki/File:2000_Dodge_Ram_1500,_Rear_Right,_07-20-2020.jpg) — SsmIntrigue, CC BY-SA 4.0 (rear three-quarter)
 - [2002 Dodge Ram 2500 SLT Plus package interior.](https://commons.wikimedia.org/wiki/File:2002_Dodge_Ram_2500_SLT_Plus_package_interior..jpg) — Dana60Cummins, CC BY-SA 3.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/dodge-ram-1500-1999.mjs`: the big-rig front: a high narrow hood that drops to low separate fenders, an upright grille standing between them, wide lamps with amber corners, a deep bright bumper and full arches. The grille has plain level bars in place of the maker's crossed bars. The cabin's tan plastics and dark wood grain follow the dashboard photo; the door cards are simplified.

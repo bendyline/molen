@@ -463,13 +463,15 @@ export class WeatherVisual {
       this.deck.scale.set(2 * slab.w, 1, 2 * slab.w);
       this.shells.position.copy(this.cameraPosition);
     }
+    const light = this.sheetLight(daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2]);
     this.formations.update(
       this.state,
       seconds,
       this.cameraPosition,
       origin,
-      this.sheetLight(daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2]).lit,
+      light.lit,
       drift,
+      light.shade,
     );
     this.updateSheets(drift, origin, far, daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2], altitude);
     this.updateVeil(far, altitude);

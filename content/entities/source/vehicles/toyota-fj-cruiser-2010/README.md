@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:2014 Toyota FJ Cruiser 4.0 Rear.jpg](https://commons.wikimedia.org/wiki/File:2014_Toyota_FJ_Cruiser_4.0_Rear.jpg) — Vauxford, CC BY-SA 4.0 (rear three-quarter)
 - [File:Apples (12956638814).jpg](https://commons.wikimedia.org/wiki/File:Apples_%2812956638814%29.jpg) — Mike Mozart from Funny YouTube, USA, CC BY 2.0 (side)
 - [File:Toyota FJ Cruiser interior.JPG](https://commons.wikimedia.org/wiki/File:Toyota_FJ_Cruiser_interior.JPG) — Tokumeigakarinoaoshima, CC0 (instrument cluster)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/toyota-fj-cruiser-2010.mjs`: a shallow upright windshield, a thick domed white roof, a painted C pillar as wide as a door with a wedge of quarter glass behind it, bright bumper caps and handles on the front doors only. A bright round-ended surround ties the two round lamps to a plain barred grille, without the maker's name or emblem. The tyres use the smoother road tread to stay within the triangle budget. Pillar widths, the roof's dome and the cabin are estimated from the photographs.

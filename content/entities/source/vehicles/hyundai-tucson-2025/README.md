@@ -22,3 +22,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:Hyundai Tucson 1.6 T-GDI PHEV Trend (IV, Facelift) – h 15022025.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Trend_(IV,_Facelift)_%E2%80%93_h_15022025.jpg) — © M 93, CC BY-SA 3.0 de (rear three-quarter)
 - [File:Hyundai Tucson (NX4) IMG 3675.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4)_IMG_3675.jpg) — Alexander Migl, CC BY-SA 4.0 (side profile)
 - [File:Hyundai Tucson Inspiration NX4 PE Green Black Gray (2).jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_Inspiration_NX4_PE_Green_Black_Gray_(2).jpg) — Damian B Oh, CC BY 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body and cabin have their own shape in `packages/entities/scripts/road/cars/hyundai-tucson-2025.mjs`: doors folded along a line that rises from the front arch to the rear haunch, angular black arches, windows that taper to a blade under a satin line ending in a fin on the rear pillar, a dark mask across the nose and a thin red line across the tail. The colour is now a grey-green metallic. The cabin is pale grey-green and black with one long curved screen and a four-spoke wheel. The maker's lamp pattern hidden in the grille and the claw-shaped tail lamps are not copied: the nose has two plain raked blades of light and each tail lamp two plain teeth. The door folds are simplified to a few flat facets.

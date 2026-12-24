@@ -98,6 +98,87 @@ rainforest's plants in Africa's moist forest ecoregions, the mangrove's on the G
 African, East African and Madagascar coasts and the African savanna's in the Sudanian and Sahelian
 savannas, each on the laterite earth Sentinel-2 shows round the houses, `fixed` against a host's
 lawn and grey paving (the African savanna's own scatter carries its earth palette directly).
+
+A profile's `rules` replant its `scatter` in the same way: each planting rule replaces the
+scatter's rule of the same `id`, a new id is added after them, and `omitRules` leaves some out. A
+region with its own trees and a habitat's shrubs, beds and ground cover costs only the rules that
+differ. The bundled catalog's prairie parkland, southeastern pine, north woods, Pampas, Willamette,
+Caribbean dry forest and Bengal delta are planted this way.
+
+### Measured ground, water and roofs
+
+The bundled catalog's colors and densities are measured, not guessed, in its authoring sources
+(`content/ecology/source`), and a habitat matched to photographs by hand keeps its own numbers:
+
+| Source | Holds | From |
+| --- | --- | --- |
+| `canopy-shares.mjs` | The share of parks, residential land and unmapped ground under trees, which `build-catalog.mjs` turns into trees a hectare for the habitat's own crown sizes | ESA WorldCover over OpenStreetMap land use |
+| `canopy-shares.mjs` (`woodsClosure`) | How closed each habitat's woods stand, which sets the least density of its `forest` rule | Hansen Global Forest Change over WorldCover's tree class |
+| `ground-colors.mjs` | Scrub, grassland, cropland, bare soil, beaches and town lawns, lifted a little to palette colors. Places mostly under trees are left out: a mapped wetland is often a swamp wood, and its color is its crowns' | Sentinel-2 surface reflectance |
+| `leaf-tones.mjs` | How far each plant's leaves move for its woods to read as they do from above | The same, over woodland |
+| `water-colors.mjs` | Each habitat's rivers, open water and ponds, and the named waters | The same, over water |
+| `roof-tones.mjs` | What a roof's color loses in its material and gains in sunlight | About 25,000 roofs, orthophotos beside rendered frames |
+
+Sunlight yellows what it falls on, and the paler a surface the more: about b* 4 on leaves, 6 on grass
+and 8 on dry pasture, in the bundled catalog's own light. A color measured as reflectance would be
+drawn that much too warm, so the sources take it off first (`SUNLIGHT` in `ground-colors.mjs`, and
+the ground tone grid's `TERRAIN_GROUND_TONE.sunlight`).
+
+A catalog's `waters` name rivers, lakes and bays whose color is not their habitat's. Each has a
+`path` of `[longitude, latitude]` points, a `reach` in meters to either side of it, and a `water`
+color, a `river` color or both. The nearest path within its reach answers, as a share of that reach,
+and what it leaves out stays the habitat's. A path is a corridor, not an outline: a pond inside it
+takes the river's color. The bundled catalog's courses are in `water-courses.mjs`.
+
+### Density, spacing and closed woods
+
+A rule plants one candidate in each jittered cell of a grid, and `minSpacing` keeps neighbors
+apart, so a rule can hold no more than about `900 / minSpacing²` plants a hectare however high its
+`densityPerHectare`: 278 at 1.8 m, 625 at 1.2 m. A rule asking for more than its spacing allows
+raises a `spacing_infeasible` notice. `clustering` thins further: with a `threshold` above zero, the
+ground under it is bare, which suits a savanna and leaves holes in a closed wood. The bundled
+habitats whose woods stand at least half closed use a threshold of zero for that reason.
+
+A tile keeps no more than its tier's cap of one rule's plants (12,000 at High on the finest
+level). The plants kept grow wider where the cap thinned them, up to 2.2 times, each by how much was
+cut around it, so a wood far from the camera covers the ground it covers up close.
+
+`edges` gathers a rule along the mapped edge of its own ground: within `within` meters it plants for
+`gain` times the cover, and away from the edge for `inside` times. Hedgerow trees stand round a field
+this way, and not in it. With `canopy`, the share gathered is the tree cover the host observed
+there, so a hedged county and an open one differ without a rule for either.
+
+`canopy` rules follow the terrain package's canopy grid ([terrain](terrain.md)): parks, homes and
+unmapped ground, and also fields, scrub, heath and mapped wetland, where the map says nothing of
+trees and trees are planted only where they were seen. Mapped woods read it too, but only to open:
+a wood stands as dense as its habitat's wherever a third of the ground or more was seen under trees,
+and a clearing the map draws as wood (round a lighthouse, over a bare cliff top) stays clear.
+
+What a canopy grid saw is a share of all the ground, roofs and streets with it, and the trees stand
+in what is between them, their crowns over the rest. So a rule plants as many trees as cover the
+share seen, in the share of the ground left open to it within 24 m (0.12 at the least), and a built
+block shows about as many as were seen over it. Two things make room for them between houses:
+
+- Trees up to 0.6 of their full height may stand at 0.45 of the rule's distance from an ordinary
+  building or a road (never under 2 m from a road), since that distance is a grown crown's. A
+  landmark keeps its own.
+- Where the trees seen would cover more than 0.6 of the ground open at the rule's own distances,
+  trees of any height stand at those nearer ones, no larger than 0.7 of their size: a tight block's
+  trees are in its side yards, against its fences and on its verges.
+
+`densityPerHectare` is what a rule may plant in the gaps, so a rule that follows a canopy grid
+needs far more than its habitat's average. `build-catalog.mjs` gives town and park rules 150 to 260
+trees a hectare, with `full` and `unknown` to match. At the 76 of its woods, Hollywood's narrow
+lots, an eighth of their ground under trees, could hold a fiftieth.
+
+`standHeight` is how tall a rule's taller plants stand as authored, in meters. Where the canopy grid
+measured the height of the trees (`heights`), the rule's plants scale by the ratio, from 0.3 to 1.35
+of their size, mapped woods included: wind-cut thicket on a dune, a young plantation and an old
+forest are then three heights of the same species. A crown narrows by the square root of the ratio,
+as a stunted tree's does, and a low stand is planted closer to cover as much, up to the rule's
+density. `build-catalog.mjs` sets it from the species of each tree rule (the height under which
+four fifths of the crowns' area stands); crops, orchards and shrubs have none.
+
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
@@ -258,6 +339,10 @@ desert, so those classes grow grass when the habitat's `surface.colors` lead in 
 greens, fairways, crops and woodland floor grow none. Grass stops at the edge of what is paved:
 a street's sidewalk, a runway, a house's wall, water, and ground the land cover paves over as
 built-up.
+
+Lying [snow](snow.md) buries it: a tuft sinks by the snow's depth where it stands and is left out
+where the snow is deeper than it is tall, so a mown slope under 20 cm is white and a meadow shows
+its tips.
 
 `createTurf` (from `@bendyline/molen-worldgen/client`) makes a `THREE.LOD` that a renderer hands
 the view camera each frame. Every tuft within 28 m stands, they thin out to 68 m, and each
@@ -425,6 +510,16 @@ colors. Snow on the ground is the weather's `snowCover`,
 set and changed without a remount and independent of the month; it dusts every plant above its
 snow line, leafless or not ([Snow cover](snow.md)).
 
+### Undergrowth on a wood's floor
+
+Shrubs and saplings under trees stand near the camera only. Past them the ground of a wood
+(`forestClasses`) is painted with undergrowth: leafy masses a few meters across over browner gaps
+of litter, with relief the sun lights, settling to one tone where a pixel covers more than a
+couple of meters. In `landcoverDetail` it is the second component below zero, minus how thick it
+stands: -1 where a wood is given no detail of its own. A profile that wants a bare or a thin floor
+names the class in its surface `detail`. Like all ground detail it blends across the boundary of
+two classes with their color.
+
 ### Alpine tree line
 
 Mountain forest gives out with height. The Earth tile adapter gives scatter a tree line by
@@ -438,13 +533,15 @@ tree line at sea level comes from the ecological atlas's tundra, not from this. 
 own `altitude` limits still apply; pass `treeline` to the worldgen kernel's scatter sampler to
 use the mechanism elsewhere.
 
-The ordinary architectural catalog supplies 741 recipes across 39 construction families and nine
+The ordinary architectural catalog supplies 820 recipes across 43 construction families and nine
 uses: detached homes, attached homes, apartments, commercial, towers, civic, industrial, farm
-buildings, and places of worship. Mapped use wins over neighborhood inference. Taller measured
+buildings, and places of worship. Three families (Japan; China, Korea and Taiwan; mainland
+Southeast Asia) add a tenth, the halls of their temples. Mapped use wins over neighborhood inference. Taller measured
 residential buildings select compatible apartment recipes; source footprint, height, and levels
 still control the generated geometry. Named precedents from the 120-entry structure library
-remain available explicitly. Without evidence of age, the ordinary catalog does not randomly
-assign an iconic historic building type to an untyped home. An untyped building on park, zoo,
+remain available explicitly. Without evidence of age, a family does not randomly
+assign an iconic historic building type to an untyped home; the styles of a dense centre are
+chosen by [place](#architectural-styles-by-place). An untyped building on park, zoo,
 recreation-ground or playground land, at any size, takes its family's civic recipe: a pavilion,
 museum or comfort station, not a house. A building the map types as a house keeps its house.
 
@@ -523,6 +620,87 @@ and bay spacing. Each plan still has to qualify for its roof. Each building keep
 height, slight color variation, window openings, door paint and props. Inferred lots keep
 their existing choice of style. A host map override keeps its own identity and colors.
 
+### Architectural styles by place
+
+A family says what a region's houses are made of. The streets of its towns are of their period and
+their city: Haussmann's Paris, the Gründerzeit blocks of Vienna, Chicago's commercial fronts, San
+Francisco's bay windows, Lima's box balconies, Jeddah's lattice houses, Yerevan's tuff, Singapore's
+shophouses, Hong Kong's walk-ups. The architectural catalog has 104 such styles
+(`molen.worldgen.world.*`), from the Italian palazzo and the classical exchange to Art Deco,
+panel housing, Brutalism and the glass tower, each with its own ornament. It says in what
+proportion they stand in 74 regions and round some 1,000 cities and towns. Those take in 453 of the
+547 cities outside Europe that GeoNames gives a million people; the others, 79 of them in China, read
+their region's:
+
+- `styleMixes` gives a place its shares. A mix names atlas `regions`, or `places`: circles on the
+  globe (`at: [longitude, latitude]`, `reach` in meters) for a city whose streets differ from its
+  region's. Where circles overlap, the city nearest for its reach answers. A place's `centre`, in
+  meters, is the part of the circle that is downtown whatever the map shows. `tables` holds the
+  shares by kind of building, and `local` lists the region's own family styles, which every table
+  may give a share to under the name `local`.
+- `stylePlans` says which buildings read which table, once for many places: a list of rules, each
+  with the `when` of a style rule and the `shares` of the tables it draws on. The catalog has three:
+  one for regions whose larger buildings are built like their houses, one for the others, and one
+  for those where an ordinary block of flats is a tower.
+- `styleStoreys` says how high each style was built. A plan's rule may name the `storeys` it is for,
+  and then draws only on styles that reach them, so a tower of thirty floors is never a shophouse.
+
+The two together are weighted style rules, read ahead of the family's own. What none of them
+matches falls through to the family, so a village stays in its region's houses. A catalog without
+them, or a region without a mix, builds as before. Two mixes for one region, an unknown plan and a
+style the pack does not have are errors.
+
+Most of the shares apply in a dense town centre, which the Earth binding reads off the map: a
+building has the `setting` `core` where 42% or more of the ground round it, itself left out, is
+built on, never below 28%, and by its own draw between. The densest block beside it counts at 80%
+of its worth, so a front on a square or a quay belongs to the centre behind it. That needs a map
+with the buildings on it, and much of Delhi, Dakar or Bamako has none. Inside a place's `centre` the
+`setting` is `downtown` and the map is not asked, and the shops and row houses invented for unmapped
+lots there are in the city's styles too, at their height. Those lots are laid out as rows on the
+street, not as houses in yards, whatever the region's own `lots` say. In the bundled catalog the blocks,
+rows and public buildings of both are in named styles by share; outside them blocks of flats, tall and
+public buildings and two rows in five are, and detached houses stay the family's. Buildings the
+map gives a use (a bank, a hotel, a museum, a ministry) are built in the place's styles too; a
+station, a mall or a sports hall keeps an exterior of its own.
+
+The shares are an estimate, built from two parts that can be corrected apart. How old a place's
+buildings are comes from a census where an open one was read (the 2021 EU census for much of
+Europe, the American Community Survey for the United States) and is a judgement elsewhere. Which
+styles each period built there is a judgement from the general literature; no survey counts
+buildings by style. In the engine repository both are in
+`content/ecology/source/architecture-mix.mjs` and, for groups of cities outside Europe,
+`architecture-mix-cities.mjs` beside it, with the source of each figure. City positions there are
+OpenStreetMap's (ODbL) and populations, which set how far a centre reaches, are GeoNames' (CC BY 4.0).
+
+```json
+{
+  "stylePlans": [
+    {
+      "id": "my.plan",
+      "rules": [
+        {
+          "when": { "setting": ["core", "downtown"], "areaMin": 60 },
+          "shares": { "centre": 1 },
+          "local": "flats"
+        }
+      ]
+    }
+  ],
+  "styleMixes": [
+    {
+      "id": "my.lyon",
+      "title": "Lyon",
+      "places": [{ "title": "Lyon", "at": [4.835, 45.76], "reach": 6000, "centre": 1200 }],
+      "plan": "my.plan",
+      "tables": {
+        "centre": { "molen.worldgen.world.haussmann": 60, "local": 40 }
+      },
+      "local": { "flats": ["molen.worldgen.regional.french.apartments"] }
+    }
+  ]
+}
+```
+
 Distant shells use the same grouping with a bounded set of representative colors for each
 style. The colors are approximate when the map combines several footprints. To test a region,
 compare a few streets in different towns that select the same `architectureProfile` and one
@@ -569,6 +747,11 @@ profiles include cane and plantation forms. These mixtures are authored visual p
 acreage statistics or a claim about this year's crop. The current Protomaps basemap collapses
 some agricultural classes to farmland and does not generally retain crop tags, so inference
 remains important even where field outlines are mapped.
+
+Where the terrain package carries a land cover grid, a field most of whose ground was classified as
+grass draws from the mixture's pastures, and one classified as cropland from its other crops, so a
+Welsh hillside is grazed and the plain below it plowed. `pasture` in a profile's agriculture is the
+region's own pasture color, in place of the crop's one color for the world.
 
 The pure `prepareAgricultureTile` adapter derives matching surface and scatter parameters in
 workers and the renderer. It retains holes, rejects roads/buildings/water and steep slopes,

@@ -79,7 +79,9 @@ export {
   threeWheelerProxyGeometry,
   twoWheelerProxyGeometry,
   type VehicleProxyDimensions,
+  type VehicleSilhouette,
   vehicleProxyGeometry,
+  vehicleSilhouette,
 } from './vehicle-proxy';
 export {
   type CockpitMapDisplayOptions,
@@ -592,6 +594,9 @@ export function createParkedVehicleBatch(
   mesh.userData.vehicleRanges = ranges;
   mesh.userData.terrainOwnedGeometry = true;
   mesh.castShadow = true;
+  // A streamed tile's street, which holds them, is ground and casts nothing (see markShadows in
+  // terrain's pyramid-stream.ts).
+  mesh.userData.shadowCaster = true;
   mesh.receiveShadow = true;
   group.add(mesh);
   return group;

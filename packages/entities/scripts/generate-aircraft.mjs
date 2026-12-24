@@ -12,6 +12,8 @@ import {
   finishAircraftCockpit,
   writeCockpitTextures,
 } from './aircraft/cockpit-surfaces.mjs';
+import { finishGauges } from './aircraft/gauge-atlas.mjs';
+import { declareDisplays } from './aircraft/glass-screens.mjs';
 import { completeAircraftArticulation } from './aircraft-articulation.mjs';
 import { completeAircraftCollisionParts } from './aircraft-collision-parts.mjs';
 import { buildAircraft } from './aircraft-geometry.mjs';
@@ -213,6 +215,8 @@ for (const s of aircraft) {
   tuneAircraftPerformance(s.id, spec);
   completeAircraftArticulation(model, spec, s, modelSignals);
   completeCockpitControls(model, spec, f);
+  declareDisplays(model, spec);
+  await finishGauges(model, spec);
   // The crew's eyes, as the seats below place them: a side-by-side copilot or a tandem rear seat.
   finishAircraftCockpit(model, spec, s.slug, [
     f.eye,
@@ -289,10 +293,12 @@ for (const s of aircraft) {
       role: 'passenger',
       position: f.rearEye ?? [0, f.eye[1] + 0.12, f.eye[2] - 1.25],
     });
+  // Crews board on the left (+X) unless the aircraft's door is on the right (`boards: -1`).
+  const door = f.boards ?? 1;
   components.mountable = {
     seats,
-    entries: [[s.width / 2 + 0.8, 0, f.cabinZ]],
-    exits: [[s.width / 2 + 1.5, 0, f.cabinZ]],
+    entries: [[door * (s.width / 2 + 0.8), 0, f.cabinZ]],
+    exits: [[door * (s.width / 2 + 1.5), 0, f.cabinZ]],
     reach: 4,
   };
   const definition = {

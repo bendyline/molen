@@ -32,6 +32,12 @@ export function replaceDetailText(cabin, render) {
   }
 }
 
+/**
+ * Vertex runs of a merged mesh that move as one piece when the body ends lean (leanEnds in
+ * road-vehicle-geometry.mjs): [{ start, count, at: [x, y] }], from `mesh.userData.leanAt`.
+ */
+export const rigidRuns = new WeakMap();
+
 export function detailKit(parent, name = 'close-detail') {
   const textGroups = new WeakMap();
   const root = new T.Group();
@@ -120,7 +126,17 @@ export function detailKit(parent, name = 'close-detail') {
         mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone()
       ).applyMatrix4(inverse.clone().multiply(mesh.matrixWorld));
       geometry.deleteAttribute('uv');
-      const batch = batches.get(mesh.material) ?? { all: [], solid: [], runs: new Map() };
+      const batch = batches.get(mesh.material) ?? {
+        all: [],
+        solid: [],
+        runs: new Map(),
+        rigid: [],
+        count: 0,
+      };
+      const { count } = geometry.getAttribute('position');
+      if (mesh.userData.leanAt)
+        batch.rigid.push({ start: batch.count, count, at: mesh.userData.leanAt });
+      batch.count += count;
       batch.all.push(geometry);
       const inherited = batchedText.get(mesh),
         text = textGroups.get(mesh.parent),
@@ -143,6 +159,7 @@ export function detailKit(parent, name = 'close-detail') {
       if (!merged) throw new Error(`Cannot consolidate ${name}/${material.name}`);
       const mesh = add(merged, material);
       mesh.name = `${name}-${material.name}`;
+      if (batch.rigid.length) rigidRuns.set(mesh, batch.rigid);
       if (batch.runs.size)
         batchedText.set(mesh, {
           solid: batch.solid.length ? mergeGeometries(batch.solid) : null,
@@ -257,7 +274,9 @@ export function addCarDetail(root, s, legacy = false) {
 }
 
 /** Rider-facing switch pod on the steering frame. +X is the rider's left. */
-export function switchPod(d, side, x, y, z) {
+/** A grip's switch housing. Its cable drops to the centre, or follows `bar`, the handlebar's points
+ * from the clamp out to the grip, tied under the tube. */
+export function switchPod(d, side, x, y, z, bar) {
   d.box([0.05, 0.035, 0.04], [x, y, z], d.dark);
   d.add(new T.CylinderGeometry(0.021, 0.021, 0.008, 10).rotateZ(Math.PI / 2), d.metal, [
     x + side * 0.024,
@@ -270,9 +289,16 @@ export function switchPod(d, side, x, y, z) {
   d.path(
     [
       [x, y, z + 0.014],
-      [x - side * 0.043, y - 0.019, z + 0.042],
-      [x - side * 0.099, y - 0.05, z + 0.028],
-      [0, y - 0.079, z],
+      ...(bar
+        ? bar
+            .filter((p) => Math.abs(p[0]) < Math.abs(x) - 0.03)
+            .reverse()
+            .map(([bx, by, bz]) => [bx, by - 0.013, bz - 0.006])
+        : [
+            [x - side * 0.043, y - 0.019, z + 0.042],
+            [x - side * 0.099, y - 0.05, z + 0.028],
+            [0, y - 0.079, z],
+          ]),
     ],
     0.003,
     d.dark,
@@ -340,7 +366,7 @@ export function addCycleDetail(root, s) {
     } else {
       // Motorcycle perch, lever, switch housing and mirror.
       controls.box([0.045, 0.03, 0.035], [x - side * 0.085, gy + 0.012, gz + 0.03], controls.metal);
-      switchPod(controls, side, x - side * 0.09, gy, gz + 0.005);
+      switchPod(controls, side, x - side * 0.09, gy, gz + 0.005, G.barLine?.(side));
       controls.rod(
         [x - side * 0.07, gy + 0.008, gz + 0.045],
         [x + side * 0.06, gy - 0.004, gz + 0.075],
@@ -501,50 +527,86 @@ export function addBoatDetail(root, s) {
         : (hull?.deckYAt?.(z) ?? y);
   for (const side of [-1, 1]) {
     for (const z of [-L * 0.35, L * 0.26]) {
-      const x = side * edge(z, 0.16 * size),
-        dy = deckTop(z);
-      d.box([0.17 * size, 0.04, 0.28 * size], [x, dy + 0.11, z], d.metal);
-      d.rod([x, dy + 0.1, z], [x, dy + 0.24 * size, z], 0.035 * size);
-      d.rod(
-        [x, dy + 0.24 * size, z - 0.15 * size],
-        [x, dy + 0.24 * size, z + 0.15 * size],
-        0.025 * size,
-      );
+      const x =
+          side *
+          (hull && !sail && !small
+            ? Math.min(edge(z, 0.16 * size), hull.soleAt(z) - 0.16 * size)
+            : edge(z, 0.16 * size)),
+        foot = deckTop(z) + (launch ? 0.11 : small ? 0.045 : 0.02),
+        top = foot + 0.13 * size;
+      // A ship's mooring bitts stand in the hull itself.
+      if (hull?.lettering) continue;
+      d.box([0.17 * size, 0.04, 0.28 * size], [x, foot, z], d.metal);
+      d.rod([x, foot, z], [x, top, z], 0.035 * size);
+      d.rod([x, top, z - 0.15 * size], [x, top, z + 0.15 * size], 0.025 * size);
     }
     // Hull lettering lies on the topsides (tilted with their flare), not standing off them. A
     // runabout's sole sits low in the hull, so its name goes by the gunwale; a tug's goes on the
     // bow, clear of the tyres along its sides, where the topsides turn in plan and the stem rake
-    // carries them aft.
+    // carries them aft. A ship places its own: its name on the bow and transom, the line's along
+    // its side.
+    for (const { z, y: at, height, stern } of hull?.lettering ?? []) {
+      if (stern && side < 0) continue;
+      const { x, tilt } = hull.sideAt(z ?? 0, at);
+      const turn = stern ? 0 : Math.atan(hull.sideAt(z + 1, at).x - hull.sideAt(z - 1, at).x) / 2;
+      const word = d.text(
+        'BENDY',
+        stern ? [0, at, -L / 2 - 0.03] : [side * (x + 0.05), at, z + hull.rake(z, at)],
+        height,
+        stern ? Math.PI : side * (Math.PI / 2 + turn),
+      );
+      word.rotation.order = 'YXZ';
+      word.rotation.x = stern ? 0 : tilt;
+    }
     const letterY = small && hull ? hull.sheerAt(0) * 0.5 : y * 0.55;
     const letterZ = s.shape === 'tugboat' ? L * 0.27 : 0;
     const topside = hull?.sideAt(letterZ, letterY) ?? { x: W / 2, tilt: 0 };
-    const turn = letterZ ? Math.atan(hull.deckAt(letterZ + 0.5) - hull.deckAt(letterZ - 0.5)) : 0;
+    const turn = letterZ
+      ? Math.atan(hull.sideAt(letterZ + 0.5, letterY).x - hull.sideAt(letterZ - 0.5, letterY).x)
+      : 0;
     const raked = letterZ ? letterZ + hull.rake(letterZ, letterY) : 0;
-    const name = d.text(
-      'BENDY',
-      [side * (topside.x + 0.006), letterY, raked],
-      small ? 0.13 : Math.min(0.42, y * 0.22),
-      side * (Math.PI / 2 + turn),
-    );
-    name.rotation.order = 'YXZ';
-    name.rotation.x = topside.tilt;
+    if (!hull?.lettering) {
+      const name = d.text(
+        'BENDY',
+        [side * (topside.x + (letterZ ? 0.04 : 0.006)), letterY, raked],
+        small ? 0.13 : Math.min(0.42, y * 0.22),
+        side * (Math.PI / 2 + turn),
+      );
+      name.rotation.order = 'YXZ';
+      name.rotation.x = topside.tilt;
+    }
+    // Sidelights, on the bridge wings where the hull places them.
+    const [lampX, lampY, lampZ] = hull?.sidelights ?? [
+      edge(L * 0.25, 0.08 * size),
+      hull ? hull.sheerAt(L * 0.25) + 0.04 * size : y + 0.35,
+      L * 0.25,
+    ];
     d.box(
       [0.09 * size, 0.08 * size, 0.12 * size],
-      [
-        side * edge(L * 0.25, 0.08 * size),
-        hull ? hull.sheerAt(L * 0.25) + 0.08 * size : y + 0.35,
-        L * 0.25,
-      ],
+      [side * lampX, lampY, lampZ],
       side > 0 ? d.red : d.green,
     );
   }
-  // Deck hatch with raised coaming and a pair of visible hinges (a runabout's anchor locker lid
-  // on its foredeck).
-  const [hatchZ, hatchLength] = small ? [L * 0.44, 0.34] : [L * 0.32, Math.min(1.2, L * 0.12)];
-  const hatchY = deckTop(hatchZ) - (small ? 0.08 : 0);
-  d.box([W * 0.25, 0.035, hatchLength], [0, hatchY + 0.1, hatchZ], d.dark);
-  for (const x of [-W * 0.09, W * 0.09])
-    d.box([0.09, 0.025, 0.035], [x, hatchY + 0.13, hatchZ - hatchLength / 2], d.metal);
+  // Foredeck hatch of a boat under 30 m: a lid on a raised coaming with a pair of visible hinges
+  // (a runabout's anchor locker lid, inside the edges of its narrow foredeck).
+  if (L < 30 && s.shape !== 'tugboat') {
+    const [hatchZ, hatchLength] = small ? [L * 0.42, 0.3] : [L * 0.32, 0.62];
+    const hatchWidth = small
+      ? Math.min(W * 0.2, 2 * (hull.deckAt(hatchZ + hatchLength / 2) - 0.1))
+      : 0.68;
+    // A runabout's lid stands on the crown of its foredeck.
+    const hatchY = small ? hull.sheerAt(hatchZ) + 0.015 : deckTop(hatchZ),
+      lid = small ? 0.055 : 0.1;
+    if (!small)
+      d.box([hatchWidth + 0.06, lid, hatchLength + 0.06], [0, hatchY + lid / 2, hatchZ], d.ivory);
+    d.box([hatchWidth, small ? 0.07 : 0.035, hatchLength], [0, hatchY + lid, hatchZ], d.dark);
+    for (const x of [-0.3, 0.3])
+      d.box(
+        [0.07, 0.025, 0.035],
+        [x * hatchWidth, hatchY + lid + 0.025, hatchZ - hatchLength / 2],
+        d.metal,
+      );
+  }
   if (sail || small) {
     // Teak seams on the open cockpit sole of a yacht or runabout (between a runabout's flared
     // liner sides, which close in toward the bow).
@@ -566,27 +628,26 @@ export function addBoatDetail(root, s) {
   // Lifebuoys the hull places on a ferry's deck rails.
   for (const at of hull?.rings ?? []) d.ring(0.3, 0.07, at, d.ivory, 'x');
   if (sail && hull) {
-    // Fractional rig: cap and lower shrouds to chainplates on the side decks, forestay to the stem
-    // and a backstay to the transom, all from the deck-stepped mast.
-    const mastZ = L * 0.07,
-      plateZ = mastZ - 0.3;
+    // Fractional rig (measured by the hull builder): cap shrouds over the tips of both pairs of
+    // spreaders and lower shrouds to chainplates on the side decks, the forestay the jib is hanked
+    // to, and a backstay parting to the two quarters clear of the walk-through transom.
+    const { mastZ, top, hounds, spreaders, stem } = hull.rig;
+    const plateZ = mastZ - 0.3;
     for (const side of [-1, 1]) {
       const plate = [side * (hull.deckAt(plateZ) - 0.08), hull.sheerAt(plateZ), plateZ];
-      d.rod([0, s.height * 0.86, mastZ], plate, 0.009, d.metal);
-      d.rod([0, s.height * 0.43, mastZ], plate, 0.008, d.metal);
+      const tips = spreaders.map(([x, y, z]) => [side * x, y, z]);
+      const cap = [plate, ...tips, [0, hounds, mastZ]];
+      for (let k = 1; k < cap.length; k++) d.rod(cap[k - 1], cap[k], 0.009, d.metal);
+      d.rod([0, tips[0][1] - 0.1, mastZ], plate, 0.008, d.metal);
+      d.rod(
+        [0, 4.4, -L * 0.366],
+        [side * 0.95, hull.sheerAt(-L / 2) + 0.05, -L / 2 + 0.12],
+        0.008,
+        d.metal,
+      );
     }
-    d.rod(
-      [0, s.height * 0.86, mastZ],
-      [0, hull.sheerAt(L / 2) + 0.05, L / 2 - 0.15],
-      0.009,
-      d.metal,
-    );
-    d.rod(
-      [0, s.height * 0.99, mastZ - 0.05],
-      [0, hull.sheerAt(-L / 2) + 0.05, -L / 2 + 0.12],
-      0.008,
-      d.metal,
-    );
+    d.rod([0, hounds, mastZ], stem, 0.011, d.metal);
+    d.rod([0, top - 0.1, mastZ - 0.05], [0, 4.4, -L * 0.366], 0.008, d.metal);
   }
   d.finish();
   if (s.driverEye) addMarineDashboard(root, s, detailKit);
@@ -616,211 +677,4 @@ export function addRivetRows(root, targets, rows, radius = 0.0035) {
     }
   }
   d.finish();
-}
-
-export function addTransitDetail(root, rail = false, shape = {}) {
-  const d = detailKit(root);
-  const L = rail ? 27 : 12,
-    W = rail ? 2.65 : 2.55,
-    floor = rail ? 0.95 : 0.36;
-  const front = L / 2;
-  // The generator passes its cab surface: face(x, y, inset) is the z of the outer front face,
-  // so the lettering, wipers and fascia follow a raked, rounded cab (default: a flat front).
-  const {
-    face = (_x, _y, inset = 0) => front - inset,
-    signY = rail ? 3.37 : 2.68,
-    signInset = -0.012,
-  } = shape;
-  const lean = Math.atan((face(0, signY - 0.1) - face(0, signY + 0.1)) / 0.2);
-  // Both rail cabs carry the destination; the lettering leans back with the face and each
-  // glyph follows the face's curve in plan.
-  for (const end of rail ? [1, -1] : [1]) {
-    const sign = d.text(
-      rail ? 'BENDY LIGHT RAIL' : 'BENDY BUS',
-      [0, signY, end * face(0, signY, signInset)],
-      0.13,
-      end > 0 ? 0 : Math.PI,
-      d.amber,
-    );
-    sign.rotation.x = -end * lean;
-    for (const glyph of sign.children)
-      glyph.position.z += face(glyph.position.x, signY) - face(0, signY);
-  }
-  for (const side of [-1, 1]) {
-    // Side lettering below the rail car's livery stripe; on the bus's lower panel.
-    const lettering = floor + (rail ? 0.25 : 0.65);
-    d.text('BENDY', [side * (W / 2 + 0.032), lettering, 1], 0.18, (side * Math.PI) / 2);
-    for (const z of rail ? [-9.5, -3.5, 3.5, 9.5] : [-0.4, 4.7]) {
-      d.rod(
-        [side * (W / 2 + 0.035), floor + 0.1, z],
-        [side * (W / 2 + 0.035), floor + 2, z],
-        0.012,
-        d.dark,
-      );
-      d.box([0.035, 0.1, 0.07], [side * (W / 2 + 0.04), floor + 1, z - 0.45], d.amber);
-    }
-    // Wipers lie on the windscreen (both cabs of the rail car).
-    const wiper = [
-      [side * 0.3, floor + 0.95],
-      [side * 0.85, floor + 1.65],
-    ];
-    for (const end of rail ? [1, -1] : [1])
-      d.rod(...wiper.map(([x, y]) => [x, y, end * (face(x, y) + 0.02)]), 0.016, d.dark);
-    for (let z = -front + 2; z < front - 2; z += 1.25) {
-      d.box([0.75, 0.1, 0.45], [side * 0.7, floor + 0.45, z], d.dark);
-      d.box([0.75, 0.65, 0.09], [side * 0.7, floor + 0.8, z - 0.21], d.dark);
-    }
-    // Louvres in the grille of the bus's tall engine door.
-    if (!rail)
-      for (let i = 0; i < 7; i++)
-        d.box([0.55, 0.018, 0.025], [side * 0.3, floor + 0.8 + i * 0.06, -front - 0.025], d.metal);
-  }
-  const cab = panelTools(d),
-    py = floor + 1.31,
-    pz = front - 0.765;
-  // Cab furniture stops `gap` behind the cab face over its extent (xs, ys), so a raked,
-  // rounded nose never cuts through it; the rear faces stay where the controls expect them.
-  const behind = (xs, ys, gap) => Math.min(...xs.flatMap((x) => ys.map((y) => face(x, y)))) - gap;
-  const deskFront = Math.min(
-    front - 0.25,
-    behind([-0.95, 0.95], [floor + 1.135, floor + 1.385], 0.03),
-  );
-  d.box(
-    [1.9, 0.25, deskFront - front + 0.75],
-    [0, floor + 1.26, (deskFront + front - 0.75) / 2],
-    d.dark,
-  );
-  // The fascia closes into the front body and has supported returns beside the driver's knees.
-  // It is built in strips set back from the cab face.
-  const fasciaTop = floor + 1.15,
-    span = W - 0.16;
-  for (let i = 0; i < 10; i++) {
-    const x0 = -span / 2 + (i * span) / 10,
-      x1 = x0 + span / 10;
-    const z = behind([x0, x1], [floor, fasciaTop], 0.1);
-    d.box([x1 - x0, 1.15, 0.12], [(x0 + x1) / 2, floor + 0.575, z - 0.06], d.dark);
-  }
-  const returnFront = Math.min(front - 0.19, behind([0.77, 0.95], [floor, fasciaTop], 0.02));
-  for (const side of [-1, 1])
-    d.box(
-      [0.18, 1.15, returnFront - front + 0.77],
-      [side * 0.86, floor + 0.575, (returnFront + front - 0.77) / 2],
-      d.dark,
-    );
-  d.box([0.36, 0.12, 0.45], [0.27, floor + 1.16, front - 0.92], d.dark);
-  if (!rail)
-    d.rod([0.55, floor + 1.25, front - 1.04], [0.55, floor + 0.5, front - 0.48], 0.045, d.dark);
-  if (rail) {
-    // Instrument hood carries the display backs and all three rotary knobs.
-    d.box([1.882, 0.306, 0.056], [0, py + 0.002, pz + 0.025], d.dark);
-    d.box([1.89, 0.013, 0.078], [0, py + 0.153, pz + 0.014], d.metal);
-    d.box([1.82, 0.074, 0.049], [0, py - 0.144, pz - 0.007], d.dark);
-    // Driver display, separate vehicle-monitor screen, guarded door and emergency controls.
-    cab.display(0.53, py + 0.025, pz, 0.34, 0.2, 'driver');
-    cab.display(-0.02, py + 0.025, pz, 0.32, 0.2, 'route');
-    cab.gauge(0.84, py - 0.005, pz, 0.065);
-    cab.display(-0.59, py + 0.025, pz, 0.25, 0.18, 'camera');
-    for (const x of [-0.3, 0.22, 0.86]) {
-      cab.buttons(x, py - 0.135, pz - 0.03, 4, 0.04);
-      cab.knob(x, py + 0.1, pz - 0.008, 0.017);
-    }
-    d.add(new T.CylinderGeometry(0.028, 0.028, 0.028, 12).rotateX(Math.PI / 2), d.red, [
-      -0.31,
-      py + 0.04,
-      pz - 0.025,
-    ]);
-    d.text('DOORS', [-0.3, py - 0.17, pz - 0.033], 0.018, Math.PI);
-    d.text('TRACTION', [0.26, py - 0.17, pz - 0.033], 0.018, Math.PI);
-  } else {
-    d.box([0.64, 0.2, 0.1], [0.55, py + 0.03, pz + 0.04], d.dark);
-    d.box([0.66, 0.016, 0.143], [0.55, py + 0.132, pz + 0.019], d.dark);
-    d.box([0.3, 0.21, 0.063], [-0.16, py + 0.118, pz + 0.034], d.dark);
-    d.box([0.232, 0.21, 0.075], [-0.61, py + 0.114, pz + 0.036], d.dark);
-    d.box([0.332, 0.15, 0.033], [-0.13, py - 0.104, pz - 0.004], d.dark);
-    cab.gauge(0.4, py + 0.02, pz - 0.012, 0.083);
-    cab.gauge(0.7, py + 0.02, pz - 0.012, 0.083);
-    cab.display(0.55, py + 0.015, pz - 0.015, 0.11, 0.085, 'driver');
-    cab.display(-0.16, py + 0.13, pz - 0.02, 0.27, 0.16, 'route');
-    cab.display(-0.61, py + 0.15, pz - 0.02, 0.2, 0.13, 'fare');
-    for (let row = 0; row < 3; row++)
-      cab.buttons(-0.12, py - 0.04 - row * 0.035, pz - 0.02, 5, 0.043);
-    cab.vent(0.94, py + 0.02, pz, 'round', 0.11);
-    cab.knob(-0.54, py - 0.06, pz, 0.021);
-    cab.knob(-0.68, py - 0.06, pz, 0.021);
-    d.text('DOORS', [-0.13, py - 0.16, pz - 0.025], 0.02, Math.PI);
-  }
-  // A supported switch panel on the driver's left, level with the armrest.
-  const podX = 0.96;
-  d.box([0.205, 0.16, 0.43], [podX, floor + 1.04, front - 0.97], d.dark);
-  d.box([0.166, 0.012, 0.35], [podX, floor + 1.12, front - 0.97], d.metal);
-  for (let row = 0; row < 5; row++)
-    for (let col = -1; col <= 1; col++) {
-      const x = podX + col * 0.047,
-        z = front - 1.084 + row * 0.058;
-      d.box([0.036, 0.016, 0.046], [x, floor + 1.132, z], d.dark).rotation.x = 0.12;
-      d.box([0.017, 0.003, 0.007], [x, floor + 1.142, z + 0.01], row === 4 ? d.amber : d.ivory);
-    }
-  if (rail) {
-    d.box([0.164, 0.03, 0.253], [0.27, floor + 1.235, front - 1.018], d.metal);
-    d.box([0.046, 0.01, 0.207], [0.27, floor + 1.25, front - 1.018], d.dark);
-    for (let i = -3; i <= 3; i++)
-      d.box(
-        [i ? 0.023 : 0.042, 0.003, 0.005],
-        [0.216, floor + 1.252, front - 1.04 + i * 0.025],
-        i ? d.dark : d.red,
-      );
-  }
-  // Cradle, grille, strain relief and continuous cable to a socket under the shelf.
-  d.box([0.067, 0.136, 0.04], [-0.86, py - 0.02, pz - 0.006], d.metal);
-  d.box([0.045, 0.12, 0.035], [-0.86, py - 0.02, pz - 0.04], d.dark);
-  for (let i = 0; i < 4; i++)
-    d.box([0.028, 0.003, 0.003], [-0.86, py + 0.005 + i * 0.007, pz - 0.058], d.metal);
-  d.path(
-    [
-      [-0.86, py - 0.073, pz - 0.04],
-      [-0.865, py - 0.184, pz - 0.046],
-      [-0.841, py - 0.216, pz - 0.047],
-      [-0.797, py - 0.205, pz - 0.046],
-      [-0.779, py - 0.14, pz + 0.02],
-    ],
-    0.005,
-    d.dark,
-  );
-  d.box([0.5, 0.12, 0.5], [0.55, floor + 0.65, front - 1.3], d.dark);
-  d.box([0.24, 0.59, 0.28], [0.55, floor + 0.295, front - 1.3], d.dark);
-  d.box([0.5, 0.7, 0.1], [0.55, floor + 1, front - 1.55], d.dark);
-  // Articulation ribs. (Bus wheels are steel disc wheels modelled by the bus generator.)
-  if (rail)
-    for (let i = -5; i <= 5; i++)
-      for (const side of [-1, 1])
-        d.box([0.035, 2.3, 0.035], [side * (W / 2 - 0.1), floor + 1.3, i * 0.085], d.metal);
-  d.finish();
-  const control = new T.Group();
-  control.name = rail ? 'traction-lever' : 'steering-wheel';
-  control.position.set(rail ? 0.27 : 0.55, floor + 1.25, front - 1.04);
-  // A city bus's wheel lies back square to its raked column (about 37 degrees from flat), not
-  // upright as a car's; the steering binding turns it about its own axis.
-  if (!rail) control.rotation.x = Math.atan2(0.75, 0.56);
-  root.add(control);
-  const c = detailKit(control, 'cab-control');
-  if (rail) {
-    c.rod([0, 0, 0], [0, 0.16, 0], 0.018);
-    c.box([0.08, 0.04, 0.04], [0, 0.17, 0], c.dark);
-  } else {
-    c.ring(0.22, 0.02, [0, 0, 0], c.dark);
-    for (const x of [-0.2, 0.2]) c.rod([0, 0, 0], [x, 0, 0], 0.014);
-    for (const sign of [-1, 1]) {
-      c.rod([0, 0, 0], [sign * 0.104, -0.19, 0], 0.012, c.dark);
-      c.box([0.061, 0.048, 0.028], [sign * 0.085, 0, 0], c.dark);
-      for (const h of [-0.011, 0.011])
-        c.box([0.038, 0.01, 0.006], [sign * 0.085, h, -0.016], c.metal);
-    }
-    // The broad padded hub of a bus wheel.
-    c.add(
-      new T.CylinderGeometry(0.06, 0.07, 0.045, 16).rotateX(Math.PI / 2),
-      c.dark,
-      [0, 0, -0.012],
-    );
-  }
-  c.finish();
 }

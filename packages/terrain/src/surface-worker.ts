@@ -1,12 +1,24 @@
-import { InstanceBatch, markRecoverable, markUploadOnly } from '@bendyline/molen-client/instancing';
+import {
+  InstanceBatch,
+  markRecoverable,
+  markUploadOnly,
+  type RenderParts,
+  SMALL_CASTER,
+} from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { FontLibrary } from '@bendyline/molen-materials/text';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
 /** Off-thread road topology, parking inference, terrain draping and fixture placement. */
 import * as THREE from 'three';
 import { isAircraftPavementMesh, tagAirportPavement } from './airport-surfaces';
-import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
+import {
+  compactAttribute,
+  packSnorm8x4,
+  packSurfaceDetail,
+  packUnorm8x4,
+} from './compact-attributes';
 import { curbCarsNear } from './curb-parking';
+import { createFixtureMaterial } from './fixture-material';
 import {
   markTerrainGroundSurfaceKind,
   type TerrainGroundSurfaceKind,
@@ -15,6 +27,12 @@ import {
 import { Heightfield } from './heightfield';
 import { type TerrainLandcoverWorker, takeMostUrgent } from './landcover-worker';
 import { TERRAIN_PAVEMENT } from './linear-features';
+import {
+  levelTerrainMesh,
+  setTerrainMeshParts,
+  type TerrainMeshSimplifier,
+  withTerrainMeshSimplifier,
+} from './mesh-levels';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import type { TerrainRouteShieldLibrary } from './route-shields';
 import {
@@ -24,6 +42,7 @@ import {
 } from './semantic-packet';
 import type { TerrainSemanticTile } from './semantic-types';
 import {
+  castStructureShadow,
   createTerrainSurfaceObject,
   disposeTerrainSurfaceObject,
   markTerrainSurfaceDetail,
@@ -92,6 +111,10 @@ function rememberFleet<K, V>(fleets: Map<K, V>, key: K, value: V): void {
 interface MeshData {
   name: string;
   castShadow: boolean;
+  /** A raised road's structure, which casts though its group does not (`castStructureShadow`). */
+  structure?: boolean;
+  /** Casts near the camera (`SMALL_CASTER`). */
+  smallCaster?: boolean;
   pavement?: boolean;
   /**
    * How the mesh was marked as ground that openings cut, as built (`terrainGroundSurfaceKind`).
@@ -103,9 +126,12 @@ interface MeshData {
   /** Packed normals and colors (compact-attributes.ts): normalized bytes, four per vertex. */
   normals?: Int8Array;
   colors?: Uint8Array;
-  surfaceDetail?: Float32Array;
+  /** Packed where its values have room (`packSurfaceDetail`). */
+  surfaceDetail?: Float32Array | Int16Array;
   /** Present for welded meshes, whose triangles share vertices. */
   index?: Uint16Array | Uint32Array;
+  /** A large mesh's parts and their coarser versions (mesh-levels.ts). */
+  parts?: RenderParts;
   matrices?: Float32Array;
   instanceColors?: Float32Array;
   /** Precompute culling bounds off-thread; avoid walking large buffers on first render. */
@@ -130,16 +156,24 @@ interface Result {
   error?: string;
 }
 
-/** Install on a module worker. Three.js supplies CPU geometry utilities only; no WebGL is used. */
+/** Meshes given parts and coarser versions: the ones that lie along a tile's streets. */
+const LEVELED =
+  /^(surface:(edges|markings|rail-bed)|semantic:transportation|surfaces:(bridges|approach-supports))$/;
+
+/**
+ * Install on a module worker. Three.js supplies CPU geometry utilities only; no WebGL is used.
+ * With a `simplifier` (meshoptimizer's `MeshoptSimplifier`), streets far off are drawn with fewer
+ * triangles (see mesh-levels.ts).
+ */
 export function installTerrainSurfaceWorker(
   scope: Pick<TerrainSurfaceWorker, 'postMessage' | 'addEventListener'>,
   readPacket: typeof terrainSemanticTileFromPacket = terrainSemanticTileFromPacket,
+  simplifier?: TerrainMeshSimplifier,
 ): void {
   let fonts: FontLibrary | undefined;
   let routeShields: TerrainRouteShieldLibrary | undefined;
   const fleets = new Map<number, readonly TerrainParkedVehicle[]>();
-  scope.addEventListener('message', (event) => {
-    const request = event.data as Request;
+  const handle = (request: Request, simplify: TerrainMeshSimplifier | undefined): void => {
     let object: THREE.Group | undefined;
     try {
       if (request.fontUpdate) fonts = request.fontUpdate.fonts;
@@ -185,6 +219,8 @@ export function installTerrainSurfaceWorker(
           const data: MeshData = {
             name: mesh.name,
             castShadow: mesh.castShadow,
+            ...(mesh.userData.shadowCaster === true ? { structure: true } : {}),
+            ...(mesh.userData[SMALL_CASTER] === true ? { smallCaster: true } : {}),
             sphere: [0, 0, 0, 0],
           };
           if (instances.isInstancedMesh) {
@@ -195,6 +231,12 @@ export function installTerrainSurfaceWorker(
             transfer.push(data.matrices.buffer as ArrayBuffer);
             if (data.instanceColors) transfer.push(data.instanceColors.buffer as ArrayBuffer);
           } else {
+            if (simplify !== undefined && LEVELED.test(mesh.name)) {
+              const parts = levelTerrainMesh(mesh.geometry, simplify, {
+                shadow: data.structure === true,
+              });
+              if (parts !== undefined) data.parts = parts;
+            }
             mesh.geometry.computeBoundingSphere();
             sphere = mesh.geometry.boundingSphere as THREE.Sphere;
             mesh.geometry.computeBoundingBox();
@@ -217,7 +259,8 @@ export function installTerrainSurfaceWorker(
             }
             const detail = mesh.geometry.getAttribute('surfaceDetail');
             if (detail) {
-              data.surfaceDetail = detail.array as Float32Array;
+              data.surfaceDetail =
+                packSurfaceDetail(detail.array) ?? (detail.array as Float32Array);
               transfer.push(data.surfaceDetail.buffer as ArrayBuffer);
             }
             if (mesh.userData[TERRAIN_PAVEMENT] === true) data.pavement = true;
@@ -248,6 +291,9 @@ export function installTerrainSurfaceWorker(
     } finally {
       if (object) disposeTerrainSurfaceObject(object);
     }
+  };
+  scope.addEventListener('message', (event) => {
+    withTerrainMeshSimplifier(simplifier, (ready) => handle(event.data as Request, ready));
   });
 }
 
@@ -307,7 +353,7 @@ export function createTerrainSurfaceWorkerBridge(
     roughness: 0.96,
     side: THREE.DoubleSide,
   });
-  const fixtureMaterial = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+  const fixtureMaterial = createFixtureMaterial();
   const box = new THREE.BoxGeometry(1, 1, 1);
   const pump = (): void => {
     if (active || disposed || failure) return;
@@ -436,7 +482,6 @@ export function createTerrainSurfaceWorkerBridge(
         if (data.instanceColors)
           instances.instanceColor = new THREE.InstancedBufferAttribute(data.instanceColors, 3);
         instances.boundingSphere = sphere;
-        instances.castShadow = true;
         instances.userData.terrainOwnedInstances = true;
         mesh = instances;
       } else {
@@ -448,8 +493,14 @@ export function createTerrainSurfaceWorkerBridge(
         geometry.setAttribute('normal', compactAttribute(data.normals as Int8Array));
         geometry.setAttribute('color', compactAttribute(data.colors as Uint8Array));
         if (data.surfaceDetail)
-          geometry.setAttribute('surfaceDetail', new THREE.BufferAttribute(data.surfaceDetail, 4));
+          geometry.setAttribute(
+            'surfaceDetail',
+            data.surfaceDetail instanceof Int16Array
+              ? compactAttribute(data.surfaceDetail)
+              : new THREE.BufferAttribute(data.surfaceDetail, 4),
+          );
         if (data.index) geometry.setIndex(new THREE.BufferAttribute(data.index, 1));
+        if (data.parts) setTerrainMeshParts(geometry, data.parts);
         geometry.boundingSphere = sphere;
         if (data.box)
           geometry.boundingBox = new THREE.Box3(
@@ -469,6 +520,8 @@ export function createTerrainSurfaceWorkerBridge(
       }
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;
+      if (data.structure) castStructureShadow(mesh);
+      if (data.smallCaster) mesh.userData[SMALL_CASTER] = true;
       mesh.receiveShadow = true;
       if (isAircraftPavementMesh(data.name)) tagAirportPavement(mesh);
       group.add(mesh);

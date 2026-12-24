@@ -544,26 +544,39 @@ export class EarthPortals {
 
   /**
    * Take the walker to a stop of a landmark placed near them: `id` is `<placement>/<portal>`.
-   * `instant` skips the shade (a start at a stop, a capture). The trip waits for the stop's
+   * `instant` skips the shade (a start at a stop, a capture). `from` names the stop the trip
+   * leaves from, wherever the walker stands: an elevator with a cab is then ridden in view, as it
+   * is by a walker who uses it there. The trip waits for the stop's
    * landmark to load and is called off after `timeout` seconds (default the view's). False when
    * a trip is under way, there is no scene, or the landmark is placed and has no such stop.
    */
-  travel(id: string, stop: string, options: { instant?: boolean; timeout?: number } = {}): boolean {
+  travel(
+    id: string,
+    stop: string,
+    options: { instant?: boolean; timeout?: number; from?: string } = {},
+  ): boolean {
     const [placement, portal, extra] = id.split('/');
     if (!placement || !portal || extra !== undefined) return false;
     const known = this.locate(placement);
     let title = KIND_TITLES.door;
     let toRef: EarthPortalStopRef = { id: stop, title: stop };
+    let fromRef: EarthPortalStopRef | undefined;
     if (known) {
       const found = known.entry.portals?.find((candidate) => candidate.id === portal);
       const target = found?.stops.find((candidate) => candidate.id === stop);
       if (!found || !target) return false;
       title = found.title ?? KIND_TITLES[found.kind];
       toRef = { id: target.id, title: target.title };
+      if (options.from !== undefined) {
+        const left = found.stops.find((candidate) => candidate.id === options.from);
+        if (!left || left === target) return false;
+        fromRef = { id: left.id, title: left.title };
+      }
     }
     return this.start(placement, portal, stop, {
       title,
       toRef,
+      ...(fromRef ? { fromRef } : {}),
       ...(options.instant ? { instant: true } : {}),
       ...(options.timeout !== undefined ? { timeout: options.timeout } : {}),
     });

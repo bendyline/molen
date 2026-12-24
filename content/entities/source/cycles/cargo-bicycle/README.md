@@ -11,3 +11,7 @@ Dimensions: 2.55 m long × 0.67 m wide × 1.22 m nominal height. +Y up, +Z forwa
 Rideable through `installVehicles` and the shared mount/drive/exit API. The driver seat anchors the pelvis; model-space grips and footrests drive the procedural rider pose. The front wheel and handlebars steer, both wheels spin, and bicycle cranks turn only under forward power. Self-balancing handling leans inward in turns and stands upright at rest; falls, wheelies and stunt physics are not simulated.
 
 Inspect the mounted rider in `content/entities/scenes/cycles.scene.json` with `--setup content/entities/scenes/cycles.setup.mjs`. Source/runtime hashes are recorded in `source.json` and the imported `asset.json`; four model views are in `shots/`.
+
+## Shape (2026-12-22)
+
+The lamp stands on the front of the box, clear of its wall. The pedals turn on spindles from the cranks, the backrest inside the box is fixed to its rear wall and a brake cable runs from the right lever into the frame. 8,168 triangles, 25 draws.

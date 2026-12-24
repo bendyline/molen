@@ -9,6 +9,8 @@ export { bakePalette } from './palette';
 export { bakePixelGrid } from './pixelgrid';
 export type { PixelGridDoc } from './pixelgrid-types';
 export { registerMaterialSchemas } from './schema';
+export type { SurfaceBake } from './surface-bake';
+export { bakeSurface, isSurfaceGraph, surfaceLayerBytes } from './surface-bake';
 export type { SvgMeta, SvgWasmSource, SvgWasmUrl } from './svg';
 export { bakeSvg, initSvg } from './svg';
 export type { BakedMaterial, MaterialSlot, RGBAImage } from './types';

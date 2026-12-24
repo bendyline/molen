@@ -18,3 +18,7 @@ Photo references (visual research only; no pixels are used in the model):
 - [File:18 Hyundai Veloster (JS) side.jpg](https://commons.wikimedia.org/wiki/File:18_Hyundai_Veloster_%28JS%29_side.jpg) — Benespit, CC BY-SA 4.0 (side / rear three-quarter)
 - [File:18 Hyundai Veloster (JS) front.jpg](https://commons.wikimedia.org/wiki/File:18_Hyundai_Veloster_%28JS%29_front.jpg) — Benespit, CC BY-SA 4.0 (front)
 - [File:2021 Hyundai Veloster 2.0 Cobalt Eclipse interior view in Brunei.jpg](https://commons.wikimedia.org/wiki/File:2021_Hyundai_Veloster_2.0_Cobalt_Eclipse_interior_view_in_Brunei.jpg) — AIMHO'S REBELLION 8490s, CC BY-SA 4.0 (dashboard)
+
+## Coachwork (2026-12-22)
+
+The body follows its own module, `packages/entities/scripts/road/cars/hyundai-veloster-2020.mjs`: a low roof over wide rear haunches, one long door on the driver's side and two shorter doors on the other, each with its own window posts and handles. The black rear pillars carry the hatch glass round to the sides; they are opaque, not glass. The front mouth is a plain six-sided opening with level slats, and the badges are blank rings. Heights and curves are read from the photos above, not measured.

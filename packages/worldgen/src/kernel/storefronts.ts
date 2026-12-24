@@ -36,28 +36,34 @@ const byIdentity = (a: StorefrontRequest, b: StorefrontRequest): number =>
 const byRank = (a: StorefrontRequest, b: StorefrontRequest): number =>
   (a.rank ?? 0) - (b.rank ?? 0) || byIdentity(a, b);
 
+/** A storefront's bay along an outline edge: its middle and width, meters from the edge's start. */
+export interface StorefrontBay {
+  request: StorefrontRequest;
+  center: number;
+  width: number;
+}
+interface EdgeBays {
+  edge: number;
+  length: number;
+  bays: StorefrontBay[];
+  /** Those past the edge's bays, best ranked first. */
+  stacked: StorefrontRequest[];
+}
+
 /**
- * Fascia, canopy, door and pilasters into `out`, and each storefront's sign: a model placement
- * (returned), or, for a storefront with a `sign` name when `named` collects them, a
- * {@link SignPlacement} for the batch's sign mesh. With a `layout` whose signage caps the bays,
- * the best-ranked storefronts of an edge take its bays and the rest may stack up its wall.
+ * Which edge each storefront is on, and its bay there. With `baysPerEdge` the best-ranked keep the
+ * bays of a crowded edge and the others stack (or show nothing).
  */
-export function buildStorefronts(
+export function storefrontBays(
   requests: readonly StorefrontRequest[],
   outline: readonly Vec2[],
-  base: number,
-  topAt: (p: Vec2) => number,
   seams: ReadonlySet<number> | undefined,
-  simplified: boolean,
-  out: MeshBufferBuilder,
-  openEntrance = false,
-  named?: SignPlacement[],
-  layout?: StorefrontLayout,
-): PropPlacement[] {
-  const bays = layout?.signage?.baysPerEdge;
+  baysPerEdge?: number,
+): EdgeBays[] {
   const groups = new Map<number, Array<{ request: StorefrontRequest; t: number }>>();
   // A bounded number of identity markers per building, sorted independently of source order.
-  for (const request of [...requests].sort(bays !== undefined ? byRank : byIdentity).slice(0, 12)) {
+  const order = baysPerEdge !== undefined ? byRank : byIdentity;
+  for (const request of [...requests].sort(order).slice(0, 12)) {
     let best: { edge: number; t: number; distance: number } | undefined;
     for (let edge = 0; edge < outline.length; edge++) {
       if (seams?.has(edge)) continue;
@@ -82,55 +88,89 @@ export function buildStorefronts(
     group.push({ request, t: best.t });
     groups.set(best.edge, group);
   }
+  return [...groups.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([edge, all]) => {
+      let group = all;
+      let stacked: StorefrontRequest[] = [];
+      const a = outline[edge] as Vec2,
+        b = outline[(edge + 1) % outline.length] as Vec2;
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      // Only a crowded edge, too short for every storefront to have a bay a sign fits, is capped.
+      const room = Math.max(1, Math.floor(length / BAY_MIN));
+      const fits = Math.min(room, baysPerEdge ?? room);
+      if (baysPerEdge !== undefined && all.length > room) {
+        const ranked = all.map((entry) => entry.request).sort(byRank);
+        const keep = new Set(ranked.slice(0, fits));
+        group = all.filter((entry) => keep.has(entry.request));
+        stacked = ranked.filter((request) => !keep.has(request));
+      }
+      group.sort((a, b) => a.t - b.t || (a.request.identity < b.request.identity ? -1 : 1));
+      const slot = length / group.length;
+      const bays = group.map(({ request, t }, i): StorefrontBay => {
+        // If adjacent points compete for a frontage, give them stable nonoverlapping bays.
+        const margin = Math.min(request.width ?? 10, length - 0.5) / 2 + 0.2;
+        const center =
+          group.length > 1
+            ? (i + 0.5) * slot
+            : Math.max(margin, Math.min(length - margin, t * length));
+        const width = Math.min(
+          request.width ?? 10,
+          slot - 0.5,
+          2 * Math.min(center, length - center) - 0.4,
+        );
+        return { request, center, width };
+      });
+      return { edge, length, bays, stacked };
+    });
+}
+
+/** The narrowest bay a shopfront is built in, meters. */
+export const STOREFRONT_MIN_WIDTH = 1.8;
+
+/**
+ * Fascia, canopy, door and pilasters into `out`, and each storefront's sign: a model placement
+ * (returned), or, for a storefront with a `sign` name when `named` collects them, a
+ * {@link SignPlacement} for the batch's sign mesh. With a `layout` whose signage caps the bays,
+ * the best-ranked storefronts of an edge take its bays and the rest may stack up its wall.
+ * `under` keeps every fascia below that height over `base`: the first floor's line on a front whose
+ * ornament starts there.
+ */
+export function buildStorefronts(
+  requests: readonly StorefrontRequest[],
+  outline: readonly Vec2[],
+  base: number,
+  topAt: (p: Vec2) => number,
+  seams: ReadonlySet<number> | undefined,
+  simplified: boolean,
+  out: MeshBufferBuilder,
+  openEntrance = false,
+  named?: SignPlacement[],
+  layout?: StorefrontLayout,
+  under?: number,
+): PropPlacement[] {
   const props: PropPlacement[] = [];
   const winding = ringSignedArea(outline) >= 0 ? 1 : -1;
-  for (const [edge, all] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
-    // Past the edge's bays, the best-ranked keep theirs and the others stack (or show nothing).
-    let group = all;
-    let stacked: StorefrontRequest[] = [];
-    const edgeLength = Math.hypot(
-      (outline[(edge + 1) % outline.length] as Vec2)[0] - (outline[edge] as Vec2)[0],
-      (outline[(edge + 1) % outline.length] as Vec2)[1] - (outline[edge] as Vec2)[1],
-    );
-    // Only a crowded edge, too short for every storefront to have a bay a sign fits, is capped.
-    const room = Math.max(1, Math.floor(edgeLength / BAY_MIN));
-    const fits = Math.min(room, bays ?? room);
-    if (bays !== undefined && all.length > room) {
-      const ranked = all.map((entry) => entry.request).sort(byRank);
-      const keep = new Set(ranked.slice(0, fits));
-      group = all.filter((entry) => keep.has(entry.request));
-      stacked = ranked.filter((request) => !keep.has(request));
-    }
-    group.sort((a, b) => a.t - b.t || (a.request.identity < b.request.identity ? -1 : 1));
+  const edges = storefrontBays(requests, outline, seams, layout?.signage?.baysPerEdge);
+  for (const { edge, length, bays, stacked } of edges) {
     const a = outline[edge] as Vec2,
       b = outline[(edge + 1) % outline.length] as Vec2;
-    const length = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      dx = (b[0] - a[0]) / length,
+    const dx = (b[0] - a[0]) / length,
       dz = (b[1] - a[1]) / length;
     const nx = dz * winding,
       nz = -dx * winding,
       yaw = dmath.atan2(nx, nz);
-    const slot = length / group.length;
     // The highest fascia top on the edge: stacked boards start above it.
     let fasciaTop = base + (layout?.groundFloorHeight ?? 0);
-    for (let i = 0; i < group.length; i++) {
-      const { request, t } = group[i] as { request: StorefrontRequest; t: number };
-      // If adjacent points compete for a frontage, give them stable nonoverlapping bays.
-      const margin = Math.min(request.width ?? 10, length - 0.5) / 2 + 0.2;
-      const center =
-        group.length > 1
-          ? (i + 0.5) * slot
-          : Math.max(margin, Math.min(length - margin, t * length));
-      const width = Math.min(
-        request.width ?? 10,
-        slot - 0.5,
-        2 * Math.min(center, length - center) - 0.4,
-      );
-      if (width < 1.8) continue;
+    for (const { request, center, width } of bays) {
+      if (width < STOREFRONT_MIN_WIDTH) continue;
       const x = a[0] + dx * center,
         z = a[1] + dz * center;
       // Broad retail frontages lift the fascia toward their taller parapet.
-      const frontageHeight = width >= 20 ? Math.min(8, width * 0.34) : 5.2;
+      const frontageHeight = Math.min(
+        width >= 20 ? Math.min(8, width * 0.34) : 5.2,
+        under ?? Number.POSITIVE_INFINITY,
+      );
       const wallTop = topAt([x, z]);
       const top = Math.min(wallTop - 0.12, base + frontageHeight),
         height = top - base;

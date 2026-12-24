@@ -204,6 +204,8 @@ export const EARTH_STAGE_FEATURES = {
   filmLog: true,
   /** Regards framed for the frame's shape (`aspect`), live and in replays (`regard` replay shot). */
   regardAspect: true,
+  /** `play`'s `clock` and a cast member's `opacity`: a ghost to race against. */
+  ghosts: true,
   /** The named shots. */
   filmShots: Object.keys(EARTH_FILM_SHOTS) as EarthFilmShotName[],
   /** Who can be filmed: the viewer, in a car or aircraft or on foot (`filmOnFoot`). */
