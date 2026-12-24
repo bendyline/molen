@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tiananmen_gate",
+  "kind": "static-structure",
+  "title": "Tiananmen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tiananmen_gate",
+        "output": "assets/places/wx/wx4/tiananmen_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7292797d8486d6b0804f29666c404f6d99edfe09fa20493fa60bf450fb5f231f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tiananmen_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

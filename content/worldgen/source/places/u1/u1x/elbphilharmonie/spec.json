@@ -1,0 +1,322 @@
+{
+  "id": "elbphilharmonie",
+  "planId": "elbphilharmonie",
+  "title": "Elbphilharmonie, Hamburg",
+  "assetId": "molen.worldgen.structure.elbphilharmonie",
+  "wikidataId": "Q673223",
+  "category": "concert hall",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.9842,
+    "latitude": 53.5413
+  },
+  "visualBrief": "The concert hall on the tip of the Kaiserkai in Hamburg (Herzog & de Meuron, opened 2017): the brick warehouse Kaispeicher A of 1966, a four-sided block with small square windows and dark loading slots, and on top of it, across the open Plaza, a glass body of the same plan. The glass is a grid of storey-high panes with printed dots round lens-shaped clear openings; many panes bulge out at one edge like a tuning fork, and the flats at the western end have white U-shaped loggias. A wide low arch towards the Elbe and a narrow steep one towards the harbour open the Plaza. The white roof is made of concave bowls that meet in ridges and peaks and climbs from about 74 m at the city side to 100 m above the street at the western tip.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u1/u1x/elbphilharmonie/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Blick_von_der_Elbe_auf_die_Elbphilharmonie_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Elbphilharmonie_an_der_Elbe.jpg",
+    "https://commons.wikimedia.org/wiki/File:20260727_Elbphilharmonie_von_Jan-Fedder-Promenade.jpg",
+    "https://commons.wikimedia.org/wiki/File:2019-08-06_Elbphilharmonie_Blick_von_Süd-Ost.jpg",
+    "https://commons.wikimedia.org/wiki/File:2019-08-06_Elbphilharmonie_Blick_von_Fähre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Elbphilharmonie_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hamburg_Elbphilharmonie_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:ElbPhi_gr._Modell_2.jpg",
+    "https://en.wikipedia.org/wiki/Elbphilharmonie"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of warehouse and glass body: a four-sided figure with sides of 124.8 m (Elbe), 83.1 m (city), 107.7 m (harbour) and 21 m (west), way 24981342",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "26 floors, the first eight within the brick front; highest point 108 m at the western side; about a thousand curved panes",
+      "source": "https://en.wikipedia.org/wiki/Elbphilharmonie"
+    },
+    {
+      "fact": "Crest line with its nine peaks, foot of the glass at 31 m, top of the brick at 27.4 m, storeys of 3.35 m, both arches, loggias, slots and windows, from cameras fitted to four photographs with the mapped corners as control points. The fit gives 100 m from the street to the highest peak, which agrees with the published 108 m when that is counted from sea level (the street lies at about 8.5 m).",
+      "source": "https://commons.wikimedia.org/wiki/File:Blick_von_der_Elbe_auf_die_Elbphilharmonie_2023.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0.5,
+    "anchor": [
+      9.9842,
+      53.5413
+    ],
+    "heading": -0.443837,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      9.9832142,
+      53.5408498,
+      9.9849987,
+      53.5416382
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -59.7,
+          22.5
+        ],
+        [
+          69.2,
+          22.5
+        ],
+        [
+          25.2,
+          -53.6
+        ],
+        [
+          -71.4,
+          1.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/24981342",
+    "notes": "The quay south of the building and the forecourt to the east are graded flat at the level of the land around in terrain/site-grades.json; the harbour on the north side touches the wall and is left alone, and the brick goes 3 m below the street into the water."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u1/u1x/elbphilharmonie/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.16,
+        "metallic": 0.3
+      },
+      "white": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "dark": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7,
+        "metallic": 0.1
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.3
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.3
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.3
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-elbe",
+      "position": [
+        95,
+        14,
+        215
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "western-tip",
+      "position": [
+        -215,
+        16,
+        130
+      ],
+      "lookAt": [
+        -15,
+        48,
+        -5
+      ],
+      "fov": 38
+    },
+    {
+      "name": "city-front",
+      "position": [
+        185,
+        12,
+        -20
+      ],
+      "lookAt": [
+        30,
+        42,
+        -12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-from-the-harbour",
+      "position": [
+        60,
+        190,
+        -210
+      ],
+      "lookAt": [
+        -2,
+        58,
+        -8
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "The roof's bowls were fitted to the crest line only; inside, the ridges follow from them and from a photograph of the exhibition model. The roof terrace and technical openings are left out, and the round plates are drawn larger than they are.",
+    "The brick front to the harbour was not seen in full: its windows and three loading slots follow the river front. The recessed glazing of the Plaza is a plain line of panes 3.5 m behind the front.",
+    "Printed dots are drawn as a ring round every clear opening; which panes bulge follows a rule. The storey grid is even, although the flats and the hotel differ by some decimetres.",
+    "The three historic quay cranes on the river side, the quay wall and the ticket pavilion are not part of the model. The terrain data has the quay nearly level with the water (in reality it stands 5 to 8 m above it)."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -69.00617218017578,
+      -3,
+      -51.20603561401367
+    ],
+    "max": [
+      66.12596893310547,
+      100.59568786621094,
+      21.270000457763672
+    ]
+  },
+  "size": [
+    135.13214111328125,
+    103.59568786621094,
+    72.47603607177734
+  ],
+  "mesh": {
+    "triangles": 47544,
+    "vertices": 133472,
+    "materials": 5,
+    "bytes": 5378484,
+    "sha256": "sha256:35d69a8d14d76ad77e213ad97d24f04d285e0e2a462c0cad04a141618634056f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

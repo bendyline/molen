@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marina_bay_sands",
+  "kind": "static-structure",
+  "title": "Marina Bay Sands",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marina_bay_sands",
+        "output": "assets/places/w2/w21/marina_bay_sands/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64daaab61b1a34091e1ea4aab20bf1a8cfa7f1c489f7d4dbc108622463b16fc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marina_bay_sands",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

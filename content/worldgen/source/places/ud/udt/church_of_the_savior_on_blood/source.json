@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_savior_on_blood",
+  "kind": "static-structure",
+  "title": "Church of the Savior on Blood",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_savior_on_blood",
+        "output": "assets/places/ud/udt/church_of_the_savior_on_blood/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:467de3694a4af86968adfae36511dc82fa7f853842faa7c2690dd24a22757ee4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_savior_on_blood",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

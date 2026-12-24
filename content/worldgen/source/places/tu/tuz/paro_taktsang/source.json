@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paro_taktsang",
+  "kind": "static-structure",
+  "title": "Paro Taktsang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paro_taktsang",
+        "output": "assets/places/tu/tuz/paro_taktsang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5929013c88a4123265a4a5e8267d471fbcf89d9b55202a8ae3a43cfc504b7d9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paro_taktsang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

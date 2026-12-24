@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_hall_of_the_people",
+  "kind": "static-structure",
+  "title": "Great Hall of the People",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_hall_of_the_people",
+        "output": "assets/places/wx/wx4/great_hall_of_the_people/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc3dcc26b307352426ea036f2e75888a3b472e567bde9eea49e443b5a583363f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_hall_of_the_people",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

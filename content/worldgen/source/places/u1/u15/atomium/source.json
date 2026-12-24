@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atomium",
+  "kind": "static-structure",
+  "title": "Atomium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atomium",
+        "output": "assets/places/u1/u15/atomium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2fa5702b9ffd5b048456ed6eb453b75ce04c7acead436a7022f9aba04f9fd904"
+      }
+    ],
+    "generators": [
+      {
+        "id": "atomium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}
