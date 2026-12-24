@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nelsons_column",
+  "kind": "static-structure",
+  "title": "Nelson's Column",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nelsons_column",
+        "output": "assets/places/gc/gcp/nelsons_column/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:841cf326c358b851d3301bb3077833f6bb2673873372ff99722655da4a592f11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nelsons_column",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "preview.png",
+      "placement-report.json"
+    ]
+  }
+}

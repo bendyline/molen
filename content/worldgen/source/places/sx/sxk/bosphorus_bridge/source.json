@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bosphorus_bridge",
+  "kind": "static-structure",
+  "title": "Bosphorus Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bosphorus_bridge",
+        "output": "assets/places/sx/sxk/bosphorus_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5a0310819bceb4555fc8caf40c379bf1c2e38a99b2b376eee65bb3b3a311d04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bosphorus_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

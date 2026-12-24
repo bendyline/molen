@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_de_chantilly",
+  "kind": "static-structure",
+  "title": "Château de Chantilly",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_de_chantilly",
+        "output": "assets/places/u0/u09/chateau_de_chantilly/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f59655a86eb4ef63cde92a519fbf95b3b737f2be205efc5be736568d107d0449"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_de_chantilly",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

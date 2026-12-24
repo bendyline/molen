@@ -1,0 +1,336 @@
+{
+  "id": "dormition_cathedral_moscow",
+  "planId": "dormition_cathedral_moscow",
+  "title": "Dormition Cathedral, Moscow",
+  "assetId": "molen.worldgen.structure.dormition_cathedral_moscow",
+  "wikidataId": "Q748910",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.617117,
+    "latitude": 55.750933
+  },
+  "visualBrief": "The coronation church of the tsars on Cathedral Square in the Kremlin, built 1475-1479 by Aristotele Fioravanti. A box of pale stone four bays long and three wide, its walls divided by flat piers and closed by equal round gables with gilded edges, ringed at mid height by a blind arcade on colonnettes. Five gilded domes on white drums stand close together over the eastern bays. Five low apses with domed copper roofs shelter between tall corner piers, under frescoed gables with deep hoods. The south and north doors stand in painted portals under copper hoods, the south one above broad steps on the square; a small white porch closes the west door.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/dormition_cathedral_moscow/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:MoscowKremlin_AssumptionCathedral2.jpg",
+    "https://commons.wikimedia.org/wiki/File:MoscowKremlin_AssumptionCathedral_S21.jpg",
+    "https://commons.wikimedia.org/wiki/File:MoscowKremlin_AssumptionCathedral4.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_the_Dormition,_Kremlin,_Moscow,_Russia.jpg",
+    "https://en.wikipedia.org/wiki/Dormition_Cathedral,_Moscow"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan with its piers, apses, west porch and five domes, walls 20 m, vaults 23.6 m, side domes 33.6 m and central dome 40.4 m, as mapped in OpenStreetMap (building 52776561161833 and its parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1475-1479 by Aristotele Fioravanti; six piers, five apses and five domes; about 45 m high",
+      "source": "https://en.wikipedia.org/wiki/Dormition_Cathedral,_Moscow"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 155,
+    "anchor": [
+      37.617117,
+      55.750933
+    ],
+    "heading": 0.286234,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.6166664,
+      55.7507332,
+      37.6174551,
+      55.7511188
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -27.4,
+          -5.5
+        ],
+        [
+          -24.6,
+          -5.5
+        ],
+        [
+          -24.6,
+          -16.4
+        ],
+        [
+          17.4,
+          -16.4
+        ],
+        [
+          17.6,
+          -5
+        ],
+        [
+          19.3,
+          -3
+        ],
+        [
+          19.3,
+          2.6
+        ],
+        [
+          17.6,
+          4.6
+        ],
+        [
+          17.4,
+          15.9
+        ],
+        [
+          -24.6,
+          15.9
+        ],
+        [
+          -24.6,
+          4.8
+        ],
+        [
+          -27.4,
+          4.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/55.750933/37.617117",
+    "notes": "The central dome stands at the anchor; +X runs along the mapped walls to the apses. The site and Cathedral Square are graded in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/dormition_cathedral_moscow/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.32,
+        "metallic": 0.55
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.55
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.55
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.55
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        -6,
+        9,
+        66
+      ],
+      "lookAt": [
+        -4,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast-above",
+      "position": [
+        44,
+        42,
+        46
+      ],
+      "lookAt": [
+        -2,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "apses",
+      "position": [
+        62,
+        12,
+        -8
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest",
+      "position": [
+        -50,
+        32,
+        -48
+      ],
+      "lookAt": [
+        -3,
+        17,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights of drums, domes and crosses are read from photographs (central dome tip 42 m, cross 46 m) and agree with the mapped parts within about 1 m.",
+    "Frescoes are drawn as plain figures with gilded haloes in the right places and colours. The north portal is assumed to mirror the south one; the west porch is simplified.",
+    "The two passages that join the cathedral to the Patriarch's Palace and the Church of the Deposition are not drawn.",
+    "Cathedral Square is levelled to the height the neighbouring palace model stands on; the elevation data does not resolve the real square between the churches."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27,
+      -1.2000000476837158,
+      -18.100000381469727
+    ],
+    "max": [
+      17.34000015258789,
+      46.400001525878906,
+      17.600000381469727
+    ]
+  },
+  "size": [
+    44.34000015258789,
+    47.60000157356262,
+    35.70000076293945
+  ],
+  "mesh": {
+    "triangles": 22002,
+    "vertices": 44456,
+    "materials": 4,
+    "bytes": 1867272,
+    "sha256": "sha256:fe5f99155fb38815511b9ccc153ed97ce9d2f051428ede11cc7731273f5ba728"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

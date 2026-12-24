@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ten_downing_street",
+  "kind": "static-structure",
+  "title": "10 Downing Street, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ten_downing_street",
+        "output": "assets/places/gc/gcp/ten_downing_street/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5c36d6ee8ed628a8fde8ebe7175638a91c45c181ebe429852f2f479d6ad89cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ten_downing_street",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burana_tower",
+  "kind": "static-structure",
+  "title": "Burana Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burana_tower",
+        "output": "assets/places/tx/txt/burana_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:923da8559fdfe36dd52f23517d72b8578de2d7667e48e1d69d9839517d19aed3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burana_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_church",
+  "kind": "static-structure",
+  "title": "Temple Church, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_church",
+        "output": "assets/places/gc/gcp/temple_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4673ac6dda33bb631394c0d8c5227a437933e224f4e503d9d49e302bc8d6237a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

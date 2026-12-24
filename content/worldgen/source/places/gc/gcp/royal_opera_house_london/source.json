@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_opera_house_london",
+  "kind": "static-structure",
+  "title": "Royal Opera House, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_opera_house_london",
+        "output": "assets/places/gc/gcp/royal_opera_house_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b6a0ba2658700c29c63e5b0c065de7de9d1e981fb911fcd19525518940d9818"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_opera_house_london",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emirates_stadium",
+  "kind": "static-structure",
+  "title": "Emirates Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emirates_stadium",
+        "output": "assets/places/gc/gcp/emirates_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ada8f9c53a3279cc4fb2e60b659e345f24a56354d569858aba987dda952346db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "emirates_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

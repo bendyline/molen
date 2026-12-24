@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_the_annunciation_nazareth",
+  "kind": "static-structure",
+  "title": "Basilica of the Annunciation, Nazareth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_the_annunciation_nazareth",
+        "output": "assets/places/sv/svc/basilica_of_the_annunciation_nazareth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0778160383b6b410544336f7022020f0d4b88ca6360b0545b4a5925a57ca5ec0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_the_annunciation_nazareth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

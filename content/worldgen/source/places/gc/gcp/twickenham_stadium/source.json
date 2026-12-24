@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.twickenham_stadium",
+  "kind": "static-structure",
+  "title": "Twickenham Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.twickenham_stadium",
+        "output": "assets/places/gc/gcp/twickenham_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b75dbf16dcafed684c6e44cffa7c1f587a36e19b614b93db61216b19b3994e1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "twickenham_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

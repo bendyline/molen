@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anfield",
+  "kind": "static-structure",
+  "title": "Anfield",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anfield",
+        "output": "assets/places/gc/gcm/anfield/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:986b7d0aa2c1710992053a867339c03df060e1254554d972ab3b573de9e35403"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anfield",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "id": "anfield",
+  "planId": "anfield",
+  "title": "Anfield",
+  "assetId": "molen.worldgen.structure.anfield",
+  "wikidataId": "Q45671",
+  "category": "landmark",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.9608274,
+    "latitude": 53.430854
+  },
+  "visualBrief": "Liverpool's ground with its four separate stands: the three-tier Main Stand of 2016 under a white folded roof hung from one great bowed girder, the Anfield Road End finished in 2024, the single bank of the Kop with L F C in its seats, and the Sir Kenny Dalglish Stand, over red seats and a crosswise-mown pitch.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcm/anfield/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/188699284",
+    "https://en.wikipedia.org/wiki/Anfield",
+    "https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Anfield_Road_Stand_in_May_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00005-Verbessert-RR_(53106668815).jpg",
+    "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00001-Verbessert-RR_(53106257591).jpg",
+    "https://commons.wikimedia.org/wiki/File:Anfieldroad.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the four stands, 226 by 180 m over all",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Main Stand roof 35 m at the front and 40 m at the back, its girder 48 m; Anfield Road roof 38 to 41 m; Dalglish Stand roof 24 to 26 m; Kop roof 21 to 24 m: read off the photograph by solving its camera from the mapped corners, about 2 m either way",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00005-Verbessert-RR_(53106668815).jpg"
+    },
+    {
+      "fact": "Main Stand of three tiers, Anfield Road and Dalglish stands of two, the Kop of one; Main Stand opened 2016, Anfield Road End extended 2024",
+      "source": "https://en.wikipedia.org/wiki/Anfield"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 56.6,
+    "anchor": [
+      -2.9608274,
+      53.430854
+    ],
+    "heading": 0.883137,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -2.963094,
+      53.4298023,
+      -2.9589285,
+      53.4321508
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -106.6,
+          23.8
+        ],
+        [
+          -106.9,
+          54
+        ],
+        [
+          -78.1,
+          54.1
+        ],
+        [
+          -78,
+          58.9
+        ],
+        [
+          -73.8,
+          58.7
+        ],
+        [
+          -73.7,
+          60.4
+        ],
+        [
+          -57.5,
+          60.6
+        ],
+        [
+          -57.6,
+          67.5
+        ],
+        [
+          -55.3,
+          67.6
+        ],
+        [
+          -55.1,
+          75.5
+        ],
+        [
+          107.6,
+          74.6
+        ],
+        [
+          119.1,
+          61.4
+        ],
+        [
+          116.1,
+          -51.8
+        ],
+        [
+          103.6,
+          -61.1
+        ],
+        [
+          72.2,
+          -62.1
+        ],
+        [
+          73.2,
+          -88.5
+        ],
+        [
+          62.4,
+          -100.9
+        ],
+        [
+          62.8,
+          -101.9
+        ],
+        [
+          82.1,
+          -101.9
+        ],
+        [
+          82.1,
+          -127.1
+        ],
+        [
+          -82.1,
+          -127.1
+        ],
+        [
+          -82.1,
+          -101.9
+        ],
+        [
+          -62.8,
+          -101.9
+        ],
+        [
+          -62.3,
+          -100.8
+        ],
+        [
+          -73.4,
+          -88.3
+        ],
+        [
+          -73,
+          -53.6
+        ],
+        [
+          -105.8,
+          -53.6
+        ],
+        [
+          -105.2,
+          -24.3
+        ],
+        [
+          -111,
+          -24.1
+        ],
+        [
+          -111.4,
+          23.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/188699284",
+    "notes": "The origin is the middle of the pitch and +X runs along it to the Anfield Road End. The model replaces the four mapped stands and adds the raised terrace behind the Main Stand; the club shop and the houses stay. The ground is leveled in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcm/anfield/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "clad": {
+        "slot": "wall",
+        "graph": "metal_corrugated",
+        "roughness": 0.55,
+        "metallic": 0.05
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.55,
+            "metallic": 0.05
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.55,
+            "metallic": 0.05
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.55,
+            "metallic": 0.05
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest",
+      "position": [
+        -190,
+        110,
+        -120
+      ],
+      "lookAt": [
+        -10,
+        10,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northeast",
+      "position": [
+        170,
+        95,
+        -190
+      ],
+      "lookAt": [
+        20,
+        10,
+        -30
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southeast",
+      "position": [
+        170,
+        105,
+        170
+      ],
+      "lookAt": [
+        15,
+        8,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inside",
+      "position": [
+        40,
+        9,
+        30
+      ],
+      "lookAt": [
+        -40,
+        14,
+        -30
+      ],
+      "fov": 78
+    }
+  ],
+  "limitations": [
+    "The exterior of the Anfield Road End is drawn from photographs of July 2023, when its cladding was going on; its seats from one of May 2024.",
+    "Heights are read from a solved photograph, not surveyed.",
+    "The ground falls about 4 m from northeast to southwest across the site; the model stands on one level.",
+    "Crests, liver birds and the sponsor's sign in the seats, posters and statues are left out; the club shop west of the Main Stand stays as mapped."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -114.16999816894531,
+      -1.638763189315796,
+      -124.19999694824219
+    ],
+    "max": [
+      117.61366271972656,
+      48.67499542236328,
+      79
+    ]
+  },
+  "size": [
+    231.78366088867188,
+    50.31375861167908,
+    203.1999969482422
+  ],
+  "mesh": {
+    "triangles": 18441,
+    "vertices": 36947,
+    "materials": 5,
+    "bytes": 1554552,
+    "sha256": "sha256:986b7d0aa2c1710992053a867339c03df060e1254554d972ab3b573de9e35403"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

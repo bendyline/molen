@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vaux_le_vicomte",
+  "kind": "static-structure",
+  "title": "Château de Vaux-le-Vicomte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vaux_le_vicomte",
+        "output": "assets/places/u0/u09/vaux_le_vicomte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13cd83d384120e6f70e11ca514c0ed077bc3d4b65a36da6b00e2678df4d48ee0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vaux_le_vicomte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

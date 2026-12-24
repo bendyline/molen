@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_sophia_cathedral_novgorod",
+  "kind": "static-structure",
+  "title": "Cathedral of Saint Sophia, Novgorod",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_sophia_cathedral_novgorod",
+        "output": "assets/places/ud/udq/saint_sophia_cathedral_novgorod/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dcc2f36392d1e95c9c60570e8909b34ebc95900891e9f19cdb0af5d3add0bcef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_sophia_cathedral_novgorod",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

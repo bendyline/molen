@@ -1,0 +1,363 @@
+{
+  "id": "ten_downing_street",
+  "planId": "ten_downing_street",
+  "title": "10 Downing Street, London",
+  "assetId": "molen.worldgen.structure.ten_downing_street",
+  "wikidataId": "Q169101",
+  "category": "official residence",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.127778,
+    "latitude": 51.503333
+  },
+  "visualBrief": "10 Downing Street, London, office and home of the prime minister, with Nos. 11 and 12 beside it: a terrace of blackened brick with white sashes, stone strings and dormers, the black door of No. 10 under its fanlight, hood and iron lamp arch, area railings, the stuccoed ground floor of No. 11, red-brick No. 12 across the end of the street, the low rounded building at the east end, and behind a light court the larger house that looks over the garden to Horse Guards Parade.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/ten_downing_street/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Downing_Street_from_Treasury_Green_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:10_Downing_Street_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Downing_Street_(18605160112).jpg",
+    "https://commons.wikimedia.org/wiki/File:Downing_Street_(18423529009).jpg",
+    "https://commons.wikimedia.org/wiki/File:Number_10_-_geograph.org.uk_-_7980540.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cabinet_Office_and_the_back_of_Downing_Street_-_geograph.org.uk_-_379877.jpg",
+    "https://commons.wikimedia.org/wiki/File:London_,_Westminster_-_Horse_Guards_Parade_and_Downing_Street_Houses_-_geograph.org.uk_-_1739750.jpg",
+    "https://commons.wikimedia.org/wiki/File:London_,_Westminster_-_Statue_and_Downing_St_Back_-_geograph.org.uk_-_1739721.jpg",
+    "https://en.wikipedia.org/wiki/10_Downing_Street"
+  ],
+  "dimensions": [
+    {
+      "fact": "Three houses 64 x 44 m; the terrace on the street 31.6 m, No. 10 of it 21.7 m; light court 9 x 10 m",
+      "source": "footprint.json; https://www.openstreetmap.org/relation/1879842, ways 105957600 and 37743391"
+    },
+    {
+      "fact": "Parapet 12.9 m, dormers to 14.4 m, great stack 18 m, string over the ground floor 5 m, door 2.35 m under a fanlight",
+      "source": "photographs below scaled to the mapped width of the bays; about 0.6 m uncertain"
+    },
+    {
+      "fact": "Built about 1682-84, joined with the house behind by William Kent in 1732-35; brick blackened, painted black since the 1960s",
+      "source": "https://en.wikipedia.org/wiki/10_Downing_Street"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.5,
+    "anchor": [
+      -0.127778,
+      51.503333
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -0.1282499,
+      51.503288,
+      -0.1272873,
+      51.5037064
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -32.7,
+          -16.6
+        ],
+        [
+          -32.7,
+          5
+        ],
+        [
+          -10.3,
+          4.9
+        ],
+        [
+          -10.1,
+          3.3
+        ],
+        [
+          22.6,
+          3.3
+        ],
+        [
+          23.6,
+          4.5
+        ],
+        [
+          28.4,
+          4.5
+        ],
+        [
+          32.6,
+          2
+        ],
+        [
+          32.6,
+          -4.9
+        ],
+        [
+          34,
+          -4.9
+        ],
+        [
+          33.9,
+          -21.1
+        ],
+        [
+          32.5,
+          -21.1
+        ],
+        [
+          32.4,
+          -31.2
+        ],
+        [
+          31.5,
+          -31.2
+        ],
+        [
+          29.9,
+          -40.3
+        ],
+        [
+          28.9,
+          -41.5
+        ],
+        [
+          -3,
+          -39.5
+        ],
+        [
+          -2,
+          -21.2
+        ],
+        [
+          -5,
+          -21
+        ],
+        [
+          -5,
+          -16.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/1879842",
+    "notes": "North up: +Z is the front on Downing Street. The model stands for three mapped buildings, Nos. 10, 11 and 12; No. 9 and the Cabinet Office stay as mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/ten_downing_street/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "terrace",
+      "position": [
+        34,
+        6,
+        34
+      ],
+      "lookAt": [
+        2,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "door",
+      "position": [
+        13.5,
+        2.4,
+        10.5
+      ],
+      "lookAt": [
+        11.3,
+        3,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "garden-side",
+      "position": [
+        -24,
+        14,
+        -75
+      ],
+      "lookAt": [
+        2,
+        5,
+        -20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -50,
+        48,
+        48
+      ],
+      "lookAt": [
+        -2,
+        4,
+        -14
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The light court, the links beside it, the roofs behind the parapets and the east wall are drawn from the plan only; their windows are regular.",
+    "The garden, its wall and terrace, the gates to Whitehall, security equipment, cameras, street lamps and trees are left out.",
+    "The ground falls about 1 m from the street to the garden; the house stands on one level with its walls carried down.",
+    "Heights come from photographs and may be out by 0.6 m; colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.399999618530273,
+      -2.4000000953674316,
+      -40.362186431884766
+    ],
+    "max": [
+      32.4900016784668,
+      21.600000381469727,
+      3.6929593086242676
+    ]
+  },
+  "size": [
+    63.89000129699707,
+    24.000000476837158,
+    44.05514574050903
+  ],
+  "mesh": {
+    "triangles": 14530,
+    "vertices": 28676,
+    "materials": 4,
+    "bytes": 1209380,
+    "sha256": "sha256:a5c36d6ee8ed628a8fde8ebe7175638a91c45c181ebe429852f2f479d6ad89cc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

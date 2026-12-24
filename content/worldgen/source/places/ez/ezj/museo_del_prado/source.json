@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_del_prado",
+  "kind": "static-structure",
+  "title": "Museo del Prado",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_del_prado",
+        "output": "assets/places/ez/ezj/museo_del_prado/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cbacf3da9c5c1655f8f5bcd5540591272509ac7f96e29da6f24a473f4bd7526f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_del_prado",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

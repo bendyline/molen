@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.celtic_park",
+  "kind": "static-structure",
+  "title": "Celtic Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.celtic_park",
+        "output": "assets/places/gc/gcv/celtic_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02a257075ef56eda22f427c87935ef0986b49e2e701d51780af3652f39b53ada"
+      }
+    ],
+    "generators": [
+      {
+        "id": "celtic_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

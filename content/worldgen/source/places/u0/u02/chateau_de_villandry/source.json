@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_de_villandry",
+  "kind": "static-structure",
+  "title": "Château de Villandry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_de_villandry",
+        "output": "assets/places/u0/u02/chateau_de_villandry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9ffac945d75e8f9f59f05a103a86af4d2b8b37c30a9aa8c43c4d4d80a78f162"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_de_villandry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "id": "institut_du_monde_arabe",
+  "planId": "institut_du_monde_arabe",
+  "title": "Institut du monde arabe",
+  "assetId": "molen.worldgen.structure.institut_du_monde_arabe",
+  "wikidataId": "Q860166",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.35725,
+    "latitude": 48.84896
+  },
+  "visualBrief": "The Arab World Institute in Paris (Jean Nouvel, Architecture-Studio, Pierre Soria and Gilbert Lezenes, 1987): a straight south wing whose glass front holds 240 square metal screens with shutters, ten rows of twenty-four, over a paved square; a lower north wing curving along the quay behind horizontal louvres; a narrow cleft between the two leading to a square inner court; a concrete core at the east end and a roof terrace.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/institut_du_monde_arabe/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Place_Mohammed_V_-_Paris_V_(FR75)_-_2021-07-27_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Place_Mohammed_V_-_Paris_V_(FR75)_-_2026-03-20_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paris_Pont_de_Sully_IMA_dsc04039.jpg",
+    "https://commons.wikimedia.org/wiki/File:Institut_du_Monde_Arabe_au_bord_de_la_Seine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sejno_kun_Instituto_de_la_Araba_Mondo_en_la_fono,_kovrita_de_arboj.jpg",
+    "https://geoservices.ign.fr/bdortho",
+    "https://geoservices.ign.fr/lidarhd",
+    "https://fr.wikipedia.org/wiki/Institut_du_monde_arabe"
+  ],
+  "dimensions": [
+    {
+      "fact": "Length about 77.5 m, south wing 13 m deep, court 15.5 by 15.3 m",
+      "source": "footprint.json (OpenStreetMap)"
+    },
+    {
+      "fact": "About 75 m long between the Quai Saint-Bernard and the campus",
+      "source": "https://fr.wikipedia.org/wiki/Institut_du_monde_arabe"
+    },
+    {
+      "fact": "South wing 32.3 m, core 31.6 m, terrace 26.2 m, court floor 11.6 m above the square",
+      "source": "https://geoservices.ign.fr/lidarhd"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 32,
+    "anchor": [
+      2.35725,
+      48.84896
+    ],
+    "heading": -0.764454,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3566479,
+      48.8486085,
+      2.3577937,
+      48.8492404
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -45,
+          16.8
+        ],
+        [
+          36.2,
+          19.4
+        ],
+        [
+          36,
+          -20
+        ],
+        [
+          12,
+          -20.2
+        ],
+        [
+          -5,
+          -18.4
+        ],
+        [
+          -19,
+          -13.2
+        ],
+        [
+          -36,
+          -2.6
+        ],
+        [
+          -44.6,
+          -0.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/22870791",
+    "notes": "The origin lies in the cleft between the two wings; +Z faces the paved square. The site is graded level with that square."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/institut_du_monde_arabe/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "metal": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45,
+        "metallic": 0.35
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.15
+      },
+      "marble": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "marble": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "marble": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "marble": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "square",
+      "position": [
+        -70,
+        5,
+        75
+      ],
+      "lookAt": [
+        -10,
+        14,
+        12
+      ],
+      "fov": 45
+    },
+    {
+      "name": "screens",
+      "position": [
+        -22,
+        9,
+        38
+      ],
+      "lookAt": [
+        -20,
+        11,
+        15
+      ],
+      "fov": 50
+    },
+    {
+      "name": "river-side",
+      "position": [
+        -75,
+        24,
+        -70
+      ],
+      "lookAt": [
+        -5,
+        14,
+        -5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roofs-east",
+      "position": [
+        85,
+        75,
+        -55
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The building is a modern work of architecture; the calligraphy painted on the concrete core and the banners are separate works and are left out.",
+    "The shutters are drawn half open in one simplified pattern; the real ones have several.",
+    "The book tower behind the west glass, interiors, the square's stairs and its entrance pavilion are omitted.",
+    "The walls of the court are not visible in open pictures and are drawn as a plain grid of marble panes.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.151798248291016,
+      -1.2000000476837158,
+      -18.369979858398438
+    ],
+    "max": [
+      34.43000030517578,
+      36,
+      17.600000381469727
+    ]
+  },
+  "size": [
+    78.5817985534668,
+    37.200000047683716,
+    35.969980239868164
+  ],
+  "mesh": {
+    "triangles": 19233,
+    "vertices": 35533,
+    "materials": 5,
+    "bytes": 1513060,
+    "sha256": "sha256:f29f14b71cc27c1ad40cac686d527f4b35318e6476f8bb933d7912382acfad14"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

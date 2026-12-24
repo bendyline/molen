@@ -1,0 +1,330 @@
+{
+  "id": "st_andrews_church_kyiv",
+  "planId": "st_andrews_church_kyiv",
+  "title": "St Andrew's Church, Kyiv",
+  "assetId": "molen.worldgen.structure.st_andrews_church_kyiv",
+  "wikidataId": "Q167321",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.5179915,
+    "latitude": 50.4589968
+  },
+  "visualBrief": "Bartolomeo Rastrelli's baroque church of 1747-1754 above Andriivskyi Descent. A turquoise and white cross-shaped body with paired pilasters and gilded capitals, arched windows under bowed hoods, round windows in gilded frames and segmental pediments with gilded cartouches; diagonal groups of six columns at the four corners, each carrying a slender turret with a beaded green and gold bulb; in the middle a drum of eight windows, a green dome with eight gilded lucarnes and a great bulb with its cross. It stands on a two-storey podium with quoins and a terrace of iron railings and urn posts; long stairs with green-capped side walls lead down to the street, and a grass hill climbs the podium's back.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u8v/st_andrews_church_kyiv/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/St_Andrew%27s_Church,_Kyiv",
+    "https://commons.wikimedia.org/wiki/File:2019-07-13_St._Andrew's_Church,_Kyiv,_Ukraine_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Andriivska_Cerkva.jpg",
+    "https://commons.wikimedia.org/wiki/File:Andrew's_Church.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kiev_-_St_Andrew's_Church_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:101_%D0%90%D0%BD%D0%B4%D1%80%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0.JPG",
+    "https://commons.wikimedia.org/wiki/File:Andriivskyi_Uzviz-St.Andrew's_Church_-_panoramio.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "46 m to the top of the cross from the terrace; the church is about 30 by 23 m in plan",
+      "source": "https://en.wikipedia.org/wiki/St_Andrew%27s_Church,_Kyiv"
+    },
+    {
+      "fact": "Plan of the body, apse, corner blocks, drum and terrace; stairs from the terrace to the street (way 168920636); terrace 10 m and eaves 24 m over the street in the tags",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 179.5,
+    "anchor": [
+      30.5179915,
+      50.4589968
+    ],
+    "heading": -0.863938,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      30.5175215,
+      50.4585213,
+      30.5183124,
+      50.4592244
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.2,
+          25.7
+        ],
+        [
+          17.7,
+          26.8
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          24,
+          20.5
+        ],
+        [
+          46,
+          27.5
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          24,
+          8
+        ],
+        [
+          19.8,
+          8
+        ],
+        [
+          19.8,
+          -13
+        ],
+        [
+          0.2,
+          -25.7
+        ],
+        [
+          -20.2,
+          -15.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/63112440",
+    "notes": "The dome stands at the anchor; +Z is the front toward the street. Y = 0 is the street at the foot of the stairs (179.5 m); the terrace is 9 m above. The hill behind the podium is raised to 186 m in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u8/u8v/st_andrews_church_kyiv/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-street",
+      "position": [
+        62,
+        8,
+        62
+      ],
+      "lookAt": [
+        2,
+        20,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front",
+      "position": [
+        -14,
+        16,
+        72
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "apse",
+      "position": [
+        -26,
+        18,
+        -66
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        48,
+        64,
+        48
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights between the terrace and the published top are scaled from photographs, about 0.5 m either way.",
+    "The stucco and gilded carving is drawn as plain faceted bosses and frames.",
+    "The mapped elevation leaves out the hill behind the podium: it is raised there in terrain/site-grades.json, its height read from photographs.",
+    "The two sides are drawn alike."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.191831588745117,
+      -6.5,
+      -24.336681365966797
+    ],
+    "max": [
+      42.978302001953125,
+      54.400001525878906,
+      27.517215728759766
+    ]
+  },
+  "size": [
+    63.17013359069824,
+    60.900001525878906,
+    51.85389709472656
+  ],
+  "mesh": {
+    "triangles": 33806,
+    "vertices": 67404,
+    "materials": 4,
+    "bytes": 2834932,
+    "sha256": "sha256:47b284ee6d6f42f37a77f295e620876214f713bf7c5f71990e7ff832117f9770"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

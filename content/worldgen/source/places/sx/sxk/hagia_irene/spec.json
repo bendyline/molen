@@ -1,0 +1,376 @@
+{
+  "id": "hagia_irene",
+  "planId": "hagia_irene",
+  "title": "Hagia Irene",
+  "assetId": "molen.worldgen.structure.hagia_irene",
+  "wikidataId": "Q736676",
+  "category": "church, now museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.9811277,
+    "latitude": 41.0097024
+  },
+  "visualBrief": "The Byzantine church of Holy Peace in the first court of Topkapi Palace, rebuilt by Justinian in the 530s and again after the earthquake of 740: walls of brick with bands of stone, a broad gabled arch with rows of windows on each side of both bays, a drum of twenty bays between brick piers under a low lead dome with a gilded finial, a second oval lead roof over the west bay, a three-sided apse, a narthex, and to the west the only Byzantine atrium that survives in the city. The model draws the outside; visitors enter through the low block on the north side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/hagia_irene/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Millingen_H._Eirene_section.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hagia_Eirini_Grundri%C3%9F.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_St_Irene_9060.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hagia_Irene%2C_Istanbul.jpg",
+    "https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Irene_IMG_8067_1920.jpg",
+    "https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Eirene_SE_Side_in_2015_01_5531.jpg",
+    "https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Eirene_SW_Side_in_2008_08_5756.jpg",
+    "https://commons.wikimedia.org/wiki/File:ETH-BIB-Hagia_Sophia%2C_Istanbul-Weitere-LBS_MH02-27-0062.tif",
+    "https://www.openstreetmap.org/relation/4742554"
+  ],
+  "dimensions": [
+    {
+      "fact": "Church and atrium about 100 by 33 m; walls, atrium court, entrance block and domes as mapped",
+      "source": "https://www.openstreetmap.org/relation/4742554"
+    },
+    {
+      "fact": "Heights over the floor: drum cornice 32.5 m, dome 36.7 m, west vault 28.5 m, apse eave 19.3 m; twenty bays in the drum, inner width of the main arches 16.5 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Millingen_H._Eirene_section.jpg"
+    },
+    {
+      "fact": "Bays of the atrium (five by three arches), narthex, thickness of the walls, axis 37 degrees 40 minutes south of east",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Eirini_Grundri%C3%9F.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 46.9,
+    "anchor": [
+      28.9811277,
+      41.0097024
+    ],
+    "heading": 0.855211,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      28.9803577,
+      41.0094022,
+      28.9815384,
+      41.0102623
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          18.2,
+          -73.9
+        ],
+        [
+          18.2,
+          -31.8
+        ],
+        [
+          28.9,
+          -31.8
+        ],
+        [
+          28.9,
+          -22.4
+        ],
+        [
+          33,
+          -22.4
+        ],
+        [
+          33,
+          -10.2
+        ],
+        [
+          29,
+          -10.2
+        ],
+        [
+          29,
+          -2.6
+        ],
+        [
+          18.3,
+          -2.6
+        ],
+        [
+          18.3,
+          29.8
+        ],
+        [
+          7.2,
+          29.8
+        ],
+        [
+          3.6,
+          32.6
+        ],
+        [
+          -4.8,
+          32.6
+        ],
+        [
+          -7.2,
+          29.8
+        ],
+        [
+          -18.3,
+          29.8
+        ],
+        [
+          -18.3,
+          -69.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/4742554",
+    "notes": "The anchor lies on the axis of the church 7.5 m west of the middle of the dome; +Z looks along the axis to the apse. The ground falls from 48 m at the apse to 41 m behind the atrium; the walls run down to -9 m there."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sx/sxk/hagia_irene/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "plaster": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "first-court",
+      "position": [
+        62,
+        9,
+        46
+      ],
+      "lookAt": [
+        4,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "apse",
+      "position": [
+        14,
+        6,
+        70
+      ],
+      "lookAt": [
+        0,
+        10,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-south-west",
+      "position": [
+        -62,
+        30,
+        -58
+      ],
+      "lookAt": [
+        0,
+        12,
+        -6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "atrium",
+      "position": [
+        4,
+        26,
+        -88
+      ],
+      "lookAt": [
+        0,
+        4,
+        -30
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Windows of the upper rows follow the section of 1912 and photographs; those of the lower south wall are partly schematic.",
+    "The atrium is known here from the plan and from photographs of its south wall; the heights of its roofs are estimated. The interior is not modeled.",
+    "The excavated ground on the south side and the sunken walk round the apse are left out; the walls run down to the ground of the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.600000381469727,
+      -9,
+      -72.2350845336914
+    ],
+    "max": [
+      32.400001525878906,
+      38.34050750732422,
+      31.75
+    ]
+  },
+  "size": [
+    51.00000190734863,
+    47.34050750732422,
+    103.9850845336914
+  ],
+  "mesh": {
+    "triangles": 22873,
+    "vertices": 45105,
+    "materials": 5,
+    "bytes": 1901520,
+    "sha256": "sha256:d9db40d5dd5490a18d34d15c58e9d6f06e96581c6c9a118f1c29a4ada6a961b2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

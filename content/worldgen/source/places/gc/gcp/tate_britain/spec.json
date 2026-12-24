@@ -1,0 +1,373 @@
+{
+  "id": "tate_britain",
+  "planId": "tate_britain",
+  "title": "Tate Britain, London",
+  "assetId": "molen.worldgen.structure.tate_britain",
+  "wikidataId": "Q195436",
+  "category": "art museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.1269049,
+    "latitude": 51.4907859
+  },
+  "visualBrief": "Tate Britain on Millbank: Sidney R. J. Smith's gallery of 1897 in Portland stone, a Corinthian portico over a wide flight of steps with Britannia, a lion and a unicorn on the pediment, a tall block with a glass dome, low blank wings and corner pavilions over a rusticated basement; behind it the glazed Duveen galleries of 1937 with their octagon, the extension of 1979 with its white rooflights and green wall, and James Stirling's Clore Gallery of 1987 in ochre render, red brick and green windows round its own court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/tate_britain/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Tate_Britain,_SW1_-_geograph.org.uk_-_2008835.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tate_Britain_(building),_London_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tate_Britain_(building),_London_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_from_Millbank_Tower_of_Tate_Britain_and_the_Chelsea_College_of_Art_-_geograph.org.uk_-_838762.jpg",
+    "https://commons.wikimedia.org/wiki/File:Side_entrance_to_Tate_Britain_-_geograph.org.uk_-_7503898.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tate_Britain_(6_August_2023)_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corner_pavilion,_Tate_Britain_Gallery_-_geograph.org.uk_-_5247071.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rear_of_Tate_Britain_-_geograph.org.uk_-_5207998.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clore_Gallery_London_Dec07.JPG",
+    "https://en.wikipedia.org/wiki/Tate_Britain"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 86 x 136 m with the Clore Gallery reaching 54 m further north-east; portico podium 26 m wide; front steps 15 m deep with 21 steps",
+      "source": "footprint.json; https://www.openstreetmap.org/way/24553580"
+    },
+    {
+      "fact": "Podium 3.3 m, order to 16.3 m, cornice 18.4 m, pediment 21.7 m, Britannia about 27.7 m, dome lantern 30.4 m, wings 11-12 m, corner pavilions 14-16 m, Clore Gallery 7.7-12.2 m",
+      "source": "photographs below scaled to the mapped width of the podium; about 7 % uncertain"
+    },
+    {
+      "fact": "Opened 1897, architect Sidney R. J. Smith; Duveen sculpture galleries 1937; extension 1979; Clore Gallery by James Stirling 1987",
+      "source": "https://en.wikipedia.org/wiki/Tate_Britain"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.9,
+    "anchor": [
+      -0.1269049,
+      51.4907859
+    ],
+    "heading": 1.099557,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -0.1288929,
+      51.4904894,
+      -0.1262775,
+      51.4917968
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.7,
+          -27.5
+        ],
+        [
+          -43.2,
+          -27.5
+        ],
+        [
+          -43.2,
+          -12.2
+        ],
+        [
+          -16,
+          -12.2
+        ],
+        [
+          -17.6,
+          -4.6
+        ],
+        [
+          -15.6,
+          1.6
+        ],
+        [
+          16.2,
+          1.6
+        ],
+        [
+          18,
+          -3.6
+        ],
+        [
+          17.8,
+          -12.6
+        ],
+        [
+          46,
+          -12.6
+        ],
+        [
+          46,
+          -26.4
+        ],
+        [
+          70.3,
+          -26.4
+        ],
+        [
+          70.3,
+          -2.2
+        ],
+        [
+          100.1,
+          -2.2
+        ],
+        [
+          100.1,
+          -51
+        ],
+        [
+          44.1,
+          -51
+        ],
+        [
+          44.1,
+          -133.4
+        ],
+        [
+          13.7,
+          -133.4
+        ],
+        [
+          13.7,
+          -138.2
+        ],
+        [
+          -11.2,
+          -138.2
+        ],
+        [
+          -11.2,
+          -133.4
+        ],
+        [
+          -41.7,
+          -133.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/24553580",
+    "notes": "+Z is the front on Millbank, looking south-east to the Thames; -X is Atterbury Street. The model stands for way 24553580 with the Clore Gallery; its front steps reach 15 m into the garden."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/tate_britain/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.84
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "portico",
+      "position": [
+        -24,
+        4,
+        42
+      ],
+      "lookAt": [
+        2,
+        13,
+        -6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "garden",
+      "position": [
+        -78,
+        12,
+        34
+      ],
+      "lookAt": [
+        -14,
+        9,
+        -24
+      ],
+      "fov": 56
+    },
+    {
+      "name": "clore",
+      "position": [
+        44,
+        5,
+        30
+      ],
+      "lookAt": [
+        66,
+        6,
+        -22
+      ],
+      "fov": 58
+    },
+    {
+      "name": "above",
+      "position": [
+        104,
+        78,
+        62
+      ],
+      "lookAt": [
+        10,
+        4,
+        -62
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The roofs of the galleries towards Atterbury Street and the north are drawn from one aerial photograph of 2008 and simplified.",
+    "The Clore Gallery's back walls, the rear block and the service yard side are plain; its court front follows one photograph.",
+    "Statues, the bronze groups on the terraces, the lion, the unicorn and Britannia are simple shapes; the statue of Millais, banners, trees and the garden walls are left out.",
+    "The gallery stands on one level; the ground is about half a meter lower along the middle of Atterbury Street and half a meter higher at John Islip Street.",
+    "Heights come from photographs and may be out by 7 %; colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.4900016784668,
+      -2.4000000953674316,
+      -136.60000610351562
+    ],
+    "max": [
+      98.19999694824219,
+      34,
+      15.050000190734863
+    ]
+  },
+  "size": [
+    141.68999862670898,
+    36.40000009536743,
+    151.6500062942505
+  ],
+  "mesh": {
+    "triangles": 38045,
+    "vertices": 74071,
+    "materials": 4,
+    "bytes": 3125792,
+    "sha256": "sha256:a6c328c1713ca96b4ffb449ffddf3e831d714d7a61b04c64bbd8345342669364"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

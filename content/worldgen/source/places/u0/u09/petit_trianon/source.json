@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.petit_trianon",
+  "kind": "static-structure",
+  "title": "Petit Trianon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.petit_trianon",
+        "output": "assets/places/u0/u09/petit_trianon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:508abc6f0a4925a3175049f84a2e9c718815ce07f9ddfc6ed03f6f9cafa93c7e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "petit_trianon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

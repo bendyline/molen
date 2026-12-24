@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.exeter_cathedral",
+  "kind": "static-structure",
+  "title": "Exeter Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.exeter_cathedral",
+        "output": "assets/places/gc/gcj/exeter_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f0646cb74843f9b2d5d5bb667104fe1eab9242c2fa29f81725cb1c8395b8ff4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "exeter_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

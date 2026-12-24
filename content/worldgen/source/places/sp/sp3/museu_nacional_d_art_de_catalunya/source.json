@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museu_nacional_d_art_de_catalunya",
+  "kind": "static-structure",
+  "title": "Museu Nacional d'Art de Catalunya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museu_nacional_d_art_de_catalunya",
+        "output": "assets/places/sp/sp3/museu_nacional_d_art_de_catalunya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ffbe44301d7cf5309a8dde40599cdfdeb0a22ab6d0c16a9a2eff7f6ea8430b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museu_nacional_d_art_de_catalunya",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

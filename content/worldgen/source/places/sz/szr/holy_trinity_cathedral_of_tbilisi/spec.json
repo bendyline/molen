@@ -1,0 +1,347 @@
+{
+  "id": "holy_trinity_cathedral_of_tbilisi",
+  "planId": "holy_trinity_cathedral_of_tbilisi",
+  "title": "Holy Trinity Cathedral of Tbilisi",
+  "assetId": "molen.worldgen.structure.holy_trinity_cathedral_of_tbilisi",
+  "wikidataId": "Q36996",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.8166165,
+    "latitude": 41.6975504
+  },
+  "visualBrief": "Sameba, the main cathedral of the Georgian church, built in 1995-2004 to the design of Archil Mindiashvili above the old quarter of Avlabari. A cross-domed church of honey-yellow sandstone under dark standing-seam roofs: the west front climbs in four gabled tiers with half gables beside them, each with raised blind arches on clustered shafts; an arched porch before the doors, open arcades at the west corners, tall three-sided apses ending the transept and the choir, gabled side porches. Over the crossing a twelve-sided drum of tall windows, a carved cornice and a gilded tent roof with dark glass strips and a 7.5 m cross, 86.1 m above the court. The paved court stands on a terrace with balustrades and 48 broad steps on the west.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sz/szr/holy_trinity_cathedral_of_tbilisi/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral_of_Tbilisi",
+    "https://commons.wikimedia.org/wiki/File:Sameba_Cathedral,_Courtyard_2,_Tbilisi,_Georgia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sameba_Cathedral.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_(50420433958).jpg",
+    "https://commons.wikimedia.org/wiki/File:Architecture_of_Tbilisi,_Part_II_-_TbilisiArchitecture8024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Samebao3530.jpg",
+    "https://www.openstreetmap.org/way/624245262"
+  ],
+  "dimensions": [
+    {
+      "fact": "86.1 m from the court to the top of the cross, the cross 7.5 m; 70.45 m long, 64.68 m wide",
+      "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral_of_Tbilisi"
+    },
+    {
+      "fact": "Plan of the church, its arms, apses, porches and drum, and part heights of 14.7, 18, 24.5, 30, 32.5, 41 and 70 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "The great stairs of 48 steps between z 84.7 and 99.4 m (way 624245262), and the retaining walls of the terrace (ways 691269497 and 706149562)",
+      "source": "https://www.openstreetmap.org/way/624245262"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 459,
+    "anchor": [
+      44.8166165,
+      41.6975504
+    ],
+    "heading": -1.570796,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      44.8154134,
+      41.6970654,
+      44.8169919,
+      41.6979094
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.9,
+          -31.2
+        ],
+        [
+          53.9,
+          -31.2
+        ],
+        [
+          53.9,
+          52.9
+        ],
+        [
+          24.2,
+          52.9
+        ],
+        [
+          24.2,
+          85.6
+        ],
+        [
+          16.2,
+          85.6
+        ],
+        [
+          16.2,
+          99
+        ],
+        [
+          13.9,
+          100
+        ],
+        [
+          -16.9,
+          100
+        ],
+        [
+          -19.2,
+          99
+        ],
+        [
+          -19.2,
+          85.6
+        ],
+        [
+          -26.4,
+          85.6
+        ],
+        [
+          -26.4,
+          52.9
+        ],
+        [
+          -39.9,
+          52.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/585352693",
+    "notes": "The dome stands at the anchor; +Z is the west front and +X the south. Y = 0 is the paved court at 459 m, read from the mapped stairs and the streets round the terrace; the ground under it is graded to 458.6 m in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sz/szr/holy_trinity_cathedral_of_tbilisi/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-southwest",
+      "position": [
+        58,
+        10,
+        92
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-front",
+      "position": [
+        0,
+        -4,
+        165
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "apses",
+      "position": [
+        -70,
+        26,
+        -85
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        75,
+        95,
+        110
+      ],
+      "lookAt": [
+        0,
+        25,
+        20
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Tier heights come from a camera fit of two photographs against the mapped plan, about 0.7 m either way.",
+    "North and south sides are drawn alike, and the east end between the apses is assumed to repeat the west tiers.",
+    "Carved bands are plain rows of lozenges; the reliefs on the west front are plain panels.",
+    "The court is drawn as a plain paved terrace; the smaller churches, the belfry and the gatehouse are left to the map.",
+    "The mapped elevation shows the building pit of the time (449 m). The court is raised to 459 m in terrain/site-grades.json: 7 m of stairs above the forecourt on the west and level with the street on the east."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.099998474121094,
+      -9,
+      -30.399999618530273
+    ],
+    "max": [
+      52.099998474121094,
+      86.33000183105469,
+      99.19999694824219
+    ]
+  },
+  "size": [
+    91.19999694824219,
+    95.33000183105469,
+    129.59999656677246
+  ],
+  "mesh": {
+    "triangles": 42037,
+    "vertices": 81107,
+    "materials": 4,
+    "bytes": 3427032,
+    "sha256": "sha256:6fb2d10223871e628daaa85f386f066f645cf4e7bdef7926f7e2055ec8591677"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

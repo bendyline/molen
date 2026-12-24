@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.valley_of_the_fallen",
+  "kind": "static-structure",
+  "title": "Valley of the Fallen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.valley_of_the_fallen",
+        "output": "assets/places/ez/ezj/valley_of_the_fallen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6f3cef0a9730408ed3e47b2988a78deb10b0d489724135c9b39abaf6b26ce9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "valley_of_the_fallen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tate_britain",
+  "kind": "static-structure",
+  "title": "Tate Britain, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tate_britain",
+        "output": "assets/places/gc/gcp/tate_britain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6c328c1713ca96b4ffb449ffddf3e831d714d7a61b04c64bbd8345342669364"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tate_britain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

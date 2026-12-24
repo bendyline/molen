@@ -1,0 +1,353 @@
+{
+  "id": "gergeti_trinity_church",
+  "planId": "gergeti_trinity_church",
+  "title": "Gergeti Trinity Church",
+  "assetId": "molen.worldgen.structure.gergeti_trinity_church",
+  "wikidataId": "Q1511206",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.6204714,
+    "latitude": 42.6623899
+  },
+  "visualBrief": "The 14th-century church of the Holy Trinity on its hilltop at 2,170 m under Mount Kazbek. A cross-domed church of grey-brown ashlar flecked with rust-red blocks: gabled arms with carved crosses over slit windows, lean-to aisles at the corners, coved cornices, an arched west door among carved bosses, a low chapel on the south; over the crossing a twelve-sided drum with windows and blind niches in turn under double arches and a grey metal tent roof. Beside it stands the bell tower, a square gate house pierced by the path into the yard, with an eight-sided open belfry, its bells and a stone tent roof. A ragged drystone wall of dark slate runs round the yard.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sz/szx/gergeti_trinity_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Gergeti_Trinity_Church",
+    "https://commons.wikimedia.org/wiki/File:Stepantsminda-Dreifaltigkeits-Kirche-08-2019-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stepantsminda-Dreifaltigkeits-Kirche-14-2019-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stepantsminda-Dreifaltigkeits-Kirche-20-2019-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stepantsminda-Glockenturm-02-2019-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stepantsminda-Dreifaltigkeits-Kirche-12-Glockenturm-2019-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church_-_August_2013_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church_-_August_2013_09.jpg",
+    "https://www.openstreetmap.org/way/122024199"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the church, about 17 by 13 m, with its north arm and south chapel; bell tower about 7.3 by 6.5 m; course of the yard wall (ways 122024199, 122024203, 122024201)",
+      "source": "https://www.openstreetmap.org/way/122024199"
+    },
+    {
+      "fact": "Church eaves 6.3 and 9.9 m, west gable 12.2 m, drum eaves 16.2 m, roof 19.3 m; tower base 6.2 m, belfry eaves 11 m, roof 14.4 m: scaled from photographs by the 13 m west front",
+      "source": "https://commons.wikimedia.org/wiki/File:Stepantsminda-Dreifaltigkeits-Kirche-20-2019-gje.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2187,
+    "anchor": [
+      44.6204714,
+      42.6623899
+    ],
+    "heading": -1.865757,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      44.6202309,
+      42.6621627,
+      44.6206903,
+      42.6625461
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -19.4,
+          -11.6
+        ],
+        [
+          -13.6,
+          -14.6
+        ],
+        [
+          -8.4,
+          -15.9
+        ],
+        [
+          1.8,
+          -17.8
+        ],
+        [
+          8,
+          -17.5
+        ],
+        [
+          17.6,
+          -16.3
+        ],
+        [
+          19.5,
+          -13.5
+        ],
+        [
+          19.6,
+          -3.2
+        ],
+        [
+          25.2,
+          -3.9
+        ],
+        [
+          25.2,
+          6.4
+        ],
+        [
+          19.4,
+          12.4
+        ],
+        [
+          -6,
+          22.4
+        ],
+        [
+          -9,
+          22.7
+        ],
+        [
+          -12,
+          19
+        ],
+        [
+          -13.4,
+          15.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35185004370596
+    ],
+    "source": "https://www.openstreetmap.org/way/122024199",
+    "notes": "The dome stands at the anchor; +Z is the west front and +X the south. Y = 0 is the yard at 2187 m, graded level in terrain/site-grades.json; the drystone wall goes down 6 m to follow the slope outside."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sz/szx/gergeti_trinity_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-door",
+      "position": [
+        10,
+        3,
+        30
+      ],
+      "lookAt": [
+        3,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "bell-tower",
+      "position": [
+        44,
+        6,
+        20
+      ],
+      "lookAt": [
+        14,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-road",
+      "position": [
+        -32,
+        2,
+        34
+      ],
+      "lookAt": [
+        2,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        34,
+        30,
+        38
+      ],
+      "lookAt": [
+        4,
+        5,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs, about 0.4 m either way.",
+    "The east end and its aisles are assumed to repeat the west end without a door.",
+    "Carved panels are plain bands and lozenges in the right places.",
+    "The priests' house below the tower, the outer road wall and the graves are left to the map.",
+    "The mapped elevation rounds the hilltop; the yard is graded level at 2187 m in terrain/site-grades.json."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.710920333862305,
+      -6,
+      -17.14386749267578
+    ],
+    "max": [
+      23.43000030517578,
+      20.75,
+      21.868558883666992
+    ]
+  },
+  "size": [
+    42.140920639038086,
+    26.75,
+    39.01242637634277
+  ],
+  "mesh": {
+    "triangles": 11294,
+    "vertices": 22326,
+    "materials": 4,
+    "bytes": 942064,
+    "sha256": "sha256:d4eb1fa9c64b4207c6d04d5b7aeb98e4445ab888f256bb71012f397fdd9b06d0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

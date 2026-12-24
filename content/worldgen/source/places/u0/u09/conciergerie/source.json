@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.conciergerie",
+  "kind": "static-structure",
+  "title": "Conciergerie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.conciergerie",
+        "output": "assets/places/u0/u09/conciergerie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46e263bac81c819eb958613028f0d21c75fb94c340f076b486642afc8be62dd8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "conciergerie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_saint_denis",
+  "kind": "static-structure",
+  "title": "Basilica of Saint-Denis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_saint_denis",
+        "output": "assets/places/u0/u09/basilica_of_saint_denis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11d7800960147b9103514c480095917f60884b67f23048ce3cbdfca00a3e1d76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_saint_denis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

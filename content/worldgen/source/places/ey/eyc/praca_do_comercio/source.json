@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.praca_do_comercio",
+  "kind": "static-structure",
+  "title": "Praça do Comércio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.praca_do_comercio",
+        "output": "assets/places/ey/eyc/praca_do_comercio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca826e8c62f8a2d2520005cd57442d4e18d7a16642aee4baf79f1f2217e8f9cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "praca_do_comercio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}
