@@ -229,5 +229,222 @@
     "Only the exact public-domain 1949 State Library of Queensland photograph supplied visual source material. Government and historic text supplied architectural facts. Exterior colors are neutral estimates guided by the recorded light/dark tones.",
     "The 12.5 m nave ridge, 15.3 m tower tips, aperture measurements, hidden rear and side details, and precise modern finishes remain approximate. Historical published turret heights cite different reference surfaces.",
     "The compensated selective preview preserves the prior rendered entry height and visibly removes the exact generic duplicate. Surveyed threshold, roughly five meters of rear rendered grade conflict, and accurate whole-site foundation contact remain pending."
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "modelCheck": "af0bcbf1d8dbc959",
+    "firstModelCheck": "c141c68f80743bd3",
+    "originalQaHash": "sha256:728284ce562eab314a5d8e964abc2ea4300ae2aa6236f4fbb76fd144aa0971a5",
+    "inputHash": "sha256:59f6af6ef1cd31cadbe5a269bfcf282e650544b0c43e37a30f0660feed5a510f",
+    "sourceHash": "sha256:1511cb40f7effc0dab10dd9787ba2d293dcc96ee878ea4081cc3819340374ba0",
+    "runtimeHash": "sha256:f62974fc597a79f4e3b1a4fdb95073ae20b7d77d8fea9b0e992dc622f75c7335",
+    "recipeHash": "sha256:318fdd639c3a532d23d2694d9fce18df1b98535085bbd0b7c70cba96d19517c9",
+    "runtimeLevels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ce855712718a37e21e1c5e7553f2b249c07a7be52d9337521961e6daa80ae43f"
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c6e7490d6aa7c7674f387faddb8bf7a80c857f4b94c7d4acf81163efee3ffb30"
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ca331323bc8c4a20cc3778ad05f1c489490089310085543af1427bf2d36414f8"
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2ed947c960ab8928b321309dc42e08188378ad678b982e6e43bda1eea46921f0"
+      }
+    ],
+    "scope": "Model-only exterior colour correction for the two aisle roof surfaces and both tower caps.",
+    "notes": "Matched daylight placement frames show rust-red aisle roofing and muted red spire caps instead of gray-green. The evidence comes from the original open 2011 and 2019 exterior photographs. The palette is a medium-fi estimate. The main nave roof keeps its existing estimate because the verified photographs do not resolve that surface. The source review still uses the 1949 public-domain image where it establishes geometry.",
+    "photos": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Brisbane_Synagogue,_Queensland,_2019.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Brisbane_Synagogue%2C_Queensland%2C_2019.jpg",
+        "revision": 1098601727,
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Chris Olszewski",
+        "captured": "2019-12-21 15:12:44",
+        "hash": "sha256:b176d392fbc48e8a6e598ea50f9ca4a8ad201c4ecad0655567d3c9b416812d63",
+        "observations": "Rust-red corrugated aisle roofs and subdued red standing-seam tower caps are visible in the 2019 daylight view."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Brisbane_Synagogue,_Margaret_Street,_2011_02.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/2/24/Brisbane_Synagogue%2C_Margaret_Street%2C_2011_02.jpg",
+        "revision": 1098601710,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Kerry Raymond",
+        "captured": "2011-01-30 15:01:24",
+        "hash": "sha256:ddc182f4f9f1b41a84908f36605c1c70dd0d501139e5c907de6b9a443067a6c4",
+        "observations": "The January 2011 street view independently shows the rust-red aisle roofs and the near-level outer approach."
+      }
+    ],
+    "geometryProofHash": "sha256:a1259c6252a80d2a610c68b9857668c17abb09f826acda575f394bcdde836057",
+    "checkReportHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+    "mediumFiReportHash": "sha256:8505eb3922808da19aea2f9f83860589081fc65a8d344800335762628f2b5566",
+    "native": [
+      {
+        "folder": "colour-before",
+        "captureReportHash": "sha256:f78ed90fd41a5ae51f253cfaa424b9d5f41d499c3d85fd9dbcbe348109ab21a7",
+        "inspectedFrames": [
+          {
+            "name": "margaret-elevated-roofs-z15",
+            "imageHash": "sha256:af1347999de6759d0962f6c305f0192bf14a77af9c21d739f3259cd92b987a11"
+          }
+        ]
+      },
+      {
+        "folder": "colour-after",
+        "captureReportHash": "sha256:43217f580c8af50268238b37f2ec291d2f6a5741b285b36e37fa19d09b3f197e",
+        "inspectedFrames": [
+          {
+            "name": "margaret-elevated-roofs-z15",
+            "imageHash": "sha256:188a971ca38638552d4792d876e75446b8201ed6147d729f4e1f0f6bed7cbde5"
+          },
+          {
+            "name": "margaret-colour-front-z15",
+            "imageHash": "sha256:667643fd17b3f90e16944ecf33e48984e94cc8c177e433fb1dc6c1c2e88fa6c9"
+          }
+        ]
+      }
+    ]
+  },
+  "geographicReviewPending": {
+    "status": "pending",
+    "reviewedOn": "2026-12-23",
+    "placementHash": "sha256:e39cf24fbcf126af6ab1ee4a685eb8cf1f3ed6eec31bfa7fa604ae2b3385fda8",
+    "modelSourceHash": "sha256:1511cb40f7effc0dab10dd9787ba2d293dcc96ee878ea4081cc3819340374ba0",
+    "map": {
+      "way": 49748178,
+      "version": 3,
+      "address": "98 Margaret Street",
+      "plane": [
+        [
+          -9.114798272775097,
+          -8.177337826566296
+        ],
+        [
+          3.495191930196553,
+          -8.176912410342863
+        ],
+        [
+          3.494445528719739,
+          -6.540332794930329
+        ],
+        [
+          5.6158058852408494,
+          -6.540758210849895
+        ],
+        [
+          5.620352748875195,
+          14.71767062448226
+        ],
+        [
+          -9.110997810870696,
+          14.71767062448226
+        ]
+      ],
+      "nodeIDs": [
+        632244420,
+        632244431,
+        632244426,
+        632244430,
+        632244425,
+        632244405
+      ],
+      "officialEntranceNode": null,
+      "maxProjectionDifferenceM": 0.00007090948541157738,
+      "currentHash": "sha256:0e9f112ab53dbb0141e1856a4cf12a850caad8bb7192c683b0bdbf85acb9922b",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    "survey": {
+      "source": "Geoscience Australia Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid",
+      "license": "CC BY 4.0",
+      "rightsUrl": "https://researchdata.edu.au/digital-elevation-model-grid-mapserver/3419460",
+      "request": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer?service=WCS&request=GetCoverage&version=1.0.0&coverage=1&CRS=EPSG:4283&BBOX=153.02631,-27.47385,153.02764,-27.47271&WIDTH=26&HEIGHT=26&FORMAT=GeoTIFF",
+      "hash": "sha256:c05679ff08a3a0995043b90fa1860afafdc67ecdbb87dfa127c20ad0e75ad93d",
+      "EPSG": 4283,
+      "nominalResolutionM": 5
+    },
+    "observed": [
+      {
+        "level": 15,
+        "modelFloor": 25.068526490457025,
+        "rearFoundationAboveFloorM": [
+          3.499,
+          5.101
+        ],
+        "rearLandcoverAboveFloorM": [
+          3.679,
+          5.281
+        ],
+        "surroundingRearGradeAboveFloorM": [
+          3.711,
+          6.469
+        ]
+      },
+      {
+        "level": 14,
+        "modelFloor": 23.507344764004856,
+        "rearFoundationAboveFloorM": [
+          8.698,
+          11.13
+        ],
+        "rearLandcoverAboveFloorM": [
+          8.878,
+          11.31
+        ],
+        "surroundingRearGradeAboveFloorM": [
+          8.824,
+          11.675
+        ]
+      }
+    ],
+    "native": [
+      {
+        "folder": "captured-z15",
+        "captureReportHash": "sha256:7487b1bb1c6d11a66751742250c7de8086c97028bc2f4e4b6b2fdb1396e6edc0",
+        "inspectedFrames": [
+          {
+            "name": "margaret-threshold-z15",
+            "imageHash": "sha256:b7dd76988ab7082e51c08495e0b74a04c860d3729eeb621c547f6d620fc09bd3"
+          },
+          {
+            "name": "margaret-colour-front-z15",
+            "imageHash": "sha256:fd05f7614f747f07c87491e8533922243dd505e91c2c68d8e94f23f64273a0af"
+          },
+          {
+            "name": "rear-foundation-z15",
+            "imageHash": "sha256:fa43ae9ac1040b5834110a8d04791407d2e71afd4b7f43fded33e1f96925af63"
+          }
+        ]
+      },
+      {
+        "folder": "captured-z14",
+        "captureReportHash": "sha256:329c3be2916fbb896ff157db4f5c43abcdfca13a0977801323c28caf8052ff6a",
+        "inspectedFrames": [
+          {
+            "name": "margaret-threshold-z14",
+            "imageHash": "sha256:1bd151232a9922d1f96ac151a521e7d70f4b2fc1a1f81b5c692085e14e734182"
+          },
+          {
+            "name": "district-roof-z14",
+            "imageHash": "sha256:76b996472e3661a081162e8be5c3bbb36950b40e1c3c8f4c718e92c925d1329c"
+          }
+        ]
+      }
+    ],
+    "notes": "The front steps remain visible at the current z15 pose. Rear terrain buries several metres of the western and central wall. The Geoscience Australia 5 m survey supports a much smaller and uneven rise but cannot establish every parcel edge or adjoining foundation. The placement needs a separately supported local ground correction."
+  }
 }

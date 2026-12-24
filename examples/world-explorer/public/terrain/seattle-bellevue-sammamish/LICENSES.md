@@ -28,3 +28,10 @@ elevation tiles. `SOURCES.json` records which layers this archive actually conta
 
 The elevation tiles were converted from Terrarium RGB into molen PNG16 tiles and given one shared
 border sample on the east and south edges. They are not suitable for navigation.
+
+## T-Mobile Park pedestrian bridge stations
+
+The single detailed vector line retains the OpenStreetMap and Protomaps ODbL 1.0 attribution. The added bridge height stations use the 2021 King County USGS 3DEP point survey, U.S. public domain. The numeric points are in the survey's NAVD88 frame with a separately documented coarse native fixture offset.
+
+- [OpenStreetMap source way](https://www.openstreetmap.org/way/758638932/history)
+- [USGS 3DEP point survey](https://portal.opentopography.org/usgsDataset?dsid=WA_KingCo_1_2021)

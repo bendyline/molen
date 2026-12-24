@@ -5,7 +5,7 @@ Seattle's tallest building (1985): three interlocking shafts of near-black smoke
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a03_columbia_center_seattle/models/generate-columbia-center.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 11980 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 12168 triangles,
 6 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a03_columbia_center_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 
@@ -29,7 +29,7 @@ ground there (42.23 m). The placement in
 - Segment heights are the mapped part heights over the Fourth Avenue sidewalk (5 m under the anchor); the published 284/286 m top is within 2 m of the crown here. Rooftop equipment and the 295 m tip are not modelled.
 - Plan curves follow the mapped outlines (about 0.3 m tile precision), with smoothed normals on the curved glass; the setback crowns are the mapped inner parts.
 - The curtain wall is one glass face per wall with a spandrel band per 3.68 m storey; vertical mullions (about 1.5 m apart, under the closeup error) are not drawn.
-- The podium deck height, its window bays, the Fourth Avenue canopy and the Fifth Avenue entrance are estimated; the podium deck is drawn as plain paving and the underground concourse is omitted.
+- Fourth and Fifth Avenue use the two mapped outdoor entry axes and the USGS King County 2021 bare-earth street grades. The podium deck height, its window bays, the Fourth Avenue canopy and the Fifth Avenue entrance are estimated; the podium deck is drawn as plain paving and the underground concourse is omitted.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 
 ## Rebuild

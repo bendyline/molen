@@ -618,16 +618,96 @@ function axisPoints(id, d) {
   out.push(P.at(-1));
   return out;
 }
+function mainDeckCrown(path) {
+  const lengths = [0];
+  for (let i = 1; i < path.length; i++)
+    lengths.push(lengths.at(-1) + Math.hypot(...sub(path[i], path[i - 1])));
+  const total = lengths.at(-1);
+  const stations = [0.4, 0.5, 0.6].map((t) => t * total);
+  const sampled = [path[0]];
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1];
+    const b = path[i];
+    for (const distance of stations) {
+      if (distance <= lengths[i - 1] || distance >= lengths[i]) continue;
+      const advance = (distance - lengths[i - 1]) / (lengths[i] - lengths[i - 1]);
+      sampled.push(a.map((value, axis) => value + (b[axis] - value) * advance));
+    }
+    sampled.push(b);
+  }
+  return sampled;
+}
+function measuredBridgeHeight(profile, t) {
+  const next = profile.findIndex(([distance]) => distance >= t);
+  if (next <= 0) return profile[next === 0 ? 0 : profile.length - 1][1];
+  const [a, low] = profile[next - 1];
+  const [b, high] = profile[next];
+  return low + (high - low) * ((t - a) / (b - a));
+}
+function deckSideWidths(profile, t) {
+  return [1, 2].map((side) =>
+    measuredBridgeHeight(
+      profile.map(([distance, ...widths]) => [distance, widths[side - 1]]),
+      t,
+    ),
+  );
+}
+function deckArch(o, shape, d) {
+  const along = shape.axis;
+  const normal = [-along[1], along[0]];
+  const steps = [6, 9, 14, 20][d];
+  const spring = shape.crestY - shape.outer;
+  const p = (s, y, face) => [
+    shape.center[0] + s * along[0] + face * normal[0],
+    y,
+    shape.center[1] + s * along[1] + face * normal[1],
+  ];
+  const depth = shape.depth / 2;
+  const outside = [];
+  const inside = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = (Math.PI * i) / steps;
+    outside.push([shape.outer * Math.cos(a), spring + shape.outer * Math.sin(a)]);
+    inside.push([shape.inner * Math.cos(a), spring + shape.inner * Math.sin(a)]);
+  }
+  outside.unshift([shape.outer, shape.baseY]);
+  inside.unshift([shape.inner, shape.baseY]);
+  outside.push([-shape.outer, shape.baseY]);
+  inside.push([-shape.inner, shape.baseY]);
+  for (let i = 1; i < outside.length; i++) {
+    const a = outside[i - 1],
+      b = outside[i],
+      c = inside[i],
+      e = inside[i - 1];
+    const face = (point, edge) => p(point[0], point[1], edge);
+    Q(
+      o,
+      'wall',
+      [face(a, depth), face(b, depth), face(c, depth), face(e, depth)],
+      [normal[0], 0, normal[1]],
+    );
+    Q(
+      o,
+      'wall',
+      [face(e, -depth), face(c, -depth), face(b, -depth), face(a, -depth)],
+      [-normal[0], 0, -normal[1]],
+    );
+    Q(o, 'wall', [face(a, -depth), face(b, -depth), face(b, depth), face(a, depth)], null);
+    Q(o, 'wall', [face(e, depth), face(c, depth), face(c, -depth), face(e, -depth)], null);
+  }
+}
 function bridge(o, id, S, d, main) {
-  const P = axisPoints(id, d),
-    lengths = [0];
+  const P = main && S.deckProfile ? mainDeckCrown(feature(id).outline) : axisPoints(id, d);
+  const lengths = [0];
   for (let i = 1; i < P.length; i++)
     lengths.push(lengths.at(-1) + Math.hypot(...sub(P[i], P[i - 1])));
   const total = lengths.at(-1),
     Y = (t) =>
-      main
-        ? S.startY + (S.crownY - S.startY) * Math.sin(Math.PI * t)
-        : S.startY + (S.endY - S.startY) * t,
+      S.deckProfile
+        ? measuredBridgeHeight(S.deckProfile, t)
+        : main
+          ? S.startY + (S.crownY - S.startY) * Math.sin(Math.PI * t)
+          : S.startY + (S.endY - S.startY) * t,
     edges = [];
   for (let i = 0; i < P.length; i++) {
     const a = P[Math.max(0, i - 1)],
@@ -635,12 +715,14 @@ function bridge(o, id, S, d, main) {
       v = sub(b, a),
       L = Math.hypot(...v),
       n = [-v[1] / L, v[0] / L],
-      y = Y(lengths[i] / total);
+      station = lengths[i] / total,
+      y = Y(station),
+      widths = S.deckWidths ? deckSideWidths(S.deckWidths, station) : [S.width / 2, S.width / 2];
     edges.push(
-      [-1, 1].map((side) => [
-        P[i][0] + (side * n[0] * S.width) / 2,
+      [-1, 1].map((side, j) => [
+        P[i][0] + side * n[0] * widths[j],
         y,
-        P[i][1] + (side * n[1] * S.width) / 2,
+        P[i][1] + side * n[1] * widths[j],
       ]),
     );
   }
@@ -664,16 +746,20 @@ function bridge(o, id, S, d, main) {
         [[q[0], q[1] - S.slabDepth, q[2]], [r[0], r[1] - S.slabDepth, r[2]], r, q],
         null,
       );
-      beam(
-        o,
-        'iron',
-        [q[0], q[1] + S.railHeight - 0.04, q[2]],
-        [r[0], r[1] + S.railHeight - 0.04, r[2]],
-        0.075,
-        0.08,
-      );
+      const rail = (y, width, depth) => {
+        const a = [q[0], q[1] + y, q[2]];
+        const b = [r[0], r[1] + y, r[2]];
+        if (!S.deckProfile || d > 1) {
+          beam(o, 'iron', a, b, width, depth);
+          return;
+        }
+        const panel = [a, b, [b[0], b[1] - depth, b[2]], [a[0], a[1] - depth, a[2]]];
+        Q(o, 'iron', panel, null);
+        Q(o, 'iron', panel.toReversed(), null);
+      };
+      rail(S.railHeight - 0.04, 0.075, 0.08);
       if (d > 0) {
-        beam(o, 'iron', [q[0], q[1] + 0.475, q[2]], [r[0], r[1] + 0.475, r[2]], 0.055, 0.05);
+        rail(0.475, 0.055, 0.05);
         const N = d === 1 ? 1 : Math.max(1, Math.ceil(Math.hypot(...sub(q, r)) / 2));
         for (let k = 0; k < N; k++) {
           if (d === 1) continue;
@@ -686,7 +772,32 @@ function bridge(o, id, S, d, main) {
       }
     }
   }
-  for (const t of d === 0 ? [0.5] : [0.24, 0.5, 0.76]) {
+  if (S.groundTransition && d > 0) {
+    const [a, b] = edges.at(-1);
+    const near = P.at(-1);
+    const [dx, dz] = sub(near, P.at(-2));
+    const distance = Math.hypot(dx, dz);
+    const { length, outerWidth, endY } = S.groundTransition;
+    const advanceX = dx / distance;
+    const advanceZ = dz / distance;
+    const outer = [near[0] + length * advanceX, near[1] + length * advanceZ];
+    const end = [-1, 1].map((side) => [
+      outer[0] - (side * advanceZ * outerWidth) / 2,
+      endY,
+      outer[1] + (side * advanceX * outerWidth) / 2,
+    ]);
+    const top = [a, b, end[1], end[0]];
+    const bottom = top.map(([x, y, z], i) => [x, y - (i < 2 ? S.slabDepth : 0.13), z]);
+    Q(o, 'roof', top, [0, 1, 0]);
+    for (const edge of [1, 2, 3]) {
+      const next = (edge + 1) % top.length;
+      Q(o, 'wall', [top[edge], top[next], bottom[next], bottom[edge]], null);
+    }
+  }
+  if (main && S.supportArch) deckArch(o, S.supportArch, d);
+  const piers =
+    main && S.supportArch ? (d === 0 ? [] : [0.24, 0.76]) : d === 0 ? [0.5] : [0.24, 0.5, 0.76];
+  for (const t of piers) {
     let i = 1;
     while (i < lengths.length - 1 && lengths[i] / total < t) i++;
     const a = P[i - 1],

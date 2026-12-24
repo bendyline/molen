@@ -1,0 +1,10 @@
+# Olympic Dam northern middle shaft structure placement
+
+Reviewed 2026-12-24. This anonymous surface plant is a 2014 preview. Its identity, date continuity and engineering details are unresolved.
+
+- [OpenStreetMap node 1965267029 v1](https://www.openstreetmap.org/node/1965267029/history/1), [OSM contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The archived coordinate in native-map/original-shaft-point.json fixes the anchor. The original local north rule gives heading zero. A point alone permits any bearing. The plan uses nominal 40 m horizontal and 20 m height allowances.
+- [Protomaps](https://build.protomaps.com/20261217.pmtiles) supplies OSM roads and buildings. High draws the sampled minor road outside the estimated footprint. Economy checks the same locations on the general ground surface. No neighbouring feature was removed.
+- [Mapzen terrain](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) from NASA, USGS and other open sources. The archived centre estimate gives 117.1604 m. [Example tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28842/19294.png). See terrain-grid.json for all original inputs. Native controls use open Terrarium tiles at zooms 14 and 15. The earlier ungraded description applies to the original reconstruction. Earth now levels a yard with about one display interval (8.3 m) beyond the foundations and an 18 m transition. These limits and the vertical tie are estimates.
+- Public-domain NASA JSC imagery, [ISS038-E-29810](https://commons.wikimedia.org/wiki/File:ISS038-E-29810_-_View_of_Earth.jpg) and [ISS038-E-29809](https://commons.wikimedia.org/wiki/File:ISS038-E-29809_-_View_of_Earth.jpg), shows pale plant masses and dark uprights on light ground. It cannot resolve paint or stairs. The pale corrugated housings, light grey roofs and green-grey steel retain the original generic industrial palette.
+
+The estimated stair rises 6 m in 30 steps on a 9 m run with posts at 1.5 m horizontal intervals. The new southern limit includes the full outer stringer.

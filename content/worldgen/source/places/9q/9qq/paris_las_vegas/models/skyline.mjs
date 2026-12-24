@@ -1,4 +1,4 @@
-// Skyline geometry sha256:78427d76310d56a58dd162216379e5a68582305900c42b2106478bf3a3885daf
+// Skyline geometry sha256:9e58cd701ec75786d61f1c83b787c58bd86140cb60cbf9b02656ab1e3a317bc3
 import { centerModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-center-models.mjs';
 
 const model = centerModels.find(({ id }) => id === 'paris_las_vegas');

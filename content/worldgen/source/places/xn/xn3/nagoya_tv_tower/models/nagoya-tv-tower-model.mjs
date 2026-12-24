@@ -118,7 +118,14 @@ function glazedFacets(out, ring, top, level, options) {
       top === null
         ? [a, b].map(([x, y, z]) => [x, y + options.height, z])
         : [top[i], top[wrap(i, ring)]];
-    face(out, 'glass', [a, b, bt, at], i % 3 === 0 ? colors.darkGlass : glass);
+    const tint = i % 3 === 0 ? colors.darkGlass : glass;
+    if (options.glassSpans) {
+      for (const [low, high] of options.glassSpans) {
+        face(out, 'glass', [[a[0], low, a[2]], [b[0], low, b[2]], [b[0], high, b[2]], [a[0], high, a[2]]], tint);
+      }
+    } else {
+      face(out, 'glass', [a, b, bt, at], tint);
+    }
     if (level === 0) continue;
     const divisions =
       level === 1 ? 2 : Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / spacing));
@@ -148,14 +155,19 @@ function lowerBuilding(out, level) {
     [floor(section.lowerFloor - 0.55), floor(section.lowerFloor + 0.12)],
     colors.concrete,
   );
-  glazedFacets(out, floor(15.12), null, level, {
+  const slabThickness = 0.44;
+  const slabs = level === 0 ? [25.8] : [18.5, 22.2, 25.8];
+  const glazingSill = 15.12;
+  const glassSpans = slabs.map((y, i) => [i === 0 ? glazingSill : slabs[i - 1] + slabThickness, y]);
+  glazedFacets(out, floor(glazingSill), null, level, {
     height: 10.88,
     spacing: 2.2,
     rail: 0.17,
     glass: colors.darkGlass,
+    glassSpans,
   });
-  for (const y of level === 0 ? [25.8] : [18.5, 22.2, 25.8]) {
-    loft(out, 'concrete', [floor(y), floor(y + 0.44)], colors.concrete);
+  for (const y of slabs) {
+    loft(out, 'concrete', [floor(y), floor(y + slabThickness)], colors.concrete);
   }
   box(out, 'concrete', [-2.05, -0.42, -2.05], [2.05, 15.22, 2.05], colors.shadedConcrete);
   box(out, 'glass', [-1.68, 0.1, 2.03], [1.68, 3.55, 2.13], colors.darkGlass);

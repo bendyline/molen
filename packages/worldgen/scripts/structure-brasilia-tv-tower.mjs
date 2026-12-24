@@ -248,30 +248,31 @@ function stairs(o, d) {
   const rr = 1.35;
   for (const x of [-rr, rr])
     for (const z of [-rr, rr]) rod(o, 'dark', [x, 32, z], [x, 154, z], 0.055, d);
-  if (d === 1) return;
   const count = 40;
   for (let j = 0; j < count; j++) {
     const y = 32 + j * 3.05,
       sign = j % 2 === 0 ? 1 : -1;
-    prism(
-      o,
-      'dark',
-      [
-        [-1.4, -1.4],
-        [1.4, -1.4],
-        [1.4, 1.4],
-        [-1.4, 1.4],
-      ],
-      y - 0.08,
-      y,
-    );
+    // The concrete mezzanine roof already provides the first landing.
+    if (j > 0 && (d > 1 || j % 2 === 0))
+      prism(
+        o,
+        'dark',
+        [
+          [-1.4, -1.4],
+          [1.4, -1.4],
+          [1.4, 1.4],
+          [-1.4, 1.4],
+        ],
+        y - 0.08,
+        y,
+      );
     for (let half = 0; half < 2; half++) {
       const z0 = half === 0 ? -1.25 : 0.12,
         z1 = half === 0 ? -0.12 : 1.25,
         x0 = half === 0 ? -1.2 : 1.2,
         x1 = -x0,
         yy = y + half * 1.525;
-      if (d === 2)
+      if (d < 3)
         Q(
           o,
           'steel',
@@ -313,9 +314,9 @@ function stairs(o, d) {
             [sign, 0, 0],
           );
         }
-      rod(o, 'steel', [x0, yy + 1, z0], [x1, yy + 2.525, z0], 0.025, d);
+      if (d > 1) rod(o, 'steel', [x0, yy + 1, z0], [x1, yy + 2.525, z0], 0.025, d);
     }
-    if (j % 2 === 0)
+    if (d > 1 && j % 2 === 0)
       for (const z of [-rr, rr]) rod(o, 'steel', [-rr, y + 1, z], [rr, y + 1, z], 0.025, d);
   }
 }
@@ -324,7 +325,7 @@ function antenna(o, d) {
   truss(o, d, 199, 221, 0.022, 0.006, [2, 3, 5, 7][d], true);
   rod(o, 'steel', [0, 221, 0], [0, 224, 0], d === 0 ? 0.12 : 0.045, d);
   if (d === 0) return;
-  const n = d === 1 ? 3 : d === 2 ? 5 : 9;
+  const n = d < 3 ? 5 : 9;
   for (const base of [120, 138, 170, 187]) {
     const a = base * 0.29,
       r = base < 154 ? 2.1 : 1.3,
@@ -340,7 +341,7 @@ function antenna(o, d) {
     [129, 0.3, 0.75],
     [143, 2.5, 1],
     [178, 4.1, 0.65],
-  ].slice(0, d === 1 ? 1 : 3)) {
+  ]) {
     const rr = y < 154 ? 2.4 : 1.4,
       c = [rr * Math.cos(a), y, rr * Math.sin(a)],
       normal = [Math.cos(a), 0, Math.sin(a)],
@@ -372,7 +373,7 @@ function antenna(o, d) {
 function build(o, _f, d = 3) {
   piers(o, d);
   mezzanine(o, d);
-  truss(o, d, 32, 154, 0.44, 0.047, [6, 8, 16, 16][d]);
+  truss(o, d, 32, 154, 0.44, 0.047, [6, 16, 16, 16][d]);
   platform(o, 75, 0.34, d, true);
   if (d > 0) platform(o, 85, 0.205, d);
   stairs(o, d);

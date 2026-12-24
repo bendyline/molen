@@ -106,14 +106,37 @@ function cupola(out,tier){
   const head=points.at(-1);
   for(let j=0;j<n;j++)triangle(out,'glass',[head[j],head[(j+1)%n],[x,rotunda.crownHeight,z]],[0,1,0],pale);
 }
-function skylights(out,tier){
-  const count=tier===0?3:5;
-  for(const z0 of [-58,37]){
-    for(let i=0;i<count;i++){
-      const x=-24+i*48/(count-1);
-      box(out,'concrete',[x-2.12,top-.03,z0-1.14],[x+2.12,top+.37,z0+1.14],warm);
-      box(out,'glass',[x-1.88,top+.35,z0-.96],[x+1.88,top+.47,z0+.96],blue);
-      if(tier>=2)box(out,'steel',[x-.032,top+.46,z0-.97],[x+.032,top+.51,z0+.97],silver);
+// The 2024 Bavarian orthophoto shows extensive translucent fields in four roof quadrants.
+// Keep the outer service strips, diagonal bands and the existing round rotunda clear.
+function skylights(out, tier) {
+  const fields = [
+    [[-23, 51], [32, 51], [32, 70], [-23, 70]],
+    [[3.5, 19], [32, 19], [32, 49.5], [3.5, 49.5]],
+    [[18.5, 2.5], [32, 2.5], [32, 18.3], [18.5, 18.3]],
+    [[-24.5, 45.3], [-1.3, 45.3], [-1.3, 21.3], [-8.4, 18.5]],
+    [[-32.3, -47.5], [-3.8, -47.5], [-3.8, -20], [-16.8, -20], [-21.2, -0.9], [-32.3, -0.9]],
+    [[-32.3, -70], [22.5, -70], [22.5, -49.2], [-32.3, -49.2]],
+    [[-1.7, -45.8], [23.4, -45.8], [9.3, -18.5], [-1.7, -20.5]],
+    [[25.7, -49], [32.1, -49], [32.1, -12.8], [25.7, -12.8]],
+  ];
+  const glazing = rgb('dae3df');
+  const division = rgb('bccbc6');
+  function sheet(ring, y, tint) {
+    const points = earcut(ring.flat());
+    for (let index = 0; index < points.length; index += 3) {
+      const vertices = points.slice(index, index + 3).map(i => [ring[i][0], y, ring[i][1]]);
+      triangle(out, 'roof', vertices, [0, 1, 0], tint);
+    }
+  }
+  for (const [index, field] of fields.entries()) {
+    sheet(field, top + .09, glazing);
+    if (index === 3 || index === 6 || index === 4) continue;
+    const [x0, z0] = field[0];
+    const [x1, z1] = field[2];
+    const seams = tier === 0 ? 4 : 7;
+    for (let j = 1; j < seams; j++) {
+      const x = x0 + (x1 - x0) * j / seams;
+      sheet([[x - .095, z0], [x + .095, z0], [x + .095, z1], [x - .095, z1]], top + .105, division);
     }
   }
 }
@@ -125,8 +148,17 @@ function approaches(out){
       for(let j=0;j<count;j++){
         const d0=j*(walls-z)/count,d1=(j+1)*(walls-z)/count;
         const y0=a+(door-a)*j/count,y1=b+(door-b)*j/count;
-        face(out,'base',[[x0,y0,z+d0],[x1,y1,z+d0],[x1,y1,z+d1],[x0,y0,z+d1]],[0,1,0],stone);
-        face(out,'base',[[x0,-2.95,z+d0],[x1,-2.95,z+d0],[x1,y1,z+d0],[x0,y0,z+d0]],[0,0,sign],stone);
+        // Keep the mapped stair run, with a short eased nose at each internal riser.
+        const lead=j===0?0:Math.sign(d1-d0)*.14;
+        const low0=j===0?y0:y0-(door-a)/count+.045;
+        const low1=j===0?y1:y1-(door-b)/count+.045;
+        const front=z+d0,crest=front+lead;
+        const landingEdge=sign>0?72.25:-71.82;
+        const back=j===count-1?landingEdge+sign*.14:z+d1;
+        face(out,'base',[[x0,y0,crest],[x1,y1,crest],[x1,y1,back],[x0,y0,back]],[0,1,0],stone);
+        if(j===count-1)face(out,'base',[[x0,y0,back],[x1,y1,back],[x1,door,landingEdge],[x0,door,landingEdge]],[0,1,0],stone);
+        if(lead)face(out,'base',[[x0,low0,front],[x1,low1,front],[x1,y1,crest],[x0,y0,crest]],[0,1,0],stone);
+        face(out,'base',[[x0,-2.95,front],[x1,-2.95,front],[x1,low1,front],[x0,low0,front]],[0,0,sign],stone);
       }
     }
   }

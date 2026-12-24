@@ -68,7 +68,7 @@
   "captureReportHash": "sha256:bb810fd56ed6408cac27a590b69605d842ff7360ecd13637ef0cbcf607469021",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:4ac9540ad50710569a858c625fafadfea57c7b88934251b902ccca1d1f28290f",
+    "placementHash": "sha256:368880df0fbcfffedf6ae2f42cb967f4d7718044a45ca15db5656d8f60187fed",
     "mapGeometryHash": "sha256:47c6c5ed5032e9185d164ae9b7d04a854c37b103a081eb3d90932ce1c4892974",
     "terrain": {
       "path": "terrain-grid.json",
@@ -93,9 +93,15 @@
       "verticalRegistrationVerified": false,
       "observedSourceGrade": "Personally inspected this complete body on its own original unmasked field. Gray base is exposed at the near entrance wall and as a thin strip along the adjacent wall. Coarse source grade covers other lower portions and leaves a narrow corner contact sliver. Roof, high windows and closed entry/canopy remain clear. Exact vertical tie is unverified. Original roof retains a tiny .01976447497463596 square-meter boundary contact with the separate west block within 7 m horizontal uncertainty; both complete outlines remain unchanged."
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original Google v3 CSV/WKT roof google-open-buildings:6792W3X4+6JMC at [-79.9434636977424,-2.0519139525490377], heading 0.26453360076913024radians; all 4 controls retained. Original numerical roof is associated spatially with Pavilion 9 compound context; that generalized compound is not a roof or survey. Actual body use remains unverified. Own256m/129x129/16641-height field and 1 raw tiles fixed before floor.25m/foundation-1.2m/eave 6.63m/roof 6.75m. At least7m horizontal uncertainty; official903tile80-percent precision threshold is aggregate source performance, not per-building probability. Current site mapping/2023 continuity and vertical tie approximate. Personally inspected this complete body on its own original unmasked field. Gray base is exposed at the near entrance wall and as a thin strip along the adjacent wall. Coarse source grade covers other lower portions and leaves a narrow corner contact sliver. Roof, high windows and closed entry/canopy remain clear. Exact vertical tie is unverified. Original roof retains a tiny .01976447497463596 square-meter boundary contact with the separate west block within 7 m horizontal uncertainty; both complete outlines remain unchanged."
+    "notes": "The closed generic entrance is seated 0.12 m lower. Both native terrain levels show 0.088–0.173 m contact at the sill, with at least 0.757 m raw foundation cover and no drape movement at the checked points. The original numeric exterior polygons identify separate neighboring roofed blocks. The nominal 20.5 mm separation is within source uncertainty. Inward window detail preserves both envelopes. All five mesh files have zero projected overlap against the neighboring envelope.",
+    "placementId": "litoral-pavilion-9-northeast-block",
+    "inputHash": "sha256:8afb85196ffa5458475078abd8dc9e25a11fd29ec24d1046f0367391a6f387d3",
+    "captureReportHash": "sha256:2d4beccc9eb28e1b19d68e7b38bf79138ada22c2c9ffd905bc43fd19a4f5aa10",
+    "reportHash": "sha256:2d4beccc9eb28e1b19d68e7b38bf79138ada22c2c9ffd905bc43fd19a4f5aa10",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex"
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -213,5 +219,25 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Local inward window surround on the closely adjoining wall",
+    "inputHash": "sha256:8afb85196ffa5458475078abd8dc9e25a11fd29ec24d1046f0367391a6f387d3",
+    "sourceHash": "sha256:6eb98e557dcdef7eb2a47045ca265c5d8b25d6fed727625ba4f3d01c95191af2",
+    "runtimeHash": "sha256:c8b38c0dfe7d0200b0d08a7c41fd8b2c57aa74410e0debed780da10a54b3a57a",
+    "modelCheck": "edd63d55f5dc2200",
+    "originalModelCheck": "5394ed4fcf0dd71d",
+    "originalVisualCaptureHash": "sha256:bb810fd56ed6408cac27a590b69605d842ff7360ecd13637ef0cbcf607469021",
+    "allExactLevelOverlapM2": {
+      "model.glb": {},
+      "model.skyline.glb": {},
+      "model.district.glb": {},
+      "model.street.glb": {},
+      "model.closeup.glb": {}
+    },
+    "nativeProofHash": "sha256:6a45283795aad797b1ab3bcaa76a96d9f31cde9c38fb80dbc1b1aa1993612d69"
+  }
 }

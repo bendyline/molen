@@ -1,0 +1,170 @@
+{
+  "format": "molen/terrain-package@1",
+  "name": "Seattle, Bellevue, and Sammamish, Washington",
+  "version": "2026-10-23",
+  "coordinateSpace": {
+    "kind": "geospatial",
+    "crs": "EPSG:3857",
+    "ellipsoid": "WGS84",
+    "bounds": [
+      -123.15,
+      46.6,
+      -120.9,
+      48.3
+    ]
+  },
+  "tileMatrix": {
+    "scheme": "xyz",
+    "minLevel": 8,
+    "maxLevel": 15,
+    "rootTiles": [
+      1,
+      1
+    ],
+    "tileResolution": 257
+  },
+  "elevation": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "elevation.pmtiles"
+    },
+    "encoding": "png16",
+    "height": {
+      "min": 0,
+      "max": 5000
+    }
+  },
+  "surface": {
+    "seaLevel": 0,
+    "layers": [
+      {
+        "name": "soil",
+        "color": "#655b49",
+        "tiling": 10
+      },
+      {
+        "name": "lowland",
+        "color": "#668354",
+        "tiling": 14,
+        "auto": {
+          "heightMin": 0,
+          "heightMax": 900
+        }
+      },
+      {
+        "name": "alpine",
+        "color": "#7c786d",
+        "tiling": 18,
+        "auto": {
+          "heightMin": 900,
+          "heightMax": 2300
+        }
+      },
+      {
+        "name": "snow",
+        "color": "#dce5e4",
+        "tiling": 22,
+        "auto": {
+          "heightMin": 1900
+        }
+      }
+    ]
+  },
+  "landcover": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "world.pmtiles"
+    },
+    "encoding": "mvt",
+    "layer": "landcover",
+    "profile": "protomaps-basemap@1"
+  },
+  "features": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "world.pmtiles"
+    },
+    "encoding": "mvt",
+    "layers": [
+      "water",
+      "transportation",
+      "building",
+      "poi"
+    ],
+    "profile": "protomaps-basemap@1"
+  },
+  "attribution": [
+    {
+      "text": "Mapzen/USGS terrain tiles; Mapzen Terrain Tiles, with United States 3DEP, GMTED2010, and SRTM terrain data courtesy of the U.S. Geological Survey",
+      "license": "US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    },
+    {
+      "text": "NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration",
+      "license": "US public domain",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md#etopo1"
+    },
+    {
+      "text": "Natural Resources Canada CDEM; Canada terrain data contains information licensed under the Open Government Licence – Canada",
+      "license": "Open Government Licence – Canada",
+      "licenseUrl": "https://open.canada.ca/en/open-government-licence-canada"
+    },
+    {
+      "text": "© OpenStreetMap contributors; Protomaps Basemap",
+      "license": "ODbL-1.0",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "text": "Daylight Landcover; © ESA WorldCover project, modified Copernicus Sentinel data",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://esa-worldcover.org/en",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "text": "Natural Earth; public domain",
+      "license": "Public domain (Natural Earth terms of use)",
+      "sourceUrl": "https://www.naturalearthdata.com/about/terms-of-use/"
+    }
+  ],
+  "provenance": {
+    "compiler": "world-explorer-region-fixture",
+    "compilerVersion": "1",
+    "sources": [
+      {
+        "id": "mapzen-terrain-tiles",
+        "release": "AWS open-data snapshot accessed 2026-11-11"
+      },
+      {
+        "id": "protomaps-basemap",
+        "release": "2026-10-23 daily archive"
+      },
+      {
+        "id": "protomaps-basemap",
+        "release": "2026-11-10 daily archive (mount-rainier window)"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "elevation.pmtiles",
+      "bytes": 50288467,
+      "sha256": "22c47858fb672a56d5ef09f45e244db8f054d97a34d6c84aa6196699446338f9"
+    },
+    {
+      "path": "world.pmtiles",
+      "bytes": 39329747,
+      "sha256": "039cb2ca7181560d5acc64f519a23f34fb3a6980105c5140f94ce5eda99c8cdd"
+    },
+    {
+      "path": "SOURCES.json",
+      "bytes": 4569,
+      "sha256": "9e200a726d8d8492587ea6aa1913b200f409d661d07d9bfbf006894206307fcd"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 3030,
+      "sha256": "9e2d2313815f5c3da364db8a43612a81d9091e2394abcb5215f1a999aaada662"
+    }
+  ]
+}

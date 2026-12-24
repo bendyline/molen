@@ -12,4 +12,4 @@ The exact June 2025 Qualla image supports the northwestern exterior. Written acc
 
 The independent site field uses public composite elevation data. Threshold and exposed foundation heights are approximate. The museum sculpture and interiors are outside the model scope.
 
-Build: `node content/worldgen/source/places/ws/wsj/national_museum_of_taiwan_literature/models/generate-taiwan-literature.mjs`. Add `--check` to verify exact regeneration. 6052 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/national_museum_of_taiwan_literature/models/generate-taiwan-literature.mjs`. Add `--check` to verify exact regeneration. 6050 triangles; 5 materials; no embedded photographs.

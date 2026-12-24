@@ -165,25 +165,43 @@ export function buildHouse(o, _frame, lod = 3) {
     if (lod > 1) rail(o, r, y, lod);
   }
   if (lod > 1) {
-    const n = lod === 2 ? 18 : 24;
-    for (let j = 1; j <= n; j++) {
-      const t = j / n,
-        y = P.floor + (P.lowerTop - P.floor) * t,
-        z = 23 + (14 - 23) * t;
-      beam(o, 'steel', [3, y, z], [5, y, z], 0.35, 0.14, colors.steel);
+    // Estimated access. Keep the flight clear of the frame and the landing open at the head.
+    const toe = 23,
+      head = 14,
+      left = 3,
+      right = 5;
+    const countSteps = 30;
+    for (let j = 1; j <= countSteps; j++) {
+      const z = toe - (toe - head) * ((j - 0.5) / countSteps);
+      const y = P.floor + (P.lowerTop - P.floor) * (j / countSteps) - 0.06;
+      beam(o, 'steel', [left, y, z], [right, y, z], 0.29, 0.12, colors.steel);
       stairs++;
     }
-    for (const x of [3, 5]) {
-      beam(o, 'steel', [x, P.floor + 0.1, 23], [x, P.lowerTop + 0.1, 14], 0.17, 0.2, colors.steel);
+    for (const x of [left, right]) {
       beam(
         o,
         'steel',
-        [x, P.floor + 1.05, 23],
-        [x, P.lowerTop + 1.05, 14],
-        0.06,
-        0.06,
+        [x, P.floor - 0.18, toe],
+        [x, P.lowerTop - 0.08, head],
+        0.16,
+        0.24,
         colors.steel,
       );
+      beam(
+        o,
+        'steel',
+        [x, P.floor + 1.05, toe],
+        [x, P.lowerTop + 1.05, head],
+        0.065,
+        0.065,
+        colors.steel,
+      );
+      for (let i = 0; i <= 6; i++) {
+        const t = i / 6,
+          z = toe - (toe - head) * t,
+          y = P.floor + (P.lowerTop - P.floor) * t;
+        beam(o, 'steel', [x, y - 0.18, z], [x, y + 1.05, z], 0.075, 0.075, colors.steel);
+      }
     }
     prism(o, 'steel', rectangle(5.4, 3, 6.8, 5), P.lowerTop - 0.18, P.lowerTop);
     for (const z of [3.5, 4.5])

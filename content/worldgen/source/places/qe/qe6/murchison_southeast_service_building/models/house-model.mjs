@@ -99,7 +99,7 @@ function box(o, k, x, z, w, d, y0, y1) {
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.foundationBottom - 0.95, P.floor);
   polygon(o, 'wall', R, P.floor, P.eaves);
   const v = R.map((p) => [p[0], P.eaves, p[1]]),
     left = [(R[0][0] + R[3][0]) / 2, P.ridge, (R[0][1] + R[3][1]) / 2],
@@ -112,7 +112,28 @@ export function buildHouse(o, _f, lod = 3) {
   box(o, 'door', -1.25, zmax + 0.035, 0.98, 0.08, P.floor, P.floor + 2.15);
   for (const x of [-1.8, -0.7]) box(o, 'trim', x, zmax + 0.055, 0.09, 0.1, P.floor, P.floor + 2.23);
   box(o, 'trim', -1.25, zmax + 0.055, 1.2, 0.1, P.floor + 2.15, P.floor + 2.25);
-  box(o, 'foundation', -1.25, zmax + 0.42, 1.5, 0.84, -0.03, P.floor);
+  {
+    // This approach blends the existing sill into the measured native path.
+    const left = -1.25 - 1.5 / 2;
+    const right = -1.25 + 1.5 / 2;
+    const front = zmax + 2.45;
+    const toe = P.floor - 0.45;
+    const base = P.foundationBottom - 0.95;
+    const slopeBackLeft = [left, P.floor, zmax];
+    const slopeBackRight = [right, P.floor, zmax];
+    const slopeFrontLeft = [left, toe, front];
+    const slopeFrontRight = [right, toe, front];
+    const baseBackLeft = [left, base, zmax];
+    const baseBackRight = [right, base, zmax];
+    const baseFrontLeft = [left, base, front];
+    const baseFrontRight = [right, base, front];
+    face(o, 'foundation', [slopeBackLeft, slopeBackRight, slopeFrontRight, slopeFrontLeft], [0, 1, 0]);
+    face(o, 'foundation', [baseBackLeft, slopeBackLeft, slopeFrontLeft, baseFrontLeft], [-1, 0, 0]);
+    face(o, 'foundation', [baseBackRight, baseFrontRight, slopeFrontRight, slopeBackRight], [1, 0, 0]);
+    face(o, 'foundation', [baseFrontLeft, slopeFrontLeft, slopeFrontRight, baseFrontRight], [0, 0, 1]);
+    face(o, 'foundation', [baseBackLeft, baseFrontLeft, baseFrontRight, baseBackRight], [0, -1, 0]);
+    face(o, 'foundation', [baseBackLeft, baseBackRight, slopeBackRight, slopeBackLeft], [0, 0, -1]);
+  }
   box(o, 'trim', 1.3, zmax + 0.03, 1.45, 0.08, 1.0, 2.25);
   box(o, 'door', 1.3, zmax + 0.075, 1.3, 0.06, 1.1, 2.15);
   for (const side of [-1, 1]) {

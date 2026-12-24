@@ -99,56 +99,16 @@
   },
   "geographicReview": {
     "status": "pending",
+    "reviewedOn": "2026-12-24",
+    "inputHash": "sha256:5b049f7aa8e2c8af737501bd841b35dc835e68bfaefd9eb491200b8c33d9563c",
+    "sourceHash": "sha256:d2db9bf2b840d5a28e68cb02b615c34cdc8b3ad8cca5e6aab68a9624439b0b68",
+    "runtimeHash": "sha256:e8255daf63c165368c87325acae75924568596a75b04938570671d1f36b161d1",
     "placementId": "brasilia-tv-tower",
-    "placementHash": "sha256:47c7b7103e994c3756358b0bb7d6b0672d47d221613be031bde5d0f3b0437a28",
-    "mapGeometryHash": "sha256:6bd79b3d76752b73e91800f1dbba0e2f89f534537c0638f33cd1f007a0087519",
+    "placementHash": "sha256:d64803b75e0438e4a8a29526766846290713613d31518db5031c60b8cee23c17",
+    "report": "placement-report.json",
+    "reportHash": "sha256:a4762c43766ce66af4b0181c206b36ceeaa207940d822c45703bd877bfd11f9a",
     "groundContactVerified": false,
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:d0305e6e57776fece638d0dfbeb935af155d00fb007c8b19820af16a5c1fa37c",
-      "descriptorHash": "sha256:10a2869b33bb875a55a18ca7336d4877e86828af3650fa5e939dce401df9b624",
-      "heightfieldHash": "sha256:23cff565622430c280b1d5f5076650810cf222b9295c2ea41c332995d91c600d",
-      "sourceFieldUnchanged": true,
-      "samples": 8281,
-      "reproductionErrorMeters": 0.000049991118885373
-    },
-    "nativeFrames": [
-      {
-        "name": "front-piers-and-base-contacts",
-        "imageHash": "sha256:a7143bde549999a808a827dd9e0753979a611c3a1f1d333c4f937c08c627d7d5"
-      },
-      {
-        "name": "west-base-and-glazed-mezzanine",
-        "imageHash": "sha256:4d7baf4b408ab43b07505f57db72a2988f7d3b4fe509c1bbdc2fd39de0564434"
-      }
-    ],
-    "trialMask": {
-      "tile": {
-        "level": 15,
-        "x": 12024,
-        "z": 17839
-      },
-      "removed": [
-        41648342
-      ],
-      "original": 87,
-      "retained": 86,
-      "roadsAndWaterPreserved": true,
-      "archive": {
-        "map": "sha256:085a8b7bc9c7462e4fbb821d7dfd9ef621133266253444f6b7f0f4b738323ea8",
-        "elevation": "sha256:db3db95f5f705b2d3263c667577b57439a10ecc32a759e3ef065d12192c6941c"
-      }
-    },
-    "independentTerrain": {
-      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
-      "license": "CC BY 4.0",
-      "sourceWindowHash": "sha256:feb27277d5fb2ae3b3f02ae946df67400a3ff960e7622dfd7f4305a0a9d86b1d",
-      "relativePierRangeMeters": [
-        -0.743,
-        0.777
-      ]
-    },
-    "notes": "The exact ODbL triangle, all three vertices, centroid and heading pass. The streamed map duplicate fills the open piers in the current native views. The exact-outline trial removes only the tower’s own OSM way 41648342. The raw provider trough leaves a visible footing gap. GEDTM30 at 30 m suggests a shallower plaza. The full plaza trial raises all footings but steepens a mapped footway from about 21% to 70% on one probe interval. Individual pads either leave a gap or steepen the path. A route-constrained grid changes the service road. The placement review needs higher-resolution open controls for the footing gradients and the mapped approaches."
+    "notes": "The exact localized mask clears the December 24 z15 generic proxy for OSM way 41648342. Its 99.95 percent overlap passes the 94 percent threshold. The z14 map generalizes nearby outlines with way 41648338; the bounded mask leaves a brown extrusion remnant near the lower tower. The independent buildings and approaches retain their map geometry. The corrected model removes the coincident first stair landing and restores the photographed open full-stage district truss in a reduced stair/fixtures approximation. The exact stock check passed and strict medium-fi returned zero findings. Inspected portable, shared and 21 medium-fi frames confirm the pale concrete piers, dark glazed triangle, open steel and red-and-white terminal antenna across levels. The prior structure sits over a Mapzen trough. The original control measured the south/outer pier terrain approximately 3.69 to 6.32 metres below the placement datum before the 1.35 metre footing depth. The modeled foot contacts and the lowest public approach remain unverified. GEDTM30 supports the local height trend at 30 metres but does not resolve these footings or a justified excavation boundary. An exact December 24 stock native comparison in Economy and High clears the residual brown generalized extrusion from the owned tower component while preserving independent city buildings. The mask clears the full z14 footprint, including the previously visible 9.95 m² remainder. Terrain, model datum, roads and water rays remain exact at 70 paired controls. The DEM-informed after-road prototype seated all pier grids, but increased the underlying footway grade to 74.6% in Economy and 84.4% in High. That prototype was discarded. Exact foundation and public approach fit remains pending."
   },
   "fidelityReview": {
     "target": "medium-fi",

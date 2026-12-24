@@ -90,6 +90,69 @@ function solid(o, k, r, y0, y1) {
   cap(o, k, r, () => y0, -1);
   cap(o, k, r, () => y1, 1);
 }
+function addApron(o, at, normal, door, apron) {
+  const left = door.x0 - 0.12;
+  const right = door.x1 + 0.12;
+  const near = 0.004;
+  const landing = 0.24;
+  const { length, toeY, crossfall = 0 } = apron;
+  const bottom = P.foundationBottom + 0.025;
+  const top = [
+    at(left, door.y0, near), at(right, door.y0, near),
+    at(right, door.y0, landing), at(left, door.y0, landing),
+  ];
+  const toeLeft = at(left, toeY - crossfall / 2, length);
+  const toeRight = at(right, toeY + crossfall / 2, length);
+  const bottomLeft = at(left, bottom, near);
+  const bottomRight = at(right, bottom, near);
+  const bottomToeLeft = at(left, bottom, length);
+  const bottomToeRight = at(right, bottom, length);
+  face(o, 'foundation', top, [0, 1, 0]);
+  const center = at((left + right) / 2, (door.y0 + toeY) / 2, (landing + length) / 2);
+  const surface = [top[3], top[2], toeRight, toeLeft];
+  for (const [i, start] of surface.entries()) {
+    face(o, 'foundation', [start, surface[(i + 1) % surface.length], center], [0, 1, 0]);
+  }
+  face(o, 'foundation', [toeLeft, toeRight, bottomToeRight, bottomToeLeft], normal);
+  face(o, 'foundation', [top[0], top[1], bottomRight, bottomLeft], normal.map((v) => -v));
+  const across = top[1].map((v, i) => v - top[0][i]);
+  for (const [wall, direction] of [
+    [[top[0], top[3], toeLeft, bottomToeLeft, bottomLeft], across.map((v) => -v)],
+    [[top[1], top[2], toeRight, bottomToeRight, bottomRight], across],
+  ]) face(o, 'foundation', wall, direction);
+  face(o, 'foundation', [bottomLeft, bottomToeLeft, bottomToeRight, bottomRight], [0, -1, 0]);
+}
+
+function addServiceSteps(o, at, normal, door, approach) {
+  const left = door.x0 - .12;
+  const right = door.x1 + .12;
+  const lower = P.foundationBottom + .025;
+  const start = .004;
+  const landing = .24;
+  const drop = (door.y0 - approach.toeY) / approach.steps;
+  const going = (approach.length - landing) / approach.steps;
+  const width = at(right, door.y0, start).map((value, i) => value - at(left, door.y0, start)[i]);
+  const negative = vector => vector.map(value => -value);
+  const end = at(right, lower, approach.length);
+  function span(from, to, y) {
+    face(o, 'foundation', [at(left, y, from), at(right, y, from), at(right, y, to), at(left, y, to)], [0, 1, 0]);
+    face(o, 'foundation', [at(left, lower, from), at(left, y, from), at(left, y, to), at(left, lower, to)], negative(width));
+    face(o, 'foundation', [at(right, lower, from), at(right, lower, to), at(right, y, to), at(right, y, from)], width);
+  }
+  span(start, landing, door.y0);
+  face(o, 'foundation', [at(left, lower, start), at(right, lower, start), at(right, door.y0, start), at(left, door.y0, start)], negative(normal));
+  for (let step = 0; step < approach.steps; step++) {
+    const point = landing + step * going;
+    const previous = door.y0 - drop * step;
+    const y = door.y0 - drop * (step + 1);
+    face(o, 'foundation', [at(left, y, point), at(right, y, point), at(right, previous, point), at(left, previous, point)], normal);
+    span(point, point + going, y);
+  }
+  face(o, 'foundation', [at(left, lower, approach.length), end,
+    at(right, approach.toeY, approach.length), at(left, approach.toeY, approach.length)], normal);
+  face(o, 'foundation', [at(left, lower, start), at(right, lower, start), end, at(left, lower, approach.length)], [0, -1, 0]);
+}
+
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const R = P.nativeRing,
@@ -144,11 +207,10 @@ export function buildHouse(o, _frame, lod = 3) {
         {
           x0: L * 0.46 - 2.4,
           x1: L * 0.46 + 2.4,
-          y0: P.floor,
-          y1: P.floor + P.serviceDoorHeight,
+          y0: P.nativeApproachDisplay.aprons[0].threshold, y1: P.nativeApproachDisplay.aprons[0].threshold + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.nativeApproachDisplay.aprons[1].threshold, y1: P.nativeApproachDisplay.aprons[1].threshold + 2.4, kind: 'door' },
       );
     } else if (L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
@@ -188,8 +250,12 @@ export function buildHouse(o, _frame, lod = 3) {
           at(w.x0, w.y1, depth),
         ];
       face(o, w.kind, pts, n);
-      if (w.kind === 'door') entries++;
-      else louvers++;
+      if (w.kind === 'door') {
+        const approach = P.nativeApproachDisplay.aprons[entries];
+        if (approach.steps) addServiceSteps(o, at, n, w, approach);
+        else addApron(o, at, n, w, approach);
+        entries++;
+      } else louvers++;
       if (lod > 1) {
         recesses++;
         const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];

@@ -12,7 +12,7 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
   body: { graph: 'plaster_lime', slot: 'wall', roughness: 0.87, metallic: 0 },
-  brick: { graph: 'brick', slot: 'wall', roughness: 0.9, metallic: 0 },
+  brick: { graph: 'concrete_plain', slot: 'wall', roughness: 0.9, metallic: 0 },
   roof: { graph: 'metal_standing_seam', slot: 'roof', roughness: 0.79, metallic: 0.19 },
   trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.68, metallic: 0.22 },
   glass: { localRef: 'palette:#ffffff', slot: 'trim', roughness: 0.35, metallic: 0.15 },
@@ -20,8 +20,8 @@ export const surfaces = {
 const gray = [0.69, 0.68, 0.62];
 const pale = [0.88, 0.85, 0.77];
 const white = [0.91, 0.89, 0.82];
-const warm = [0.72, 0.52, 0.37];
-const tinted = [0.28, 0.39, 0.43];
+const warm = [0.56, 0.522, 0.49];
+const tinted = [0.13, 0.19, 0.239];
 const trim = [0.47, 0.52, 0.51];
 const footprint = [
   [-44.51, -3.72],
@@ -99,6 +99,8 @@ function publicStair(out, detail) {
   }
   face(out, 'plinth', [point(0,e.landing,e.depth+.88),point(0,e.landing,e.depth-.03),point(2,e.landing,e.depth-.03),point(2,e.landing,e.depth+.88)], pale);
   const door=(side,h)=>point(side,h,e.depth+.87);
+  // Close the soffit between the recessed doors and the glazed upper floor.
+  face(out,'body',[door(0,e.jambTop),point(0,e.jambTop,-.03),point(2,e.jambTop,-.03),door(2,e.jambTop)],pale);
   face(out,'glass',[door(0,e.landing),door(2,e.landing),door(2,e.jambTop),door(0,e.jambTop)],tinted);
   for(const side of [0,2]){
     const reveal=[point(side,-.28,-.03),point(side,-.28,e.depth+.87),point(side,e.jambTop,e.depth+.87),point(side,e.jambTop,-.03)];
@@ -106,6 +108,10 @@ function publicStair(out, detail) {
     if(detail) beam(out,'trim',door(side,e.landing),door(side,e.jambTop),.125,.175,trim);
   }
   if(detail>1){
+    for (const t of [.16,.33,.67,.84]){
+      const x=e.x0+t*(e.x1-e.x0), z=e.front[0]+t*(e.front[1]-e.front[0])-e.depth-.829;
+      beam(out,'trim',[x,e.landing,z],[x,e.jambTop,z],.112,.11,white);
+    }
     const x=(e.x0+e.x1)/2,z=(e.front[0]+e.front[1])/2-e.depth-.862;
     beam(out,'trim',[x,e.landing,z],[x,e.jambTop,z],.14,.13,trim);
   }

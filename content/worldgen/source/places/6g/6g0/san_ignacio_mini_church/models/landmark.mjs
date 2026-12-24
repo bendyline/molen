@@ -911,9 +911,23 @@ function sacristy(out, level) {
 }
 
 function stoneFloor(out, level) {
-  if (level === 0) return;
   // Keep the paving just above the reviewed terrain over the full interior.
   const rows = [-35, -30, -20, -10, 0, 10, 20, 27];
+  if (level === 0) {
+    // Retain the same extent and representative levels with a few continuous strips.
+    const widths = [-10.96, -5, 0, 5, 10.98];
+    const point = (u, v) => P(u, floorElevation(u, v), v);
+    for (let j = 1; j < rows.length; j++) {
+      const a = rows[j - 1];
+      const b = rows[j];
+      for (let i = 1; i < widths.length; i++) {
+        const lo = widths[i - 1];
+        const hi = widths[i];
+        quad4(out, 'paving', point(lo, a), point(lo, b), point(hi, b), point(hi, a), mortar);
+      }
+    }
+    return;
+  }
   const width = level === 1 ? 11 : level === 2 ? 16 : 22;
   for (let j = 1; j < rows.length; j++) {
     const a = rows[j - 1],

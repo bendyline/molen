@@ -1,4 +1,4 @@
-/** The whitewashed Córdoba house and museum, represented in January 2009. */
+/** The whitewashed CÃ³rdoba house and museum, represented in January 2009. */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import {
@@ -161,7 +161,7 @@ const rectangle = (u, width, bottom, top) => [
   [u + width / 2, bottom],
 ];
 
-function wallBody(out, wall, eave, openings, tint) {
+function wallBody(out, wall, eave, openings, tint, thresholds = []) {
   const { a, b, at, length, normal } = wall;
   const ring = [
     [0, foundation(a)],
@@ -170,17 +170,17 @@ function wallBody(out, wall, eave, openings, tint) {
     [0, eave],
   ];
   planar(out, 'lime', ring, openings, ([u, y]) => at(u, y), normal, tint);
-  rect(
-    out,
-    wall,
-    'lime',
-    0,
-    length,
-    Math.min(foundation(a), foundation(b)),
-    s.floor + 0.1,
-    c.base,
-    0.012,
-  );
+  const start = Math.min(foundation(a), foundation(b));
+  const baseTop = s.floor + 0.1;
+  const paint = (left, right, top) =>
+    rect(out, wall, 'lime', left, right, start, top, c.base, 0.012);
+  let left = 0;
+  for (const [[from, floor], , [to]] of thresholds.toSorted((a, b) => a[0][0] - b[0][0])) {
+    paint(left, from, baseTop);
+    paint(from, to, Math.min(baseTop, floor));
+    left = to;
+  }
+  paint(left, length, baseTop);
 }
 
 function closeOpening(out, wall, ring, depth, slot, color, lod) {
@@ -288,15 +288,7 @@ function portal(out, wall, u, floor, lod) {
       c.trim,
     );
   }
-  beam(
-    out,
-    'stone',
-    at(left - 0.23, floor - 0.08, 0.28),
-    at(right + 0.23, floor - 0.08, 0.28),
-    0.17,
-    0.6,
-    c.stone,
-  );
+  portalSteps(out, wall, left + 0.07, right - 0.07, floor);
   if (lod < 2) return ring;
   for (const x of [left + 0.1, u, right - 0.1]) {
     beam(
@@ -323,15 +315,62 @@ function portal(out, wall, u, floor, lod) {
   return ring;
 }
 
+// The 2009 doorway has a shallow stone threshold with two visible lower treads.
+function portalSteps(out, wall, left, right, sill) {
+  const { at, normal } = wall;
+  const along = [normal[2], 0, -normal[0]];
+  const outline = [
+    [0, sill - 0.75],
+    [0.67, sill - 0.75],
+    [0.67, sill - 0.29],
+    [0.61, sill - 0.25],
+    [0.45, sill - 0.25],
+    [0.45, sill - 0.19],
+    [0.38, sill - 0.13],
+    [0.22, sill - 0.13],
+    [0.22, sill - 0.065],
+    [0.145, sill],
+    [0, sill],
+  ];
+  for (const [end, direction] of [[left, along], [right, along.map((v) => -v)]])
+    planar(out, 'stone', outline, [], ([offset, y]) => at(end, y, offset), direction, c.stone);
+  for (const [i, [a, y]] of outline.entries()) {
+    const [b, h] = outline[(i + 1) % outline.length];
+    const expected = [normal[0] * (h - y), a - b, normal[2] * (h - y)];
+    face(out, 'stone', [
+      at(left, y, a), at(right, y, a), at(right, h, b), at(left, h, b),
+    ], expected, c.stone);
+  }
+}
+
+function shopDoor(out, wall, u, lod, sillAdjustment) {
+  const { a, b, length, at } = wall;
+  const [x, , z] = at(u, 0);
+  const bottom = Math.max(ground([x, z]) + 0.10 + sillAdjustment,
+    foundation(a) + (foundation(b) - foundation(a)) * (u / length) + 0.065);
+  const ring = rectangle(u, 1.34, bottom, bottom + 2.47);
+  closeOpening(out, wall, ring, 0.22, 'timber', c.door, lod);
+  const [[left], , [right]] = ring;
+  beam(out, 'stone', at(left - 0.05, bottom - 0.04, 0.10),
+    at(right + 0.05, bottom - 0.04, 0.10), 0.075, 0.14, c.stone);
+  for (const u of [left - 0.05, right + 0.05]) {
+    beam(out, 'stone', at(u, bottom, 0.038), at(u, bottom + 2.52, 0.038), 0.105, 0.115, c.trim);
+  }
+  beam(out, 'stone', at(left - 0.10, bottom + 2.56, 0.043),
+    at(right + 0.10, bottom + 2.56, 0.043), 0.09, 0.16, c.trim);
+  return ring;
+}
+
 function streetFront(out, wall, eave, lod) {
   const [xStart] = wall.a;
   const position = (x) => xStart - x;
   const doorU = position(s.portal.x);
   const floor = Math.max(s.floor, ground([s.portal.x, s.portal.z]) + 0.09);
   const door = portal(out, wall, doorU, floor, lod);
+  const shop = lod ? shopDoor(out, wall, position(s.corner.x - 2.0), lod, -0.04) : undefined;
   const openings = [];
   if (lod) {
-    const lower = [-18.32, -12.59, -6.84, -0.72, 3.94, 12.62, 16.41];
+    const lower = [-18.32, -12.59, -6.84, -0.72, 3.94, 12.62];
     for (const x of lower) {
       const bottom = Math.max(0.97, ground([x, s.portal.z]) + 0.42);
       openings.push({ u: position(x), width: 1.19, bottom, top: bottom + 1.72, arch: true });
@@ -346,7 +385,8 @@ function streetFront(out, wall, eave, lod) {
       ? archOpening(w.u, w.width, w.bottom, w.top, 0.24, lod)
       : rectangle(w.u, w.width, w.bottom, w.top),
   );
-  wallBody(out, wall, eave, [door, ...holes], c.lime);
+  const thresholds = shop ? [door, shop] : [door];
+  wallBody(out, wall, eave, [...thresholds, ...holes], c.lime, lod ? thresholds : []);
   for (const w of openings) window(out, wall, w, lod);
 }
 
@@ -441,7 +481,12 @@ function block(out, data, lod) {
   for (let i = 0; i < ring.length; i++) {
     const wall = plane(ring[i], ring[(i + 1) % ring.length]);
     if (name === 'rosario' && i === 2) streetFront(out, wall, eave, lod);
-    else if (name === 'rosario' && i === 0) innerWall(out, wall, eave, lod, true);
+    else if (name === 'rosario' && i === 1 && lod) {
+      const shop = shopDoor(out, wall, wall.length - 2.0, lod, -0.245);
+      const sideWindow = rectangle(wall.length * 0.25, 1.15, 0.97, 2.7);
+      wallBody(out, wall, eave, lod >= 2 ? [shop, sideWindow] : [shop], c.yard, [shop]);
+      if (lod >= 2) closeOpening(out, wall, sideWindow, 0.42, 'shade', c.dark, lod);
+    } else if (name === 'rosario' && i === 0) innerWall(out, wall, eave, lod, true);
     else if (name === 'upperCorner' && i === 1) innerWall(out, wall, eave, lod, false);
     else innerWall(out, wall, eave, lod >= 2 ? lod : 0, name === 'centralRange' && i === 1);
   }
@@ -564,14 +609,14 @@ export const museumModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'The whitewashed Sobremonte museum in Córdoba with its molded entrance, clay tile roofs, timber corner balcony and open patios.',
+    'The whitewashed Sobremonte museum in CÃ³rdoba with its molded entrance, clay tile roofs, timber corner balcony and open patios.',
   camera,
   lookAt,
   buildingCutout: {
     outline,
     minimumCoverage: 0.92,
     basis:
-      'Named Córdoba municipal heritage parcels 526 and 528 from IDECOR and Municipalidad de Córdoba, CC BY-SA 4.0.',
+      'Named CÃ³rdoba municipal heritage parcels 526 and 528 from IDECOR and Municipalidad de CÃ³rdoba, CC BY-SA 4.0.',
   },
   mediumFiContext: {
     scale: 0.8,
@@ -619,5 +664,5 @@ export const museumModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original geometry under the repository license. Separate municipal parcel evidence from IDECOR / Municipalidad de Córdoba under CC BY-SA 4.0; OpenStreetMap ODbL 1.0; one exact public-domain Qualla photo.',
+    'Original geometry under the repository license. Separate municipal parcel evidence from IDECOR / Municipalidad de CÃ³rdoba under CC BY-SA 4.0; OpenStreetMap ODbL 1.0; one exact public-domain Qualla photo.',
 };

@@ -97,7 +97,7 @@ function box(o, k, x, z, w, d, y0, y1) {
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.foundationBottom - 0.21, P.floor);
   polygon(o, 'wall', R, P.floor, P.roofTop);
   cap(o, 'roof', R, P.roofTop + 0.015, 1);
   const edges = [
@@ -117,7 +117,26 @@ export function buildHouse(o, _frame, lod = 3) {
   box(o, 'door', 8, zmax + 0.06, 3.8, 0.15, P.floor, P.floor + 3.3);
   box(o, 'trim', 8, zmax + 0.1, 4.12, 0.16, P.floor + 3.3, P.floor + 3.48);
   box(o, 'foundation', -8, zmax + 0.6, 3.7, 1.2, -0.08, P.floor);
-  box(o, 'foundation', 8, zmax + 0.6, 4.5, 1.2, -0.08, P.floor);
+  // This approach blends the existing sill into the measured native path.
+  const left = 8 - 4.5 / 2;
+  const right = 8 + 4.5 / 2;
+  const front = zmax + 2.45;
+  const toe = P.floor - 0.37;
+  const base = P.foundationBottom - 0.21;
+  const slopeBackLeft = [left, P.floor, zmax];
+  const slopeBackRight = [right, P.floor, zmax];
+  const slopeFrontLeft = [left, toe, front];
+  const slopeFrontRight = [right, toe, front];
+  const baseBackLeft = [left, base, zmax];
+  const baseBackRight = [right, base, zmax];
+  const baseFrontLeft = [left, base, front];
+  const baseFrontRight = [right, base, front];
+  face(o, 'foundation', [slopeBackLeft, slopeBackRight, slopeFrontRight, slopeFrontLeft], [0, 1, 0]);
+  face(o, 'foundation', [baseBackLeft, slopeBackLeft, slopeFrontLeft, baseFrontLeft], [-1, 0, 0]);
+  face(o, 'foundation', [baseBackRight, baseFrontRight, slopeFrontRight, slopeBackRight], [1, 0, 0]);
+  face(o, 'foundation', [baseFrontLeft, slopeFrontLeft, slopeFrontRight, baseFrontRight], [0, 0, 1]);
+  face(o, 'foundation', [baseBackLeft, baseFrontLeft, baseFrontRight, baseBackRight], [0, -1, 0]);
+  face(o, 'foundation', [baseBackLeft, baseBackRight, slopeBackRight, slopeBackLeft], [0, 0, -1]);
   for (const x of [-5, 5]) {
     box(o, 'foundation', x, zmin - 1.1, 3.8, 1.8, -0.1, P.floor);
     box(o, 'wall', x, zmin - 1.05, 3.4, 1.45, P.floor, P.floor + 1.65);

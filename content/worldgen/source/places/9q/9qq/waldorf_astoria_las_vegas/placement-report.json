@@ -1,0 +1,381 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.waldorf_astoria_las_vegas",
+  "placementId": "waldorf.astoria.las.vegas",
+  "placementHash": "sha256:f6a807612360c4a398ee8104415d356970a3797fd532d6b1aa559ec7fd9020b3",
+  "inputHash": "sha256:9551da5c59806704f78e3b62939b4bee437cbc9c69fd9872775834a97a4ad3b1",
+  "sourceHash": "sha256:14b61972f6c648a8f9596ac810bad79038582f9fa379bff9cb42236c75aea11b",
+  "runtimeHash": "sha256:cdf27675ed54df04703df46518e6a20f08dc001a96984217cfb8fc49062e107d",
+  "status": "passed",
+  "notes": "The quarter-turn aligns the bent tower with the named hotel. The original wall blocked both ends of the mapped service passage. The first setback exposed a corner beside the descending ramp. The final support turns inward along that cut. Both modes show the double doors meeting the court, a clear opening in both directions below the deck and 15 embedded foundation and threshold samples. Reported clearance is deck underside above sampled surfaces along the mapped axis. Native tunnel pavement and the ramp break differ by quality. No driving or indoor access is claimed.",
+  "sources": [
+    "https://www.openstreetmap.org/way/52194829 (v19)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 15,
+      "minimumCover": 0.57098,
+      "maximumCover": 4.13629
+    },
+    {
+      "mode": "economy",
+      "points": 15,
+      "minimumCover": 0.76621,
+      "maximumCover": 4.181
+    }
+  ],
+  "paths": [],
+  "access": [
+    {
+      "mode": "high",
+      "view": "waldorf_astoria_las_vegas-tunnel",
+      "controls": 14,
+      "minDeckAboveSurface": 6.92844,
+      "maxDeckAboveSurface": 11.84622
+    },
+    {
+      "mode": "economy",
+      "view": "waldorf_astoria_las_vegas-tunnel",
+      "controls": 14,
+      "minDeckAboveSurface": 5.75546,
+      "maxDeckAboveSurface": 6.07107
+    }
+  ],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            52134170,
+            6588.71,
+            0.394,
+            11
+          ],
+          [
+            52186615,
+            11537.87,
+            0,
+            null
+          ],
+          [
+            52194829,
+            2601.7,
+            0.997,
+            164.3
+          ]
+        ],
+        "added": [
+          [
+            52134170,
+            1918.13,
+            0,
+            11
+          ],
+          [
+            52134170,
+            2069.22,
+            0,
+            11
+          ],
+          [
+            52186615,
+            11536.14,
+            0,
+            null
+          ]
+        ],
+        "residual": []
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            52134170,
+            6588.71,
+            0.394,
+            11
+          ],
+          [
+            52186615,
+            11537.87,
+            0,
+            null
+          ],
+          [
+            52194829,
+            2601.7,
+            0.997,
+            164.3
+          ]
+        ],
+        "added": [
+          [
+            52134170,
+            1918.13,
+            0,
+            11
+          ],
+          [
+            52134170,
+            2069.22,
+            0,
+            11
+          ],
+          [
+            52186615,
+            11536.14,
+            0,
+            null
+          ]
+        ],
+        "residual": []
+      }
+    ],
+    "notes": "Replace W52194829 at its shared edges with the restaurant and garage. Keep the original building boundary with its 1.73 m² common seam at the parking structure. The remainder of the parking building and both restaurant wings stay native. Roads and water unchanged."
+  },
+  "frames": [
+    {
+      "name": "waldorf_astoria_las_vegas-approach",
+      "mode": "high",
+      "imageHash": "sha256:cd0479b611b68e870f3f8231f8d4d8edbfd6715cd9c51cc56b6f204993b8f7f3",
+      "location": [
+        -115.17410810877473,
+        36.106343731777756,
+        651.2
+      ],
+      "angles": [
+        1.781889659876809,
+        0.06972979490691594
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-tunnel",
+      "mode": "high",
+      "imageHash": "sha256:597914a9bddd4da49a3e5eb088032e3012c010ca16cb4c1a11ea5eb68e48588f",
+      "location": [
+        -115.17390352113841,
+        36.10615508376551,
+        650.7
+      ],
+      "angles": [
+        1.5116062878066876,
+        0
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-undercroft",
+      "mode": "high",
+      "imageHash": "sha256:3e3ae7ed71de5957180f6604c1e8152e87c45ea880ee4a627b5f716b77562bd8",
+      "location": [
+        -115.17388573090915,
+        36.105867619256706,
+        650.7
+      ],
+      "angles": [
+        -1.6064954394754072,
+        -0.03567638644771134
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-court",
+      "mode": "high",
+      "imageHash": "sha256:579f62f2fa5c2c1433650011c9475198f5ea240326caeee47f8d1ec6abab53dc",
+      "location": [
+        -115.17400803873522,
+        36.10638864790437,
+        653.7
+      ],
+      "angles": [
+        2.239085745662034,
+        0
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-oblique",
+      "mode": "high",
+      "imageHash": "sha256:5ce924406532f707692f4ddfa596ee3cab86a7e25fd71751d20a5fdf2533f0bc",
+      "location": [
+        -115.17228075203406,
+        36.10506642316667,
+        753.7725
+      ],
+      "angles": [
+        -2.5168101070814086,
+        -0.09119436547325341
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-roof",
+      "mode": "high",
+      "imageHash": "sha256:17061682202284091ad6f5832e031d658b491487ab5eb1ce1202f03b6f2e64ff",
+      "location": [
+        -115.17538342360915,
+        36.106830423588285,
+        903.6300000000001
+      ],
+      "angles": [
+        0.5919708366912496,
+        -1.0149740209086935
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-approach",
+      "mode": "economy",
+      "imageHash": "sha256:e4505ea9f760cfb66bb3c523a03356ca8c6474b6015d746c5785221d452c381b",
+      "location": [
+        -115.17410810877473,
+        36.106343731777756,
+        651.2
+      ],
+      "angles": [
+        1.781889659876809,
+        0.06972979490691594
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-tunnel",
+      "mode": "economy",
+      "imageHash": "sha256:2618d6dbd55da3cf21da534d16cd5bf7d91c4a1b2c0a041f5d4c766fef47aa47",
+      "location": [
+        -115.17390352113841,
+        36.10615508376551,
+        650.7
+      ],
+      "angles": [
+        1.5116062878066876,
+        0
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-undercroft",
+      "mode": "economy",
+      "imageHash": "sha256:8d6a8a4cd19e7551ce655c3d110b784853b804675f5634c7d2781c8b929b6b1d",
+      "location": [
+        -115.17388573090915,
+        36.105867619256706,
+        650.7
+      ],
+      "angles": [
+        -1.6064954394754072,
+        -0.03567638644771134
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-court",
+      "mode": "economy",
+      "imageHash": "sha256:489326ab8107d490bb85cf60adfec0cbebfd96c13698700fa85ca910d2b3f5f5",
+      "location": [
+        -115.17400803873522,
+        36.10638864790437,
+        653.7
+      ],
+      "angles": [
+        2.239085745662034,
+        0
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:abbc670c6be407af011b08ff79e9b932c388fc5c2536d3113fcb31cbadb4633b",
+      "location": [
+        -115.17228075203406,
+        36.10506642316667,
+        753.7725
+      ],
+      "angles": [
+        -2.5168101070814086,
+        -0.09119436547325341
+      ],
+      "triangles": [
+        886
+      ]
+    },
+    {
+      "name": "waldorf_astoria_las_vegas-roof",
+      "mode": "economy",
+      "imageHash": "sha256:36587a64b772694f9151e3ca435a5203d2f8de15d915b0e7273f23dc98d0f956",
+      "location": [
+        -115.17538342360915,
+        36.106830423588285,
+        903.6300000000001
+      ],
+      "angles": [
+        0.5919708366912496,
+        -1.0149740209086935
+      ],
+      "triangles": [
+        886
+      ]
+    }
+  ]
+}

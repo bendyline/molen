@@ -1,0 +1,9 @@
+# Yad Eliyahu Arena exhibit placement sources
+
+Checked December 24, 2026 for the approximate Yad Eliyahu miniature at Mini Israel. The earlier November 2011 display window is nominal.
+
+- חושם תשתקו שם, July 8, 2015. The inspected original photo identifies the cutaway with its red seating, white fittings, paved miniature deck, separate visitor path and planted border. CC BY-SA 4.0 allows commercial reuse and adaptations with attribution and share-alike. [Wikimedia file](https://commons.wikimedia.org/wiki/File:Tel_Aviv_in_Mini_Israel_IMG_2116.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/).
+- ליעד 747, December 22, 2017. The aerial locates the group of park paths and nearby stadium exhibits. It does not determine the miniature’s platform coordinates. CC BY-SA 4.0 permits commercial reuse with attribution and share-alike. [Wikimedia file](https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/).
+- OpenStreetMap contributors, ODbL 1.0. Way 101775598 and the adjoining walking network constrain the existing approximate lawn placement. [Way history](https://www.openstreetmap.org/way/101775598/history) · [Database license](https://www.openstreetmap.org/copyright).
+- Protomaps December 23, 2026 basemap derived from OpenStreetMap under ODbL 1.0. [Exact release](https://build.protomaps.com/20261223.pmtiles) · [Provider and license](https://docs.protomaps.com/basemaps/downloads).
+- Mapzen Terrain Tiles acquired December 23, 2026, derived from publicly reusable USGS SRTM data. The bounded foundation, historical grade and deck offset are simulation fit estimates. [Open Data catalog](https://registry.opendata.aws/terrain-tiles/) · [Source terms and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md#srtm).

@@ -12,11 +12,11 @@ export const surfaces={
  steel:{slot:'trim',graph:'metal_stainless_beadblasted',roughness:.54,metallic:.32},
  support:{slot:'trim',graph:'metal_painted',roughness:.67,metallic:.23},
  window:{slot:'window',graph:'window_grid',roughness:.42,metallic:.12},
- glass:{slot:'window',localRef:'palette:#91b4bf',name:'Cool tinted spire glass',roughness:.26,metallic:.10},
+ glass:{slot:'window',localRef:'palette:#8abbb5',name:'Cool tinted spire glass',roughness:.26,metallic:.10},
 };
 const c=Object.fromEntries(Object.entries({
  foundation:'a79982',stone:'cac4b7',light:'e5dec9',wall:'c4bfae',steel:'d3dcda',bright:'e2e7e4',dark:'74858a',
- window:'7799a2',spire:'80a6b0',glass:'adc4c6',copper:'a77a55',brown:'976c51',patina:'aa8569',rust:'875d45',
+ window:'7799a2',spire:'76afa9',glass:'adc4c6',copper:'856653',brown:'806050',patina:'aa8569',rust:'875d45',
 }).map(([key,value])=>[key,rgb(value)]));
 const {outline,edge,entry,deck,footing,tip}=controls;
 const top=deck-.12,lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));

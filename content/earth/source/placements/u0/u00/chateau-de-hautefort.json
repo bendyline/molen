@@ -7,8 +7,8 @@
     45.25955819
   ],
   "heading": -2.1409176021877663,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 236.24,
   "orientation": "fixed",
   "replaceFootprint": false,
   "buildingCutout": {
@@ -297,14 +297,6 @@
     "minimumCoverage": 0.92,
     "basis": "Named native château outline from OpenStreetMap way 61677832."
   },
-  "terrainReference": {
-    "anchor": [
-      1.144550760869955,
-      45.259836686646146
-    ],
-    "modelHeight": 0,
-    "basis": "Approximate terrace paving at the outer end of the mapped approach bridge."
-  },
   "bounds": [
     1.1443815732216422,
     45.25922559546573,
@@ -336,5 +328,72 @@
     "scope": "The native 70-vertex château way, two independent round tower polygons and bridge centerline locate the U-shaped limestone residence and gate."
   },
   "source": "https://www.openstreetmap.org/way/61677832",
-  "note": "Same-day CC0 photographs control the crenellated entrance, four-storey pavilion, steep slate roof, tiered circular tower and open oxidized copper lantern. The estate history and Ministry of Culture record identify the cross wings and open courtyard."
+  "note": "Same-day CC0 photographs control the crenellated entrance, four-storey pavilion, steep slate roof, tiered circular tower and open oxidized copper lantern. The estate history and Ministry of Culture record identify the cross wings and open courtyard. The verified IGN courtyard fixes the model datum. The survey-backed drawbridge and native approach retain their distinct profiles.",
+  "replaceRoads": {
+    "length": 4.68,
+    "width": 11.169999999999998,
+    "outline": [
+      [
+        -11.56,
+        30.74
+      ],
+      [
+        -6.880000000000001,
+        30.74
+      ],
+      [
+        -6.880000000000001,
+        41.91
+      ],
+      [
+        -11.56,
+        41.91
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184410046950
+    ]
+  },
+  "groundCutout": {
+    "outline": [
+      [
+        -23.17,
+        -28.7
+      ],
+      [
+        2.52,
+        -28.7
+      ],
+      [
+        5.54,
+        22.1
+      ],
+      [
+        -21.12,
+        22.1
+      ]
+    ],
+    "additionalOutlines": [
+      [
+        [
+          -11.34,
+          31.29
+        ],
+        [
+          -7.1,
+          31.29
+        ],
+        [
+          -7.1,
+          41.58
+        ],
+        [
+          -11.34,
+          41.58
+        ]
+      ]
+    ],
+    "preservePaving": true,
+    "basis": "Open a narrowly inset area underneath the surveyed court surface and the restored drawbridge. Preserve the independently mapped approach pavement."
+  }
 }

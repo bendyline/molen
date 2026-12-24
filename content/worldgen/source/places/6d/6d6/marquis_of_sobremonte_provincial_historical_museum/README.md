@@ -1,6 +1,6 @@
 # Museo Histórico Provincial Marqués de Sobremonte
 
-The whitewashed Sobremonte museum in Córdoba with its molded entrance, clay tile roofs, timber corner balcony and open patios.
+The whitewashed Sobremonte museum in CÃ³rdoba with its molded entrance, clay tile roofs, timber corner balcony and open patios.
 
 ![Molen preview](preview.png)
 
@@ -14,4 +14,4 @@ The municipal parcels constrain the street corner and total extent. The Qualla p
 
 The original Terrarium field is preserved. Pavement registration and terrace height are approximate.
 
-Build: `node content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/models/generate-sobremonte-museum.mjs`. Add `--check` to verify exact regeneration. 7156 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/models/generate-sobremonte-museum.mjs`. Add `--check` to verify exact regeneration. 7160 triangles; 6 materials; no embedded photographs.

@@ -182,9 +182,21 @@ export function buildHouse(o, _frame, lod = 3) {
     upperBeams = 0,
     lowerBeams = 0,
     braces = 0;
-  for (const u of P.columnU)
-    for (const v of P.columnV) {
-      const a = xyz([u, v], P.floor),
+  for (const [i, u] of P.columnU.entries())
+    for (const [j, v] of P.columnV.entries()) {
+      const contact = P.terrainContact.columns[i][j];
+      if (contact) {
+        const [x, z] = planAt(u, v);
+        const half = P.terrainContact.halfPad;
+        const pad = [
+          [x - half, z - half],
+          [x + half, z - half],
+          [x + half, z + half],
+          [x - half, z + half],
+        ];
+        prism(o, 'foundation', pad, contact.bottom, contact.top);
+      }
+      const a = xyz([u, v], contact ? contact.top - 0.035 : P.floor),
         b = xyz([u, v], P.frameTop);
       beam(o, 'steel', a, b, lod === 0 ? 0.55 : 0.4, lod === 0 ? 0.55 : 0.4, colors.steel);
       columns++;
@@ -439,12 +451,15 @@ export function buildHouse(o, _frame, lod = 3) {
       dz = b[1] - a[1],
       L = Math.hypot(dx, dz),
       n = [-dz / L, dx / L],
-      count = lod === 2 ? 18 : 24;
+      count = lod === 2 ? 24 : 27;
     for (let j = 1; j <= count; j++) {
       const t = j / count,
         x = a[0] + dx * t,
         z = a[1] + dz * t,
-        y = P.floor + (P.frameMid - P.floor) * t;
+        y =
+          P.terrainContact.stairLanding +
+          (P.frameMid + 0.125 - P.terrainContact.stairLanding) * t -
+          0.07;
       beam(
         o,
         'steel',
@@ -460,7 +475,7 @@ export function buildHouse(o, _frame, lod = 3) {
       beam(
         o,
         'steel',
-        [a[0] + n[0] * s * 0.8, P.floor + 1, a[1] + n[1] * s * 0.8],
+        [a[0] + n[0] * s * 0.8, P.terrainContact.stairLanding + 1, a[1] + n[1] * s * 0.8],
         [b[0] + n[0] * s * 0.8, P.frameMid + 1, b[1] + n[1] * s * 0.8],
         0.06,
         0.06,

@@ -1,4 +1,4 @@
-// Skyline geometry sha256:e31ab03376850620e89fc18779117bceff2670f4611143a8eb6eaa80490a0a4e
+// Skyline geometry sha256:28a905ea74868754bce4b2eb57e35c8178f8c644cab90bd8679dcda893211359
 import { cityCenterModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-citycenter-models.mjs';
 
 const model = cityCenterModels.find(({ id }) => id === 'marriott_grand_chateau');

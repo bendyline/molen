@@ -174,9 +174,37 @@ function chamber(o, d) {
     );
   }
 }
+function pedestalApron(o) {
+  const outline = ([x0, z0, x1, z1], y) => [
+    [x0, y, z0],
+    [x1, y, z0],
+    [x1, y, z1],
+    [x0, y, z1],
+  ];
+  const lower = outline([4.35, -37.15, 14.25, -29.65], 2.58);
+  const foot = outline([4.35, -37.15, 14.25, -29.65], 0.8);
+  const upper = outline([4.8, -35.95, 13.8, -30.1], 3.35);
+  const step = outline([4.8, -35.95, 13.8, -30.1], 2.58);
+  const normals = [
+    [0, 0, -1],
+    [1, 0, 0],
+    [0, 0, 1],
+    [-1, 0, 0],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    quad(o, 'marble', [foot[i], foot[j], lower[j], lower[i]], normals[i]);
+    quad(o, 'marble', [step[i], step[j], upper[j], upper[i]], normals[i]);
+    quad(o, 'marble', [lower[i], lower[j], step[j], step[i]], [0, 1, 0]);
+  }
+  quad(o, 'marble', foot, [0, -1, 0]);
+  quad(o, 'marble', upper, [0, 1, 0]);
+}
 function monument(o, d) {
+  pedestalApron(o);
+  const base = 3.35;
   const [x, z] = plan.statue;
-  box(o, 'concrete', [x - 0.78, -0.8, z - 0.8], [x + 0.78, 20, z + 0.8], C.concrete);
+  box(o, 'concrete', [x - 0.78, base - 0.01, z - 0.8], [x + 0.78, base + 20, z + 0.8], C.concrete);
   const n = [12, 22, 38, 64][d],
     P = (t) => {
       const u = 1 - t;
@@ -201,15 +229,23 @@ function monument(o, d) {
         [w, -2.6],
         [w, 2.6],
         [-w, 2.6],
-      ].map(([u, v]) => [x + p[0] + nx * u, p[1] + ny * u, z + v]),
+      ].map(([u, v]) => [x + p[0] + nx * u, base + p[1] + ny * u, z + v]),
     );
   }
   loft(o, 'concrete', rows, C.concrete);
-  figure(o, d, [x, 20.32, z]);
+  figure(o, d, [x, base + 20.32, z]);
   if (d > 1) {
     for (let y = 3; y < 20; y += 3)
       for (const zz of [-0.805, 0.805])
-        beam(o, 'joint', [x - 0.78, y, z + zz], [x + 0.78, y, z + zz], 0.014, 0.014, C.joint);
+        beam(
+          o,
+          'joint',
+          [x - 0.78, base + y, z + zz],
+          [x + 0.78, base + y, z + zz],
+          0.014,
+          0.014,
+          C.joint,
+        );
   }
 }
 function figure(o, d, origin) {
@@ -394,7 +430,7 @@ export const jkMemorialModel = {
     plan.geometryBasis,
     'All seven exact Daderot2012CC0photographs inspected; no copied pixels or generated bitmap. Museum marble/concrete/roofplaster and bronze use shared procedural materials. Current cosmetic condition, actual fine marble courses, concealed rear/roof sections and portrait likeness are bounded mediumfi approximations.',
     'Native5.24m museum-only height used. Monument shaft20m/curlto28m and4.5mnominal figure follow photographic proportions, not a surveyed dimensional section. Architect text places figure approximately30maboveground; conventional28m monument description has ambiguous height scope. No claim of exact engineering replica.',
-    'The raw native building polygon overlaps separately mapped reflectingpools and is not extruded whole. Model includes120x31m photograph-controlled sloped marble body, chamber and exact mapped monument point. No invented pool/site slab/landscape/publicapproach. Subterranean museum interiors/entries and ramps, detached outbuilding, bronze seatedcouple, flags/lamps/cars/signage excluded.',
+    'The raw native building polygon overlaps separately mapped reflectingpools and is not extruded whole. Model includes120x31m photograph-controlled sloped marble body, chamber and exact mapped monument point. The dry stepped marble plinth is an approximate scaled exterior repair from Daderot CC0 originals DSC00364 and DSC00366. Independent pool outlines, access circulation and landscape are site data. Subterranean museum interiors/entries and ramps, detached outbuilding, bronze seatedcouple, flags/lamps/cars/signage excluded.',
     'Chamber radius12m, centre[-15,-1.95], top10.25m/arched lower void, tower curl5.2mdepth and hidden back/undercuts are photograph-based estimates. Bronze standing suit/raisedright hand/separatelegs recreated as bounded faceted sculptural geometry, fine likeness/hair/eyes/fingers simplified at distant levels.',
     'Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. Precise source grade/basement/monument foot and compatible live hostterrain contact remain unverified; preview placement only and replaceFootprint=false.',
   ],

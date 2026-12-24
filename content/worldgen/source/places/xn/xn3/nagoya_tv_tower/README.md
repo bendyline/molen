@@ -14,4 +14,4 @@ Steel bay subdivisions, antenna panel fittings, underdeck joists, equipment and 
 
 The untouched GSI DEM5A field controls footing contact. The alternative Terrarium field was sampled before selection and showed a broad high area at the tower. The Japanese elevation field is the higher-resolution ground product and represents modern park grades.
 
-Build: `node content/worldgen/source/places/xn/xn3/nagoya_tv_tower/models/generate-nagoya-tv-tower.mjs`. Add `--check` to verify exact regeneration. 7272 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn3/nagoya_tv_tower/models/generate-nagoya-tv-tower.mjs`. Add `--check` to verify exact regeneration. 7304 triangles; 3 materials; no embedded photographs.

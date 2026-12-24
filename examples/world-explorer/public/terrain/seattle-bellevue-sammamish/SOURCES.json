@@ -1,11 +1,26 @@
 {
   "format": "molen/terrain-sources@1",
-  "coverageBounds": [-123.15, 46.6, -120.9, 48.3],
-  "detailBounds": [-122.46, 47.49, -121.95, 47.7],
+  "coverageBounds": [
+    -123.15,
+    46.6,
+    -120.9,
+    48.3
+  ],
+  "detailBounds": [
+    -122.46,
+    47.49,
+    -121.95,
+    47.7
+  ],
   "detailWindows": [
     {
       "id": "mount-rainier",
-      "bounds": [-121.93, 46.73, -121.58, 46.95],
+      "bounds": [
+        -121.93,
+        46.73,
+        -121.58,
+        46.95
+      ],
       "elevationMaxLevel": 13
     }
   ],
@@ -21,7 +36,10 @@
       "min": 0,
       "max": 5000
     },
-    "observedHeightRange": [0, 4392.9140625],
+    "observedHeightRange": [
+      0,
+      4392.9140625
+    ],
     "flattenedSubseaSamples": 2505835,
     "subseaPolicy": "Negative Terrarium values are flattened to the sea/lake surface datum (0 m); this fixture does not encode bathymetry.",
     "attribution": "Mapzen; terrain data courtesy of the U.S. Geological Survey; NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration; Natural Resources Canada CDEM; Canada terrain data contains information licensed under the Open Government Licence – Canada",
@@ -48,7 +66,12 @@
     "windows": [
       {
         "id": "mount-rainier",
-        "bounds": [-121.93, 46.73, -121.58, 46.95],
+        "bounds": [
+          -121.93,
+          46.73,
+          -121.58,
+          46.95
+        ],
         "url": "https://build.protomaps.com/20261110.pmtiles",
         "release": "2026-11-10 daily archive",
         "tiles": 1359
@@ -91,6 +114,16 @@
         "appliesTo": "low-zoom context attributes in boundaries/places and the places minzoom configuration"
       }
     ],
-    "licenseReference": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md"
+    "licenseReference": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md",
+    "tileOverrides": [
+      {
+        "tile": "15/5249/11446",
+        "featureId": 35184475141560,
+        "source": "https://www.openstreetmap.org/way/758638932/history",
+        "pointSurvey": "https://portal.opentopography.org/usgsDataset?dsid=WA_KingCo_1_2021",
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. Protomaps basemap. USGS 3DEP, U.S. public domain.",
+        "summary": "Added seven collinear vertices to one unchanged pedestrian bridge path. The nine points are station controls for the observed King County survey grades."
+      }
+    ]
   }
 }

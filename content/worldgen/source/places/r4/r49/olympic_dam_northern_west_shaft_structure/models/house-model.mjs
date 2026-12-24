@@ -231,33 +231,53 @@ export function buildHouse(o, _frame, lod = 3) {
     }
   }
   if (lod > 1) {
-    // Raised gallery walk joins the stair at its west end; access is an explicit estimate.
+    // Keep the stair mouth open on the south edge of the shorter gallery.
     const y = 8.45;
-    prism(o, 'steel', rectangle(-21, 2.8, -7, 4.2), y - 0.2, y);
-    rail(o, [-21, 4.2], [-7, 4.2], y, 3);
+    prism(o, 'steel', rectangle(-13, 2.8, -7, 4.2), y - 0.2, y);
+    rail(o, [-10.4, 4.2], [-7, 4.2], y, 1.7);
     rail(o, [-7, 2.8], [-7, 4.2], y, 1.4);
-    const count = lod === 2 ? 20 : 28;
+    const count = 41;
     for (let j = 1; j <= count; j++) {
-      const t = j / count,
-        sy = P.floor + (y - P.floor) * t,
-        z = 14 + (4.2 - 14) * t;
-      beam(o, 'steel', [-21, sy, z], [-18.6, sy, z], 0.35, 0.14, colors.steel);
+      const sy = P.floor + (y - P.floor) * (j / count) - 0.06;
+      const z = 16.5 - 0.3 * (j - 0.5);
+      beam(o, 'steel', [-12.8, sy, z], [-10.4, sy, z], 0.29, 0.12, colors.steel);
       stairs++;
     }
-    for (const x of [-21, -18.6]) {
-      beam(o, 'steel', [x, P.floor + 0.1, 14], [x, y + 0.1, 4.2], 0.17, 0.2, colors.steel);
-      beam(o, 'steel', [x, P.floor + 1.05, 14], [x, y + 1.05, 4.2], 0.065, 0.065, colors.steel);
+    for (const x of [-12.8, -10.4]) {
+      beam(o, 'steel', [x, P.floor - 0.18, 16.5], [x, y - 0.08, 4.2], 0.17, 0.24, colors.steel);
+      beam(o, 'steel', [x, P.floor + 1.05, 16.5], [x, y + 1.05, 4.2], 0.065, 0.065, colors.steel);
+      for (let j = 0; j <= 8; j++) {
+        const t = j / 8,
+          sy = P.floor + (y - P.floor) * t,
+          z = 16.5 - 12.3 * t;
+        beam(o, 'steel', [x, sy - 0.18, z], [x, sy + 1.05, z], 0.075, 0.075, colors.steel);
+      }
     }
     for (const h of P.housings) {
       const [x0, z0, x1, z1] = h.plan;
       for (const side of [-1, 1]) {
         const z = side < 0 ? z0 - 0.04 : z1 + 0.04,
           x = (x0 + x1) / 2;
+        if (h.name === 'west') {
+          const edge = side < 0 ? z0 : z1;
+          prism(
+            o,
+            'foundation',
+            rectangle(
+              x - 1.35,
+              edge + (side < 0 ? -0.72 : 0),
+              x + 1.35,
+              edge + (side < 0 ? 0 : 0.72),
+            ),
+            P.foundationBottom,
+            P.floor - 0.14,
+          );
+        }
         prism(
           o,
           'panel',
           rectangle(x - 1.1, z - 0.015, x + 1.1, z + 0.015),
-          P.floor + 0.2,
+          P.floor,
           P.floor + 3.2,
         );
       }

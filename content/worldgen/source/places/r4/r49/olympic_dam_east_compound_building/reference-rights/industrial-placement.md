@@ -1,0 +1,10 @@
+# Olympic Dam east compound building placement
+
+Reviewed 2026-12-24 for `olympic_dam_east_compound_building`. The 2014 plant is an approximate visualization. Date continuity, exact function and surveyed levels are unresolved.
+
+- [OpenStreetMap way 211360595](https://www.openstreetmap.org/way/211360595/history/1) in the [archived map extent](https://api.openstreetmap.org/api/0.6/map?bbox=136.83,-30.47,136.91,-30.42) gives the plan and bearing. All 4 vertices agree within 2 mm after transforming the original coordinates to the local frame. This measures conversion error only. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Protomaps](https://build.protomaps.com/20261217.pmtiles) supplies OSM building polygons. The cutout accounts for the detailed and generalized shapes. Both were checked for overlap with independent buildings.
+- [Mapzen Terrarium](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) from NASA, USGS and other open sources supplies terrain. [Original sample tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28842/19295.png). Keep the original height field, horizontal anchor, heading and neighboring grades.
+- NASA JSC, [ISS038-E-29810](https://commons.wikimedia.org/wiki/File:ISS038-E-29810_-_View_of_Earth.jpg) and [ISS038-E-29809](https://commons.wikimedia.org/wiki/File:ISS038-E-29809_-_View_of_Earth.jpg), public domain, January 2014. Pale roofs and dark industrial forms stand out on the light site. These views support broad contrast only. Individual finishes and small equipment are estimates.
+
+The simplified map joins all three halls. Divide this polygon through the two gaps, 12 m either side of the compound building centre in its local frame. Include each individual fine perimeter and an 18 mm buffer per axis. Both passages remain clear and none of the masks overlap another fine building. Aim the two generic closed panels toward the unobstructed yard at edge 1 (zero-based), at 46% and 75% of its length. Choose 107.64 m as an estimated sill between the two display grades. Door locations, colour and elevation are estimates.

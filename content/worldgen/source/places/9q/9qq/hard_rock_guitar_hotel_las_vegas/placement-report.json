@@ -1,0 +1,292 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.hard_rock_guitar_hotel_las_vegas",
+  "placementId": "hard.rock.guitar.hotel.las.vegas",
+  "placementHash": "sha256:65fd16e7acc8a1d029c43bb52ff427e461f53f180fc09abdb8190ac818228f4e",
+  "inputHash": "sha256:680cf57a310ff5820f4fa30ba44a51a5dec8454d727b5bd9cac9eadeae794db1",
+  "sourceHash": "sha256:899b9e4e44d96a52944a216060148df77273fbffdc851a11df737459ba5f9244",
+  "runtimeHash": "sha256:2c327e07b30dfcab6a13e8635dbe742664f94a89530ec4847af194e709b402d1",
+  "status": "passed",
+  "notes": "The quarter turn aligns the construction site and the retained Y behind it. The approach shows the podium sitting on the paved site. All 45 contact samples meet the ground in High and Economy. The oblique and roof frames keep the casino and separate drive clear. The glass and neck cameras separate the steel top from the completed part of the body.",
+  "sources": [
+    "https://www.openstreetmap.org/way/1468774558 (v1)",
+    "https://www.openstreetmap.org/way/27727143 (v16)",
+    "https://www.openstreetmap.org/way/33957359 (v34)"
+  ],
+  "terrain": {
+    "terrain": "examples/world-explorer/public/terrain/las-vegas/",
+    "archives": {
+      "SOURCES.json": "sha256:a6dba6c1a63b3e32c4f019bdc01ff4d96b0177234b1774e5c1501fff4abf90a2",
+      "terrain-package.json": "sha256:169ba035ae292d2e1e299574a13cd27271a030ca9b1d654196ba32479645e607",
+      "elevation.pmtiles": "sha256:d9b7ca90b4d354263800b79bc899a018749c4563e60b521c2fb5e35c45e98af2",
+      "world.pmtiles": "sha256:03ab3ed362b2433e15b7484cc8ffd0818bff4944fc9faa75f875aa2d4adb57ad",
+      "encore-one-parent-z15.pmtiles": "sha256:2e6cc6642e8c0733669260ccf0d406b2b18fa4fba1184d9428ecae8051c99158"
+    }
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 map and z14 elevation. High and Economy, sunny on 2026-12-24. Contact measures the sampled local surfaceHeight below any elevated transport minus the corresponding contact vertex or door base in metres. Drawn cover also includes the rendered drape where present. Positive cover means embedded. On sampled mapped approaches, cast up from the highest of surface, drape and transport into the two-sided master and horizontally along contiguous sections at 1.55 m. Approximate probe spacing up to 1.8 m.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 45,
+      "minimumCover": 1.41648,
+      "maximumCover": 5.15794,
+      "minDrawn": 1.5965,
+      "maxDrawn": 5.33793
+    },
+    {
+      "mode": "economy",
+      "points": 45,
+      "minimumCover": 1.46256,
+      "maximumCover": 5.17066,
+      "minDrawn": 1.64257,
+      "maxDrawn": 5.35065
+    }
+  ],
+  "paths": [],
+  "access": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "y": 12853,
+        "removed": [
+          [
+            27727143,
+            7089.4,
+            0.997,
+            102
+          ],
+          [
+            1468774558,
+            2299.28,
+            0.995,
+            null
+          ]
+        ],
+        "added": [],
+        "residual": [
+          [
+            33957359,
+            110153.37,
+            0.064,
+            5
+          ]
+        ]
+      }
+    ],
+    "notes": "Use the current construction way W1468774558 and retained Y W27727143. The low casino W33957359 is retained, as are the separate garages."
+  },
+  "frames": [
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-approach",
+      "mode": "high",
+      "imageHash": "sha256:a2ea7094e0d38cc997cdf18558c677f7e98a3ce4d11126b321f14b736fe2a5ba",
+      "location": [
+        -115.17197827086227,
+        36.121460738805894,
+        644.35
+      ],
+      "angles": [
+        3.0265148957375367,
+        0.08605774920492903
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-glass",
+      "mode": "high",
+      "imageHash": "sha256:c8f5d023b8a652aaa54e8a9f4e688e28101c8ad87bacea22fea8a843c1cf8cac",
+      "location": [
+        -115.17101101333496,
+        36.12070096200844,
+        670.35
+      ],
+      "angles": [
+        -2.8677506173675,
+        0.3284058884334233
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-neck",
+      "mode": "high",
+      "imageHash": "sha256:654fe402164d3c04c59328e91318e5294ae63224980163d64f77d22bf696edb9",
+      "location": [
+        -115.1712444892898,
+        36.12057523091059,
+        762.35
+      ],
+      "angles": [
+        -2.7545146295815766,
+        0.03537438432787219
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-mirage",
+      "mode": "high",
+      "imageHash": "sha256:087555e51993e3bd786548674f320220bc815db41e0ff3ecd46189bcbe32ae37",
+      "location": [
+        -115.1765032572256,
+        36.11892274634011,
+        726.35
+      ],
+      "angles": [
+        -1.3015006617478089,
+        -0.1227661918151301
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-oblique",
+      "mode": "high",
+      "imageHash": "sha256:d3b294e97f52acb811fcce33c1d2a936f80077398697c49bb64133c32143ffce",
+      "location": [
+        -115.17009131376255,
+        36.118717460701674,
+        869.2215985107422
+      ],
+      "angles": [
+        -2.5168101070850293,
+        -0.2851727466356191
+      ],
+      "triangles": [
+        1998
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-roof",
+      "mode": "high",
+      "imageHash": "sha256:72af511e10f87af103f30a55f1e04148628b452545991ad3113f8157d85a0963",
+      "location": [
+        -115.17681950371254,
+        36.12254200709444,
+        1123.242396850586
+      ],
+      "angles": [
+        0.5919708366890507,
+        -1.0134661843806876
+      ],
+      "triangles": [
+        1082
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-approach",
+      "mode": "economy",
+      "imageHash": "sha256:58f25a466f737788ca5ab077e25a5f3bc60c5a53ec9e2268294fd4f8337c6dec",
+      "location": [
+        -115.17197827086227,
+        36.121460738805894,
+        644.35
+      ],
+      "angles": [
+        3.0265148957375367,
+        0.08605774920492903
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-glass",
+      "mode": "economy",
+      "imageHash": "sha256:5c30af24229bf8f97af78c846585023d1362e141e06aa1cc7d39320482a3698b",
+      "location": [
+        -115.17101101333496,
+        36.12070096200844,
+        670.35
+      ],
+      "angles": [
+        -2.8677506173675,
+        0.3284058884334233
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-neck",
+      "mode": "economy",
+      "imageHash": "sha256:5255d66ae61ccdbd6ad1937144a40042138001fc6ab1d91edce2f800dde579c6",
+      "location": [
+        -115.1712444892898,
+        36.12057523091059,
+        762.35
+      ],
+      "angles": [
+        -2.7545146295815766,
+        0.03537438432787219
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-mirage",
+      "mode": "economy",
+      "imageHash": "sha256:2cc82ba5e7c605bb28705e8b3232b79c573d90d30e14ef70e819ee459f28c64d",
+      "location": [
+        -115.1765032572256,
+        36.11892274634011,
+        726.35
+      ],
+      "angles": [
+        -1.3015006617478089,
+        -0.1227661918151301
+      ],
+      "triangles": [
+        3032
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:9e82cc18dcc8fca4588b511a573725e2011ee79538e4b4663b34e78db7c1b5e9",
+      "location": [
+        -115.17028049090536,
+        36.11887621566738,
+        854.35
+      ],
+      "angles": [
+        -2.5168101070850293,
+        -0.2851727466356191
+      ],
+      "triangles": [
+        1998
+      ]
+    },
+    {
+      "name": "hard_rock_guitar_hotel_las_vegas-roof",
+      "mode": "economy",
+      "imageHash": "sha256:2cb2463af74b93ca1c514d3971588f75cb9c39eb841e554f0222a8b942c273b2",
+      "location": [
+        -115.17468266893626,
+        36.12176527742096,
+        854.35
+      ],
+      "angles": [
+        0.5919708366890507,
+        -1.0134661843806876
+      ],
+      "triangles": [
+        3032
+      ]
+    }
+  ]
+}

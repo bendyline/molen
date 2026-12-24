@@ -21,6 +21,7 @@ await emitPlaceMaster({
     module: 'space-needle-model.mjs',
     export: 'buildSpaceNeedleSkyline',
     errorMeters: 2,
+    authoredLevels: { district: { export: 'buildSpaceNeedleDistrict', errorMeters: 1.3 } },
   },
   dimensions: [
     {

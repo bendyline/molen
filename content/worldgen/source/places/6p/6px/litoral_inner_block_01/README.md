@@ -22,4 +22,4 @@ All four LODs retain every original corner, whole walls/roof/base, estimated win
 
 Approximate2023-12-31 historical preview/current-world eligible false. Open yards, other site bodies and whole prison remain unfinished; no yard roof or parent proxy.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_inner_block_01/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 588 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_inner_block_01/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 656 triangles; 6 materials; no embedded photographs.

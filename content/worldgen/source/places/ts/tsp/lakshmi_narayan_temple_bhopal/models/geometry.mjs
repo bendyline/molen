@@ -130,7 +130,7 @@ function shikhara(out,x,z,y,r,h,detail,main){
  }
  const envelope=[[0,1],[.055,1.05],[.101,1.02],[.14,.96],[.29,.89],[.43,.79],
   [.57,.67],[.7,.53],[.81,.39],[.89,.26],[.935,.19],[.96,.19]];
- tiers(out,x,z,envelope.map(([v,u])=>[y+v*h,r*u]),'red',c.red);
+ tiers(out,x,z,envelope.map(([v,u])=>[y+v*h,r*u]),'ochre',c.light);
  const bandCount=main?[2,6,8,10][detail]:[1,3,5,6][detail];
  for(let i=0;i<bandCount;i++){
   const t=(i+.8)/(bandCount+1.45)*.84;
@@ -147,7 +147,7 @@ function shikhara(out,x,z,y,r,h,detail,main){
     const w=r*u;
     const p=frame(x+nx*(w+.035),z+nz*(w+.035),nx,nz);
     const now=[p(-w*.36,y+v*h,.02),p(w*.36,y+v*h,.02)];
-    if(prev)face(out,'ochre',[prev[0],prev[1],now[1],now[0]],c.light);
+    if(prev)face(out,'ochre',[prev[0],prev[1],now[1],now[0]],c.deep);
     prev=now;
    }
   }
@@ -167,7 +167,7 @@ function stepRun(out,fit,count,rotate=false){
    const D=mix([u,threshold,start],[u,w,v],b),E=mix([x,threshold,start],[x,y,z],b);
    const topD=[D[0],B[1],D[2]],topE=[E[0],A[1],E[2]];
    draw('stair',[A,B,topD,topE],c.stairs,true);
-   draw('footing',[E,D,topD,topE],c.base);
+   draw('footing',[j===count-1?[x,E[1]-.32,E[2]]:E,j===count-1?[u,D[1]-.32,D[2]]:D,topD,topE],c.base);
    const bottom=Math.min(y,w)-.45;
    if(i===1)draw('footing',[[x,bottom,A[2]],[x,bottom,E[2]],topE,A],c.base);
    if(i===edges.length-1)draw('footing',[[u,bottom,D[2]],[u,bottom,B[2]],B,topD],c.base);
@@ -175,11 +175,9 @@ function stepRun(out,fit,count,rotate=false){
  }
 }
 function northWalk(out){
+ // Use the opposite end of the same rotated step frame.
  const {start,threshold,edges}=plan.north;
- for(let i=1;i<edges.length;i++){
-  const [z,x,y]=edges[i-1],[u,v,w]=edges[i];
-  face(out,'stair',[[start,threshold,z],[x,y,z],[v,w,u],[start,threshold,u]],c.stairs,true);
- }
+ stepRun(out,{start:-start,threshold,edges:edges.map(([z,x,y])=>[z,-x,y])},6,true);
 }
 function wallFeatures(out,detail){
  const p=frame(0,20.655);

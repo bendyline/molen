@@ -8,7 +8,7 @@
 import './install-deterministic-math.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { relative, resolve } from 'node:path';
+import { basename, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { encodeGlb, MeshBufferBuilder } from '../dist/kernel.mjs';
 import { smoothMeshNormals } from './authored-structure-mesh.mjs';
@@ -344,6 +344,17 @@ for (const entry of pending) {
     title: entry.title,
     files: {
       definitions: ['spec.json', 'scene.json'],
+      ...(spec.runtimeLodOverlay && {
+        generators: [
+          {
+            id: basename(spec.runtimeLodOverlay.module, '.mjs'),
+            path: relative(dir, resolve(packageRoot, spec.runtimeLodOverlay.module)).replaceAll(
+              '\\',
+              '/',
+            ),
+          },
+        ],
+      }),
       models: [
         {
           path: 'models/source.glb',

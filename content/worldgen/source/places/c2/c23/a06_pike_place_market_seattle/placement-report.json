@@ -1,0 +1,661 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "status": "passed",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.a06_pike_place_market_seattle",
+  "sourceHash": "sha256:d2e56925b392a26eb56c359ff19cda3a9b520c41f4ccd340719d5a102081d715",
+  "runtimeHash": "sha256:e43a3df94c0eca59fafffbea8df1d45b28e31ca6f68fb539cc7fbb585582ce96",
+  "inputHash": "sha256:76fa829ae7d2f7c646852773f7a9561a2e7fd9e26e01e6c69f444885ce8f17b5",
+  "placementId": "seattle.pike-place-market",
+  "placementHash": "sha256:bb9d74a2c8b150e5bcd74cec3057e8a533713c568fedaaaac36358de2b1279d5",
+  "groundContactVerified": true,
+  "notes": "The former flat arcades left a gap of up to 4.54 m in Economy. The two street profiles now follow separate slopes. At 53 upper controls in each mode the arcade meets the paving within a curb height. Six path or curb edges overlap the outer strip by at most 0.175 m. The linked footway no longer rises across Pike Place. The southern return is open over the service turn and all 17 sampled treads are above the path. Western Avenue shows the cream lower facade, red awnings and the closed bridge entrance.",
+  "limits": "Approximate exterior on the Seattle z15 package. Generic estimates cover the individual storefronts, handrails, post spacing and vertical separation of the decks. Visible contact was checked at the market end of the bridge. The parking structure, its circulation, the rest of Post Alley and interior access are outside the modeled market. The flat turntable fixture hides lower stories. Use the placed views for ground contact.",
+  "sources": {
+    "map": {
+      "query": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-122.3435,47.6075,-122.3388,47.6105",
+      "retrievedAt": "2026-12-24T06:33:14.460Z",
+      "license": "ODbL 1.0",
+      "hash": "sha256:0d0c762e3d8e9ddb46ba426b4a3f12aa416298c1f81e2021b502bd89e5a51cf9",
+      "ways": [
+        {
+          "id": 363400648,
+          "version": 5,
+          "url": "https://www.openstreetmap.org/way/363400648/history/5"
+        },
+        {
+          "id": 350234713,
+          "version": 9,
+          "url": "https://www.openstreetmap.org/way/350234713/history/9"
+        },
+        {
+          "id": 52563651,
+          "version": 14,
+          "url": "https://www.openstreetmap.org/way/52563651/history/14"
+        },
+        {
+          "id": 52563652,
+          "version": 18,
+          "url": "https://www.openstreetmap.org/way/52563652/history/18"
+        },
+        {
+          "id": 1027523814,
+          "version": 4,
+          "url": "https://www.openstreetmap.org/way/1027523814/history/4"
+        },
+        {
+          "id": 1275882967,
+          "version": 1,
+          "url": "https://www.openstreetmap.org/way/1275882967/history/1"
+        },
+        {
+          "id": 1275882990,
+          "version": 2,
+          "url": "https://www.openstreetmap.org/way/1275882990/history/2"
+        },
+        {
+          "id": 363229973,
+          "version": 6,
+          "url": "https://www.openstreetmap.org/way/363229973/history/6"
+        },
+        {
+          "id": 550935945,
+          "version": 3,
+          "url": "https://www.openstreetmap.org/way/550935945/history/3"
+        },
+        {
+          "id": 68666001,
+          "version": 4,
+          "url": "https://www.openstreetmap.org/way/68666001/history/4"
+        },
+        {
+          "id": 489426843,
+          "version": 11,
+          "url": "https://www.openstreetmap.org/way/489426843/history/11"
+        },
+        {
+          "id": 1382688147,
+          "version": 3,
+          "url": "https://www.openstreetmap.org/way/1382688147/history/3"
+        }
+      ]
+    },
+    "survey": {
+      "authority": "USGS 3DEP",
+      "title": "USGS 1 Meter 10 x54y528 WA_KingCounty_2021_B21",
+      "sourceId": "640825e7d34e76f5f75e422f",
+      "release": "WA King County 2021 B21",
+      "direct": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WA_KingCounty_2021_B21/TIFF/USGS_1M_10_x54y528_WA_KingCounty_2021_B21.tif",
+      "metadata": "https://www.sciencebase.gov/catalog/item/640825e7d34e76f5f75e422f",
+      "licence": "U.S. public domain",
+      "licenseReference": "https://data.usgs.gov/datacatalog/data/USGS:77ae0551-c61e-4979-aedd-d797abdcde0e",
+      "datum": "NAVD88, metres; EPSG:26910 1 m survey sampling; current overhead circulation does not use the bare-earth heights as deck heights",
+      "sourceSha256": "sha256:3568a1642622604ce0d59ebd679726ff85f9d84ad9adfc998124e31ccf25a714",
+      "cropSha256": "sha256:e5c752113d30e1f5f457edf57028bb173633af664853aafc540bab1a554e621a",
+      "wgs84CropBounds": [
+        -122.3445,
+        47.6071,
+        -122.3387,
+        47.6113
+      ]
+    },
+    "archive": {
+      "elevation.pmtiles": "sha256:22c47858fb672a56d5ef09f45e244db8f054d97a34d6c84aa6196699446338f9",
+      "world.pmtiles": "sha256:fc6817bd46fa3293fee33909dbf9b16d192b43338a2970953eca29a60db87cb0",
+      "SOURCES.json": "sha256:c11bb249302c710bc4054294815c0d82df6770c2e08fdf283e65c4abfb2df4d3",
+      "LICENSES.md": "sha256:936f86fbf3716cef547e7899cb821dd681cc2d51039b6a79bcff88c090134ff4"
+    },
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Public_Market_Center_sign_at_Pike_Place.jpg",
+        "creator": "Kissmykumbaya",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sha256": "sha256:25845dd46a67fa44d7d478fb78c7f78dd456c3328749d726ed696fa6c017eff0",
+        "notes": "The east approach has the three red sign rows and round white clock against the sky, with a cream arcade and green and red entrance signage."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pike_Place_Market_from_Western_Avenue_in_Seattle.jpg",
+        "creator": "Rootology",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sha256": "sha256:d35340b85b5b165bdbeac62876f845dbff607dd08e312af494d0887ebf12b272",
+        "notes": "Western Avenue shows cream wall fields with white industrial window grids and a clear painted name band."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pike_Place_Market_sign_and_downtown_towers_from_a_rooftop,_Seattle.jpg",
+        "creator": "Z3lvs",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sha256": "sha256:11c39fa1a08b555a43a6a49b6c6eff4337d962a7549ff02d993f6b612dadb0b4",
+        "notes": "The more recent west view confirms cream walls, white window frames and muted green lettering. Red trim and awnings mark several of the lower entrances."
+      }
+    ]
+  },
+  "method": "Metres in the existing footprint frame. The exposed upper street follows 34.75 minus 0.015 times local x. Western Avenue follows 20.64 plus 0.049 times x. The upper floor is 0.255 m above the estimated grade. Compare the visible surface to the highest pavement, curb or path ray. Sample the upper edge every 4 m from x = -58 to 150. Divide the mapped stair segment into 17 equal treads. Check the outdoor link at 0.34 m spacing and Western Avenue at 57 controls against the 1 m bare earth survey.",
+  "sites": [
+    {
+      "name": "Seattle Pike Place upper frontage",
+      "hash": "sha256:c9292924610aaf99dbb0f529624098dca9c95e95b15a9c2349e87d1e2ff6f664"
+    },
+    {
+      "name": "Seattle Pike Place south approach",
+      "hash": "sha256:2bdf5ce8952d676faaa119469b1bffc2b13732b2fc383ba7157135e9b5cafa43"
+    },
+    {
+      "name": "Seattle Pike Place Western Avenue south",
+      "hash": "sha256:6597f04e371853c11bf6fd518b701d50de0c08a7cdeb8eb86196bdd18f288e03"
+    },
+    {
+      "name": "Seattle Pike Place Western Avenue north",
+      "hash": "sha256:018f355168a41e7bdeca763896a1d3bfbdd31b99e72e53832f3a079b319d46c5"
+    }
+  ],
+  "links": [
+    {
+      "featureId": 35184440754820,
+      "hash": "sha256:8bfa6f0d455cbc4ca315fb33e52b41eddb154db42a432b72e370fd9f3c329cfc"
+    },
+    {
+      "featureId": 35184722323540,
+      "hash": "sha256:308ba28f4bc57dce7070278758f0b5da17978344d9e0dba2d93223e61d0ac45c"
+    }
+  ],
+  "tiers": [
+    {
+      "mode": "high",
+      "arcadeSamples": 53,
+      "floorAboveTerrain": [
+        0.25499,
+        0.25501
+      ],
+      "floorAboveVisibleSurface": [
+        -0.17499,
+        0.07501
+      ],
+      "curbsOrCrossingsAboveFloor": 6,
+      "stairs": 17,
+      "lowestStepAbovePath": 0.04948,
+      "stepsAbovePath": [
+        0.04948,
+        1.9758
+      ],
+      "streetLinkSamples": 22,
+      "streetLinkSurface": [
+        34.2895,
+        34.44405
+      ],
+      "westernAvenueSamples": 57,
+      "westernAvenueGroundMinusSurvey": [
+        -0.06425,
+        0.12656
+      ],
+      "bridgeEntranceSurface": 26.39163
+    },
+    {
+      "mode": "economy",
+      "arcadeSamples": 53,
+      "floorAboveTerrain": [
+        0.25499,
+        0.25501
+      ],
+      "floorAboveVisibleSurface": [
+        -0.17499,
+        0.07501
+      ],
+      "curbsOrCrossingsAboveFloor": 6,
+      "stairs": 17,
+      "lowestStepAbovePath": 0.04948,
+      "stepsAbovePath": [
+        0.04948,
+        1.9758
+      ],
+      "streetLinkSamples": 22,
+      "streetLinkSurface": [
+        34.2895,
+        34.44405
+      ],
+      "westernAvenueSamples": 57,
+      "westernAvenueGroundMinusSurvey": [
+        -0.05978,
+        0.12656
+      ],
+      "bridgeEntranceSurface": 26.39163
+    }
+  ],
+  "geometry": {
+    "firstCheck": "e6c575c801b26cf5",
+    "currentCheck": "9cf0d66bef0fd29d",
+    "levels": [
+      {
+        "file": "model.skyline.glb",
+        "hash": "sha256:98f818a7a8710aba4b50b1de3cb9810dab6fe9ff6a51f38f59c8f726dd77491d",
+        "triangles": 959
+      },
+      {
+        "file": "model.district.glb",
+        "hash": "sha256:33cd319f286c1d51673911caf847fcda3047e1e20ebf6a2d41715902210966a9",
+        "triangles": 3773
+      },
+      {
+        "file": "model.street.glb",
+        "hash": "sha256:ec5f52c4f94b67eebaf8e1d636487316e2c92ee46bb9ecfdf444a92d5e312fce",
+        "triangles": 14259
+      },
+      {
+        "file": "model.closeup.glb",
+        "hash": "sha256:ec5f52c4f94b67eebaf8e1d636487316e2c92ee46bb9ecfdf444a92d5e312fce",
+        "triangles": 14259
+      }
+    ],
+    "captures": [
+      {
+        "file": "capture-report.json",
+        "reportHash": "sha256:ca8a1543167c635259519c1d161d8c832db802b2a61aedd083c621bfd0b6a172",
+        "frames": 5
+      },
+      {
+        "file": "shared-capture-report.json",
+        "reportHash": "sha256:a4c1a7949bc879526c7a0afb1165d770b394272616f40e22a82b87302787cffd",
+        "frames": 5
+      },
+      {
+        "file": "medium-fi-report.json",
+        "reportHash": "sha256:dfc2206123a2830aca6a7d58fe68861ca8a6cae4cfc4c974f92a095d7142d065",
+        "frames": 17
+      }
+    ]
+  },
+  "frames": [
+    {
+      "mode": "high",
+      "name": "entrance",
+      "location": [
+        -122.34045856793831,
+        47.60877897953758,
+        37.7
+      ],
+      "angles": [
+        2.2433338770730584,
+        -0.009512742929547537
+      ],
+      "imageHash": "sha256:9b714c2d0ea7f83fe5eb9ba9a32c0957a7d68f78739cdaafd4b956708e4691a8",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "joint",
+      "location": [
+        -122.34137534130089,
+        47.609177805152754,
+        36.8
+      ],
+      "angles": [
+        -2.87759152033221,
+        -0.05045661460406062
+      ],
+      "imageHash": "sha256:c6b6b9f254957c13894f9da50a1cb2fff1f04ec70fe04b4286f501485b6b1e1f",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "north",
+      "location": [
+        -122.34215907765602,
+        47.6096652432095,
+        35.2
+      ],
+      "angles": [
+        1.3260366503579322,
+        -0.029348027229600063
+      ],
+      "imageHash": "sha256:811ca042552128f8aff1f217f4352305afc91930968e0ed45443f02374e6532d",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "western",
+      "location": [
+        -122.34145656923457,
+        47.608652241758826,
+        22.35
+      ],
+      "angles": [
+        -1.4761607134187136,
+        0.18041937744968461
+      ],
+      "imageHash": "sha256:4ed086bb314e058c8369e10acaca3b8b15fa4b1ec333972fdb75add4a2fd8f2d",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "shops",
+      "location": [
+        -122.3416565312968,
+        47.6089617123279,
+        23.85
+      ],
+      "angles": [
+        0.3018963239917178,
+        0.005076687211862555
+      ],
+      "imageHash": "sha256:db88156a156751688b526bf8c5c2b4499b62e57fa5345644d7208043e5cc484a",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "service",
+      "location": [
+        -122.34037739047866,
+        47.60862341522764,
+        34.95
+      ],
+      "angles": [
+        2.717544473494833,
+        -0.04961560014664827
+      ],
+      "imageHash": "sha256:eac4ad8a7942467997de9e17810412dd7f5080a89806fac56e1a3ad0789c3de9",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "paving",
+      "location": [
+        -122.34116623147843,
+        47.60899796172716,
+        36.64
+      ],
+      "angles": [
+        -2.456751473569665,
+        -0.024685493516723417
+      ],
+      "imageHash": "sha256:6c340debc9226a6ba918ef27dcc314fabb0de675646e886eab8a57f94a862544",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "oblique",
+      "location": [
+        -122.34328935333126,
+        47.60788396748902,
+        110
+      ],
+      "angles": [
+        -0.7435603498451905,
+        -0.40861701522649857
+      ],
+      "imageHash": "sha256:093bf34d77eb61e7939419ea7fe721bb00e9cb7453fe77b559bd16ed79094171",
+      "triangles": 4149
+    },
+    {
+      "mode": "high",
+      "name": "passage",
+      "location": [
+        -122.34179534866767,
+        47.609127466596505,
+        28.6
+      ],
+      "angles": [
+        -0.17593473100056103,
+        -0.18525956986682976
+      ],
+      "imageHash": "sha256:50c863899cf9d2fa1cf0bcc6e6206e4e9fb4c3d71b24e3322f0ba36558c6c8b5",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "under",
+      "location": [
+        -122.3404601627553,
+        47.608600670206435,
+        34.25
+      ],
+      "angles": [
+        2.4080257248332417,
+        -0.07580129586102546
+      ],
+      "imageHash": "sha256:887cf18c183b7dd0490635390090920eb5559f383122a5bc83fccac13b79e5fc",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "stair",
+      "location": [
+        -122.34044205099931,
+        47.60863297859116,
+        35.69
+      ],
+      "angles": [
+        2.5900725107441445,
+        -0.0025516251866371043
+      ],
+      "imageHash": "sha256:e9ac229ab22112a432bb820bc3b1ffcde6406c416ab9a9d266ab1622a572c980",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "deck",
+      "location": [
+        -122.34227176674898,
+        47.60907464187229,
+        37
+      ],
+      "angles": [
+        -0.1795318377739023,
+        -0.09187133711221188
+      ],
+      "imageHash": "sha256:ac90dd5b0b859c2166a1c2cd7489a594cb6345a1dfc6bf050504c5f0584cbc5c",
+      "triangles": 14757
+    },
+    {
+      "mode": "high",
+      "name": "clock",
+      "location": [
+        -122.34022395508285,
+        47.60889116998643,
+        37.4
+      ],
+      "angles": [
+        2.3150087037844505,
+        0.08650538833697294
+      ],
+      "imageHash": "sha256:6ff09e53b69c3c23493365195fc843085c87b47a14a15c34d130d8cb2c7533f1",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "entrance",
+      "location": [
+        -122.34045856793831,
+        47.60877897953758,
+        37.7
+      ],
+      "angles": [
+        2.2433338770730584,
+        -0.009512742929547537
+      ],
+      "imageHash": "sha256:6caec437da234e67143226697d5faddb445238bfd334d8ae02e79e4ec61e5139",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "joint",
+      "location": [
+        -122.34137534130089,
+        47.609177805152754,
+        36.8
+      ],
+      "angles": [
+        -2.87759152033221,
+        -0.05045661460406062
+      ],
+      "imageHash": "sha256:ef1eeedf3d7759969fe33ab084f79eb6d00e6abdc8526a0084c0cf6b6cee5951",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "north",
+      "location": [
+        -122.34215907765602,
+        47.6096652432095,
+        35.2
+      ],
+      "angles": [
+        1.3260366503579322,
+        -0.029348027229600063
+      ],
+      "imageHash": "sha256:34540091559b71ad3d8c21392bdac617974df5912621e71e1b13650974708c08",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "western",
+      "location": [
+        -122.34145656923457,
+        47.608652241758826,
+        22.35
+      ],
+      "angles": [
+        -1.4761607134187136,
+        0.18041937744968461
+      ],
+      "imageHash": "sha256:76e37ae60e3530166ed818d62695dedff92b9ea70d83264d036703b01dd51b0b",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "shops",
+      "location": [
+        -122.3416565312968,
+        47.6089617123279,
+        23.85
+      ],
+      "angles": [
+        0.3018963239917178,
+        0.005076687211862555
+      ],
+      "imageHash": "sha256:1d6b109a22c67e01e11b3eee6b46456009d1c8ff85ab0aaf39760f228a31f5bf",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "service",
+      "location": [
+        -122.34037739047866,
+        47.60862341522764,
+        34.95
+      ],
+      "angles": [
+        2.717544473494833,
+        -0.04961560014664827
+      ],
+      "imageHash": "sha256:bc819138c9b0adfa8657d2b88bb5e63c78f05a55fcef6d5d12e09a7a97d275ed",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "paving",
+      "location": [
+        -122.34116623147843,
+        47.60899796172716,
+        36.64
+      ],
+      "angles": [
+        -2.456751473569665,
+        -0.024685493516723417
+      ],
+      "imageHash": "sha256:55ae06e56b3e27967829da1077d8df34bab0021c55d615e67753c2d885d93b5a",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "oblique",
+      "location": [
+        -122.34328935333126,
+        47.60788396748902,
+        110
+      ],
+      "angles": [
+        -0.7435603498451905,
+        -0.40861701522649857
+      ],
+      "imageHash": "sha256:52ec91917dd20166b3d6442958cd2f118a71ecb5b9ccd6bdf00d9e8ea6dbac75",
+      "triangles": 4149
+    },
+    {
+      "mode": "economy",
+      "name": "passage",
+      "location": [
+        -122.34179534866767,
+        47.609127466596505,
+        28.6
+      ],
+      "angles": [
+        -0.17593473100056103,
+        -0.18525956986682976
+      ],
+      "imageHash": "sha256:1113f821f24239b9eefaff825df5261994c6af75e80cf1839b22c8724dd4a743",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "under",
+      "location": [
+        -122.3404601627553,
+        47.608600670206435,
+        34.25
+      ],
+      "angles": [
+        2.4080257248332417,
+        -0.07580129586102546
+      ],
+      "imageHash": "sha256:5a84a43bec6fa1638e8ed441ba25cd9d217718bb2e2728950042214ccb3b861a",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "stair",
+      "location": [
+        -122.34044205099931,
+        47.60863297859116,
+        35.69
+      ],
+      "angles": [
+        2.5900725107441445,
+        -0.0025516251866371043
+      ],
+      "imageHash": "sha256:881edef4649c516cdc8a389d3fb398a4114de5e7fb96c5ebd1befee667b802a7",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "deck",
+      "location": [
+        -122.34227176674898,
+        47.60907464187229,
+        37
+      ],
+      "angles": [
+        -0.1795318377739023,
+        -0.09187133711221188
+      ],
+      "imageHash": "sha256:329a7f2eb62c5786ac2dbbd72b27ccef08bfc582534ad0ff6b673635fc8089e4",
+      "triangles": 14757
+    },
+    {
+      "mode": "economy",
+      "name": "clock",
+      "location": [
+        -122.34022395508285,
+        47.60889116998643,
+        37.4
+      ],
+      "angles": [
+        2.3150087037844505,
+        0.08650538833697294
+      ],
+      "imageHash": "sha256:7665dbfd60e9700e3732611468229f34035809916a6ab386c97050600fbfc62d",
+      "triangles": 14757
+    }
+  ]
+}

@@ -86,6 +86,7 @@ function polygon(o, k, r, y0, y1) {
 }
 function buildPart(o, _frame, lod = 3, P) {
   const R = P.nativeRing,
+    sourceRing = P.sourceRing ?? R,
     sign = Math.sign(
       R.reduce((s, a, i) => {
         const b = R[(i + 1) % R.length];
@@ -101,7 +102,13 @@ function buildPart(o, _frame, lod = 3, P) {
   for (let i = 0; i < R.length; i++) {
     const a = R[i],
       b = R[(i + 1) % R.length],
+      sourceA = sourceRing[i],
+      sourceB = sourceRing[(i + 1) % sourceRing.length],
       L = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      openingCenter =
+        (((sourceA[0] + sourceB[0]) * 0.5 - a[0]) * (b[0] - a[0]) +
+          ((sourceA[1] + sourceB[1]) * 0.5 - a[1]) * (b[1] - a[1])) /
+        L,
       normal = [((b[1] - a[1]) / L) * sign, 0, (-(b[0] - a[0]) / L) * sign],
       at = (t, y, offset = 0) => [
         a[0] + ((b[0] - a[0]) * t) / L + normal[0] * offset,
@@ -128,16 +135,16 @@ function buildPart(o, _frame, lod = 3, P) {
       }
     } else if (i === P.entryEdge) {
       openings.push({
-        x0: L / 2 - 0.8,
-        x1: L / 2 + 0.8,
+        x0: openingCenter - 0.8,
+        x1: openingCenter + 0.8,
         y0: P.floor,
         y1: P.floor + 2.35,
         kind: 'door',
       });
     } else if (L >= 3)
       openings.push({
-        x0: L / 2 - 0.7,
-        x1: L / 2 + 0.7,
+        x0: openingCenter - 0.7,
+        x1: openingCenter + 0.7,
         y0: P.floor + Math.min(2.8, P.nominalHeightAboveFloor - 1),
         y1: P.floor + Math.min(3.5, P.nominalHeightAboveFloor - 0.3),
         kind: 'window',
@@ -193,6 +200,16 @@ function buildPart(o, _frame, lod = 3, P) {
         }
       }
       if (w.kind === 'door') {
+        const tread = P.renderedEntryTread;
+        if (tread?.part === P.part) {
+          const treadEdge = [
+            at(w.x0 - tread.sideMargin, 0, -0.02),
+            at(w.x1 + tread.sideMargin, 0, -0.02),
+            at(w.x1 + tread.sideMargin, 0, tread.projection),
+            at(w.x0 - tread.sideMargin, 0, tread.projection),
+          ].map(([x, , z]) => [x, z]);
+          polygon(o, 'foundation', treadEdge, P.foundationBottom + 0.035, P.floor - tread.riseToSill);
+        }
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [
@@ -262,7 +279,16 @@ export function buildHouse(o, f, lod = 3) {
         sourceHeightAbsent: true,
         sourceSamples: 0,
       });
-    } else buildPart(o, f, lod, { ...P, ...p, nativeRing: p.ring });
+    } else {
+      const join = P.renderedRoofJoin?.part === p.part ? P.renderedRoofJoin : undefined;
+      buildPart(o, f, lod, {
+        ...P,
+        ...p,
+        sourceRing: p.ring,
+        nativeRing: join?.ring ?? p.ring,
+        interfaceEdges: join ? [...p.interfaceEdges, join.interfaceEdge] : p.interfaceEdges,
+      });
+    }
   }
 }
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),

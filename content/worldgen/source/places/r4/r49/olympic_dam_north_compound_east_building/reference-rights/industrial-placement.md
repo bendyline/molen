@@ -1,0 +1,12 @@
+# Olympic Dam north compound east building placement
+
+Reviewed 2026-12-24 for `olympic_dam_north_compound_east_building`. The 2014 plant is an approximate visualization. Date continuity, exact function and surveyed levels are unresolved.
+
+- [OpenStreetMap way 821308847](https://www.openstreetmap.org/way/821308847/history/1) in the [archived map extent](https://api.openstreetmap.org/api/0.6/map?bbox=136.83,-30.47,136.91,-30.42) gives the plan and bearing. All 4 vertices agree within 2 mm after transforming the original coordinates to the local frame. This measures conversion error only. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Protomaps](https://build.protomaps.com/20261217.pmtiles) supplies OSM building polygons. The cutout accounts for the detailed and generalized shapes. Both were checked for overlap with independent buildings.
+- [Mapzen Terrarium](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) from NASA, USGS and other open sources supplies terrain. [Original sample tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28841/19295.png). Keep the original height field, horizontal anchor, heading and neighboring grades.
+- NASA JSC, [ISS038-E-29810](https://commons.wikimedia.org/wiki/File:ISS038-E-29810_-_View_of_Earth.jpg) and [ISS038-E-29809](https://commons.wikimedia.org/wiki/File:ISS038-E-29809_-_View_of_Earth.jpg), public domain, January 2014. Pale roofs and dark industrial forms stand out on the light site. These views support broad contrast only. Individual finishes and small equipment are estimates.
+
+The generalized map joins this hall to three other industrial buildings. Split that roof in the open lanes. Stop before the fine tile boundary of way 821308848, the independently placed Lower East shed. Allow 14 mm per axis for tile precision. No separate mapped building intersects the correction.
+
+Place the inferred shutter and crew door 8 m and 12 m along edge 3, counting edges from zero. They face the open yard between [conveyor 211360666](https://www.openstreetmap.org/way/211360666) and [conveyor 211360667](https://www.openstreetmap.org/way/211360667). Use the higher display grade to set the estimated sill at 109.25 m. Descend 0.8 m over the loading apron after a 0.38 m landing. The adjacent crew stair descends by 4 rises of 0.16 m. The foundation extends to -1.85 m relative to the local datum to meet the lower ground. These are generic static exterior estimates, without a surveyed doorway or equipment layout.

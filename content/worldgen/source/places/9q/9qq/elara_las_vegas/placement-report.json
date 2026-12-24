@@ -1,0 +1,342 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.elara_las_vegas",
+  "placementId": "elara.las.vegas",
+  "placementHash": "sha256:509faa46a4d52dcaf06dba000713eaca0b056aa2092a15a719b10ce925d2fbf9",
+  "inputHash": "sha256:1d8467b17229c7a6ac9d5987442f26d86845681e06a0981f326cae910d43c282",
+  "sourceHash": "sha256:2242820b11f79859963bbd47617d45f9a82e5fa5516a2ae049168e5fcdfe5d8b",
+  "runtimeHash": "sha256:2764f9eb23b00e5d6205db451c55ed534bd1c9aec02719ff1c5b2736e0708b4f",
+  "status": "passed",
+  "notes": "The Harmon elevation faces south, matching the broad curved edge on OSM relation 5342155 and the contrast with Marriott across the road in the Joseph view. Both modes show the red west end above the folded wall and a single dark roof edge at the mall joint. Harmon parking and the low Miracle Mile roof stay visible. The single model is clipped into two resident tile pieces. All 52 foundation checks pass in both modes. Approximate exterior where the upper structure meets the mall.",
+  "sources": [
+    "https://www.openstreetmap.org/relation/5342155 (v10)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 52,
+      "minimumCover": 1.1218,
+      "maximumCover": 2.60953
+    },
+    {
+      "mode": "economy",
+      "points": 52,
+      "minimumCover": 1.23873,
+      "maximumCover": 2.42594
+    }
+  ],
+  "paths": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            1582512321,
+            154.35,
+            0.997,
+            16
+          ],
+          [
+            17592191386571,
+            156.33,
+            0.996,
+            183
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            1582512321,
+            3809.62,
+            0.998,
+            16
+          ]
+        ],
+        "added": [],
+        "residual": [
+          [
+            1582512320,
+            2899.82,
+            0.999,
+            183
+          ],
+          [
+            17592191386571,
+            6730.44,
+            0.999,
+            183
+          ]
+        ]
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            1582512321,
+            154.35,
+            0.997,
+            16
+          ],
+          [
+            17592191386571,
+            156.33,
+            0.996,
+            183
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            1582512320,
+            2899.82,
+            0.999,
+            183
+          ],
+          [
+            1582512321,
+            3809.62,
+            0.998,
+            16
+          ],
+          [
+            17592191386571,
+            6730.44,
+            0.999,
+            183
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "The old boundary retained two 183 m proxy polygons on x5901. The complete v10 outer OSM ring resolves both without changing the 98 percent whole-building rule. Removed only the relation and high and low parts. No road or water changes."
+  },
+  "frames": [
+    {
+      "name": "elara_las_vegas-approach",
+      "mode": "high",
+      "imageHash": "sha256:e09044d53f13e6dbb58cc5a7ef672e930687450f9b37ca133b22af43c00196b7",
+      "location": [
+        -115.16874156774708,
+        36.1082713591734,
+        646.95
+      ],
+      "angles": [
+        -1.5291537476946941,
+        0.2642696221738527
+      ],
+      "triangles": [
+        2962,
+        344
+      ]
+    },
+    {
+      "name": "elara_las_vegas-west",
+      "mode": "high",
+      "imageHash": "sha256:62a5483509bbb26c160ea255af3447dedad1a4a7033180fb8acf6e7551ec8e93",
+      "location": [
+        -115.17009807272711,
+        36.10754373220004,
+        742.95
+      ],
+      "angles": [
+        -0.8181733078130875,
+        -0.01737678419113833
+      ],
+      "triangles": [
+        2962,
+        344
+      ]
+    },
+    {
+      "name": "elara_las_vegas-joint",
+      "mode": "high",
+      "imageHash": "sha256:1b41144dc2d37220f4cd4230c4a27a87c0f7deb074c0940c44a1c8737f0d0c3a",
+      "location": [
+        -115.16789653185786,
+        36.10966371298691,
+        718.95
+      ],
+      "angles": [
+        2.1808002696559754,
+        -0.3231680012792713
+      ],
+      "triangles": [
+        2962,
+        344
+      ]
+    },
+    {
+      "name": "elara_las_vegas-oblique",
+      "mode": "high",
+      "imageHash": "sha256:5066df700bf46ef804490373035153b7dcfa9dd0aea0b91ff833f826c883ac76",
+      "location": [
+        -115.17026223206683,
+        36.10698116412526,
+        755.8000000000001
+      ],
+      "angles": [
+        -0.9460137803005741,
+        -0.09394236151569535
+      ],
+      "triangles": [
+        2962,
+        344
+      ]
+    },
+    {
+      "name": "elara_las_vegas-roof",
+      "mode": "high",
+      "imageHash": "sha256:a4849690ba21817e5dcb76b08c3ef7abc08862ed326f88e282c378870097a1f5",
+      "location": [
+        -115.16791725747424,
+        36.10967336954045,
+        916.75
+      ],
+      "angles": [
+        2.162767163494637,
+        -1.0159916135533646
+      ],
+      "triangles": [
+        2962,
+        344
+      ]
+    },
+    {
+      "name": "elara_las_vegas-approach",
+      "mode": "economy",
+      "imageHash": "sha256:429e16def44e73d750b643458b3ea99957bb23d506ae9dbf681dfc177d11a401",
+      "location": [
+        -115.16874156774708,
+        36.1082713591734,
+        646.95
+      ],
+      "angles": [
+        -1.5291537476946941,
+        0.2642696221738527
+      ],
+      "triangles": [
+        344,
+        2962
+      ]
+    },
+    {
+      "name": "elara_las_vegas-west",
+      "mode": "economy",
+      "imageHash": "sha256:19f3b0a3bbb6247580736aa7f88d62bb839792ef7d4a13e0e55881e127b57e88",
+      "location": [
+        -115.17009807272711,
+        36.10754373220004,
+        742.95
+      ],
+      "angles": [
+        -0.8181733078130875,
+        -0.01737678419113833
+      ],
+      "triangles": [
+        344,
+        2962
+      ]
+    },
+    {
+      "name": "elara_las_vegas-joint",
+      "mode": "economy",
+      "imageHash": "sha256:3ef06550a7dd724222e7cddadf095994e92a3c0a8ab1bcb10922746410b2dab8",
+      "location": [
+        -115.16789653185786,
+        36.10966371298691,
+        718.95
+      ],
+      "angles": [
+        2.1808002696559754,
+        -0.3231680012792713
+      ],
+      "triangles": [
+        344,
+        2962
+      ]
+    },
+    {
+      "name": "elara_las_vegas-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:31f7ca0b646a0190d3abe2c3ce02d4b98e7003b4f52743c11c16c88c0e1ad4f8",
+      "location": [
+        -115.17026223206683,
+        36.10698116412526,
+        755.8000000000001
+      ],
+      "angles": [
+        -0.9460137803005741,
+        -0.09394236151569535
+      ],
+      "triangles": [
+        344,
+        2962
+      ]
+    },
+    {
+      "name": "elara_las_vegas-roof",
+      "mode": "economy",
+      "imageHash": "sha256:33037ff15c40c2b7dc34c1c0fc324c0fc389ce62a4de70b1a66a6c09828528a1",
+      "location": [
+        -115.16791725747424,
+        36.10967336954045,
+        916.75
+      ],
+      "angles": [
+        2.162767163494637,
+        -1.0159916135533646
+      ],
+      "triangles": [
+        344,
+        2962
+      ]
+    }
+  ]
+}

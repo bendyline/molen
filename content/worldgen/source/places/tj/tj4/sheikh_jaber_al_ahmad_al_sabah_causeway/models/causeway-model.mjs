@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import {
   beam,
+  loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 
@@ -407,21 +408,6 @@ function lightsAndRibs(out, section, lane, d, medianSide) {
   }
 }
 
-function towerLeg(out, slot, tint, rows) {
-  const normals = [
-    [0, 0, -1],
-    [1, 0, 0],
-    [0, 0, 1],
-    [-1, 0, 0],
-  ];
-  for (let j = 1; j < rows.length; j++)
-    for (let i = 0; i < 4; i++) {
-      const k = (i + 1) % 4;
-      face(out, slot, tint, [rows[j - 1][i], rows[j - 1][k], rows[j][k], rows[j][i]], normals[i]);
-    }
-  face(out, slot, tint, rows.at(-1), UP);
-}
-
 function navigation(out, section, d) {
   const {
     center: [x, z],
@@ -431,110 +417,72 @@ function navigation(out, section, d) {
   } = section.pylon;
   const atTower = (dx, h, dz) => [x + dx, h, z + dz];
   const heightAt = (f) => mix(deckHeight, height, f);
-  const whiteX = (f) => -1.7 + 7.4 * f + 33.1 * Math.pow(f, 2.15);
-  const yellowX = (f) => 17.2 + 35 * f - 12.8 * f * f;
-  const thickness = (f) => 3.1 - 2.05 * f;
-  const footing = [
-    [-5.3, 3.4],
-    [-8.1, 2.0],
-    [-8.1, -2.0],
-    [-5.3, -3.4],
-    [14.3, -3.4],
-    [17.4, -2.0],
-    [17.4, 2.0],
-    [14.3, 3.4],
+// June 2025 CC BY-SA side view. Scale the two profiles by the deck-to-tip
+  // height. The transverse taper and the depth of the foundation are estimates.
+  const profile = [
+    [1175, 139, 432], [1048, 175, 434], [950, 205, 444],
+    [843, 247, 453], [735, 288, 465], [622, 335, 480],
+    [504, 399, 496], [376, 476, 522], [239, 559, 581], [104, 684],
   ];
+  const scale = (height - deckHeight) / 1071;
+  const joints = profile.map(([v, a, b]) => ({
+    f: (1175 - v) / 1071,
+    front: (a - 139) * scale,
+    rear: b === undefined ? 0 : (b - 139) * scale,
+  }));
+  const atHeight = (f) => {
+    const i = joints.findIndex((row) => row.f >= f);
+    if (i <= 0) return joints[0].front;
+    const a = joints[i - 1], b = joints[i];
+    return mix(a.front, b.front, (f - a.f) / (b.f - a.f));
+  };
+  const radius = (f) => mix(3.6, 1.5, f);
+  const baseRear = joints[0].rear;
   const plinthTop = 6.1;
-  for (let i = 0; i < footing.length; i++) {
-    const [ax, az] = footing[i],
-      [bx, bz] = footing[(i + 1) % footing.length];
-    face(
-      out,
-      'concrete',
-      'foot',
-      [
-        atTower(ax, -1.2, az),
-        atTower(bx, -1.2, bz),
-        atTower(bx, plinthTop, bz),
-        atTower(ax, plinthTop, az),
-      ],
-      [bz - az, 0, ax - bx],
-    );
-    tri(
-      out,
-      'concrete',
-      'pier',
-      [atTower(3, plinthTop, 0), atTower(ax, plinthTop, az), atTower(bx, plinthTop, bz)],
-      UP,
-    );
-  }
-  const rect = (u, h, a, b) =>
-    [
-      [u - a, -b],
-      [u + a, -b],
-      [u + a, b],
-      [u - a, b],
-    ].map(([p, q]) => atTower(p, h, q));
-  const yokeTop = rect(0.25, deckHeight - 4.2, 5.35, 3.16);
-  towerLeg(out, 'concrete', 'pier', [rect(0.35, plinthTop, 6.15, 3), yokeTop]);
-  const towerRows = [yokeTop];
-  const count = [7, 10, 14, 21, 26][d];
-  for (let i = 0; i <= count; i++) {
-    const f = i / count;
-    towerRows.push(rect(whiteX(f), heightAt(f), 3.93 - 2.79 * f, thickness(f)));
-  }
-  towerLeg(out, 'steel', 'mast', towerRows);
-  const [a, b] = section.lanes.map((lane, i) => at(lane, stations[i]));
+  const footing = d === 0 ? [[-3.5,-4.1],[baseRear+3,-4.1],[baseRear+3,4.1],[-3.5,4.1]] : [
+    [-3.5, -2.5], [-2, -4.1], [baseRear + 1.5, -4.1], [baseRear + 3, -2.5],
+    [baseRear + 3, 2.5], [baseRear + 1.5, 4.1], [-2, 4.1], [-3.5, 2.5],
+  ];
+  loft(out, 'concrete', [-1.2, plinthTop].map(h => footing.toReversed().map(([a,b]) => atTower(a, h, b))), color.foot);
+  const divisions = [2, 4, 8, 12, 16][d];
+  const frontRing = (u, h, r) => Array.from({length: divisions + 1}, (_, k) => {
+    const t = Math.PI * k / divisions;
+    return atTower(u + r * (0.5 - Math.sin(t)), h, -r * Math.cos(t));
+  });
+  const stem = [frontRing(-1.4, plinthTop - 0.05, 3.6)];
+  for (const {f, front} of joints) stem.push(frontRing(front, heightAt(f), radius(f)));
+  loft(out, 'concrete', stem, color.mast);
+  const [a,b] = section.lanes.map((lane,i) => at(lane,stations[i]));
   const tieY = deckHeight - 4.39;
-  beam(out, 'concrete', [a[1], tieY, a[2]], [b[1], tieY, b[2]], 6.3, 2.7, color.cap);
-  beam(
-    out,
-    'steel',
-    atTower(11.3, plinthTop, 0),
-    atTower(yellowX(0), deckHeight, 0),
-    2.03,
-    3.21,
-    color.yellow,
-  );
-  const lattice = [0, 0.124, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.949];
-  for (let i = 1; i < lattice.length; i++) {
-    const f0 = lattice[i - 1],
-      f1 = lattice[i],
-      h0 = heightAt(f0),
-      h1 = heightAt(f1);
-    for (const sign of [-1, 1]) {
-      const z0 = sign * thickness(f0),
-        z1 = sign * thickness(f1);
-      const fore = atTower(yellowX(f0), h0, z0),
-        end = atTower(yellowX(f1), h1, z1);
-      beam(out, 'steel', fore, end, mix(1.61, 0.74, f1), mix(1.47, 0.66, f1), color.yellow);
-      if (d >= 1 || i % 2 === 0)
-        beam(
-          out,
-          'steel',
-          atTower(whiteX(f0) + 1.54, h0, z0),
-          end,
-          d === 0 ? 0.94 : 0.79,
-          0.86,
-          color.yellow,
-        );
-      if (d >= 2)
-        beam(out, 'steel', fore, atTower(whiteX(f0) + 1.44, h0, z0), 0.59, 0.73, color.yellow);
+  beam(out,'concrete',[a[1],tieY,a[2]],[b[1],tieY,b[2]],6.3,2.7,color.cap);
+
+  // Tie into the flat face of the concrete. Each diagonal climbs toward the stays.
+  const merge = joints.length - 2;
+  const joint = ({f, front, rear}, side, back) => {
+    const r = radius(f);
+    const u = back ? rear : front + 0.32 * r;
+    return atTower(u, heightAt(f), side * 0.6 * r);
+  };
+  for (const side of d === 0 ? [0] : [-1, 1]) {
+    const rearFoot = atTower(baseRear + 0.7, plinthTop - 0.15, side * 2.16);
+    beam(out, 'steel', rearFoot, joint(joints[0], side, true), 1.82, 2.36, color.yellow);
+    if (d) beam(out, 'steel', rearFoot, joint(joints[0], side, false), 0.94, 0.91, color.yellow);
+    for (let i = 1; i <= merge; i++) {
+      const row = joints[i];
+      const from = joint(joints[i - 1], side, true);
+      const back = joint(row,side,true);
+      const fore = joint(row,side,false);
+      const size = mix(2.06,1.33,row.f);
+      beam(out, 'steel', from, back, size, size, color.yellow);
+      if (i < merge) beam(out,'steel',from,fore,0.68,0.66,color.yellow);
+      beam(out,'steel',fore,back,i === merge ? 1.8 : 0.87,i === merge ? 1.9 : 0.79,color.yellow);
+      if (d >= 2 && side === 1) beam(out,'steel',joint(row,-1,true),back,0.6,0.63,color.yellow);
     }
-    if (d >= 1)
-      beam(
-        out,
-        'steel',
-        atTower(yellowX(f1), h1, -thickness(f1)),
-        atTower(yellowX(f1), h1, thickness(f1)),
-        0.6,
-        0.63,
-        color.yellow,
-      );
   }
+
   const anchors = [-169, -149, -129, -109, -88, -67, -46, -25];
   for (let i = 0; i < anchors.length; i++) {
-    if (d === 0 && i % 2 === 1 && i !== 7) continue;
+
     const rows = section.lanes.map((lane, k) => at(lane, stations[k] + anchors[i]));
     const homes = rows.map((row, k) => {
       const other = rows[1 - k];
@@ -542,16 +490,16 @@ function navigation(out, section, d) {
         vz = other[2] - row[2],
         len = Math.hypot(vx, vz);
       const inset = Math.min(section.lanes[k].halfWidth + 0.75, len * 0.45);
-      return [row[1] + (vx * inset) / len, row[3] + 0.84, row[2] + (vz * inset) / len];
+      return [row[1] + (vx * inset) / len, row[3] + (d === 0 ? -0.51 : 0.84), row[2] + (vz * inset) / len];
     });
-    const f = 0.924 - i * 0.066,
+    const f = [0.86, 0.74, 0.62, 0.50, 0.39, 0.29, 0.19, 0.11][i],
       cable = d === 0 ? 0.58 : d === 1 ? 0.34 : 0.227;
     const under = (p) => [p[0], p[1] - 1.35, p[2]];
     const bearings = rows.map((row) => under([row[1], row[3] + 0.84, row[2]]));
     beam(out, 'steel', bearings[0], bearings[1], 0.97, 0.71, color.steel);
     for (let k = 0; k < 2; k++) {
       const home = homes[k];
-      const head = atTower(whiteX(f) - 2.24, heightAt(f), Math.sign(home[2] - z) * thickness(f));
+      const head = atTower(atHeight(f), heightAt(f), Math.sign(home[2] - z) * radius(f)*.42);
       if (d >= 1) beam(out, 'steel', under(home), home, 0.82, 0.61, color.steel);
       beam(out, 'steel', home, head, cable, cable, color.yellow);
       if (d >= 2)

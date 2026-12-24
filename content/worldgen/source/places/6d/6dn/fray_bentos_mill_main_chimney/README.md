@@ -18,4 +18,4 @@ Original independent256m129x129field/16641heights/2rawtiles/datum18.2261m fixed 
 
 Qualla first26families/0conflicts. Previously cleared DOS process photos do not establish this chimney profile and remain unused here. Every photograph/figure/plan/diagram/image-derived description unused; only written builder construction and numerical original site/flue data. Whole independent chimney, not entiremill proxy; factory process/drying/recovery buildings and other structures remain separate and unresolved. Approximate2018phase, current eligibility false.
 
-Build: `node content/worldgen/source/places/6d/6dn/fray_bentos_mill_main_chimney/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 5348 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6d/6dn/fray_bentos_mill_main_chimney/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 5548 triangles; 4 materials; no embedded photographs.

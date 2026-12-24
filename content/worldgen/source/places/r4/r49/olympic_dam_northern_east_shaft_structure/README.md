@@ -20,4 +20,4 @@ Own512m129x129/16641height source field and four original tiles acquired before 
 
 Four complete authoredLODs retain whole upper/lower housings, main support, backstays, central guide and independent foundations. District adds intermediate structural members; street/closeup add bracing, platforms, estimated rails, stairs and small housing divisions. No exposed moving machinery, named hoist or exact equipment census claimed.
 
-Build: `node content/worldgen/source/places/r4/r49/olympic_dam_northern_east_shaft_structure/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2964 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r4/r49/olympic_dam_northern_east_shaft_structure/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3168 triangles; 4 materials; no embedded photographs.

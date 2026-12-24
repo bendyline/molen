@@ -23,6 +23,9 @@ function face(o, k, p, n) {
   }
   o.addConvexPolygon(k, 'palette:#ffffff', p, v, (q) => [q[0], q[1]], colors[k]);
 }
+function heightAt(value, x) {
+  return typeof value === 'function' ? value(x) : value;
+}
 function cap(o, k, R, y, up) {
   const b = new MeshBufferBuilder();
   if (
@@ -31,7 +34,7 @@ function cap(o, k, R, y, up) {
       'palette:#ffffff',
       R,
       [],
-      () => y,
+      (p) => heightAt(y, p[0]),
       [0, up, 0],
       (p) => p,
       colors[k],
@@ -63,10 +66,10 @@ function solid(o, k, R, y0, y1) {
       o,
       k,
       [
-        [a[0], y0, a[1]],
-        [b[0], y0, b[1]],
-        [b[0], y1, b[1]],
-        [a[0], y1, a[1]],
+        [a[0], heightAt(y0, a[0]), a[1]],
+        [b[0], heightAt(y0, b[0]), b[1]],
+        [b[0], heightAt(y1, b[0]), b[1]],
+        [a[0], heightAt(y1, a[0]), a[1]],
       ],
       [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
     );
@@ -85,17 +88,19 @@ export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
   const n = [6, 8, 12, 20][lod],
     R = P.nativeRing;
-  solid(o, 'deck', R, P.deckBottom, P.deckTop);
-  for (const p of P.piles)
-    cylinder(o, 'support', p, P.pileRadius, P.foundationBottom, P.deckBottom, n);
+  const top = (x) => P.deckTop + P.gradeAlongX * x;
+  const bottom = (x) => P.deckBottom + P.gradeAlongX * x;
+  solid(o, 'deck', R, bottom, top);
+  for (const p of P.piles) cylinder(o, 'support', p, P.pileRadius, P.foundationBottom, bottom, n);
   for (const p of P.bollards) {
-    cylinder(o, 'trim', p, P.bollardRadius, P.deckTop, P.deckTop + P.bollardHeight, n);
+    const base = top(p[0]);
+    cylinder(o, 'trim', p, P.bollardRadius, base, base + P.bollardHeight, n);
     if (lod > 0)
       beam(
         o,
         'trim',
-        [p[0] - 0.32, P.deckTop + 0.36, p[1]],
-        [p[0] + 0.32, P.deckTop + 0.36, p[1]],
+        [p[0] - 0.32, base + 0.36, p[1]],
+        [p[0] + 0.32, base + 0.36, p[1]],
         0.13,
         0.13,
         colors.trim,
@@ -108,8 +113,8 @@ export function buildHouse(o, _f, lod = 3) {
       beam(
         o,
         'trim',
-        [a[0], P.deckBottom + 0.12, a[1]],
-        [b[0], P.deckBottom + 0.12, b[1]],
+        [a[0], bottom(a[0]) + 0.12, a[1]],
+        [b[0], bottom(b[0]) + 0.12, b[1]],
         0.085,
         0.1,
         colors.trim,

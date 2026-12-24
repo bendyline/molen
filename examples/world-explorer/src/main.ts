@@ -1461,6 +1461,8 @@ async function main(): Promise<void> {
                     ),
                     landcoverPatches,
                     metersPerUnit,
+                    'landcover',
+                    viewingDate,
                   ),
                   content.airports,
                 ),
@@ -1471,6 +1473,7 @@ async function main(): Promise<void> {
                   landcoverPatches,
                   metersPerUnit,
                   'features',
+                  viewingDate,
                 ),
               },
             }
@@ -1688,6 +1691,9 @@ async function main(): Promise<void> {
         ),
         // Water and land cover also load for ground outside the view, and show as each is ready.
         independentLayers: EARTH_INDEPENDENT_LAYERS,
+        ...(siteGrading.minimumSurfaceResolution
+          ? { minimumSurfaceResolution: siteGrading.minimumSurfaceResolution }
+          : {}),
         ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
         ...(useWorker && params.get('elevationWorker') !== '0'
           ? {

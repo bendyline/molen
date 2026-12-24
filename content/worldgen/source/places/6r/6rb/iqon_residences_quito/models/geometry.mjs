@@ -48,8 +48,9 @@ function shell(out, outline, y0, y1, slot, shade, subdivide = false) {
     if (!subdivide) continue;
     const n = Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5.1);
     for (let j=0;j<n;j++) {
-      const x=a[0]+(b[0]-a[0])*j/n;
-      const z=a[1]+(b[1]-a[1])*j/n;
+      const t = i === 6 && j/n > .524 && j/n < .598 ? .514 : j/n;
+      const x=a[0]+(b[0]-a[0])*t;
+      const z=a[1]+(b[1]-a[1])*t;
       box(out,'body',[x-.18,y0,z-.19],[x+.18,y1,z+.19],pale);
     }
   }
@@ -111,6 +112,19 @@ function podium(out, detail) {
   cap(out,full,5.40,false);
   cap(out,full,9.43,true);
   arcadeFloor(out,detail);
+  if (detail===2) {
+    // Paired doors parallel to the inner arcade wall.
+    const a=walls[6],b=walls[7];
+    const point=(t,y,d)=>[a[0]+t*(b[0]-a[0])+d,y,a[1]+t*(b[1]-a[1])+d*.236];
+    const panel=(u,v,lo,hi,d,slot,tint)=>surface(out,slot,[point(u,lo,d),point(u,hi,d),point(v,hi,d),point(v,lo,d)],tint);
+    const lo=site.floor[10][1][1];
+    panel(.53,.591,lo-.04,lo+3.23,.06,'metal',iron);
+    for (const t of [.532,.561]) {
+      panel(t,t+.028,lo+.025,lo+3.08,.084,'glass',[.18,.26,.29]);
+      panel(t+.012,t+.014,lo+.90,lo+1.47,.117,'body',pale);
+    }
+    panel(.524,.598,lo+3.22,lo+3.4,.16,'body',pale);
+  }
 }
 
 function core(out, detail) {
@@ -129,7 +143,7 @@ function core(out, detail) {
   const c = profile.map(([x, z]) => [x * 0.999, 133, z * 0.999]);
   loft(out, 'glass', [a, b], glass);
   loft(out, 'body', [b, c], pale);
-  const count = detail === 2 ? 32 : detail === 1 ? 16 : 6;
+  const count = detail === 2 ? 32 : detail === 1 ? 16 : 5;
   for (let i = 0; i < count; i++) {
     const y = 9.53 + i * (123 / count);
     for (const [x0, x1, z] of [
@@ -144,7 +158,7 @@ function core(out, detail) {
       const y1 = y + 0.28;
       box(out, 'body', [-15.54, y, site.rearCoreZ - .15], [10.8, y1, site.rearCoreZ + .09], pale);
       if (detail === 2) {
-        for (const x of [-11.1, -8.2, -5.2, -2.2, 0.7, 3.7, 6.65, 9.5]) {
+        for (const x of [-11.1, -8.2, -5.2, -2.2, 0.7, 3.7, 9.5]) {
           box(out, 'metal', [x - 0.036, y1, site.rearCoreZ - .10], [x + 0.036, y + 3.49, site.rearCoreZ + .05], iron);
         }
       }

@@ -6,20 +6,22 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 
 export const surfaces = {
-  brick: { graph: 'brick', slot: 'wall', roughness: 0.87 },
+  brick: { graph: 'plaster_lime', slot: 'wall', roughness: 0.87 },
   stone: { graph: 'stone_sandstone', slot: 'foundation', roughness: 0.89 },
   paint: { graph: 'wood_plain', slot: 'trim', roughness: 0.75 },
   clock: { graph: 'metal_painted', slot: 'trim', roughness: 0.72 },
 };
-const masonry = rgb('ac7350');
-const warmBrick = rgb('ba8059');
-const stone = rgb('c5a988');
-const pale = rgb('e0dac1');
-const rail = rgb('e1dfce');
-const green = rgb('427255');
+const masonry = rgb('bd8d7d');
+const warmBrick = rgb('c29585');
+const stone = rgb('bcad99');
+const pale = rgb('e0d6c6');
+const rail = rgb('d7d3c3');
+const green = rgb('386653');
 const darkGreen = rgb('244d39');
 const dark = rgb('34302c');
-const faceWhite = rgb('f2eddd');
+const tealRoof = rgb('3a6560');
+const faceSlate = rgb('6b7775');
+const clockMark = rgb('dbd3c1');
 const spin = [
   ([x, y, z]) => [x, y, z],
   ([x, y, z]) => [z, y, -x],
@@ -58,7 +60,8 @@ function arch(out, turn, y, z, width, rise, detail) {
       [r, y, depth],
       ...Array.from({ length: count + 1 }, (_, i) => {
         const theta = (Math.PI * i) / count;
-        return [r * Math.cos(theta), spring + r * Math.sin(theta), depth];
+        const span = Math.cos(theta);
+        return [r * span, spring + r * (1.23 * Math.sin(theta) + 0.48 * (1 - Math.abs(span))), depth];
       }),
     ];
   }
@@ -80,28 +83,50 @@ function arch(out, turn, y, z, width, rise, detail) {
 }
 
 function clock(out, turn, detail) {
-  const y = 21.34;
-  const z = 1.35;
+  const y = 21.49;
+  const z = 1.43;
   const size = detail === 0 ? 10 : 22;
   const dial = (radius, depth) =>
     Array.from({ length: size }, (_, i) => {
       const theta = (2 * Math.PI * i) / size;
       return [radius * Math.cos(theta), y + radius * Math.sin(theta), depth];
     });
-  panel(out, 'clock', turn, dial(0.64, z), dark);
-  panel(out, 'clock', turn, dial(0.55, z + 0.025), faceWhite);
+  panel(out, 'clock', turn, dial(0.70, z), dark);
+  panel(out, 'clock', turn, dial(0.60, z + 0.025), faceSlate);
   for (const [x, dy] of [
     [-0.3, 0.21],
     [0.36, 0.28],
   ]) {
-    beam(out, 'clock', turn([0, y, z + 0.047]), turn([x, y + dy, z + 0.047]), 0.035, 0.015, dark);
+    beam(out, 'clock', turn([0, y, z + 0.047]), turn([x, y + dy, z + 0.047]), 0.035, 0.015, clockMark);
   }
   if (detail < 2) return;
   for (let i = 0; i < 12; i++) {
     const theta = (Math.PI * i) / 6;
     const at = (radius) =>
       turn([radius * Math.cos(theta), y + radius * Math.sin(theta), z + 0.044]);
-    beam(out, 'clock', at(0.43), at(0.5), 0.022, 0.012, dark);
+    beam(out, 'clock', at(0.46), at(0.54), 0.022, 0.012, clockMark);
+  }
+}
+
+function gallery(out, y, radius, detail) {
+  octagon(out, 'stone', [
+    [y - 0.43, radius - 0.34],
+    [y - 0.12, radius - 0.08],
+    [y, radius],
+    [y + 0.11, radius],
+  ], pale);
+  if (detail === 0) return;
+  const perimeter = radialRing(y + 0.68, radius - 0.09, radius - 0.09, 8, [0, 0], Math.PI / 8);
+  for (const [i, corner] of perimeter.entries()) {
+    const next = perimeter[(i + 1) % perimeter.length];
+    beam(out, 'paint', corner, next, 0.059, 0.057, darkGreen);
+    const posts = detail > 1 ? 4 : 2;
+    for (let j = 0; j < posts; j++) {
+      const t = j / posts;
+      const x = corner[0] + (next[0] - corner[0]) * t;
+      const z = corner[2] + (next[2] - corner[2]) * t;
+      beam(out, j === 0 ? 'stone' : 'paint', [x, y + 0.11, z], [x, y + 0.66, z], j === 0 ? 0.12 : 0.048, j === 0 ? 0.11 : 0.046, j === 0 ? rail : darkGreen);
+    }
   }
 }
 
@@ -121,8 +146,36 @@ function build(out, detail) {
     'brick',
     [
       [0.62, 1.71],
-      [11.82, 1.63],
-      [12.65, 1.47],
+      [7.36, 1.74],
+      [8.43, 1.65],
+    ],
+    masonry,
+  );
+  octagon(
+    out,
+    'brick',
+    [
+      [8.12, 1.62],
+      [14.51, 1.52],
+    ],
+    warmBrick,
+  );
+  octagon(
+    out,
+    'brick',
+    [
+      [14.24, 1.48],
+      [19.57, 1.46],
+    ],
+    warmBrick,
+  );
+  octagon(
+    out,
+    'brick',
+    [
+      [19.29, 1.48],
+      [22.63, 1.45],
+      [23.15, 1.53],
     ],
     masonry,
   );
@@ -130,69 +183,10 @@ function build(out, detail) {
     out,
     'stone',
     [
-      [10.92, 1.64],
-      [11.1, 1.72],
-      [11.33, 1.64],
-    ],
-    pale,
-  );
-  octagon(
-    out,
-    'brick',
-    [
-      [12.6, 1.51],
-      [16.33, 1.49],
-    ],
-    warmBrick,
-  );
-  octagon(
-    out,
-    'stone',
-    [
-      [16.15, 1.49],
-      [16.58, 1.77],
-      [16.85, 1.96],
-      [17.04, 1.96],
-    ],
-    pale,
-  );
-  octagon(
-    out,
-    'brick',
-    [
-      [16.98, 1.45],
-      [19.12, 1.43],
-      [19.52, 1.3],
-    ],
-    warmBrick,
-  );
-  octagon(
-    out,
-    'stone',
-    [
-      [18.0, 1.86],
-      [18.13, 1.88],
-      [18.23, 1.81],
-    ],
-    rail,
-  );
-  octagon(
-    out,
-    'brick',
-    [
-      [19.36, 1.43],
-      [22.63, 1.4],
-      [23.02, 1.29],
-    ],
-    masonry,
-  );
-  octagon(
-    out,
-    'stone',
-    [
-      [22.61, 1.43],
-      [22.8, 1.52],
-      [23.05, 1.29],
+      [22.77, 1.48],
+      [23.22, 1.94],
+      [23.51, 1.96],
+      [23.68, 1.63],
     ],
     pale,
   );
@@ -200,53 +194,44 @@ function build(out, detail) {
     out,
     'stone',
     [
-      [22.95, 0.94],
-      [24.1, 0.9],
+      [23.56, 1.28],
+      [23.79, 1.29],
     ],
     stone,
   );
   octagon(
     out,
-    'stone',
+    'clock',
     [
-      [24.0, 1.05],
-      [24.28, 1.07],
-      [24.62, 0.98],
-      [25.02, 0.76],
-      [25.34, 0.42],
-      [25.6, 0.13],
+      [23.76, 1.28],
+      [24.19, 1.23],
+      [24.67, 0.96],
+      [25.02, 0.65],
+      [25.27, 0.31],
+      [25.43, 0.12],
     ],
-    pale,
+    tealRoof,
   );
   octagon(
     out,
     'clock',
     [
-      [25.5, 0.12],
+      [25.38, 0.12],
       [25.83, 0.12],
       [26, 0.03],
     ],
     dark,
   );
+  gallery(out, 8.25, 1.96, detail);
+  gallery(out, 14.39, 1.87, detail);
+  gallery(out, 19.48, 1.68, detail);
   for (const turn of spin) {
-    arch(out, turn, 13.04, 1.4, 1.13, 1.12, detail);
+    if (detail > 0) arch(out, turn, 9.07, 1.53, 0.94, 1.59, detail);
+    arch(out, turn, 15.13, 1.40, 0.92, 1.42, detail);
     clock(out, turn, detail);
-    if (detail === 0) continue;
-    for (const x of [-0.56, -0.28, 0, 0.28, 0.56]) {
-      beam(out, 'stone', turn([x, 17.0, 1.69]), turn([x, 18.1, 1.69]), 0.07, 0.065, rail);
-    }
-    if (detail > 1) {
-      for (const y of [3.5, 7.8]) arch(out, turn, y, 1.56, 0.43, 0.72, detail);
-      arch(out, turn, 23.13, 0.81, 0.44, 0.34, detail);
-    }
   }
   if (detail > 2) {
-    arch(out, spin[0], 0.63, 1.58, 0.92, 1.71, detail);
-    for (const turn of spin) {
-      for (const y of [2.42, 8.66, 12.86]) {
-        beam(out, 'brick', turn([-0.74, y, 1.61]), turn([0.74, y, 1.61]), 0.045, 0.045, warmBrick);
-      }
-    }
+    arch(out, spin[0], 0.65, 1.61, 1.28, 1.86, detail);
   }
 }
 

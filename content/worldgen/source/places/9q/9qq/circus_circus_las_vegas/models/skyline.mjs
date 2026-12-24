@@ -1,4 +1,4 @@
-// Skyline geometry sha256:0139c99593afb196369b4fd5f98831c086792897abdf588b5cf61bc4fee64258
+// Skyline geometry sha256:ad9fbba217103a26c598043fe0343e1780ac725728d1a30efd144e8c867cbc2b
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'circus_circus_las_vegas');

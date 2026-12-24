@@ -4,6 +4,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { beamPath } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import fit from '../map-frame.json' with { type: 'json' };
 
@@ -16,14 +17,14 @@ export const surfaces = {
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.67 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.34, metallic: 0.16 },
 };
-const gray = rgb('b2b9ab');
+const gray = rgb('b6b0a5');
 const light = rgb('d8d5c1');
 const white = rgb('e4deca');
 const base = rgb('adafa1');
-const slate = rgb('65756d');
-const green = rgb('5e8373');
-const rail = rgb('404d46');
-const glass = rgb('506762');
+const slate = rgb('494b57');
+const green = rgb('729386');
+const rail = rgb('587468');
+const glass = rgb('627473');
 
 function extents(ring) {
   return [
@@ -100,26 +101,79 @@ function windowSide(out, x, z, y, w, h, dir, detail) {
   }
 }
 
+function frontCentre(out, z, detail) {
+  const x = 0.66;
+  const recess = z + 0.029;
+  const half = 1.13;
+  const sill = 4.24;
+  const spring = 5.43;
+  const slices = detail ? 10 : 6;
+  const points = Array.from({ length: slices + 1 }, (_, i) => {
+    const angle = (i * Math.PI) / slices;
+    return [x + Math.cos(angle) * half, spring + Math.sin(angle) * 0.99, recess];
+  });
+  const [right] = points;
+  const left = points.at(-1);
+  quad4(out, 'glass', [x - half, sill, recess], [x + half, sill, recess], right, left, glass);
+  for (let i = 0; i < slices; i++) {
+    tri(out, 'glass', [x, spring, recess], points[i], points[i + 1], glass);
+  }
+  beamPath(out, 'pale', [[right[0], sill, recess], ...points, [left[0], sill, recess]], 0.16, 0.07, light);
+  if (detail) {
+    for (const [offset, top] of [[-0.55, 6.25], [0, 6.41], [0.55, 6.25]]) {
+      block(out, 'metal', [x + offset - 0.029, recess + 0.006, x + offset + 0.029, recess + 0.045], sill, top, rail);
+    }
+    block(out, 'metal', [x - half, recess + 0.011, x + half, recess + 0.05], spring - 0.026, spring + 0.026, rail);
+  }
+
+  const pedimentBase = 7.1;
+  const ornamentX = 2.67;
+  const trimZ = z + 0.185;
+  const a = [x - ornamentX, pedimentBase, trimZ];
+  const b = [x + ornamentX, pedimentBase, trimZ];
+  const tip = [x, 7.96, trimZ];
+  tri(out, 'wall', a, b, tip, gray);
+  beamPath(out, 'copper', [a, tip, b], 0.18, 0.24, green);
+  const crestZ = z - 0.32;
+  const backZ = z - 2.02;
+  const crestY = 8.09;
+  const shoulder = 2.43;
+  const arch = Array.from({ length: slices + 1 }, (_, i) => {
+    const angle = (i * Math.PI) / slices;
+    return [x + Math.cos(angle) * shoulder, crestY + Math.sin(angle) * 1.08, crestZ];
+  });
+  const datum = [x, 7.43, crestZ];
+  for (let i = 0; i < slices; i++) {
+    const [a, b] = arch.slice(i, i + 2);
+    tri(out, 'slate', datum, a, b, slate);
+    const setback = ([cx, cy]) => [cx, cy - 0.22, backZ];
+    quad4(out, 'slate', a, setback(a), setback(b), b, slate);
+  }
+  beamPath(out, 'copper', arch, 0.13, 0.16, green);
+  block(out, 'copper', [x - 0.33, backZ - 0.43, x + 0.33, backZ + 0.28], 8.57, 10.15, green);
+  block(out, 'metal', [x - 0.41, backZ - 0.51, x + 0.41, backZ + 0.36], 10.14, 10.26, rail);
+}
+
 function mainBlock(out, detail) {
   const limits = extents(fit.core);
   const [ax, az, bx, bz] = limits;
   block(out, 'base', limits, fit.footing, 0.49, base);
   block(out, 'wall', limits, 0.49, 7.16, gray);
   band(out, limits, 0.4, 0.1, white);
-  band(out, limits, 3.39, 0.08, light);
-  band(out, limits, 7.02, 0.21, white);
+  band(out, limits, 3.39, 0.08, green);
+  band(out, limits, 7.02, 0.21, green);
   hip(out, limits, 7.16, 3.22, 0.37, slate);
+  frontCentre(out, bz, detail);
   for (const railX of [-5.63, 6.07]) {
     block(out, 'copper', [railX - 0.29, -2.5, railX + 0.29, -1.95], 9.45, 11.18, green);
     block(out, 'metal', [railX - 0.38, -2.58, railX + 0.38, -1.86], 11.04, 11.18, rail);
   }
   if (!detail) return;
-  for (const x of [-7.35, -5.13, 0.66, 5.62, 8.89])
+  for (const x of [-7.35, -5.13, 5.62, 8.89])
     for (const [y, h] of [
       [0.92, 2.12],
       [4.03, 2.17],
     ]) {
-      if (x === 0.66 && y === 0.92) continue;
       windowFront(out, x, bz + 0.01, y, 1.07, h, 1, detail);
     }
   for (const x of [-8.19, -5.8, 6.65, 8.98])
@@ -159,35 +213,50 @@ function cornerTower(out, detail) {
   const body = shape(2.67, 0.05),
     upper = shape(2.67, 9.16);
   strip(body, upper, 'wall', gray);
+  strip(shape(2.69, 0.055), shape(2.69, 0.49), 'pale', white);
+  strip(shape(2.77, 3.39), shape(2.77, 3.54), 'copper', green);
   strip(shape(2.77, 7.1), shape(2.77, 7.33), 'pale', light);
-  strip(shape(2.83, 9.04), shape(2.89, 9.34), 'pale', white);
-  const rings = [
-    shape(2.87, 9.33),
-    shape(2.48, 10.49),
-    shape(1.61, 11.6),
-    shape(1.14, 12.52),
-    shape(0.46, 13.28),
-  ];
-  for (let i = 0; i < rings.length - 1; i++) strip(rings[i], rings[i + 1], 'copper', green);
+  strip(shape(2.83, 9.04), shape(2.89, 9.34), 'copper', green);
+  const eave = shape(2.89, 9.34);
   const top = [cx, 14.02, cz];
-  for (let i = 0; i < count; i++)
-    tri(out, 'copper', rings.at(-1)[(i + 1) % count], rings.at(-1)[i], top, green);
+  for (let i = 0; i < count; i++) {
+    const next = eave[(i + 1) % count];
+    tri(out, 'slate', next, eave[i], top, slate);
+    const rib = (a, b, offset) => [
+      a[0] + (b[0] - a[0]) * offset,
+      a[1] + 0.034,
+      a[2] + (b[2] - a[2]) * offset,
+    ];
+    const ribTop = [cx, top[1] + 0.034, cz];
+    tri(out, 'copper', rib(next, eave[i], 0), rib(next, eave[i], 0.055), ribTop, green);
+    tri(out, 'copper', rib(eave[i], next, 0.055), rib(eave[i], next, 0), ribTop, green);
+    const mid = ((i + 1) * 2 * Math.PI) / count;
+    const at = (t, y, depth) => [
+      cx + Math.cos(mid) * depth - Math.sin(mid) * t,
+      8.25 + y,
+      cz + Math.sin(mid) * depth + Math.cos(mid) * t,
+    ];
+    const divisions = detail ? 10 : 6;
+    const radial = (j, radius, depth) => {
+      const angle = (j * 2 * Math.PI) / divisions;
+      return at(radius * Math.cos(angle), radius * Math.sin(angle), depth);
+    };
+    for (let j = 0; j < divisions; j++) {
+      tri(out, 'glass', at(0, 0, 2.501), radial(j + 1, 0.37, 2.501), radial(j, 0.37, 2.501), glass);
+      quad4(out, 'pale', radial(j, 0.37, 2.506), radial(j + 1, 0.37, 2.506), radial(j + 1, 0.47, 2.516), radial(j, 0.47, 2.516), light);
+    }
+  }
   block(out, 'metal', [cx - 0.035, cz - 0.035, cx + 0.035, cz + 0.035], 13.98, 14.43, rail);
   if (!detail) return;
   for (let i = 0; i < count; i++) {
     const a = ((i + 1) * 2 * Math.PI) / count,
       mid = [Math.cos(a), Math.sin(a)];
-    for (const [y, h, w] of [
-      [4.0, 2.2, 1.08],
-      [7.72, 1.0, 0.76],
-    ]) {
-      const p = (side, v, r) => [
-        cx + mid[0] * r - (mid[1] * side * w) / 2,
-        v,
-        cz + mid[1] * r + (mid[0] * side * w) / 2,
-      ];
-      quad4(out, 'glass', p(1, y, 2.5), p(-1, y, 2.5), p(-1, y + h, 2.5), p(1, y + h, 2.5), glass);
-    }
+    const p = (side, y) => [
+      cx + mid[0] * 2.5 - mid[1] * side * 0.54,
+      y,
+      cz + mid[1] * 2.5 + mid[0] * side * 0.54,
+    ];
+    quad4(out, 'glass', p(1, 4), p(-1, 4), p(-1, 6.2), p(1, 6.2), glass);
   }
 }
 

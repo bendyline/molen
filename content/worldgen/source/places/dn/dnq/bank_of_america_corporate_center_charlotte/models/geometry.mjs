@@ -59,7 +59,7 @@ function doorFace(out,detail,a,b){
   const lo=atZ(-half),hi=atZ(half);
   wall(out,'granite',a,lo,base.bottom,baseTop,c.rose);
   wall(out,'granite',hi,b,base.bottom,baseTop,c.rose);
-  wall(out,'granite',lo,hi,base.bottom,floor-.017,c.base);
+  wall(out,'granite',lo,hi,base.bottom,floor,c.base);
   wall(out,'granite',lo,hi,top,baseTop,c.roseLight);
   const back=[atZ(-half,-1.82),atZ(half,-1.82)];
   wall(out,'granite',lo,back[0],floor,top,c.stoneShade);
@@ -72,6 +72,7 @@ function doorFace(out,detail,a,b){
     const s=len*i/6,e=len*(i+1)/6;
     panel(out,'glass',at,s+.10,e-.10,floor+.11,top-.18,i%3===0?c.teal:c.pane,.047);
     if(detail>0){
+      panel(out,'frame',at,(s+e)/2-.042,(s+e)/2+.042,floor+.08,floor+3.08,c.steel,.096);
       panel(out,'frame',at,s+.10,e-.10,floor+3.08,floor+3.24,c.metal,.071);
       panel(out,'frame',at,s+.10,e-.10,top-1.26,top-1.14,c.metal,.071);
     }
@@ -94,7 +95,13 @@ function doorFace(out,detail,a,b){
       const l=mix(a,d,t),r=mix(b,e,t),l2=mix(a,d,u),r2=mix(b,e,u);
       const l0=[l[0],l2[1],z],r0=[r[0],r2[1],q];
       face(out,'trim',[l0,r0,r2,l2],c.walk,true);
-      face(out,'granite',[l,r,r0,l0],c.stoneShade);
+      // The podium face already closes the top riser between the jambs.
+      if(j>0)face(out,'granite',[l,r,r0,l0],c.stoneShade);
+      if(detail>0){
+        const skirt=pt=>[pt[0],base.bottom,pt[2]];
+        if(i===1)face(out,'granite',[skirt(l0),l0,l2,skirt(l2)],c.stoneShade);
+        if(i===marks.length-1)face(out,'granite',[skirt(r2),r2,r0,skirt(r0)],c.stoneShade);
+      }
       if(j===count-1)face(out,'granite',[[x,r2[1]-.32,q],[x,l2[1]-.32,z],l2,r2],c.stoneShade);
     }
   }
@@ -138,24 +145,24 @@ function shaft(out,detail){
       const a=-1+2*k/slices,b=-1+2*(k+1)/slices;
       for(let i=1;i<rows.length;i++)
         panel(out,'glass',at,a,b,rows[i-1],rows[i],k%5===1?c.teal:k%4===2?c.blue:c.pane,0);
-      const m=a+.005,w=.0105;
+      const m=a+.008,w=.016;
       for(let i=1;i<rows.length;i++){
         const low=rows[i-1],high=rows[i];
         panel(out,'granite',at,m-w,m+w,low,high,c.roseLight,.051);
         if(detail>0){
           const width=.033;
-          panel(out,'granite',at,a+width,a+width*2.1,low,high,c.stoneShade,.079);
+          panel(out,'granite',at,a+width,a+width*2.1,low,high,c.rose,.079);
           if(detail>1)panel(out,'granite',at,b-width*.74,b-width*.36,low,high,c.rose,.063);
         }
       }
     }
     if(detail>0){
-      const storyMark=detail===1?6:detail===2?2:1;
+      const storyMark=detail===1?6:1;
       for(let story=storyMark;story<49;story+=storyMark){
         const y=baseTop+story*3.752;
         for(let i=0;i<slices;i++){
           const x=-1+2*i/slices,X=-1+2*(i+1)/slices;
-          panel(out,'frame',at,x+.016,X-.013,y-.185,y+.075,c.metal,.018);
+          panel(out,'granite',at,x,X,y-.62,y+.36,c.roseLight,.104);
           if(detail>2&&story%5===2)
             panel(out,'glass',at,x+.019,X-.017,y+.12,y+2.98,story%2===0?c.teal:c.blue,.021);
         }

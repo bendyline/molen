@@ -7,6 +7,7 @@ import type {
 import {
   Heightfield,
   type TerrainPackageDescriptor,
+  type TerrainPyramidDescriptor,
   wgs84ToWorld,
 } from '@bendyline/molen-terrain/kernel';
 import { expect, it } from 'vitest';
@@ -17,6 +18,100 @@ import {
   createEarthSiteGradingStages,
   readEarthSiteGrades,
 } from '../src/client/site-grades';
+
+it('limits requested site mesh spacing to covered tiles, active dates and supported levels', () => {
+  const site = {
+    anchor: [114.2177099152074, 22.357805166043583],
+    heading: 0,
+    bounds: [-32, -32, 32, 32],
+    elevation: 575,
+    blend: 44,
+    surfaceSpacing: 18,
+    validFrom: '2019-01-01',
+    validUntil: '2021-01-01',
+  };
+  const read = (spacing: number | undefined) =>
+    readEarthSiteGrades({
+      format: 'molen/earth-site-grades@1',
+      sites: [{ ...site, surfaceSpacing: spacing }],
+    });
+  const terrain = {
+    coordinateSpace: { kind: 'geospatial' },
+    features: { profile: 'protomaps-basemap@1' },
+  } as TerrainPackageDescriptor;
+  const resolution = (spacing: number | undefined, date = '2020-03-04') =>
+    createEarthSiteGradingStages(read(spacing), terrain, date).minimumSurfaceResolution;
+  expect(resolution(undefined)).toBeUndefined();
+  expect(resolution(18, '2018-12-31')).toBeUndefined();
+  for (const value of [0, -1, 23, Number.NaN]) expect(() => read(value)).toThrow();
+  const select = resolution(18);
+  for (const scale of [1, 0.925]) {
+    const half = Math.PI * 6378137 * scale;
+    const pyramid = {
+      origin: [-half, -half],
+      rootSize: 2 * half,
+      tileResolution: 257,
+      metersPerUnit: scale,
+    } as TerrainPyramidDescriptor;
+    expect(select?.(pyramid, { level: 12, x: 3347, z: 1786 })).toBeUndefined();
+    expect(select?.(pyramid, { level: 13, x: 6695, z: 3573 })).toBe(257);
+    expect(select?.(pyramid, { level: 14, x: 13390, z: 7147 })).toBe(129);
+    expect(select?.(pyramid, { level: 15, x: 26780, z: 14295 })).toBe(65);
+    expect(select?.(pyramid, { level: 15, x: 26781, z: 14295 })).toBeUndefined();
+  }
+});
+
+it('places new mesh vertices outside the grade on the original coarse triangles', async () => {
+  const terrain = {
+    coordinateSpace: { kind: 'geospatial' },
+    features: { profile: 'protomaps-basemap@1' },
+  } as TerrainPackageDescriptor;
+  const grade = createEarthSiteGradingStages(
+    [
+      {
+        anchor: [0, 0],
+        heading: 0,
+        bounds: [-2, -2, 2, 2],
+        elevation: 30,
+        blend: 8,
+        surfaceSpacing: 4,
+      },
+    ],
+    terrain,
+  ).afterRoads;
+  const samples = new Float32Array(33 * 33).fill(0.1);
+  samples[4 * 33 + 4] = 0.8;
+  samples[5 * 33 + 5] = 0.7;
+  const heightfield = new Heightfield(samples, 33, 33, {
+    origin: [-32, -32],
+    worldSize: [64, 64],
+    height: { min: 0, max: 100 },
+  });
+  const context = {
+    heightfield,
+    origin: [-32, -32],
+    tileSize: 64,
+    baseSurfaceResolution: 5,
+    surfaceResolution: 17,
+    pyramid: { metersPerUnit: 1 },
+    signal: new AbortController().signal,
+  } as TerrainPyramidTileLayerContext;
+  const fitted = await grade?.(context, { load: async () => undefined });
+  expect(fitted?.sampleHeight(0, 0)).toBeCloseTo(30);
+  expect(fitted?.sampleHeight(-24, -24)).toBeCloseTo(10);
+  expect(fitted?.sampleHeight(-22, -22)).toBeCloseTo(70);
+  expect(heightfield.sampleHeight(-24, -24)).toBeCloseTo(80);
+  const fields: Heightfield[] = [];
+  const composed = composeEarthGroundGrading(undefined, undefined, grade);
+  const surface = await composed?.(
+    { ...context, retainSampleHeightfield: (field) => fields.push(field) },
+    { load: async () => undefined },
+  );
+  expect(surface?.sampleHeight(-24, -24)).toBeCloseTo(10);
+  expect(fields).toHaveLength(1);
+  expect(fields[0]?.sampleHeight(-24, -24)).toBeCloseTo(80);
+  expect(fields[0]?.sampleHeight(0, 0)).toBeCloseTo(30);
+});
 
 it('grades the mapped embankment consistently across tile joins and keeps the surrounding terrain', async () => {
   const path = 'terrain/site-grades.json';

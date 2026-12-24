@@ -1,4 +1,14 @@
-# Haas–Lilienthal House placement evidence
+# Franklin Street entrance review
+
+2026-12-24 for the May 23, 2015 exterior. The dated preview shows the May exterior. Its approximate appearance window ends before the recorded November repaint completion. The modern paint scheme is outside this reconstruction.
+
+Both Franklin-facing flights now stand inside the road edge. The intermediate passage gives access to the ten upper steps and the recessed porch. Entrance depths, riser heights, cheek shapes and the porch support are approximate. The 0.51 m model lift accounts for the drawn pavement above the source datum. The previous draft reached into Franklin Street. Both flights now face the road and land on the near sidewalk. At all thirteen centerline probes the passage remains at 1.31 m above the model datum. All eight lower and ten upper steps are exposed on axis in both native modes. The transition is measured from mesh surfaces. No collision walk or interior access is claimed.
+
+Daderot’s CC0 May 2015 originals show pale trim against cool grey-blue lap siding and shingles, red brick and a darker turret cap. These relationships hold across the street and district captures. The HABS east front and three southeast details show a flared lower run and narrower upper stair facing Franklin, with a lateral landing and the door under the gabled porch. The new eight and ten rises follow that record. The 2.97 m recess and 1.04 m landing depth are estimates inside the mapped porch projection. The rear roof, carved trim and exact heights remain simplified.
+
+The revised toe is 8.13275 m from the road centerline and 0.0873 m from the mapped near sidewalk. Approximate bare-earth seat for the historical Franklin steps. The USGS quarter-meter DEM rises 0.120 m from the approach reference to the near sidewalk. Add to the 70.357 m Terrarium datum and round within 0.02 m to match the 70.46 m High-mode surface beneath the pavement. Limit the core to the lower run and nearest grid vertices. Fade at two source pixels on either side. The archived model footprint, heading, cutout and source field stay unchanged. The paired native captures and measured stair profiles are recorded in [the placement report](../placement-report.json).
+
+## Before the stair repair
 
 Sources consulted on 2026-12-17.
 
@@ -17,4 +27,3 @@ The existing May 2015 originals DSC04914 and DSC04917 are Daderot’s photograph
 The model depicts the distinctly lighter ornamental trim in the May 2015 photographic record. The restoration contractor states in its published project summary that the repainted facade reopened on November 18, 2015. The National Trust’s written account documents the palette in the restoration completed in 2018. Those publications supply dates, written restoration facts and institutional attribution. The placement still has preview status and the present-day palette remains unverified for the model.
 
 [Restoration contractor’s written account](https://teevan.com/our-work/cases/haas-lilienthal-house/), [National Trust’s written restoration account](https://savingplaces.org/stories/haas-lilienthal-san-francisco-victorian).
-

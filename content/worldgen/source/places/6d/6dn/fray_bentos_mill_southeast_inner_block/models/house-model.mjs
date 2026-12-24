@@ -142,15 +142,21 @@ export function buildHouse(o, _frame, lod = 3) {
     if (i === P.entryEdge) {
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: L * P.serviceDoorCenterFraction - P.serviceDoorWidth / 2,
+          x1: L * P.serviceDoorCenterFraction + P.serviceDoorWidth / 2,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        {
+          x0: L * P.personnelDoorCenterFraction - 0.6,
+          x1: L * P.personnelDoorCenterFraction + 0.6,
+          y0: P.floor,
+          y1: P.floor + 2.4,
+          kind: 'door',
+        },
       );
-    } else if (L >= 12) {
+    } else if (P.louverCensus && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);

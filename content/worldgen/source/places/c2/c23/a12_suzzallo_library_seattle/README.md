@@ -5,7 +5,7 @@ Collegiate Gothic library on Red Square: the 1926 west wing with eleven tall poi
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a12_suzzallo_library_seattle/models/generate-suzzallo-library.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 12127 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 12946 triangles,
 8 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a12_suzzallo_library_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 

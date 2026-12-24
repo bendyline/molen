@@ -27,6 +27,8 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
+import rightField from '../right-field-controls.json' with { type: 'json' };
+
 const col = {
   brick: rgb('8f4c3a'),
   brickDark: rgb('7b4032'),
@@ -754,7 +756,16 @@ function bleachers(out, d) {
 
 // ---- Outer building: brick facade with arched bays, rotunda ---------------------------------------
 function building(out, d) {
-  extrude(out, 'brick', OUTER, -1, 15, col.brick, {
+  // This is a ground-level passage. Preserve every slab, parapet and roof above it.
+  const passageHead = 6.7;
+  if (d > 1) {
+    extrude(out, 'brick', rightField.outerWithPassage, -1, passageHead, col.brick, {
+      holes: [INNER],
+      top: false,
+    });
+    out.addCap('deck', REF, outwardRing(rightField.room), [], () => passageHead, [0, -1, 0], (p) => p, col.concreteShade);
+  }
+  extrude(out, 'brick', OUTER, d > 1 ? passageHead : -1, 15, col.brick, {
     holes: [INNER],
     topSlot: 'deck',
     topColor: col.deck,
@@ -769,8 +780,12 @@ function building(out, d) {
     if (F.length < 3) continue;
     const low = a[1] < -95 && b[1] < -95 && Math.max(a[0], b[0]) <= 64.5;
     const topY = low ? 15 : 20;
+    const [west, east] = rightField.portal;
+    const onPortalWall = d > 1 && a[1] > 103 && b[1] > 103 && Math.min(a[0], b[0]) < west && Math.max(a[0], b[0]) > east;
+    const portal = onPortalWall ? [west, east].map((x) => ((x - a[0]) * F.length) / (b[0] - a[0])).sort((left, right) => left - right) : undefined;
     if (d > 0) {
-      fbox(out, 'brick', F, 0, F.length, -1, 1.6, 0, 0.3, col.blond);
+      const baseSpans = portal ? [[0, portal[0]], [portal[1], F.length]] : [[0, F.length]];
+      for (const [start, end] of baseSpans) fbox(out, 'brick', F, start, end, -1, 1.6, 0, 0.3, col.blond);
       fbox(out, 'brick', F, 0, F.length, topY - 1.1, topY, 0, 0.6, col.blond);
     }
     if (d > 1) fbox(out, 'brick', F, 0, F.length, 11.6, 12.2, 0, 0.25, col.blond);
@@ -790,7 +805,8 @@ function building(out, d) {
         const ang = (s / turns) * Math.PI;
         arch.push(F.P(u + half * Math.cos(ang), spring + half * Math.sin(ang), 0.05));
       }
-      face(out, 'glass', arch, col.opening, outN);
+      const crossesPortal = portal && u + half > portal[0] && u - half < portal[1];
+      if (!crossesPortal) face(out, 'glass', arch, col.opening, outN);
       if (d === 0) continue;
       if (d > 1)
         fbox(
@@ -818,45 +834,67 @@ function building(out, d) {
           col.glass,
           outN,
         );
-      if (j > 0 && d > 1)
-        fbox(out, 'brick', F, j * bw - 0.6, j * bw + 0.6, -1, topY - 1.1, 0, 0.45, col.brickDark);
+      const pilaster = j * bw;
+      if (j > 0 && d > 1 && (!portal || pilaster + 0.6 <= portal[0] || pilaster - 0.6 >= portal[1]))
+        fbox(out, 'brick', F, pilaster - 0.6, pilaster + 0.6, -1, topY - 1.1, 0, 0.45, col.brickDark);
     }
   }
-  // Home-plate rotunda on the First Avenue / Edgar Martinez corner.
-  const R = [-97, 88];
-  const sides = [10, 16, 24, 24][d];
-  tower(out, 'brick', R, 17, sides, -1, 24, col.brick, { topSlot: 'deck', topColor: col.deck });
-  if (d > 0) {
-    tower(out, 'brick', R, 17.6, sides, 22.6, 24.4, col.blond, {
-      topSlot: 'deck',
-      topColor: col.deck,
-    });
-    tower(out, 'brick', R, 17.3, sides, -1, 1.8, col.blond, { top: false });
+  if (d > 1) rightFieldArrival(out, d);
+  homePlateRotunda(out, d);
+}
+
+/** Recessed covered entrance and separate main-concourse sill at the mapped Right Field gate. */
+function rightFieldArrival(out, d) {
+  const [x, z] = rightField.entrance;
+  const side = 2.65;
+  const plusZ = 104.75;
+  const y = rightField.sillY;
+  const toeY = y + 0.37;
+  const strip = [[x - side, y, z], [x + side, y, z], [x + side, toeY, plusZ], [x - side, toeY, plusZ]];
+  face(out, 'deck', strip, col.concrete, [0, 1, 0]);
+  for (let i = 0; i < strip.length; i++) {
+    const a = strip[i], b = strip[(i + 1) % strip.length];
+    face(out, 'concrete', [b, a, [a[0], -0.65, a[2]], [b[0], -0.65, b[2]]], col.concreteShade);
   }
-  lathe(
-    out,
-    'steel',
-    R,
-    [[24.4, 16.2, 16.2], [27.6, 9.5, 9.5], ...(d === 0 ? [] : [[28.4, 4.5, 4.5]])],
-    sides,
-    col.steel,
-  );
-  for (const a of d < 2 ? [] : [75, 105, 135, 165, 195]) {
-    const ang = a * deg;
-    const F = facade(
-      [R[0] + 17 * Math.cos(ang), R[1] + 17 * Math.sin(ang)],
-      [Math.sin(ang), -Math.cos(ang)],
-    );
-    opening(out, F, 0, a === 135 ? 0 : 4, 4.4, a === 135 ? 17 : 14, {
-      head: 'round',
-      glassSlot: 'glass',
-      frameSlot: 'steel',
-      glass: a === 135 ? col.opening : col.glass,
-      frame: col.steel,
-      frameWidth: 0.5,
-      frameDepth: 0.35,
-      sill: false,
-    });
+  const f = facade([x - 2, z + 0.57], [1, -0.2614]);
+  opening(out, f, 2.07, y + 0.019, rightField.northGateWidth, 3.0, {
+    frameSlot: 'steel', frame: col.steel, glass: col.opening, mullions: d > 1 ? 3 : 1,
+    frameWidth: 0.11, frameDepth: 0.08, sill: false,
+  });
+}
+
+/** Glazed upper drum over grade-level doors, under the shallow circular eave. */
+function homePlateRotunda(out, d) {
+  const center = [-97, 88];
+  const sides = [10, 14, 20, 24][d];
+  tower(out, 'concrete', center, 17.6, sides, 23.0, 24.0, col.blond, {
+    topSlot: 'deck',
+    topColor: col.deck,
+  });
+  const levels = Array.from({ length: sides + 1 }, (_, i) => (i / sides) * Math.PI * 2);
+  for (let i = 0; i < sides; i++) {
+    const a = along(center, levels[i], 17);
+    const b = along(center, levels[i + 1], 17);
+    const normal = [Math.cos((levels[i] + levels[i + 1]) / 2), 0, Math.sin((levels[i] + levels[i + 1]) / 2)];
+    const panel = (slot, start, end, bottom, top, color) => {
+      const left = lerp2(a, b, start);
+      const right = lerp2(a, b, end);
+      face(out, slot, [p3(left, bottom), p3(right, bottom), p3(right, top), p3(left, top)], color, normal);
+    };
+    if (d < 2) {
+      panel('brick', 0, 1, -1, 5.6, col.brick);
+      panel('glass', 0, 1, 5.6, 23, col.glass);
+      continue;
+    }
+    panel('concrete', 0, 0.16, -1, 5.6, col.blond);
+    panel('glass', 0.16, 1, -1, 4.65, col.opening);
+    panel('steel', 0.16, 1, 4.65, 5.6, col.steel);
+    panel('brick', 0, 0.16, 5.6, 23, col.brick);
+    panel('glass', 0.16, 1, 5.6, 12.25, col.glass);
+    panel('steel', 0.16, 1, 12.25, 13.0, col.steel);
+    panel('glass', 0.16, 1, 13.0, 18.3, col.glass);
+    panel('steel', 0.16, 1, 18.3, 19.05, col.steel);
+    panel('glass', 0.16, 1, 19.05, 23, col.glass);
   }
 }
 

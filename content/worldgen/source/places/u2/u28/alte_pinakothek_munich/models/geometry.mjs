@@ -13,8 +13,8 @@ export const surfaces={
  oak:{localRef:'palette:#50382a',name:'wood entrance doors',slot:'door',baseColorFactor:[.57,.47,.37,1],roughness:.83},
 };
 const c={
- original:[.94,.746,.492],west:[.872,.66,.427],north:[.96,.765,.535],repair:[.838,.495,.365],
- seam:[.88,.561,.421],sand:[.567,.582,.518],darkSand:[.487,.506,.452],trim:[.756,.749,.656],
+ original:[.94,.746,.492],west:[.872,.66,.427],north:[.96,.765,.535],repair:[.882,.697,.574],
+ seam:[.887,.674,.531],sand:[.567,.582,.518],darkSand:[.487,.506,.452],trim:[.756,.749,.656],
  copper:[.299,.371,.354],cap:[.367,.429,.407],iron:[.293,.317,.3],glass:[.385,.438,.464],
  lowGlass:[.315,.355,.367],glassSky:[.513,.652,.68],rail:[.413,.432,.435],door:[.46,.346,.274],
  steps:[.72,.697,.647],
@@ -188,7 +188,8 @@ function ends(out,detail){
  for(const [a,b,side] of [[ring[6],ring[5],-1],[ring[0],ring[11],1]]){
   const f=frame(a,b),m=f.len*.5;
   for(const u of [m-21.3,m-15.14,m-9.12,m+8.93,m+15.04,m+21.23]){
-   windowArch(out,f.at,u,.86,4.33,6.88,detail);
+   if(side<0)windowArch(out,f.at,u,1.09,-.58,2.01,detail);
+   else windowArch(out,f.at,u,.86,4.33,6.88,detail);
    windowArch(out,f.at,u,1.03,11.58,14.36,detail);
    if(detail>0)pilaster(out,f.at,u+2.19,9.57,17.37,detail,false);
   }
@@ -199,7 +200,19 @@ function ends(out,detail){
   }
   const y=side<0?entry.east.threshold:1.3;
   arch(out,f.at,m,2.43,y,3.28,detail,'cornice',c.trim,.16);
-  arch(out,f.at,m,2.02,y+.026,3.23,detail,'oak',c.door,.195);
+  arch(out,f.at,m,2.02,y+.026,3.23,detail,side<0?'glazing':'oak',side<0?c.glass:c.door,.195);
+  if(side<0){
+   // The extant Klenze portal has divided blue glazing, a pale pediment and a banded plinth.
+   face(out,'cornice',[[m-2.96,5.23],[m+2.96,5.23],[m,6.02]].map(([u,h])=>f.at(u,h,.153)),c.trim);
+   if(detail>1){
+    for(const [lo,hi] of [[-2.48,-2.39],[-1.71,-1.62],[-.95,-.86]]){
+     for(const [left,right] of [[.18,m-2.64],[m+2.64,f.len-.18]])
+      rect(out,'cornice',f.at,left,right,lo,hi,c.sand,.077);
+    }
+    for(const q of [-1.16,0,1.16])rect(out,'iron',f.at,m+q-.045,m+q+.045,y+.08,3.05,c.iron,.217);
+    for(const h of [-1.41,-.36,.71,1.78,2.91])rect(out,'iron',f.at,m-1.98,m+1.98,h-.024,h+.024,c.iron,.211);
+   }
+  }
   if(detail>0)pilaster(out,f.at,m-2.86,y,8.4,detail,false);
   if(detail>0)pilaster(out,f.at,m+2.86,y,8.4,detail,false);
  }
@@ -223,15 +236,22 @@ function northPortal(out,detail){
  }
  if(detail>0)rect(out,'cornice',at,-5.32,5.32,8.03,8.28,c.trim,.161);
 }
-function swept(out,a,b,detail,steps){
+function swept(out,a,b,detail,steps,easeNose=false){
  for(let j=1;j<a.length;j++){
   const l=a[j-1],r=a[j],d=b[j-1],e=b[j];
   for(let k=0;k<steps;k++){
    const t=k/steps,s=(k+1)/steps,L=mix(l,d,t),R=mix(r,e,t),D=mix(l,d,s),E=mix(r,e,s);
-   const prev=[L[0],D[1],L[2]],next=[R[0],E[1],R[2]];
-   face(out,'cornice',[prev,next,E,D],c.steps,true);
-   if(Math.abs(L[1]-D[1])+Math.abs(R[1]-E[1])>.002)
+   let prev=[L[0],D[1],L[2]],next=[R[0],E[1],R[2]];
+   if(easeNose&&L[1]-D[1]>.046&&R[1]-E[1]>.046){
+    // Match the historic direction and tread count, easing only the nose.
+    const offset=.14/Math.hypot(D[0]-L[0],D[2]-L[2]);
+    const left=mix(prev,D,offset),right=mix(next,E,offset);
+    face(out,'cornice',[L,R,right,left],c.steps,true);
+    prev=left;next=right;
+   } else if(Math.abs(L[1]-D[1])+Math.abs(R[1]-E[1])>.002){
     face(out,'stone',[R,L,prev,next],c.darkSand);
+   }
+   face(out,'cornice',[prev,next,E,D],c.steps,true);
    if(k===steps-1&&detail>0)face(out,'stone',[E,D,[D[0],D[1]-.36,D[2]],[E[0],E[1]-.36,E[2]]],c.sand);
   }
  }
@@ -244,9 +264,9 @@ function northStairs(out,detail){
  const upper=level(threshold,north.wall+.04),start=level(threshold,north.endLanding);
  const middle=level(threshold-.39,19.24),foot=level(threshold-.39,20.38);
  swept(out,upper,start,detail,1);
- swept(out,start,middle,detail,detail===0?1:3);
+ swept(out,start,middle,detail,detail===0?1:3,true);
  swept(out,middle,foot,detail,1);
- swept(out,foot,toe,detail,detail===0?3:7);
+ swept(out,foot,toe,detail,detail===0?3:7,true);
  for(const idx of [0,2]){
   const p=upper[idx],q=toe[idx],s=start[idx];
   const off=idx===0?-.15:.15;

@@ -191,6 +191,8 @@ export interface TerrainBuildingFeature extends TerrainStructureIdentity {
   /** Finer source category when the schema carries one (e.g. Protomaps `kind_detail`). */
   subclass?: string;
   polygons: TerrainSemanticPolygon[];
+  /** Stable indices of source building components after clipping. */
+  sourcePolygonIndices?: readonly number[];
   /**
    * World-space height of the top above the terrain, as OpenStreetMap and Protomaps map it: a
    * raised part's too, so it reaches from `minHeight` to `height`, not `height` past its base.

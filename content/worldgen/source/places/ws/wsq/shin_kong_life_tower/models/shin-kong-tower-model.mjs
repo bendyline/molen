@@ -139,6 +139,21 @@ function glazing(out, side, u0, u1, low, high, tint, lod) {
   }
 }
 
+// Two leaves at each mapped entrance node. Heights and framing are generic estimates.
+function entryLeaf(out, side, center, width, sign, lod) {
+  const u = center + (sign < 0 ? -width : 0);
+  const v = u + width;
+  panel(out, side, 'glass', u, v, 0.04, 2.72, 0.094, c.glassInset);
+  panel(out, side, 'metal', u, u + 0.045, 0.04, 2.72, 0.111, c.steel);
+  panel(out, side, 'metal', v - 0.045, v, 0.04, 2.72, 0.111, c.steel);
+  panel(out, side, 'metal', u + 0.045, v - 0.045, 2.61, 2.72, 0.111, c.steel);
+  panel(out, side, 'metal', u + 0.045, v - 0.045, 0.04, 0.29, 0.111, c.steel);
+  if (lod >= 2) {
+    const x = center + sign * 0.14;
+    panel(out, side, 'trim', x - 0.024, x + 0.024, 0.88, 1.65, 0.134, c.concrete);
+  }
+}
+
 function podium(out, lod) {
   const sides = envelope(out, plan.podium, -1.35, plan.office[0].lower, c.brown);
   cap(out, 'base', outline, -0.04, c.concrete);
@@ -176,6 +191,10 @@ function podium(out, lod) {
       if (lod && i !== 8)
         panel(out, side, 'trim', 0.07, side.width - 0.07, y - 0.47, y - 0.24, 0.052, c.concrete);
     }
+    if (lod && side.normal[0] < -0.99) {
+      const mid = side.p(0, 0)[2] + 0.209;
+      for (const sign of [-1, 1]) entryLeaf(out, side, mid, 1.05, sign, lod);
+    }
     if (lod >= 1) {
       for (const y of [6.3, 22.8, 39.8, 47.85, 53.3]) {
         panel(out, side, 'rose', 0.035, side.width - 0.035, y, y + 0.52, 0.089, c.bright);
@@ -191,6 +210,18 @@ function podium(out, lod) {
   }
   for (const entrance of plan.northEntrances) {
     const portico = envelope(out, entrance.ring, -0.35, entrance.height, c.bright);
+    if (lod && entrance.id !== 644774202) {
+      const node = entrance.id === 616097083 ? 6 : entrance.id === 644774178 ? 3 : 1;
+      const left = portico[node - 1], right = portico[node];
+      entryLeaf(out, left, left.width - 0.012, Math.min(left.width - 0.038, 1.02), -1, lod);
+      entryLeaf(out, right, 0.012, Math.min(right.width - 0.038, 1.02), 1, lod);
+      if (entrance.id === 616097083) {
+        for (const side of portico.slice(1, 11)) {
+          glazing(out, side, 0.052, side.width - 0.052, 0.35, 5.03, c.darkGlass, lod);
+          panel(out,side,'metal',0.02,side.width-0.02,2.73,2.85,0.072,c.steel);
+        }
+      }
+    }
     for (const side of portico.filter((side) => side.width > 1.5 && side.normal[2] < 0.25)) {
       glazing(
         out,
@@ -378,11 +409,6 @@ export const towerModel = {
   camera,
   lookAt,
   portableGroundY: 0,
-  groundCutout: {
-    outline: [...outline, outline[0]],
-    basis:
-      'The mapped building and its entry structures bound the display opening. The composite ground includes neighboring roof heights.',
-  },
   buildingCutout: {
     outline,
     minimumCoverage: 0.94,
@@ -404,6 +430,7 @@ export const towerModel = {
   qaCameras: [
     { name: 'southwest-photo-elevation', position: [-147, 97, 363], lookAt: [0, 120, 1] },
     { name: 'stepped-crown-and-pyramid', position: [-84, 223, 103], lookAt: [0, 210, 0] },
+    { name: 'north-office-doors', position: [0.218, 1.7, -55], lookAt: [0.218, 1.7, -48.28] },
     { name: 'north-retail-base-and-entrances', position: [-70, 25, -113], lookAt: [0, 23, -28] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -420,7 +447,10 @@ export const towerModel = {
     surfaces,
     authoredLevels,
   },
-  limitations: plan.limitations,
+  limitations: [
+    ...plan.limitations.slice(0, 3),
+    'The fixed terrain fixture contains roof-height returns. The Earth preview uses a local terrain correction and continuous paving at an estimated 4.33 m. The entrance locations follow OSM. The frames and paired leaves are estimates.',
+  ],
   sourceLicense:
     'Original geometry under the repository license. Mapped footprints are ODbL. The photographer released the exact Qualla photo under CC0.',
 };

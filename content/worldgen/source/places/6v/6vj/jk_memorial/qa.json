@@ -238,99 +238,16 @@
   "captureReportHash": "sha256:8d72c9007727ebe9e86f5b8b88a1f6a3edb6a8452495c3fae703cd68e87ebe99",
   "geographicReview": {
     "status": "pending",
-    "placementHash": "sha256:af32f4b9b826b11112c98fd83a84c05d37f4ad72b7d15bf534d8828f345413a0",
-    "mapGeometryHash": "sha256:4ea2055f9420eaf31d441e377c9eca71cb593104fea0b2a7d20a414ff1db13e9",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:3d24fb20b689e0e4623e2c31e59222c2e961ebc46e936eac80355e9461f1d58a",
-      "descriptorHash": "sha256:d88125b0a8d7ff76c2b252ec46e5ef7d3e8af84cf6befe1645a0ca8e58d3b6d1",
-      "heightfieldHash": "sha256:20b75e4618b28248f34aef560bd1dff5b2d2b733728833b0eb0f1d7a5ffc2606",
-      "status": "independent-source-field-preserved-host-contact-approximate",
-      "gridFrozenBeforeGeometry": true,
-      "samples": 16641,
-      "originalTiles": 1,
-      "relativeRangeMeters": [
-        -5.5164,
-        10.8515
-      ],
-      "originalFieldUnchanged": true,
-      "sourceGradeContactResolved": false,
-      "independentlyVerifiedSamples": 16641,
-      "nativeTerrainSampleMaxErrorMeters": 0.000049976087211689446,
-      "pngRoundTripMaxErrorMeters": 0.000145471885110382,
-      "sourceTerrainEvidence": {
-        "contactPassed": false,
-        "inspected": true,
-        "nativeBaselineFrames": [
-          {
-            "name": "museum-reflecting-pools-from-north",
-            "hash": "sha256:01cde50ae6e1d1c0798c24c5566fd0d83b159af6866562c1e22dbebf419e3aea"
-          },
-          {
-            "name": "monument-base-and-pool-edge",
-            "hash": "sha256:54bfc0783fe2e2c26a922c509d554bfebfd32a7f4034411a06005dad0db27547"
-          },
-          {
-            "name": "long-sloped-body-and-south-pool",
-            "hash": "sha256:edd992e32451746194d08910ffb39a8775c636fa9e77c1c81561e9805e1ac618"
-          },
-          {
-            "name": "western-main-body-contact",
-            "hash": "sha256:d43b6bcb8df839a3185caa65b716c4f7219af6eea282ee8649ceea26efdfe611"
-          }
-        ],
-        "nativeMaskFrames": [
-          {
-            "name": "museum-reflecting-pools-from-north",
-            "hash": "sha256:a28c3c4632eb140a3a58e254ae4ad095abd6b09a0f5e6353ce696394ccbf3411"
-          },
-          {
-            "name": "monument-base-and-pool-edge",
-            "hash": "sha256:c63c8acf3dce6693e67dd155292d5e79caf2046151e2acfc526b94a8aa2aea5d"
-          },
-          {
-            "name": "long-sloped-body-and-south-pool",
-            "hash": "sha256:7b088c4459098b2b76692c7ad016a95c0300d82b0877d33457836b890711b981"
-          },
-          {
-            "name": "western-main-body-contact",
-            "hash": "sha256:e1a9566a0d5c0e4d5d75ee9d16b74d06f2303bf144296a97c1d8fd6321c59ebd"
-          }
-        ],
-        "scratchBoundedOriginShiftMeters": 1.27628,
-        "boundsControlFrames": [
-          {
-            "name": "museum-reflecting-pools-from-north",
-            "hash": "sha256:679f848ccd8ed08cdd8a5af22c31d61f5a9c46b5d3d4f9ef60c1ceb0d1e7f467"
-          },
-          {
-            "name": "monument-base-and-pool-edge",
-            "hash": "sha256:637d72608e29cfa9329bc3663ae7d12b35d0337211bc3236c025663deca65d97"
-          }
-        ],
-        "note": "Four current renders, four same-camera mask renders and two bounds-only controls were inspected. The mask clears one generic building and restores views of both pools. The shaft still intersects a mapped pool and the wall and threshold grades remain approximate. The scratch bounds change source-grid sampling and lift the scene origin by 1.27628 m. With equal bounds, the mask changes the one building and leaves grade probes and the authored model fixed."
-      }
-    },
+    "reviewedOn": "2026-12-24",
+    "inputHash": "sha256:1f94dde563140426f02492b4433114548553e61572d455de2de098c20a657364",
+    "sourceHash": "sha256:14b97c712227faf95e7869c00339eaa54c908a36ded646abc5769818549015a5",
+    "runtimeHash": "sha256:7334a8434774700849a7520bfa247406dfb6bba4eddf68ae5303f5130b72b0ac",
+    "placementId": "jk-memorial",
+    "placementHash": "sha256:82d2d5cf9e16cf6f95513c9e97f7e9ec63a484bd668a8f23c82fb5e84b67a647",
+    "report": "placement-report.json",
+    "reportHash": "sha256:ba23bd787463a99174bcb6150b61e08ea8687d5a1ef760b98812482efc140638",
     "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "All four archived native controls match the current OpenStreetMap records. The authored museum footprint follows the mapped body tips and the seven cleared photographs. The monument point remains tied to OpenStreetMap node 4940499204. The source archive places the broad generic building extrusion over parts of both reflecting pools. The exact building-only mask was evaluated in scratch. The canonical preview placement remains unchanged. The archived water way 550881723 and its Protomaps derivative cover the entire modeled shaft footprint. At the exact archived OpenStreetMap point, the nearest archived water edge is 13.89 m away. This conflicts with the dry shaft contact visible in DSC00363. The local archive visualization covers the museum tile and leaves the adjacent eastern edge outside its source coverage. The original terrain samples around the plinth are 2.51 to 2.55 m above the west approach reference. Independent GEDTM30 samples around the same plinth are 0.32 to 0.60 m below their west approach reference. These coarse surfaces cannot establish either plinth or entrance contact.",
-    "independentTerrain": {
-      "dataset": "Ho and Hengl GEDTM30 v1.2",
-      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
-      "metadata": "https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.082025.4326.1",
-      "license": "CC BY 4.0",
-      "window": [
-        528338,
-        399128,
-        19,
-        19
-      ],
-      "sha256": "sha256:881bb6ad308a654f30ac41a9bee600cb2719e23dc75fe8d0a2e69137f04ecc49",
-      "referenceLocal": [
-        -63,
-        -3
-      ]
-    }
+    "notes": "The independently mapped museum is the single z15 proxy and the exact z14 component 38 of the generalized group. The precise source union clears the whole component while recorded independent building polygons remain intact. Two newly checked Daderot CC0 views of the reflecting pool show the white stepped plinth and neighboring descending access. The estimated 9.9 × 7.5 m lower and 9.0 × 5.85 m upper marble faces supply a dry footing, preserve the mapped shaft position and keep its current complete exposed shape from the higher platform. Both matched sets keep 50 sampled terrain, crossing and basin controls identical. Six platform samples per tier contain a structural marble top at least 0.607 m above the original water, preserving the original water feature beneath the carved platform. The earlier localized hydrology trial moved a High far approach by 0.403 m and changed local drawn ground by up to 1.411 m. It is therefore excluded from this intervention. The linked generic crossing stops outside the omitted underground entrance, and the western perimeter has a partly exposed footing and mixed burial at the two terrain tiers. Native dry side ground samples span 1.53 m below to 5.36 m above the original model datum. Existing coarse open surveys disagree on the intended thresholds. The public grade tie remains pending."
   },
   "fidelityReview": {
     "target": "medium-fi",

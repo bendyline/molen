@@ -1,4 +1,4 @@
-// Skyline geometry sha256:8b79b2f4796c8f8e5871eac8a002d7926787b49268b18f13ae7d781f2cdbd678
+// Skyline geometry sha256:542ade3bc155f80105f0524013f4bd332739c121b1798d51bc14e09a313db290
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'treasure_island_las_vegas');

@@ -4356,6 +4356,53 @@ describe('runtime terrain budgets', () => {
     }
   });
 
+  it('raises only the selected tile density and grades at the actual mesh resolution', async () => {
+    const d = descriptor({ tileResolution: 65, maxLevel: 1, skirts: false });
+    const resolutions = new Map<string, number | undefined>();
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        maxSurfaceTileResolution: 17,
+        minimumSurfaceResolution: (_, tile) =>
+          tile.level === 1 && !tile.x && !tile.z ? 129 : undefined,
+        transformHeightfield: ({
+          address,
+          surfaceResolution,
+          heightfield,
+          retainSampleHeightfield,
+        }) => {
+          resolutions.set(`${address.level}/${address.x}/${address.z}`, surfaceResolution);
+          retainSampleHeightfield?.(flatTile(d, address, 0.75));
+          return heightfield;
+        },
+        viewDistance: 100,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+      },
+    );
+    try {
+      await stream.whenIdle();
+      expect(resolutions.get('1/0/0')).toBe(65);
+      expect(resolutions.get('1/1/0')).toBe(17);
+      expect(stream.sampleHeight(2, 2)).toBeCloseTo(75);
+      expect(stream.sampleHeightCeiling(1, 1, 3, 3)).toBeCloseTo(75);
+      expect(stream.sampleSurfaceHeight(2, 2)).toBeCloseTo(25);
+      expect(stream.sampleHeight(10, 2)).toBeCloseTo(25);
+      for (const id of ['1/0/0', '1/1/0']) {
+        const surface = stream.object.getObjectByName(`surface:${id}`) as THREE.Mesh;
+        expect(surface.geometry.getAttribute('position').count).toBe(
+          (resolutions.get(id) ?? 0) ** 2,
+        );
+      }
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('changes surface density lazily and keeps resident layer draping aligned', async () => {
     const d = descriptor({ tileResolution: 129, maxLevel: 1 });
     const layerResolutions: Array<[number, number | undefined]> = [];

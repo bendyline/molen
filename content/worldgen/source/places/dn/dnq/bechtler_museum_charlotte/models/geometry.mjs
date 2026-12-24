@@ -155,6 +155,13 @@ function glazing(out, edge, profileIndex, detail) {
     relativePanel('metal', x - 0.043, x + 0.043, 0.03, 13.13, 0.085, tone.steel);
   }
   if (detail < 2) return;
+  // Banded return wall seen under the Tryon cantilever.
+  if (profileIndex === 0) {
+    for (const y of [3.93, 5.22, 6.51]) {
+      panel(out, 'clay', edge, edge.length * 0.38, edge.length - 0.04, y, y + 0.92, 0.19, tone.terra);
+      panel(out, 'clay', edge, edge.length * 0.38, edge.length - 0.04, y, y + 0.075, 0.20, tone.shadow);
+    }
+  }
   const left = edge.length * 0.5 - 1.86;
   const right = edge.length * 0.5 + 1.86;
   relativePanel('glass', left, right, 0.012, 3.32, 0.104, tone.glass);

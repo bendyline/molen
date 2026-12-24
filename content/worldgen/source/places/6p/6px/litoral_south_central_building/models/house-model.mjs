@@ -85,6 +85,7 @@ function polygon(o, k, r, y0, y1) {
   cap(o, k, r, y1, 1);
 }
 function buildPart(o, _frame, lod = 3, P) {
+  const entryEdge = P.displayEntry?.edge ?? P.entryEdge;
   const R = P.nativeRing,
     sign = Math.sign(
       R.reduce((s, a, i) => {
@@ -92,7 +93,7 @@ function buildPart(o, _frame, lod = 3, P) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.displayFit.foundationBottom, P.floor);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,
@@ -117,6 +118,17 @@ function buildPart(o, _frame, lod = 3, P) {
     } else if (L > 20) {
       const count = Math.max(6, Math.round(L / 4));
       for (let n = 0; n < count; n++) {
+        if (i === P.displayEntry.edge && n === P.displayEntry.slot) {
+          const center = ((n + 1) * L) / (count + 1);
+          openings.push({
+            x0: center - 0.8,
+            x1: center + 0.8,
+            y0: P.floor,
+            y1: P.floor + 2.35,
+            kind: 'door',
+          });
+          continue;
+        }
         const mid = ((n + 1) * L) / (count + 1);
         openings.push({
           x0: mid - 0.62,
@@ -126,7 +138,7 @@ function buildPart(o, _frame, lod = 3, P) {
           kind: 'window',
         });
       }
-    } else if (i === P.entryEdge) {
+    } else if (i === entryEdge) {
       openings.push({
         x0: L / 2 - 0.8,
         x1: L / 2 + 0.8,
@@ -215,11 +227,12 @@ function buildPart(o, _frame, lod = 3, P) {
             );
       }
     }
+    const clearance = P.parapetClearance.edges.find((edge) => edge.edge === i);
     beam(
       o,
       'wall',
-      at(0, P.roofTop + 0.11, -0.07),
-      at(L, P.roofTop + 0.11, -0.07),
+      at(clearance?.start ?? 0, P.roofTop + 0.11, -0.07),
+      at(L - (clearance?.end ?? 0), P.roofTop + 0.11, -0.07),
       0.14,
       0.22,
       colors.wall,

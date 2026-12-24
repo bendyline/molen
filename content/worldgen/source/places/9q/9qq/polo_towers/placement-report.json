@@ -1,0 +1,236 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.polo_towers",
+  "placementId": "polo.towers",
+  "placementHash": "sha256:c3b1a54257c43dc02f259884ac2010b9384806e3dfe611f8102ba9dc223b1361",
+  "inputHash": "sha256:d477795913065b1000713249f2bd2bf16021f32df89802a1129cfe73ab29f582",
+  "sourceHash": "sha256:ceddf19dfbfc7bc0228633acdd7648348f400c30283422862226421c627441da",
+  "runtimeHash": "sha256:588133eb0133af503736570996cb5a7d22d22f9481a470a98ad2d5b145667ff0",
+  "status": "passed",
+  "notes": "Fixed west-facing rotation from the H-shaped way. The approach shows a continuous grounded base beside the drive. The high oblique and roof views retain two cross wings, the roof pool and the gap to the neighboring buildings. All 48 perimeter checks meet ground in each mode. Native retail and parking remain separate. This is an approximate exterior.",
+  "sources": [
+    "https://www.openstreetmap.org/way/27897911 (v9)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 48,
+      "minimumCover": 1.30006,
+      "maximumCover": 1.75462
+    },
+    {
+      "mode": "economy",
+      "points": 48,
+      "minimumCover": 1.48275,
+      "maximumCover": 1.76022
+    }
+  ],
+  "paths": [],
+  "access": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            27897911,
+            3597.62,
+            0.998,
+            56
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            27897911,
+            3597.62,
+            0.998,
+            56
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "Whole-feature match confined to W27897911. Adjacent commercial buildings, pools, parking and drives are outside the replacement. No map building fragments remain."
+  },
+  "frames": [
+    {
+      "name": "polo_towers-approach",
+      "mode": "high",
+      "imageHash": "sha256:90b2377833b97446cb510669df431f5fbe3f3801bc1ad8bc30b80e9ce0a1cfdb",
+      "location": [
+        -115.1715293902766,
+        36.106442367885236,
+        649.3
+      ],
+      "angles": [
+        -0.42662749319385473,
+        0.1640339410317106
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-daylight",
+      "mode": "high",
+      "imageHash": "sha256:0ef39745cb04cd293746439922142d226a575e41188468143381bff7fda9ec74",
+      "location": [
+        -115.171584984743,
+        36.10594828941783,
+        684.3
+      ],
+      "angles": [
+        -0.8422474107338449,
+        -0.12560532533649926
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-oblique",
+      "mode": "high",
+      "imageHash": "sha256:80a6b4ca89f8d03e4bf87743b728a5c98acf2f36174d18b8e1991a4960c691d4",
+      "location": [
+        -115.17185260250551,
+        36.10710815842252,
+        699.2669107818604
+      ],
+      "angles": [
+        0.6247825465042194,
+        -0.18096917912061677
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-roof",
+      "mode": "high",
+      "imageHash": "sha256:090071638379dab22dd766172f6b9d565edc969f5c8875ffd5b224d940393c78",
+      "location": [
+        -115.17028854979428,
+        36.10621893619617,
+        774.8098818969726
+      ],
+      "angles": [
+        -2.5496218168709164,
+        -1.046890041490817
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-approach",
+      "mode": "economy",
+      "imageHash": "sha256:5889820cb4fdb86be2a18de04bae1b25562868d0cefeec4a8dbe409085849119",
+      "location": [
+        -115.1715293902766,
+        36.106442367885236,
+        649.3
+      ],
+      "angles": [
+        -0.42662749319385473,
+        0.1640339410317106
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-daylight",
+      "mode": "economy",
+      "imageHash": "sha256:06a2f229c9d0aa52a992a5875b040c941390fbe2031367cc9096456ffe293f5e",
+      "location": [
+        -115.171584984743,
+        36.10594828941783,
+        684.3
+      ],
+      "angles": [
+        -0.8422474107338449,
+        -0.12560532533649926
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:59c5cdb2189f65c9ee5f3f55368fb39a129163a8bbea86ea28c9d9a620584043",
+      "location": [
+        -115.17185260250551,
+        36.10710815842252,
+        699.2669107818604
+      ],
+      "angles": [
+        0.6247825465042194,
+        -0.18096917912061677
+      ],
+      "triangles": [
+        14968
+      ]
+    },
+    {
+      "name": "polo_towers-roof",
+      "mode": "economy",
+      "imageHash": "sha256:d6fda2db1339cee4836a735516199234c2992fd322435cdc5b67f8370fce7b61",
+      "location": [
+        -115.17028854979428,
+        36.10621893619617,
+        774.8098818969726
+      ],
+      "angles": [
+        -2.5496218168709164,
+        -1.046890041490817
+      ],
+      "triangles": [
+        14968
+      ]
+    }
+  ]
+}

@@ -472,6 +472,42 @@ function aria(out, detail) {
   for (const [i, a] of shell.entries()) {
     const b = shell[(i + 1) % shell.length];
     const low = [a[2], b[2]];
+    const { 0: e0, 1: s0 } = a;
+    const { 0: e1, 1: s1 } = b;
+    const doorE = 109.12;
+    if ((e0 - doorE) * (e1 - doorE) < 0 && s0 > 4 && s0 < 7 && s1 > 4 && s1 < 7) {
+      // N13207409699 and surveyed apron define a generic exterior entry, without an interior.
+      const t = (doorE - e0) / (e1 - e0);
+      const width = Math.hypot(e1 - e0, s1 - s0);
+      const normal = [(e0 - e1) / width, 0, (s0 - s1) / width];
+      const at = (u, y, d) => [
+        -s0 - (s1 - s0) * u + normal[0] * d,
+        y,
+        e0 + (e1 - e0) * u + normal[2] * d,
+      ];
+      const face = (points, slot, tint, upward = false) => {
+        const n = normalFor(...points);
+        if (upward ? n[1] < 0 : n[0] * normal[0] + n[2] * normal[2] < 0) points.reverse();
+        quad(out, slot, points, normalFor(...points), color(tint));
+      };
+      const panel = (u, v, bottom, top, offset, slot, tint) =>
+        face(
+          [at(u, bottom, offset), at(v, bottom, offset), at(v, top, offset), at(u, top, offset)],
+          slot,
+          tint,
+        );
+      const left = t - 2.05 / width;
+      const right = t + 2.05 / width;
+      panel(left - 0.025, right + 0.025, 0.55, 4.58, 0.1, 'trim', '#b2babb');
+      panel(left, right, 0.59, 4.42, 0.23, 'glass', '#304a55');
+      if (detail) panel(t - 0.014, t + 0.014, 0.59, 4.42, 0.34, 'trim', '#a8b3b5');
+      face(
+        [at(left, 0.55, 0.23), at(right, 0.55, 0.23), at(right, 0.34, 0.92), at(left, 0.34, 0.92)],
+        'foundation',
+        '#a2a6a2',
+        true,
+      );
+    }
     if (!detail) {
       ariaFace(out, a, b, low, [roofY, roofY], '#acb2ae', 'stone');
       continue;
@@ -493,16 +529,111 @@ function aria(out, detail) {
     ariaFace(out, a, b, [17.4, 17.4], [roofY, roofY], '#c8cbc7', 'trim');
   }
   ariaCap(out, shell, roofY, 'roof', '#b5b5aa');
+
+  // ODbL W1436983791 is the distinct roadway canopy at the mapped main door.
+  const canopyOutline = [
+    [-6.167, 136.217],
+    [-4.564, 132.413],
+    [-4.219, 126.513],
+    [-4.119, 116.674],
+    [-5.688, 109.236],
+    [-7.269, 101.799],
+    [-14.371, 88.308],
+    [-25.069, 77.363],
+    [-26.895, 75.996],
+    [-28.253, 74.98],
+    [-30.168, 77.777],
+    [-39.418, 72.56],
+    [-53.233, 69.368],
+    [-67.582, 70.303],
+    [-80.974, 75.483],
+    [-92.284, 83.901],
+    [-100.544, 95.449],
+    [-105.375, 108.958],
+    [-106.032, 123.158],
+    [-105.164, 126.684],
+    [-102.492, 126.216],
+    [-91.616, 124.301],
+    [-92.25, 121.504],
+    [-91.738, 111.431],
+    [-88.276, 101.808],
+    [-82.276, 93.668],
+    [-74.161, 87.517],
+    [-64.621, 83.928],
+    [-54.446, 83.389],
+    [-44.661, 85.799],
+    [-38.283, 89.657],
+    [-39.763, 91.843],
+    [-47.912, 103.858],
+    [-50.717, 107.995],
+    [-49.849, 108.589],
+    [-47.444, 111.026],
+    [-45.752, 114.138],
+    [-45.162, 117.762],
+    [-45.418, 121.387],
+    [-45.886, 122.475],
+    [-40.142, 124.454],
+    [-27.095, 128.977],
+    [-15.195, 133.087],
+  ];
+  const wing = detail ? canopyOutline : canopyOutline.filter((_, i) => i % 2 === 0);
+  const canopyHeight = (x, z) => 8.65 + 1.65 * (1 - Math.abs(x + 51) / 57) + 0.014 * (z - 72);
+  const deck = wing.map(([x, z]) => [x, canopyHeight(x, z), z]);
+  const soffit = deck.map(([x, y, z]) => [x, y - 0.43, z]);
+  const roofTriangles = earcut(wing.flat());
+  for (const [surface, up, kind, tone] of [
+    [deck, 1, 'roof', '#a9b7b8'],
+    [soffit, -1, 'trim', '#707d81'],
+  ]) {
+    for (let i = 0; i < roofTriangles.length; i += 3) {
+      const triangle = roofTriangles.slice(i, i + 3).map((point) => surface[point]);
+      if (normalFor(...triangle)[1] * up < 0) triangle.reverse();
+      out.addTriangle(
+        kind,
+        'palette:#ffffff',
+        triangle,
+        normalFor(...triangle),
+        triangle.map(([x, , z]) => [x, z]),
+        color(tone),
+      );
+    }
+  }
+  const winding = wing.reduce((sum, p, i) => {
+    const q = wing[(i + 1) % wing.length];
+    return sum + p[0] * q[1] - p[1] * q[0];
+  }, 0);
+  for (let i = 0; i < wing.length; i++) {
+    const j = (i + 1) % wing.length;
+    const frame = [soffit[i], soffit[j], deck[j], deck[i]];
+    if (winding > 0) frame.reverse();
+    quad(out, 'trim', frame, normalFor(...frame), color('#b7c0bd'));
+  }
+  for (const [x, z] of [
+    [-98, 119],
+    [-33, 121],
+    [-7, 133],
+  ])
+    block(out, x, z, 0.65, 0.65, -2.1, canopyHeight(x, z) - 0.43, '#b0b5ad', { slot: 'trim' });
+
   for (const { height, ring } of ariaTowers) {
     const plan = ring.toReversed();
-    const topDetail = detail ? height - 3.15 : height;
+    const topDetail = height > 160 ? height - 7.4 : detail ? height - 3.15 : height;
     const tint = height > 160 ? '#617f8f' : height > 75 ? '#7796a5' : '#8ba4ac';
     for (const [i, a] of plan.entries()) {
       const b = plan[(i + 1) % plan.length];
       const n = ariaFace(out, a, b, [roofY, roofY], [topDetail, topDetail], tint, 'glass');
-      if (!detail) continue;
-      ariaFloors(out, a, b, n, roofY, topDetail, '#b0bac0');
-      ariaFace(out, a, b, [topDetail, topDetail], [height, height], '#718994', 'trim');
+      if (detail) ariaFloors(out, a, b, n, roofY, topDetail, '#b0bac0');
+      if (topDetail < height) {
+        ariaFace(
+          out,
+          a,
+          b,
+          [topDetail, topDetail],
+          [height, height],
+          height > 160 ? '#a4babf' : '#718994',
+          'trim',
+        );
+      }
     }
     ariaCap(out, plan, height, 'roof', '#a8afa9');
   }
@@ -585,13 +716,23 @@ function vdara(out, detail) {
     ...vdaraPodium.slice(13),
   ];
   vdaraPodiumSlab(out, lower, -2, 6.0);
-  vdaraPodiumSlab(out, vdaraPodium, 6.0, 14);
-  block(out, 42.7, -25.19, 6.35, 0.16, -0.3, 5.3, darkBlue, { slot: 'glass' });
+  // The indoor bridge arrives one level above the ground apron.
+  const bridge = [...lower.slice(0, 6), ...vdaraPodium.slice(2)];
+  vdaraPodiumSlab(out, bridge, 6.0, 13.4);
+  vdaraPodiumSlab(out, vdaraPodium, 13.4, 14);
+  block(out, 42.7, -25.2, 6.35, 0.17, 7.98, 12.68, darkBlue, { slot: 'glass' });
+  block(out, 42.7, -27.3, 6.49, 4.32, 5.95, 8.22, '#a5acad', { slot: 'foundation' });
+  if (detail) {
+    for (const x of [39.6, 41.4, 42.7, 44, 45.8])
+      block(out, x, -25.35, 0.13, 0.13, 8.2, 12.75, silver, { slot: 'trim' });
+    block(out, 42.7, -25.37, 6.32, 0.14, 11.35, 11.6, silver, { slot: 'trim' });
+  }
+  block(out, 42.7, -25.19, 6.35, 0.16, -0.55, 5.3, darkBlue, { slot: 'glass' });
   block(out, 42.7, -27.25, 6.55, 4.32, 5.45, 6.04, silver, { slot: 'trim' });
   block(out, 42.7, -27.25, 6.5, 4.3, -0.4, -0.02, '#9a9c93', { slot: 'foundation' });
   if (detail) {
     for (const x of [39.58, 42.7, 45.82])
-      block(out, x, -25.31, 0.13, 0.13, -0.2, 5.35, silver, { slot: 'trim' });
+      block(out, x, -25.31, 0.13, 0.13, -0.52, 5.35, silver, { slot: 'trim' });
   }
   const wings = [
     {
@@ -692,23 +833,46 @@ function vdara(out, detail) {
   for (const { top, tone, edges } of wings) {
     ribbon(out, edges, 13.8, top, [tone, '#adbdc0'], detail ? 28 : 6);
   }
-  // Glazed arrival face behind the southern recess. The canopy's free edge
-  // follows the angled sidewalk, and its supports reach the retained grade.
-  block(out, 57.93, 33.4, 12.8, 0.18, -0.38, 5.45, '#758c96', {
-    slot: 'glass',
-    angle: -0.56,
-  });
-  block(out, 54.6, 38.9, 13.8, 6.2, 5.43, 6.13, '#d6dbd8', {
+  // Carry the southern glazing down to the forecourt. The higher canopy
+  // spans the elevated drop-off, cantilevered clear of the approach.
+  const slant = { slot: 'glass', angle: -0.56 };
+  block(out, 57.88, 33.59, 12.8, 0.18, -1.55, 5.44, '#536871', slant);
+  block(out, 55.64, 37.1, 13.4, 3.3, 11.43, 12.13, '#d6dbd8', {
     slot: 'trim',
     angle: -0.56,
   });
+  block(out, 56.27, 36.72, 12.8, 0.22, 5.9, 11.5, '#526d78', slant);
   if (detail) {
-    for (const [x, z] of [
-      [48.8, 38.65],
-      [53.2, 41.45],
-      [57.4, 44.05],
-    ])
-      block(out, x, z, 0.8, 0.8, -1.25, 5.5, '#8b9699', { slot: 'trim' });
+    for (const u of [-5.4, -3, -1.3, 0, 1.3, 3, 5.4]) {
+      const x = u * Math.cos(0.56);
+      const z = u * Math.sin(0.56);
+      block(out, 57.78 + x, 33.75 + z, 0.16, 0.16, -1.55, 5.52, silver, { slot: 'trim' });
+      block(out, 56.15 + x, 36.89 + z, 0.16, 0.16, 5.92, 11.49, silver, { slot: 'trim' });
+    }
+    for (let k = 16; k <= 21; k++) {
+      const [x, z] = vdaraPodium[k],
+        [u, v] = vdaraPodium[k + 1];
+      const a = Math.atan2(z - v, x - u);
+      const w = Math.hypot(x - u, z - v);
+      const panel = (t, width, lo, hi, d, slot, tint) => {
+        block(
+          out,
+          x * (1 - t) + u * t - d * Math.sin(a),
+          z * (1 - t) + v * t + d * Math.cos(a),
+          width,
+          0.09,
+          lo,
+          hi,
+          tint,
+          { slot, angle: -a },
+        );
+      };
+      panel(0.5, w - 0.12, -1.58, 11.9, 0.07, 'glass', '#526871');
+      panel(0.5, w - 0.15, 5.44, 6.34, 0.15, 'trim', '#abb7ba');
+      panel(0.5, w - 0.15, 11.87, 12.34, 0.16, 'trim', '#d4dada');
+      const count = Math.ceil(w / 2.7);
+      for (let j = 1; j < count; j++) panel(j / count, 0.14, -1.56, 11.89, 0.18, 'trim', '#94a3a4');
+    }
   }
 }
 
@@ -1165,6 +1329,139 @@ function crystals(out, detail) {
     const peaks = ridge.map(([east, height, south]) => crystalsLocal([east, south], height));
     crystal(out, base, peaks, tint, detail);
   }
+
+  // The glass bays turn in with the plan. Each folded metal hood peaks
+  // above the parapet and returns to the roof behind the display window.
+  for (const i of [24, 25, 26, 27, 28, 29, 31]) {
+    const [east, south] = crystalsGround[i],
+      [ex, sz] = crystalsGround[i + 1];
+    const length = Math.hypot(ex - east, sz - south);
+    const dx = (south - sz) / length,
+      dz = (ex - east) / length;
+    const point = (u, h, d) => [-south + u * dx + d * dz, h, east + u * dz - d * dx];
+    const material = i % 2 === 0 ? '#b8bab6' : '#d3d4cb';
+    const left = 0.34,
+      right = length - 0.34;
+    const crown =
+      i === 25
+        ? 24.9
+        : i === 26
+          ? 21.8
+          : i === 31
+            ? 23
+            : i === 24
+              ? 27
+              : i === 27
+                ? 16.3
+                : i === 28
+                  ? 21
+                  : 16;
+    const crest =
+      length *
+      (i === 24
+        ? 0.86
+        : i === 26
+          ? 0.22
+          : i === 27
+            ? 0.13
+            : i === 28
+              ? 0.76
+              : i === 31
+                ? 0.91
+                : 0.61);
+    const triangle = (a, b, c, tint, slot = 'trim') => {
+      const pts = [a, b, c];
+      out.addTriangle(
+        slot,
+        'palette:#ffffff',
+        pts,
+        normalFor(...pts),
+        [
+          [0, 0],
+          [1, 0],
+          [0.5, 1],
+        ],
+        color(tint),
+      );
+    };
+    const glass = (a, b, c, d, tint, slot = 'glass') =>
+      quad(out, slot, [a, b, c, d], normalFor(a, b, c), color(tint));
+    const a = point(left, 12.95, 0.09),
+      b = point(right, 12.95, 0.09);
+    const tip = point(crest, crown, 0.5);
+    const back = point(length * 0.44, 12.95, -8);
+    triangle(a, tip, b, material);
+    triangle(a, back, tip, '#b7b9ba');
+    triangle(tip, back, b, '#d0d2d0');
+    glass(
+      point(left, -1.53, 0.09),
+      point(left, 12.95, 0.09),
+      point(right, 12.95, 0.09),
+      point(right, -1.53, 0.09),
+      '#354953',
+    );
+
+    const frame = (x, y, u, v, d, w, tint) => {
+      const m = w / Math.hypot(u - x, v - y),
+        mx = (y - v) * m,
+        my = (u - x) * m;
+      glass(
+        point(x, y, d),
+        point(x + mx, y + my, d),
+        point(u + mx, v + my, d),
+        point(u, v, d),
+        tint,
+        'trim',
+      );
+    };
+    if (i === 24 || i === 27 || i === 28) {
+      const h = i === 24 ? 5.8 : 4.1;
+      glass(
+        point(left, h, 0.6),
+        point(left, 13.3, 0.65),
+        point(right, 13.3, 0.65),
+        point(right, h + 4, 0.6),
+        material,
+        'trim',
+      );
+    }
+    const peak = crown - 2;
+    triangle(
+      point(left + 0.7, 4, 0.18),
+      point(crest, peak, 0.59),
+      point(right - 0.7, 4, 0.18),
+      '#2e414e',
+      'glass',
+    );
+    for (const [u, v] of [
+      [left, crest],
+      [right, crest],
+    ]) {
+      const lo = point(u, i === 24 || i === 27 ? 6.1 : 3.84, 0.7),
+        hi = point(v, crown - 0.2, 0.71);
+
+      const reach = i === 24 || i === 28 ? 0.84 : i === 26 ? 0.58 : 0.33;
+      const inner = u + (v - u) * reach;
+      triangle(lo, point(inner, 3.83, 0.69), hi, material);
+    }
+    if (!detail) continue;
+    const bays = Math.ceil(length / 3.1);
+    for (let j = 1; j < bays; j++)
+      frame((j * length) / bays, -1.45, (j * length) / bays, 12.9, 0.51, 0.14, '#52616a');
+    for (const h of [3.65, 6.2, 9.5, 12.7]) frame(left, h, right, h, 0.54, 0.17, '#56616a');
+    if (i === 25 || i === 26) {
+      const u = i === 25 ? length - 4.2 : 4.2;
+      glass(
+        point(u - 2, -1.41, 0.55),
+        point(u - 2, 3.55, 0.55),
+        point(u + 2, 3.55, 0.55),
+        point(u + 2, -1.41, 0.55),
+        '#425965',
+      );
+      for (const x of [u - 2, u, u + 2]) frame(x, -1.39, x, 3.59, 0.61, 0.15, '#a6aea8');
+      frame(u - 2.2, 3.48, u + 2.2, 3.48, 0.63, 0.21, '#bfc3bc');
+    }
+  }
 }
 
 // Occupied Waldorf plan in meters east and south of the registered anchor.
@@ -1245,16 +1542,35 @@ function waldorfVolume(out, outline, bottom, top, slot, hex, finish) {
 }
 
 function waldorf(out, detail) {
-  waldorfVolume(out, waldorfPodium, -1.25, 0.85, 'foundation', '#adafa9');
-  waldorfVolume(out, waldorfPodium, 0.85, 15.3, 'stone', '#b4b8b4', (face, normal, span) => {
-    // The glazed northeast arrival wall faces the mapped Aria Place access aisle.
-    if (normal[0] < 0.75 || span < 29) return;
-    face('glass', 0.12, 0.88, 0.8, 7.2, 0.04, color('#677d83'));
-    face('trim', 0.1, 0.9, 5.5, 6.4, 0.09, color('#c1c0b5'));
-    if (detail)
-      for (const u of [0.18, 0.32, 0.46, 0.6, 0.74, 0.86])
-        face('trim', u - 0.005, u + 0.005, 0.85, 7.2, 0.08, color('#bec4bf'));
+  // Leave the OSM building passage W1425416616 open under the garage end.
+  // It crosses the hotel between local eastings 44.6 and 46.1 m.
+  const deckEdge = 38.6;
+  // Pull the southern end back from the descending garage ramp.
+  const limit = ([east, south]) => east + 0.85 * Math.max(0, south - 10) - deckEdge;
+  const support = [];
+  for (const [i, a] of waldorfPodium.entries()) {
+    const b = waldorfPodium[(i + 1) % waldorfPodium.length];
+    if (limit(a) < 0) support.push(a);
+    if (limit(a) < 0 !== limit(b) < 0) {
+      const t = limit(a) / (limit(a) - limit(b));
+      if (limit(b) < 0) support.push([deckEdge, 10]);
+      support.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+    }
+  }
+  waldorfVolume(out, support, -3.85, 0.85, 'foundation', '#adafa9');
+  waldorfVolume(out, support, 0.85, 5.8, 'stone', '#b4b8b4', (face, normal, span) => {
+    // Face the mapped Harmon Place motor court on the east of the hotel.
+    if (normal[0] < 0.9 || span < 29) return;
+    face('glass', 0.12, 0.88, 0.8, 5.4, 0.04, color('#677d83'));
+    face('trim', 0.1, 0.9, 5.4, 5.74, 0.09, color('#c1c0b5'));
+    if (!detail) return;
+    for (const u of [0.18, 0.32, 0.46, 0.54, 0.68, 0.82])
+      face('trim', u - 0.005, u + 0.005, 0.85, 5.4, 0.08, color('#bec4bf'));
+    face('glass', 0.46, 0.54, -0.75, 2.95, 0.14, color('#4f666c'));
+    face('trim', 0.498, 0.502, -0.75, 2.95, 0.18, color('#c1c0b5'));
+    face('trim', 0.448, 0.552, 2.95, 3.17, 0.18, color('#c1c0b5'));
   });
+  waldorfVolume(out, waldorfPodium, 5.8, 15.3, 'stone', '#b4b8b4');
   waldorfVolume(out, waldorfTower, 15.1, 168.2, 'glass', '#81949a', (face, normal, span) => {
     if (span < 12) return;
     const tint = color(normal[2] < 0 ? '#a2a7a2' : '#aeb5b3');
@@ -1304,8 +1620,93 @@ function cosmopolitan(out, detail) {
     [darkBlue, '#9ba9ac'],
     detail ? 4 : 0,
   );
-  ribbon(
-    out,
+  function balconyTower(sections, top, glass, floors) {
+    const edge = [
+      ...sections.map(([left]) => left),
+      ...sections.toReversed().map(([, right]) => right),
+    ];
+    const ring = (amount) =>
+      edge.map((b, i) => {
+        const a = edge[(i + edge.length - 1) % edge.length];
+        const c = edge[(i + 1) % edge.length];
+        const al = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const bl = Math.hypot(c[0] - b[0], c[1] - b[1]);
+        const an = [(b[1] - a[1]) / al, (a[0] - b[0]) / al];
+        const bn = [(c[1] - b[1]) / bl, (b[0] - c[0]) / bl];
+        const miter = amount / (1 + an[0] * bn[0] + an[1] * bn[1]);
+        return [b[0] + miter * (an[0] + bn[0]), b[1] + miter * (an[1] + bn[1])];
+      });
+    const pane = ring(1.25);
+    const crown = ring(2.35);
+    const plainEnd = sections.length === 4 ? 2 : -1;
+    const draw = (from, to, low, high, slot, paint, balcony = false) => {
+      for (let i = 0; i < edge.length; i++) {
+        if (balcony && i === plainEnd) continue;
+        const j = (i + 1) % edge.length;
+        const points = [
+          [from[i][0], low, from[i][1]],
+          [from[j][0], low, from[j][1]],
+          [to[j][0], high, to[j][1]],
+          [to[i][0], high, to[i][1]],
+        ];
+        quad(out, slot, points, normalFor(...points), color(paint));
+      }
+    };
+    const spring = top - 8.4;
+    draw(pane, pane, 22.8, spring, 'glass', glass);
+    if (plainEnd >= 0) {
+      const [x, z] = pane[plainEnd];
+      const [endX, endZ] = pane[plainEnd + 1];
+      const length = Math.hypot(endX - x, endZ - z);
+      const dx = (endX - x) / length;
+      const dz = (endZ - z) / length;
+      const at = (t, y) => [x + dx * t - dz * 0.19, y, z + dz * t + dx * 0.19];
+      const panes = detail ? 17 : 7;
+      for (let i = 0; i < panes; i++) {
+        const start = (i * length) / panes;
+        const end = ((i + 1) * length) / panes;
+        const points = [
+          at(start, 22.9),
+          at(end, 22.9),
+          at(end, spring - 0.04),
+          at(start, spring - 0.04),
+        ];
+        quad(
+          out,
+          'glass',
+          points,
+          normalFor(...points),
+          color(i % 3 === 0 ? '#4c637a' : '#40546b'),
+        );
+      }
+    }
+    for (let floor = 1; floor < floors; floor += detail ? 1 : 7) {
+      const y = 22.8 + ((spring - 22.8) * floor) / floors;
+      draw(pane, edge, y - 0.42, y, 'trim', '#a3ada9', true);
+      draw(edge, edge, y, y + 0.97, 'glass', '#92aaab', true);
+      if (detail) draw(edge, pane, y + 0.97, y + 0.97, 'trim', '#737d7c', true);
+      if (plainEnd >= 0) {
+        for (const i of [plainEnd, plainEnd + 1]) {
+          const [x, z] = pane[i];
+          const [ex, ez] = edge[i];
+          const cap = [
+            [x, y - 0.42, z],
+            [ex, y, ez],
+            [ex, y + 0.97, ez],
+            [x, y + 0.97, z],
+          ];
+          if (i !== plainEnd) cap.reverse();
+          quad(out, 'trim', cap, normalFor(...cap), color('#869593'));
+        }
+      }
+    }
+    draw(pane, edge, spring - 0.42, spring, 'trim', '#9aa7a5');
+    draw(edge, edge, spring, spring + 0.38, 'trim', '#b0b5a9');
+    draw(edge, crown, spring + 0.38, top, 'glass', '#3a5268');
+    elaraCap(out, crown, top, '#536670');
+  }
+
+  balconyTower(
     [
       [
         [-12, -162],
@@ -1324,13 +1725,11 @@ function cosmopolitan(out, detail) {
         [-8, 1],
       ],
     ],
-    22.8,
     184,
-    ['#617b90', '#c0c5c5'],
-    detail ? 40 : 8,
+    '#566e80',
+    31,
   );
-  ribbon(
-    out,
+  balconyTower(
     [
       [
         [-56, 1],
@@ -1345,13 +1744,11 @@ function cosmopolitan(out, detail) {
         [0, 101],
       ],
     ],
-    22.8,
     179,
-    ['#698292', '#c5c7c1'],
-    detail ? 37 : 7,
+    '#657f8e',
+    30,
   );
-  ribbon(
-    out,
+  balconyTower(
     [
       [
         [4, 77],
@@ -1366,10 +1763,9 @@ function cosmopolitan(out, detail) {
         [48, 133],
       ],
     ],
-    22.8,
     184,
-    ['#536d83', '#bac0c1'],
-    detail ? 39 : 8,
+    '#526d85',
+    31,
   );
   block(out, -3, 80, 10, 45, 23, 175, darkBlue, { slot: 'glass' });
   for (const [x, z, w, d, y] of [
@@ -1379,38 +1775,41 @@ function cosmopolitan(out, detail) {
   ]) {
     block(out, x, z, w, d, 23, y, '#abb6b4', { slot: 'wall', chamfer: 3 });
   }
-  // The podium follows the occupied footprint. Put the storefront glazing on its east face
-  // so the solid ribbon cannot occlude it. The line from (-62, 165) to (49, 166) sets the face.
-  const storefrontPoint = (x, y) => [x, y, 165.06 + (x + 62) / 111];
-  const storefront = (slot, a, b, bottom, top, paint) =>
-    quad(
-      out,
-      slot,
-      [
-        storefrontPoint(a, bottom),
-        storefrontPoint(b, bottom),
-        storefrontPoint(b, top),
-        storefrontPoint(a, top),
-      ],
-      [-1 / 111, 0, 1],
-      color(paint),
-    );
-  const bays = detail ? 22 : 7;
-  const frontage = 103 / bays;
+  // The Strip shopfront is a dark curtain wall framed by tall silvery projecting piers.
+  const point = (x, y, forward) => [x, y, 165 + (x + 62) / 111 + forward];
+  const frontPanel = (slot, left, right, low, high, depth, paint) => {
+    const positions = [
+      point(left, low, depth),
+      point(right, low, depth),
+      point(right, high, depth),
+      point(left, high, depth),
+    ];
+    quad(out, slot, positions, normalFor(...positions), color(paint));
+  };
+  const length = 103;
+  const bays = detail ? 25 : 8;
+  const width = length / bays;
   for (let bay = 0; bay < bays; bay++) {
-    const left = -58 + bay * frontage + 0.15;
-    const right = -58 + (bay + 1) * frontage - 0.15;
-    for (const [bottom, top, tone] of [
-      [-0.7, 5.45, '#759398'],
-      [6.15, 11.75, '#699097'],
-      [12.45, 18.15, '#719298'],
-    ]) {
-      storefront('glass', left, right, bottom, top, tone);
+    const x = -58 + bay * width;
+    const right = x + width;
+    const metal = '#b2b7ae';
+    frontPanel('glass', x, right - 0.12, 0.22, 21.65, 0.105, bay % 3 === 0 ? '#47616e' : '#536e78');
+    const positions = [
+      point(x - 0.11, 0.18, 0.19),
+      point(x + 0.27, 0.18, 0.46),
+      point(x + 0.27, 22.05, 0.46),
+      point(x - 0.11, 22.05, 0.19),
+    ];
+    quad(out, 'trim', positions, normalFor(...positions), color(metal));
+    if (!detail) continue;
+    for (let floor = 0; floor < 4; floor++) {
+      const y = 3.58 + floor * 4.65 + (bay % 3) * 0.33;
+      const edge = (bay + floor) % 3 === 0 ? right - 0.27 : x + width * 0.72;
+      frontPanel('trim', x + 0.38, edge, y, y + 0.29, 0.27, '#a0a9a5');
     }
   }
-  for (const y of [5.45, 11.75, 18.15]) {
-    storefront('trim', -58, 45, y, y + 0.7, '#a7b4ad');
-  }
+  frontPanel('trim', -58, 45, 21.65, 22.05, 0.25, '#8c9c9e');
+  frontPanel('foundation', -58, 45, -0.12, 0.22, 0.16, '#93988f');
   if (detail) {
     block(out, 21, -61, 11, 29, 23.1, 23.5, '#547f8b', { slot: 'glass' });
   }
@@ -1949,9 +2348,14 @@ const phPoolDecks = [
 function planetHollywood(out, detail) {
   const plaster = color('#d8d3c7');
   const silvery = color('#bfc0b8');
+  const paleStone = color('#e5decc');
+  const cornice = color('#d3c3a4');
   const concrete = color('#bbb7ab');
   const roofDeck = color('#b3ada0');
   const shade = color('#7c7a6c');
+  const westMetal = color('#49565a');
+  const portalGlass = color('#2c434e');
+  const portalTrim = color('#a7afa9');
   const blueGlass = color('#586e7d');
   const lightGlass = color('#8498a0');
   const pool = color('#4d9098');
@@ -1983,6 +2387,107 @@ function planetHollywood(out, detail) {
       );
     }
   }
+  function hotelElevation(point, n, span, low, high, kind, i) {
+    if (span < (kind === 'tower' ? 4.4 : 1.65)) return;
+    const main = kind === 'tower';
+    const streetSide = n[2] > 0.3;
+    const upper = high - (main ? 18.8 : 15.5);
+    const groups = Math.max(1, Math.round(span / (detail ? 9.3 : 17.6)));
+    const sootGlass = color('#405361');
+    const panel = (a, b, bottom, top, depth, slot, tint) => {
+      face(
+        slot,
+        [
+          point(a, bottom, depth),
+          point(b, bottom, depth),
+          point(b, top, depth),
+          point(a, top, depth),
+        ],
+        n,
+        tint,
+      );
+    };
+    const arch = (left, right, bottom, top) => {
+      const spring = top - 0.94;
+      panel(left, right, bottom, spring, 0.13, 'glass', sootGlass);
+      const p = [
+        point(left, spring, 0.13),
+        point(right, spring, 0.13),
+        point((left + right) / 2, top, 0.13),
+      ];
+      if (normalFor(...p).reduce((sum, v, j) => sum + v * n[j], 0) < 0) p.reverse();
+      out.addTriangle(
+        'glass',
+        'palette:#ffffff',
+        p,
+        normalFor(...p),
+        [
+          [0, 0],
+          [1, 0],
+          [0.5, 1],
+        ],
+        sootGlass,
+      );
+    };
+    if (!main && span < 4.4) {
+      // The smaller wing's curved ends carry the same tall heads as their flat faces.
+      arch(0.22, 0.78, upper + 0.65, high - 2.7);
+      if (detail) {
+        for (let y = low + 2.05; y < upper - 1.2; y += 3.1) {
+          panel(0.23, 0.77, y, y + 1.48, 0.1, 'glass', blueGlass);
+        }
+        panel(0.006, 0.994, upper - 0.55, upper + 0.33, 0.23, 'trim', paleStone);
+      } else if (i % 2 === 0) {
+        panel(0.25, 0.75, low + 10.25, upper - 0.88, 0.1, 'glass', blueGlass);
+      }
+      return;
+    }
+    for (let j = 0; j < groups; j++) {
+      const a = (j + 0.2) / groups;
+      const b = (j + 0.8) / groups;
+      const center = (a + b) / 2;
+      const gap = 0.085 / groups;
+      const darkBend = main && ((i === 27 && j === groups - 1) || (i === 28 && j === 0));
+      if (main || !detail) {
+        panel(a, b, low + 10.25, upper - 0.88, 0.1, 'glass', darkBend ? sootGlass : blueGlass);
+        if (!darkBend)
+          panel(center - gap, center + gap, low + 10.17, upper - 0.73, 0.24, 'trim', paleStone);
+        if (detail) {
+          for (let y = low + 13.1; y < upper - 2.1; y += 4.8)
+            panel(a, b, y, y + 0.21, 0.19, 'trim', darkBend ? blueGlass : silvery);
+        }
+      } else {
+        for (let y = low + 2.05; y < upper - 1.2; y += 3.1) {
+          panel(a, center - gap, y, y + 1.48, 0.1, 'glass', blueGlass);
+          panel(
+            center + gap,
+            b,
+            y,
+            y + 1.48,
+            0.1,
+            'glass',
+            (j + i) % 4 === 0 ? lightGlass : blueGlass,
+          );
+        }
+      }
+      if (streetSide || detail) {
+        if (detail && !darkBend) {
+          arch(a, center - gap, upper + 0.65, high - 2.7);
+          arch(center + gap, b, upper + 0.65, high - 2.7);
+        } else arch(a, b, upper + 0.65, high - 2.7);
+      }
+    }
+    panel(0.002, 0.998, upper - 0.55, upper + 0.33, 0.23, 'trim', paleStone);
+    panel(0.002, 0.998, high - 1.83, high - 0.96, 0.26, 'trim', cornice);
+  }
+  // The mall's three mapped exterior entrances lie on these existing lower ring edges.
+  // The southernmost bay wraps the shared corner without intruding into the approach.
+  const westPortals = new Map([
+    [217, { left: 0.278, right: 0.718, bottom: 6.3, divider: true }],
+    [227, { left: 0.39, right: 0.632, bottom: 6.5, divider: true }],
+    [162, { left: 0.948, right: 1, bottom: 6.55, divider: false }],
+    [163, { left: 0, right: 0.115, bottom: 6.55, divider: false }],
+  ]);
   function walls(rings, low, high, tint, kind) {
     for (const ring of rings)
       for (let i = 0; i < ring.length; i++) {
@@ -1993,33 +2498,54 @@ function planetHollywood(out, detail) {
           span = Math.hypot(dx, dz);
         if (span < 0.0001) continue;
         const n = [dz / span, 0, -dx / span];
-        face(
-          'wall',
-          [
-            [x0, low, z0],
-            [x1, low, z1],
-            [x1, high, z1],
-            [x0, high, z0],
-          ],
-          n,
-          tint,
-        );
-        if (!detail || span < 3.05 || !kind) continue;
-        if (kind === 'gallery' && (z0 + z1) / 2 < 48) continue;
         const point = (t, y, offset = 0.022) => [
           x0 + t * dx + n[0] * offset,
           y,
           z0 + t * dz + n[2] * offset,
         ];
-        const windows = kind === 'hotel' ? Math.floor(span / 4.22) : Math.floor(span / 5.5);
+        const wall = (a, b, bottom, top, slot, coat) => {
+          if (b <= a) return;
+          face(
+            slot,
+            [point(a, bottom, 0), point(b, bottom, 0), point(b, top, 0), point(a, top, 0)],
+            n,
+            coat,
+          );
+        };
+        const west = ring === phPodium[0][0] && i >= 40 && i <= 109;
+        const portal = ring === phLower[0][0] ? westPortals.get(i) : undefined;
+        if (portal) {
+          const { left, right, bottom, divider } = portal;
+          const head = bottom + 3.9;
+          wall(0, left, low, high, 'wall', tint);
+          wall(right, 1, low, high, 'wall', tint);
+          wall(left, right, low, bottom, 'wall', tint);
+          wall(left, right, head, head + 0.28, 'trim', portalTrim);
+          wall(left, right, head + 0.28, high, 'wall', tint);
+          if (divider) {
+            const mid = (left + right) / 2;
+            const half = 0.055 / span;
+            wall(left, mid - half, bottom, head, 'glass', portalGlass);
+            wall(mid - half, mid + half, bottom, head, 'trim', portalTrim);
+            wall(mid + half, right, bottom, head, 'glass', portalGlass);
+          } else wall(left, right, bottom, head, 'glass', portalGlass);
+        } else wall(0, 1, low, high, 'wall', west ? westMetal : tint);
+        if (kind === 'tower' || kind === 'wing') {
+          hotelElevation(point, n, span, low, high, kind, i);
+          continue;
+        }
+        // The documented charcoal cladding is continuous across the short curved faces.
+        if (west) continue;
+        if (!detail || kind !== 'gallery' || span < 3.05 || (z0 + z1) / 2 < 48) continue;
+        const windows = Math.floor(span / 5.5);
         if (windows === 0) continue;
-        const rows = kind === 'hotel' ? Math.floor((high - low - 5.1) / 3.1) : 1;
-        for (let row = 0; row < rows; row++) {
-          const windowBottom = low + 1.98 + row * 3.1;
-          const windowTop = kind === 'hotel' ? windowBottom + 1.43 : high - 2.1;
+        {
+          const windowBottom = low + 1.98;
+          const windowTop = high - 2.1;
           for (let j = 0; j < windows; j++) {
             const a = (j + 0.19) / windows,
               b = (j + 0.81) / windows;
+            if (portal && a < portal.right && b > portal.left) continue;
             face(
               'glass',
               [
@@ -2060,10 +2586,10 @@ function planetHollywood(out, detail) {
   }
   if (detail) for (const rings of phLower) walls(rings, phGround, phClearance, concrete, 'gallery');
 
-  shell([phMain], 19.92 + phDatumCorrection, 118.9 + phDatumCorrection, plaster, silvery, 'hotel');
+  shell([phMain], 19.92 + phDatumCorrection, 118.9 + phDatumCorrection, plaster, silvery, 'tower');
   for (const wing of phWings)
     for (const rings of wing)
-      shell(rings, 19.91 + phDatumCorrection, 80 + phDatumCorrection, plaster, silvery, 'hotel');
+      shell(rings, 19.91 + phDatumCorrection, 80 + phDatumCorrection, plaster, silvery, 'wing');
 
   if (detail)
     for (const [x, z, w, d] of phPoolDecks) {
@@ -2322,6 +2848,79 @@ function elara(out, detail) {
   elaraShell(out, elaraBlade, 20.1, 176.7, '#7491a0', 'glass', true, detail);
   for (const { ring, top } of elaraCrown)
     elaraShell(out, ring, 176.66, top, '#698b9e', 'glass', false, false);
+
+  // The west crest is a long red cladding blade, tapered in plan toward its lower tip.
+  // Its proportions, the three fin groups, and their continued dark face seams are approximate.
+  const westBlade = [
+    [
+      83,
+      [
+        [-77.79, -33.32],
+        [-76.8, -33.66],
+        [-76.78, -30.18],
+        [-77.79, -30.29],
+      ],
+    ],
+    [
+      151.9,
+      [
+        [-77.95, -36.26],
+        [-70.67, -36.27],
+        [-70.65, -26.64],
+        [-77.95, -26.76],
+      ],
+    ],
+    [
+      183,
+      [
+        [-77.92, -36.34],
+        [-66.84, -36.38],
+        [-66.79, -26.54],
+        [-77.92, -26.63],
+      ],
+    ],
+  ];
+  const bladeColor = ['#a13f32', '#73312e', '#a54235', '#c85b46'];
+  for (let layer = 1; layer < westBlade.length; layer++) {
+    const [lowY, low] = westBlade[layer - 1];
+    const [highY, high] = westBlade[layer];
+    for (let j = 0; j < low.length; j++) {
+      const k = (j + 1) % low.length;
+      const pos = ([x, z], y) => [x, y, z];
+      const points = [
+        pos(low[k], lowY),
+        pos(low[j], lowY),
+        pos(high[j], highY),
+        pos(high[k], highY),
+      ];
+      quad(out, 'trim', points, normalFor(...points), color(bladeColor[j]));
+    }
+  }
+  for (const [index, tint] of [
+    [0, '#73312e'],
+    [2, '#b75d47'],
+  ]) {
+    const [y, ring] = westBlade[index];
+    const points = ring.map(([x, z]) => [x, y, z]);
+    if (index === 2) points.reverse();
+    quad(out, 'trim', points, normalFor(...points), color(tint));
+  }
+
+  const trim = { slot: 'trim' };
+  for (const y of [154.8, 159.8, 164.8, 169.8]) {
+    block(out, -70.25, -36.7, 16.75, 2.15, y, y + 0.63, '#c3c2b6', trim);
+    block(out, -71.75, -26.51, 13.35, 1.78, y + 0.025, y + 0.64, '#d2cbbd', trim);
+  }
+  for (const { x, z, seam, first } of [
+    { x: 27.28, z: -19.73, seam: -20.4, first: 146.25 },
+    { x: 70.63, z: 8.86, seam: 8.3, first: 149.83 },
+  ]) {
+    for (let i = 0; i < 3; i++) {
+      const y = first + 4.8 * i;
+      block(out, x, z, 12.6, 2.04, y, y + 0.62, '#c4c9c8', trim);
+    }
+    block(out, x, seam + 0.12, 0.68, 0.24, 26.0, first - 0.2, '#365268', { slot: 'glass' });
+  }
 }
 
 // Retained W27897911 plan in metres east and south of the hotel anchor.
@@ -2368,30 +2967,109 @@ function poloBalconyBays(out, a, b, normal, detail) {
   const bays = Math.max(1, Math.round(length / 10.8));
   const [ax, , az] = poloLocal(a, 0);
   const [bx, , bz] = poloLocal(b, 0);
-  for (let i = 0; i < bays; i++) {
-    const start = (i + 0.16) / bays;
-    const end = (i + 0.84) / bays;
-    const profile = detail ? [0.05, 0.39, 0.49, 0.39, 0.05] : [0.05, 0.49, 0.05];
-    const point = (j, y, offset) => {
-      const u = start + ((end - start) * j) / (profile.length - 1);
-      const relief = profile[j] + offset;
-      return [ax + (bx - ax) * u + relief * normal[0], y, az + (bz - az) * u + relief * normal[2]];
-    };
-    for (let j = 0; j < profile.length - 1; j++) {
-      const panel = (low, high, offset, slot, tint) => {
-        const points = [
-          point(j, low, offset),
-          point(j + 1, low, offset),
-          point(j + 1, high, offset),
-          point(j, high, offset),
-        ];
-        quad(out, slot, points, normalFor(...points), color(tint));
-      };
-      panel(6.4, 60.9, 0, 'glass', '#aab4b1');
-      for (let floor = 1; floor <= 20; floor += detail ? 1 : 6) {
-        const y = 6.4 + floor * 2.56;
-        panel(y - 0.38, y + 0.06, 0.055, 'trim', '#dfc8ae');
+  const full = detail === true;
+  const skip = detail ? 1 : 7;
+  const at = (u, y, depth) => [
+    ax + (bx - ax) * u + normal[0] * depth,
+    y,
+    az + (bz - az) * u + normal[2] * depth,
+  ];
+  const panel = (a, b, low, high, depth, material, tint) =>
+    quad(
+      out,
+      material,
+      [at(a, low, depth), at(b, low, depth), at(b, high, depth), at(a, high, depth)],
+      normal,
+      color(tint),
+    );
+  const face = (points, material, tint) =>
+    quad(out, material, points, normalFor(...points), color(tint));
+
+  for (let bay = 0; bay < bays; bay++) {
+    const u = (part) => (bay + part) / bays;
+    if (!detail) panel(u(0.31), u(0.69), 6.75, 60.86, 0.029, 'glass', '#8d9288');
+    for (let floor = 0; floor <= 20; floor += skip) {
+      const y = 6.48 + floor * 2.56;
+      const start = u(0.323),
+        end = u(0.677);
+      const balcony = full ? 0.96 : detail ? 0.7 : 0.37;
+      if (full) {
+        const paneTop = Math.min(60.86, y + 2.16);
+        panel(start, end, y + 0.27, paneTop, 0.031, 'glass', '#52605d');
+        for (const [left, right] of [
+          [0.11, 0.27],
+          [0.73, 0.89],
+        ]) {
+          panel(
+            u(left),
+            u(right),
+            y + 0.64,
+            Math.min(paneTop - 0.1, y + 1.95),
+            0.033,
+            'glass',
+            '#566562',
+          );
+        }
+      } else if (detail) {
+        panel(u(0.157), u(0.843), y + 0.53, y + 1.96, 0.035, 'glass', '#56635f');
       }
+      const f = [
+        at(start, y, -0.013),
+        at(end, y, -0.013),
+        at(u(0.622), y, balcony),
+        at(u(0.378), y, balcony),
+      ];
+      const t = [
+        at(start, y + 0.27, -0.013),
+        at(end, y + 0.27, -0.013),
+        at(u(0.622), y + 0.27, balcony),
+        at(u(0.378), y + 0.27, balcony),
+      ];
+      if (full || !detail || floor % 7 === 0) face(t.toReversed(), 'trim', '#e4d5ba');
+      face([f[3], f[2], t[2], t[3]], 'trim', '#ddc3a5');
+      if (full) {
+        face(f, 'trim', '#ba9d82');
+        face([f[2], f[1], t[1], t[2]], 'trim', '#e2c3a2');
+        face([f[0], f[3], t[3], t[0]], 'trim', '#e2c3a2');
+        panel(u(0.384), u(0.616), y + 0.27, y + 0.93, balcony - 0.074, 'glass', '#7a7b6d');
+      }
+    }
+  }
+}
+
+function poloLobbyWindows(out, a, b, normal, detail) {
+  const [ax, , az] = poloLocal(a, 0);
+  const [bx, , bz] = poloLocal(b, 0);
+  const panes = detail ? 11 : 7;
+  const at = (u, y, d = 0.053) => [
+    ax + (bx - ax) * u + normal[0] * d,
+    y,
+    az + (bz - az) * u + normal[2] * d,
+  ];
+  for (let i = 0; i < panes; i++) {
+    const left = (i + 0.16) / panes,
+      right = (i + 0.84) / panes;
+    quad(
+      out,
+      'glass',
+      [at(left, 2.14), at(right, 2.14), at(right, 4.81), at(left, 4.81)],
+      normal,
+      color('#677773'),
+    );
+    if (detail) {
+      const edge = (left + right) / 2;
+      quad(
+        out,
+        'trim',
+        [
+          at(edge - 0.0016, 2.14, 0.086),
+          at(edge + 0.0016, 2.14, 0.086),
+          at(edge + 0.0016, 4.81, 0.086),
+          at(edge - 0.0016, 4.81, 0.086),
+        ],
+        normal,
+        color('#dbccb7'),
+      );
     }
   }
 }
@@ -2402,16 +3080,8 @@ function polo(out, detail) {
     const b = footing[(i + 1) % footing.length];
     const westFront = a[0] < -40 && b[0] < -40;
     poloWall(out, a, b, a[2], b[2], 1.8, 'foundation', '#b4a393');
-    poloWall(
-      out,
-      a,
-      b,
-      1.8,
-      1.8,
-      5.6,
-      westFront ? 'glass' : 'wall',
-      westFront ? '#899994' : '#c7b19d',
-    );
+    const normal = poloWall(out, a, b, 1.8, 1.8, 5.6, 'wall', westFront ? '#cdbca4' : '#c7b19d');
+    if (westFront) poloLobbyWindows(out, a, b, normal, detail);
   }
   elaraCap(
     out,
@@ -2423,7 +3093,7 @@ function polo(out, detail) {
   const shaft = poloShaft.toReversed();
   for (const [i, a] of shaft.entries()) {
     const b = shaft[(i + 1) % shaft.length];
-    const n = poloWall(out, a, b, 5.6, 5.6, 61.6, 'wall', '#dcc5ad');
+    const n = poloWall(out, a, b, 5.6, 5.6, 61.6, 'wall', '#decbb0');
     poloBalconyBays(out, a, b, n, detail);
     poloWall(out, a, b, 61.6, 61.6, poloDeck, 'trim', '#d9c5af');
   }
@@ -2438,7 +3108,21 @@ function polo(out, detail) {
   block(out, 9.5, -33, 15, 7.5, poloDeck, 64.5, '#ccbba8', { slot: 'roof', chamfer: 0.7 });
   if (detail) {
     block(out, 1, -0.5, 8.8, 16, poloDeck, 63.24, '#e2ddd0', { slot: 'roof', chamfer: 0.9 });
-    block(out, 1, -0.5, 6.9, 14.2, 63.24, 63.29, '#7daeb5', { slot: 'glass', chamfer: 0.8 });
+    block(out, 1, -0.5, 6.9, 14.2, 63.24, 63.29, '#5696aa', { slot: 'glass', chamfer: 0.8 });
+    for (const east of detail === true ? [-6, -2, 2, 6] : [-4, 4]) {
+      for (const [south, post] of [
+        [7.55, east - 0.86],
+        [7.55, east + 0.86],
+        [9.2, east - 0.86],
+        [9.2, east + 0.86],
+      ]) {
+        block(out, south, post, 0.15, 0.15, poloDeck, poloDeck + 1.9, '#e0cfb1', { slot: 'trim' });
+      }
+      block(out, 8.38, east, 2.2, 2.25, poloDeck + 1.88, poloDeck + 2.12, '#42738b', {
+        slot: 'roof',
+        chamfer: 0.16,
+      });
+    }
   }
 }
 
@@ -2547,54 +3231,216 @@ function chateauWindows(out, a, b, n, detail) {
 }
 
 function chateau(out, detail) {
+  const draw = (points, slot, tint) => {
+    quad(out, slot, points, normalFor(...points), color(tint));
+  };
+  const facade = (a, b) => {
+    const d = [b[0] - a[0], b[1] - a[1]];
+    const size = Math.hypot(...d);
+    const at = (u, y, offset = 0) =>
+      chateauLocal(
+        [a[0] + d[0] * u - (d[1] / size) * offset, a[1] + d[1] * u + (d[0] / size) * offset],
+        y,
+      );
+    const panel = (u, v, low, high, offset, slot, tint) => {
+      draw(
+        [at(u, low, offset), at(v, low, offset), at(v, high, offset), at(u, high, offset)],
+        slot,
+        tint,
+      );
+    };
+    const ledge = (u, v, low, high, depth, slot, tint) => {
+      panel(u, v, low, high, depth, slot, tint);
+      draw([at(u, high), at(u, high, depth), at(v, high, depth), at(v, high)], slot, tint);
+      draw([at(u, low), at(v, low), at(v, low, depth), at(u, low, depth)], slot, tint);
+      draw([at(u, low), at(u, low, depth), at(u, high, depth), at(u, high)], slot, tint);
+      draw([at(v, low, depth), at(v, low), at(v, high), at(v, high, depth)], slot, tint);
+    };
+    return { at, panel, ledge, size };
+  };
+
   const footing = chateauFooting.toReversed();
   for (const [i, a] of footing.entries()) {
     const b = footing[(i + 1) % footing.length];
-    const avenueFront = a[1] < -7 && b[1] < -7 && Math.abs(a[0] - b[0]) > 4;
-    chateauWall(out, a, b, a[2], b[2], 1.4, 'foundation', '#b6aca0');
-    chateauWall(
-      out,
-      a,
-      b,
-      1.4,
-      1.4,
-      5.8,
-      avenueFront ? 'glass' : 'wall',
-      avenueFront ? '#7b8c80' : '#cabcaa',
+    chateauWall(out, a, b, a[2], b[2], 1.4, 'foundation', '#bdb2a0');
+    chateauWall(out, a, b, 1.4, 1.4, 5.8, 'wall', '#d2c4ad');
+    chateauWall(out, a, b, 5.8, 5.8, 15.6, 'wall', '#d0c2a9');
+    chateauWall(out, a, b, 15.6, 15.6, chateauPodium, 'trim', '#e2d6c0');
+    const { panel, ledge } = facade(a, b);
+    // The west photo shows individual dark parking openings in a buff podium.
+    if (i === 23 || i === 24) {
+      const openings = i === 24 ? 6 : 1;
+      for (let j = 0; j < openings; j++) {
+        const center = (j + 0.5) / openings;
+        const half = 0.34 / openings;
+        panel(center - half, center + half, 2.9, 4.7, 0.11, 'glass', '#58615a');
+        panel(center - half, center + half, 9.3, 11.8, 0.11, 'glass', '#606960');
+      }
+      panel(0.015, 0.985, 12.07, 12.43, 0.16, 'trim', '#e6d8be');
+    }
+    if (i !== 8 && i !== 14) continue;
+    // OSM entrance nodes anchor these generic, exterior-only threshold bays.
+    const mid = i === 8 ? 0.51 : 0.795;
+    const half = i === 8 ? 0.37 : 0.17;
+    // Native apron controls at each door set the landing tops independently.
+    const sill = i === 8 ? 0.585 : 0.92;
+    const crown = i === 8 ? 3.28 : 3.4;
+    ledge(
+      mid - half - 0.025,
+      mid + half + 0.025,
+      i === 8 ? -0.76 : -0.61,
+      sill,
+      i === 8 ? 2.18 : 0.66,
+      'foundation',
+      '#c6b9a3',
     );
-    chateauWall(out, a, b, 5.8, 5.8, 15.6, 'wall', '#cfc4ad');
-    chateauWall(out, a, b, 15.6, 15.6, chateauPodium, 'trim', '#d7cdb9');
+    panel(mid - half - 0.04, mid + half + 0.04, sill, crown + 0.28, 0.11, 'trim', '#f1e3c7');
+    panel(mid - half, mid + half, sill + 0.07, crown, 0.19, 'glass', '#454f4b');
+    panel(mid - 0.012, mid + 0.012, sill + 0.07, crown, 0.26, 'trim', '#b9b39c');
+    ledge(
+      mid - half - 0.035,
+      mid + half + 0.035,
+      crown + 0.33,
+      crown + 0.64,
+      i === 8 ? 1.12 : 0.56,
+      'trim',
+      '#e6d7b4',
+    );
   }
   elaraCap(
     out,
     footing.map(([e, s]) => [-e, -s]),
     chateauPodium,
-    '#c7bda9',
+    '#bead96',
   );
 
   const shaft = chateauTower.toReversed();
+  const offsetRing = (meters) =>
+    shaft.map((b, i) => {
+      const a = shaft[(i + shaft.length - 1) % shaft.length];
+      const c = shaft[(i + 1) % shaft.length];
+      const av = [b[0] - a[0], b[1] - a[1]];
+      const bv = [c[0] - b[0], c[1] - b[1]];
+      const as = Math.hypot(...av);
+      const bs = Math.hypot(...bv);
+      const an = [-av[1] / as, av[0] / as];
+      const bn = [-bv[1] / bs, bv[0] / bs];
+      const scale = meters / (1 + an[0] * bn[0] + an[1] * bn[1]);
+      return [b[0] + (an[0] + bn[0]) * scale, b[1] + (an[1] + bn[1]) * scale];
+    });
+  const cornice = offsetRing(0.55);
+  const upper = offsetRing(-1.5);
+  const ringBand = (from, to, low, high, i, slot, tint) => {
+    const j = (i + 1) % shaft.length;
+    draw(
+      [
+        chateauLocal(from[i], low),
+        chateauLocal(from[j], low),
+        chateauLocal(to[j], high),
+        chateauLocal(to[i], high),
+      ],
+      slot,
+      tint,
+    );
+  };
   for (const [i, a] of shaft.entries()) {
     const b = shaft[(i + 1) % shaft.length];
-    const normal = chateauWall(out, a, b, chateauPodium, chateauPodium, 112.4, 'wall', '#e3d9c5');
-    chateauWindows(out, a, b, normal, detail);
-    chateauWall(out, a, b, 112.4, 112.4, chateauDeck, 'trim', '#d8ceb8');
+    const normal = chateauWall(out, a, b, chateauPodium, chateauPodium, 114.35, 'wall', '#e8ddc6');
+    const { panel, size } = facade(a, b);
+    if (size < 13) {
+      if (detail) chateauWindows(out, a, b, normal, detail);
+      else if (size >= 3.5) panel(0.29, 0.71, 20, 112, 0.1, 'glass', '#596661');
+    } else {
+      // Broad cream masonry fields, punched bays and isolated darker corner stacks.
+      const bays = Math.round(size / (detail ? 4 : 8.5));
+      for (let j = 0; j < bays; j++) {
+        const mid = (j + 0.5) / bays;
+        const isStack = j === 0 || j === bays - 1;
+        const half = (isStack ? 0.29 : 0.24) / bays;
+        if (isStack) {
+          for (const [low, high] of [
+            [18.5, 48.5],
+            [50.2, 94.9],
+            [96.7, 112.1],
+          ]) {
+            panel(mid - half, mid + half, low, high, 0.1, 'glass', '#596661');
+          }
+          continue;
+        }
+        const stride = detail ? 1 : 10;
+        for (let floor = 0; floor < 31; floor += stride) {
+          const y = 19.1 + floor * 2.99;
+          if (Math.abs(y - 49) < 1.05 || Math.abs(y - 95.8) < 1.05) continue;
+          panel(mid - half, mid + half, y, y + (detail ? 1.49 : 2.3), 0.09, 'glass', '#626d65');
+        }
+      }
+    }
+    for (const y of detail ? [49, 95.8] : [95.8]) {
+      ringBand(shaft, cornice, y, y + 0.18, i, 'trim', '#f1e6ce');
+      ringBand(cornice, shaft, y + 0.18, y + 0.43, i, 'trim', '#efe2c7');
+    }
+    ringBand(shaft, cornice, 114.35, 114.64, i, 'trim', '#eadcc1');
+    ringBand(cornice, cornice, 114.64, chateauDeck, i, 'trim', '#f1e6ce');
+    ringBand(cornice, upper, chateauDeck, 121.6, i, 'roof', '#8bb1a1');
+
+    // Pale dormer surrounds sit conformally on the sloping green crown.
+    if (size >= 7) {
+      const rim = facade(cornice[i], cornice[(i + 1) % shaft.length]);
+      const crest = facade(upper[i], upper[(i + 1) % shaft.length]);
+      const at = (u, y, offset) => {
+        const base = rim.at(u, y, offset);
+        const top = crest.at(u, y, offset);
+        const t = (y - chateauDeck) / (121.6 - chateauDeck);
+        return [base[0] + (top[0] - base[0]) * t, y, base[2] + (top[2] - base[2]) * t];
+      };
+      const dormers = Math.max(1, Math.round(size / (detail ? 6.5 : 14.5)));
+      for (let j = 0; j < dormers; j++) {
+        const mid = (j + 0.5) / dormers;
+        const w = 1.18 / size;
+        const frame = [
+          at(mid - w, 116.35, 0.24),
+          at(mid + w, 116.35, 0.24),
+          at(mid + w, 119.23, 0.24),
+          at(mid - w, 119.23, 0.24),
+        ];
+        draw(frame, 'trim', '#eee0c3');
+        out.addTriangle(
+          'trim',
+          'palette:#ffffff',
+          [frame[3], frame[2], at(mid, 120.05, 0.24)],
+          normalFor(...frame),
+          [
+            [0, 0],
+            [1, 0],
+            [0.5, 1],
+          ],
+          color('#eee0c3'),
+        );
+        draw(
+          [
+            at(mid - w * 0.54, 116.56, 0.34),
+            at(mid + w * 0.54, 116.56, 0.34),
+            at(mid + w * 0.54, 119.02, 0.34),
+            at(mid - w * 0.54, 119.02, 0.34),
+          ],
+          'glass',
+          '#475a53',
+        );
+      }
+    }
   }
   elaraCap(
     out,
-    shaft.map(([e, s]) => [-e, -s]),
-    chateauDeck,
-    '#b5b1a0',
+    upper.map(([e, s]) => [-e, -s]),
+    121.6,
+    '#b4b4a0',
   );
 
-  // Compact hipped enclosures mark the shared crown and the two terminal wing roofs.
-  block(out, -12.1, -29.2, 13.4, 13.4, chateauDeck, 123.7, '#d6cdb8', {
-    slot: 'wall',
-    chamfer: 3.4,
-  });
-  block(out, -12.1, -29.2, 11.4, 11.4, 123.7, 126.1, '#8eafa4', { slot: 'roof', chamfer: 3.1 });
-  block(out, -12.1, -29.2, 7.2, 7.2, 126.1, 128, '#a4b4a3', { slot: 'roof', chamfer: 2.0 });
-  block(out, 14, -57.8, 12.5, 10.2, chateauDeck, 119.3, '#9daea0', { slot: 'roof', chamfer: 1.6 });
-  block(out, 11, 7.4, 10, 10.5, chateauDeck, 118.8, '#a1aca0', { slot: 'roof', chamfer: 1.3 });
+  // The crest tapers to the retained approximate mapped peak.
+  block(out, -12.1, -29.2, 10.2, 10.2, 121.6, 124.1, '#e4d7bb', { slot: 'wall', chamfer: 2.8 });
+  block(out, -12.1, -29.2, 7.8, 7.8, 124.1, 124.95, '#f0e4c9', { slot: 'trim', chamfer: 2.0 });
+  block(out, -12.1, -29.2, 5.8, 5.8, 124.95, 127.1, '#dfd1b8', { slot: 'wall', chamfer: 1.55 });
+  block(out, -12.1, -29.2, 6.9, 6.9, 127.1, 128, '#b4c0ae', { slot: 'roof', chamfer: 2.6 });
 }
 
 export const cityCenterModels = [
@@ -2962,6 +3808,7 @@ export const cityCenterModels = [
       'Standard World Explorer grade from retained original effective zoom-14 elevation.',
     limitations:
       'Rounded balcony profiles, terrace layout and mechanical crown placements approximate the exterior. The main deck and elevator penthouse use published height dimensions.',
+    runtimeDetailLevels: { district: { detail: 2, errorMeters: 1.15 } },
     build: polo,
   },
   {

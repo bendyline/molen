@@ -1,0 +1,635 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "dayong_c4_warehouse",
+  "assetId": "molen.worldgen.structure.dayong_c4_warehouse",
+  "status": "passed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "placementId": "dayong-c4-warehouse",
+  "placementHash": "sha256:2a7d920f94da512c47a911b8eaf186915cd5be7efb52de26982c5a001486144d",
+  "priorPlacementHash": "sha256:3cf9509a9dbac448aa9aa6486493cb53a50664c445cbccb39026d7b57d437f9a",
+  "firstModelCheck": "0ec29a87185f43db",
+  "inputHash": "sha256:8bf0f04c0b0ef888a1d698156311e3f90bc9a2d6ef54b5ece4b706af5427e425",
+  "sourceHash": "sha256:ad91619587a42726316ae481cf58b6b5a2c3cbaa0bd7de7c98ea45239678cdb4",
+  "runtimeHash": "sha256:e93a2e54306ac3ebd52f4d226e9f2be82daccc653053e7f77822acf314527272",
+  "mapGeometryHash": "sha256:53a66ce21a83d45cb1af0d42f4f82f6625de2e2e0a4816eb94cf09560e4bf184",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "footprint": {
+    "status": "passed",
+    "source": "https://www.openstreetmap.org/way/203315635/history/10",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "mapFile": "native-map/whole-c4-warehouse.json",
+    "controlCount": 4,
+    "projectedControlResidualM": 0.000017503829762720178,
+    "areaM2": 1282.95,
+    "maskBasis": "OpenStreetMap contributors, ODbL way 203315635 v10 with the matching High outline from the 17 December 2026 Protomaps archive. Include a 5 mm numerical margin in the local metric frame. Include the matching independent Economy proxy.",
+    "independentOverlapM2": 0,
+    "frame": "Model coordinates in ground metres. The local World Explorer package is centred at 22.62072 degrees north. Residuals describe numerical agreement with the map only."
+  },
+  "references": [
+    {
+      "source": "https://build.protomaps.com/20261217.pmtiles",
+      "license": "Protomaps, OpenStreetMap contributors, ODbL 1.0",
+      "use": "Compare both detail levels with the mapped warehouse."
+    },
+    {
+      "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Mapzen open terrain, attribution by provider",
+      "tiles": [
+        {
+          "z": 14,
+          "x": 13666,
+          "y": 7134,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/13666/7134.png",
+          "terrainSha256": "d52acfa592d0d2d2f76d06f806767fecbab4a4926551cb2d5293a4c246f7ac14",
+          "mapSha256": "a27ddc3acad30241373b540bc41876b3ec60a7c2673119411da24872b3c8a35c"
+        },
+        {
+          "z": 15,
+          "x": 27332,
+          "y": 14269,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27332/14269.png",
+          "terrainSha256": "8ca9e0b624e8ad00a198d8f6812138a83f373b2bdf4f58af2f1a1305357ac62c",
+          "mapSha256": "0f7ed1b8f2b1c30350f0b2b6e1fb20b5b914b8bf42a6b1435fa98bab947b7e6f"
+        }
+      ],
+      "use": "Native elevation and road context. Local threshold heights are approximate."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Eslite_Spectrum_Pier-2_Store_20191124.jpg",
+      "creator": "玄史生",
+      "license": "CC0",
+      "sha256": "a695adf0c3cb8a9dd0289dd18dbecceeefc21c722297331695b43d88a31b1cfc",
+      "use": "2019 C4 exterior with level paving at the entry."
+    },
+    {
+      "source": "https://data.gov.tw/dataset/35430",
+      "license": "政府資料開放授權條款-第1版 (Open Government Data License, version 1.0)",
+      "use": "Shared exterior ground estimate",
+      "record": "reference-rights/taiwan-moi-2016.md"
+    }
+  ],
+  "inspection": "World Explorer in the same 2019-11-24 daylight context as the earlier footprint check. The C4 exterior represents 2019. The other authored exteriors represent 2015. Original and revised roof and entrance captures were compared in Economy and High. Wall and entry ranges give the signed visible height above the nominal floor. A negative endpoint indicates exposed footing. The physical range uses the road-graded terrain before the visible cover. Independent roof rays test continued presence, with heights following the corrected ground.",
+  "snapshots": [
+    {
+      "mode": "economy",
+      "level": 14,
+      "images": [
+        {
+          "name": "c4_warehouse-roof",
+          "sha256": "sha256:55a452f6f2ff3c64cde785954036604b448b0d517296184771353aff257135f3",
+          "triangles": 848
+        },
+        {
+          "name": "c4_warehouse-door",
+          "sha256": "sha256:45ca6249cfcb553e9b7d7730ccd3d42a0bb0925bace307f9657cc9f8c1e4bc82",
+          "triangles": 928
+        },
+        {
+          "name": "sill",
+          "sha256": "sha256:76866d019758e4067cef43e9aa174ca9de7897cc99c124d654073ab69e801bc3",
+          "triangles": 3472
+        },
+        {
+          "name": "side",
+          "sha256": "sha256:71d1b57778736859d292ec0d79ddaf85a147781d8261dac8fd3bf9a5b4c2425d",
+          "triangles": 3472
+        },
+        {
+          "name": "rear",
+          "sha256": "sha256:cb6fe9c1fc66dcb0801739a79653e173a45aea03f4fffe1fe3a2a69c32df8918",
+          "triangles": 3472
+        },
+        {
+          "name": "east",
+          "sha256": "sha256:370662fa38d7c72a2c55ce6100bf8c5d88b01dc3b532561f8019f0c6a5654e6b",
+          "triangles": 3472
+        }
+      ],
+      "before": "sha256:87b68b5389247f304db86ed8ea47e9854fa6f872ed2511f1fe88004ba1b19203",
+      "oldFloorM": 1.588,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        0.444,
+        3.605
+      ],
+      "priorEntryM": [
+        0.905,
+        1.526
+      ],
+      "wallM": [
+        -0.07,
+        0.011
+      ],
+      "entryM": [
+        -0.023,
+        0.016
+      ],
+      "minimumFoundationCoverM": 1.18,
+      "surfaceSamples": 96,
+      "approachSamples": 24,
+      "insideCount": 832,
+      "duplicateRoofs": 0,
+      "retainedPeers": 4,
+      "previousPeers": 4,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ],
+      "postsCoverM": [
+        0.797,
+        0.825
+      ],
+      "trimCoverM": [
+        0.455,
+        0.481
+      ],
+      "thresholdM": [
+        -0.02,
+        0.002
+      ],
+      "networkRays": 320,
+      "visibleDrapes": 320
+    },
+    {
+      "mode": "high",
+      "level": 15,
+      "images": [
+        {
+          "name": "c4_warehouse-roof",
+          "sha256": "sha256:fb78dcb04840c32e509cc6db028302591b9e03942f42be26bc894f3114f6513c",
+          "triangles": 848
+        },
+        {
+          "name": "c4_warehouse-door",
+          "sha256": "sha256:b7085f434af745e91f8b8dc39679aa683c993b8719d829f92ea85166a6ac598c",
+          "triangles": 928
+        },
+        {
+          "name": "sill",
+          "sha256": "sha256:8230094426ab82e18af3e08c3c6c7ec9522a8e7b9e17fcbf2d70b3a1e86c6a85",
+          "triangles": 3472
+        },
+        {
+          "name": "side",
+          "sha256": "sha256:b215c2135b5a1a3d56ca70548f3df215dd3ce33a91d0176a7c4b7b05c328a97c",
+          "triangles": 3472
+        },
+        {
+          "name": "rear",
+          "sha256": "sha256:96a1ec0a74bd7e6ca28615701b6463ba8c4970e549306c2c9b4168add1366973",
+          "triangles": 3472
+        },
+        {
+          "name": "east",
+          "sha256": "sha256:8511af41e0300ea34a91b7356397dba2cad4b96e7c49038517bccf1613e23c1a",
+          "triangles": 3472
+        }
+      ],
+      "before": "sha256:0620fced3de52d31f692ac2bdcd658b67ae5c13105bc67c9f90c4457db01c289",
+      "oldFloorM": 1.379,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        -0.248,
+        6.181
+      ],
+      "priorEntryM": [
+        0.045,
+        0.593
+      ],
+      "wallM": [
+        -0.07,
+        -0.07
+      ],
+      "entryM": [
+        -0.07,
+        -0.07
+      ],
+      "minimumFoundationCoverM": 1.18,
+      "surfaceSamples": 96,
+      "approachSamples": 24,
+      "insideCount": 832,
+      "duplicateRoofs": 0,
+      "retainedPeers": 4,
+      "previousPeers": 4,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ],
+      "postsCoverM": [
+        0.73,
+        0.73
+      ],
+      "trimCoverM": [
+        0.41,
+        0.41
+      ],
+      "thresholdM": [
+        -0.07,
+        -0.07
+      ],
+      "networkRays": 321,
+      "visibleDrapes": 321
+    }
+  ],
+  "notes": "The olive-gray walls, pale framing and green corrugated gable remain readable. Both closed glass entrances meet the gray apron. The posts, jambs and continuous base reach below the visible surface. A shrub partly obscures the rear in Economy. The placement retains the mapped footprint and heading. This exterior check does not establish interior access or surveyed threshold heights.",
+  "currentModelCheck": "496cab22dc1bf844",
+  "exactVerticalSurvey": false,
+  "terrainBasis": "reference-rights/taiwan-moi-2016.md",
+  "gradeSites": [
+    "Dayong warehouse courts",
+    "Dayong inland street transition"
+  ],
+  "additionalViews": [
+    {
+      "level": 14,
+      "name": "rear-clear",
+      "sha256": "sha256:261f49525fb9a075c6bd61b3153ea32ff55c17472afac107a1bca45376ea47ab"
+    },
+    {
+      "level": 14,
+      "name": "door0",
+      "sha256": "sha256:c21fb4fbf02f10a5b5c067bdd46be0126be5b290f4b12619057a642db7793c67",
+      "start": "sha256:18eb7509a40c4e6a6cd2e117504972dddebc90215df77ea20df848b6c6fb12e0",
+      "travelM": 3.559,
+      "finalFeetM": 2.23,
+      "feetMinusFloorM": -0.02
+    },
+    {
+      "level": 14,
+      "name": "door1",
+      "sha256": "sha256:40306fc08268034d263fb62f6796008f4c0aec1156df2ef9e1dbdc5d9c339cb5",
+      "start": "sha256:9af187b9ae0bc26bf66a277b098f22e262a330275b7591acb19f4e5202cc7556",
+      "travelM": 3.559,
+      "finalFeetM": 2.25,
+      "feetMinusFloorM": 0
+    },
+    {
+      "level": 15,
+      "name": "rear-clear",
+      "sha256": "sha256:af695b193664aacfe7d634da2ae8ba15ef236eb67e739dc705fa8712d1f75bd9"
+    },
+    {
+      "level": 15,
+      "name": "door0",
+      "sha256": "sha256:f21bc174f0c11a2fd781de9a01f7b018b40d532b8c6dc6f8ead491a7fd9bfccb",
+      "start": "sha256:444104331a35d57c7fe3d43f9101930a9bcc8d89b1efbb06c40adb4103f7a0fd",
+      "travelM": 3.56,
+      "finalFeetM": 2.18,
+      "feetMinusFloorM": -0.07
+    },
+    {
+      "level": 15,
+      "name": "door1",
+      "sha256": "sha256:2c6214ad9a48be5e02c9ea34d7b94a99f988be8cb8b0ac790ddfb859ae00c7c9",
+      "start": "sha256:0010bf2d4c7fbb761881acfb0f7a65e2931b6aab6f43c2ab357b65095e43a2e6",
+      "travelM": 3.56,
+      "finalFeetM": 2.18,
+      "feetMinusFloorM": -0.07
+    }
+  ],
+  "supportReview": {
+    "status": "passed",
+    "scope": "Foundation, two canopy posts and four entrance jambs below their original upper geometry.",
+    "inputHash": "sha256:8bf0f04c0b0ef888a1d698156311e3f90bc9a2d6ef54b5ece4b706af5427e425",
+    "sourceHash": "sha256:ad91619587a42726316ae481cf58b6b5a2c3cbaa0bd7de7c98ea45239678cdb4",
+    "runtimeHash": "sha256:e93a2e54306ac3ebd52f4d226e9f2be82daccc653053e7f77822acf314527272",
+    "stockDryRunStamp": "496cab22dc1bf844",
+    "captures": {
+      "portable": {
+        "reportHash": "sha256:ef93a0748e58abde1d384d5fa8c04364288a8af0bb35600369be33d65d194aa5",
+        "inspectedFrames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:7d38dd917caf3a63a914cc951f2a5e915f8ce95fb53f23adee0bdfd374359580"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:9c1b1699ae67dd71a00319b3ee030cf9e261a0085ca8d902d29d6c265d2488f7"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:e9a1f2bf5ab03e35e41487f91f3c5b48e00e6cde05448f927e6c8d62638f277a"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:6cf83af0bbdf3042917786f14f6fca8b2b23c41d12aeffaa2d4a43cae7daef4e"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:28c3d9e2dd2fcc75a6854ecc287b8ddc255b1da05c29749107f6f027c9bf34d7"
+          },
+          {
+            "path": "shots/frontgable-entrances-canopy-and-full-longwall.png",
+            "hash": "sha256:f0d622da275eeacca1b82c0b225e138527848c2b35e9b637e74ae88f2c993776"
+          },
+          {
+            "path": "shots/whole-rear-roof-and-longwall.png",
+            "hash": "sha256:483952d452934e5a571bff33a7eb077053e2ab0a0f8962d3983126fc669ef433"
+          }
+        ]
+      },
+      "shared": {
+        "reportHash": "sha256:d9c980f49dd0710ba8c378137317b8bdf78b1dac5cdb5e446ecd33cb2fa7599f",
+        "inspectedFrames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:e3e4578cb3d579af8762f7215051b7319325868a3504489c9454db224922c0b3"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:ecc290e5935470e2f427cecd27cd080dd3a94e83bac56527eb7f3610e6bb79d1"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:95006fa398108c8f8509a774d1b5dd2e82470f51d4f6fd2ba200a254cb3f9213"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:c7c7bf4bff94c3e1e43875e32b94e83729c10e9258b7d07d28d5253fe4216c77"
+          },
+          {
+            "path": "shots/shared/frontgable-entrances-canopy-and-full-longwall.png",
+            "hash": "sha256:148adeb0e5a469a9bb04676d2d142ab2eeb3f00501f2096f7d4569d588321b95"
+          },
+          {
+            "path": "shots/shared/whole-rear-roof-and-longwall.png",
+            "hash": "sha256:c76b6fa59eeaa859e1e2b1d2d9d95eb7d5de6d475ff35218dff8c052de7b962c"
+          }
+        ]
+      },
+      "medium": {
+        "reportHash": "sha256:6146d14f3458164cbc3812c49fe7f8c185e83323e36ce7f554993908ca3dcee4",
+        "inspectedFrames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:f3cd507f6818ab9e3f3af20070dbc8870d0478db4c564d39244333eebff48ee1"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:04c3649ab09bb49472a243d71a8d883d5c91ae2bbede4cc4eb8ab92d09177f0e"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:748f09498aff5e531fc4454a6727a65cd44d4ae8bcc4efd0dd10996c5577ad34"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:d9968cb2e928a69aae99d8fe5ff1c26baf083679f723782ebfbfa381ab912c08"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:56360fb3d7a6f9e9590c759b7a315f798568ee39f0f1d6f9f8e597fe6970f806"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:0d0436c64d65e7f0e00eb07134615fa2c918b24053c1ad5309d58501f02904f2"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:765bd62381d2d59afae19182ff1b454542354da21d8c7096aa9d711522398b6a"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:c015dfa3336c60bd43af5a998eaf578a321a2986b80acaa1388a62b5c38facda"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:cfea051f28bee2948942f818420b2d53c95ded8254735686ed39c7e879a70577"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:e833d1941cc2a7249061451c37e6cf1282a30930d082b8091cf546af7c96452e"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:7259140ee223fe3a1b8c03a9a26b87479869bdac41db0f19ec41b681652f08c3"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:4be58b010d97068110070528f3630eea5f890e545998fc0e6c90f982e4b1f829"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:946b3e18464de9b569ebc04559b210ec4067de379f072079866e1097b8c6b571"
+          },
+          {
+            "path": "medium-fi/frontgable-entrances-canopy-and-full-longwall.png",
+            "hash": "sha256:822536a598b9565cd419ceb95ba00de44d3c6488832036e872a13ccac5dfea1f"
+          },
+          {
+            "path": "medium-fi/whole-rear-roof-and-longwall.png",
+            "hash": "sha256:c05b15ca40fe1d536b242d9faa90799f4342abfd1d7d616903e37be6d429d67e"
+          },
+          {
+            "path": "medium-fi/whole-warehouse-skyline.png",
+            "hash": "sha256:ba9343b8e67c0f0a4c6c36b6b288e2aed855712f5a5c0544e04cce343fadbc89"
+          },
+          {
+            "path": "medium-fi/whole-warehouse-district.png",
+            "hash": "sha256:00ece355554bf8cf20beb71f9f79533daa4a58f05a4c59e0f8c023bb6a20df08"
+          },
+          {
+            "path": "medium-fi/whole-warehouse-street.png",
+            "hash": "sha256:dafbdc87745280bbc63cc8f1f9dd2e3ae3b4e61601de2dde5ff70434b74fcd56"
+          },
+          {
+            "path": "medium-fi/whole-warehouse-closeup.png",
+            "hash": "sha256:903b982a808653c1c78845421c55b2cdce07a29717693bf56e744b9d6363e929"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:0b7d7b23c5e7499fbe65c6e76c09e79450c3286a7353a51b48b64945d033a6d7"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:0d0436c64d65e7f0e00eb07134615fa2c918b24053c1ad5309d58501f02904f2"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:49090ed13f809269b1de62447f86405285bd7088448f050ceada8cecb65eb214"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:e209d6435a7d418f0880dbed58e7c64bd49b4b8e798519e1e7e3ce4147589417"
+          }
+        ]
+      }
+    },
+    "notes": "I inspected 7 portable, 6 shared-material and 23 medium-fi frames and the full original CC0 street photo. The long gabled form, low entrance canopy, olive-gray elevation, pale framing, dark corrugated roof and closed entry glazing remain as previously modeled. The extended canopy posts and jambs are continuous at street distance. Whole-warehouse skyline, district, street and close-up LODs preserve the massing and continuous lower perimeter in the same view. The portable ground and the medium-fi surrounding terrain are synthetic."
+  },
+  "networkReview": {
+    "basis": "Dayong group. Mean error compares original and revised ground at affected positive Ministry grid points. Slope pairs list the peak absolute rendered and physics grades over approximately 25 m segments on the sampled network. Rail and cycleway results are subsets. Individual transitions change, notably the southern arm of Bixin Street. The clipped initial street view was superseded by views on the street. P3 perimeter changes refer to visible ground and physical ground respectively. The worst visible P3 footing exposure decreases in both modes. A residual gap in High and a 0.13 m local shortfall below the visible Economy surface require separate P3 fitting. P3 is outside the Dayong approval. Heights at zero-valued Ministry cells are a sensitivity check only. The hydrology layer is unchanged.",
+    "samples": [
+      {
+        "level": 14,
+        "images": [
+          {
+            "level": 14,
+            "name": "rail",
+            "sha256": "sha256:2b0fb933fe7e99904ef581bd7506db9ce5ec0c9dcfcee4a51053592b58a48cc6"
+          },
+          {
+            "level": 14,
+            "name": "street-north",
+            "sha256": "sha256:dd14f9c01b44b70ae4308951fd4bec7d3ec5b4c547a9c224b6c345cf3c0bd7a9"
+          },
+          {
+            "level": 14,
+            "name": "street-south",
+            "sha256": "sha256:d476aa99456fd2e05a5e7ab416958dc0ff50321954e5fc174a1362366f9d7f6b"
+          },
+          {
+            "level": 14,
+            "name": "dayong-road",
+            "sha256": "sha256:b069cf2768e6c25ae755ccd67c1675d88e6bbcca4f98fdcfec9d95b7b397a9f8"
+          },
+          {
+            "level": 14,
+            "name": "court",
+            "sha256": "sha256:db532e5998ec2e3cdfc4cbe36fd49fe964dd3ffc23599b78b9f6666f0d8a49b2"
+          },
+          {
+            "level": 14,
+            "name": "shore",
+            "sha256": "sha256:16bad31c4b3b6673020e24cb6abe88e40088983611b5bff917473b2599250f6a"
+          }
+        ],
+        "landSamples": 294,
+        "meanAbsoluteErrorM": [
+          3.832,
+          1.426
+        ],
+        "transportLines": 52,
+        "network": {
+          "original": [
+            0.124,
+            0.164
+          ],
+          "revised": [
+            0.09,
+            0.142
+          ]
+        },
+        "rail": {
+          "original": [
+            0.091,
+            0.086
+          ],
+          "revised": [
+            0.09,
+            0.093
+          ]
+        },
+        "cycleway": {
+          "original": [
+            0.088,
+            0.078
+          ],
+          "revised": [
+            0.088,
+            0.078
+          ]
+        },
+        "penglaiP3EstimatedMinimumCoverM": {
+          "priorVisible": -0.239,
+          "visible": 0.898,
+          "priorPhysics": 0.237,
+          "physics": -0.13
+        },
+        "penglaiP3MaxPerimeterChangeM": [
+          1.137,
+          0.638
+        ],
+        "shoreMaxChangeM": 0.015
+      },
+      {
+        "level": 15,
+        "images": [
+          {
+            "level": 15,
+            "name": "rail",
+            "sha256": "sha256:1241726719e03da8cb6ebe75ac148e86033bbfedb782f30a2b82a28665ae5394"
+          },
+          {
+            "level": 15,
+            "name": "street-north",
+            "sha256": "sha256:b5140dcc718301be50d25288fa3feefa6be42cf32f1fcf495d96d78d1d61a42e"
+          },
+          {
+            "level": 15,
+            "name": "street-south",
+            "sha256": "sha256:38376155f694c4f329b65ca79f997f1d5eb95e3f46dc36f6b5c8096d9306d942"
+          },
+          {
+            "level": 15,
+            "name": "dayong-road",
+            "sha256": "sha256:b672e6cfc282a89b20c7497ef14fb7bfb25f688f31c7385de26559cb29086a9a"
+          },
+          {
+            "level": 15,
+            "name": "court",
+            "sha256": "sha256:511adc1bb7952bf76837e4ddcbaa92ba8fe54e0f78d3e777ff9b5dba54778b37"
+          },
+          {
+            "level": 15,
+            "name": "shore",
+            "sha256": "sha256:20a11bdb4bc7717e426c47e88ebd0fff03dad6faba80234d47ec994ab49a0238"
+          }
+        ],
+        "landSamples": 288,
+        "meanAbsoluteErrorM": [
+          3.745,
+          1.299
+        ],
+        "transportLines": 53,
+        "network": {
+          "original": [
+            0.211,
+            0.217
+          ],
+          "revised": [
+            0.13,
+            0.153
+          ]
+        },
+        "rail": {
+          "original": [
+            0.073,
+            0.082
+          ],
+          "revised": [
+            0.072,
+            0.091
+          ]
+        },
+        "cycleway": {
+          "original": [
+            0.102,
+            0.107
+          ],
+          "revised": [
+            0.102,
+            0.107
+          ]
+        },
+        "penglaiP3EstimatedMinimumCoverM": {
+          "priorVisible": -0.963,
+          "visible": -0.535,
+          "priorPhysics": -1.153,
+          "physics": -0.755
+        },
+        "penglaiP3MaxPerimeterChangeM": [
+          0.428,
+          0.399
+        ],
+        "shoreMaxChangeM": 0.04
+      }
+    ]
+  }
+}

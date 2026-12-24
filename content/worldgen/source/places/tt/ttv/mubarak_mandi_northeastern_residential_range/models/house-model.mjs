@@ -162,7 +162,7 @@ export function buildHouse(o, _frame, lod = 3) {
         [f.b[0] - f.n[0] * 0.3, f.b[1] - f.n[1] * 0.3],
         f.b,
       ];
-    if (lod > 0) solid(o, 'wall', inner, P.roof, P.parapetTop);
+    if (lod > 0) solid(o, 'wall', inner, P.roof, P.parapetTop - 0.04);
     const bays = P.bayCounts[i];
     for (let j = 0; j < bays; j++)
       for (let floor = 0; floor < 2; floor++) {

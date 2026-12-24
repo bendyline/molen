@@ -196,7 +196,7 @@ function podium(out, lod) {
   }
 }
 
-function stairs(out, x, z0, z1, w, base, top, steps, lod) {
+function stairs(out, x, z0, z1, w, base, top, steps, lod, podiumEdge) {
   const n = lod >= 2 ? steps : lod === 1 ? Math.ceil(steps / 2) : 3;
   const dz = (z1 - z0) / n,
     dy = (top - base) / n;
@@ -204,11 +204,31 @@ function stairs(out, x, z0, z1, w, base, top, steps, lod) {
     const a = z0 + i * dz,
       b = z0 + (i + 1) * dz,
       y = base + (i + 1) * dy;
-    const p = [x - w / 2, y, a],
-      q = [x + w / 2, y, a],
-      r = [x + w / 2, y, b],
-      s = [x - w / 2, y, b];
-    directed(out, 'stone', [p, q, r, s], up, c.pale);
+    let left = x - w / 2;
+    let right = x + w / 2;
+    let leftEnd = b;
+    let rightEnd = b;
+    if (podiumEdge && i === n - 1) {
+      // The final approach tread shares its back edge with the concrete podium.
+      leftEnd = podiumEdge(left);
+      rightEnd = podiumEdge(right);
+      if (leftEnd >= a && rightEnd >= a) continue;
+      if (leftEnd >= a) {
+        left += ((a - leftEnd) * (right - left)) / (rightEnd - leftEnd);
+        leftEnd = a;
+      }
+      if (rightEnd >= a) {
+        right -= ((rightEnd - a) * (right - left)) / (rightEnd - leftEnd);
+        rightEnd = a;
+      }
+    }
+    const p = [left, y, a],
+      q = [right, y, a],
+      r = [right, y, rightEnd],
+      s = [left, y, leftEnd];
+    if (rightEnd === a) directed(out, 'stone', [p, q, s], up, c.pale);
+    else if (leftEnd === a) directed(out, 'stone', [p, q, r], up, c.pale);
+    else directed(out, 'stone', [p, q, r, s], up, c.pale);
     directed(
       out,
       'stone',
@@ -220,6 +240,7 @@ function stairs(out, x, z0, z1, w, base, top, steps, lod) {
       [p, s, -1],
       [q, r, 1],
     ]) {
+      if (front[2] === back[2]) continue;
       const foot = ([x, , z]) => [x, Math.min(base - 0.23, grade(x, z) - 0.22), z];
       directed(out, 'stone', [foot(front), foot(back), back, front], [side, 0, 0], c.base);
     }
@@ -241,7 +262,9 @@ function rail(out, a, b, low, lod) {
 }
 function approach(out, lod) {
   const { base, front, back, width } = plan.approach;
-  stairs(out, 0, front, back, width, base, court, 42, lod);
+  const [left, right] = podiumOutline.slice(5, 7);
+  const podiumEdge = (x) => left[1] + ((right[1] - left[1]) * (x - left[0])) / (right[0] - left[0]);
+  stairs(out, 0, front, back, width, base, court, 42, lod, podiumEdge);
   for (const side of [-1, 1]) {
     const a = [(side * width) / 2, front],
       b = [(side * width) / 2, back];

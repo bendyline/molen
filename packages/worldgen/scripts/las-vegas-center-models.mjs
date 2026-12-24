@@ -79,6 +79,15 @@ function parisEiffelDeck(out, y, radius, rise, slot, hex) {
 function paris(out, detail) {
   const bronze = color('#876b53');
   const darkBronze = color('#735d49');
+  // Close the platforms viewed through the arches.
+  for (const [y, radius] of [
+    [29.5, 0.68],
+    [58, 0.4],
+    [143, 0.145],
+  ]) {
+    const deck = parisEiffelFootings.map((_, i) => parisEiffelPoint(i, y, radius)).reverse();
+    quad(out, 'trim', deck, [0, -1, 0], darkBronze);
+  }
   const stations = [
     [1.35, 1],
     [13, 0.81],
@@ -92,7 +101,19 @@ function paris(out, detail) {
   const railStations = detail
     ? stations
     : [stations[0], stations[1], stations[2], stations[4], stations[7]];
-  const crossStations = detail ? stations.slice(2) : [stations[2], stations[4], stations[7]];
+  const crossStations = detail
+    ? [
+        [29, 0.61],
+        [44, 0.49],
+        [59, 0.37],
+        [73, 0.31],
+        [87, 0.25],
+        [101, 0.2035],
+        [115, 0.157],
+        [137, 0.117],
+        [145, 0.103],
+      ]
+    : [stations[2], stations[4], stations[7]];
   for (const [i, footing] of parisEiffelFootings.entries()) {
     const corners = footing.outline.toReversed();
     for (const [j, a] of corners.entries()) {
@@ -129,6 +150,38 @@ function paris(out, detail) {
     });
     beamPath(out, 'trim', arch, detail ? 1.0 : 1.38, detail ? 1.0 : 1.38, bronze);
 
+    // Each leg fans out below the restaurant. Tie the arch to the fascia
+    // and subdivide each lower side into a short lattice.
+    const chord = (t, y, r) => {
+      const a = parisEiffelPoint(i, y, r),
+        b = parisEiffelPoint(j, y, r);
+      return a.map((x, k) => x + t * (b[k] - x));
+    };
+    for (const edge of [0, 1]) {
+      const inward = edge ? -1 : 1;
+      const offsets = [
+        [1.45, 1, 0.026],
+        [7.175, 0.905, 0.07],
+        [13, 0.81, 0.112],
+        [21, 0.71, 0.166],
+        [29.75, 0.604, 0.227],
+      ];
+      const points = offsets.map(([y, r, t]) => chord(edge + inward * t, y, r));
+      beamPath(out, 'trim', points, 0.7, 0.7, bronze);
+      if (detail) {
+        for (let k = 1; k < offsets.length; k++) {
+          const [y, r] = offsets[k],
+            [lo, lr] = offsets[k - 1];
+          beam(out, 'trim', chord(edge, lo, lr), points[k], 0.42, 0.42, bronze);
+          beam(out, 'trim', points[k - 1], chord(edge, y, r), 0.42, 0.42, darkBronze);
+        }
+      }
+    }
+    if (detail)
+      for (let k = 2; k < archCount - 1; k++) {
+        beam(out, 'trim', arch[k], chord(k / archCount, 29.8, 0.61), 0.39, 0.39, bronze);
+        beam(out, 'trim', arch[k], chord((k + 1) / archCount, 29.8, 0.61), 0.38, 0.38, darkBronze);
+      }
     for (let k = 1; k < crossStations.length; k++) {
       const low = crossStations[k - 1];
       const high = crossStations[k];
@@ -294,17 +347,12 @@ function horseshoe(out, detail) {
 // Retained hotel plan in metres east and south, with distinct route apertures below the podium.
 const vanderpumpGround = [
   [
-    [-63.692, 2.857, -0.517],
-    [-63.46, -0.163, -0.535],
-    [-63.137, -1.131, -0.542],
-    [-60.41, -1.225, -0.592],
-    [-58.287, -1.246, -0.603],
-    [-58.287, -1.298, -0.603],
-    [-58.235, -1.3, -0.604],
-    [-58.308, -3.422, -0.629],
-    [-58.548, -27.335, -0.633],
-    [-58.088, -30.207, -0.642],
-    [-56.169, -31.742, -0.669],
+    // Return the west frontage under the podium. The raised approach
+    // supports leave about 3 m of passage beside this wall.
+    [-55.58, 3.73, -0.65],
+    [-55.68, -3.422, -0.66],
+    [-55.92, -27.335, -0.67],
+    [-55.5, -30.207, -0.68],
     [-53.653, -32.657, -0.692],
     [-50.46, -32.391, -0.725],
     [-50.218, -35.54, -0.751],
@@ -375,19 +423,12 @@ const vanderpumpGround = [
     [-19.912, 7.064, -1.053],
     [-21.525, 7.03, -1.049],
     [-22.932, 6.242, -1.032],
-    [-23.352, 6.992, -1.024],
-    [-45.186, 6.537, -0.743],
-    [-47.302, 6.431, -0.703],
-    [-47.305, 6.493, -0.703],
-    [-47.367, 6.492, -0.701],
-    [-47.411, 8.61, -0.7],
-    [-47.457, 9.526, -0.7],
-    [-48.254, 9.51, -0.684],
-    [-48.959, 9.913, -0.67],
-    [-59.485, 9.913, -0.538],
-    [-59.605, 9.885, -0.536],
-    [-59.749, 9.819, -0.533],
-    [-62.531, 6.805, -0.514],
+    // Continue the arcade around the southwest corner beyond the
+    // return of the second bridge stair.
+    [-23.352, 4.892, -1.024],
+    [-45.186, 4.437, -0.743],
+    [-52.88, 4.36, -0.68],
+    [-54.42, 4.19, -0.67],
   ],
   [
     [98.393, -5.851, -2.574],
@@ -562,6 +603,47 @@ function vanderpump(out, detail) {
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
       if (detail) {
+        // Glaze the two long recessed faces below the west and south
+        // overhangs. Divide each into fixed panes and paired doors.
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (length > 18 && a[0] < -22 && b[0] < -22) {
+          const n = vanderpumpWall(
+            out,
+            a,
+            b,
+            a[2] - 0.3,
+            b[2] - 0.3,
+            vanderpumpSoffit,
+            'glass',
+            '#41484a',
+          );
+          const bays = Math.round(length / 3.5);
+          const panel = (u, v, lo, hi, off, tint, slot = 'trim') => {
+            const point = (t, y) => {
+              const [x, , z] = vanderpumpLocal(
+                [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+                y,
+              );
+              return [x + off * n[0], y, z + off * n[2]];
+            };
+            quad(
+              out,
+              slot,
+              [point(u, lo), point(v, lo), point(v, hi), point(u, hi)],
+              n,
+              color(tint),
+            );
+          };
+          for (let k = 0; k < bays; k++) {
+            const t = (k + 0.5) / bays;
+            panel(t - 0.47 / bays, t + 0.47 / bays, -0.94, 3.53, 0.045, '#546365', 'glass');
+            panel(t - 0.023 / bays, t + 0.023 / bays, -0.93, 3.56, 0.073, '#b9a282');
+            panel(t - 0.5 / bays, t - 0.45 / bays, -0.91, 5.6, 0.082, '#a69175');
+          }
+          panel(0.005, 0.995, 3.48, 3.76, 0.103, '#c2ac88');
+          panel(0.005, 0.995, 5.07, 5.53, 0.12, '#b7a384');
+          continue;
+        }
         vanderpumpWall(out, a, b, a[2], b[2], 0.75, 'foundation', '#8f8172');
         vanderpumpWall(out, a, b, 0.75, 0.75, vanderpumpSoffit, 'wall', '#837971');
       } else vanderpumpWall(out, a, b, a[2], b[2], vanderpumpSoffit, 'foundation', '#85796d');
@@ -907,7 +989,22 @@ function linqGrid(out, a, b, n, detail) {
   const border = Math.min(0.52 / length, 0.1);
   const low = 18.2,
     high = 58.3;
-  face(border, 1 - border, low, high, 0.027, 'glass', '#738b97');
+  const glass = ['#3c5469', '#526878', '#304962', '#586e82', '#476a84'];
+  if (detail) {
+    // Group the reflections into tall bays between pale piers.
+    const step = (1 - 2 * border) / bays;
+    for (let k = 0; k < bays; k++) {
+      face(
+        border + k * step,
+        border + (k + 1) * step,
+        low,
+        high,
+        0.027,
+        'glass',
+        glass[(k * 3 + bays) % glass.length],
+      );
+    }
+  } else face(border, 1 - border, low, high, 0.027, 'glass', '#465f74');
   for (let i = 1; i < paneRows; i += detail ? 1 : 4) {
     const y = low + ((high - low) * i) / paneRows;
     face(
@@ -961,7 +1058,7 @@ function linq(out, detail) {
     linqWall(out, a, b, linqSoffit, linqSoffit, 17.0, 'wall', '#c7cac8');
     const n = linqWall(out, a, b, 17, 17, 58.8, 'wall', '#d5d7d5');
     linqGrid(out, a, b, n, detail);
-    linqWall(out, a, b, 58.8, 58.8, 60.1, 'trim', '#7f9ca6');
+    linqWall(out, a, b, 58.8, 58.8, 60.1, 'trim', '#55748a');
   }
   linqCap(out, shaft, 60.1, '#c0c2bd');
   if (detail) linqCap(out, shaft, linqSoffit, '#a5a7a3', true);

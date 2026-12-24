@@ -59,21 +59,19 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
-      "slot": "window",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.museum-brandhorst.de/en/architecture/",
     "https://www.museum-brandhorst.de/imgs/Architektenstatement.pdf#page=2",
     "https://www.museum-brandhorst.de/imgs/Architektenstatement.pdf#page=5",
-    "https://www.usmodernist.org/AN/AN-CA-2014-04.pdf#page=16",
     "https://www.openstreetmap.org/way/28026817",
     "https://www.openstreetmap.org/node/11099726845",
-    "https://www.pinakothek.de/en/visit/museum-brandhorst"
+    "https://www.pinakothek.de/en/visit/museum-brandhorst",
+    "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?active=SERVICE&pn=dop20rgb",
+    "https://commons.wikimedia.org/wiki/File:Museum_Brandhorst_June_2014_02.JPG",
+    "https://commons.wikimedia.org/wiki/File:Museum_Brandhorst_June_2014_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Museum_Brandhorst_Fassadendetail_1.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -94,7 +92,7 @@
   ],
   "qaCameras": [
     {
-      "name": "Theresienstraße corner",
+      "name": "theresienstrasse-corner",
       "position": [
         63,
         28,
@@ -108,7 +106,7 @@
       "fov": 43
     },
     {
-      "name": "Gallery wing",
+      "name": "gallery-wing",
       "position": [
         -76,
         41,
@@ -141,10 +139,11 @@
         "metallic": 0.16
       },
       "ribbon": {
-        "graph": "window_grid",
+        "localRef": "palette:#ffffff",
+        "name": "Charcoal clerestory glazing",
         "slot": "window",
-        "roughness": 0.25,
-        "metallic": 0.15
+        "roughness": 0.29,
+        "metallic": 0.18
       },
       "glass": {
         "localRef": "palette:#ffffff",
@@ -183,10 +182,11 @@
             "metallic": 0.16
           },
           "ribbon": {
-            "graph": "window_grid",
+            "localRef": "palette:#ffffff",
+            "name": "Charcoal clerestory glazing",
             "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.15
+            "roughness": 0.29,
+            "metallic": 0.18
           },
           "glass": {
             "localRef": "palette:#ffffff",
@@ -226,10 +226,11 @@
             "metallic": 0.16
           },
           "ribbon": {
-            "graph": "window_grid",
+            "localRef": "palette:#ffffff",
+            "name": "Charcoal clerestory glazing",
             "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.15
+            "roughness": 0.29,
+            "metallic": 0.18
           },
           "glass": {
             "localRef": "palette:#ffffff",
@@ -261,8 +262,8 @@
   "mesh": {
     "triangles": 10372,
     "vertices": 20750,
-    "materials": 6,
-    "bytes": 875192,
-    "sha256": "sha256:03e367217393f1ae788c56a6f3120e9e42fe7eb84ac8e006284b58dda8051790"
+    "materials": 5,
+    "bytes": 874732,
+    "sha256": "sha256:bf171235e7cff7e7c44f34e70a737151a0339f7d9b660994043a32d923042acf"
   }
 }

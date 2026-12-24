@@ -1,0 +1,9 @@
+# Mini Israel track and field exhibit placement sources
+
+Checked December 24, 2026 for the existing generic 1:25 standard-track miniature, shown in the nominal May 17, 2012 historical preview.
+
+- The park’s architects describe the usual 1:25 display scale. The standard 400 m track dimensions govern the model’s generic plan, including its eight lanes. The actual miniature’s dimensions and exact position remain unresolved. [Architects’ published description](https://g-m-a.co.il/en/mini-israel) · [Standard running track](https://en.wikipedia.org/wiki/Running_track).
+- ליעד 747, December 22, 2017. The park aerial shows the visitor network and exhibit lawns. CC BY-SA 4.0 allows commercial reuse and adaptations with attribution and share-alike. [Wikimedia file](https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/).
+- OpenStreetMap contributors, ODbL 1.0. Ways 101775598 and 888144672 constrain the separately mapped path clearances beside the generic track and the Teddy Stadium exhibit. [Way 101775598 history](https://www.openstreetmap.org/way/101775598/history) · [Way 888144672 history](https://www.openstreetmap.org/way/888144672/history) · [Database license](https://www.openstreetmap.org/copyright).
+- Protomaps December 23, 2026 basemap derived from OpenStreetMap under ODbL 1.0. [Exact release](https://build.protomaps.com/20261223.pmtiles) · [Provider and license](https://docs.protomaps.com/basemaps/downloads).
+- Mapzen Terrain Tiles acquired December 23, 2026, derived from publicly reusable USGS SRTM data. The local date-limited grade and footing shift are simulation estimates fitted to the native open terrain. [Open Data catalog](https://registry.opendata.aws/terrain-tiles/) · [Source terms and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md#srtm).

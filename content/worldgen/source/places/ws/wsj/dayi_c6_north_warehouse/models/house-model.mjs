@@ -222,15 +222,20 @@ export function buildHouse(o, _frame, lod = 3) {
       const z = z0 + ((z1 - z0) * (i + 0.5)) / P.longwallBays,
         isDoor = i === 2 || i === 5,
         w = isDoor ? 2.45 : 2.1,
-        y0 = isDoor ? P.floor + 0.03 : 1.05,
-        y1 = isDoor ? 3.5 : 3.45;
+        // The uphill loading face sits on a stepped concrete base. The east lane stays at yard level.
+        sill = side < 0 ? (i === 2 ? 1.4 : 1.8) : P.floor,
+        y0 = isDoor ? sill + 0.03 : side < 0 ? 2.25 : 1.05,
+        y1 = isDoor ? sill + 3.25 : side < 0 ? 4.65 : 3.45;
+      if (side < 0 && isDoor) {
+        box(o, 'foundation', x0 - 0.16, z, 0.38, w + 0.5, P.floor - 0.45, sill);
+      }
       sidePanel(o, at, n, z, w, y0, y1, isDoor ? rgb('838c86') : rgb('294959'));
       if (side < 0) {
         if (isDoor) rollers++;
         else windows++;
       }
       if (lod >= 1) panelFrame(o, at + n * 0.04, z, w, y0, y1, lod, !isDoor);
-      if (lod >= 2 && i % 2 === 0) {
+      if (side > 0 && lod >= 2 && i % 2 === 0) {
         face(
           o,
           'brick',
@@ -249,15 +254,17 @@ export function buildHouse(o, _frame, lod = 3) {
     const n = z > 0 ? 1 : -1,
       front = z < 0,
       hw = front ? 2.35 : 1.35,
-      top = P.floor + (front ? 4 : 3.05);
+      sill = front ? 1.4 : 0.5,
+      top = sill + (front ? 4 : 3.05);
+    box(o, 'foundation', 0, z + n * 0.09, 0.5 + 2 * hw, 0.38, P.floor - 0.45, sill);
     for (const x of [x0 + 0.15, x1 - 0.15]) box(o, 'foundation', x, z, 0.3, 0.22, P.floor, P.eave);
     box(o, 'foundation', 0, z, x1 - x0, 0.2, P.eave - 0.47, P.eave - 0.28);
     face(
       o,
       'steel',
       [
-        [-hw, P.floor + 0.02, z + n * 0.05],
-        [hw, P.floor + 0.02, z + n * 0.05],
+        [-hw, sill + 0.02, z + n * 0.05],
+        [hw, sill + 0.02, z + n * 0.05],
         [hw, top, z + n * 0.05],
         [-hw, top, z + n * 0.05],
       ],
@@ -266,12 +273,12 @@ export function buildHouse(o, _frame, lod = 3) {
     );
     if (lod >= 1) {
       for (const x of [-hw - 0.08, hw + 0.08])
-        box(o, 'foundation', x, z + n * 0.1, 0.16, 0.18, P.floor, top + 0.13);
+        box(o, 'foundation', x, z + n * 0.1, 0.16, 0.18, sill, top + 0.13);
       box(o, 'foundation', 0, z + n * 0.1, 2 * hw + 0.32, 0.18, top - 0.03, top + 0.13);
     }
     if (lod === 3)
       for (let i = 1; i < 14; i++) {
-        const y = P.floor + ((top - P.floor) * i) / 14;
+        const y = sill + ((top - sill) * i) / 14;
         strut(o, 'steel', [-hw, y, z + n * 0.08], [hw, y, z + n * 0.08], 0.035);
       }
     for (const side of [-1, 1])

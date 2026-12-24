@@ -1,6 +1,6 @@
 # Brunei Energy Hub — former Royal Customs House
 
-Whole Brunei Energy Hub/former Royal Customs and Excise Building, approximate2023museum exterior: complete original four-control94.43m by12.48m long two-storey building, full flat roof/parapet, genuine central lower-storey vehicle passage, louvred window/door openings, original customs-house sign presence and external replica sign. Designer’s written reconstruction account and founding partner’s building identity bind physical scope; Qualla’s own written story supplies central passage. Native way is unnamed but exactly matches the long two-storey waterfront museum. Floor/height/storey divisions, parapet and opening profiles, bay/louvre/grille counts and materials/colours/sign lettering/grade are explicit estimates. Rounded120m/400-foot wharf-related length not substituted for native building geometry. Independent wharf/landscape/cafes/waterfront buildings/interiors/exhibits excluded. Every image/figure/video unused.
+The whole former Royal Customs and Excise Building in its 2022–2023 Brunei Energy Hub configuration. The original mapped two-storey shell, flat parapet and louvred wings retain the former customs passage volume behind the museum entrance. Two tinted glazed assemblies enclose the former passage, with separate street and wharf elevations. Glazing measurements, interior envelope, fittings and grade are approximate. The model covers the former Customs House exterior.
 
 ![Molen preview](preview.png)
 
@@ -22,4 +22,4 @@ Original independent256m/16641height field and single original tile precede all 
 
 All imagery/video/figures unused after Qualla-first30family search. Primary designer account available as an actual cached web-search extract; original endpointHTTP404 is disclosed, not bypassed or claimedHTTP200. Founding-partner article directlyHTTP200 and Qualla local story text supply identity/passage facts. No image license or photographic fidelity approval.
 
-Build: `node content/worldgen/source/places/w8/w8c/brunei_energy_hub/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 11384 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w8/w8c/brunei_energy_hub/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 11830 triangles; 6 materials; no embedded photographs.

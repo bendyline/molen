@@ -24,4 +24,4 @@ All source imagery, photographs, plans, figures and map pixels unused. Qualla fi
 
 Original source footprint inference and nominal height/section controls are not survey.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_east_central_inner_small_roof/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 180 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_east_central_inner_small_roof/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 240 triangles; 5 materials; no embedded photographs.

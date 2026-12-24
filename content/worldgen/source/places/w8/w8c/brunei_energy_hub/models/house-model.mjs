@@ -15,7 +15,7 @@ export const surfaces = {
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.75, metallic: 0.18 },
-  window: { slot: 'window', graph: 'metal_painted', roughness: 0.5, metallic: 0.25 },
+  window: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.48, metallic: 0 },
   door: { slot: 'door', graph: 'metal_painted', roughness: 0.8, metallic: 0.15 },
 };
 const colors = {
@@ -334,6 +334,80 @@ const glyph = {
     ],
   ],
 };
+function museumVolume(o, material, u0, u1, v0, v1, y0, y1) {
+  const outline = [[u0,v0], [u1,v0], [u1,v1], [u0,v1]].map(([u,v]) => {
+    const [x,,z] = at(u,v,0);
+    return [x,z];
+  });
+  polygon(o,material,outline,y0,y1);
+}
+
+function museumGlass(o,u0,u1,y0,y1,v,side,tint) {
+  face(o,'window',[at(u0,v,y0),at(u1,v,y0),at(u1,v,y1),at(u0,v,y1)],
+    [side*B.V[0],0,side*B.V[1]],tint);
+}
+
+function museumEntrance(o,lod) {
+  const glass = rgb('426d6a');
+  const upperGlass = rgb('5a8480');
+  const doors = rgb('324c4a');
+  const display = rgb('263a3d');
+  const sill = P.floor + 0.04;
+  const doorTop = sill + 2.74;
+  const north = -B.depth / 2 - 1.85;
+  const south = B.depth / 2 + 1.20;
+  const northGlass = 8.37;
+  const southGlass = 8.94;
+
+  museumVolume(o,'foundation',-12.5,12.5,north-0.34,-B.depth/2+0.10,P.floor-0.21,P.floor+0.025);
+  museumVolume(o,'foundation',-8.1,8.1,B.depth/2-0.10,south+0.43,P.floor-0.21,P.floor+0.023);
+  museumVolume(o,'roof',-12.56,12.56,north-0.13,-B.depth/2+0.13,northGlass-0.11,northGlass+0.14);
+  museumVolume(o,'roof',-5.85,5.85,north-0.31,-B.depth/2+0.26,9.00,9.24);
+  museumVolume(o,'roof',-8.27,8.27,B.depth/2-0.18,south+0.54,southGlass-0.12,southGlass+0.14);
+  museumVolume(o,'foundation',-8.06,8.06,B.depth/2-0.14,south+0.28,4.25,4.47);
+  for (const u of [-5.37,5.37]) {
+    museumVolume(o,'foundation',u-0.15,u+0.15,north-0.18,north+0.11,sill,9.0);
+  }
+  museumVolume(o,'foundation',-5.53,5.53,north-0.16,north+0.09,8.72,8.93);
+  for (const u of [-3.58,3.58]) {
+    museumVolume(o,'foundation',u-0.11,u+0.11,north-0.22,north+0.11,4.78,8.66);
+  }
+  museumVolume(o,'foundation',-3.79,3.79,north-0.19,north+0.09,4.79,4.99);
+  for (const u of [-7.91,7.91]) {
+    museumVolume(o,'foundation',u-0.13,u+0.13,south-0.10,south+0.14,sill,4.18);
+  }
+
+  for (const [front,side,limit,top] of [[north,-1,12.5,northGlass],[south,1,8.0,southGlass]]) {
+    museumGlass(o,-limit,-1.39,sill,4.23,front,side,glass);
+    museumGlass(o,1.39,limit,sill,4.23,front,side,glass);
+    museumGlass(o,-1.39,1.39,doorTop,4.23,front,side,upperGlass);
+    museumGlass(o,-1.33,-0.045,sill,doorTop-0.08,front-side*0.24,side,doors);
+    museumGlass(o,0.045,1.33,sill,doorTop-0.08,front-side*0.24,side,doors);
+    museumVolume(o,'trim',-1.51,-1.31,front-0.19,front+0.19,sill,doorTop+0.11);
+    museumVolume(o,'trim',1.31,1.51,front-0.19,front+0.19,sill,doorTop+0.11);
+    museumVolume(o,'trim',-1.51,1.51,front-0.19,front+0.19,doorTop+0.063,doorTop+0.25);
+    if(side<0){
+      museumGlass(o,-limit,-3.57,4.27,top-0.12,front,side,upperGlass);
+      museumGlass(o,3.57,limit,4.27,top-0.12,front,side,upperGlass);
+      museumGlass(o,-3.51,3.51,4.93,8.68,front-side*0.025,side,display);
+      museumGlass(o,-3.50,3.50,4.28,4.82,front,side,glass);
+    } else {
+      museumGlass(o,-limit,limit,4.52,top-0.12,front,side,upperGlass);
+    }
+    for(const u of [-limit,limit]){
+      const back = side*(B.depth/2-0.14);
+      const corners = [at(u,front,sill),at(u,back,sill),at(u,back,top-0.11),at(u,front,top-0.11)];
+      const direction = Math.sign(u);
+      face(o,'window',corners,[direction*B.U[0],0,direction*B.U[1]],glass);
+    }
+    for(const u of lod?[-limit,-limit*0.76,-limit*0.48,-limit*0.25,limit*0.25,limit*0.48,limit*0.76,limit]:[-limit,-limit*0.25,limit*0.25,limit]){
+      if(side<0&&Math.abs(u)<3.53)continue;
+      museumVolume(o,'trim',u-0.045,u+0.045,front-0.07,front+0.07,sill,top-0.12);
+    }
+  }
+  componentEvidence.push('museum-era-central-tinted-glazing-and-recessed-public-doors');
+}
+
 function sign(o, lod) {
   const h = P.signs.letterHeight,
     w = h * 0.62,
@@ -341,7 +415,7 @@ function sign(o, lod) {
     text = P.signs.text,
     start = (-(text.length - 1) * advance) / 2,
     y = P.passage.top + 0.13,
-    depth = B.depth / 2 + 0.08;
+    depth = B.depth / 2 + 1.39;
   if (!lod) return;
   for (let i = 0; i < text.length; i++)
     for (const [a, b] of glyph[text[i]] ?? []) {
@@ -360,7 +434,7 @@ export function buildHouse(o, _f, lod = 3) {
     'whole-original-four-control-two-storey-building-both-full-long-facades-and-ends',
   );
   polygon(o, 'wall', P.nativeBuildingRing, P.passage.top, H.wallTop);
-  componentEvidence.push('true-full-depth-central-vehicle-passage-open-through-lower-storey');
+  componentEvidence.push('historic-vehicle-passage-volume-retained-behind-museum-glazing');
   polygon(o, 'foundation', passageRing, P.floor - 0.14, P.floor);
   componentEvidence.push('complete-intrinsic-passage-floor-and-lintel-not-a-black-facade-panel');
   polygon(o, 'roof', P.nativeBuildingRing, H.wallTop, H.roofTop);
@@ -378,6 +452,7 @@ export function buildHouse(o, _f, lod = 3) {
       for (let j = 0; j < (edge % 2 === 0 ? H.longFacadeBays : 2); j++)
         opening(o, edge, j, edge % 2 === 0 ? H.longFacadeBays : 2, storey, lod);
   componentEvidence.push('both-storeys-all-four-facades-with-estimated-louvre-and-grille-census');
+  museumEntrance(o, lod);
   sign(o, lod);
   componentEvidence.push(
     'plain-original-procedural-exterior-customs-house-replica-lettering-no-copied-sign-art',
@@ -406,7 +481,7 @@ export const houseModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   groundContactBasis: P.sectionBasis,
-  brief: P.geometryBasis,
+  brief: 'The whole former Royal Customs and Excise Building in its 2022–2023 Brunei Energy Hub configuration. The original mapped two-storey shell, flat parapet and louvred wings retain the former customs passage volume behind the museum entrance. Two tinted glazed assemblies enclose the former passage, with separate street and wharf elevations. Glazing measurements, interior envelope, fittings and grade are approximate. The model covers the former Customs House exterior.',
   camera,
   lookAt: look,
   portableGroundY: P.floor - H.plinthDepth - 0.04,
@@ -451,5 +526,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original procedural entire customs-house/museum exterior under repository license. Exact whole native four-control/2storey building ODbL, independently bound to institutionalQ115946015identity. Renovation-designer written flatbox/louvres/signage facts/partner identity and user-owned Qualla passage text only; every image/video/figure unused. Floors/roof/bay census/fittings/finish/grade explicit estimates. Basic new procedural letter strokes, no copied historic sign artwork, borrowed meshes or texture pixels. No surveyed/photographic/current-world replacement approval.',
+    'Original procedural entire customs-house/museum exterior under repository license. Exact whole native four-control/2storey building ODbL, independently bound to institutionalQ115946015identity. The colonial shell uses the mapped plan and documented flat roof and passage. Independently licensed Yu Chu Chin exterior photographs from December 2022, February 2023 and January 2026 establish the museum glazing and approaches. The model uses original interpreted geometry without photo pixels or copied graphics. Floors/roof/bay census/fittings/finish/grade explicit estimates. Basic new procedural letter strokes, no copied historic sign artwork, borrowed meshes or texture pixels. No surveyed/photographic/current-world replacement approval.',
 };

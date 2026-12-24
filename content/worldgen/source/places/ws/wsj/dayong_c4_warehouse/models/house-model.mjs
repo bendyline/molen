@@ -219,7 +219,7 @@ export function buildHouse(o, _f, lod = 3) {
   ]) {
     facade(o, front, 1, x - w / 2, x + w / 2, P.floor + 0.06, 4.25, 'steel', rgb('152a2c'));
     for (const dx of [-w / 2, w / 2])
-      box(o, 'foundation', x + dx, front + 0.02, 0.19, 0.18, P.floor, 4.45);
+      box(o, 'foundation', x + dx, front + 0.02, 0.19, 0.18, P.frontJambBottom, 4.45);
     box(o, 'foundation', x, front + 0.02, w + 0.36, 0.18, 4.25, 4.45);
     if (lod >= 1) {
       strut(o, 'steel', [x, P.floor + 0.1, front + 0.045], [x, 4.2, front + 0.045], 0.07);
@@ -233,7 +233,7 @@ export function buildHouse(o, _f, lod = 3) {
   const zcan = z1 + 1.3;
   box(o, 'steel', 3.5, zcan, 8.9, 2.5, 4.25, 4.39, rgb('687363'));
   for (const x of [-0.8, 7.8]) {
-    box(o, 'foundation', x, z1 + 2.36, 0.22, 0.22, P.floor, 4.25);
+    box(o, 'foundation', x, z1 + 2.36, 0.22, 0.22, P.canopyPostBottom, 4.25);
     if (lod >= 1) strut(o, 'steel', [x, 3.95, z1 + 0.05], [x, 4.22, z1 + 2.4], 0.09);
   }
   box(o, 'steel', 3.5, z1 + 2.52, 9, 0.1, 4.24, 4.45, rgb('b0b2a1'));

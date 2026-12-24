@@ -124,31 +124,109 @@ export function buildHouse(o, _frame, lod = 3) {
         return roofY([q[0], q[2]]) - 0.15;
       },
       ridgeT = ((P.roofMidZ - a[1]) / (b[1] - a[1])) * L;
+    // Raise only the concrete band along the uphill side. Keep all openings level.
+    const heightAt = (t, y) => {
+      if (y !== P.plinthTop) return y;
+      const [x, , z] = at(t, 0);
+      return y + Math.min(5.15, Math.max(0, (6 - z) * 0.212));
+    };
     const patch = (x0, x1, y0, y1) => {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return;
-      const cuts = [x0, ...(ridgeT > x0 + 1e-5 && ridgeT < x1 - 1e-5 ? [ridgeT] : []), x1];
+      const cuts = [x0, x1];
+      for (const d of [ridgeT, ...[6, -18.29245283].map((z) => ((z - a[1]) * L) / (b[1] - a[1]))]) {
+        if (d > x0 + 1e-5 && d < x1 - 1e-5 && !cuts.some((v) => Math.abs(v - d) < 1e-5))
+          cuts.push(d);
+      }
+      cuts.sort((a, b) => a - b);
       for (let j = 1; j < cuts.length; j++) {
         const u = cuts[j - 1],
           v = cuts[j];
         face(
           o,
           y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
-          [at(u, y0), at(v, y0), at(v, Math.min(y1, top(v))), at(u, Math.min(y1, top(u)))],
+          [
+            at(u, heightAt(u, y0)),
+            at(v, heightAt(v, y0)),
+            at(v, Math.min(heightAt(v, y1), top(v))),
+            at(u, Math.min(heightAt(u, y1), top(u))),
+          ],
           n,
         );
       }
     };
+    if (i === P.entryEdge) {
+      // A short apron at the shutter and a stepped threshold at the crew door.
+      // Vertical returns terminate below the lower of the two estimated yard levels.
+      const landing = (u, v, runs) => {
+        const profile = [
+          [-0.04, P.foundationBottom],
+          ...runs,
+          [runs.at(-1)[0], P.foundationBottom],
+        ];
+        const axis = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+        for (const [j, [d, y]] of profile.entries()) {
+          const [q, h] = profile[(j + 1) % profile.length];
+          const out = [n[0] * (y - h), q - d, n[2] * (y - h)];
+          face(o, 'foundation', [at(u, y, d), at(v, y, d), at(v, h, q), at(u, h, q)], out);
+        }
+        for (const x of [u, v]) {
+          const side = x === u ? axis.map((k) => -k) : axis;
+          for (const [j, [d, y]] of runs.slice(1).entries()) {
+            const [q, h] = runs[j];
+            if (d > q)
+              face(
+                o,
+                'foundation',
+                [
+                  at(x, P.foundationBottom, q),
+                  at(x, P.foundationBottom, d),
+                  at(x, y, d),
+                  at(x, h, q),
+                ],
+                side,
+              );
+          }
+        }
+      };
+      landing(29.2, 34.8, [
+        [-0.04, 0.23],
+        [0.38, 0.23],
+        [6.3, -1.27],
+      ]);
+      landing(35.2, 36.8, [
+        [-0.04, 0.23],
+        [0.68, 0.23],
+        [0.68, 0.07],
+        [1.04, 0.07],
+        [1.04, -0.09],
+        [1.4, -0.09],
+        [1.4, -0.25],
+        [1.76, -0.25],
+        [1.76, -0.41],
+        [2.12, -0.41],
+        [2.12, -0.57],
+        [2.48, -0.57],
+        [2.48, -0.73],
+        [2.84, -0.73],
+        [2.84, -0.89],
+        [3.2, -0.89],
+        [3.2, -1.05],
+        [3.56, -1.05],
+        [3.56, -1.21],
+        [3.92, -1.21],
+      ]);
+    }
     const openings = [];
     if (i === P.entryEdge) {
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: 32 - 2.4,
+          x1: 32 + 2.4,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        { x0: 36 - 0.6, x1: 36 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
       );
     } else if (L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
@@ -193,8 +271,12 @@ export function buildHouse(o, _frame, lod = 3) {
       if (lod > 1) {
         recesses++;
         const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
-        for (let j = 0; j < 4; j++)
-          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]]);
+        for (let j = 0; j < 4; j++) {
+          // The four reveal normals face into the opening, independent of ring winding.
+          const side = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+          const inward = [[0, 1, 0], side.map((x) => -x), [0, -1, 0], side][j];
+          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]], inward);
+        }
         for (const t of [w.x0, w.x1])
           beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), 0.07, 0.07, colors.trim);
         for (const y of [w.y0, w.y1])

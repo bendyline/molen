@@ -28,6 +28,9 @@ const stone = rgb('a6a292'),
   cream = rgb('d5d0c1'),
   trim = rgb('e1ddd3');
 const roof = rgb('77786d'),
+  hallRoof = rgb('3567ae'),
+  galleryRoof = rgb('bdbfbb'),
+  shelteredPlaster = rgb('a7a294'),
   bevel = rgb('bcb9a9'),
   glass = rgb('515d58'),
   metal = rgb('60665b');
@@ -50,6 +53,10 @@ function collar(out, x, z, low, high, rb, rt, n, color) {
 }
 
 function column(out, x, z, detail) {
+  if (detail === 0) {
+    collar(out, x, z, 3.53, 12.58, 0.48, 0.39, 6, pale);
+    return;
+  }
   const n = [6, 9, 13, 16][detail];
   B(out, 'cast', x - 0.66, x + 0.66, z - 0.6, z + 0.6, 3.42, 3.71, cream);
   collar(out, x, z, 3.66, 4.05, 0.57, 0.48, n, trim);
@@ -106,16 +113,65 @@ function window(out, plane, u, y, width, height, detail) {
   }
 }
 
-function hip(out, x, z, halfX, halfZ, y, top, ridgeHalfX) {
-  loft(
-    out,
-    'roof',
-    [
-      chamferedRectangle(x, y, z, halfX * 2, halfZ * 2, 0.1),
-      chamferedRectangle(x, top, z, ridgeHalfX * 2, 0.95, 0.11),
-    ],
-    roof,
-  );
+function archHead(out, plane, x, radius, detail) {
+  const spring = 10.82;
+  const top = 12.42;
+  const depth = 0.54;
+  const steps = [2, 5, 8, 10][detail];
+  for (let i = 0; i < steps; i++) {
+    const a = Math.PI * (1 - i / steps);
+    const b = Math.PI * (1 - (i + 1) / steps);
+    const u = x + radius * Math.cos(a);
+    const v = x + radius * Math.cos(b);
+    const y0 = spring + radius * Math.sin(a);
+    const y1 = spring + radius * Math.sin(b);
+    face(out, 'plaster', [plane(u, y0, 0), plane(v, y1, 0), plane(v, top, 0), plane(u, top, 0)], cream);
+    face(out, 'plaster', [plane(u, top, depth), plane(v, top, depth), plane(v, y1, depth), plane(u, y0, depth)], cream);
+    face(out, 'plaster', [plane(u, y0, 0), plane(u, y0, depth), plane(v, y1, depth), plane(v, y1, 0)], cream);
+  }
+}
+
+function gallery(out, x0, x1, detail) {
+  const nose = 15.05;
+  const rear = 10.96;
+  const outer = x0 < 0 ? x0 : x1;
+  const outward = x0 < 0 ? -1 : 1;
+  const opening = (x, y, depth) => [x, y, nose - depth];
+  const side = (z, y, depth) => [outer - outward * depth, y, -outward * z];
+  const left = x0 + 0.58;
+  const right = x1 - 0.58;
+  const interval = (right - left) / 3;
+  B(out, 'plaster', Math.max(-23.53, x0), Math.min(23.53, x1), 10.95, 11.19, 3.5, 12.36, shelteredPlaster);
+  B(out, 'cast', x0 - 0.1, x1 + 0.1, rear - 0.24, nose + 0.22, 12.42, 12.76, trim);
+  B(out, 'roof', x0 + 0.08, x1 - 0.08, rear + 0.19, nose - 0.12, 12.76, 12.85, galleryRoof);
+  B(out, 'cast', x0, x1, rear, nose + 0.04, 7.72, 7.98, pale);
+  B(out, 'plaster', x0, left, nose - 0.76, nose, 3.47, 12.42, pale);
+  B(out, 'plaster', right, x1, nose - 0.76, nose, 3.47, 12.42, pale);
+  B(out, 'plaster', x0 < 0 ? x0 : x1 - 0.58, x0 < 0 ? x0 + 0.58 : x1, rear, rear + 0.49, 3.47, 12.42, pale);
+  for (let i = 0; i < 3; i++) {
+    archHead(out, opening, left + (i + 0.5) * interval, interval / 2, detail);
+  }
+  for (const x of [left + interval, right - interval]) {
+    if (detail > 1) {
+      collar(out, x, nose - 0.29, 3.47, 7.72, 0.24, 0.19, 8, pale);
+      collar(out, x, nose - 0.29, 7.98, 11.04, 0.2, 0.17, 8, pale);
+    } else {
+      B(out, 'plaster', x - 0.18, x + 0.18, nose - 0.56, nose - 0.02, 3.47, 12.42, pale);
+    }
+  }
+  for (let i = 0; i < 2; i++) {
+    const low = rear + 0.49 + i * 1.41;
+    archHead(out, side, -outward * (low + 0.705), 0.705, detail);
+  }
+  const centre = rear + 1.9;
+  B(out, 'plaster', outer - (outward > 0 ? 0.5 : -0.03), outer + (outward < 0 ? 0.5 : -0.03), centre - 0.16, centre + 0.16, 3.47, 11.02, pale);
+  if (detail > 0) {
+    beam(out, 'metal', [left, 8.64, nose - 0.33], [right, 8.64, nose - 0.33], 0.042, 0.046, metal);
+    for (let picket = 0; picket < 11; picket++) {
+      const x = left + ((picket + 1) * (right - left)) / 12;
+      beam(out, 'metal', [x, 7.98, nose - 0.33], [x, 8.62, nose - 0.33], 0.025, 0.029, metal);
+    }
+  }
 }
 
 function hall(out, detail) {
@@ -125,17 +181,8 @@ function hall(out, detail) {
   B(out, 'plaster', -23.54, 23.54, -14.62, 10.91, 3.41, 15.94, cream);
   B(out, 'cast', -23.9, 23.9, -14.9, 11.19, 14.98, 15.28, trim);
   B(out, 'cast', -24.0, 24, -15.05, 11.25, 15.77, 16.13, pale);
-  hip(out, 0, -1.88, 24.1, 13.2, 16.1, 21.4, 14.1);
-
-  B(out, 'plaster', -24.97, -15.18, 10.8, 15.0, 3.42, 12.53, cream);
-  B(out, 'plaster', 15.18, 24.97, 10.8, 15, 3.42, 12.53, cream);
-  B(out, 'cast', -25.08, -14.9, 10.72, 15.3, 12.42, 12.76, trim);
-  B(out, 'cast', 14.9, 25.08, 10.72, 15.3, 12.42, 12.76, trim);
-  hip(out, -20.06, 12.95, 5.23, 2.48, 12.73, 14.05, 2.99);
-  hip(out, 20.06, 12.95, 5.23, 2.48, 12.73, 14.05, 2.99);
   const north = (u, y, d) => [u, y, 10.91 + d];
   const south = (u, y, d) => [-u, y, -14.62 - d];
-  const front = (u, y, d) => [u, y, 15.05 + d];
   const right = (u, y, d) => [23.54 + d, y, -u];
   const left = (u, y, d) => [-23.54 - d, y, u];
 
@@ -146,10 +193,6 @@ function hall(out, detail) {
     if (detail > 0) window(out, south, x, 11.17, 1.5, 2.81, detail);
   }
   window(out, north, 0, 3.47, 3.51, 6.51, detail);
-  for (const x of [-22, -18.5, 18.5, 22]) {
-    window(out, front, x, 5.1, 1.75, 3.89, detail);
-    if (detail > 0) window(out, front, x, 10.51, 1.41, 1.53, detail);
-  }
   if (detail > 0)
     for (const side of [left, right])
       for (const u of [-9.6, -4.75, 0.1, 4.96, 9.8]) {
@@ -264,7 +307,7 @@ function upperHall(out, detail) {
   B(out,'base',-8.7,16.68,-27.56,6.41,-2.05,.60,stone);
   B(out,'plaster',-8.57,16.53,-27.43,6.26,.52,16.03,cream);
   const hipPlan = (height,x,z) => chamferedRectangle(3.99,height,-10.50,x,z,.12);
-  loft(out,'roof',[hipPlan(16.05,25.43,34.0),hipPlan(21.4,1.15,20.4)],roof);
+  loft(out,'roof',[hipPlan(16.05,25.43,34.0),hipPlan(21.4,1.15,20.4)],hallRoof);
   if (!detail) return;
   B(out,'cast',-8.66,16.62,-27.51,6.32,3.16,3.47,pale);
   B(out,'cast',-8.65,16.61,-27.52,6.33,15.72,16.08,pale);
@@ -283,6 +326,8 @@ function build(out, detail) {
   const front=fittedFront(out);
   portico(front,detail);
   clockPediment(front,detail);
+  gallery(front, -24.97, -15.18, detail);
+  gallery(front, 15.18, 24.97, detail);
   upperHall(out,detail);
 }
 export const buildSkyline = (out) => build(out, 0);

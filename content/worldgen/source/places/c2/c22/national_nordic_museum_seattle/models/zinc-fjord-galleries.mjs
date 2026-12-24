@@ -16,7 +16,9 @@ export const surfaces = {
   cedar: { graph: 'wood_vertical', slot: 'wall', roughness: 0.84, metallic: 0.02 },
   glazing: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.27, metallic: 0.13 },
 };
-const zinc = [0.7, 0.72, 0.7];
+const zinc = [0.37, 0.39, 0.42];
+const westZinc = [0.32, 0.35, 0.38];
+const zincReturn = [0.69, 0.72, 0.71];
 const pale = [0.85, 0.86, 0.8];
 const panel = [0.5, 0.54, 0.52];
 const roof = [0.6, 0.65, 0.62];
@@ -35,12 +37,19 @@ function face(out, slot, p, color) {
   quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
 }
 
-function wing(out, points, heights, detail, tint, slot = 'zinc') {
+function wing(out, points, heights, detail, tint, {
+  slot = 'zinc', westCurtain = false, edgeTints = {},
+} = {}) {
   const low = points.map(([x, z]) => [x, footing, z]);
   const high = points.map(([x, z], i) => [x, heights[i], z]);
   for (let i = 0; i < low.length; i++) {
     const next = (i + 1) % low.length;
-    face(out, slot, [low[next], low[i], high[i], high[next]], tint);
+    if (westCurtain && next === 0) {
+      westCurtainWall(out, low[next], low[i], high[next], high[i], detail, tint);
+      continue;
+    }
+    const wall = edgeTints[i] ?? tint;
+    face(out, slot, [low[next], low[i], high[i], high[next]], wall);
     if (detail > 0) {
       const a = low[i],
         b = low[next];
@@ -52,13 +61,45 @@ function wing(out, points, heights, detail, tint, slot = 'zinc') {
         const x = a[0] + (b[0] - a[0]) * t + n[0] * 0.023;
         const z = a[2] + (b[2] - a[2]) * t + n[2] * 0.023;
         const y = heights[i] * (1 - t) + heights[next] * t;
-        beam(out, 'trim', [x, 0.18, z], [x, y - 0.15, z], 0.043, 0.041, i % 2 === 0 ? tint : panel);
+        beam(out, 'trim', [x, 0.18, z], [x, y - 0.15, z], 0.043, 0.041, i % 2 === 0 ? wall : panel);
       }
     }
   }
   const roofHeight = ([x,z])=>heights[points.findIndex(p=>p[0]===x&&p[1]===z)];
   if(!out.addCap('roof','palette:#ffffff',points,[],roofHeight,[0,1,0],p=>p,roof)){
     throw new Error('Museum gallery roof plan failed to triangulate');
+  }
+}
+
+function westCurtainWall(out, lowNorth, lowSouth, highNorth, highSouth, detail, tint) {
+  const x = lowNorth[0];
+  const glassNorth = -24.5;
+  const glassSouth = -12.3;
+  const apron = 0.72;
+  const head = 9.32;
+  const outer = (z) => highNorth[1] + (highSouth[1] - highNorth[1])
+    * (z - lowNorth[2]) / (lowSouth[2] - lowNorth[2]);
+  const patch = (slot, a, b, bottom, highA, highB, color) => face(
+    out, slot, [[x, bottom, a], [x, bottom, b], [x, highB, b], [x, highA, a]], color,
+  );
+  patch('zinc', lowNorth[2], glassNorth, footing, outer(lowNorth[2]), outer(glassNorth), tint);
+  patch('zinc', glassSouth, lowSouth[2], footing, outer(glassSouth), outer(lowSouth[2]), tint);
+  patch('base', glassNorth, glassSouth, footing, apron, apron, base);
+  patch('glazing', glassNorth, glassSouth, apron, head, head, glass);
+  patch('zinc', glassNorth, glassSouth, head, outer(glassNorth), outer(glassSouth), tint);
+  if (detail === 0) return;
+  const mullion = [0.47, 0.53, 0.51];
+  const faceX = x - 0.041;
+  const columns = detail === 2 ? 8 : 4;
+  for (let column = 0; column <= columns; column++) {
+    const z = glassNorth + (glassSouth - glassNorth) * column / columns;
+    beam(out, 'trim', [faceX, apron, z], [faceX, head, z], 0.063, 0.07, mullion);
+  }
+  const rows = detail === 2 ? [0.77, 2.6, 4.43, 6.04, 7.67, 9.27] : [0.77, 4.43, 7.67, 9.27];
+  for (const y of rows) {
+    // The timber entry framing stands in front of this curtain wall.
+    beam(out, 'trim', [faceX - 0.004, y, glassNorth + 0.045],
+      [faceX - 0.004, y, glassSouth - 0.045], 0.06, 0.072, mullion);
   }
 }
 
@@ -144,10 +185,23 @@ function westEntry(out,detail) {
   const north=-17.65,south=-14.95;
   const threshold=[[west,north],[west,south],[-54.82,south],[-54.82,north]];
   const frontGrade=z=>.658-.031*(z+16.3);
-  loft(out,'base',[
-    threshold.map(([x,z])=>[x,footing,z]),
-    threshold.map(([x,z])=>[x,frontGrade(z)+.025*(x-west)/.89,z]),
-  ],base);
+  // Continue the mapped west concrete approach under the sill without a raised lip.
+  const run = 2.6;
+  const approachX = west - run;
+  const approachDrop = 0.19;
+  const apron = [[approachX, north], [approachX, south], threshold[1], threshold[0]];
+  const perimeter = [...apron.slice(0, 2), ...threshold.slice(1), threshold[0]];
+  const top = ([x, z]) => {
+    const rise = x < west ? approachDrop * (x - west) / run : .025 * (x - west) / .89;
+    return [x, frontGrade(z) + rise, z];
+  };
+  loft(out, 'base', [
+    perimeter.map(([x, z]) => [x, footing, z]),
+    perimeter.map(top),
+  ], base, { cap: false });
+  face(out, 'base', apron.map(top), base);
+  face(out, 'base', threshold.map(top), base);
+  face(out, 'base', [threshold[3], threshold[2], apron[1], apron[0]].map(([x, z]) => [x, footing, z]), base);
 
   windows(out,[
     [doorPlane,frontGrade(north)+.051,north],[doorPlane,frontGrade(south)+.051,south],
@@ -160,7 +214,7 @@ function westEntry(out,detail) {
 
 function build(sink, detail) {
   const out=withFootprintCaps(sink);
-  wing(out,courtyardNorthOutline,northRoofHeights,detail,zinc);
+  wing(out,courtyardNorthOutline,northRoofHeights,detail,zinc,{ westCurtain: true });
   wing(
     out,
     [
@@ -171,7 +225,8 @@ function build(sink, detail) {
     ],
     [10.19, 11.26, 9.56, 9.82],
     detail,
-    pale,
+    westZinc,
+    { edgeTints: { 0: zincReturn } },
   );
   wing(
     out,
@@ -184,7 +239,7 @@ function build(sink, detail) {
     [9.75, 9.62, 8.96, 9.16],
     detail,
     panel,
-    'panel',
+    { slot: 'panel' },
   );
   wing(
     out,
@@ -209,7 +264,7 @@ function build(sink, detail) {
     [8.76, 8.27, 8.31, 9.1],
     detail,
     panel,
-    'panel',
+    { slot: 'panel' },
   );
   box(out, 'roof', [-46.17, 10.42, -18.97], [31.85, 11.81, -15.41], roof);
   box(out, 'roof', [-48.01, 11.41, -19.18], [-18.4, 12.17, -15.25], pale);

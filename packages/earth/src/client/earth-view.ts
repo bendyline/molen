@@ -3297,6 +3297,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     editedClassification,
                     worldgen !== undefined ? landcoverPatches : undefined,
                     metersPerUnit,
+                    'landcover',
+                    options.viewingDate,
                   ),
                   content?.airports,
                 ),
@@ -3350,6 +3352,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                       worldgen !== undefined ? landcoverPatches : undefined,
                       metersPerUnit,
                       'features',
+                      options.viewingDate,
                     ),
                     content?.airports,
                   ),
@@ -3443,6 +3446,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ...(regionalGroundColor !== undefined ? { surfaceColor: regionalGroundColor } : {}),
             frame,
             ...budget,
+            ...(siteGrading.minimumSurfaceResolution
+              ? { minimumSurfaceResolution: siteGrading.minimumSurfaceResolution }
+              : {}),
             ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
             ...(elevationWorker !== undefined ? { elevationWorker } : {}),
             // Decoded height tiles gather over a flight (64 by default, megabytes each).

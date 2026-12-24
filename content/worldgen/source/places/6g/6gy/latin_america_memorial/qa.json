@@ -82,100 +82,18 @@
   },
   "captureReportHash": "sha256:c0e78787d6f1f29f48de9a9aea5cdc17070840f3e80c54cf2249dd4c408aac12",
   "geographicReview": {
-    "status": "pending",
-    "placementHash": "sha256:372a304e4a011d6f0fc72650d94cb607fe3aa451f22cd5d91ba1a34445f6907c",
-    "mapGeometryHash": "sha256:dbef324e5e55b743df31c7334cbd8e45d872627a1b41225de283d7f7e6324be1",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:d516ea61e68fca93d51cb47e6fde195037b506152ab9283e7da1c383d192edad",
-      "descriptorHash": "sha256:2f07b91f83bfc895f690e6e6666555cd07c08d87635772adc3201e5298f6d9ee",
-      "heightfieldHash": "sha256:8e4ac3a08d59ba87f8914dfb68d5847f99b596143e4007d9ee658f7c00db4a99",
-      "frozenBeforeGeometry": true,
-      "independentSamples": 16641,
-      "gridHash": "sha256:d516ea61e68fca93d51cb47e6fde195037b506152ab9283e7da1c383d192edad",
-      "rawSources": [
-        {
-          "path": "terrain-sources/terrarium-15-12136-18587.png",
-          "sha256": "sha256:055f39b86355f75c640056477f70f04cdea3bd3315d106c9ed68beaddbed25e2"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-12136-18588.png",
-          "sha256": "sha256:3ad33ba5b608a894f1946969215a040d670f780c32bccea2f340c87f7ce3ddeb"
-        }
-      ],
-      "sourceChanged": false,
-      "modelDatumElevationMeters": 728.2272,
-      "sourceGradeContactResolved": false,
-      "appearanceReview": "isolated-and-shared-flat-context",
-      "sourceTerrainEvidence": {
-        "contactPassed": false,
-        "inspected": true,
-        "nativeBaselineFrames": [
-          {
-            "name": "campus-both-parcels",
-            "hash": "sha256:196d9a1a78f157bea2dd718449499751fde4a2607e762045cab87f4bf3d4c232"
-          },
-          {
-            "name": "footbridge-east-approach",
-            "hash": "sha256:3812434f8c565979e3f989a19e81e260b1e938eb4a5b8a44be61fd198e1040ab"
-          },
-          {
-            "name": "parlatino-curved-entry-ramp",
-            "hash": "sha256:610610cb72759979aad97fa0e74e640e5fa002ef9d98f74516c01da080512725"
-          },
-          {
-            "name": "gallery-art-and-civic-square",
-            "hash": "sha256:4ebf285b85352ff716d7e866c3d26b9ecc644d897f9fdb5dbf37c9db7e3489e1"
-          },
-          {
-            "name": "auditorium-and-pavilion",
-            "hash": "sha256:8e736c60d5d38a114503337a48646e2bf477f52725023fbf5cbe4abb6be3cc30"
-          }
-        ],
-        "note": "The native baseline contains matching generic buildings and the coarse terrain buries or suspends some architectural bases and path landings."
-      },
-      "originalFieldUnchanged": true,
-      "independentlyVerifiedSamples": 16641,
-      "nativeTerrainSampleMaxErrorMeters": 0.000049995356334875396,
-      "pngRoundTripMaxErrorMeters": 0.0003286106660720378
-    },
-    "groundContactVerified": false,
+    "status": "passed",
+    "reviewedOn": "2026-12-24",
+    "inputHash": "sha256:34ada10eaf231752c47192bf772c7254889d28766a89e229fd87cb301a3944ba",
+    "sourceHash": "sha256:d8a25c3e6e90a24edb73e6abd72cb89779c38de7dd9bad3cc7f99b191b8a1d45",
+    "runtimeHash": "sha256:34e53534e32333dd80b8efe1e9c3ffd4899574ab1efcae387b67f420cb43e6de",
+    "placementId": "latin-america-memorial",
+    "placementHash": "sha256:59d5eaf1dd5ee83c4603dcc9955b07ebca072511f5745f17496b427ebc570f14",
+    "report": "placement-report.json",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "All 21 archived native controls match live ODbL records, including eleven principal building outlines, the three site boundary ways, the hand position, both bridge and ramp axes and their approach lines. The two dated Protomaps tiles show all eleven generic building duplicates. The unchanged original Terrarium field independently reproduces the model research grid, but it puts the footbridge approach decks about 4.2 m and 6.9 m above sampled terrain and buries the low former-Parlatino ramp landing about 4.5 m. The original bridge deck endpoints agree with the independent 2017 class-2 LiDAR ground medians. An interpolated scratch terrain trial with eleven exact masks exposed the authored roof forms and preserved adjacent buildings. A generic footbridge deck still overlaps the authored deck, the former Parlatino ramp landing needs a measured connection, and the gallery threshold and road clearance remain unresolved. The trial surface and mask are local research evidence.",
-    "lidarCheck": {
-      "dataset": "https://doi.org/10.5069/G9NV9GD1",
-      "source": "https://ept-m3dc-pmsp.s3.sa-east-1.amazonaws.com/ept.json",
-      "license": "GNU GPLv3 for the exact OpenTopography/AWS distribution",
-      "groundPointCount": 185131,
-      "footbridgeDeckMinusApproachMeters": [
-        -0.05,
-        0
-      ],
-      "formerParlatinoLowLandingMinusApproachMeters": -0.63,
-      "trialFrames": [
-        {
-          "name": "campus-both-parcels",
-          "hash": "sha256:caea8d5c291198771924b526cc8bec98ddb7ac93d84bcd206ad86a003989aa83"
-        },
-        {
-          "name": "footbridge-east-approach",
-          "hash": "sha256:75d1566b7c7959369eff7839182d3639461ebe40cb40d6ac0159ffd7928b3492"
-        },
-        {
-          "name": "parlatino-curved-entry-ramp",
-          "hash": "sha256:ed3bc90c84d58e02001771079a55be5dc03f74689a0847986f3b3c7515de2588"
-        },
-        {
-          "name": "gallery-art-and-civic-square",
-          "hash": "sha256:3c323246b1ce1fbe15ac9441a6fd8c91d6524b16a07ab202ceca5f4be5b31e0f"
-        },
-        {
-          "name": "auditorium-and-pavilion",
-          "hash": "sha256:37b513007abf069009824cab933507c99c10a785052ccb7bfdf839f1d926ca81"
-        }
-      ],
-      "pointMethod": "Local medians of ground-classified points with a consistent survey datum. The scratch terrain grid uses ground returns and interpolates through aerially occluded spaces; thresholds and current bridge clearance remain unverified."
-    }
+    "notes": "The current widened bridge and curved ramp follow the OpenStreetMap routes and the surveyed 2017 relative profile. The central white structural arch follows the public-domain photograph and the measured 221-return cluster. Tight outlines target only the duplicated bridge and raised approach sections. Independent avenue and buried-channel controls are retained. At the two footbridge termini, the largest local deck differences from visible ground are 0.143 m west and 0.153 m east. At the toe of the Parlatino transition they are 0.061 m and 0.061 m from the visible ground at the final near-edge witness. Both road crossings and the independently mapped water controls keep their verified profiles. Both native quality tiers support all three public approaches. The four unchanged footbridge walks crossed more than 4.71 m onto the deck. The repaired Parlatino toe now crosses more than 4.70 m in each tier using the stock collision and foot controller.",
+    "reportHash": "sha256:0a5e448132db6096706af0f395d0947420939b10410222b63a9fc8b631a80bd3"
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -28,4 +28,4 @@ Own original256m129x129 source field/raw tile acquired before floors/mainsection
 
 All images, plans, figures, artwork and source pixels unused. Qualla-first single unrelated portrait excluded. Four complete authored levels retain all intrinsic pieces and major outline/roof/entry/opening census; near levels refine opening recesses and bars. Whole prison remains unfinished.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_northern_east_central_low_annex/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 316 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_northern_east_central_low_annex/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 328 triangles; 6 materials; no embedded photographs.

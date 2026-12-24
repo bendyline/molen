@@ -1,0 +1,393 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.trump_international_hotel_las_vegas",
+  "placementId": "trump.international.hotel.las.vegas",
+  "placementHash": "sha256:09e57029f2b584d4a16250351131a4e54d0ca859f4f4cc5593ec29cc28de13d1",
+  "inputHash": "sha256:7b6cc675a5d6981fff40c82e5605c641f8fd8122c4cefdffdd809b271245d126",
+  "sourceHash": "sha256:6a4ca8c9eabb45a7d1b991f9bcf97d7e72b79b3faf9bf5b00cad9b2e6351b4ca",
+  "runtimeHash": "sha256:311055aae09bbfcc0f1c9927f0aa761699f0b1c7b399c725caf5d327c4f3810e",
+  "status": "passed",
+  "notes": "The north and roof views locate the narrow slab behind the south drive. All 111 footing and trim controls meet grade. The valet approach remains open beneath the cover in both modes. The drive view shows the low entry glazing. A two-sided mesh check follows W753866232 through the passage at 22 stations.",
+  "sources": [
+    "https://www.openstreetmap.org/way/111380666 (v10)",
+    "https://www.openstreetmap.org/way/111380664 (v12)",
+    "https://www.openstreetmap.org/way/1582509673 (v1)",
+    "https://www.openstreetmap.org/way/1582509674 (v1)",
+    "https://www.openstreetmap.org/way/753866232 (v4)"
+  ],
+  "terrain": {
+    "terrain": "examples/world-explorer/public/terrain/las-vegas/",
+    "archives": {
+      "SOURCES.json": "sha256:a6dba6c1a63b3e32c4f019bdc01ff4d96b0177234b1774e5c1501fff4abf90a2",
+      "terrain-package.json": "sha256:169ba035ae292d2e1e299574a13cd27271a030ca9b1d654196ba32479645e607",
+      "elevation.pmtiles": "sha256:d9b7ca90b4d354263800b79bc899a018749c4563e60b521c2fb5e35c45e98af2",
+      "world.pmtiles": "sha256:03ab3ed362b2433e15b7484cc8ffd0818bff4944fc9faa75f875aa2d4adb57ad",
+      "encore-one-parent-z15.pmtiles": "sha256:2e6cc6642e8c0733669260ccf0d406b2b18fa4fba1184d9428ecae8051c99158"
+    }
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 map and z14 elevation. High and Economy, sunny on 2026-12-24. Contact measures the sampled local surfaceHeight below any elevated transport minus the corresponding contact vertex or door base in metres. Drawn cover also includes the rendered drape where present. Positive cover means embedded. On sampled mapped approaches, cast up from the highest of surface, drape and transport into the two-sided master and horizontally along contiguous sections at 1.55 m. Approximate probe spacing up to 1.8 m.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 111,
+      "minimumCover": 0.0094,
+      "maximumCover": 1.66601,
+      "minDrawn": 0.18944,
+      "maxDrawn": 1.84599
+    },
+    {
+      "mode": "economy",
+      "points": 111,
+      "minimumCover": 0.54615,
+      "maximumCover": 3.88384,
+      "minDrawn": 0.72614,
+      "maxDrawn": 4.06384
+    }
+  ],
+  "paths": [
+    {
+      "mode": "high",
+      "ways": [
+        {
+          "id": 753866232,
+          "version": 4
+        }
+      ],
+      "probes": 22,
+      "covered": 21,
+      "minimumClearance": 6.835,
+      "wallHits": 0
+    },
+    {
+      "mode": "economy",
+      "ways": [
+        {
+          "id": 753866232,
+          "version": 4
+        }
+      ],
+      "probes": 22,
+      "covered": 21,
+      "minimumClearance": 6.838,
+      "wallHits": 0
+    }
+  ],
+  "access": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "y": 12852,
+        "removed": [
+          [
+            111380664,
+            2700.2,
+            1,
+            195
+          ],
+          [
+            111380666,
+            7102.68,
+            0.999,
+            194
+          ],
+          [
+            1582509673,
+            7102.68,
+            0.999,
+            24
+          ],
+          [
+            1582509674,
+            837.32,
+            0.003,
+            null
+          ]
+        ],
+        "added": [
+          [
+            111380666,
+            5.52,
+            0.683,
+            194
+          ],
+          [
+            1582509673,
+            5.52,
+            0.683,
+            24
+          ],
+          [
+            1582509674,
+            2,
+            0.001,
+            null
+          ]
+        ],
+        "residual": [
+          [
+            111380666,
+            5.52,
+            0.683,
+            194
+          ],
+          [
+            1582509673,
+            5.52,
+            0.683,
+            24
+          ]
+        ]
+      },
+      {
+        "tile": 5900,
+        "y": 12853,
+        "removed": [
+          [
+            1582509674,
+            521.99,
+            0,
+            null
+          ]
+        ],
+        "added": [
+          [
+            1582509674,
+            1.88,
+            0,
+            null
+          ]
+        ],
+        "residual": []
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "y": 12852,
+        "removed": [
+          [
+            111380664,
+            2700.2,
+            1,
+            195
+          ],
+          [
+            111380666,
+            7102.68,
+            0.999,
+            194
+          ],
+          [
+            1582509673,
+            7102.68,
+            0.999,
+            24
+          ],
+          [
+            1582509674,
+            837.32,
+            0.003,
+            null
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5900,
+        "y": 12853,
+        "removed": [
+          [
+            1582509674,
+            521.99,
+            0,
+            null
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "Replace W111380664, W111380666, W1582509673 and the two tile pieces of W1582509674 at 97 percent overlap. The prior clip left tall slivers and a filled canopy. Keep the adjacent roads and the walk under the canopy."
+  },
+  "frames": [
+    {
+      "name": "trump_international_hotel_las_vegas-approach",
+      "mode": "high",
+      "imageHash": "sha256:a2b15dfa572471e655b54871b67c20bf3fdeb11d7b23b9c2747f7487d26c70f9",
+      "location": [
+        -115.17250631415457,
+        36.12874230297588,
+        641
+      ],
+      "angles": [
+        -1.7223121753016226,
+        0.2190905708335005
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-drive",
+      "mode": "high",
+      "imageHash": "sha256:547cfbfd03f82befc0277ca247ac14f9da26402f9fd361679a37f9217e7b69c3",
+      "location": [
+        -115.1726750611235,
+        36.12906445499326,
+        640.75
+      ],
+      "angles": [
+        -1.750649826728936,
+        -0.04469158102953572
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-north",
+      "mode": "high",
+      "imageHash": "sha256:13af2f06b2af785154f47fdaf4044f6d75ac1224b76345ea84ffec5c5b4dfc61",
+      "location": [
+        -115.17154103505702,
+        36.13154284859596,
+        721
+      ],
+      "angles": [
+        1.9985312391802772,
+        0
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-oblique",
+      "mode": "high",
+      "imageHash": "sha256:f1c03fc450e4ca50634d4043d4d3cd0138b94e465740c0ee9ef5ecf03d4743a4",
+      "location": [
+        -115.1742623585698,
+        36.127693371638735,
+        755.9886436510086
+      ],
+      "angles": [
+        -0.9460137802867998,
+        -0.10086350427952213
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-roof",
+      "mode": "high",
+      "imageHash": "sha256:6bd18dc700d3242be3cf22dfcedf430a03a4e73bf356535eb29f58ffec767b8a",
+      "location": [
+        -115.17181082361171,
+        36.13050717176162,
+        887.5169677209853
+      ],
+      "angles": [
+        2.162767163466417,
+        -0.9335930642483664
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-approach",
+      "mode": "economy",
+      "imageHash": "sha256:9c9f6a993fd55cfeadbf84bb6bcf907398a12bad4e940f7d8a14e063d6757277",
+      "location": [
+        -115.17250631415457,
+        36.12874230297588,
+        641
+      ],
+      "angles": [
+        -1.7223121753016226,
+        0.2190905708335005
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-drive",
+      "mode": "economy",
+      "imageHash": "sha256:7ca114faf4c29dd212c61c24a9a27b5f670a06631fdd1439ed2956310b5c7122",
+      "location": [
+        -115.1726750611235,
+        36.12906445499326,
+        640.75
+      ],
+      "angles": [
+        -1.750649826728936,
+        -0.04469158102953572
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-north",
+      "mode": "economy",
+      "imageHash": "sha256:e07154fb33a859568ee532448fd6ca088a64da200f4b50244a919635ce14da2b",
+      "location": [
+        -115.17154103505702,
+        36.13154284859596,
+        721
+      ],
+      "angles": [
+        1.9985312391802772,
+        0
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:f0996cc943a9b5085fa302133ccd54f0838cf059c37edf66fcb143d8cdd90ad9",
+      "location": [
+        -115.1742623585698,
+        36.127693371638735,
+        755.9886436510086
+      ],
+      "angles": [
+        -0.9460137802867998,
+        -0.10086350427952213
+      ],
+      "triangles": [
+        2348
+      ]
+    },
+    {
+      "name": "trump_international_hotel_las_vegas-roof",
+      "mode": "economy",
+      "imageHash": "sha256:c8741d5fa66be260ce0a26ef2bbd1bee27b37980fcaa4befb08ec7fc9918e77d",
+      "location": [
+        -115.17192266131461,
+        36.130390651515384,
+        851
+      ],
+      "angles": [
+        2.162767163466417,
+        -0.9335930642483664
+      ],
+      "triangles": [
+        2348
+      ]
+    }
+  ]
+}

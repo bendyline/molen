@@ -1,1083 +1,67 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/native-placement-review@1",
   "assetId": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mini.israel.dome.of.the.rock",
+  "placementHash": "sha256:ac471037a6bad1cf0f37e70d66341b6b43739777db3fe53f1ca2304ad28fadff",
+  "viewingDate": "2022-07-01",
   "inputHash": "sha256:45b86898bc5ab16eaa6a6b01aedbfa7f830edf8adc88e72ba9643b191823b489",
+  "firstModelCheck": "511b9dfedda3ef7a",
   "sourceHash": "sha256:cc508972de79fa772505e8f6c01d40e17e061a1bd09dc8852fd9044b79bbfb4c",
   "runtimeHash": "sha256:94d5776ba5167e28024e824fa5102fc32e719f5181698f4bd8afbcab9817a727",
-  "entry": {
-    "id": "mini.israel.dome.of.the.rock",
-    "title": "Mini Israel · Dome of the Rock exhibit · 2022",
-    "asset": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
-    "anchor": [
-      34.96954295148223,
-      31.841611916357053
-    ],
-    "heading": -2.493364782600621,
-    "datum": "sea-level",
-    "elevation": 178.014,
-    "orientation": "fixed",
-    "scale": [
-      1,
-      1,
-      1
-    ],
-    "replaceFootprint": false,
-    "minLevel": 16,
-    "status": "historical",
-    "source": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=444s",
-    "bounds": [
-      34.96949880031449,
-      31.841575136253688,
-      34.96958620966712,
-      31.841651056225228
-    ],
-    "appearance": {
-      "kind": "historical",
-      "currentWorldEligible": false,
-      "representedDate": "2022-07-01",
-      "validFrom": "2022-07-01",
-      "validUntil": "2022-07-02"
-    },
-    "note": "Approximates the documented 2022 display. The park-wide oblique photograph identifies the dome and adjacent plaza inside a footway loop. OpenStreetMap does not map the exhibit: its stair front faces the northwest side of the loop (way 101775591), centred on that side and clear of the rendered footway, at the authored size. The position along the footway is not measured. Present condition is unverified."
+  "previousGeographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:45b86898bc5ab16eaa6a6b01aedbfa7f830edf8adc88e72ba9643b191823b489",
+    "placementHash": "sha256:16cbc6cbfa88dbfcbd25f915488ad9c174fa188283be01a39b9d17756cb7f86e",
+    "notes": "The park-wide photograph identifies the miniature’s terrace by its dome, the adjacent plaza and the enclosing walkways. The browser placed all four model tiers and kept the surrounding paths and building. All three stair approaches cleared the pavement on the 1 m and 2 m terrain grids. Commercial imagery references were removed on 2026-12-15; the placement was re-anchored on the OSM footway loop at scale 1, so the checks above describe the earlier fit."
   },
-  "placementHash": "sha256:7280148c7227dc9f3329da48a77ec37dff3e177a0aff06d5223bcbadd629233a",
-  "viewingDate": "2022-07-01",
-  "review": "The park-wide photograph identifies the miniature’s terrace by its dome, the adjacent plaza and the enclosing walkways. OpenStreetMap does not map the exhibit. Its stair front is set parallel to the northwest side of the footway loop around it (way 101775591, version 1), facing out of the loop, and the terrace is centred on that side with the middle stair 0.12 m clear of the rendered 2.4 m footway. Scale 1 keeps the authored size; the park’s stated 1:25 model scale is the only written size control. The position along the footway is not measured. The browser checks were made at an earlier fit and have not been repeated.",
-  "terrainSources": [
-    {
-      "z": 15,
-      "x": 19566,
-      "y": 13323,
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19566/13323.png",
-      "sha256": "sha256:58a1431788e043a117c26bfc8b43b4f0e9ffeee7c4630c3ea45928d9cb8239e7"
-    },
-    {
-      "z": 15,
-      "x": 19566,
-      "y": 13324,
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19566/13324.png",
-      "sha256": "sha256:99a9127ceaba16434836935e2f449ce9f047fc3c2acf4d483ba8b290f2ce15fb"
-    },
-    {
-      "z": 15,
-      "x": 19567,
-      "y": 13323,
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19567/13323.png",
-      "sha256": "sha256:1d26048ea8db9380c809b70445a8bc6ca1a7cfbfc38671471cd7d41372000d6e"
-    },
-    {
-      "z": 15,
-      "x": 19567,
-      "y": 13324,
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19567/13324.png",
-      "sha256": "sha256:60c8ca43d79f030c76883665fe095013e5d86afc057186765777a16489a4494b"
-    }
-  ],
-  "mappedFeatures": {
-    "roads": 6,
-    "water": 0,
-    "buildings": 1,
-    "landcover": 0
-  },
-  "minStairClearanceAboveTerrainMeters": 0.068,
-  "mapControl": {
-    "source": "https://api.openstreetmap.org/api/0.6/map?bbox=34.9688,31.8410,34.9702,31.8422",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors",
-    "retrieved": "2026-12-15",
-    "elements": [
-      {
-        "type": "way",
-        "id": 101775591,
-        "version": 1,
-        "tags": {
-          "access": "private",
-          "highway": "footway"
-        },
-        "nodes": [
-          1174935914,
-          1174936085,
-          1174936227,
-          1174935891,
-          1174936028,
-          1174936120,
-          1174936291,
-          1174935931,
-          1174936074,
-          1174936167,
-          1174935914
-        ]
-      },
-      {
-        "type": "node",
-        "id": 1174936085,
-        "version": 1,
-        "lon": 34.9694692,
-        "lat": 31.8416163
-      },
-      {
-        "type": "node",
-        "id": 1174936227,
-        "version": 1,
-        "lon": 34.9695567,
-        "lat": 31.8416726
-      },
-      {
-        "type": "way",
-        "id": 101775686,
-        "version": 5,
-        "tags": {
-          "name:en": "Mini Israel",
-          "tourism": "theme_park",
-          "wikidata": "Q456800"
-        }
-      }
-    ],
-    "facingSegment": {
-      "way": 101775591,
-      "fromNode": 1174936085,
-      "toNode": 1174936227,
-      "lengthMeters": 10.38,
-      "bearingDegrees": 52.86
-    },
-    "pathWidthMeters": 2.4,
-    "pathWidthSource": "Molen path default where the map supplies no width.",
-    "pavedEdgeClearanceMeters": 0.12,
-    "anchorRule": "OpenStreetMap does not map the exhibit. The terrace is centred on the midpoint of the facing segment, and the foot of the middle stair is held 0.12 m outside the 2.4 m rendered footway. The position along the segment is not measured: the 6.4 m terrace could sit about 2 m either way and still face the same segment.",
-    "scaleBasis": "Scale 1 keeps the authored dimensions. The park’s stated 1:25 model scale (sourceFacts.approximateExhibitScale) is the only written size control.",
-    "authoredDimensions": [
-      6.35,
-      5.03
-    ],
-    "footprintInsideLoop": true,
-    "clearances": {
-      "facingSegmentCenterlineMeters": 1.32,
-      "otherLoopSegmentsMinCenterlineMeters": 2.555,
-      "otherFootwaysMinCenterlineMeters": 10.219
-    },
-    "terrainDatum": "The 178.014 m base keeps the earlier viewer terrain datum. Bilinear Terrarium z15 samples at the earlier and present anchors differ by 0.008 m."
-  },
-  "photoIdentification": {
-    "source": "https://www.the7eye.org.il/460149",
-    "photographer": "Moshe Shai / Flash90",
-    "hash": "sha256:b6461e6cf818fad371920728e25d64d31e842766f209cdde30909f437135f86c",
-    "domePixel": [
-      581,
-      729
-    ],
-    "searchCrop": [
-      370,
-      620,
-      520,
-      270
-    ],
-    "basis": "The oblique photograph shows the gold dome beside a lower light plaza, inside the path loop."
-  },
-  "viewerChecksBasis": "Re-anchored on 2026-12-15 from OpenStreetMap (see mapControl). The viewer checks below were made at the earlier fit, at scale 0.875, and have not been repeated.",
-  "viewerChecks": {
-    "skyline": {
-      "viewingDate": "2022-07-01",
-      "level": "skyline",
-      "gridMeters": 1,
-      "active": true,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": 178.224,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": 178.224,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": 178.224,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": 178.434,
-          "pavement": null
-        }
+  "previousPlacementReport": {
+    "format": "molen/structure-placement-report@1",
+    "assetId": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
+    "inputHash": "sha256:45b86898bc5ab16eaa6a6b01aedbfa7f830edf8adc88e72ba9643b191823b489",
+    "sourceHash": "sha256:cc508972de79fa772505e8f6c01d40e17e061a1bd09dc8852fd9044b79bbfb4c",
+    "runtimeHash": "sha256:94d5776ba5167e28024e824fa5102fc32e719f5181698f4bd8afbcab9817a727",
+    "entry": {
+      "id": "mini.israel.dome.of.the.rock",
+      "title": "Mini Israel · Dome of the Rock exhibit · 2022",
+      "asset": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
+      "anchor": [
+        34.96954295148223,
+        31.841611916357053
       ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
-    },
-    "district": {
-      "viewingDate": "2022-07-01",
-      "level": "district",
-      "gridMeters": 1,
-      "active": true,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": 178.066,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": 178.066,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": 178.119,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": 178.434,
-          "pavement": null
-        }
+      "heading": -2.493364782600621,
+      "datum": "sea-level",
+      "elevation": 178.014,
+      "orientation": "fixed",
+      "scale": [
+        1,
+        1,
+        1
       ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
-    },
-    "street": {
-      "viewingDate": "2022-07-01",
-      "level": "street",
-      "gridMeters": 1,
-      "active": true,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": 178.07,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": 178.07,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": 178.098,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": 178.434,
-          "pavement": null
-        }
+      "replaceFootprint": false,
+      "minLevel": 16,
+      "status": "historical",
+      "source": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=444s",
+      "bounds": [
+        34.96949880031449,
+        31.841575136253688,
+        34.96958620966712,
+        31.841651056225228
       ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
+      "appearance": {
+        "kind": "historical",
+        "currentWorldEligible": false,
+        "representedDate": "2022-07-01",
+        "validFrom": "2022-07-01",
+        "validUntil": "2022-07-02"
+      },
+      "note": "Approximates the documented 2022 display. The park-wide oblique photograph identifies the dome and adjacent plaza inside a footway loop. OpenStreetMap does not map the exhibit: its stair front faces the northwest side of the loop (way 101775591), centred on that side and clear of the rendered footway, at the authored size. The position along the footway is not measured. Present condition is unverified."
     },
-    "closeup": {
-      "viewingDate": "2022-07-01",
-      "level": "closeup",
-      "gridMeters": 1,
-      "active": true,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": 178.069,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": 178.069,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": 178.105,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": 178.434,
-          "pavement": null
-        }
-      ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": [
-        {
-          "name": "visitor-pose",
-          "hash": "sha256:8756457da79494af146cbe50c7924a90e28f06f20971d1d9ace9707183a77b11"
-        },
-        {
-          "name": "paths-and-terrace",
-          "hash": "sha256:bebeaad91cad17379772465edcf3241da9c21546a2ee89fbc61b8f60e74dc9f9"
-        },
-        {
-          "name": "stair-approach",
-          "hash": "sha256:17f0e4ca6104cdb99e31f3d02355887db3fe434d60ac7e84f358d4491d2ecd7b"
-        }
-      ]
-    },
-    "coarse": {
-      "viewingDate": "2022-07-01",
-      "level": "closeup",
-      "gridMeters": 2,
-      "active": true,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 178,
-          "model": 178.069,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.996,
-          "model": 178.069,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.989,
-          "model": 178.105,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 178,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.998,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.995,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.065,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": 178.434,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.999,
-          "model": 178.434,
-          "pavement": null
-        }
-      ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": [
-        {
-          "name": "visitor-pose",
-          "hash": "sha256:5dbc3aebea6af1e6f4aecd397eb618620f07a4c0d60fa16066fae6138335242a"
-        },
-        {
-          "name": "paths-and-terrace",
-          "hash": "sha256:dc7fee01f6f4dc734285e5c2bfb94b5037c8aca115cddab405fe4b3d3caf6491"
-        },
-        {
-          "name": "stair-approach",
-          "hash": "sha256:971e789986faa53ad4b41b211a8ca901e4bd78666d58bf2c0613bdc0cc3db9b6"
-        }
-      ]
-    },
-    "current": {
-      "viewingDate": null,
-      "level": "closeup",
-      "gridMeters": 1,
-      "active": false,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        }
-      ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
-    },
-    "previous-day": {
-      "viewingDate": "2022-06-30",
-      "level": "closeup",
-      "gridMeters": 1,
-      "active": false,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        }
-      ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
-    },
-    "next-day": {
-      "viewingDate": "2022-07-02",
-      "level": "closeup",
-      "gridMeters": 1,
-      "active": false,
-      "groundProbes": [
-        {
-          "label": "left-stair-bottom",
-          "point": [
-            -2.196,
-            2.73
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-bottom",
-          "point": [
-            0.175,
-            2.782
-          ],
-          "terrain": 177.995,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-bottom",
-          "point": [
-            2.231,
-            2.572
-          ],
-          "terrain": 177.991,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "left-stair-approach",
-          "point": [
-            -2.196,
-            2.931
-          ],
-          "terrain": 177.999,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "middle-stair-approach",
-          "point": [
-            0.175,
-            2.975
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "right-stair-approach",
-          "point": [
-            2.231,
-            2.809
-          ],
-          "terrain": 177.996,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southwest-platform",
-          "point": [
-            -2.625,
-            -2.187
-          ],
-          "terrain": 178.064,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "southeast-platform",
-          "point": [
-            2.712,
-            -2.187
-          ],
-          "terrain": 177.942,
-          "model": null,
-          "pavement": null
-        },
-        {
-          "label": "forecourt-edge",
-          "point": [
-            -1.575,
-            2.004
-          ],
-          "terrain": 177.997,
-          "model": null,
-          "pavement": null
-        }
-      ],
-      "roadLinesRetained": 6,
-      "buildingsRetained": 1,
-      "modelGeometriesAfterUnload": 0,
-      "frames": []
-    }
-  },
-  "priorFitTrials": {
-    "format": "molen/miniature-native-fit-trial@1",
-    "runtimeCloseupHash": "sha256:32af8a132cf86071fb9f15eb0acbdcc05ee5c91e8e054cccb6fdaad3df0fb5d4",
-    "mapSource": "https://build.protomaps.com/20261115.pmtiles",
-    "tiles": [
-      {
-        "z": 15,
-        "x": 19565,
-        "y": 13322,
-        "hash": "sha256:381a9daa208f4c5d4640b350e965b530496863227e01ec44098179b550e0625a"
-      },
-      {
-        "z": 15,
-        "x": 19565,
-        "y": 13323,
-        "hash": "sha256:6ec88173cd6c38daea7f3b44cd5727e7e577bd0710dca6795ee91572ad48a898"
-      },
-      {
-        "z": 15,
-        "x": 19565,
-        "y": 13324,
-        "hash": "sha256:cf61adf2175d1f02c41cdd749bbd35c32e1b98d9c8629ec40231095bbfcbd9d8"
-      },
-      {
-        "z": 15,
-        "x": 19566,
-        "y": 13322,
-        "hash": "sha256:0506def96e5ed7a47eb43f85ee4b4816d6462425bb64a38426a953da523e9b16"
-      },
-      {
-        "z": 15,
-        "x": 19566,
-        "y": 13323,
-        "hash": "sha256:81695018de556a55d11d3464ec1c714717c8f49bf61fb2295883c573f15e2a19"
-      },
-      {
-        "z": 15,
-        "x": 19566,
-        "y": 13324,
-        "hash": "sha256:ca97d09b9d086e79e55b1c23f55823b97c4a1a1119473e44cf7f4e61f392fad3"
-      },
-      {
-        "z": 15,
-        "x": 19567,
-        "y": 13322,
-        "hash": "sha256:320f23050d1c10f9d5cabe8beac39b193027ced4c70cf45e3e534a23d1ba9209"
-      },
-      {
-        "z": 15,
-        "x": 19567,
-        "y": 13323,
-        "hash": "sha256:e80d84d2c455b2416a5784edef2c19c505490ce68d1311085c895104b7ecb491"
-      },
-      {
-        "z": 15,
-        "x": 19567,
-        "y": 13324,
-        "hash": "sha256:a40ba2e567a2dc2d6e37d8396b77dbd73812620cbbccf5af383b18d2c878832d"
-      }
-    ],
+    "placementHash": "sha256:7280148c7227dc9f3329da48a77ec37dff3e177a0aff06d5223bcbadd629233a",
+    "viewingDate": "2022-07-01",
+    "review": "The park-wide photograph identifies the miniature’s terrace by its dome, the adjacent plaza and the enclosing walkways. OpenStreetMap does not map the exhibit. Its stair front is set parallel to the northwest side of the footway loop around it (way 101775591, version 1), facing out of the loop, and the terrace is centred on that side with the middle stair 0.12 m clear of the rendered 2.4 m footway. Scale 1 keeps the authored size; the park’s stated 1:25 model scale is the only written size control. The position along the footway is not measured. The browser checks were made at an earlier fit and have not been repeated.",
     "terrainSources": [
       {
         "z": 15,
@@ -1108,42 +92,2275 @@
         "sha256": "sha256:60c8ca43d79f030c76883665fe095013e5d86afc057186765777a16489a4494b"
       }
     ],
-    "attempts": [],
-    "conclusion": "Earlier trials registered to a Street View panorama and to commercial satellite imagery were removed on 2026-12-15 because their terms do not allow map data to be derived from them.",
-    "photographs": [
-      {
-        "url": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=397s",
-        "published": "2022-07-01",
-        "observed": "The gold dome sits beside the distinct blue open pavilion with the neighboring mosque and railing in the same view."
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=444s",
-        "published": "2022-07-01",
-        "observed": "Three terrace stair flights and the two rectangular planting wells sit above the lower paved plaza."
-      }
-    ],
-    "priorEntry": {
-      "id": "mini.israel.dome.of.the.rock",
-      "title": "Mini Israel · Dome of the Rock exhibit",
-      "asset": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
-      "anchor": [
-        34.96952009,
-        31.84167795
-      ],
-      "heading": -2.398415,
-      "datum": "sea-level",
-      "elevation": 178,
-      "orientation": "fixed",
-      "mapIdentity": {
-        "wikidata": "Q456800",
-        "maxDistance": 8
-      },
-      "replaceFootprint": false,
-      "minLevel": 16,
-      "status": "draft",
-      "source": "https://build.protomaps.com/20261115.pmtiles",
-      "note": "The archived panorama shows all three stairs on the front of the terrace, with separate open balustrades on the left edge. Its camera pin and terrace edges constrain the facing. At the modeled display scale, the reconstructed terrace crosses a PMTiles footway. The panorama does not independently fix the camera height or the physical terrace dimensions. Exact placement and present display condition remain unresolved. Draft is discoverable but never rendered; resolve the recorded placement uncertainty before activation."
+    "mappedFeatures": {
+      "roads": 6,
+      "water": 0,
+      "buildings": 1,
+      "landcover": 0
     },
-    "priorPlacementHash": "sha256:1299b041ac9f886f6f9922c864109c272d74ce00c64eb902aabbaa18ef62c9d8"
-  }
+    "minStairClearanceAboveTerrainMeters": 0.068,
+    "mapControl": {
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=34.9688,31.8410,34.9702,31.8422",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-15",
+      "elements": [
+        {
+          "type": "way",
+          "id": 101775591,
+          "version": 1,
+          "tags": {
+            "access": "private",
+            "highway": "footway"
+          },
+          "nodes": [
+            1174935914,
+            1174936085,
+            1174936227,
+            1174935891,
+            1174936028,
+            1174936120,
+            1174936291,
+            1174935931,
+            1174936074,
+            1174936167,
+            1174935914
+          ]
+        },
+        {
+          "type": "node",
+          "id": 1174936085,
+          "version": 1,
+          "lon": 34.9694692,
+          "lat": 31.8416163
+        },
+        {
+          "type": "node",
+          "id": 1174936227,
+          "version": 1,
+          "lon": 34.9695567,
+          "lat": 31.8416726
+        },
+        {
+          "type": "way",
+          "id": 101775686,
+          "version": 5,
+          "tags": {
+            "name:en": "Mini Israel",
+            "tourism": "theme_park",
+            "wikidata": "Q456800"
+          }
+        }
+      ],
+      "facingSegment": {
+        "way": 101775591,
+        "fromNode": 1174936085,
+        "toNode": 1174936227,
+        "lengthMeters": 10.38,
+        "bearingDegrees": 52.86
+      },
+      "pathWidthMeters": 2.4,
+      "pathWidthSource": "Molen path default where the map supplies no width.",
+      "pavedEdgeClearanceMeters": 0.12,
+      "anchorRule": "OpenStreetMap does not map the exhibit. The terrace is centred on the midpoint of the facing segment, and the foot of the middle stair is held 0.12 m outside the 2.4 m rendered footway. The position along the segment is not measured: the 6.4 m terrace could sit about 2 m either way and still face the same segment.",
+      "scaleBasis": "Scale 1 keeps the authored dimensions. The park’s stated 1:25 model scale (sourceFacts.approximateExhibitScale) is the only written size control.",
+      "authoredDimensions": [
+        6.35,
+        5.03
+      ],
+      "footprintInsideLoop": true,
+      "clearances": {
+        "facingSegmentCenterlineMeters": 1.32,
+        "otherLoopSegmentsMinCenterlineMeters": 2.555,
+        "otherFootwaysMinCenterlineMeters": 10.219
+      },
+      "terrainDatum": "The 178.014 m base keeps the earlier viewer terrain datum. Bilinear Terrarium z15 samples at the earlier and present anchors differ by 0.008 m."
+    },
+    "photoIdentification": {
+      "source": "https://www.the7eye.org.il/460149",
+      "photographer": "Moshe Shai / Flash90",
+      "hash": "sha256:b6461e6cf818fad371920728e25d64d31e842766f209cdde30909f437135f86c",
+      "domePixel": [
+        581,
+        729
+      ],
+      "searchCrop": [
+        370,
+        620,
+        520,
+        270
+      ],
+      "basis": "The oblique photograph shows the gold dome beside a lower light plaza, inside the path loop."
+    },
+    "viewerChecksBasis": "Re-anchored on 2026-12-15 from OpenStreetMap (see mapControl). The viewer checks below were made at the earlier fit, at scale 0.875, and have not been repeated.",
+    "viewerChecks": {
+      "skyline": {
+        "viewingDate": "2022-07-01",
+        "level": "skyline",
+        "gridMeters": 1,
+        "active": true,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": 178.224,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": 178.224,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": 178.224,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": 178.434,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      },
+      "district": {
+        "viewingDate": "2022-07-01",
+        "level": "district",
+        "gridMeters": 1,
+        "active": true,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": 178.066,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": 178.066,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": 178.119,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": 178.434,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      },
+      "street": {
+        "viewingDate": "2022-07-01",
+        "level": "street",
+        "gridMeters": 1,
+        "active": true,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": 178.07,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": 178.07,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": 178.098,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": 178.434,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      },
+      "closeup": {
+        "viewingDate": "2022-07-01",
+        "level": "closeup",
+        "gridMeters": 1,
+        "active": true,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": 178.069,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": 178.069,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": 178.105,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": 178.434,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": [
+          {
+            "name": "visitor-pose",
+            "hash": "sha256:8756457da79494af146cbe50c7924a90e28f06f20971d1d9ace9707183a77b11"
+          },
+          {
+            "name": "paths-and-terrace",
+            "hash": "sha256:bebeaad91cad17379772465edcf3241da9c21546a2ee89fbc61b8f60e74dc9f9"
+          },
+          {
+            "name": "stair-approach",
+            "hash": "sha256:17f0e4ca6104cdb99e31f3d02355887db3fe434d60ac7e84f358d4491d2ecd7b"
+          }
+        ]
+      },
+      "coarse": {
+        "viewingDate": "2022-07-01",
+        "level": "closeup",
+        "gridMeters": 2,
+        "active": true,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 178,
+            "model": 178.069,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.996,
+            "model": 178.069,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.989,
+            "model": 178.105,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 178,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.998,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.995,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.065,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": 178.434,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.999,
+            "model": 178.434,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": [
+          {
+            "name": "visitor-pose",
+            "hash": "sha256:5dbc3aebea6af1e6f4aecd397eb618620f07a4c0d60fa16066fae6138335242a"
+          },
+          {
+            "name": "paths-and-terrace",
+            "hash": "sha256:dc7fee01f6f4dc734285e5c2bfb94b5037c8aca115cddab405fe4b3d3caf6491"
+          },
+          {
+            "name": "stair-approach",
+            "hash": "sha256:971e789986faa53ad4b41b211a8ca901e4bd78666d58bf2c0613bdc0cc3db9b6"
+          }
+        ]
+      },
+      "current": {
+        "viewingDate": null,
+        "level": "closeup",
+        "gridMeters": 1,
+        "active": false,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      },
+      "previous-day": {
+        "viewingDate": "2022-06-30",
+        "level": "closeup",
+        "gridMeters": 1,
+        "active": false,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      },
+      "next-day": {
+        "viewingDate": "2022-07-02",
+        "level": "closeup",
+        "gridMeters": 1,
+        "active": false,
+        "groundProbes": [
+          {
+            "label": "left-stair-bottom",
+            "point": [
+              -2.196,
+              2.73
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-bottom",
+            "point": [
+              0.175,
+              2.782
+            ],
+            "terrain": 177.995,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-bottom",
+            "point": [
+              2.231,
+              2.572
+            ],
+            "terrain": 177.991,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "left-stair-approach",
+            "point": [
+              -2.196,
+              2.931
+            ],
+            "terrain": 177.999,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "middle-stair-approach",
+            "point": [
+              0.175,
+              2.975
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "right-stair-approach",
+            "point": [
+              2.231,
+              2.809
+            ],
+            "terrain": 177.996,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southwest-platform",
+            "point": [
+              -2.625,
+              -2.187
+            ],
+            "terrain": 178.064,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "southeast-platform",
+            "point": [
+              2.712,
+              -2.187
+            ],
+            "terrain": 177.942,
+            "model": null,
+            "pavement": null
+          },
+          {
+            "label": "forecourt-edge",
+            "point": [
+              -1.575,
+              2.004
+            ],
+            "terrain": 177.997,
+            "model": null,
+            "pavement": null
+          }
+        ],
+        "roadLinesRetained": 6,
+        "buildingsRetained": 1,
+        "modelGeometriesAfterUnload": 0,
+        "frames": []
+      }
+    },
+    "priorFitTrials": {
+      "format": "molen/miniature-native-fit-trial@1",
+      "runtimeCloseupHash": "sha256:32af8a132cf86071fb9f15eb0acbdcc05ee5c91e8e054cccb6fdaad3df0fb5d4",
+      "mapSource": "https://build.protomaps.com/20261115.pmtiles",
+      "tiles": [
+        {
+          "z": 15,
+          "x": 19565,
+          "y": 13322,
+          "hash": "sha256:381a9daa208f4c5d4640b350e965b530496863227e01ec44098179b550e0625a"
+        },
+        {
+          "z": 15,
+          "x": 19565,
+          "y": 13323,
+          "hash": "sha256:6ec88173cd6c38daea7f3b44cd5727e7e577bd0710dca6795ee91572ad48a898"
+        },
+        {
+          "z": 15,
+          "x": 19565,
+          "y": 13324,
+          "hash": "sha256:cf61adf2175d1f02c41cdd749bbd35c32e1b98d9c8629ec40231095bbfcbd9d8"
+        },
+        {
+          "z": 15,
+          "x": 19566,
+          "y": 13322,
+          "hash": "sha256:0506def96e5ed7a47eb43f85ee4b4816d6462425bb64a38426a953da523e9b16"
+        },
+        {
+          "z": 15,
+          "x": 19566,
+          "y": 13323,
+          "hash": "sha256:81695018de556a55d11d3464ec1c714717c8f49bf61fb2295883c573f15e2a19"
+        },
+        {
+          "z": 15,
+          "x": 19566,
+          "y": 13324,
+          "hash": "sha256:ca97d09b9d086e79e55b1c23f55823b97c4a1a1119473e44cf7f4e61f392fad3"
+        },
+        {
+          "z": 15,
+          "x": 19567,
+          "y": 13322,
+          "hash": "sha256:320f23050d1c10f9d5cabe8beac39b193027ced4c70cf45e3e534a23d1ba9209"
+        },
+        {
+          "z": 15,
+          "x": 19567,
+          "y": 13323,
+          "hash": "sha256:e80d84d2c455b2416a5784edef2c19c505490ce68d1311085c895104b7ecb491"
+        },
+        {
+          "z": 15,
+          "x": 19567,
+          "y": 13324,
+          "hash": "sha256:a40ba2e567a2dc2d6e37d8396b77dbd73812620cbbccf5af383b18d2c878832d"
+        }
+      ],
+      "terrainSources": [
+        {
+          "z": 15,
+          "x": 19566,
+          "y": 13323,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19566/13323.png",
+          "sha256": "sha256:58a1431788e043a117c26bfc8b43b4f0e9ffeee7c4630c3ea45928d9cb8239e7"
+        },
+        {
+          "z": 15,
+          "x": 19566,
+          "y": 13324,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19566/13324.png",
+          "sha256": "sha256:99a9127ceaba16434836935e2f449ce9f047fc3c2acf4d483ba8b290f2ce15fb"
+        },
+        {
+          "z": 15,
+          "x": 19567,
+          "y": 13323,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19567/13323.png",
+          "sha256": "sha256:1d26048ea8db9380c809b70445a8bc6ca1a7cfbfc38671471cd7d41372000d6e"
+        },
+        {
+          "z": 15,
+          "x": 19567,
+          "y": 13324,
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19567/13324.png",
+          "sha256": "sha256:60c8ca43d79f030c76883665fe095013e5d86afc057186765777a16489a4494b"
+        }
+      ],
+      "attempts": [],
+      "conclusion": "Earlier trials registered to a Street View panorama and to commercial satellite imagery were removed on 2026-12-15 because their terms do not allow map data to be derived from them.",
+      "photographs": [
+        {
+          "url": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=397s",
+          "published": "2022-07-01",
+          "observed": "The gold dome sits beside the distinct blue open pavilion with the neighboring mosque and railing in the same view."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=444s",
+          "published": "2022-07-01",
+          "observed": "Three terrace stair flights and the two rectangular planting wells sit above the lower paved plaza."
+        }
+      ],
+      "priorEntry": {
+        "id": "mini.israel.dome.of.the.rock",
+        "title": "Mini Israel · Dome of the Rock exhibit",
+        "asset": "molen.worldgen.structure.mini_israel_dome_of_the_rock",
+        "anchor": [
+          34.96952009,
+          31.84167795
+        ],
+        "heading": -2.398415,
+        "datum": "sea-level",
+        "elevation": 178,
+        "orientation": "fixed",
+        "mapIdentity": {
+          "wikidata": "Q456800",
+          "maxDistance": 8
+        },
+        "replaceFootprint": false,
+        "minLevel": 16,
+        "status": "draft",
+        "source": "https://build.protomaps.com/20261115.pmtiles",
+        "note": "The archived panorama shows all three stairs on the front of the terrace, with separate open balustrades on the left edge. Its camera pin and terrace edges constrain the facing. At the modeled display scale, the reconstructed terrace crosses a PMTiles footway. The panorama does not independently fix the camera height or the physical terrace dimensions. Exact placement and present display condition remain unresolved. Draft is discoverable but never rendered; resolve the recorded placement uncertainty before activation."
+      },
+      "priorPlacementHash": "sha256:1299b041ac9f886f6f9922c864109c272d74ce00c64eb902aabbaa18ef62c9d8"
+    }
+  },
+  "approximateGeographicPreview": true,
+  "groundContactVerified": true,
+  "evidenceRights": {
+    "file": "reference-rights/placement-sources.md",
+    "hash": "sha256:370d6ff2403035bd733f5de3321cfb88eca9f3f38695e3a8cf50875ac43f9fd2"
+  },
+  "placementEvidence": [
+    {
+      "quality": "economy",
+      "independentlyUnchanged": {
+        "visiting-loop": 31,
+        "independent-ground": 24
+      },
+      "maxOutsideDrapeDifference": 0.0000026353466751061205,
+      "baseMargin": 0.21351924381491472,
+      "closedPlinthProbes": 154,
+      "comparisons": [
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.506
+          ],
+          "beforeDrape": 178.50090430693024,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.40690003246388073
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.506
+          ],
+          "beforeDrape": 178.4867046675235,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.3927002761336382
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.506
+          ],
+          "beforeDrape": 178.4725050280489,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.3785005197355531
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.758
+          ],
+          "beforeDrape": 178.49669545531958,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.4026910830225461
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.758
+          ],
+          "beforeDrape": 178.48249581590647,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.38849132668599395
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.758
+          ],
+          "beforeDrape": 178.46829617648703,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.37429157034307536
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.968
+          ],
+          "beforeDrape": 178.49318807903057,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.39918362520802475
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.968
+          ],
+          "beforeDrape": 178.47898843964916,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.38498386890316283
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.968
+          ],
+          "beforeDrape": 178.4647888001619,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.3707841124924016
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            3.1024
+          ],
+          "beforeDrape": 178.4909433582156,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.3969388522166639
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            3.1024
+          ],
+          "beforeDrape": 178.47674371879205,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.382739095869681
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            3.1024
+          ],
+          "beforeDrape": 178.46254407932787,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.3685393394820551
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            3.1696
+          ],
+          "beforeDrape": 178.48982099775515,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.3958164656680765
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            3.1696
+          ],
+          "beforeDrape": 178.47562135839496,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.38161670938441716
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            3.1696
+          ],
+          "beforeDrape": 178.46142171898185,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.36741695304789346
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.3362123511673,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.24220759855180063
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.30798468088304,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.2139800103871039
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.2797570103377,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.18575242196135378
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            2.785
+          ],
+          "beforeDrape": 178.33272505458788,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.23872017501054188
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            2.785
+          ],
+          "beforeDrape": 178.30449738434945,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.21049258689166095
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            2.785
+          ],
+          "beforeDrape": 178.27626971395702,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.18226499861876277
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.01
+          ],
+          "beforeDrape": 178.3298189743445,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.2358139889655888
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.01
+          ],
+          "beforeDrape": 178.30159130390626,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.20758640064687484
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.01
+          ],
+          "beforeDrape": 178.27336363348402,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.17935881234421913
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.154
+          ],
+          "beforeDrape": 178.32795908278115,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.23395402968924373
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.154
+          ],
+          "beforeDrape": 178.29973141246597,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.20572644149359576
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.154
+          ],
+          "beforeDrape": 178.27150374202773,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.17749885317496705
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.226
+          ],
+          "beforeDrape": 178.32702913709855,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.23302405015013505
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.226
+          ],
+          "beforeDrape": 178.2988014667221,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.2047964618932383
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.226
+          ],
+          "beforeDrape": 178.27057379629932,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.17656887359001416
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.15783932756784,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.06383511063032188
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.139188902464,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.045184739784048134
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.1205384773591,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.026534368936694364
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.686
+          ],
+          "beforeDrape": 178.15520448126253,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.06120016839824416
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.686
+          ],
+          "beforeDrape": 178.13655405629504,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.042549797688337776
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.686
+          ],
+          "beforeDrape": 178.11790363117578,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.023899426826631043
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.856
+          ],
+          "beforeDrape": 178.1530087761085,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.05900438330522206
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.856
+          ],
+          "beforeDrape": 178.1343583510659,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.040354012520225524
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.856
+          ],
+          "beforeDrape": 178.11570792605318,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.02170364176507178
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.9648
+          ],
+          "beforeDrape": 178.15160352479327,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.057599080829078275
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.9648
+          ],
+          "beforeDrape": 178.1329530996569,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.038948709950318516
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.9648
+          ],
+          "beforeDrape": 178.11430267462978,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.020298339180754965
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.15090089911888,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.05689642957420915
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.13225047409176,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.03824605880470244
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.11360004898683,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.01959568795732025
+        }
+      ],
+      "frames": [
+        {
+          "file": "dome-base-economy/dome_of_the_rock-approach.png",
+          "hash": "sha256:5bc532f2fe972da7945e84968e9481ccbcfa4867d2ea57d7a4639b052d77969b",
+          "meta": "dome-base-economy/dome_of_the_rock-approach.json",
+          "metaHash": "sha256:31b9ea37eec4a84ee4bf97b2c9e6c59c5c351e8f9f4c2a05426da8fee57ea361"
+        },
+        {
+          "file": "dome-base-economy/dome_of_the_rock-plan.png",
+          "hash": "sha256:7b1582f47a2ecdefb268ecc8b82a41fe8e0deb928e03c76ebbe89902a35a8d22",
+          "meta": "dome-base-economy/dome_of_the_rock-plan.json",
+          "metaHash": "sha256:8fcd4ff45b0c6afb025b2f0f3be54869591c0d009fdffb3a8de32b9bc6918ae7"
+        },
+        {
+          "file": "dome-trial-economy/dome_of_the_rock-approach.png",
+          "hash": "sha256:b8e0eb8063b4d63733d0ca1a30b379e0c0ffc0300d05b4b64499fb49ef1b560a",
+          "meta": "dome-trial-economy/dome_of_the_rock-approach.json",
+          "metaHash": "sha256:221e70b422c3a413d1b0396e301a5fab9275fc8dddcee02a5809fab938d7f3aa"
+        },
+        {
+          "file": "dome-trial-economy/dome_of_the_rock-plan.png",
+          "hash": "sha256:5325d1488161051b8cbb974c54fab199453d3d6f4428b9070adb37551003ab49",
+          "meta": "dome-trial-economy/dome_of_the_rock-plan.json",
+          "metaHash": "sha256:27ccb0d8af8276b8123fe92603eabb940fd8785c2933ebef0d40269d9cf8adf8"
+        }
+      ],
+      "captures": {
+        "dome-base-economy": "sha256:1e246ec9847a4efc2ef78f5b3ce00b14ad90a46adeeb4df80edba04b4de221ae",
+        "dome-trial-economy": "sha256:f37618b7a253ed50c1515ce86f7fe1ad69e63130457840e06e57f49f7f167c9c"
+      }
+    },
+    {
+      "quality": "high",
+      "independentlyUnchanged": {
+        "visiting-loop": 31,
+        "independent-ground": 24
+      },
+      "maxOutsideDrapeDifference": 0.0000035328953060798085,
+      "baseMargin": 0.31096662624909754,
+      "closedPlinthProbes": 154,
+      "comparisons": [
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.506
+          ],
+          "beforeDrape": 178.468845533926,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.3748375983925598
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.506
+          ],
+          "beforeDrape": 178.46126364652528,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.36725571102826393
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.506
+          ],
+          "beforeDrape": 178.45368175909675,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.3596738236361432
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.758
+          ],
+          "beforeDrape": 178.46430192901576,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.3702939935041343
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.758
+          ],
+          "beforeDrape": 178.45672004161506,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.3627121061398384
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.758
+          ],
+          "beforeDrape": 178.44913815421435,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.3551302187755425
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            2.968
+          ],
+          "beforeDrape": 178.46051559163925,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.366507656145842
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            2.968
+          ],
+          "beforeDrape": 178.45293370423855,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.3589257687815177
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            2.968
+          ],
+          "beforeDrape": 178.44535181681005,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.351343881389397
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            3.1024
+          ],
+          "beforeDrape": 178.45809233569827,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.3640844002164556
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            3.1024
+          ],
+          "beforeDrape": 178.45051044831146,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.35650251286608636
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            3.1024
+          ],
+          "beforeDrape": 178.44292856086903,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.348920625460039
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.8285,
+            3.1696
+          ],
+          "beforeDrape": 178.45688070771388,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.3628727722378926
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.51,
+            3.1696
+          ],
+          "beforeDrape": 178.44929882032707,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.35529088488749494
+        },
+        {
+          "flight": 0,
+          "point": [
+            -2.1914999999999996,
+            3.1696
+          ],
+          "beforeDrape": 178.44171693292637,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.34770899752317064
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.3597207922687,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.2657127314851948
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.33982073411508,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.24581268627224517
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            2.5149999999999997
+          ],
+          "beforeDrape": 178.31992067579426,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.22591264089209062
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            2.785
+          ],
+          "beforeDrape": 178.35585747203402,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.2618493995879305
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            2.785
+          ],
+          "beforeDrape": 178.33595741391224,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.2419493544068132
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            2.785
+          ],
+          "beforeDrape": 178.31605735569588,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.22204930913113685
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.01
+          ],
+          "beforeDrape": 178.35263803866943,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.2586299565045067
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.01
+          ],
+          "beforeDrape": 178.33273798042123,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.23872991119699805
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.01
+          ],
+          "beforeDrape": 178.31283792217707,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.21882986589346842
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.154
+          ],
+          "beforeDrape": 178.35057760117695,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.2565695127919696
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.154
+          ],
+          "beforeDrape": 178.33067754300538,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.23666946756108587
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.154
+          ],
+          "beforeDrape": 178.3107774847572,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.2167694222535772
+        },
+        {
+          "flight": 1,
+          "point": [
+            -0.192,
+            3.226
+          ],
+          "beforeDrape": 178.34954738250133,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.255539291006329
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.2,
+            3.226
+          ],
+          "beforeDrape": 178.32964732428897,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.23563924573468853
+        },
+        {
+          "flight": 1,
+          "point": [
+            0.5920000000000001,
+            3.226
+          ],
+          "beforeDrape": 178.30974726604975,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.21573920043610428
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.23414235210228,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.140134374712801
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.22099409932488,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.12698613048547713
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.4819999999999998
+          ],
+          "beforeDrape": 178.20784584655738,
+          "updatedDrape": null,
+          "modelSurface": 178.43139130020143,
+          "clearance": null,
+          "groundMargin": 0.11383788626801561
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.686
+          ],
+          "beforeDrape": 178.23122339903077,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.13721541282953353
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.686
+          ],
+          "beforeDrape": 178.21807514635876,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.1240671687076258
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.686
+          ],
+          "beforeDrape": 178.2049268935724,
+          "updatedDrape": null,
+          "modelSurface": 178.28530433917047,
+          "clearance": null,
+          "groundMargin": 0.11091892447132068
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.856
+          ],
+          "beforeDrape": 178.2287909382215,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.13478294467714136
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.856
+          ],
+          "beforeDrape": 178.21564268548488,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.1216347004906595
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.856
+          ],
+          "beforeDrape": 178.2024944327761,
+          "updatedDrape": null,
+          "modelSurface": 178.16008696103097,
+          "clearance": null,
+          "groundMargin": 0.10848645633191722
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            2.9648
+          ],
+          "beforeDrape": 178.2272341632752,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.1332261650312887
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            2.9648
+          ],
+          "beforeDrape": 178.2140859104947,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.12007792080086688
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            2.9648
+          ],
+          "beforeDrape": 178.20093765776707,
+          "updatedDrape": null,
+          "modelSurface": 178.09747826451064,
+          "clearance": null,
+          "groundMargin": 0.10692967662328101
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.291,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.22645577580545,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.13244777521171613
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.55,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.21330752307782,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.11929953103418711
+        },
+        {
+          "flight": 2,
+          "point": [
+            2.8089999999999997,
+            3.0191999999999997
+          ],
+          "beforeDrape": 178.20015927031028,
+          "updatedDrape": null,
+          "modelSurface": 178.05573913225533,
+          "clearance": null,
+          "groundMargin": 0.10615128681672559
+        }
+      ],
+      "frames": [
+        {
+          "file": "dome-base-high/dome_of_the_rock-approach.png",
+          "hash": "sha256:9140904753469bd6007326d4493a560247186166a4668ab2c4b8ba35cb877258",
+          "meta": "dome-base-high/dome_of_the_rock-approach.json",
+          "metaHash": "sha256:23095289a062916827b05c0da29939e78829b57fc5aa9fe628a2f459809ae5d4"
+        },
+        {
+          "file": "dome-base-high/dome_of_the_rock-plan.png",
+          "hash": "sha256:53c89b9c904002b9257e6adb04ebc0ce30d5e2299c1b964aaa0eb525fa3f7415",
+          "meta": "dome-base-high/dome_of_the_rock-plan.json",
+          "metaHash": "sha256:78508f5f1290049b9172391775f9dab20daf5f795fc510083b91537f3f74923a"
+        },
+        {
+          "file": "dome-trial-high/dome_of_the_rock-approach.png",
+          "hash": "sha256:760f4982de9365cda55abbb6245354493936cb32aa32fa550c53759580740b53",
+          "meta": "dome-trial-high/dome_of_the_rock-approach.json",
+          "metaHash": "sha256:6f27d0dacabc46f6c6c4eff4626397536755212de96327ab980b57d755045f1b"
+        },
+        {
+          "file": "dome-trial-high/dome_of_the_rock-plan.png",
+          "hash": "sha256:f260ffe95e7cc86e6134d85de123dc3f90dd26a40bdd4d9272f88f6896543542",
+          "meta": "dome-trial-high/dome_of_the_rock-plan.json",
+          "metaHash": "sha256:91dd9e77e81c7aab716b0146d27f947f86c6f685d6abd5374b981c9063876f48"
+        }
+      ],
+      "captures": {
+        "dome-base-high": "sha256:b46129b4dbd9821fe3c9e8ee68d4f7ca23e061af744405550eb923acac64e9e4",
+        "dome-trial-high": "sha256:6e8f1f1cb6aea6f8272fdda0ed6557889784eb0e49c89fd94478e488517f1a15"
+      }
+    }
+  ],
+  "map": {
+    "id": 101775591,
+    "version": 1,
+    "hash": "sha256:f87fa118620281a1518acf10d6c49185fbd561ebc0ada952ba6f547a9784122f"
+  },
+  "photoHistory": "The checked photos establish the miniature’s raised terrace and visitor setting before the assigned viewing date. The existing model and date activation define the approximate July 1, 2022 view.",
+  "photos": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_1080_Har_Habait_miniature_%D7%94%D7%A8_%D7%94%D7%91%D7%99%D7%AA_%D7%91%D7%A7%D7%98%D7%9F.jpg",
+      "capturedOn": "Taken in May 2002",
+      "license": "Public domain",
+      "attribution": "פינטל",
+      "hash": "sha256:cd82a676d6f84f304beec30603c7cb9b233eaf23eb84e92d14d946ef303d6c2b"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg",
+      "capturedOn": "2017-12-22",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "ליעד 747",
+      "hash": "sha256:89642ec58e6bd9ad32e04e350e9f142828294314456b1d92fedd530b3b8ee47d"
+    }
+  ],
+  "boardHash": "sha256:8ce15418faea5b69e0e3dff9c3f14869743461cd6fe3b2cac35cf47dd3f4f8fa",
+  "notes": "The dated miniature now clears the surrounding visitor path and the closed terrace sits on the stock terrain in both quality modes. Shallow openings expose the original three miniature stair flights. The versioned ODbL loop and earlier open photographs support the approximate geographic setting. The review preserves the existing dated activation and covers the simulated terrace and path fit."
 }

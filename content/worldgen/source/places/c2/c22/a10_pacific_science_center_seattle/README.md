@@ -5,7 +5,7 @@ Minoru Yamasaki's 1962 United States Science Pavilion: six brilliant-white preca
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/a10_pacific_science_center_seattle/models/generate-pacific-science-center.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 22848 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 22846 triangles,
 5 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a10_pacific_science_center_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 
@@ -30,7 +30,7 @@ ground there (44.54 m). The placement in
 
 - Tower arch springing, lattice spacing and rib sizes are estimated from photographs; the published height (100 ft) is used, not the 110 ft of the abandoned single-tower scheme.
 - Panel tracery is reduced to ribs with one pointed lancet head per 5 ft bay per tier; scalloped panels are ribs only; the curved ribs under the walkway slabs, railings, benches and planters are omitted.
-- The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); pool and walkway levels are estimated relative to the courtyard paving.
+- The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); water depth and lower deck height are approximate. The north entry profile and five upper decks follow the 2021 USGS 3DEP first-return point cloud.
 - The 1990s additions (Discovery Labs, IMAX dome, Ackerley gallery) are simple glass and white masses on their mapped outlines; ticket kiosks and the south entrance bay are omitted.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 

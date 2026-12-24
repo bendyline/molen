@@ -26,4 +26,4 @@ Original source footprint inference and nominal height/section controls are not 
 
 One exterior doorway on the first2.69m edge is an original practical access estimate, not source-observed; no window/room census is claimed. Chosen before first successful generation or render.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_central_eastern_small_roof/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 180 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_central_eastern_small_roof/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 224 triangles; 5 materials; no embedded photographs.

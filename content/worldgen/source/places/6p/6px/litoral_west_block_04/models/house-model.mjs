@@ -59,7 +59,7 @@ function cap(o, k, r, y, up) {
       [0, up, 0],
     );
 }
-function polygon(o, k, r, y0, y1) {
+function polygon(o, k, r, y0, y1, close = true) {
   const sign = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
@@ -81,6 +81,7 @@ function polygon(o, k, r, y0, y1) {
       [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign],
     );
   }
+  if (!close) return;
   cap(o, k, r, y0, -1);
   cap(o, k, r, y1, 1);
 }
@@ -93,7 +94,7 @@ export function buildHouse(o, _frame, lod = 3) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.displayFit.foundationBottom, P.floor);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,
@@ -193,6 +194,33 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
       if (w.kind === 'door') {
+        // Extrude one closed stepped profile across the width of the existing door.
+        const fit = P.displayFit;
+        const profile = [[-0.02, fit.foundationBottom + 0.035]];
+        for (let step = 1; step <= fit.treads; step++) {
+          const height = P.floor - step * fit.rise;
+          profile.push([step === 1 ? -0.02 : (step - 1) * fit.going, height]);
+          profile.push([step * fit.going, height]);
+        }
+        profile.push([fit.treads * fit.going, fit.foundationBottom + 0.035]);
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        const start = w.x0 - fit.sideMargin;
+        const end = w.x1 + fit.sideMargin;
+        polygon(section, 'foundation', profile, start, end, false);
+        // The bottom rear corner sees every tread. This fan avoids collinear step corners.
+        for (const across of [start, end]) {
+          const points = profile.map(([out, height]) => at(across, height, out));
+          const side = across === start ? -1 : 1;
+          const toward = at(side, 0).map((v, j) => v - at(0, 0)[j]);
+          for (let k = 2; k < points.length; k++) {
+            face(o, 'foundation', [points[0], points[k - 1], points[k]], toward);
+          }
+        }
         const left = at(w.x0 - 0.3, P.floor + Math.min(2.55, P.numericalHeightMedian - 0.25), 0.04),
           right = at(w.x1 + 0.3, P.floor + Math.min(2.55, P.numericalHeightMedian - 0.25), 0.04),
           rr = [

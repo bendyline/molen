@@ -6,6 +6,7 @@
  * stands in the X-Y plane (+X toward the water, about 245 deg azimuth; +Z north-northwest),
  * hub over the anchor, frame from the mapped glass-roofed base in footprint.json.
  */
+import { pathToFileURL } from 'node:url';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
   abox,
@@ -61,26 +62,28 @@ function triTo(out, slot, a, b, c, color, want) {
 const spokeAngle = (j) => angle(2 * j) + step / 2;
 
 /** Rim truss: two outer chords the gondolas pass between at the top, an inner chord, V struts. */
-function rim(out) {
+function rim(out, district = false) {
   for (const z of [-chordZ, chordZ]) {
-    const ring = Array.from({ length: gondolas * 2 }, (_, i) => at(R, (i * step) / 2, z));
-    tubePath(out, 'steel', ring, 0.42, col.steel, 6, true);
+    const multiplier = district ? 1 : 2;
+    const ring = Array.from({ length: gondolas * multiplier }, (_, i) => at(R, (i * step) / multiplier, z));
+    tubePath(out, 'steel', ring, 0.42, col.steel, district ? 4 : 6, true);
   }
   const inner = Array.from({ length: gondolas }, (_, i) => at(R - 1.3, i * step, 0));
-  tubePath(out, 'steel', inner, 0.3, col.steel, 5, true);
+  tubePath(out, 'steel', inner, 0.3, col.steel, district ? 3 : 5, true);
   for (let j = 0; j < gondolas / 2; j++) {
+    if (district && j % 2 === 1) continue;
     const a = spokeAngle(j);
     for (const s of [-1, 1])
       tube(out, 'steel', at(R - 1.3, a, 0), at(R, a, s * chordZ), 0.16, col.steelShade, 4);
   }
 }
 
-function spokesAndHub(out) {
+function spokesAndHub(out, district = false) {
   // Twenty-one ladder spokes: two tubes on each face, converging on the hub flanges.
   for (let j = 0; j < gondolas / 2; j++) {
     const a = spokeAngle(j);
     for (const s of [-1, 1])
-      for (const t of [-1, 1]) {
+      for (const t of district ? [0] : [-1, 1]) {
         const hub = at(2.3, a + (t * 0.2) / 2.3, s * 3.0);
         const rimEnd = at(R - 0.3, a + (t * 0.45) / R, s * chordZ);
         tube(out, 'steel', hub, rimEnd, 0.15, col.steel, 4);
@@ -93,12 +96,16 @@ function spokesAndHub(out) {
   tube(out, 'steel', [0, hubY, -4.6], [0, hubY, 4.6], 0.65, col.steelShade, 8);
 }
 
-function gondola(out, k) {
+function gondola(out, k, district = false) {
   const [px, py] = at(Rp, angle(k), 0);
   // Pivot axle and the two brackets out from the rim chords.
-  tube(out, 'steel', [px, py, -1.15], [px, py, 1.15], 0.12, col.steelShade, 4);
-  for (const s of [-1, 1])
+  if (!district) tube(out, 'steel', [px, py, -1.15], [px, py, 1.15], 0.12, col.steelShade, 4);
+  for (const s of district ? [0] : [-1, 1])
     tube(out, 'steel', at(R + 0.2, angle(k), s * chordZ), [px, py, s * 1.1], 0.15, col.steel, 4);
+  if (district) {
+    districtCabin(out, px, py);
+    return;
+  }
   // Yoke straps, white roof and floor, dark blue glass cabin; it passes between the outer
   // rim chords at the top of the wheel.
   for (const s of [-1, 1])
@@ -112,6 +119,22 @@ function gondola(out, k) {
   abox(out, 'steel', [px - 1.2, py - 0.85, -0.86], [px + 1.2, py - 0.5, 0.86], col.steel);
   abox(out, 'glass', [px - 1.14, py - 2.65, -0.8], [px + 1.14, py - 0.85, 0.8], col.gondolaGlass);
   abox(out, 'steel', [px - 1.2, py - 3.0, -0.86], [px + 1.2, py - 2.65, 0.86], col.steel);
+}
+
+function districtCabin(out, x, y) {
+  const corners = [[x - 1.2, -0.86], [x + 1.2, -0.86], [x + 1.2, 0.86], [x - 1.2, 0.86]];
+  const bottom = corners.map(([x, z]) => [x, y - 3.0, z]);
+  const top = corners.map(([x, z]) => [x, y - 0.5, z]);
+  for (let i = 0; i < corners.length; i++) {
+    const j = (i + 1) % corners.length;
+    const n = [corners[j][1] - corners[i][1], 0, corners[i][0] - corners[j][0]];
+    triTo(out, 'glass', bottom[i], bottom[j], top[j], col.gondolaGlass, n);
+    triTo(out, 'glass', bottom[i], top[j], top[i], col.gondolaGlass, n);
+  }
+  for (const [points, n] of [[bottom, [0, -1, 0]], [top, [0, 1, 0]]]) {
+    triTo(out, 'steel', points[0], points[1], points[2], col.steel, n);
+    triTo(out, 'steel', points[0], points[2], points[3], col.steel, n);
+  }
 }
 
 function legs(out) {
@@ -177,14 +200,14 @@ function boarding(out) {
 }
 
 /** The pier-end deck the wheel stands on, its piles and railings. */
-function deck(out) {
+function deck(out, district = false) {
   const x0 = -12.3,
     x1 = 12.6,
     z0 = -9.2,
     z1 = 10.7;
   abox(out, 'deck', [x0, -0.45, z0], [x1, deckY, z1], col.deck);
-  for (let x = x0 + 1.6; x < x1; x += 4.0)
-    for (const z of [z0 + 0.5, z0 + 4.4, z0 + 8.3, z1 - 7.7, z1 - 3.8, z1 - 0.5])
+  for (let x = x0 + 1.6; x < x1; x += district ? 8 : 4)
+    for (const z of district ? [z0 + 0.5, z1 - 0.5] : [z0 + 0.5, z0 + 4.4, z0 + 8.3, z1 - 7.7, z1 - 3.8, z1 - 0.5])
       abox(out, 'deck', [x - 0.22, -4.6, z - 0.22], [x + 0.22, -0.45, z + 0.22], col.pile, {
         bottom: false,
       });
@@ -204,8 +227,9 @@ function deck(out) {
     ],
   ];
   for (const [a, b] of runs) {
-    for (const y of [0.6, 1.1])
+    for (const y of district ? [1.1] : [0.6, 1.1])
       tube(out, 'rail', [a[0], deckY + y, a[1]], [b[0], deckY + y, b[1]], 0.05, col.rail, 4);
+    if (district) continue;
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const n = Math.round(len / 2.4);
     for (let i = 0; i <= n; i++) {
@@ -219,7 +243,60 @@ function deck(out) {
   }
 }
 
-await emitPlaceMaster({
+function flatSteel(out, a, b, c, d, side) {
+  triTo(out, 'steel', a, b, c, col.steel, [0, 0, side]);
+  triTo(out, 'steel', a, c, d, col.steel, [0, 0, side]);
+}
+
+/** Flat steel chords preserve the open ring and spoke silhouette at skyline distance. */
+export function buildSkyline(out) {
+  const segments = 36;
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < segments; i++) {
+      const a = (Math.PI * 2 * i) / segments;
+      const b = (Math.PI * 2 * (i + 1)) / segments;
+      flatSteel(out, at(R - 0.28, a, 0), at(R + 0.28, a, 0),
+        at(R + 0.28, b, 0), at(R - 0.28, b, 0), side);
+    }
+    for (let j = 0; j < gondolas / 2; j++) {
+      const a = spokeAngle(j);
+      flatSteel(out, at(2.6, a + 0.05, 0), at(2.6, a - 0.05, 0),
+        at(R, a - 0.01, 0), at(R, a + 0.01, 0), side);
+    }
+    for (const x of [-11, 11])
+      tube(out, 'steel', [x, deckY, side * 7.6], [0, hubY, side * 4.1], 0.75, col.steel, 4);
+  }
+  tube(out, 'steel', [0, hubY, -3.75], [0, hubY, 3.75], 3.2, col.steelShade, 8);
+  for (let k = 0; k < gondolas; k++) {
+    const a = angle(k);
+    const [px, py] = at(Rp, a, 0);
+    abox(out, 'glass', [px - 1.2, py - 3.0, -0.86], [px + 1.2, py - 0.5, 0.86], col.gondolaGlass);
+    for (const side of [-1, 1]) {
+      const z = 0;
+      const start = at(R, a, z);
+      const end = [px, py - 0.7, z];
+      const [dx, dy] = sub(end, start);
+      const width = 0.15 / Math.hypot(dx, dy);
+      const offset = ([x, y], direction) => [x - dy * width * direction, y + dx * width * direction, z];
+      flatSteel(out, offset(start, 1), offset(start, -1), offset(end, -1), offset(end, 1), side);
+    }
+  }
+  abox(out, 'deck', [-12.3, -0.45, -9.2], [12.6, deckY, 10.7], col.deck);
+  abox(out, 'glass', [-4.5, 2.7, 1.6], [4.5, 4.0, 6.4], col.canopyGlass, { bottom: false });
+}
+
+function buildWheel(out, district = false) {
+  deck(out, district);
+  legs(out);
+  spokesAndHub(out, district);
+  rim(out, district);
+  for (let k = 0; k < gondolas; k++) gondola(out, k, district);
+  boarding(out);
+}
+
+export const buildDistrict = (out) => buildWheel(out, true);
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await emitPlaceMaster({
   generator: import.meta.url,
   planId: 'A11',
   title: 'Seattle Great Wheel',
@@ -227,13 +304,12 @@ await emitPlaceMaster({
   brief:
     'The white 175 ft (53 m) observation wheel at the end of Pier 57, standing perpendicular to the waterfront and overhanging Elliott Bay: a twin-chord rim with 42 enclosed navy-glass gondolas hanging outside it, crossed spokes from a long hub with round white covers, two splayed A-frames carrying the axle, a white-ribbed glass boarding canopy, and the timber pier-end deck on piles.',
   surfaces,
-  build(out) {
-    deck(out);
-    legs(out);
-    spokesAndHub(out);
-    rim(out);
-    for (let k = 0; k < gondolas; k++) gondola(out, k);
-    boarding(out);
+  build: buildWheel,
+  runtimeLodOverlay: {
+    module: 'generate-seattle-great-wheel.mjs',
+    export: 'buildSkyline',
+    errorMeters: 1.6,
+    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 0.55 } },
   },
   dimensions: [
     {

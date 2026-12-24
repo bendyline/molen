@@ -22,4 +22,4 @@ Six canonical slots/two shared graphs plus two opaque local accents: white/pale 
 
 Independent1000m16641value field/two original tiles/PNG frozen before geometry and unchanged. Architectural+.05m common floor/bridge estimates chosen independently, coarse urban composite may contain building/canopy artifacts and cannot certify local foundation or traffic clearances. Isolated/flat appearance accepted with separate unchanged-field evidence. Approximate geographic preview/replacementfalse; no flattening/fitting/reacquisition or full-campus ground pad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=latin_america_memorial`. Add `--check` to verify exact regeneration. 29502 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=latin_america_memorial`. Add `--check` to verify exact regeneration. 29901 triangles; 6 materials; no embedded photographs.

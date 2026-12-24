@@ -247,25 +247,91 @@ function dome(out, detail) {
       );
 }
 
+function retainingBase(out, detail) {
+  const footprint = octagon(6.48, 9.18, 2.26);
+  const bottom = -2.2;
+  const top = 0.2;
+  if (detail === 0) {
+    prism(out,'grade',footprint,bottom,top,grade);
+    return;
+  }
+  for (const [edge, a] of footprint.entries()) {
+    if (edge === 4) continue;
+    const b = footprint[(edge + 1) % footprint.length];
+    const face = [[a[0],bottom,a[1]],[b[0],bottom,b[1]],[b[0],top,b[1]],[a[0],top,a[1]]];
+    quad(out,'grade',face,normalFor(...face.slice(0,3)),grade);
+  }
+  const pin = 'palette:#ffffff';
+  for (const y of [bottom,top]) {
+    out.addConvexPolygon('grade',pin,footprint.map(([x,z]) => [x,y,z]),
+      [0,y === bottom ? -1 : 1,0],p => [p[0],p[2]],grade);
+  }
+  const edge = footprint[4][0], z = footprint[4][1];
+  // Estimate the small closed basement opening from the licensed north elevation.
+  const width = .62, threshold = -.99, spring = -.32, rise = .44;
+  const back = z - .28;
+  const face = (slot,a,b,lo,hi,depth,tint) =>
+    quad(out,slot,[[a,lo,depth],[b,lo,depth],[b,hi,depth],[a,hi,depth]],[0,0,1],tint);
+  face('grade',-edge,-width,bottom,top,z,grade);
+  face('grade',width,edge,bottom,top,z,grade);
+  face('grade',-width,width,bottom,threshold,z,grade);
+  face('joinery',-width,width,threshold,spring,back,wood);
+  const arch = Array.from({length:9},(_,i) => {
+    const theta = Math.PI * (1 - i/8);
+    return [width*Math.cos(theta),spring+rise*Math.sin(theta)];
+  });
+  out.addConvexPolygon('joinery',pin,arch.map(([x,y]) => [x,y,back]),[0,0,1],p => [p[0],p[1]],wood);
+  for(let i=0; i<arch.length-1; i++) {
+    const [ax,ay] = arch[i], [bx,by] = arch[i+1];
+    quad(out,'grade',[[ax,ay,z],[bx,by,z],[bx,top,z],[ax,top,z]],[0,0,1],grade);
+    const soffit = [[ax,ay,back],[bx,by,back],[bx,by,z],[ax,ay,z]];
+    quad(out,'grade',soffit,normalFor(...soffit.slice(0,3)),grade);
+  }
+  quad(out,'grade',[[-width,threshold,z],[-width,threshold,back],[-width,spring,back],[-width,spring,z]],
+    [1,0,0],grade);
+  quad(out,'grade',[[width,threshold,back],[width,threshold,z],[width,spring,z],[width,spring,back]],
+    [-1,0,0],grade);
+  quad(out,'terrace',[[-width,threshold,z],[width,threshold,z],[width,threshold,back],[-width,threshold,back]],
+    [0,1,0],terrace);
+}
+
+function easedTread(out, x0, x1, bottom, lower, top, back, front) {
+  // The treads maintain distinct level surfaces with a meter-scale easing at each face.
+  const nose = front - (top - lower) * 1.24;
+  box(out, 'terrace', [x0, bottom, back], [x1, lower, front], terrace);
+  const bevel = [[x0,lower,front],[x1,lower,front],[x1,top,nose],[x0,top,nose]];
+  quad(out,'terrace',bevel,normalFor(...bevel.slice(0,3)),terrace);
+  quad(out,'terrace',[[x0,top,nose],[x1,top,nose],[x1,top,back],[x0,top,back]], [0,1,0], terrace);
+  for (const [x,sign] of [[x0,-1],[x1,1]]) {
+    const side = [[x,lower,back],[x,lower,front],[x,top,nose],[x,top,back]];
+    quad(out,'terrace',sign<0 ? side : side.reverse(),[sign,0,0],terrace);
+  }
+}
+
 function build(out, detail) {
   // The narrow terrace runs around the elongated mapped octagon on the rocky knoll.
-  prism(out, 'grade', octagon(6.48, 9.18, 2.26), -2.2, 0.2, grade);
+  retainingBase(out, detail);
   prism(out, 'terrace', octagon(6.46, 9.17, 2.26), 0.19, 0.35, terrace);
   prism(out, 'grade', octagon(5.7, 8.04, 2.27), 0.27, 0.48, grade);
-  for (let i = 0; i < 3; i++)
-    box(
+  for (let i = 0; i < 3; i++) {
+    const y = 0.31 + i * 0.06;
+    const z = 9.11 - i * 0.34;
+    if (detail > 0) easedTread(out,-1.36,1.36,y - .005,Math.max(y,.35),y + .06,7.97,z);
+    else box(
       out,
       'terrace',
-      [-1.36, 0.31 + i * 0.06, 7.97],
-      [1.36, 0.37 + i * 0.06, 9.11 - i * 0.34],
+      [-1.36, y, 7.97],
+      [1.36, y + .06, z],
       terrace,
     );
+  }
   if (detail > 0) {
-    // The north terrace sits above the hill. Continue the centered approach down its stone edge.
-    for (let step = 0; step < 8; step++) {
+    // A compact estimated hillside stair leaves the lower doorway clear.
+    for (let step = 0; step < 9; step++) {
       const front = 9.16 + step * 0.275;
       const top = 0.35 - step * 0.18;
-      box(out, 'terrace', [-1.36, -2.2, front], [1.36, top, front + 0.275], terrace);
+      const lower = top - .18;
+      easedTread(out,2.29,3.75,-2.2,lower,top,front,front+.275);
     }
   }
   tower(out, detail);

@@ -137,31 +137,58 @@
   "captureReportHash": "sha256:df0fdfbc442fdfb82ad09191e619a10cf919307e828eb6153748dded939cc3d1",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:706cabec6e5bbbcdc317e247f6835ee3c617e91964d56aa8dc13ed45d9f1fc04",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
+    "placementId": "red-house-hong-kong",
+    "placementHash": "sha256:eddf30257516a996eff3071332ef8ce22c3a3ea5a0e3e36edfb1cd560d07ce15",
+    "inputHash": "sha256:1927f5096adae54c5f09655c7c347a77bcb8eaf7666a97069ecb32a70a898718",
+    "sourceHash": "sha256:fb389e8b997e0518fb9ae18cdcaf59ac987360c39f8541ecba6c92de46b93aac",
+    "runtimeHash": "sha256:faa72c268e71ac6b2758aa9d6675b78de466d45e738bcd65ea142cde07da03d0",
     "mapGeometryHash": "sha256:d5e26d0a5414f1c42edac1ad29a74d1ccaf88f371e5ee21e7f2cb022ec38e31b",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:4bbe7d40f894d2923ec462bf5c7952a80b98448d6c3252286535d15ed31a39d5",
-      "descriptorHash": "sha256:fd09cde3094dd13ca0e92ed4f8130db39ed2dedc988464a36b0acafe29bcdb71",
-      "heightfieldHash": "sha256:df3794d10ad64ce07381eb9d0c95fc8128b5724b1f6b2b39afa9312b8657df80",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "source": "Terrarium",
-      "datumElevationMeters": 14.3209,
-      "absoluteHeightRangeMeters": [
-        -4.8765,
-        36.5018
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named OpenStreetMap outline defines the rectangular two-unit plan with the southeast front projection and attached rear. Inspected the original terrain without a model cutout and the field-backed frontage. The rear plinth follows the rising slope in the preview. Finished grade and the stair-to-ground fit are estimates."
+    "notes": "Original southeast orientation and OSM footprint retained. Paired stair bases now meet the yard at z14 Economy and z15 High. The west lowest tread is nearly flush and the east has a short first rise. Both remain stepped to the porch. The rear annex sits into the higher ground and remains distinct from the main roof. The adjacent roof and small outbuilding remain separate at z15. Garden and district views keep the pink wall, paired openings, darker canopy and pitched roof readable. The 2017 date applies to the house. The 2020 survey and modern paths, pond and neighboring buildings approximate the surroundings. A tree partially screens the high detail view across the pond. The bank is still angular, with the water now below the yard instead of at the bottom of a deep cut. The original construction terrain remains archived. See reference-rights/hung-lau-placement.md for survey, photo and approximation details.",
+    "reportHash": "sha256:5609a16a52aa3699d90034fbf217d9ebb14b5bd9b6fd0f4e08509c17e231bf5e",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:706cabec6e5bbbcdc317e247f6835ee3c617e91964d56aa8dc13ed45d9f1fc04",
+      "mapGeometryHash": "sha256:d5e26d0a5414f1c42edac1ad29a74d1ccaf88f371e5ee21e7f2cb022ec38e31b",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:4bbe7d40f894d2923ec462bf5c7952a80b98448d6c3252286535d15ed31a39d5",
+        "descriptorHash": "sha256:fd09cde3094dd13ca0e92ed4f8130db39ed2dedc988464a36b0acafe29bcdb71",
+        "heightfieldHash": "sha256:df3794d10ad64ce07381eb9d0c95fc8128b5724b1f6b2b39afa9312b8657df80",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "source": "Terrarium",
+        "datumElevationMeters": 14.3209,
+        "absoluteHeightRangeMeters": [
+          -4.8765,
+          36.5018
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The named OpenStreetMap outline defines the rectangular two-unit plan with the southeast front projection and attached rear. Inspected the original terrain without a model cutout and the field-backed frontage. The rear plinth follows the rising slope in the preview. Finished grade and the stair-to-ground fit are estimates."
+    },
+    "priorFindings": {
+      "status": "pending",
+      "placementHash": "sha256:c4f8a1f77af7afa7ac8631948d5e384ba302b266ed48beba768f4c5dbbdf768b",
+      "modelSourceHash": "sha256:fb389e8b997e0518fb9ae18cdcaf59ac987360c39f8541ecba6c92de46b93aac",
+      "observations": [
+        "The OpenStreetMap outline fixes the southeast veranda and attached service wing. The tested mask removes the duplicate native building at z15 while preserving the adjacent native buildings. The exact measured ring changes the duplicate only.",
+        "The actual eye-height captures expose the suspended house and stairs. In the exact baseline, both front tread samples are 9.16 to 10.47 m above the visible ground drape across native z14 and z15 Economy and Balanced views.",
+        "The CEDD 2020 bare-earth survey gives 11.3575 and 11.2733 m HKPD at the two stair toes and 11.2566 and 11.2425 m HKPD at the two approaches. The March 2017 Lands Department record gives 11.3 m HKPD at the base. The dated exterior also shows a locally low yard transition.",
+        "A narrow 4 m grade blend is skipped at the tested native levels. The 19 m blend leaves 0.508 and 0.361 m z15 tread gaps and lowers a neighboring generic roof by 1.498 m at its east witness. That wider blend leaves the z14 surface unchanged. The geographic registration therefore remains pending."
+      ],
+      "surveyCatalog": "https://portal.csdi.gov.hk/csdi-webpage/metadata/cedd_rcd_1629267205233_87895/html"
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -384,17 +411,5 @@
         "observation": "Earlier public-facing compound view corroborates the projecting shelter and faded plaster."
       }
     ]
-  },
-  "geographicReviewPending": {
-    "status": "pending",
-    "placementHash": "sha256:c4f8a1f77af7afa7ac8631948d5e384ba302b266ed48beba768f4c5dbbdf768b",
-    "modelSourceHash": "sha256:fb389e8b997e0518fb9ae18cdcaf59ac987360c39f8541ecba6c92de46b93aac",
-    "observations": [
-      "The OpenStreetMap outline fixes the southeast veranda and attached service wing. The tested mask removes the duplicate native building at z15 while preserving the adjacent native buildings. The exact measured ring changes the duplicate only.",
-      "The actual eye-height captures expose the suspended house and stairs. In the exact baseline, both front tread samples are 9.16 to 10.47 m above the visible ground drape across native z14 and z15 Economy and Balanced views.",
-      "The CEDD 2020 bare-earth survey gives 11.3575 and 11.2733 m HKPD at the two stair toes and 11.2566 and 11.2425 m HKPD at the two approaches. The March 2017 Lands Department record gives 11.3 m HKPD at the base. The dated exterior also shows a locally low yard transition.",
-      "A narrow 4 m grade blend is skipped at the tested native levels. The 19 m blend leaves 0.508 and 0.361 m z15 tread gaps and lowers a neighboring generic roof by 1.498 m at its east witness. That wider blend leaves the z14 surface unchanged. The geographic registration therefore remains pending."
-    ],
-    "surveyCatalog": "https://portal.csdi.gov.hk/csdi-webpage/metadata/cedd_rcd_1629267205233_87895/html"
   }
 }

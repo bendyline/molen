@@ -28,8 +28,8 @@ function noise(a, b, k) {
 }
 const between = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
-function section({ c, l, r, lY, rY, y, nominal }, j, ring, level) {
-  const [l0, r0] = [at(l, lY - 0.55), at(r, rY - 0.55)];
+function section({ c, l, r, lY, rY, y, nominal, lFoundation = 0, rFoundation = 0 }, j, ring, level) {
+  const [l0, r0] = [at(l, lY - 0.55 - lFoundation), at(r, rY - 0.55 - rFoundation)];
   const topY = Math.max(lY, rY, y) + nominal;
   const side = (p, pY, k) => {
     const broken = noise(j, ring, k);
@@ -43,6 +43,7 @@ function section({ c, l, r, lY, rY, y, nominal }, j, ring, level) {
   return {
     left: [l0, ...side(l, lY, 3)],
     right: [r0, ...side(r, rY, 7)],
+    originalFoot: [at(l, lY - 0.55), at(r, rY - 0.55)],
     crest: at(c, topY),
   };
 }
@@ -117,7 +118,9 @@ function build(out, level) {
         }
         if (level === 0) continue;
         face(out, 'crest', [p.at(-1), q.at(-1), b.crest, a.crest], up, crown);
-        if (level > 1) sideDetail(out, p, q, normal, ring, j, side, level, c.rubble);
+        if (level > 1) {
+          sideDetail(out, [a.originalFoot[side], ...p.slice(1)], [b.originalFoot[side], ...q.slice(1)], normal, ring, j, side, level, c.rubble);
+        }
       }
       if (level === 0)
         face(out, 'crest', [a.left[1], b.left[1], b.right[1], a.right[1]], up, crown);
@@ -139,5 +142,5 @@ function build(out, level) {
 export const buildSkyline = outward((out) => build(out, 0), { grade: -42, maxTriangles: 1000 });
 export const buildDistrict = outward((out) => build(out, 1), { grade: -42, maxTriangles: 4000 });
 export const buildStreet = outward((out) => build(out, 2), { grade: -42, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3), { grade: -42 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -42, maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

@@ -86,7 +86,8 @@ function polygon(o, k, r, y0, y1) {
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
-  const R = P.nativeRing,
+  const entryEdge = P.displayEntry?.edge ?? P.entryEdge;
+  const R = P.renderedRoofJoin.ring,
     sign = Math.sign(
       R.reduce((s, a, i) => {
         const b = R[(i + 1) % R.length];
@@ -126,10 +127,10 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'window',
         });
       }
-    } else if (i === P.entryEdge) {
+    } else if (i === entryEdge) {
       openings.push({
-        x0: L / 2 - 0.8,
-        x1: L / 2 + 0.8,
+        x0: P.renderedRoofJoin.entryCenterMetres - 0.8,
+        x1: P.renderedRoofJoin.entryCenterMetres + 0.8,
         y0: P.floor,
         y1: P.floor + 2.35,
         kind: 'door',
@@ -154,7 +155,8 @@ export function buildHouse(o, _frame, lod = 3) {
       patch(cursor, L, P.floor, P.eave);
     }
     for (const w of openings) {
-      const depth = lod > 1 ? -0.12 : 0.012,
+      const tight = P.displayFit.recessedTrimEdges.includes(i);
+      const depth = lod > 1 ? -0.12 : tight ? 0.001 : 0.012,
         pts = [
           at(w.x0, w.y0, depth),
           at(w.x1, w.y0, depth),
@@ -172,20 +174,20 @@ export function buildHouse(o, _frame, lod = 3) {
           face(o, 'wall', [front[q], pts[q], pts[n], front[n]]);
         }
         for (const t of [w.x0, w.x1])
-          beam(o, 'trim', at(t, w.y0, 0.015), at(t, w.y1, 0.015), 0.045, 0.045, colors.trim);
-        beam(o, 'trim', at(w.x0, w.y0, 0.018), at(w.x1, w.y0, 0.018), 0.045, 0.045, colors.trim);
-        beam(o, 'trim', at(w.x0, w.y1, 0.018), at(w.x1, w.y1, 0.018), 0.045, 0.045, colors.trim);
+          beam(o, 'trim', at(t, w.y0, tight ? -0.048 : 0.015), at(t, w.y1, tight ? -0.048 : 0.015), 0.045, 0.045, colors.trim);
+        beam(o, 'trim', at(w.x0, w.y0, tight ? -0.045 : 0.018), at(w.x1, w.y0, tight ? -0.045 : 0.018), 0.045, 0.045, colors.trim);
+        beam(o, 'trim', at(w.x0, w.y1, tight ? -0.045 : 0.018), at(w.x1, w.y1, tight ? -0.045 : 0.018), 0.045, 0.045, colors.trim);
         if (w.kind === 'window') {
           const bars = lod === 2 ? 3 : 5;
           for (let q = 1; q <= bars; q++) {
             const t = w.x0 + ((w.x1 - w.x0) * q) / (bars + 1);
-            beam(o, 'trim', at(t, w.y0, 0.03), at(t, w.y1, 0.03), 0.024, 0.024, colors.trim);
+            beam(o, 'trim', at(t, w.y0, tight ? -0.029 : 0.03), at(t, w.y1, tight ? -0.029 : 0.03), 0.024, 0.024, colors.trim);
           }
           beam(
             o,
             'trim',
-            at(w.x0, (w.y0 + w.y1) / 2, 0.03),
-            at(w.x1, (w.y0 + w.y1) / 2, 0.03),
+            at(w.x0, (w.y0 + w.y1) / 2, tight ? -0.029 : 0.03),
+            at(w.x1, (w.y0 + w.y1) / 2, tight ? -0.029 : 0.03),
             0.022,
             0.022,
             colors.trim,
@@ -193,6 +195,21 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
       if (w.kind === 'door') {
+        const fit = P.displayFit;
+        const profile = [[-0.02, fit.foundationBottom + 0.035]];
+        for (let step = 1; step <= fit.treads; step++) {
+          const height = P.floor - step * fit.rise;
+          profile.push([step === 1 ? -0.02 : (step - 1) * fit.going, height]);
+          profile.push([step * fit.going, height]);
+        }
+        profile.push([fit.treads * fit.going, fit.foundationBottom + 0.035]);
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        polygon(section, 'foundation', profile, w.x0 - fit.sideMargin, w.x1 + fit.sideMargin);
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [
