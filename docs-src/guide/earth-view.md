@@ -2270,7 +2270,7 @@ geometry and materials are counted once. Procedural scatter uses its separate in
 | Geometry CPU backing buffers | 64 MB | 192 MB |
 | Estimated geometry GPU uploads | 64 MB | 192 MB |
 | Shared worldgen textures, including mipmaps | 16 MB | 48 MB |
-| Triangle / draw-call allowance | 350,000 / 100 | 1,000,000 / 400 |
+| Triangle / draw-call allowance | 350,000 / 100 | 1,000,000 / 800 |
 | Concurrent model loads | 2 | 4 |
 | Cooperative preparation time per frame | 2 ms | 4 ms |
 
@@ -2282,6 +2282,8 @@ other renderer passes have their own costs. Preparation yields between instances
 GLB parse or GPU upload can exceed the cooperative time allowance. Every placement is shown, at
 least on its skyline: skylines are reserved before detail, so a placement that overruns the
 allowance moves the farthest detailed landmarks down on the next update rather than being refused.
+A finer level that draws no more calls than the skyline (two in five landmarks: one call per
+material at every level) is never held back by the draw-call allowance, since refusing it saves none.
 Only drawn instances count: one in a tile hidden in the terrain's warm cache costs nothing until
 the tile is shown again.
 

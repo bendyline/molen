@@ -5548,7 +5548,7 @@ Required: `kind`, `spec`
           "description": "External pilotEye setting."
         },
         "engine": {
-          "description": "Single engine, implicitly named main. Supply exactly one of engine or engines.",
+          "description": "Single engine, implicitly named main. Supply engine or engines, not both; an airplane with neither is a glider.",
           "type": "object",
           "properties": {
             "mixtureControl": {
@@ -6358,6 +6358,31 @@ Required: `kind`, `spec`
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "footLaunch": {
+              "description": "Launched and landed on foot (a hang glider): on the ground the power input is the pilot's run.",
+              "type": "object",
+              "properties": {
+                "runSpeed": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Fastest run in m/s."
+                },
+                "acceleration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "How fast the run gathers, in m/s²."
+                }
+              },
+              "required": [
+                "runSpeed",
+                "acceleration"
+              ],
+              "additionalProperties": false
+            },
+            "trimIncidence": {
+              "description": "Angle of attack in radians the wing trims itself to, hands off: a weight-shift wing, whose stick sets a speed. Default: holds the flight path.",
+              "type": "number"
+            },
             "surfaces": {
               "description": "Tailplane, fin and control surfaces. With them the rotation in flight comes from forces on wing panels, tail and fin; without them from the response constants.",
               "type": "object",
@@ -6922,6 +6947,107 @@ Required: `kind`, `spec`
             "horizontalDrag",
             "quadraticDrag",
             "groundDeceleration"
+          ],
+          "additionalProperties": false
+        },
+        "harness": {
+          "description": "People hang under the wing: on their feet on the ground, lying face down in flight.",
+          "type": "object",
+          "properties": {
+            "settle": {
+              "description": "Meters the craft is set down lower with nobody under it. Default 0.",
+              "type": "number",
+              "minimum": 0
+            },
+            "eye": {
+              "minItems": 3,
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "The pilot's eye lying down; pilotEye is it standing."
+            },
+            "seats": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "hips": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Their hips in flight; on the ground they stand over them."
+                  },
+                  "grips": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      {
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Hands on the control bar in flight, left then right."
+                  },
+                  "carry": {
+                    "description": "Hands on the frame while standing. Default: grips.",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      {
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "hips",
+                  "grips"
+                ],
+                "additionalProperties": false
+              },
+              "description": "By seat id, in model coordinates."
+            }
+          },
+          "required": [
+            "eye",
+            "seats"
           ],
           "additionalProperties": false
         },
@@ -8881,6 +9007,12 @@ Required: `velocity`, `yaw`, `pitch`, `roll`, `pitchRate`, `rollRate`, `rpm`, `r
     },
     "gearPosition": {
       "description": "Landing gear: 0 up and locked, 1 down and locked, between them in transit. Fixed undercarriages stay down.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "prone": {
+      "description": "With a harness: from standing (0) to lying face down (1).",
       "type": "number",
       "minimum": 0,
       "maximum": 1

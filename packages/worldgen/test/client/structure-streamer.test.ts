@@ -228,6 +228,77 @@ describe('bounded landmark LOD streaming', () => {
     streamer.dispose();
   });
 
+  it('details a landmark that draws alike at every level where skylines fill the draw-call budget', async () => {
+    let now = 0;
+    const alike = manifest(),
+      costly = manifest();
+    for (const [index, level] of alike.runtimeLods.levels.entries()) {
+      level.drawCalls = 4;
+      level.triangles = 12 * (index + 1);
+    }
+    for (const [index, level] of costly.runtimeLods.levels.entries())
+      level.drawCalls = index === 0 ? 4 : 5;
+    const streamer = new StructureLodStreamer(
+      async (ref) => (ref === 'costly' ? costly : alike),
+      async (_ref, level) => model(level.name),
+      // Three skylines of four calls, each drawn twice, already overrun it.
+      { clock: () => now, budget: { maxDrawCalls: 20 } },
+    );
+    const placed: Record<string, THREE.Object3D> = {};
+    for (const [ref, z] of [
+      ['costly', 5],
+      ['alike', 10],
+      ['another', 15],
+    ] as const)
+      placed[ref] = streamer.instantiate(await streamer.acquire(ref, { position: [0, 0, z] }), {
+        position: [0, 0, z],
+      });
+    const settle = async () => {
+      for (let i = 0; i < 8; i++) {
+        streamer.update(view);
+        await flush();
+        now += 600;
+      }
+    };
+    now = 2000;
+    await settle();
+    // Its detail costs no more calls than the skyline reserved for it, so refusing it saves none.
+    expect(placed.alike?.userData.landmarkLod).toBe('closeup');
+    expect(placed.another?.userData.landmarkLod).toBe('closeup');
+    // One more call would come on top: this one waits, though it stands nearest.
+    expect(placed.costly?.userData.landmarkLod).toBe('skyline');
+    expect(streamer.stats().drawCalls).toBe(12);
+    // Placed again by a second tile it keeps its level: its skyline would draw as many calls.
+    const again = streamer.instantiate(await streamer.acquire('alike'), { position: [0, 0, 10] });
+    expect(again.userData.landmarkLod).toBe('closeup');
+    await settle();
+    expect(placed.alike?.userData.landmarkLod).toBe('closeup');
+    streamer.dispose();
+  });
+
+  it('still holds detail to the triangle budget where every level draws alike', async () => {
+    let now = 0;
+    const doc = manifest();
+    for (const [index, level] of doc.runtimeLods.levels.entries())
+      level.triangles = [10, 40, 200, 400][index] as number;
+    const streamer = new StructureLodStreamer(
+      async () => doc,
+      async (_ref, level) => model(level.name),
+      { clock: () => now, budget: { maxDrawCalls: 1, maxTriangles: 100 } },
+    );
+    const tower = streamer.instantiate(await streamer.acquire('tower', { position: [0, 0, 0] }), {
+      position: [0, 0, 0],
+    });
+    now = 2000;
+    for (let i = 0; i < 6; i++) {
+      streamer.update(view);
+      await flush();
+      now += 600;
+    }
+    expect(tower.userData.landmarkLod).toBe('district');
+    streamer.dispose();
+  });
+
   it('holds a pinned landmark at its level past the draw budget and the skyline delay', async () => {
     let now = 0;
     const doc = manifest();
