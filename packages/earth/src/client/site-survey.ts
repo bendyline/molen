@@ -654,13 +654,16 @@ export function surveyEarth(sources: EarthSurveySources, query: EarthSurveyQuery
     }
   }
 
-  const overrides = (sources.overrides?.query(bounds(0)) ?? []).map((override) => ({
-    id: override.id,
-    ring: override.ring.map(([mx, mz]): [number, number] => {
-      const [longitude, latitude] = unprojectMercator(mx, mz);
-      return [longitude, latitude];
-    }),
-  }));
+  // A corridor is told segment by segment: what lies inside a loop is free ground.
+  const overrides = (sources.overrides?.query(bounds(0)) ?? []).flatMap((override) =>
+    override.parts.map((part) => ({
+      id: override.id,
+      ring: part.ring.map(([mx, mz]): [number, number] => {
+        const [longitude, latitude] = unprojectMercator(mx, mz);
+        return [longitude, latitude];
+      }),
+    })),
+  );
 
   return {
     center,

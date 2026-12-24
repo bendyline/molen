@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { TerrainPoiFeature, TerrainSemanticTile } from '@bendyline/molen-terrain/kernel';
 import {
+  type BuildingRequest,
   FLAT_GROUND,
   generateInteriorGeometry,
   generateInteriorPlan,
@@ -12,7 +13,11 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildingPieces } from '../src/kernel/building-parts';
-import { associateParkingStructures, parkingLevels } from '../src/kernel/parking-structures';
+import {
+  associateParkingStructures,
+  PARKING_GARAGE_STYLE,
+  parkingLevels,
+} from '../src/kernel/parking-structures';
 import { semanticTileToBatch, type TileGeometry } from '../src/kernel/semantic-adapter';
 import { loadDefaultPack } from './helpers/pack';
 
@@ -61,6 +66,64 @@ const site = (id: number): InteriorSite => {
   if (!found) throw new Error(`no garage ${id}`);
   return found;
 };
+
+/** A garage 60 m by 40 m at the origin, streets along its north and south walls, on ground that falls south. */
+const onHill = (fall: number, sidewalk: number, entrances: [number, number][]): InteriorSite => {
+  const streets = [-1, 1].map((side) => {
+    const z = side * (20 + sidewalk + 6);
+    return { a: [-80, z] as [number, number], b: [80, z] as [number, number], halfWidth: 6 };
+  });
+  const request: BuildingRequest = {
+    identity: 'f:garage',
+    labels: ['parking_garage'],
+    interiorLabels: ['parking_garage'],
+    style: PARKING_GARAGE_STYLE,
+    outline: [
+      [-30, -20],
+      [30, -20],
+      [30, 20],
+      [-30, 20],
+    ],
+    height: 10.1,
+    levels: 3,
+    parking: { levels: 3, entrances },
+    // The driveway runs out of the mapped door: not a street to stop short of.
+    keepClear: [...streets, { a: [0, 20], b: [0, 40], halfWidth: 2.5 }],
+  };
+  const output = generateWorldgenBatch({
+    pack,
+    buildings: [request],
+    ground: { sampleHeight: (_x, z) => -z * fall, sampleNormal: () => [0, 1, 0] },
+    interiors: true,
+  });
+  const found = output.records.flatMap((r) => (r.interior ? [r.interior] : []))[0];
+  if (found === undefined) throw new Error('no garage');
+  return found;
+};
+const reachOf = (garage: InteriorSite): number[] =>
+  (garage.parking?.aprons ?? []).map((ring) => Math.max(...ring.map((p) => Math.abs(p[2]) - 20)));
+
+describe('the ramp up to a garage door', () => {
+  it('stops short of the street the wall faces', () => {
+    const garage = onHill(0.02, 4, [[0, 20]]);
+    expect(garage.entrance[1]).toBeCloseTo(20, 0);
+    for (const reach of reachOf(garage)) {
+      expect(reach).toBeGreaterThan(2.5);
+      expect(reach).toBeLessThan(4);
+    }
+  });
+  it('takes a door uphill where the mapped one would need its ramp in the street', () => {
+    // 1 in 12 across 40 m: the south door stands over three meters above its pavement.
+    const garage = onHill(1 / 12, 4, [[0, 20]]);
+    expect(garage.entrance[1]).toBeCloseTo(-20, 0);
+    for (const reach of reachOf(garage)) expect(reach).toBeLessThan(4);
+  });
+  it('runs a long easy ramp where there is room for it', () => {
+    const garage = onHill(1 / 20, 30, [[0, 20]]);
+    expect(garage.entrance[1]).toBeCloseTo(20, 0);
+    expect(Math.max(...reachOf(garage))).toBeGreaterThan(8);
+  });
+});
 
 describe('parking structure detection', () => {
   it('finds the footprints a parking POI shares a source id with, and nothing else', () => {

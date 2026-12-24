@@ -7,7 +7,7 @@
 
 import { RENDER_SOLIDS, type RenderSolids } from '@bendyline/molen-client/instancing';
 import { hashJson } from '@bendyline/molen-kernel/determinism';
-import type { JsonValue } from '@bendyline/molen-schema';
+import type { JsonValue, SnowCoverData } from '@bendyline/molen-schema';
 import {
   createTerrainSemanticObject,
   createTerrainSemanticObjectSliced,
@@ -494,6 +494,8 @@ export interface WorldgenRendererOptions {
    * otherwise, and Economy not at all; `false` draws none. Needs `models`.
    */
   turf?: TurfOptions | false;
+  /** The snow lying on the ground now, if any: grass sinks into it (see `TurfSource.snowCover`). */
+  snowCover?: () => SnowCoverData | undefined;
   /**
    * Real openings and bounded lazy interiors, including residential upstairs (opt in). They are
    * laid out by the style pack's interior catalog; a pack without one generates no interiors.
@@ -1505,6 +1507,7 @@ export function createWorldgenSemanticRenderers(
           ground: (x, z) => drawn(context.origin[0] + x, context.origin[1] + z) + lift,
           top: () => context.heightfield.heightExtent().max + lift,
           ...(open !== undefined ? { open } : {}),
+          ...(options.snowCover !== undefined ? { snowCover: options.snowCover } : {}),
           color: (label, x, z, out) => {
             const worldX = context.origin[0] + x,
               worldZ = context.origin[1] + z;

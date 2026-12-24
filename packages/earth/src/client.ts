@@ -89,6 +89,7 @@ export {
   type EarthAmbientOptions,
   type EarthAmbientSettings,
   type EarthAmbientStats,
+  type EarthTrafficClosure,
 } from './client/ambient';
 export {
   observeSemanticTiles,
@@ -141,6 +142,14 @@ export {
   type EarthWalkerBuilding,
   WALKER_BUILDING_REACH,
 } from './client/buildings';
+export {
+  checkEarthCableway,
+  EARTH_CABLEWAY_LIMITS,
+  type EarthCableway,
+  type EarthCablewayKind,
+  type EarthCablewayStatus,
+  type EarthCableways,
+} from './client/cableways';
 export { type ClimateQuery, climateTemperatureC } from './client/climate';
 // Clips: the last seconds of a view, kept to replay and export (see clip.ts).
 export {
@@ -194,6 +203,27 @@ export {
   type OpenPacksFromIndexOptions,
   openPacksFromIndex,
 } from './client/content';
+export {
+  BASE_SLACK as COURSE_BASE_SLACK,
+  CourseWatch,
+  type Crossing as CourseCrossing,
+  type CrossingGate as CourseCrossingGate,
+  type CrossingPoint as CourseCrossingPoint,
+  MAX_STEP as COURSE_MAX_STEP,
+  MISS_REACH as COURSE_MISS_REACH,
+} from './client/course-crossing';
+export {
+  checkEarthCourse,
+  EARTH_COURSE_LIMITS,
+  type EarthCourse,
+  type EarthCourseBarrier,
+  type EarthCourseCrossing,
+  type EarthCourseGate,
+  type EarthCourseGateState,
+  type EarthCourseGateStyle,
+  type EarthCourseSign,
+  type EarthCourses,
+} from './client/courses';
 export {
   CrashCam,
   type CrashCamFrame,
@@ -563,6 +593,7 @@ export {
   type EarthRoadSignContent,
   type EarthRoadSigns,
 } from './client/road-signs';
+export type { EarthDriveHold, RouteDriveOptions } from './client/route-driver';
 export {
   earthPrevailingWind,
   type SailPose,

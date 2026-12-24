@@ -67,6 +67,30 @@ its steering, since a ridden cycle balances by steering and brisk steering set i
 it watches ahead for traffic is as wide as the vehicle with a margin, so a cycle near the middle of
 a road does not stop for cars in the other direction.
 
+### A line of its own
+
+Give it a `route` and it drives that line instead of the lanes, for a race circuit, a ski run or a
+filmed drive:
+
+```ts
+view.setAutopilot(true, { route: circuit, speed: 45, grip: 7, braking: 7 });
+```
+
+`route` is [longitude, latitude] points. A line that ends where it starts is driven round and
+round; any other is driven to its end, where the car brakes and the autopilot lets go. `speed` is
+the most it may do, `grip` the sideways acceleration it uses in the bends (m/s², default 5; about 8
+is all a street tire has) and `braking` what it uses before them (default 5).
+
+It reads the whole line first and works out how fast each point can be taken, then drives with the
+wheel and the pedals the vehicle has (`RouteDriver`). It learns how the vehicle answers the wheel as
+it goes, so the same call drives a sedan, a truck, a bicycle or skis. What comes out is a run that
+vehicle could make: record where it was and when, and `view.stage.play` with `player: 'free'` shows
+it again as a car to race against. It does not look for traffic: close the streets first with
+[`view.setTrafficClosures`](earth-view.md#ambient-life).
+
+Draw corners with a few points on the curve the car should take. The line is rounded a little, but a
+square corner is still taken at a crawl.
+
 ## At the helm
 
 There are no lanes on water, so a boat's autopilot reads the water itself (`BoatAutopilot`). Four

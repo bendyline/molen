@@ -1,0 +1,524 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.world.beaux_arts",
+  "title": "Beaux-Arts",
+  "doc": "Pale stone with paired giant orders, arched principal windows, swags of cornice and a balustraded roof: libraries, stations, hotels and ministries across the Atlantic world and its colonies. (1885-1930.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "apartments",
+      "commercial",
+      "office",
+      "retail",
+      "hotel",
+      "residential",
+      "civic",
+      "yes"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 4.09,
+      "max": 4.51
+    },
+    "heightFallback": [
+      {
+        "when": {
+          "areaMax": 140
+        },
+        "levels": {
+          "min": 3,
+          "max": 3
+        }
+      },
+      {
+        "levels": {
+          "min": 3,
+          "max": 5
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.3,
+        "max": 0.4
+      },
+      "exposeOnSlope": false
+    },
+    "wings": {
+      "split": "none",
+      "maxWingSpan": 20,
+      "minWingArea": 5,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 4.89,
+      "max": 5.51
+    }
+  },
+  "roof": {
+    "perWing": false,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 0,
+      "max": 0
+    },
+    "complexFootprint": "flat",
+    "choices": [
+      {
+        "type": "flat",
+        "weight": 1,
+        "parapet": {
+          "height": {
+            "min": 0.9,
+            "max": 1.1
+          },
+          "thickness": 0.35
+        }
+      }
+    ],
+    "fallback": "flat"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 3.7,
+        "max": 4.07
+      },
+      "cornerMargin": 0.6
+    },
+    "windows": {
+      "style": "punched",
+      "width": {
+        "min": 1.62,
+        "max": 1.79
+      },
+      "height": {
+        "min": 2.66,
+        "max": 2.94
+      },
+      "sill": {
+        "min": 0.55,
+        "max": 0.65
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.85,
+          "max": 1.15
+        }
+      },
+      "floorLines": false
+    },
+    "details": {
+      "entrance": {
+        "width": 2,
+        "height": 3.3,
+        "style": "double"
+      },
+      "ornament": {
+        "material": "wall",
+        "heads": {
+          "principal": [
+            "keystone",
+            "segmental"
+          ],
+          "upper": [
+            "cornice",
+            "keystone"
+          ]
+        },
+        "arches": {
+          "floors": "principal",
+          "shape": "round"
+        },
+        "rustication": {
+          "floors": 1,
+          "course": 0.55
+        },
+        "order": {
+          "form": "column",
+          "every": 1,
+          "from": "first"
+        },
+        "belts": "ends",
+        "cornice": {
+          "form": "modillion",
+          "height": 1.2,
+          "depth": 0.85
+        },
+        "parapet": "balustrade",
+        "pediment": {
+          "form": "triangular",
+          "probability": 0.4
+        },
+        "portal": "segmental"
+      }
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.stone_limestone",
+          "weight": 5,
+          "palette": "wall_stone_limestone",
+          "uvScale": [
+            2.4,
+            1.6
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stone_limestone",
+          "weight": 3,
+          "palette": "wall_stone_limestone_2",
+          "uvScale": [
+            2.4,
+            1.6
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stone_granite",
+          "weight": 1,
+          "palette": "wall_stone_granite",
+          "uvScale": [
+            2,
+            2
+          ]
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        1.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 1
+        }
+      ],
+      "palette": "flat_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        6,
+        6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "dressing",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false,
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_casement",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#efe7d7",
+          "weight": 11.1
+        },
+        {
+          "color": "#e6dcc9",
+          "weight": 11.1
+        },
+        {
+          "color": "#dfd6c5",
+          "weight": 11.1
+        },
+        {
+          "color": "#d5cbb9",
+          "weight": 11.1
+        },
+        {
+          "color": "#f3ece0",
+          "weight": 11.1
+        },
+        {
+          "color": "#eceae6",
+          "weight": 8.3
+        },
+        {
+          "color": "#dfddd9",
+          "weight": 8.3
+        },
+        {
+          "color": "#d1cfcb",
+          "weight": 8.3
+        },
+        {
+          "color": "#c4c2be",
+          "weight": 8.3
+        },
+        {
+          "color": "#c9c8c6",
+          "weight": 2.8
+        },
+        {
+          "color": "#b8b7b6",
+          "weight": 2.8
+        },
+        {
+          "color": "#a8a7a6",
+          "weight": 2.8
+        },
+        {
+          "color": "#cbc1ba",
+          "weight": 2.8
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#a2a69e",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#dfd7c2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b4aa93",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "wall_stone_limestone": {
+      "entries": [
+        {
+          "color": "#efe7d7",
+          "weight": 1
+        },
+        {
+          "color": "#e6dcc9",
+          "weight": 1
+        },
+        {
+          "color": "#dfd6c5",
+          "weight": 1
+        },
+        {
+          "color": "#d5cbb9",
+          "weight": 1
+        },
+        {
+          "color": "#f3ece0",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stone_limestone_2": {
+      "entries": [
+        {
+          "color": "#eceae6",
+          "weight": 1
+        },
+        {
+          "color": "#dfddd9",
+          "weight": 1
+        },
+        {
+          "color": "#d1cfcb",
+          "weight": 1
+        },
+        {
+          "color": "#c4c2be",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stone_granite": {
+      "entries": [
+        {
+          "color": "#c9c8c6",
+          "weight": 1
+        },
+        {
+          "color": "#b8b7b6",
+          "weight": 1
+        },
+        {
+          "color": "#a8a7a6",
+          "weight": 1
+        },
+        {
+          "color": "#cbc1ba",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "dressing": {
+      "entries": [
+        {
+          "color": "#efece4",
+          "weight": 1
+        },
+        {
+          "color": "#e6e2d8",
+          "weight": 1
+        },
+        {
+          "color": "#f3f1ea",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "flat_roof": {
+      "entries": [
+        {
+          "color": "#6b7076",
+          "weight": 1
+        },
+        {
+          "color": "#5e6369",
+          "weight": 1
+        },
+        {
+          "color": "#7b7d7f",
+          "weight": 1
+        },
+        {
+          "color": "#53585d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape"
+        ]
+      }
+    ]
+  }
+}

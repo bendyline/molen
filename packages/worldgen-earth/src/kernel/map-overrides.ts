@@ -1,8 +1,8 @@
 /**
  * Map overrides: a host's replacement for part of the mapped world. An override names a
- * rectangle, what to clear from it (mapped buildings, landmarks, plants, street furniture,
- * parking, optionally roads) and what stands there instead: buildings generated from an outline,
- * placed models and props. This module is the declaration, its validation and the registry a
+ * rectangle, or the ground along a line, what to clear from it (mapped buildings, landmarks,
+ * plants, street furniture, parking, optionally roads) and what stands there instead: buildings
+ * generated from an outline, placed models and props. This module is the declaration, its validation and the registry a
  * view keeps them in; map-override-tile.ts applies them to a semantic tile.
  *
  * An override is geographic and data only. Everything inside it is laid out in the override's own
@@ -24,6 +24,7 @@ import polygonClipping, {
   type Polygon as ClipPolygon,
 } from 'polygon-clipping';
 import { validGroundOutline } from './ground-cutout';
+import { type CorridorPiece, corridorPieces, corridorShape } from './map-override-corridor';
 import { MAP_OVERRIDE_PROP_CLASS, mapOverrideFeatureId } from './map-override-tags';
 import { MERCATOR_MAX_LATITUDE, projectWgs84, unprojectMercator } from './projection';
 import type { TileGeometry } from './semantic-adapter';
@@ -32,7 +33,7 @@ import { PROTOMAPS_TILE_BUFFER } from './tile-edges';
 /** A point in an override's frame: meters from the area's center, +x east and +z south at heading 0. */
 export type MapOverridePoint = [x: number, z: number];
 
-/** The rectangle an override replaces. */
+/** The ground an override replaces: a rectangle, or the ground along a line. */
 export type MapOverrideArea =
   | {
       /** `[longitude, latitude]` of the rectangle's center, the origin of the override's frame. */
@@ -45,6 +46,18 @@ export type MapOverrideArea =
   | {
       /** WGS84 `[west, south, east, north]`, at most 2000 m a side; the frame is north up. */
       bounds: [west: number, south: number, east: number, north: number];
+    }
+  | {
+      /**
+       * A corridor: the ground within `width / 2` of a line, for a course, a run or a route.
+       * `[longitude, latitude]` points, 2 to 256, at most 5000 m from one side of the line's
+       * bounds to the other; a line that ends where it starts is a loop, and leaves what is
+       * inside it alone. The frame is north up with its origin in the middle of those bounds.
+       * `features.corridors` says a view takes it.
+       */
+      line: readonly (readonly [longitude: number, latitude: number])[];
+      /** Meters from edge to edge, 1 to 200. */
+      width: number;
     };
 
 /** What an override removes from its rectangle. */
@@ -262,7 +275,7 @@ export interface MapOverrideBoard {
   faces: [BoardFace] | [BoardFace, BoardFace];
 }
 
-/** A host's replacement for one rectangle of the mapped world. */
+/** A host's replacement for one rectangle, or the ground along one line, of the mapped world. */
 export interface MapOverride {
   /** Stable id, lowercase: letters, digits, `.`, `_` and `-`; names the features it generates. */
   id: string;
@@ -290,6 +303,9 @@ export interface MapOverride {
 /** Limits a map override is validated against. */
 export const MAP_OVERRIDE_LIMITS: {
   readonly areaSide: readonly [number, number];
+  readonly corridorPoints: number;
+  readonly corridorSide: number;
+  readonly corridorWidth: readonly [number, number];
   readonly buildings: number;
   readonly models: number;
   readonly props: number;
@@ -301,6 +317,9 @@ export const MAP_OVERRIDE_LIMITS: {
   readonly buildingSide: number;
 } = {
   areaSide: [1, 2000],
+  corridorPoints: 256,
+  corridorSide: 5000,
+  corridorWidth: [1, 200],
   buildings: 64,
   models: 16,
   props: 1024,
@@ -449,6 +468,21 @@ export interface ResolvedMapOverridePath {
   readonly lines: readonly (readonly Vec2[])[];
 }
 
+/**
+ * A piece of the ground an override replaces: the rectangle itself, or one segment of a corridor
+ * (a strip with rounded ends; neighbors overlap). Web Mercator meters.
+ */
+export interface ResolvedMapOverridePart {
+  /** Its middle and its own axes: mercator = origin + axis * meters. */
+  readonly origin: Vec2;
+  readonly axisX: Vec2;
+  readonly axisZ: Vec2;
+  /** Half its extents along those axes, meters. */
+  readonly half: Vec2;
+  readonly ring: readonly Vec2[];
+  readonly bounds: Readonly<Box>;
+}
+
 /** An override validated and laid out on the map. Planar coordinates are Web Mercator meters. */
 export interface ResolvedMapOverride {
   readonly id: string;
@@ -472,16 +506,20 @@ export interface ResolvedMapOverride {
   readonly origin: Vec2;
   readonly axisX: Vec2;
   readonly axisZ: Vec2;
-  /** Half the rectangle's width and depth, meters in the frame. */
+  /** Half the rectangle's width and depth, meters in the frame; a corridor's bounds. */
   readonly half: Vec2;
-  /** The rectangle's four corners. */
+  /** The rectangle's four corners; a corridor's bounds, of which `parts` are what it replaces. */
   readonly ring: readonly Vec2[];
-  /** Bounds of the rectangle alone. */
+  /** The ground it replaces: one part for a rectangle, one for each segment of a corridor. */
+  readonly parts: readonly ResolvedMapOverridePart[];
+  /** Bounds of the rectangle or corridor alone. */
   readonly areaBounds: Readonly<Box>;
   /** Bounds of everything the override clears or draws. */
   readonly bounds: Readonly<Box>;
   /** The same as WGS84 `[west, south, east, north]`. */
   readonly geoBounds: readonly [number, number, number, number];
+  /** Boxes that together hold everything it clears or draws: `bounds`, or a few along a corridor. */
+  readonly reach: readonly Readonly<Box>[];
   readonly buildings: readonly ResolvedMapOverrideBuilding[];
   readonly props: readonly ResolvedMapOverrideProp[];
   /** Free-standing signs (empty without any). */
@@ -490,8 +528,8 @@ export interface ResolvedMapOverride {
   /** Ground patches, in declaration order (empty without any). */
   readonly ground: readonly ResolvedMapOverrideGround[];
   /**
-   * The cleared ground the patches leave: the rectangle less every patch. Present only when the
-   * override has patches (otherwise the rectangle itself, `ring`, is the cleared ground).
+   * The cleared ground the patches leave: the area less every patch. Present for a corridor and
+   * for an override with patches (otherwise the rectangle itself, `ring`, is the cleared ground).
    */
   readonly clearedCover?: readonly ResolvedMapOverridePolygon[];
   /** Laid paths (empty without any). */
@@ -517,6 +555,8 @@ interface Frame {
   axisX: Vec2;
   axisZ: Vec2;
   half: Vec2;
+  /** The segments of a corridor, in the frame. */
+  pieces?: CorridorPiece[];
 }
 
 function finite(value: unknown): value is number {
@@ -571,6 +611,41 @@ function frameOf(area: MapOverrideArea): Frame | string {
       axisX: [k, 0],
       axisZ: [0, k],
       half,
+    };
+  }
+  if ('line' in area) {
+    const { line, width } = area;
+    const { corridorPoints, corridorSide, corridorWidth } = MAP_OVERRIDE_LIMITS;
+    if (
+      !Array.isArray(line) ||
+      line.length < 2 ||
+      line.length > corridorPoints ||
+      !line.every(geographic)
+    )
+      return `area.line must be 2 to ${corridorPoints} points [longitude, latitude]`;
+    if (!finite(width) || width < corridorWidth[0] || width > corridorWidth[1])
+      return `area.width must be ${corridorWidth[0]} to ${corridorWidth[1]} m`;
+    const points = line.map(([longitude, latitude]) => projectWgs84(longitude, latitude));
+    const box = boundsOf(points);
+    const origin: Vec2 = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+    const center = unprojectMercator(origin[0], origin[1]);
+    const k = 1 / dmath.cos((center[1] * dmath.PI) / 180);
+    const extent: Vec2 = [(box[2] - box[0]) / k, (box[3] - box[1]) / k];
+    if (extent[0] > corridorSide || extent[1] > corridorSide)
+      return `area.line must be at most ${corridorSide} m across`;
+    const pieces = corridorPieces(
+      points.map(([x, z]): Vec2 => [(x - origin[0]) / k, (z - origin[1]) / k]),
+      width,
+    );
+    if (pieces.length === 0) return 'area.line has no length';
+    return {
+      center: [center[0], center[1]],
+      heading: 0,
+      origin,
+      axisX: [k, 0],
+      axisZ: [0, k],
+      half: [(extent[0] + width) / 2, (extent[1] + width) / 2],
+      pieces,
     };
   }
   if (!geographic(area.center)) return 'area.center must be [longitude, latitude]';
@@ -638,6 +713,20 @@ function grow(box: Box, other: Readonly<Box>): void {
   if (other[1] < box[1]) box[1] = other[1];
   if (other[2] > box[2]) box[2] = other[2];
   if (other[3] > box[3]) box[3] = other[3];
+}
+
+/** The most boxes a corridor's reach is told in: each is ground a view builds again. */
+const REACH_BOXES = 24;
+
+/** `boxes`, in order along a corridor, joined with their neighbors until there are few enough. */
+function joinBoxes(boxes: readonly Readonly<Box>[]): Box[] {
+  const run = Math.ceil(boxes.length / REACH_BOXES);
+  const joined: Box[] = [];
+  boxes.forEach((box, index) => {
+    if (index % run === 0) joined.push([box[0], box[1], box[2], box[3]]);
+    else grow(joined.at(-1) as Box, box);
+  });
+  return joined;
 }
 
 function scaleOf(value: unknown): [number, number, number] | undefined | string {
@@ -717,6 +806,44 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
   ).map((corner) => place(frame, corner));
   const areaBounds = boundsOf(ring);
   const bounds: Box = [...areaBounds];
+  const parts: ResolvedMapOverridePart[] =
+    frame.pieces === undefined
+      ? [
+          {
+            origin: frame.origin,
+            axisX: frame.axisX,
+            axisZ: frame.axisZ,
+            half: frame.half,
+            ring,
+            bounds: areaBounds,
+          },
+        ]
+      : frame.pieces.map((piece) => {
+          const outline = piece.ring.map((point) => place(frame, point));
+          const [ax, az] = piece.along;
+          const k = frame.axisX[0];
+          return {
+            origin: place(frame, piece.center),
+            axisX: [az * k, -ax * k],
+            axisZ: [ax * k, az * k],
+            half: piece.half,
+            ring: outline,
+            bounds: boundsOf(outline),
+          };
+        });
+  // What stands beside a corridor is told apart from the ground along it.
+  const reach: Box[] =
+    frame.pieces === undefined ? [bounds] : joinBoxes(parts.map((p) => p.bounds));
+  const stands = (box: Box): void => {
+    grow(bounds, box);
+    if (
+      frame.pieces !== undefined &&
+      !reach.some(
+        (held) => held[0] <= box[0] && held[1] <= box[1] && held[2] >= box[2] && held[3] >= box[3],
+      )
+    )
+      reach.push([...box]);
+  };
 
   const unique = (kind: string, items: readonly { id: string }[], limit: number): void => {
     if (!Array.isArray(items)) fail(`${kind} must be an array`);
@@ -843,7 +970,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     }
     if (area < 0) placed = placed.reverse();
     const footprint = boundsOf(placed);
-    grow(bounds, footprint);
+    stands(footprint);
     return {
       featureId: mapOverrideFeatureId(override.id, building.id),
       ring: placed,
@@ -869,7 +996,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
   const props = sourceProps.map((prop): ResolvedMapOverrideProp => {
     const what = `prop "${prop.id}"`;
     const point = place(frame, position(prop.position, what));
-    grow(bounds, [point[0], point[1], point[0], point[1]]);
+    stands([point[0], point[1], point[0], point[1]]);
     // Never -0: it reads as a different value to equality checks and to JSON.
     const rotation = -(frame.heading + heading(prop.heading, what)) || 0;
     const base = { featureId: mapOverrideFeatureId(override.id, prop.id), point, rotation };
@@ -933,7 +1060,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
   const boards = sourceBoards.map((board): ResolvedMapOverrideBoard => {
     const what = `board "${board.id}"`;
     const point = place(frame, position(board.position, what));
-    grow(bounds, [point[0], point[1], point[0], point[1]]);
+    stands([point[0], point[1], point[0], point[1]]);
     const mount = board.mount ?? 'stand';
     if (!Object.hasOwn(BOARD_CLEARANCE, mount))
       fail(`${what} mount must be stand, posts, pole, pylon or wall`);
@@ -977,7 +1104,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     if (typeof model.asset !== 'string' || !REF.test(model.asset))
       fail(`${what} needs an asset ref`);
     const point = place(frame, position(model.position, what));
-    grow(bounds, [point[0], point[1], point[0], point[1]]);
+    stands([point[0], point[1], point[0], point[1]]);
     const scale = scaleOf(model.scale);
     if (typeof scale === 'string') fail(`${what} ${scale}`);
     if (
@@ -1045,19 +1172,22 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     };
   });
 
-  // Ground patches: cut at the rectangle, a later one over an earlier one. Clipped in the frame,
-  // where the rectangle is an axis-aligned box, then laid out on the map.
+  // Ground patches: cut at the area's edge, a later one over an earlier one. Clipped in the frame,
+  // where a rectangle is an axis-aligned box, then laid out on the map.
   const sourceGround = override.ground ?? [];
   unique('ground patches', sourceGround, MAP_OVERRIDE_LIMITS.ground);
-  const areaBox: ClipPolygon = [
-    [
-      [-half[0], -half[1]],
-      [half[0], -half[1]],
-      [half[0], half[1]],
-      [-half[0], half[1]],
-      [-half[0], -half[1]],
-    ],
-  ];
+  const areaShape: ClipPolygon | ClipMultiPolygon =
+    frame.pieces !== undefined
+      ? corridorShape(frame.pieces)
+      : [
+          [
+            [-half[0], -half[1]],
+            [half[0], -half[1]],
+            [half[0], half[1]],
+            [-half[0], half[1]],
+            [-half[0], -half[1]],
+          ],
+        ];
   const footprints = sourceGround.map((patch): ClipMultiPolygon => {
     const what = `ground "${patch.id}"`;
     if (typeof patch.surface !== 'string' || !Object.hasOwn(SURFACE_COVER, patch.surface))
@@ -1101,7 +1231,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     }
     let inside: ClipMultiPolygon = [];
     try {
-      inside = polygonClipping.intersection([[...local, local[0] as [number, number]]], areaBox);
+      inside = polygonClipping.intersection([[...local, local[0] as [number, number]]], areaShape);
     } catch {
       fail(`${what} cannot be laid out`);
     }
@@ -1139,13 +1269,13 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
   let clearedCover: ResolvedMapOverridePolygon[] | undefined;
   if (footprints.length > 0) {
     try {
-      clearedCover = layOut(polygonClipping.difference(areaBox, ...footprints));
+      clearedCover = layOut(polygonClipping.difference(areaShape, ...footprints));
     } catch {
-      fail('its ground patches cannot be cut from the rectangle');
+      fail('its ground patches cannot be cut from the area');
     }
-  }
+  } else if (frame.pieces !== undefined) clearedCover = layOut(areaShape as ClipMultiPolygon);
 
-  // Paths: center lines cut at the rectangle.
+  // Paths: center lines cut at the rectangle; along a corridor, at its bounds.
   const sourcePaths = override.paths ?? [];
   unique('paths', sourcePaths, MAP_OVERRIDE_LIMITS.paths);
   const paths = sourcePaths.map((path): ResolvedMapOverridePath => {
@@ -1176,8 +1306,6 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     };
   });
 
-  const [west, north] = unprojectMercator(bounds[0], bounds[1]);
-  const [east, south] = unprojectMercator(bounds[2], bounds[3]);
   const resolvedClear = {
     buildings: clear.buildings ?? true,
     landmarks: clear.landmarks ?? true,
@@ -1213,9 +1341,11 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     axisZ: frame.axisZ,
     half: frame.half,
     ring,
+    parts,
     areaBounds,
     bounds,
-    geoBounds: [west, south, east, north],
+    geoBounds: geoBox(bounds),
+    reach,
     buildings,
     props,
     boards,
@@ -1226,20 +1356,36 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
   };
 }
 
-/** Whether a Web Mercator point is in an override's rectangle, grown by `margin` meters. */
+/** Whether a Web Mercator point is on the ground an override replaces, grown by `margin` meters. */
 export function mapOverrideContains(
   override: ResolvedMapOverride,
   x: number,
   z: number,
   margin = 0,
 ): boolean {
-  const dx = x - override.origin[0];
-  const dz = z - override.origin[1];
+  return override.parts.some((part) => mapOverridePartContains(part, x, z, margin));
+}
+
+/** Whether a Web Mercator point is in one part of an override, grown by `margin` meters. */
+export function mapOverridePartContains(
+  part: ResolvedMapOverridePart,
+  x: number,
+  z: number,
+  margin = 0,
+): boolean {
+  const dx = x - part.origin[0];
+  const dz = z - part.origin[1];
   // The axes are orthogonal with one length (mercator meters per frame meter).
-  const k2 = override.axisX[0] * override.axisX[0] + override.axisX[1] * override.axisX[1];
-  const u = (dx * override.axisX[0] + dz * override.axisX[1]) / k2;
-  const v = (dx * override.axisZ[0] + dz * override.axisZ[1]) / k2;
-  return dmath.abs(u) <= override.half[0] + margin && dmath.abs(v) <= override.half[1] + margin;
+  const k2 = part.axisX[0] * part.axisX[0] + part.axisX[1] * part.axisX[1];
+  const u = (dx * part.axisX[0] + dz * part.axisX[1]) / k2;
+  const v = (dx * part.axisZ[0] + dz * part.axisZ[1]) / k2;
+  return dmath.abs(u) <= part.half[0] + margin && dmath.abs(v) <= part.half[1] + margin;
+}
+
+function geoBox(box: Readonly<Box>): [number, number, number, number] {
+  const [west, north] = unprojectMercator(box[0], box[1]);
+  const [east, south] = unprojectMercator(box[2], box[3]);
+  return [west, south, east, north];
 }
 
 /** What changed in a {@link MapOverrideSet}. */
@@ -1317,7 +1463,11 @@ export function createMapOverrideSet<T extends MapOverride = MapOverride>(
         item.bounds[0] <= box[2] &&
         item.bounds[2] >= box[0] &&
         item.bounds[1] <= box[3] &&
-        item.bounds[3] >= box[1],
+        item.bounds[3] >= box[1] &&
+        item.reach.some(
+          (held) =>
+            held[0] <= box[2] && held[2] >= box[0] && held[1] <= box[3] && held[3] >= box[1],
+        ),
     );
   const publish = (
     changes: ReadonlyArray<{
@@ -1333,8 +1483,8 @@ export function createMapOverrideSet<T extends MapOverride = MapOverride>(
       revision,
       ids: changes.map((item) => item.id),
       bounds: changes.flatMap(({ before, after }) => [
-        ...(before !== undefined ? [before.geoBounds] : []),
-        ...(after !== undefined && after.hash !== before?.hash ? [after.geoBounds] : []),
+        ...(before !== undefined ? before.reach.map(geoBox) : []),
+        ...(after !== undefined && after.hash !== before?.hash ? after.reach.map(geoBox) : []),
       ]),
       tiles: changes.some(({ before, after }) => before?.hash !== after?.hash),
     };

@@ -115,6 +115,7 @@ export type {
   ResolvedMapOverrideBuilding,
   ResolvedMapOverrideGround,
   ResolvedMapOverrideModel,
+  ResolvedMapOverridePart,
   ResolvedMapOverridePath,
   ResolvedMapOverridePolygon,
   ResolvedMapOverrideProp,
@@ -126,6 +127,7 @@ export {
   MAP_OVERRIDE_MIN_LEVEL,
   mapOverrideContains,
   mapOverrideFrame,
+  mapOverridePartContains,
   mapOverridePoint,
   resolveMapOverride,
 } from './kernel/map-overrides';

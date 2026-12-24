@@ -684,6 +684,15 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                     },
                     "description": "Reject when the surrounding label matches."
                   },
+                  "setting": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
+                  },
                   "areaMin": {
                     "type": "number",
                     "minimum": 0,
@@ -1044,6 +1053,15 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                     },
                     "description": "Reject when the surrounding label matches."
                   },
+                  "setting": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
+                  },
                   "areaMin": {
                     "type": "number",
                     "minimum": 0,
@@ -1212,6 +1230,14 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "description": "Parapet thickness in meters."
+                  },
+                  "of": {
+                    "type": "string",
+                    "enum": [
+                      "trim",
+                      "wall"
+                    ],
+                    "description": "What its faces are made of: the trim (default), or the wall carried on up under a coping of trim."
                   }
                 },
                 "required": [
@@ -1318,6 +1344,15 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                         "minLength": 1
                       },
                       "description": "Reject when the surrounding label matches."
+                    },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -1472,6 +1507,15 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                         "minLength": 1
                       },
                       "description": "Reject when the surrounding label matches."
+                    },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -1740,6 +1784,560 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
               },
               "additionalProperties": false,
               "description": "A step in front of the entrance, under a small canopy."
+            },
+            "ornament": {
+              "type": "object",
+              "properties": {
+                "material": {
+                  "type": "string",
+                  "enum": [
+                    "trim",
+                    "wall"
+                  ],
+                  "description": "What it is made of: the trim, or the wall's own material a shade lighter."
+                },
+                "heads": {
+                  "type": "object",
+                  "properties": {
+                    "principal": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "lintel",
+                          "jack",
+                          "keystone",
+                          "cornice",
+                          "pediment",
+                          "segmental",
+                          "alternating",
+                          "hood"
+                        ]
+                      },
+                      "description": "Over the windows of the first floor above the ground; one drawn per building."
+                    },
+                    "upper": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "lintel",
+                          "jack",
+                          "keystone",
+                          "cornice",
+                          "pediment",
+                          "segmental",
+                          "alternating",
+                          "hood"
+                        ]
+                      },
+                      "description": "Over the windows of the floors above that; one drawn per building."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "What stands over the windows: a stone lintel, a splayed jack arch, a keystone, a cornice, a triangular or segmental pediment (or the two alternating), a hood mould."
+                },
+                "arches": {
+                  "type": "object",
+                  "properties": {
+                    "floors": {
+                      "type": "string",
+                      "enum": [
+                        "principal",
+                        "top",
+                        "all"
+                      ],
+                      "description": "The floors above the ground whose windows are arched."
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "round",
+                        "segmental",
+                        "pointed",
+                        "horseshoe"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "floors",
+                    "shape"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Windows with arched heads."
+                },
+                "ground": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "arcade",
+                        "shops"
+                      ],
+                      "description": "One large opening to a bay: arched, or square under a fascia."
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "round",
+                        "segmental",
+                        "pointed",
+                        "horseshoe"
+                      ],
+                      "description": "Shape of an arcade (default round)."
+                    }
+                  },
+                  "required": [
+                    "form"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A ground floor of large openings in place of the style's windows there."
+                },
+                "rustication": {
+                  "type": "object",
+                  "properties": {
+                    "floors": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12,
+                      "description": "Storeys from the ground that have it."
+                    },
+                    "course": {
+                      "type": "number",
+                      "minimum": 0.2,
+                      "maximum": 1.2,
+                      "description": "Height of a course, meters."
+                    }
+                  },
+                  "required": [
+                    "floors",
+                    "course"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Channelled stone courses."
+                },
+                "quoins": {
+                  "type": "boolean",
+                  "description": "Dressed stones up the ends of each front."
+                },
+                "order": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "pilaster",
+                        "column"
+                      ],
+                      "description": "Flat pilasters or engaged half-columns."
+                    },
+                    "every": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8,
+                      "description": "One between every so many bays."
+                    },
+                    "from": {
+                      "type": "string",
+                      "enum": [
+                        "ground",
+                        "first"
+                      ],
+                      "description": "Where it stands: the ground or the first floor."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "every",
+                    "from"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A giant order rising through the storeys between the windows."
+                },
+                "belts": {
+                  "type": "string",
+                  "enum": [
+                    "ground",
+                    "ends",
+                    "all"
+                  ],
+                  "description": "String courses: over the ground floor, there and under the top floor, or at every floor."
+                },
+                "cornice": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "plain",
+                        "dentil",
+                        "modillion",
+                        "bracket"
+                      ],
+                      "description": "What carries it: a bed mould alone, dentils, modillions or tall brackets."
+                    },
+                    "height": {
+                      "type": "number",
+                      "minimum": 0.2,
+                      "maximum": 2.5,
+                      "description": "Height, meters."
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 1.5,
+                      "description": "Reach past the wall, meters."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "height",
+                    "depth"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The crowning cornice, drawn in place of `bands.cornice`."
+                },
+                "parapet": {
+                  "type": "string",
+                  "enum": [
+                    "balustrade",
+                    "panels"
+                  ],
+                  "description": "Dressing of a flat roof's parapet."
+                },
+                "pediment": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "triangular",
+                        "segmental"
+                      ]
+                    },
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of buildings that have it."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "probability"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A pediment over the middle bays of the longest front."
+                },
+                "portico": {
+                  "type": "object",
+                  "properties": {
+                    "columns": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 12,
+                      "description": "Columns across its front."
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 5,
+                      "description": "Reach past the wall, meters."
+                    },
+                    "storeys": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 6,
+                      "description": "Storeys it rises through."
+                    },
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of buildings that have it."
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "depth",
+                    "storeys",
+                    "probability"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A columned porch in front of the door under a pediment."
+                },
+                "gable": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "stepped",
+                        "bell",
+                        "mission"
+                      ]
+                    },
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "end",
+                        "centre"
+                      ],
+                      "description": "Over the end of a gabled roof, or on the middle of a long front."
+                    },
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of buildings that have it."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "at",
+                    "probability"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A shaped gable."
+                },
+                "dormers": {
+                  "type": "object",
+                  "properties": {
+                    "every": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8,
+                      "description": "One to every so many bays."
+                    },
+                    "head": {
+                      "type": "string",
+                      "enum": [
+                        "pediment",
+                        "segmental",
+                        "flat"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "every",
+                    "head"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Windows in a mansard's steep slope, in line with the bays below."
+                },
+                "oriels": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "box",
+                        "canted"
+                      ]
+                    },
+                    "every": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8,
+                      "description": "One to every so many bays."
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 1.5,
+                      "description": "Reach past the wall, meters."
+                    },
+                    "from": {
+                      "type": "string",
+                      "enum": [
+                        "ground",
+                        "first"
+                      ],
+                      "description": "The floor it starts at."
+                    },
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of buildings that have them."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "every",
+                    "depth",
+                    "from",
+                    "probability"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Projecting windows stacked up the front."
+                },
+                "balconies": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "iron",
+                        "stone"
+                      ]
+                    },
+                    "runs": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "principal",
+                        "ends"
+                      ],
+                      "description": "Running balconies: none, the principal floor, or that and the top floor."
+                    },
+                    "windows": {
+                      "type": "boolean",
+                      "description": "A guard at each window without a running balcony."
+                    },
+                    "stacks": {
+                      "type": "object",
+                      "properties": {
+                        "every": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 8,
+                          "description": "One at every so many bays, on each floor above the ground."
+                        },
+                        "depth": {
+                          "type": "number",
+                          "minimum": 0.4,
+                          "maximum": 2,
+                          "description": "Projection, meters."
+                        },
+                        "railing": {
+                          "type": "string",
+                          "enum": [
+                            "solid",
+                            "open"
+                          ],
+                          "description": "A solid parapet or slender rails."
+                        },
+                        "awnings": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "Share with a blind drawn out over them, in the paint color."
+                        }
+                      },
+                      "required": [
+                        "every",
+                        "depth",
+                        "railing"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Balconies of single flats, one above another up the front."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "runs",
+                    "windows"
+                  ],
+                  "additionalProperties": false
+                },
+                "piers": {
+                  "type": "object",
+                  "properties": {
+                    "every": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8,
+                      "description": "One between every so many bays."
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0.05,
+                      "maximum": 1,
+                      "description": "Projection, meters."
+                    },
+                    "crown": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2,
+                      "description": "Rise past the roof, meters."
+                    },
+                    "spandrels": {
+                      "type": "boolean",
+                      "description": "Colored panels between the floors of windows."
+                    }
+                  },
+                  "required": [
+                    "every",
+                    "depth",
+                    "crown",
+                    "spandrels"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Upright piers between the bays."
+                },
+                "screens": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "shelves",
+                        "fins",
+                        "grid",
+                        "lattice"
+                      ]
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0.15,
+                      "maximum": 1.5,
+                      "description": "Projection, meters."
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "depth"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Shade: shelves over the windows, upright fins, both, or a lattice at each window."
+                },
+                "portal": {
+                  "type": "string",
+                  "enum": [
+                    "cornice",
+                    "pediment",
+                    "segmental",
+                    "arch"
+                  ],
+                  "description": "The frame of the entrance."
+                },
+                "turret": {
+                  "type": "object",
+                  "properties": {
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Share of corner buildings that have one."
+                    }
+                  },
+                  "required": [
+                    "probability"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A domed turret on a street corner."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The ornament of an architectural style on the building's fronts, fitted to its bays and storeys; lists and probabilities are drawn once per building."
             }
           },
           "additionalProperties": false,
@@ -2697,6 +3295,15 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                   "minLength": 1
                 },
                 "description": "Reject when the surrounding label matches."
+              },
+              "setting": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
               },
               "areaMin": {
                 "type": "number",

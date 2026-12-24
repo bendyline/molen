@@ -123,7 +123,8 @@ describe('ordinary regional architecture', () => {
   it.each([
     ['Amsterdam', 4.8867, 52.3726, 'lowland'],
     ['Breda', 4.776, 51.588, 'lowland'],
-    ['Kyoto', 135.768, 35.01, 'east_asian'],
+    // Katsura: in the middle of town the city's own machiya answer (regional-styles.test.ts).
+    ['Kyoto', 135.71, 34.985, 'east_asian'],
   ] as const)('groups homes within the mapped family in %s across tile levels', (_, lon, lat, family) => {
     const metersPerUnit = webMercatorScaleAtLatitude(lat);
     const regions = createRegionResolver(atlas, { metersPerUnit });
@@ -300,9 +301,10 @@ describe('ordinary regional architecture', () => {
   });
 
   it('covers every architectural atlas region, with a conservative worldwide fallback', () => {
-    // Forty-three profiles, each repeating the explicit precedents ahead of its own rules;
-    // still a bounded shared metadata payload (98 KB: about 2.3 KB a family).
-    expect(gzipSync(bytes).length).toBeLessThan(100_000);
+    // Forty-three profiles, each repeating the explicit precedents ahead of its own rules (98 KB:
+    // about 2.3 KB a family), and the architectural styles of 235 cities and regions (74 KB: about
+    // 320 bytes each, over some 700 places). Still a bounded payload, loaded once.
+    expect(gzipSync(bytes).length).toBeLessThan(182_000);
     for (const region of atlas.regions) {
       const profile = library.select({ regionId: region.id }).architectureProfile;
       expect(profile, region.id).toBeDefined();

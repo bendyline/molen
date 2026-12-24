@@ -128,6 +128,43 @@ const key = (tuft: Tuft): string => `${tuft.position.x.toFixed(3)},${tuft.positi
 describe('turf', () => {
   const options = { full: 30, radius: 60, shrink: 5, detail: 8, plain: 25, step: 2 };
 
+  it('sinks into lying snow, and is gone where the snow is deeper than it is tall', () => {
+    let snow: { level: number; transition: number; depth: number } | undefined;
+    const object = createTurf(field, { ...source, snowCover: () => snow }, options);
+    object.updateMatrixWorld(true);
+    const camera = perspective(100, ground(100) + 2, 68);
+    object.update(camera);
+    const bare = new Map(drawn(object).map((tuft) => [key(tuft), tuft]));
+    expect(bare.size).toBeGreaterThan(500);
+
+    // Snow falls while the camera stands still: 25 cm of it, over all the ground.
+    snow = { level: 0, transition: 0, depth: 0.25 };
+    object.update(camera);
+    const snowy = drawn(object);
+    expect(snowy.length).toBeGreaterThan(0);
+    expect(snowy.length).toBeLessThan(bare.size);
+    for (const tuft of snowy) {
+      const before = bare.get(key(tuft)) as Tuft;
+      expect(tuft.height).toBeCloseTo(before.height, 6);
+      expect(tuft.height).toBeGreaterThan(0.25);
+      // The snow also deepens a little with height: by millimeters here.
+      expect(before.position.y - tuft.position.y).toBeCloseTo(0.25, 1);
+    }
+
+    // Deeper than any of it, and then thawed.
+    snow = { level: 0, transition: 0, depth: 1 };
+    object.update(camera);
+    expect(object.drawn).toBe(0);
+    snow = undefined;
+    object.update(camera);
+    expect(object.drawn).toBe(bare.size);
+    // A snow line above the ground leaves it as it was.
+    snow = { level: 500, transition: 0, depth: 1 };
+    object.update(camera);
+    expect(object.drawn).toBe(bare.size);
+    object.dispose();
+  });
+
   it('stages level changes across a stable band without adding any tufts', () => {
     const camera = new THREE.Vector3(100, ground(100) + 2, 68);
     const choose = (stagger: number) => {

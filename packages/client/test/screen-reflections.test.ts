@@ -7,6 +7,7 @@ import {
   SCREEN_REFLECTION_DEFAULTS,
   ScreenReflections,
   type ScreenReflectionUniforms,
+  screenReflectionsCompile,
 } from '../src/three/screen-reflections';
 
 // What the reflections look like is checked on a real context: the frame-effects golden test in
@@ -139,6 +140,31 @@ describe('the last frame', () => {
     last.keep(undefined, eye, [0, 0, 0]);
     begin();
     expect(strength()).toBe(0);
+  });
+
+  it('is only for shaders something other than Direct3D is known to compile', () => {
+    const compile = (names: string[]): boolean[] => names.map(screenReflectionsCompile);
+    expect(
+      compile([
+        'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)',
+        'Apple GPU',
+        'ANGLE (NVIDIA, Vulkan 1.3.277 (NVIDIA NVIDIA GeForce RTX 4080), NVIDIA)',
+        'ANGLE (Intel, Mesa Intel(R) Graphics (ADL GT2), OpenGL 4.6)',
+        'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)',
+      ]),
+    ).toEqual([true, true, true, true, true]);
+    expect(
+      compile([
+        'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)',
+        'ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar',
+        'ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0, D3D11)',
+        // A GPU of phones and of Windows computers, and names that say nothing.
+        'Qualcomm(R) Adreno(TM) X1-85 GPU',
+        'WebKit WebGL',
+        'Mozilla',
+        '',
+      ]),
+    ).toEqual([false, false, false, false, false, false, false]);
   });
 
   it('knows the sky it does not show: the drawn one, clouds as grey as the haze', () => {

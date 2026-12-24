@@ -22,6 +22,7 @@ import {
   AmbientState,
   type AmbientStateData,
 } from './components';
+import { type AmbientClosure, Closures } from './graph/closures';
 import type { TransportNetworkDocument } from './graph/doc';
 import {
   type AmbientPolyline,
@@ -43,6 +44,7 @@ import {
   type AmbientPedestrianSpec,
   addPedestrian,
   ambientSeed,
+  clearClosures,
   despawnAgents,
   observerPolicy,
   resolveObserver,
@@ -133,6 +135,13 @@ export interface AmbientHandle {
    * Extra solids cars yield to (e.g. the walking player); those marked `rail` stop trains too.
    */
   setSolids(solids: readonly AmbientSolid[]): void;
+  /**
+   * Close ground to cars and pedestrians (a street held for a race), replacing what was closed
+   * before; an empty list opens it all. From the next tick those on it are gone, none spawn
+   * there, and the rest turn off or wait at its edge. Host state: not recorded, so a host
+   * reapplies it after a restore.
+   */
+  setClosures(closures: readonly AmbientClosure[]): void;
   policy(): AmbientPolicy;
   stats(): AmbientStats;
   laneAt(
@@ -236,6 +245,9 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
   const yieldToDriven = options.yieldToDriven ?? true;
   let budget: AmbientBudget = {};
   let solids: readonly AmbientSolid[] = [];
+  let closures: Closures | undefined;
+  /** Agents have yet to be cleared off ground just closed. */
+  let closing = false;
   const pending: ({ op: 'add'; tile: AmbientTileInput } | { op: 'remove'; key: string })[] = [];
 
   if (!world.exists(AMBIENT_ENTITY))
@@ -321,6 +333,7 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
     seed,
     ground,
     ...(options.carsAt ? { carsAt: options.carsAt } : {}),
+    ...(closures !== undefined ? { closures } : {}),
   });
 
   world.addSystem(
@@ -330,7 +343,9 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
       const observer = resolveObserver(w, state);
       const policy = observerPolicy(effectivePolicy(), observer);
       const env = spawnEnv(policy, ctx.tick);
-      const removed = despawnAgents(w, env, observer);
+      const cleared = closing ? clearClosures(w, env) : 0;
+      closing = false;
+      const removed = cleared + despawnAgents(w, env, observer);
       const counters = { nextSeq: state?.nextSeq ?? 0, spawned: state?.spawned ?? 0 };
       if (observer !== undefined && ctx.tick % dmath.max(1, policy.spawnEveryTicks) === 0)
         spawnAgents(w, env, observer, counters);
@@ -373,6 +388,7 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
         dt: ctx.dt,
         solids: driven,
         ...(snowCover !== undefined ? { snowCover } : {}),
+        ...(closures !== undefined ? { closures } : {}),
       });
     },
     { phase: 'physics', name: 'ambient-agents', priority: 0 },
@@ -459,6 +475,11 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
     },
     setSolids(next) {
       solids = [...next];
+    },
+    setClosures(next) {
+      const made = new Closures(network, next);
+      closures = made.empty ? undefined : made;
+      closing = closures !== undefined;
     },
     policy: effectivePolicy,
     stats() {

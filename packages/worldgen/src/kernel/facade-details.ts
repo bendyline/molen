@@ -21,6 +21,8 @@ export interface FacadeDetailWindow {
   floor: number;
   bay: number;
   storefront?: boolean;
+  /** Its head is an arch, whose own surround stands over it. */
+  arched?: boolean;
 }
 
 /** Shared by all edges of one building, keeping ornament bounded even on huge outlines. */
@@ -477,10 +479,18 @@ export function buildFacadeDetails(
   let balconies = 0;
   for (const window of windows.slice(0, 40)) {
     const { s0, s1, y0, y1 } = window;
-    if (details.shutters && !window.storefront && input.windows?.style === 'punched')
+    // A front with an architectural style's ornament hangs its own (facade-ornament.ts), and its
+    // upper windows have hoods where another's have awnings.
+    if (
+      details.shutters &&
+      details.ornament === undefined &&
+      !window.storefront &&
+      input.windows?.style === 'punched'
+    )
       shutters(s0, s1, y0, y1);
     if (
       details.awnings &&
+      (details.ornament === undefined || window.floor === 0) &&
       room >= MIN_AWNING_DEPTH &&
       y1 + 0.25 < edge.top &&
       !blocked(s0 - 0.13, s1 + 0.13, y1 + 0.12, y1 + 0.28)

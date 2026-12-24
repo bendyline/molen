@@ -54,6 +54,19 @@ const area = z.union([
       .refine(([west, south, east, north]) => west < east && south < north, 'ordered bounds')
       .describe('WGS84 [west, south, east, north], at most 2000 m a side; the frame is north up.'),
   }),
+  z.strictObject({
+    line: z
+      .array(z.tuple([longitude, latitude]))
+      .min(2)
+      .max(MAP_OVERRIDE_LIMITS.corridorPoints)
+      .describe(
+        'A corridor: [longitude, latitude] points it runs along, at most 5000 m across; ending where it starts makes a loop. The frame is north up, its origin in the middle of the bounds.',
+      ),
+    width: finite
+      .min(MAP_OVERRIDE_LIMITS.corridorWidth[0])
+      .max(MAP_OVERRIDE_LIMITS.corridorWidth[1])
+      .describe('Meters from edge to edge, 1 to 200.'),
+  }),
 ]);
 
 const clear = z.strictObject({
@@ -395,7 +408,7 @@ export function registerMapOverridesSchema(): void {
       id: 'molen/map-overrides@1',
       title: 'Map overrides',
       description:
-        'Rectangles of the mapped world to clear, with the buildings, models and props a host places there instead.',
+        'Rectangles of the mapped world, or the ground along a line, to clear, with the buildings, models and props a host places there instead.',
       docsRef: 'guide/earth-view.md',
       examples: [MAP_OVERRIDES_EXAMPLE],
     },

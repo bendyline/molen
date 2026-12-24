@@ -9,6 +9,9 @@ import type {
 import { doorSpot, planStoop, type StoopWall } from './stoops';
 import type { BuildingRequest, HeightSampler, Vec2, Vec3 } from './types';
 
+/** What a wall off the street costs a door that could open onto it, over any gain in length. */
+const OFF_STREET = 40;
+
 /** Structural access only. This deliberately does not run a layout algorithm. */
 export function createInteriorSite(
   request: BuildingRequest,
@@ -21,6 +24,8 @@ export function createInteriorSite(
   /** Edges that take no opening: cut seams and party walls. */
   seams?: ReadonlySet<number>,
   storeys?: InteriorStorey[],
+  /** Edges that face a street: with nothing else to lead there, the door opens onto one. */
+  streetward?: ReadonlySet<number>,
 ): InteriorSite | undefined {
   // Cut pieces do not describe a complete navigable space; elevated parts need vertical access.
   if (request.clipped || (request.minHeight ?? 0) > 0 || ceiling - floor < 2.35) return undefined;
@@ -55,7 +60,9 @@ export function createInteriorSite(
     const spot = doorSpot(wall, width, target, floor, groundAt, slide);
     const score = anchor
       ? distancePointToSegment(anchor, a, b) + spot.cost
-      : spot.cost - Math.min(length, 25);
+      : spot.cost -
+        Math.min(length, 25) +
+        (streetward !== undefined && !streetward.has(edge) ? OFF_STREET : 0);
     if (!best || score < best.score) best = { wall, width, center: spot.center, score };
   }
   if (!best) return undefined;

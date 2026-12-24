@@ -1,0 +1,586 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.world.ottoman_house",
+  "title": "Ottoman town house",
+  "doc": "Lath-and-plaster or boarded upper storeys on projecting boxes over a stone ground floor, close rows of shuttered windows and wide tiled eaves: Istanbul, Safranbolu, Plovdiv, Ohrid, Berat. (1700-1910.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "apartments",
+      "commercial",
+      "office",
+      "retail",
+      "hotel",
+      "residential",
+      "civic",
+      "yes"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 2.76,
+      "max": 3.05
+    },
+    "heightFallback": [
+      {
+        "when": {
+          "areaMax": 140
+        },
+        "levels": {
+          "min": 2,
+          "max": 3
+        }
+      },
+      {
+        "levels": {
+          "min": 2,
+          "max": 3
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.3,
+        "max": 0.4
+      },
+      "exposeOnSlope": false
+    },
+    "wings": {
+      "split": "rectangles",
+      "maxWingSpan": 24,
+      "minWingArea": 16,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 2.91,
+      "max": 3.29
+    }
+  },
+  "roof": {
+    "perWing": true,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 0.6,
+      "max": 0.9
+    },
+    "complexFootprint": "wings",
+    "choices": [
+      {
+        "type": "hip",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 18,
+          "max": 25
+        }
+      }
+    ],
+    "fallback": "hipped",
+    "partyRidge": "between"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 1.9,
+        "max": 2.09
+      },
+      "cornerMargin": 0.35
+    },
+    "windows": {
+      "style": "punched",
+      "width": {
+        "min": 0.9,
+        "max": 1
+      },
+      "height": {
+        "min": 1.52,
+        "max": 1.68
+      },
+      "sill": {
+        "min": 0.55,
+        "max": 0.65
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.51,
+          "max": 0.69
+        }
+      },
+      "floorLines": false
+    },
+    "details": {
+      "entrance": {
+        "width": 1.05,
+        "height": 2.4,
+        "style": "single"
+      },
+      "ornament": {
+        "heads": {
+          "principal": [
+            "lintel"
+          ],
+          "upper": [
+            "lintel"
+          ]
+        },
+        "belts": "ground",
+        "oriels": {
+          "form": "box",
+          "every": 2,
+          "depth": 0.8,
+          "from": "first",
+          "probability": 0.85
+        },
+        "portal": "arch"
+      }
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.stucco",
+          "weight": 5,
+          "palette": "wall_stucco",
+          "uvScale": [
+            3,
+            2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stucco",
+          "weight": 3,
+          "palette": "wall_stucco_2",
+          "uvScale": [
+            3,
+            2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+          "weight": 3,
+          "palette": "wall_wood_weatherboard",
+          "uvScale": [
+            2,
+            1.25
+          ]
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        1.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.tile_barrel",
+          "weight": 3,
+          "palette": "roof_tile_barrel",
+          "uvScale": [
+            2,
+            2.4
+          ]
+        }
+      ],
+      "palette": "roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        4,
+        4
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "dressing",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false,
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_casement",
+          "weight": 1
+        }
+      ]
+    },
+    "flatRoof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 1
+        }
+      ],
+      "palette": "flat_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        6,
+        6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#edeff3",
+          "weight": 11.4
+        },
+        {
+          "color": "#e6e7e8",
+          "weight": 11.4
+        },
+        {
+          "color": "#f1f4fa",
+          "weight": 11.4
+        },
+        {
+          "color": "#dfe0e1",
+          "weight": 11.4
+        },
+        {
+          "color": "#d7a981",
+          "weight": 3.9
+        },
+        {
+          "color": "#d39d72",
+          "weight": 3.9
+        },
+        {
+          "color": "#e0c19b",
+          "weight": 3.9
+        },
+        {
+          "color": "#c9936e",
+          "weight": 3.9
+        },
+        {
+          "color": "#e7d4b5",
+          "weight": 3.9
+        },
+        {
+          "color": "#d4b7a1",
+          "weight": 3.9
+        },
+        {
+          "color": "#e3ddd1",
+          "weight": 3.9
+        },
+        {
+          "color": "#a58d74",
+          "weight": 9.1
+        },
+        {
+          "color": "#8f7864",
+          "weight": 9.1
+        },
+        {
+          "color": "#b79c80",
+          "weight": 9.1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#c49173",
+          "weight": 16.7
+        },
+        {
+          "color": "#bb866b",
+          "weight": 16.7
+        },
+        {
+          "color": "#b37b62",
+          "weight": 16.7
+        },
+        {
+          "color": "#cc9e82",
+          "weight": 16.7
+        },
+        {
+          "color": "#b68c78",
+          "weight": 16.7
+        },
+        {
+          "color": "#a3735d",
+          "weight": 16.7
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#dfd7c2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b4aa93",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco": {
+      "entries": [
+        {
+          "color": "#edeff3",
+          "weight": 1
+        },
+        {
+          "color": "#e6e7e8",
+          "weight": 1
+        },
+        {
+          "color": "#f1f4fa",
+          "weight": 1
+        },
+        {
+          "color": "#dfe0e1",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco_2": {
+      "entries": [
+        {
+          "color": "#d7a981",
+          "weight": 1
+        },
+        {
+          "color": "#d39d72",
+          "weight": 1
+        },
+        {
+          "color": "#e0c19b",
+          "weight": 1
+        },
+        {
+          "color": "#c9936e",
+          "weight": 1
+        },
+        {
+          "color": "#e7d4b5",
+          "weight": 1
+        },
+        {
+          "color": "#d4b7a1",
+          "weight": 1
+        },
+        {
+          "color": "#e3ddd1",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_wood_weatherboard": {
+      "entries": [
+        {
+          "color": "#a58d74",
+          "weight": 1
+        },
+        {
+          "color": "#8f7864",
+          "weight": 1
+        },
+        {
+          "color": "#b79c80",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "dressing": {
+      "entries": [
+        {
+          "color": "#6a5140",
+          "weight": 1
+        },
+        {
+          "color": "#57432f",
+          "weight": 1
+        },
+        {
+          "color": "#7d6450",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof_tile_barrel": {
+      "entries": [
+        {
+          "color": "#c49173",
+          "weight": 1
+        },
+        {
+          "color": "#bb866b",
+          "weight": 1
+        },
+        {
+          "color": "#b37b62",
+          "weight": 1
+        },
+        {
+          "color": "#cc9e82",
+          "weight": 1
+        },
+        {
+          "color": "#b68c78",
+          "weight": 1
+        },
+        {
+          "color": "#a3735d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.03,
+        "lightness": 0.045
+      }
+    },
+    "flat_roof": {
+      "entries": [
+        {
+          "color": "#6b7076",
+          "weight": 1
+        },
+        {
+          "color": "#5e6369",
+          "weight": 1
+        },
+        {
+          "color": "#7b7d7f",
+          "weight": 1
+        },
+        {
+          "color": "#53585d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape"
+        ]
+      }
+    ]
+  }
+}

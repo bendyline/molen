@@ -1,0 +1,493 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.world.roshan_house",
+  "title": "Red Sea roshan house",
+  "doc": "Coral stone under lime plaster, its front hung with stacked bays of carved teak lattice: old Jeddah, Yanbu, Suakin, Massawa, Suez, and the old streets of Cairo and Basra. (1750-1935.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "apartments",
+      "commercial",
+      "office",
+      "retail",
+      "hotel",
+      "residential",
+      "civic",
+      "yes"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 3.52,
+      "max": 3.89
+    },
+    "heightFallback": [
+      {
+        "when": {
+          "areaMax": 140
+        },
+        "levels": {
+          "min": 3,
+          "max": 4
+        }
+      },
+      {
+        "levels": {
+          "min": 3,
+          "max": 5
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.3,
+        "max": 0.4
+      },
+      "exposeOnSlope": false
+    },
+    "wings": {
+      "split": "none",
+      "maxWingSpan": 20,
+      "minWingArea": 5,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 3.95,
+      "max": 4.45
+    }
+  },
+  "roof": {
+    "perWing": false,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 0,
+      "max": 0
+    },
+    "complexFootprint": "flat",
+    "choices": [
+      {
+        "type": "flat",
+        "weight": 1,
+        "parapet": {
+          "height": {
+            "min": 1,
+            "max": 1.4
+          },
+          "thickness": 0.35,
+          "of": "wall"
+        }
+      }
+    ],
+    "fallback": "flat"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 2.8,
+        "max": 3.08
+      },
+      "cornerMargin": 0.6
+    },
+    "windows": {
+      "style": "punched",
+      "width": {
+        "min": 1.23,
+        "max": 1.37
+      },
+      "height": {
+        "min": 2.09,
+        "max": 2.31
+      },
+      "sill": {
+        "min": 0.46,
+        "max": 0.54
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.34,
+          "max": 0.46
+        }
+      },
+      "floorLines": false
+    },
+    "details": {
+      "entrance": {
+        "width": 1.5,
+        "height": 2.8,
+        "style": "double"
+      },
+      "ornament": {
+        "heads": {
+          "principal": [
+            "none"
+          ],
+          "upper": [
+            "none"
+          ]
+        },
+        "oriels": {
+          "form": "box",
+          "every": 2,
+          "depth": 0.7,
+          "from": "first",
+          "probability": 1
+        },
+        "screens": {
+          "form": "lattice",
+          "depth": 0.2
+        },
+        "portal": "arch"
+      }
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.plaster_lime",
+          "weight": 6,
+          "palette": "wall_plaster_lime",
+          "uvScale": [
+            2,
+            2
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stucco",
+          "weight": 3,
+          "palette": "wall_stucco",
+          "uvScale": [
+            3,
+            2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stone_limestone",
+          "weight": 2,
+          "palette": "wall_stone_limestone",
+          "uvScale": [
+            2.4,
+            1.6
+          ]
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        1.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 1
+        }
+      ],
+      "palette": "flat_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        6,
+        6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "dressing",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false,
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_louvre",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#f0f0f3",
+          "weight": 13.6
+        },
+        {
+          "color": "#e7e6e6",
+          "weight": 13.6
+        },
+        {
+          "color": "#ebe8e2",
+          "weight": 13.6
+        },
+        {
+          "color": "#dedcd9",
+          "weight": 13.6
+        },
+        {
+          "color": "#edeff3",
+          "weight": 6.8
+        },
+        {
+          "color": "#e6e7e8",
+          "weight": 6.8
+        },
+        {
+          "color": "#f1f4fa",
+          "weight": 6.8
+        },
+        {
+          "color": "#dfe0e1",
+          "weight": 6.8
+        },
+        {
+          "color": "#e6d9c0",
+          "weight": 9.1
+        },
+        {
+          "color": "#dccdb0",
+          "weight": 9.1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#a2a69e",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#dfd7c2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b4aa93",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "wall_plaster_lime": {
+      "entries": [
+        {
+          "color": "#f0f0f3",
+          "weight": 1
+        },
+        {
+          "color": "#e7e6e6",
+          "weight": 1
+        },
+        {
+          "color": "#ebe8e2",
+          "weight": 1
+        },
+        {
+          "color": "#dedcd9",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco": {
+      "entries": [
+        {
+          "color": "#edeff3",
+          "weight": 1
+        },
+        {
+          "color": "#e6e7e8",
+          "weight": 1
+        },
+        {
+          "color": "#f1f4fa",
+          "weight": 1
+        },
+        {
+          "color": "#dfe0e1",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stone_limestone": {
+      "entries": [
+        {
+          "color": "#e6d9c0",
+          "weight": 1
+        },
+        {
+          "color": "#dccdb0",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "dressing": {
+      "entries": [
+        {
+          "color": "#7a5236",
+          "weight": 1
+        },
+        {
+          "color": "#8a6242",
+          "weight": 1
+        },
+        {
+          "color": "#5d4230",
+          "weight": 1
+        },
+        {
+          "color": "#4f6e62",
+          "weight": 1
+        },
+        {
+          "color": "#5f7f92",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "flat_roof": {
+      "entries": [
+        {
+          "color": "#6b7076",
+          "weight": 1
+        },
+        {
+          "color": "#5e6369",
+          "weight": 1
+        },
+        {
+          "color": "#7b7d7f",
+          "weight": 1
+        },
+        {
+          "color": "#53585d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape"
+        ]
+      }
+    ]
+  }
+}

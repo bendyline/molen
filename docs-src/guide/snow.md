@@ -117,6 +117,18 @@ A cycle on runners also lies on the slope across it, where a wheeled cycle balan
 its tire line: `vehicleState.roll` follows the ground under the skis, and the standing rider's
 pose stays plumb over them.
 
+Runners leave the ground. A rider's legs (or a sled's springs) follow snow that drops away for up to
+0.35 m (`vehicleState.floating`), which takes up the small breaks between a height map's points;
+past that they are in the air, `grounded` is false, and they fly with the climb the lip gave them.
+Landing matters by how hard they meet the slope they come down on, straight into it: a long drop
+onto a matching slope is soft, and about 3 m to the flat is not. Above 7.5 m/s, or landing turned
+well across their path, or hitting something at more than 4 m/s, a skier or snowboarder falls:
+`vehicleState.fallen` is set, they go over on their side, slide to a stop without steering, and are
+up again 1.1 s later. A snowmobile does not fall.
+
+Steep ground is not a wall to runners. They lie on it as steep as `maxSlope` allows and slide on
+down; only a step up stops them.
+
 ## The three rides
 
 The `molen.entities` pack carries three types, drivable through `installVehicles` like any
@@ -183,7 +195,8 @@ view.setWeather(undefined);                                       // clear skies
 ```
 
 That one call reaches the sky, the view's simulation (so cars slip and bog down and runners
-glide), its ground and paving materials, the walker's pace and the pace of the host's
+glide), its ground and paving materials, the grass standing in it (tufts sink by its depth), the
+walker's pace and the pace of the host's
 [actors](earth-view.md#actors-companions-and-npcs). On mapped roads and footways the walker and
 cars meet the ploughed depth; off them, and where the map is empty, the full depth.
 `view.vehicleStatus()` adds `snowDepth` and `stuck` for a car, and `EarthVehicles.snow` reports

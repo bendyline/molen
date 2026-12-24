@@ -143,7 +143,8 @@ pinpoint errors with did-you-mean hints for palette names. The sections:
   back to flat (with a parapet when the choice has one) or, for small irregular plans, a skillion.
   A parapet is drawn no taller than 0.9 m (`MAX_PARAPET_HEIGHT`) whatever the choice asks for, so
   a walker who lands on a flat roof can jump onto it and over; under a mapped `height` the wall
-  below keeps whatever the parapet gives up. With `fallback: 'hipped'` a footprint the chosen
+  below keeps whatever the parapet gives up. Its faces are trim, or the wall carried on up with
+  `of: 'wall'`; its coping is always trim. With `fallback: 'hipped'` a footprint the chosen
   pitched form cannot cover (an irregular plan, a block round a courtyard, a hall wider than
   `maxWingSpan`) takes slopes rising from every wall to a level deck instead of going flat, and
   under a `mansard` choice the slopes are the steep lower pitch. A plan too thin to inset keeps
@@ -200,6 +201,29 @@ geometry budget. Shared linear-filtered worldgen textures use mipmaps and anisot
 the entrance under a small canopy on two posts, 44 vertices, on the seeded `probability` share of
 the style's buildings). `paint` lists the colors a building paints its shutters and door leaf,
 one drawn per building; without it they take the trim darkened.
+
+`facade.details.ornament` holds what makes an architectural style: window `heads` (cornices,
+pediments, arched hoods), `arches`, a `ground` floor of arcades or shops, `rustication`,
+`quoins`, a giant `order` of pilasters or columns, `belts`, a `cornice` with dentils, modillions
+or brackets, a balustraded `parapet`, a `pediment`, a columned `portico`, a stepped or curved
+`gable`, `dormers`, `oriels`, `balconies` of iron or stone, vertical `piers`, sun `screens`, a
+`portal` and a corner `turret`. Each is fitted to the building's own bays and storeys and drawn in
+its trim, or in its wall's stone with `material: "wall"`. A list is a choice made once per building
+and a `probability` a share of buildings, so one style is a street of different houses. Ornament is
+part of `facade-bands`: near buildings have it and simplified ones do not. One building spends
+1,200 to 9,000 vertices on it by the length of its fronts, and a row that does not fit is left out
+whole. It dresses the building's fronts, its longer free walls; a request's `streetEdges` names the
+outline edges that face a street, and then the walls behind stay plain. A narrow plot reads by the
+same rules as a wide one: a front too short for the style's bay takes one bay drawn in to fit, a row
+of pilasters or piers has one at each end, and the door of a front two windows wide, or of one with
+`oriels` from the ground, stands in a bay of its own beside them. On falling ground a front that
+stands more than about half a storey below the building's level floor has its ground floor, shops and
+door at its own street, with the storeys between dressed as upper ones; a front with an interior's real
+door in it keeps the floor that door opens from.
+
+A request's `setting` names the surroundings a building stands in, for rules to match with
+`when.setting`. The Earth binding sets `core` in a dense town centre and `downtown` in the
+[middle of a city its catalog lists](regional-world.md#architectural-styles-by-place).
 
 A request's `partyEdges` names the outline edges it shares with a neighbouring building. The
 walls are built, since neighbours differ in height, but take no windows, bands, ornament,
@@ -991,8 +1015,8 @@ before; the cost is a few arithmetic operations per container pixel.
 
 What it reads as: from the air a terminal's colored stripes, its lanes and its row of cranes, and
 from a truck lane walls of boxes and gantries against the sky (Shinagawa, Tokyo, mapped with no
-land use; Harbor Island, Seattle, mapped `industrial`). Limits: boxes are drawn, not solid, so a
-walker passes through stacks and crane legs; a host that passes no `around` leaves ground beyond
+land use; Harbor Island, Seattle, mapped `industrial`). Stacks and crane legs are solid to walkers
+and vehicles, as every box placement is. Limits: a host that passes no `around` leaves ground beyond
 its tile from a quay (more than the source's clip buffer away) paved; a quay two tiles away is
 never read (a zoom-15 tile spans the 420 m reach up to about 68° of latitude); coarser tiles draw
 no containers.

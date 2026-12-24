@@ -16,6 +16,8 @@ import { scatterRequestFromTile, semanticTileToBatch } from '../src/kernel/seman
 import { worldgenTileBudgetForQuality } from '../src/kernel/tile-budgets';
 import { loadDefaultAtlas, loadDefaultPack } from './helpers/pack';
 
+// Loaded once and outside a test's time limit: a thousand style documents.
+const [pack, atlas] = await Promise.all([loadDefaultPack(), loadDefaultAtlas()]);
 const json = async (name: string) =>
   JSON.parse(await readFile(new URL(`../../../content/ecology/${name}`, import.meta.url), 'utf8'));
 const catalog = regionalCatalogSchema.parse(await json('regional.catalog.json'));
@@ -286,7 +288,6 @@ describe('wild plants on paved ground', () => {
   });
 
   it("stands no wild trees on a Tokyo container yard's unmapped ground", async () => {
-    const pack = await loadDefaultPack();
     // Shinagawa's container terminal: no land use mapped, 40-50% built by the settlement layer.
     const [x, z] = projectWgs84(139.7585, 35.6235);
     const size = 250;
@@ -321,7 +322,6 @@ describe('wild plants on paved ground', () => {
   });
 
   it('guesses no garden round a shed on a paved yard nobody mapped', async () => {
-    const [pack, atlas] = await Promise.all([loadDefaultPack(), loadDefaultAtlas()]);
     const regions = createRegionResolver(atlas, { metersPerUnit: 1 });
     const [x, z] = projectWgs84(139.7585, 35.6235);
     const geom = {

@@ -121,7 +121,15 @@ describe('party walls', () => {
     const batch = adapt(street(), 'library.britain');
     const row = batch.filter((b) => b.labels.includes(ATTACHED_LABEL));
     expect(row).toHaveLength(5);
-    expect(row.every((b) => /\.regional\.atlantic\.attached/.test(b.style ?? ''))).toBe(true);
+    // The region's own row house, or one of the terraces Britain's streets are known by.
+    expect(
+      row.every((b) =>
+        /\.regional\.atlantic\.attached|\.world\.(victorian|georgian)_terrace|\.world\.(regency_stucco|postwar_modern|contemporary_infill)$/.test(
+          b.style ?? '',
+        ),
+      ),
+      row.map((b) => b.style).join(' '),
+    ).toBe(true);
     expect(row.map((b) => b.partyEdges?.length)).toEqual([1, 2, 2, 2, 1]);
     const free = batch.find((b) => !b.labels.includes(ATTACHED_LABEL));
     expect(free?.partyEdges).toBeUndefined();
@@ -173,7 +181,8 @@ describe('a building is its region’s before it is anything else', () => {
     ];
     const batch = adapt(tile, 'library.greece', true);
     const taverna = batch.find((b) => b.storefronts?.some((s) => s.identity === 'poi:500'));
-    expect(taverna?.style).toMatch(/\.regional\.mediterranean\.attached/);
+    // Its own building: the family's row house, or a style Greek streets are built in.
+    expect(taverna?.style).toMatch(/\.regional\.mediterranean\.attached|\.world\./);
     expect(taverna?.storefronts).toHaveLength(1);
     expect(taverna?.appearance).toBeUndefined();
     const market = batch.find((b) => b.storefronts?.some((s) => s.identity === 'poi:501'));

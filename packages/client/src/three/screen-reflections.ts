@@ -17,6 +17,13 @@
 // light (display-curve.ts). What it does not show, behind the camera or something nearer, the sky's
 // map stands in for, as it did for everything.
 //
+// The search is long, and a shader with it is compiled whole even where a uniform turns it off. On
+// Windows, where browsers draw WebGL with Direct3D 11, its compiler fails on the terrain's water with
+// it ("internal error: compilation aborted unexpectedly"), and the page loses its context at the
+// first pond (2026-12-23). With 4 steps for its 24 it failed too. So the renderer leaves it out until a
+// host asks for reflections, and never puts it in where Direct3D draws, or might
+// (`screenReflectionsCompile`): there water, streets and glass keep the sky alone.
+//
 // Related: renderer.ts (`setScreenReflections`), sky-reflections.ts, reflection-probe.ts.
 
 import * as THREE from 'three';
@@ -282,6 +289,39 @@ ${seen(curve)}
 ${surface.own === true ? environment : reflecting}`,
   );
   return true;
+}
+
+const DIRECT3D = /Direct3D|D3D/i;
+/**
+ * Names that say what draws instead: ANGLE's other backends, Mesa's software and Apple's GPUs. The
+ * name of a GPU alone is not enough: Adreno is in Windows computers as well as phones.
+ */
+const NOT_DIRECT3D = /Vulkan|Metal|OpenGL|llvmpipe|\bApple\b/i;
+
+/**
+ * Whether the search can be put in the shaders of a WebGL context by this renderer name. Only where
+ * the name says that something other than Direct3D compiles them: getting it wrong costs the page its
+ * graphics context, and browsers may hide the name ("WebKit WebGL", "Mozilla") or make one up.
+ */
+export function screenReflectionsCompile(rendererName: string): boolean {
+  return !DIRECT3D.test(rendererName) && NOT_DIRECT3D.test(rendererName);
+}
+
+/**
+ * Let go of the programs of the marked materials under `root`, so that each is built again, by now
+ * with the search, when it is next drawn. Their keys do not say whether they have it.
+ */
+export function releaseReflectivePrograms(root: THREE.Object3D): void {
+  const marked = new Set<THREE.Material>();
+  root.traverse((object) => {
+    const material = (object as THREE.Mesh).material as
+      | THREE.Material
+      | THREE.Material[]
+      | undefined;
+    for (const one of Array.isArray(material) ? material : [material])
+      if (one?.userData.molenScreenReflections !== undefined) marked.add(one);
+  });
+  for (const material of marked) material.dispose();
 }
 
 const now = new THREE.Matrix4();

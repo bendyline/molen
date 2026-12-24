@@ -320,7 +320,14 @@ pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [b
 
 `renderer.setScreenReflections({ strength, reach, roughness })` has water, wet streets and glass
 reflect the buildings and lights in the picture (WebGL), where they otherwise reflect the sky alone.
-It is a prototype, and off until a host sets it. `undefined` turns it off.
+It is a prototype, and off until a host sets it. `undefined` turns it off. Set it before the first
+frame if you want it: no material carries its code until then, and later the marked ones are built
+again.
+
+It does nothing where `renderer.screenReflectionsAvailable` is false: on WebGPU, and in any browser
+that draws WebGL with Direct3D, as Chrome, Edge and Firefox do on Windows. Direct3D's compiler fails on
+the terrain's water with the search, and the page would lose its graphics context. A browser that
+hides what draws it counts as one of those. The sky's reflections stay everywhere.
 
 | Field | Default | Meaning |
 | --- | --- | --- |

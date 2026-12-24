@@ -323,60 +323,72 @@ class Ghost implements EarthOverridePreview {
       return vertex;
     };
 
+    // Half the override's extents: what a scene without a footprint stands on.
     const [hx, hz] = resolved.half;
-    // The fill.
-    const cellsX = Math.max(1, Math.min(MAX_FILL_CELLS, Math.ceil((hx * 2) / FILL_STEP)));
-    const cellsZ = Math.max(1, Math.min(MAX_FILL_CELLS, Math.ceil((hz * 2) / FILL_STEP)));
-    const grid: number[] = [];
-    for (let j = 0; j <= cellsZ; j++)
-      for (let i = 0; i <= cellsX; i++) {
-        const [x, z] = place(-hx + (2 * hx * i) / cellsX, -hz + (2 * hz * j) / cellsZ);
-        grid.push(draped('fill', x, z, FILL_LIFT));
-      }
-    for (let j = 0; j < cellsZ; j++)
-      for (let i = 0; i < cellsX; i++) {
-        const at = j * (cellsX + 1) + i;
-        mesh('fill').quad(
-          grid[at] as number,
-          grid[at + 1] as number,
-          grid[at + cellsX + 2] as number,
-          grid[at + cellsX + 1] as number,
-        );
-      }
-    // The edge: a ribbon inside it and a low wall above it.
-    const corners: [number, number][] = [
-      [-hx, -hz],
-      [hx, -hz],
-      [hx, hz],
-      [-hx, hz],
-    ];
-    for (let c = 0; c < 4; c++) {
-      const [ax, az] = corners[c] as [number, number];
-      const [bx, bz] = corners[(c + 1) % 4] as [number, number];
-      const length = Math.hypot(bx - ax, bz - az);
-      const steps = Math.max(1, Math.ceil(length / EDGE_STEP));
-      // The corners run clockwise seen from above (+x east, +z south), so (-dz, dx) points in.
-      const inward = Math.min(RIBBON_WIDTH, hx, hz);
-      const nx = -(bz - az) / length;
-      const nz = (bx - ax) / length;
-      let previous: [number, number, number, number] | undefined;
-      for (let s = 0; s <= steps; s++) {
-        const t = s / steps;
-        const px = ax + (bx - ax) * t;
-        const pz = az + (bz - az) * t;
-        const ix = px + nx * inward;
-        const iz = pz + nz * inward;
-        const [ex, ez] = place(px, pz);
-        const [jx, jz] = place(ix, iz);
-        const outer = draped('ribbon', ex, ez, RIBBON_LIFT);
-        const inner = draped('ribbon', jx, jz, RIBBON_LIFT);
-        const low = draped('wall', ex, ez, RIBBON_LIFT);
-        const high = draped('wall', ex, ez, WALL_HEIGHT);
-        if (previous !== undefined) {
-          mesh('ribbon').quad(previous[0], outer, inner, previous[1]);
-          mesh('wall').quad(previous[2], low, high, previous[3]);
+    for (const part of resolved.parts) {
+      const corridor = resolved.parts.length > 1 || part.ring.length > 4;
+      const [wide, deep] = part.half;
+      // The part's own frame, meters, to world X/Z.
+      const on = (x: number, z: number): [number, number] => [
+        (part.origin[0] + part.axisX[0] * x + part.axisZ[0] * z) * k,
+        (part.origin[1] + part.axisX[1] * x + part.axisZ[1] * z) * k,
+      ];
+      // The fill.
+      const cellsX = Math.max(1, Math.min(MAX_FILL_CELLS, Math.ceil((wide * 2) / FILL_STEP)));
+      const cellsZ = Math.max(1, Math.min(MAX_FILL_CELLS, Math.ceil((deep * 2) / FILL_STEP)));
+      const grid: number[] = [];
+      for (let j = 0; j <= cellsZ; j++)
+        for (let i = 0; i <= cellsX; i++) {
+          const [x, z] = on(-wide + (2 * wide * i) / cellsX, -deep + (2 * deep * j) / cellsZ);
+          grid.push(draped('fill', x, z, FILL_LIFT));
         }
-        previous = [outer, inner, low, high];
+      for (let j = 0; j < cellsZ; j++)
+        for (let i = 0; i < cellsX; i++) {
+          const at = j * (cellsX + 1) + i;
+          mesh('fill').quad(
+            grid[at] as number,
+            grid[at + 1] as number,
+            grid[at + cellsX + 2] as number,
+            grid[at + cellsX + 1] as number,
+          );
+        }
+      // The edge: a ribbon inside it and a low wall above it.
+      const corners: [number, number][] = [
+        [-wide, -deep],
+        [wide, -deep],
+        [wide, deep],
+        [-wide, deep],
+      ];
+      for (let c = 0; c < 4; c++) {
+        // The segments of a corridor run into each other: only their long sides are its edge.
+        if (corridor && c % 2 === 0) continue;
+        const [ax, az] = corners[c] as [number, number];
+        const [bx, bz] = corners[(c + 1) % 4] as [number, number];
+        const length = Math.hypot(bx - ax, bz - az);
+        const steps = Math.max(1, Math.ceil(length / EDGE_STEP));
+        // The corners run clockwise seen from above (+x east, +z south), so (-dz, dx) points in.
+        const inward = Math.min(RIBBON_WIDTH, wide, deep);
+        const nx = -(bz - az) / length;
+        const nz = (bx - ax) / length;
+        let previous: [number, number, number, number] | undefined;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const px = ax + (bx - ax) * t;
+          const pz = az + (bz - az) * t;
+          const ix = px + nx * inward;
+          const iz = pz + nz * inward;
+          const [ex, ez] = on(px, pz);
+          const [jx, jz] = on(ix, iz);
+          const outer = draped('ribbon', ex, ez, RIBBON_LIFT);
+          const inner = draped('ribbon', jx, jz, RIBBON_LIFT);
+          const low = draped('wall', ex, ez, RIBBON_LIFT);
+          const high = draped('wall', ex, ez, WALL_HEIGHT);
+          if (previous !== undefined) {
+            mesh('ribbon').quad(previous[0], outer, inner, previous[1]);
+            mesh('wall').quad(previous[2], low, high, previous[3]);
+          }
+          previous = [outer, inner, low, high];
+        }
       }
     }
 
