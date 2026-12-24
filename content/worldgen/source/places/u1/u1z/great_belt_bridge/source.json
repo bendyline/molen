@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_belt_bridge",
+  "kind": "static-structure",
+  "title": "Great Belt Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_belt_bridge",
+        "output": "assets/places/u1/u1z/great_belt_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e413d5572ceda6ca6b2708f53961539116f14883674105ba31b2570e7de428b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_belt_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

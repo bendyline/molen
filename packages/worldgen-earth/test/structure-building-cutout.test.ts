@@ -130,6 +130,38 @@ describe('explicit landmark building cutouts', () => {
     expect(result.buildings[1]).toBe(source.buildings[2]);
     expect(source.buildings).toHaveLength(3);
   });
+  it('drops the slivers a cutout leaves of a generalized building, and only those', () => {
+    // A block 60 m wide whose simplified outline strays 1 m past the model on three sides, with a
+    // 12 m wing on the fourth; the tile is 200 m, so 0.005 of it is 1 m.
+    const sliver = { id: 'tower', height: 500, polygons: [{ outer: rect(0.2, 0.2, 0.5, 0.5) }] };
+    const winged = { id: 'winged', height: 90, polygons: [{ outer: rect(0.6, 0.2, 0.96, 0.5) }] };
+    const wall = { id: 'wall', height: 4, polygons: [{ outer: rect(0.1, 0.9, 0.9, 0.905) }] };
+    const source = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [sliver, winged, wall],
+    };
+    const masks = [{ outlines: [rect(41, 41, 99, 99)] }, { outlines: [rect(121, 39, 180, 101)] }];
+    const coarse = withoutBuildingCutouts(
+      { ...source, buildingsGeneralized: true },
+      context,
+      masks,
+    ).buildings;
+    expect(coarse.map((b) => b.id)).toEqual(['winged', 'wall']);
+    // The 1 m strip west of the mask goes; the wing east of it stays, as does the untouched wall.
+    expect(coarse[0]?.polygons).toHaveLength(1);
+    expect(polygonArea(coarse[0]?.polygons[0] as { outer: [number, number][] })).toBeCloseTo(
+      0.06 * 0.3,
+      9,
+    );
+    expect(coarse[1]).toBe(wall);
+    // Exact outlines are what the map says: nothing of theirs is dropped.
+    const exact = withoutBuildingCutouts(source, context, masks).buildings;
+    expect(exact.map((b) => [b.id, b.polygons.length])).toEqual([
+      ['tower', 1],
+      ['winged', 2],
+      ['wall', 1],
+    ]);
+  });
   it('measures all components and holes, without counting overlapping masks twice', () => {
     const source = {
       ...createEmptyTerrainSemanticTile(),

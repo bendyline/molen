@@ -69,7 +69,7 @@ a steady slope. With none they hold a straight line to their 38 m/s limit.
   stop on the brake, pole along the flat and scrape to a stop on bare ground.
 - `packages/entities/test/fleet.test.ts` and `test/cycles.test.ts` cover them with the rest of
   the fleet, with snow lying for the types on runners.
-- `packages/kernel/test/vehicle-snow.test.ts` covers the solver: grip, depth drag, cars held by
+- `packages/kernel/test/vehicle-snow.test.ts` covers the solver: grip, depth drag, jumps and falls, cars held by
   deep snow, ploughed roads, runners.
 - Seen with a rider in the Earth view example on Mount Rainier's north-east side
   (`?package=terrain/seattle-bellevue-sammamish/terrain-package.json&lat=46.8785&lon=-121.708&snow=2000`,

@@ -1,0 +1,380 @@
+{
+  "id": "natural_history_museum_vienna",
+  "planId": "natural_history_museum_vienna",
+  "title": "Natural History Museum, Vienna",
+  "assetId": "molen.worldgen.structure.natural_history_museum_vienna",
+  "wikidataId": "Q688704",
+  "category": "landmark",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.3599305,
+    "latitude": 48.2051354
+  },
+  "visualBrief": "The Naturhistorisches Museum by Gottfried Semper and Carl von Hasenauer, 1871-91, twin of the Kunsthistorisches Museum across Maria-Theresien-Platz: a long Renaissance Revival palace round two courts, arched windows between engaged columns over a rusticated base, three doors between coupled columns under an inscribed attic, statues along the balustrade, and an eight-sided drum and ribbed slate dome with a bronze Helios among four open turrets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/natural_history_museum_vienna/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/11187",
+    "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_Vienna.jpg",
+    "https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_-_Aufnahme_Orthocopter.JPG",
+    "https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_Wien_Kuppel_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_R%C3%BCckseite.JPG",
+    "https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_Wien_19.09.20_JM.jpg",
+    "https://commons.wikimedia.org/wiki/File:MuseumsQuartier_Dach_02.jpg",
+    "https://en.wikipedia.org/wiki/Natural_History_Museum,_Vienna",
+    "https://en.wikipedia.org/wiki/Kunsthistorisches_Museum"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: 169.4 m by 70 m, two courts of 50 by 20.8 m, dome octagon 17.9 m across, four turrets 5.3 m square, column stands on the sides and rear",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Front, scaled to the mapped width of its middle pavilion and drum: belt 13.9 m, main cornice 26.4 m, balustrade 27.9 m, attic 32.4 m, drum cornice 43.7 m, foot of the dome 45.4 m, lantern 54 m, Helios 58.7 to 62 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_Vienna.jpg"
+    },
+    {
+      "fact": "Dome 8.8 m high on an octagon of 17.4 m, turrets to 43 m, scaled to the mapped drum",
+      "source": "https://commons.wikimedia.org/wiki/File:Naturhistorisches_Museum_Wien_Kuppel_2009.jpg"
+    },
+    {
+      "fact": "Mapped heights: building 30 m, dome 54 m, turrets 43 m",
+      "source": "https://www.openstreetmap.org/relation/11187"
+    },
+    {
+      "fact": "Published: about 170 m by 70 m, dome 65 m high",
+      "source": "https://en.wikipedia.org/wiki/Natural_History_Museum,_Vienna"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 180.4,
+    "anchor": [
+      16.3599305,
+      48.2051354
+    ],
+    "heading": 0.729548,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      16.3585266,
+      48.2044898,
+      16.3609693,
+      48.2060482
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -88.4,
+          -57.4
+        ],
+        [
+          -15.4,
+          -57.4
+        ],
+        [
+          -15.4,
+          -58.6
+        ],
+        [
+          16.8,
+          -58.6
+        ],
+        [
+          16.8,
+          -57.4
+        ],
+        [
+          88,
+          -57.4
+        ],
+        [
+          88,
+          17.2
+        ],
+        [
+          67.4,
+          17.2
+        ],
+        [
+          67.4,
+          13.4
+        ],
+        [
+          17.2,
+          13.4
+        ],
+        [
+          17.2,
+          18
+        ],
+        [
+          -17.4,
+          18
+        ],
+        [
+          -17.4,
+          13.4
+        ],
+        [
+          -67.8,
+          13.4
+        ],
+        [
+          -67.8,
+          17.2
+        ],
+        [
+          -88.4,
+          17.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/11187",
+    "notes": "The origin is under the dome and +Z runs out through the doors to Maria-Theresien-Platz and the Kunsthistorisches Museum. The model replaces the mapped museum with its dome and turrets. The ground is leveled in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2e/natural_history_museum_vienna/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "copper": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        45,
+        18,
+        95
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "above",
+      "position": [
+        -120,
+        95,
+        110
+      ],
+      "lookAt": [
+        0,
+        18,
+        -15
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear",
+      "position": [
+        70,
+        22,
+        -120
+      ],
+      "lookAt": [
+        10,
+        20,
+        -30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "doors",
+      "position": [
+        14,
+        4,
+        44
+      ],
+      "lookAt": [
+        0,
+        14,
+        14
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs, not surveyed.",
+    "The court walls and the exact place of the roof lights are estimated.",
+    "Statues, reliefs and the inscription are simplified; the inscription is drawn as marks, not letters.",
+    "The ramps beside the steps are straight; the real ones curve."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -87.4000015258789,
+      -1.5,
+      -57.5
+    ],
+    "max": [
+      87.4000015258789,
+      62.599998474121094,
+      22.200000762939453
+    ]
+  },
+  "size": [
+    174.8000030517578,
+    64.0999984741211,
+    79.70000076293945
+  ],
+  "mesh": {
+    "triangles": 63974,
+    "vertices": 123344,
+    "materials": 5,
+    "bytes": 5211228,
+    "sha256": "sha256:729a5eb4a0551e13c261ee108a4025cb3e0434a44529bead518fc6eced69e1ab"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

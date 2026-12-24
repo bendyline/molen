@@ -201,6 +201,153 @@ them at load takes about 0.3 s in Node with the documents already read, up from 
 context (the page and each worker). The explorer's core style pack, which compresses its small
 documents together, grows from 2.17 MB to 2.35 MB.
 
+## December 2026: architectural styles by city
+
+The families say what a region's houses are made of. They had nothing to say of its town centres:
+a downtown block in Milan, Dublin or Oslo was the family's wall with punched windows, five storeys
+of it, where the street has giant orders, pedimented windows, rusticated arcades and balustrades.
+
+**What was added.**
+
+- An ornament kit in the worldgen kernel (`facade.details.ornament`): window heads, arches,
+  arcades and shopfronts, rustication, quoins, giant orders, belts, cornices with dentils,
+  modillions or brackets, balustrades, pediments, porticos, shaped gables, dormers, oriels, iron
+  and stone balconies, piers, sun screens, portals and corner turrets, fitted to the bays and
+  storeys a building has.
+- 86 styles made with it (`content/ecology/source/architecture-styles.mjs`), from the Italian
+  palazzo, the classical exchange, Haussmann, Gründerzeit and Georgian to Art Deco, panel housing,
+  Brutalism, the glass tower, the medina house, the haveli, the Straits shophouse, the shikumen
+  lane house and the Japanese pencil building.
+- Where they stand and in what proportion (`architecture-mix.mjs`): 128 mixes for 176 cities and
+  74 atlas regions, written to the regional catalog as `styleMixes` and `stylePlans`.
+- A dense centre told from the map (`setting: "core"`), and the walls that face a street
+  (`streetEdges`), so ornament is spent on the front and a court stays plain.
+
+**What the proportions rest on.** The age of a place's buildings, times what was built in each
+period. Ages come from the 2021 EU census for 32 mixes and the American Community Survey for 8; the
+other 88 are judgements, marked `estimate` in the source. Which styles each period built is a
+judgement everywhere: no survey counts buildings by style. Correct either in one place and
+regenerate.
+
+**Measured** on zoom-15 tiles of ten centres at High. Shares of all buildings: Paris 57%
+Haussmann and 13% older French classical; London 28% Georgian and 15% Victorian terraces; Dublin 24%
+Georgian, 12% Victorian terraces and 10% Edwardian baroque; Oslo 23% plain neoclassical and 22%
+Gründerzeit; Edinburgh 43% tenements; Milan 26% Umbertine, 12% postwar and 11% classical exchange;
+Vienna 28% Gründerzeit and 12% Ringstrasse palace; New York 34% brownstone rows and 13% Chicago
+commercial; Singapore 53% shophouses; Tokyo 76% its family's own houses. What stays plain in the
+European ones is mostly sheds and kiosks under 45 m². Every tile stayed in the vertex and material
+budgets it had. A detailed building costs 0.9 to 1.7 times what it did, so at one budget fewer are
+detailed (Dublin 233 to 176, London 113 to 88, Paris 74 to 63, Singapore 103 to 92, New York 63 to
+54, Milan 96 to 94). In the explorer, the minute after opening on central Milan built 76 tiles with
+the styles and 71 without. The regional catalog grew from 100 KB to 139 KB compressed.
+
+**Rules worth keeping.**
+
+- A row is drawn whole or not at all. A front whose columns or fins stop half way reads as broken;
+  one without them reads as plain. Members that do not all fit are set wider apart first.
+- Density alone does not make an old centre: Tokyo's suburbs are as built-up as Milan. Party walls,
+  storeys and size tell them apart.
+- A use moves into its city's architecture. A bank, a hotel or a ministry took one worldwide
+  exterior before; only stations, malls, halls and the like still do.
+
+**Still open.** Mapped roof shapes and construction dates are not in the basemap, so a street's
+period is a draw, not a fact, and neighbours of one real terrace may differ. A distant building shows its style's
+color and roof, not its ornament.
+
+## December 2026: the other continents
+
+The pass above was judged in ten centres, eight of them in Europe or New York. This one asked the same question
+everywhere else: is a building in the middle of Lagos, Lima or Hyderabad built like the city's?
+
+**Method.** One zoom-15 basemap tile of 142 centres outside Europe, run through the Earth adapter at
+High in Node, before and after, counting the style each building is given. *Plain* is the share left to
+the region's ordinary houses and blocks. A list of the 547 cities outside Europe with a million people
+(GeoNames) was held against the places the catalog knows. Nineteen centres were then looked at in the explorer.
+
+**What was wrong.**
+
+1. **483 of those 547 cities had no entry of their own.** They read a table written for their region,
+   countryside included, and that said mostly *plain*: 99% in Bamako, 91% in Old Delhi and
+   Kinshasa, 88% in Jeddah.
+2. **A centre was found only where the map was full.** The basemap has few of Old Delhi's or
+   Dakar's buildings, so the ground did not read as built up, and the plots invented to fill it were
+   the region's plain houses whatever the city, in Dakar mostly bungalows behind garden walls.
+3. **A slim tower took a low style.** Hong Kong had arcaded shophouses of thirty floors: a style had no
+   height it was built to.
+4. **Blocks of flats were read as in Europe.** In Seoul, Istanbul or São Paulo the ordinary block of nine
+   storeys or more is a tower among others.
+5. **Styles were missing**, most of them outside Europe.
+6. **Five faults of the first pass, in every city, Europe's included.** A style that named one
+   material in two sets of colors (red brick and yellow) was drawn only in the last set: 66 of
+   the 86 styles, so Chicago had no red brick and London's terraces were of one color. The door of a
+   house two windows wide stood in the middle and took both ground-floor windows, or the bay. A front narrower
+   than its style's bay had no window at all. A front of an odd number of bays had a pilaster at
+   one end and none at the other. And on a slope, or on rough elevation data as in Cairo, the shops and
+   arcades stood at the building's level floor, up to three storeys above the street.
+
+**What was added.**
+
+- 18 styles, 104 in all: San Francisco's bay Victorians, New England's triple-deckers, Montreal's plexes,
+  Toronto's bay-and-gables, Pueblo revival, Lima's box balconies, Valparaíso's painted sheet, Andean brick, the
+  brick-filled concrete frame, Curaçao's gables, the Red Sea roshan house, Armenian tuff, the
+  Soviet sun screen, the Tibetan house, the Dutch Indies house, the tong lau, and two residential towers (the
+  estate slab and the balcony tower). Thirteen regional houses the pack already had now stand in
+  town rows as well, among them Cartagena's, the Newari, Malagasy, Ethiopian and Bhutanese houses and the
+  Brazilian sobrado.
+- 101 groups of cities (`architecture-mix-cities.mjs`), 789 places; 1,004 with the first pass's.
+  Each has a `centre`, inside which it is downtown whatever the map shows, and unmapped lots there
+  are built in the city's styles at their height, in rows on the street.
+- The storeys each style was built to, and a plan for regions where flats are towers.
+- The five faults above, put right in the generator and the kernel.
+
+**Measured** (medians over each region's centres):
+
+| Region | Centres | Buildings read as a centre | Plain |
+| --- | --- | --- | --- |
+| Africa | 23 | 50% → 100% | 79% → 27% |
+| Middle East and Iran | 14 | 45% → 100% | 62% → 19% |
+| Caucasus, Central Asia, Siberia | 12 | 40% → 100% | 51.5% → 25% |
+| South Asia and the Himalaya | 12 | 64.5% → 100% | 76.5% → 16% |
+| Southeast Asia | 12 | 84.5% → 100% | 48.5% → 13.5% |
+| East Asia | 15 | 72% → 100% | 59% → 11% |
+| Australia, New Zealand, Pacific | 9 | 90% → 100% | 34% → 15% |
+| United States and Canada | 19 | 82% → 100% | 30% → 14% |
+| Latin America and the Caribbean | 26 | 70% → 100% | 51% → 13% |
+
+Over all 142 the plain share went from 55.0% to 16.0%. What leads now, as a share of all buildings on the
+tile: Armenian tuff 55% in Yerevan, Malagasy highland houses 68% in Antananarivo, Newari
+houses 69% in Kathmandu, roshan houses 34% in Jeddah, tong lau 47% in Hong Kong with
+68% of its towers estate slabs, mid-rises 51% in Osaka, villas 31% in Seoul,
+havelis 29% in Old Delhi, bay Victorians 53% in San Francisco, plexes 56% in
+Montreal, Pueblo revival 84% in Santa Fe, box-balcony houses 29% in Lima, painted sheet
+55% in Valparaíso, arcades 49% in Havana and gables 73% in Willemstad.
+
+The most still plain (percent): amman 99, denpasar 61, marrakesh 59, muscat 55, samarkand 47, asuncion 43, jeddah 41, accra 40, damascus 40, lagos 38, khartoum 37, nairobi 35, bamako 35, honolulu 35. Some of these are right: Amman's plain family is its limestone blocks,
+and the Marrakesh tile is the new town, outside the medina. The rest are towns whose ordinary streets are low plain houses.
+
+**What it costs.** Against the regions' plain houses alone, one vertex budget details fewer buildings: Old Delhi 485 to 148,
+Jeddah 223 to 155, Hong Kong 86 to 68, São Paulo 74 to 61, Lima 141 to 128, Milan 96 to 93, London 113 to 89. At the
+smallest budget São Paulo's tile, which had 28 detailed buildings, has none: its blocks are drawn with more
+storeys. The regional catalog grew from 139 KB to 176 KB compressed.
+
+**What the proportions rest on.** Ages are American Community Survey for 19 groups in the United States and
+the EU census for the 32 in Europe; the other 179 are judgements, marked `estimate`. No open census of building
+ages was found and read for a country outside those two, which is the first thing to correct. City positions are
+OpenStreetMap's (ODbL), populations GeoNames' (CC BY 4.0).
+
+**Rules worth keeping.**
+
+- A front starts at its street. Wherever the building's level floor is, its shops and its door belong at the pavement.
+- A share of blocks is a share of whole streets. A few percent of yards in a downtown is not a garden here and
+  there but one street that has nothing else.
+- A town the map has no buildings for still has a middle. Give a listed city a `centre` rather than wait for
+  the map to look dense.
+
+**Still open.** The footway in front of invented rows is reserved but not drawn, so in Dakar and Old Delhi they
+stand on bare ground. All the rows of one invented block are of one style. 94 of the 547 cities still read their
+region's table, 79 of them in China; Srinagar, which has houses of its own kind, is the one most worth adding. The
+ages outside Europe and the United States need census tables of their own.
+
 ## Still open
 
 Ordered by what a viewer would notice first.

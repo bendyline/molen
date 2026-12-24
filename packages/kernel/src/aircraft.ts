@@ -46,6 +46,15 @@ import {
 
 export { aircraftGear, type GearGeometry, type GearLeg } from './aircraft-gear';
 
+import {
+  GUIDED_BANK,
+  GUIDED_PITCH,
+  GUIDED_TURN,
+  type GuidedFlight,
+  guidedClimb,
+  guidedSpeed,
+  guidedTurnDivisor,
+} from './aircraft-guided';
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
 import {
@@ -191,8 +200,12 @@ export interface AircraftEnvironment extends AircraftContactEnvironment {
 function dot(a: readonly number[], b: readonly number[]): number {
   return (a[0] ?? 0) * (b[0] ?? 0) + (a[1] ?? 0) * (b[1] ?? 0) + (a[2] ?? 0) * (b[2] ?? 0);
 }
-/** Resolve the single-engine form as "main", or return an airplane's named engine bank. */
+/**
+ * Resolve the single-engine form as "main", or return an airplane's named engine bank: empty for a
+ * glider, a winged airplane that declares neither.
+ */
 export function aircraftEngines(spec: AircraftSpec): readonly AircraftNamedEngineSpec[] {
+  if (!spec.engine && !spec.engines && spec.airplane && !spec.poweredLift) return [];
   if ((spec.engine === undefined) === (spec.engines === undefined))
     throw new Error(`aircraft "${spec.label}" must supply exactly one of engine or engines`);
   if (spec.engine) return [{ ...spec.engine, id: 'main' }];
@@ -226,6 +239,62 @@ export function levelFlightAngleOfAttack(
     ((9.81 * spec.mass) / lift - airplane.flapLift * Number(flaps)) / airplane.liftSlope -
     airplane.camberAngle;
   return m.clamp(alpha, -airplane.stallAngle, airplane.stallAngle - airplane.camberAngle - 0.02);
+}
+/** An airplane's steady flight down an approach: how fast, how trimmed and at what power. */
+export interface AircraftApproach {
+  /** True airspeed, m/s. */
+  speed: number;
+  /** Angle of attack that carries the weight there, radians: the `pitchTrim` to fly it with. */
+  alpha: number;
+  /** Descent angle, radians below level. */
+  slope: number;
+  /** Power lever, 0..1, that holds the speed on that slope. */
+  power: number;
+}
+/**
+ * How an airplane flies an approach with its wheels and flaps down: at `speed` (default 1.3 times
+ * its stall there, the usual approach speed), down a path of `slope` radians (default 3 degrees),
+ * with the power that keeps the two in balance. Undefined for anything without wings.
+ */
+export function aircraftApproach(
+  spec: AircraftSpec,
+  {
+    altitude = 0,
+    weather = {},
+    speed,
+    slope = m.PI / 60,
+  }: { altitude?: number; weather?: WeatherData; speed?: number; slope?: number } = {},
+): AircraftApproach | undefined {
+  const wing = spec.airplane;
+  if (spec.model !== 'airplane' || !wing) return undefined;
+  const atmosphere = sampleAtmosphere(weather, altitude);
+  const density = atmosphere.densityKgM3;
+  const weight = 9.81 * spec.mass;
+  const mostLift = m.max(0.05, wing.stallAngle * wing.liftSlope + wing.flapLift);
+  const flown = speed ?? 1.3 * m.sqrt((2 * weight) / (density * wing.wingArea * mostLift));
+  const alpha = levelFlightAngleOfAttack(spec, flown, density, true);
+  const cl = (alpha + wing.camberAngle) * wing.liftSlope + wing.flapLift;
+  const drag =
+    0.5 *
+    density *
+    flown *
+    flown *
+    wing.wingArea *
+    aircraftDragCoefficient(wing, cl, flown / atmosphere.speedOfSound, 1, 1);
+  const wanted = drag - weight * m.sin(slope);
+  const engines = aircraftEngines(spec);
+  const thrust = (power: number): number =>
+    engines.reduce(
+      (sum, engine) => sum + aircraftEngineThrust(engine, wing, atmosphere, flown, power),
+      0,
+    ) * m.cos(alpha);
+  let [low, high] = [0, 1];
+  for (let i = 0; i < 20; i++) {
+    const power = (low + high) / 2;
+    if (thrust(power) > wanted) high = power;
+    else low = power;
+  }
+  return { speed: flown, alpha, slope, power: engines.length > 0 ? (low + high) / 2 : 0 };
 }
 function engineStates(
   state: AircraftStateData,
@@ -310,6 +379,12 @@ export function refuelAircraft(world: World, aircraft: string): boolean {
   if ((state.fuel ?? capacity) < capacity) world.patch(aircraft, AircraftState, { fuel: capacity });
   return true;
 }
+/** People in a harness lie down above this height and are on their feet for the landing, m. */
+const PRONE_ABOVE = 4;
+/** Seconds they take over it. */
+const PRONE_TIME = 1.6;
+/** How far a weight-shift pilot moves the bar against the swing of the path, rad per rad. */
+const WEIGHT_SHIFT_DAMPER = 0.3;
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
 /**
@@ -419,7 +494,7 @@ function rollBack(s: AircraftStateData, previous: AircraftStateData): void {
 function stepGuidedFlight(
   s: AircraftStateData,
   input: AircraftInputData,
-  flight: NonNullable<AircraftSpec['guidedFlight']>,
+  flight: GuidedFlight,
   power: number,
   running: boolean,
   clearance: number,
@@ -433,16 +508,16 @@ function stepGuidedFlight(
   // Level near touchdown so the ends of a long craft clear the ground.
   const tilt = m.clamp(clearance, 0, 1);
   const pitchLimit = m.max(0, clearance) / (0.55 * length);
-  const bank = m.clamp(approach(s.roll, 0.55 * roll, h * 1.8), -tilt, tilt);
-  const nose = m.clamp(approach(s.pitch, 0.4 * pitch, h * 1.2), -pitchLimit, pitchLimit);
+  const bank = m.clamp(approach(s.roll, GUIDED_BANK * roll, h * 1.8), -tilt, tilt);
+  const nose = m.clamp(approach(s.pitch, GUIDED_PITCH * pitch, h * 1.2), -pitchLimit, pitchLimit);
   s.rollRate = (bank - s.roll) / h;
   s.pitchRate = (nose - s.pitch) / h;
   s.roll = bank;
   s.pitch = nose;
-  s.yawRate = steering ? -(1.6 * bank + input.yaw) / (1 + speed / 100) : 0;
+  s.yawRate = steering ? -(GUIDED_TURN * bank + input.yaw) / guidedTurnDivisor(speed) : 0;
   s.yaw += h * s.yawRate;
-  const target = steering ? flight.maxSpeed * power * power : 0;
-  const climb = pitch * m.min(flight.maxSpeed, m.max(flight.hoverClimb, target * m.sin(0.4)));
+  const target = steering ? guidedSpeed(flight, power) : 0;
+  const climb = pitch * guidedClimb(flight, target);
   const forward = m.sqrt(m.max(0, target * target - climb * climb));
   const desired: Vec3 = [forward * m.sin(s.yaw), climb, forward * m.cos(s.yaw)];
   // Limit the whole velocity change, including turns and the stop out of a dive.
@@ -970,6 +1045,17 @@ export function stepAircraft(
           moment[1] += effects * spin * e.thrust * (0.25 + 1.2 * m.max(0, angleOfAttack));
         }
       }
+      // A pilot carrying the wing on foot runs with it, pushing along the ground the way it faces
+      // until the wing has taken the weight off their feet.
+      const { footLaunch } = airplane;
+      if (footLaunch && s.grounded && power > 0 && !input.brake) {
+        const flat = m.max(0.05, m.hypot(forward[0], forward[2]));
+        const run = (s.velocity[0] * forward[0] + s.velocity[2] * forward[2]) / flat;
+        const push =
+          mass * footLaunch.acceleration * m.clamp(2 * (power * footLaunch.runSpeed - run), 0, 1);
+        force[0] += (forward[0] / flat) * push;
+        force[2] += (forward[2] / flat) * push;
+      }
       // Landing gear, locked down and within reach of the ground.
       const legs = aircraftGear(spec);
       const direct = input.controlMode === 'direct' && surfaces?.flyByWire !== true;
@@ -1128,6 +1214,14 @@ export function stepAircraft(
         (trimTarget - trim) *
         m.min(1, h * (s.grounded ? 4 : (airplane.autoTrim ?? 1))) *
         (1 - departure);
+      const weightShift = airplane.trimIncidence;
+      if (weightShift !== undefined) {
+        // The hang point sets the incidence, so a gust or a turn trades height for speed and back.
+        // The pilot's arms take the swing out of that: in as it noses above its glide, out below.
+        const path = m.asin(m.clamp((air[1] ?? 0) / m.max(1, s.airspeed), -1, 1));
+        const glide = m.atan2(drag, m.max(1, lift));
+        trim = weightShift - (s.grounded ? 0 : WEIGHT_SHIFT_DAMPER * (path + glide));
+      }
       trim = m.clamp(trim, safeMin, safeMax);
       const deep = 1.5 * (airplane.stallTransitionAngle ?? 0.12);
       const highest = m.max(
@@ -1139,7 +1233,11 @@ export function stepAircraft(
         m.max(-airplane.stallAngle - camber - deep, incidenceFor(airplane.minLoadFactor ?? -3)),
       );
       // Below the reference speed the elevator has less air to work with.
-      const flying = trim + elevator * airplane.pitchAuthority * m.min(1, dynamic);
+      // The bar right out is a weight-shift wing's slowest flight, just short of the stall.
+      const flying =
+        weightShift !== undefined && elevator > 0
+          ? trim + elevator * (safeMax - trim)
+          : trim + elevator * airplane.pitchAuthority * m.min(1, dynamic);
       // On the runway it works about the main wheels with the whole tail arm for leverage:
       // from about four fifths of the stall speed, full back stick lifts the nosewheel and
       // rotates the airplane to its liftoff attitude: the angle of attack that carries the
@@ -1392,6 +1490,15 @@ export function stepAircraft(
                 spinMoment +
                 spinning[1])) /
           (1 + h * (yawDamping + spinDamping));
+      }
+
+      if (footLaunch && s.grounded) {
+        // On the pilot's shoulders: held level, at the angle to the wind it flies at whatever the
+        // slope underfoot, and turned by walking round.
+        const hold = (airplane.trimIncidence ?? 0) + 0.5 * elevator * airplane.pitchAuthority;
+        s.pitchRate = m.clamp(6 * (hold - incidence), -1.5, 1.5);
+        s.rollRate = m.clamp(-6 * pose.roll, -1.5, 1.5);
+        s.yawRate = -m.clamp(input.yaw + input.roll, -1, 1);
       }
 
       if (poweredLift) {
@@ -1827,6 +1934,10 @@ export function stepAircraft(
       rollBack(s, previous);
       break;
     }
+    if (spec.harness) {
+      const lying = !s.grounded && !s.crashed && pos[1] - support > PRONE_ABOVE;
+      s.prone = m.clamp((s.prone ?? 0) + ((lying ? 1 : -1) * h) / PRONE_TIME, 0, 1);
+    }
     if (airplane || helicopter?.rotor) {
       // On its wheels or skids, or (with the gear not down and locked) on its belly.
       const onWheels = gear !== undefined && gear.loaded > 0;
@@ -2016,6 +2127,8 @@ export function installAircraft(world: World, environment?: AircraftEnvironment)
           state.grounded &&
           !state.crashed &&
           !input.engine &&
+          // A pilot about to run with their wing.
+          !(input.power > 0 && !input.brake && aircraft.spec.airplane?.footLaunch) &&
           state.rpm === 0 &&
           Object.values(state.engines ?? {}).every((engine) => engine.rpm === 0) &&
           m.hypot(...state.velocity) === 0 &&

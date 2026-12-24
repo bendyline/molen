@@ -48,6 +48,8 @@ import type { KeepClearStretch } from '@bendyline/molen-worldgen/kernel';
  * molen-worldgen keeps, 3 m covers it.
  */
 export const KEEP_CLEAR_REACH = 3;
+/** The same for a car park, whose ramp from the street up to its door can be 20 m long. */
+export const GARAGE_CLEAR_REACH = 20;
 /** Half the width a train needs over its track: a loading gauge of about 3.4 m. */
 const RAIL_HALF_WIDTH = 1.7;
 /** At most this many stretches go with one building: the nearest. */
@@ -262,13 +264,14 @@ function distanceSquared(
 }
 
 /**
- * The stretches of road and track whose carriageway comes within `KEEP_CLEAR_REACH` of the bounds
+ * The stretches of road and track whose carriageway comes within `reach` meters of the bounds
  * of `polygon` (tile units), in the local meters `toMeters` gives its outline (tile units times
  * `index.size`); undefined for none.
  */
 export function keepClearFor(
   index: RoadsideIndex,
   polygon: TerrainSemanticPolygon,
+  reach: number = KEEP_CLEAR_REACH,
 ): KeepClearStretch[] | undefined {
   const ring = polygon.outer;
   if (ring.length === 0) return undefined;
@@ -283,7 +286,7 @@ export function keepClearFor(
     if (z > maxZ) maxZ = z;
   }
   const { segments, size, cell, cols, rows, start, items, seen } = index;
-  const outer = (KEEP_CLEAR_REACH + index.widest) / size;
+  const outer = (reach + index.widest) / size;
   const c0 = Math.max(0, Math.floor((minX - outer - index.x0) / cell));
   const c1 = Math.min(cols - 1, Math.floor((maxX + outer - index.x0) / cell));
   const r0 = Math.max(0, Math.floor((minZ - outer - index.z0) / cell));
@@ -304,7 +307,7 @@ export function keepClearFor(
         if (seen[i] === stamp) continue;
         seen[i] = stamp;
         const at = i * STRIDE;
-        const pad = (KEEP_CLEAR_REACH + (segments[at + 4] as number)) / size;
+        const pad = (reach + (segments[at + 4] as number)) / size;
         if (
           segmentMeetsBox(
             segments[at] as number,

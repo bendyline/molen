@@ -107,6 +107,29 @@ it('takes sky light from corners only, and none of the sun', async () => {
   expect(lost(sunny, sunnyOccluded, FOOT)).toBeLessThan(lost(plain, occluded, FOOT) / 2);
 }, 60_000);
 
+it('keeps the depth of a far street from above, and leaves one toward the horizon as drawn', async () => {
+  // How many pixels the occlusion darkened, and the most it took from one.
+  const taken = async (street: number): Promise<{ pixels: number; most: number }> => {
+    const plain = await draw(`street-${street}`, { street });
+    const occluded = await draw(`street-${street}-occluded`, { street, occlusion: true });
+    let pixels = 0;
+    let most = 0;
+    for (let y = 0; y < HEIGHT; y++)
+      for (let x = 0; x < WIDTH; x++) {
+        const lost = plain.at(x, y) - occluded.at(x, y);
+        if (lost !== 0) pixels++;
+        most = Math.max(most, lost);
+      }
+    return { pixels, most };
+  };
+  const above = await taken(45);
+  expect(above.pixels).toBeGreaterThan(200);
+  expect(above.most).toBeGreaterThan(20);
+  // A house is three texels wide, and the ground a texel shows is 25 m deep: what a search finds
+  // there changes with every step of the camera, and flickered on far houses (frame-effects.ts).
+  expect(await taken(5)).toEqual({ pixels: 0, most: 0 });
+}, 60_000);
+
 it('glows round a lamp, not round a pin, and leaves the rest as drawn', async () => {
   const plain = await draw('plain');
   const bloom = await draw('bloom', { bloom: {} });

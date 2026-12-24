@@ -188,6 +188,20 @@ test('touching inputs and outputs checks their hashes once without rebuilding mo
   assert.equal((await build(root)).hashes.hashed, 0);
 });
 
+test('a checkout with other line endings reruns no job', async () => {
+  const root = await fixture();
+  const lines = '{\n"shape": "one"\n}\n';
+  await put(root, 'inputs/one.json', lines);
+  await build(root);
+  const helper = await readFile(join(root, 'scripts/helper.mjs'), 'utf8');
+  await put(root, 'inputs/one.json', lines.replaceAll('\n', '\r\n'));
+  assert.deepEqual(runIds(await build(root)), []);
+  await put(root, 'scripts/helper.mjs', `${helper}\r\n`);
+  assert.deepEqual(runIds(await build(root)), ['one', 'two'], 'a new line is a change');
+  await put(root, 'scripts/helper.mjs', `${helper}\n`);
+  assert.deepEqual(runIds(await build(root)), []);
+});
+
 test('missing or malformed hash hints recheck bytes without discarding successful jobs', async () => {
   const root = await fixture();
   await build(root);
@@ -344,6 +358,13 @@ test('a job that carves engine code reruns, under a new bundle name, when that c
   await build(root);
   assert.deepEqual(await expireEngineJobs(root, quiet), []);
   assert.deepEqual(runIds(await build(root)), []);
+
+  // Nor do other line endings of the code it does reach.
+  const compiledBody = 'packages/figures/dist/body-1a2b.mjs';
+  const code = await readFile(join(root, compiledBody), 'utf8');
+  await put(root, compiledBody, code.replaceAll('\n', '\r\n'));
+  assert.deepEqual(await expireEngineJobs(root, quiet), []);
+  await put(root, compiledBody, code);
 
   // Code the entry point does not reach changes nothing.
   await put(root, 'packages/figures/src/client.ts', 'export const other = 1;\n');

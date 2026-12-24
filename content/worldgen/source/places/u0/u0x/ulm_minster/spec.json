@@ -1,0 +1,431 @@
+{
+  "id": "ulm_minster",
+  "planId": "ulm_minster",
+  "title": "Ulm Minster",
+  "assetId": "molen.worldgen.structure.ulm_minster",
+  "wikidataId": "Q44562",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.9925025,
+    "latitude": 48.3985234
+  },
+  "visualBrief": "The Lutheran minster of Ulm, begun in 1377 and finished in 1890, with the single west tower that was the tallest church tower in the world until 2025: 161.53 m. Three open arches lead from the Muensterplatz into the porch; over it a great window stands deep behind three more, then a bell storey behind a screen of thin shafts, the open octagon with four see-through stair turrets, and the stone lattice spire. Behind the tower lie five brick aisles under a steep red roof and copper lean-to roofs with a row of flying buttresses on each side, two choir towers of 86 m with lattice spires of their own, and the choir with its dwarf gallery.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0x/ulm_minster/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C",
+    "https://commons.wikimedia.org/wiki/File:Grundriss_Ulm_Münster.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ulm-Minster--North-2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Münster_in_Ulm,_2017_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ulm_Muenster.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luftbild_Ulmer_Muenster.JPG",
+    "https://commons.wikimedia.org/wiki/File:Campanili_Duomo_Ulma.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ulmer_Münster_von_Südosten.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ulm_-_Münster_-_Südlicher_Chorturm_-_1989-01.jpg",
+    "https://de.wikipedia.org/wiki/Ulmer_M%C3%BCnster"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main tower 161.53 m; choir towers 86 m; church 123.56 m long and 48.8 m wide; nave vault 41.6 m, aisle vaults 20.55 m; viewing platforms at 102 m and 143 m; choir 29 m long and 15 m wide inside",
+      "source": "https://de.wikipedia.org/wiki/Ulmer_M%C3%BCnster"
+    },
+    {
+      "fact": "Square stage of the tower to 70 m; plan of towers, aisles, buttresses, choir and sacristies",
+      "source": "footprint.json (OpenStreetMap building parts), the state's orthophoto and the ground plan of 1954"
+    },
+    {
+      "fact": "Nave ridge about 53 m, eaves 41.6 m, aisle eaves 21.4 m, choir ridge 46 m, choir-tower gallery 42 m, set-offs of the tower's buttresses at 28 and 47.6 m",
+      "source": "Scaled from two long-lens photographs (north 2010, south-east) between the published heights"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 480.2,
+    "anchor": [
+      9.9925025,
+      48.3985234
+    ],
+    "heading": 0.019199,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      9.9915487,
+      48.3982395,
+      9.9934452,
+      48.3987907
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -70.3,
+          -10.7
+        ],
+        [
+          -63,
+          -10.7
+        ],
+        [
+          -63,
+          -29.3
+        ],
+        [
+          21.5,
+          -29.3
+        ],
+        [
+          29.2,
+          -28.8
+        ],
+        [
+          41.2,
+          -28.8
+        ],
+        [
+          41.2,
+          -26
+        ],
+        [
+          51.6,
+          -23
+        ],
+        [
+          58.9,
+          -17.9
+        ],
+        [
+          59.2,
+          -9.2
+        ],
+        [
+          64.8,
+          -10.3
+        ],
+        [
+          69.6,
+          -4.4
+        ],
+        [
+          69.6,
+          4.6
+        ],
+        [
+          65.8,
+          9.8
+        ],
+        [
+          59,
+          12.6
+        ],
+        [
+          56.6,
+          19.6
+        ],
+        [
+          50.4,
+          27.6
+        ],
+        [
+          37.2,
+          29.5
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          -60.5,
+          30.4
+        ],
+        [
+          -65.2,
+          27.6
+        ],
+        [
+          -65.2,
+          11.2
+        ],
+        [
+          -70.3,
+          11.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/25697707",
+    "notes": "The main tower stands at x = -50, +X runs east along the ridge. The elevation data rises 2 m from the square to the choir, so the site is graded level. The low masons' yard buildings along the north side stay mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u0x/ulm_minster/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.07
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "muensterplatz",
+      "position": [
+        -185,
+        14,
+        40
+      ],
+      "lookAt": [
+        -30,
+        62,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "porch",
+      "position": [
+        -96,
+        6,
+        -12
+      ],
+      "lookAt": [
+        -58,
+        17,
+        2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -190,
+        60,
+        -190
+      ],
+      "lookAt": [
+        -10,
+        55,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "choir-south-east",
+      "position": [
+        118,
+        20,
+        74
+      ],
+      "lookAt": [
+        44,
+        32,
+        4
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The north and south sides are drawn with the same bays; the real buttresses differ by up to half a metre, and the nave's axis is turned about one degree against the aisles.",
+    "Tracery, crockets, figures and blind arcades are simplified; the lattice of the spires keeps the rings and ribs but not the changing patterns.",
+    "Scaffolds of the restoration (since 2006, moving round the towers) are left out. The interior is not modelled, except for the porch.",
+    "Heights between the published ones are scaled from photographs, within about 1 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -70,
+      -1.399999976158142,
+      -29.350000381469727
+    ],
+    "max": [
+      69.69318389892578,
+      161.52999877929688,
+      29.350000381469727
+    ]
+  },
+  "size": [
+    139.69318389892578,
+    162.92999875545502,
+    58.70000076293945
+  ],
+  "mesh": {
+    "triangles": 52157,
+    "vertices": 106319,
+    "materials": 6,
+    "bytes": 4457088,
+    "sha256": "sha256:47a612397a12082c3f800f0a44131cbea84282e653a745622ce4a95770ab3ece"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

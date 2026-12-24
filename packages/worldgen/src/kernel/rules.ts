@@ -17,6 +17,8 @@ export interface SelectionWhen {
   /** Match the surrounding label; the word `none` matches an absent context. */
   contextClass?: string[];
   notContextClass?: string[];
+  /** Match how built-up the surroundings are (`BuildingRequest.setting`), e.g. `core`, `downtown`. */
+  setting?: string[];
   /** Footprint area bounds in m². */
   areaMin?: number;
   areaMax?: number;
@@ -44,6 +46,7 @@ export interface SelectionWhen {
 export interface BuildingMetrics {
   labels: string[];
   context?: string;
+  setting?: string;
   areaM2: number;
   perimeterM: number;
   vertexCount: number;
@@ -79,6 +82,11 @@ export const whenSchema: z.ZodType<SelectionWhen> = z.strictObject({
     )
     .optional(),
   notContextClass: labelList.describe('Reject when the surrounding label matches.').optional(),
+  setting: labelList
+    .describe(
+      "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches.",
+    )
+    .optional(),
   areaMin: nonnegative.describe('Minimum footprint area in m².').optional(),
   areaMax: nonnegative.describe('Maximum footprint area in m².').optional(),
   heightMin: nonnegative
@@ -170,6 +178,8 @@ export function matchesWhen(when: SelectionWhen | undefined, m: BuildingMetrics)
   ) {
     return false;
   }
+  if (when.setting !== undefined && !(m.setting !== undefined && when.setting.includes(m.setting)))
+    return false;
   if (when.areaMin !== undefined && m.areaM2 < when.areaMin) return false;
   if (when.areaMax !== undefined && m.areaM2 > when.areaMax) return false;
   if (when.heightMin !== undefined || when.heightMax !== undefined) {

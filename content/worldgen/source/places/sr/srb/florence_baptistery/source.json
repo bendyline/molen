@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.florence_baptistery",
+  "kind": "static-structure",
+  "title": "Florence Baptistery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.florence_baptistery",
+        "output": "assets/places/sr/srb/florence_baptistery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93621d7b0511294712b598a1952c586550ea7897a5a17ebb1b1aeaf66cc07d05"
+      }
+    ],
+    "generators": [
+      {
+        "id": "florence_baptistery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

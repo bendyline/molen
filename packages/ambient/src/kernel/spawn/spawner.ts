@@ -25,6 +25,7 @@ import {
   AmbientObserver,
   type AmbientStateData,
 } from '../components';
+import type { Closures } from '../graph/closures';
 import type { TransportNetwork } from '../graph/network';
 import { laneCoordinate, laneSample, sampleLaneBody } from '../graph/sample';
 import type { EdgeSpan } from '../graph/spatial';
@@ -65,6 +66,8 @@ export interface SpawnEnv {
   templates: Readonly<Record<AmbientKind, AmbientTemplate | null>>;
   seed: number;
   ground: (x: number, z: number) => number;
+  /** Ground closed to traffic: nobody starts there. */
+  closures?: Closures;
 }
 
 const SPAWN_WEIGHT: Readonly<Partial<Record<string, number>>> = {
@@ -137,6 +140,35 @@ export function observerPolicy(
 
 function classPolicy(policy: AmbientPolicy, kind: AmbientKind): AmbientClassPolicy {
   return policy[kind];
+}
+
+/**
+ * Ground has just been closed to traffic: take away the agents standing on it, and have the rest
+ * choose their next turn again, around it. Returns how many went.
+ */
+export function clearClosures(world: World, env: SpawnEnv): number {
+  const { net, closures } = env;
+  if (closures === undefined) return 0;
+  const doomed: string[] = [];
+  const turned: [string, AmbientAgentData][] = [];
+  for (const [id, a] of world.query(AmbientAgent)) {
+    if (a.air !== undefined || (a.kind !== 'car' && a.kind !== 'pedestrian')) continue;
+    const lane = net.lane(a.lane);
+    if (lane === undefined) continue;
+    const from = a.s < 0 ? net.movement(a.prev, a.lane) : undefined;
+    if (
+      closures.holds(a.kind, lane, a.s) ||
+      (from !== undefined && closures.blocks(a.kind, from))
+    ) {
+      doomed.push(id);
+      continue;
+    }
+    const next = chooseNext(closures.open(a.kind, lane), a.seed, a.hops);
+    if (next !== undefined && next !== a.next) turned.push([id, { ...a, next }]);
+  }
+  for (const id of doomed.sort()) world.destroy(id);
+  for (const [id, a] of turned) world.set(id, AmbientAgent, a);
+  return doomed.length;
 }
 
 /** Remove agents that left the ring, lost their lane, or finished their corridor. */
@@ -379,6 +411,7 @@ function spawnOne(ctx: SpawnContext, kind: AmbientKind): boolean {
     const seed = fmix32(seq ^ env.seed);
     const d = span.d0 + rng.next() * (span.d1 - span.d0);
     const s = pair?.s ?? laneCoordinate(lane, edge, d);
+    if (env.closures?.holds(kind, lane, s)) continue;
     const sample = sampleLaneBody(lane, edge, s, laneSample());
     const available =
       kind === 'car' && env.carsAt
@@ -582,7 +615,7 @@ function createLaneAgent(
   const next =
     kind === 'boat'
       ? chooseVesselNext(env.net, lane, seed, 0, width, length)
-      : chooseNext(lane, seed, 0);
+      : chooseNext(env.closures?.open(kind, lane) ?? lane, seed, 0);
   const agent: AmbientAgentData = {
     kind,
     type,

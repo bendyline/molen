@@ -11,6 +11,7 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import { Transform, type TransformData, type World } from '@bendyline/molen-kernel/world';
 import { type SnowCoverData, snowCoverAt, snowWalkingPace } from '@bendyline/molen-schema';
 import { AmbientAgent, type AmbientAgentData } from '../components';
+import type { Closures } from '../graph/closures';
 import type { TransportNetwork } from '../graph/network';
 import { laneCoordinate, laneEdgeDistance, laneSample } from '../graph/sample';
 import type {
@@ -63,6 +64,8 @@ export interface AgentEnv {
   solids: readonly AmbientSolid[];
   /** The weather's lying snow: pedestrians wade through it more slowly. */
   snowCover?: SnowCoverData;
+  /** Ground closed to traffic: drivers and walkers stop at its edge. */
+  closures?: Closures;
 }
 
 /** Share of lying snow left on a footway: trodden down, but not ploughed like a road. */
@@ -263,7 +266,7 @@ function advanceLanes(ref: Ref, env: AgentEnv): void {
     const chosen =
       w.kind === 'boat'
         ? chooseVesselNext(net, nextLane, w.seed, w.hops, w.width, w.length)
-        : chooseNext(nextLane, w.seed, w.hops);
+        : chooseNext(env.closures?.open(w.kind, nextLane) ?? nextLane, w.seed, w.hops);
     if (w.kind === 'boat') delete w.served;
     if (chosen === undefined) delete w.next;
     else w.next = chosen;
@@ -306,7 +309,7 @@ function junctionGrants(
     }
     if (a.next === undefined) continue;
     const move = net.movement(a.lane, a.next);
-    if (move?.junction === undefined) continue;
+    if (move?.junction === undefined || env.closures?.blocks('car', move)) continue;
     const distance = lane.length - a.s - a.length / 2;
     const horizon = stoppingDistance(a.speed, policy.driver.brake) + a.speed * 2 + 6;
     if (distance > horizon) continue;
@@ -447,7 +450,10 @@ function stepRoad(
   } else if (a.next === undefined || move === undefined) {
     gap = remaining - a.length / 2;
     hardLimit = lane.length;
-  } else if (move.junction !== undefined && !granted.has(ref.id)) {
+  } else if (
+    (move.junction !== undefined && !granted.has(ref.id)) ||
+    env.closures?.blocks('car', move)
+  ) {
     gap = remaining - a.length / 2 - 0.5;
     hardLimit = dmath.max(a.s, lane.length - a.length / 2 - 0.2);
   } else {
@@ -467,6 +473,16 @@ function stepRoad(
     if (g < gap) {
       gap = g;
       leaderSpeed = 0;
+    }
+  }
+  // Ground closed to traffic, stopped short of like a red light.
+  if (env.closures !== undefined) {
+    const brink = env.closures.ahead('car', lane, a.s);
+    const g = brink - a.s - a.length / 2 - 1;
+    if (g < gap) {
+      gap = g;
+      leaderSpeed = 0;
+      hardLimit = dmath.min(hardLimit, dmath.max(a.s, brink - a.length / 2 - 0.3));
     }
   }
   // Solids (the player's car) near the lane ahead.
@@ -595,6 +611,23 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
     else if (gap < 1.4) v = dmath.min(v, leader.a.speed);
   }
   const s = a.s + v * dt;
+  // Ground closed to traffic: stand at its edge.
+  if (env.closures !== undefined) {
+    const brink = env.closures.ahead('pedestrian', lane, a.s);
+    const onward = a.next !== undefined ? net.movement(a.lane, a.next) : undefined;
+    const held =
+      s > brink
+        ? dmath.max(a.s, brink)
+        : s >= lane.length && onward !== undefined && env.closures.blocks('pedestrian', onward)
+          ? dmath.max(a.s, lane.length)
+          : undefined;
+    if (held !== undefined) {
+      w.s = held;
+      w.speed = 0;
+      setState(w, 'wait', tick);
+      return;
+    }
+  }
   // Bus stops: sometimes wait a while.
   for (const stop of lane.stops) {
     if (stop.kind !== 'bus' || a.served === stop.id) continue;

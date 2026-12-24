@@ -246,9 +246,14 @@ alpha to the frame's (`blending: CustomBlending`, `blendSrc: OneFactor`, `blendD
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `radius` | 8 m | How far away something may stand and still occlude. At a distance it is at least 2% of that distance, so a far street keeps its depth |
+| `radius` | 8 m | How far away something may stand and still occlude. Seen from above it is at least 2% of the distance, so a far street keeps its depth |
 | `strength` | 1 | Share of the occlusion applied, 0 to 1 |
 | `reach` | 2,000 m | View distance past which there is none; it fades out over the last third |
+
+Toward the horizon occlusion ends sooner: where the view looks down by less than about 14 degrees it
+fades out as `radius` shrinks from ten texels of the half-resolution pass to four, which for 8 m is
+from 500 m to 1.2 km in a frame 1,440 pixels high. Ground seen that flat is too foreshortened to
+search, and what little was found there flickered over distant houses as an aircraft flew toward them.
 
 It needs what [bloom](#bloom) needs (`renderer.frameEffectsAvailable`). Where that is false, frames
 are drawn without it. `renderer.suspendAmbientOcclusion(true)` leaves it out for a while and keeps
@@ -315,7 +320,14 @@ pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [b
 
 `renderer.setScreenReflections({ strength, reach, roughness })` has water, wet streets and glass
 reflect the buildings and lights in the picture (WebGL), where they otherwise reflect the sky alone.
-It is a prototype, and off until a host sets it. `undefined` turns it off.
+It is a prototype, and off until a host sets it. `undefined` turns it off. Set it before the first
+frame if you want it: no material carries its code until then, and later the marked ones are built
+again.
+
+It does nothing where `renderer.screenReflectionsAvailable` is false: on WebGPU, and in any browser
+that draws WebGL with Direct3D, as Chrome, Edge and Firefox do on Windows. Direct3D's compiler fails on
+the terrain's water with the search, and the page would lose its graphics context. A browser that
+hides what draws it counts as one of those. The sky's reflections stay everywhere.
 
 | Field | Default | Meaning |
 | --- | --- | --- |

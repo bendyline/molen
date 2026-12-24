@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vienna_state_opera",
+  "kind": "static-structure",
+  "title": "Vienna State Opera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vienna_state_opera",
+        "output": "assets/places/u2/u2e/vienna_state_opera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e20198093cda735e8113083d6cf120f9680efdc77b2518094455dde917c546c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vienna_state_opera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

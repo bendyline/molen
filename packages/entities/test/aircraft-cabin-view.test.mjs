@@ -8,8 +8,8 @@ import { cabinCoverage } from '../scripts/aircraft/cabin-shell.mjs';
 import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 const base = new URL('../../../content/entities/', import.meta.url);
-/** An open sleigh: the sky is meant to show. */
-const OPEN = new Set(['santas-sleigh']);
+/** An open sleigh and a glider's harness: the sky is meant to show. */
+const OPEN = new Set(['santas-sleigh', 'hang-glider']);
 const slugs = (await readdir(new URL('source/aircraft/', base), { withFileTypes: true }))
   .filter((entry) => entry.isDirectory() && !OPEN.has(entry.name))
   .map((entry) => entry.name)

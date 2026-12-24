@@ -278,6 +278,18 @@ describe('routing structure models between two sources', () => {
     expect(host.release).toHaveBeenCalledTimes(1);
   });
 
+  it("asks the owning source for a model's size, and knows none where that source does not", async () => {
+    const size = vi.fn(async () => [60, 440, 60] as const);
+    const routed = routeStructureModels({
+      primary: { ...source('catalog'), size },
+      isPrimary: (ref) => ref.startsWith('pack.'),
+      secondary: source('host'),
+    });
+    expect(await routed.size?.('pack.tower')).toEqual([60, 440, 60]);
+    expect(await routed.size?.('my.kiosk')).toBeUndefined();
+    expect(size).toHaveBeenCalledTimes(1);
+  });
+
   it('holds a released host model long enough for the next tile to take it over', async () => {
     vi.useFakeTimers();
     try {

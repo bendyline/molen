@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_siro",
+  "kind": "static-structure",
+  "title": "San Siro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_siro",
+        "output": "assets/places/u0/u0n/san_siro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f79887e645e991fbdbb29cd86e8188c2c7683422fb90fa0dd16dc3f937258f89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_siro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

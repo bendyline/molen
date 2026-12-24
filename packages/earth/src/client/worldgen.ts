@@ -19,7 +19,7 @@ import {
   withBakedMaterialStore,
 } from '@bendyline/molen-materials';
 import { sha256 } from '@bendyline/molen-pack';
-import type { AssetSidecar } from '@bendyline/molen-schema';
+import type { AssetSidecar, SnowCoverData } from '@bendyline/molen-schema';
 import {
   createTerrainLandcoverWorkerBridge,
   retireTerrainObjects,
@@ -273,6 +273,8 @@ export interface CreateEarthWorldgenOptions {
    * `@bendyline/molen-worldgen/client`), or `false` for none.
    */
   turf?: TurfOptions | false;
+  /** The snow lying on the ground now, if any: grass sinks into it. */
+  snowCover?: () => SnowCoverData | undefined;
   /** Per-tile generation telemetry. */
   onTileStats?: (output: WorldgenTileOutput, elapsedMs: number) => void;
   /** Milliseconds each material bake took in a worker. */
@@ -457,6 +459,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       ? undefined
       : new StructureLodStreamer(
           async (ref) => {
+            // Read once: a distant tile asks for the size of every landmark on it, then loads some.
+            const known = structureManifests.get(ref);
+            if (known?.runtimeLods) return { bounds: known.bounds, runtimeLods: known.runtimeLods };
             const path = pack.assets[ref];
             if (!path) throw new Error(`Unknown landmark asset: ${ref}`);
             // The style pack resolved with `assets: 'listed'` (content.ts): this is the sidecar's
@@ -598,6 +603,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     ...(options.viewerFocus === false ? { viewerFocus: false } : {}),
     propLod: options.propLod ?? true,
     ...(options.turf !== undefined ? { turf: options.turf } : {}),
+    ...(options.snowCover !== undefined ? { snowCover: options.snowCover } : {}),
     ...(options.landcoverColorsByBiome !== undefined
       ? { landcoverColorsByBiome: options.landcoverColorsByBiome }
       : {}),

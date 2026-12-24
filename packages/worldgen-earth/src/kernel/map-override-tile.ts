@@ -43,7 +43,12 @@ import {
   MAP_OVERRIDE_WALL_TAG,
   mapOverrideFeatureId,
 } from './map-override-tags';
-import type { ResolvedMapOverride, ResolvedMapOverridePolygon } from './map-overrides';
+import {
+  mapOverridePartContains,
+  type ResolvedMapOverride,
+  type ResolvedMapOverridePart,
+  type ResolvedMapOverridePolygon,
+} from './map-overrides';
 import type { TileGeometry } from './semantic-adapter';
 import { buildingClipBuffer, PROTOMAPS_TILE_BUFFER } from './tile-edges';
 
@@ -89,7 +94,9 @@ interface Cutter {
 
 interface Mask extends Cutter {
   override: ResolvedMapOverride;
-  /** The rectangle in tile units. */
+  /** The part of the override's ground this is: its rectangle, or a segment of its corridor. */
+  part: ResolvedMapOverridePart;
+  /** The part in tile units. */
   ring: TerrainSemanticPoint[];
 }
 
@@ -300,11 +307,16 @@ export function applyMapOverrides(
       geom.level >= override.minLevel && reach(boxUv(override.bounds), PROTOMAPS_TILE_BUFFER),
   );
   if (active.length === 0) return tile;
-  const masks = active.flatMap((override): Mask[] => {
-    const ring = override.ring.map(toUv);
-    const bounds = boxUv(override.areaBounds);
-    return reach(bounds, PROTOMAPS_TILE_BUFFER) ? [{ override, ring, bounds }] : [];
-  });
+  const masks = active.flatMap((override) =>
+    override.parts.flatMap((part): Mask[] => {
+      const bounds = boxUv(part.bounds);
+      return reach(bounds, PROTOMAPS_TILE_BUFFER)
+        ? [{ override, part, ring: part.ring.map(toUv), bounds }]
+        : [];
+    }),
+  );
+  // Overrides whose ground reaches the tile: a corridor's parts are laid and patched as one.
+  const grounds = active.filter((override) => masks.some((mask) => mask.override === override));
   const minArea = MIN_PIECE_AREA / (size * size);
   const inside = (mask: Mask, point: TerrainSemanticPoint): boolean =>
     pointInPolygon(point, { outer: mask.ring });
@@ -403,14 +415,12 @@ export function applyMapOverrides(
   );
   // Ground patches cut the mapped cover under them even where the rectangle keeps its plants; in
   // a cleared rectangle the rectangle has already taken it.
-  const patchCutters = masks.flatMap((mask): Cutter[] =>
-    mask.override.clear.vegetation
+  const patchCutters = grounds.flatMap((override): Cutter[] =>
+    override.clear.vegetation
       ? []
-      : cutters(
-          mask.override.ground.flatMap((patch) => patch.footprint.map((ring) => ring.map(toUv))),
-        ),
+      : cutters(override.ground.flatMap((patch) => patch.footprint.map((ring) => ring.map(toUv)))),
   );
-  const patched = masks.some((mask) => mask.override.ground.length > 0);
+  const patched = grounds.some((override) => override.ground.length > 0);
   if (coverMasks.length > 0 || parkingMasks.length > 0 || patched) {
     let changed = false;
     const remaining = tile.landcover.flatMap((feature) => {
@@ -460,13 +470,17 @@ export function applyMapOverrides(
       density: 0,
       polygons,
     });
-    const covers = masks.flatMap((mask): TerrainLandcoverFeature[] => {
-      const { override } = mask;
+    const covers = grounds.flatMap((override): TerrainLandcoverFeature[] => {
       const out: TerrainLandcoverFeature[] = [];
       if (override.clear.vegetation) {
         const id = mapOverrideFeatureId(override.id, 'ground');
         if (override.clearedCover === undefined) {
-          const outer = clipRingToRect(mask.ring, [...clip] as [number, number, number, number]);
+          const outer = clipRingToRect(override.ring.map(toUv), [...clip] as [
+            number,
+            number,
+            number,
+            number,
+          ]);
           if (outer.length >= 3 && ringArea(outer) >= minArea)
             out.push(cleared(id, override.cover, [{ outer }]));
         } else {
@@ -540,17 +554,13 @@ export function applyMapOverrides(
   // Mapped points: trees, street furniture, the businesses of cleared buildings.
   let pois = tile.pois;
   if (pois !== undefined && pois.length > 0 && masks.length > 0) {
-    const margin = (meters: number, mask: Mask, point: TerrainSemanticPoint): boolean => {
-      // The rectangle grown by a margin, tested in the override's own frame.
-      const x = (point[0] * size + geom.originX) / metersPerUnit - mask.override.origin[0];
-      const z = (point[1] * size + geom.originZ) / metersPerUnit - mask.override.origin[1];
-      const { axisX, axisZ, half } = mask.override;
-      const k2 = axisX[0] * axisX[0] + axisX[1] * axisX[1];
-      return (
-        Math.abs((x * axisX[0] + z * axisX[1]) / k2) <= half[0] + meters &&
-        Math.abs((x * axisZ[0] + z * axisZ[1]) / k2) <= half[1] + meters
+    const margin = (meters: number, mask: Mask, point: TerrainSemanticPoint): boolean =>
+      mapOverridePartContains(
+        mask.part,
+        (point[0] * size + geom.originX) / metersPerUnit,
+        (point[1] * size + geom.originZ) / metersPerUnit,
+        meters,
       );
-    };
     const kept = pois.filter((poi) => {
       for (const mask of masks) {
         const clear = mask.override.clear;
@@ -668,16 +678,15 @@ export function applyMapOverrides(
 }
 
 /**
- * `lines` without the parts whose center line runs through a mask's rectangle, or undefined when
- * none does. Untouched lines and points keep their identity.
+ * `lines` without the parts whose center line runs through a mask's rectangle (a corridor's
+ * segment is one too, square at its ends), or undefined when none does. Untouched lines and points keep their identity.
  */
 function withoutRectangle(
   lines: TerrainSemanticLine[],
   mask: Mask,
   geom: TileGeometry,
 ): TerrainSemanticLine[] | undefined {
-  const { override } = mask;
-  const { axisX, axisZ, half, origin } = override;
+  const { axisX, axisZ, half, origin } = mask.part;
   const k2 = axisX[0] * axisX[0] + axisX[1] * axisX[1];
   const box: Box = [-half[0], -half[1], half[0], half[1]];
   let changed = false;
@@ -693,7 +702,7 @@ function withoutRectangle(
       if (v > maxV) maxV = v;
     }
     if (!overlaps(mask.bounds, [minU, minV, maxU, maxV])) return [line];
-    // The rectangle is a box in the override's frame, so the line is clipped there.
+    // The rectangle is a box in its own frame, so the line is clipped there.
     const sources = new Map<TerrainSemanticPoint, TerrainSemanticPoint>();
     const local = line.map((point): TerrainSemanticPoint => {
       const x = (point[0] * geom.size + geom.originX) / geom.metersPerUnit - origin[0];

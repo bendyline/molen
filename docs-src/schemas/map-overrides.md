@@ -1,6 +1,6 @@
 # Map overrides (`molen/map-overrides@1`)
 
-Rectangles of the mapped world to clear, with the buildings, models and props a host places there instead.
+Rectangles of the mapped world, or the ground along a line, to clear, with the buildings, models and props a host places there instead.
 
 ## Example
 
@@ -198,6 +198,46 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
                 },
                 "required": [
                   "bounds"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "minItems": 2,
+                    "maxItems": 256,
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -85,
+                          "maximum": 85
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "description": "A corridor: [longitude, latitude] points it runs along, at most 5000 m across; ending where it starts makes a loop. The frame is north up, its origin in the middle of the bounds."
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Meters from edge to edge, 1 to 200."
+                  }
+                },
+                "required": [
+                  "line",
+                  "width"
                 ],
                 "additionalProperties": false
               }

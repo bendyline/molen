@@ -48,9 +48,10 @@ export function structureStreamingBudget(mobile: boolean): StructureStreamingBud
     maxTextureBytes: mobile ? 16_000_000 : 48_000_000,
     maxInitialBytes: mobile ? 3_000_000 : 6_000_000,
     maxTriangles: mobile ? 350_000 : 1_000_000,
-    // Seattle's 14 detailed landmarks draw about 90 calls at district level (counted twice, for
-    // the shadow pass); 200 kept the nearest ones on their skylines during a flight downtown.
-    maxDrawCalls: mobile ? 100 : 400,
+    // The skylines come out of this first, one draw per material, counted twice for the shadow
+    // pass. Istanbul's old town places 86 landmarks, whose skylines alone fill 400, and central
+    // London's need about 440: 400 left every landmark there on its skyline, seen from 50 m.
+    maxDrawCalls: mobile ? 100 : 800,
     concurrency: mobile ? 2 : 4,
     frameBudgetMs: mobile ? 2 : 4,
     keepAliveMs: 5000,
@@ -290,6 +291,12 @@ export class StructureLodStreamer implements StructureModelSource {
       if (list && at >= 0) list.splice(at, 1);
       if (list && !list.length) this.pins.delete(ref);
     };
+  }
+
+  /** The landmark's native extent [x, y, z] in metres, from its manifest: no geometry loads. */
+  async size(ref: string): Promise<readonly [number, number, number]> {
+    const { min, max } = (this.slots.get(ref)?.manifest ?? (await this.manifest(ref))).bounds.aabb;
+    return [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
   }
 
   /** The detail level now drawn for `ref` (`skyline` while only that is resident), if acquired. */
@@ -553,13 +560,48 @@ export class StructureLodStreamer implements StructureModelSource {
     disposeInstance(object);
   }
 
-  private overBudget(): boolean {
-    const totals = this.stats();
+  /**
+   * Whether drawing `slot` at level `to` in place of `from` overruns the triangle or draw-call
+   * allowance, given what everything else draws (both passes) and how often `slot` is drawn.
+   *
+   * Only a level that costs more than `from` can: refusing any other saves nothing. Two in five
+   * landmarks draw as many calls at every level (one per material), and a city whose skylines fill
+   * the draw-call allowance held those to their skylines too.
+   */
+  private overruns(
+    slot: Slot,
+    from: number,
+    to: number,
+    count: number,
+    others: { triangles: number; calls: number },
+  ): boolean {
+    const old = this.level(slot, from),
+      next = this.level(slot, to);
+    return (
+      (next.triangles > old.triangles &&
+        others.triangles + next.triangles * 2 * count > this.budget.maxTriangles) ||
+      (next.drawCalls > old.drawCalls &&
+        others.calls + next.drawCalls * 2 * count > this.budget.maxDrawCalls)
+    );
+  }
+
+  /** What everything but `slot` draws now, both passes. */
+  private drawnBesides(slot: Slot, count: number): { triangles: number; calls: number } {
+    const totals = this.stats(),
+      own = this.level(slot, slot.current);
+    return {
+      triangles: (totals.triangles - own.triangles * count) * 2,
+      calls: (totals.drawCalls - own.drawCalls * count) * 2,
+    };
+  }
+
+  /** Whether the allowances are overrun in a way that `slot` dropping to its skyline relieves. */
+  private skylineRelieves(slot: Slot): boolean {
+    const count = drawnInstances(slot);
     return (
       this.measured.cpuBytes > this.budget.maxCpuBytes ||
       this.measured.gpuBytes > this.budget.maxGpuBytes ||
-      totals.triangles * 2 > this.budget.maxTriangles ||
-      totals.drawCalls * 2 > this.budget.maxDrawCalls
+      this.overruns(slot, 0, slot.current, count, this.drawnBesides(slot, count))
     );
   }
 
@@ -603,7 +645,7 @@ export class StructureLodStreamer implements StructureModelSource {
     // budget. Its footprint is replaced either way, so falling back to the resident skyline
     // beats leaving an empty lot; update() then spends the detail budget nearest-first again.
     const skyline = slot.ready.get(0);
-    if (this.overBudget() && slot.current !== 0 && skyline && this.pinned(slot) === 0) {
+    if (slot.current !== 0 && skyline && this.pinned(slot) === 0 && this.skylineRelieves(slot)) {
       slot.job?.controller.abort();
       slot.publication?.abort();
       slot.desired = 0;
@@ -657,17 +699,11 @@ export class StructureLodStreamer implements StructureModelSource {
       }
       if (this.disposed || !slot.refs || slot.desired !== ready.level || controller.signal.aborted)
         return;
-      const totals = this.stats();
-      const old = this.level(slot, slot.current),
-        next = this.level(slot, ready.level),
-        drawn = drawnInstances(slot);
+      const drawn = drawnInstances(slot);
       if (
         ready.level > slot.current &&
         ready.level > this.pinned(slot) &&
-        ((totals.triangles + (next.triangles - old.triangles) * drawn) * 2 >
-          this.budget.maxTriangles ||
-          (totals.drawCalls + (next.drawCalls - old.drawCalls) * drawn) * 2 >
-            this.budget.maxDrawCalls)
+        this.overruns(slot, slot.current, ready.level, drawn, this.drawnBesides(slot, drawn))
       )
         return;
       // Count the overlap while old and new instances coexist, including clipped geometry
@@ -757,11 +793,7 @@ export class StructureLodStreamer implements StructureModelSource {
       )
         desired++;
       desired = Math.max(desired, floor);
-      while (
-        desired > floor &&
-        (triangles + this.level(slot, desired).triangles * 2 * count > this.budget.maxTriangles ||
-          calls + this.level(slot, desired).drawCalls * 2 * count > this.budget.maxDrawCalls)
-      )
+      while (desired > floor && this.overruns(slot, 0, desired, count, { triangles, calls }))
         desired--;
       triangles += this.level(slot, desired).triangles * 2 * count;
       calls += this.level(slot, desired).drawCalls * 2 * count;
@@ -784,18 +816,12 @@ export class StructureLodStreamer implements StructureModelSource {
         ((waitingForSkyline && !held) || (!slot.ready.has(desired) && !this.fits(slot, desired)))
       )
         continue;
-      if (desired > slot.current && !held) {
-        const totals = this.stats(),
-          old = this.level(slot, slot.current),
-          next = this.level(slot, desired);
-        if (
-          (totals.triangles + (next.triangles - old.triangles) * count) * 2 >
-            this.budget.maxTriangles ||
-          (totals.drawCalls + (next.drawCalls - old.drawCalls) * count) * 2 >
-            this.budget.maxDrawCalls
-        )
-          continue;
-      }
+      if (
+        desired > slot.current &&
+        !held &&
+        this.overruns(slot, slot.current, desired, count, this.drawnBesides(slot, count))
+      )
+        continue;
       slot.retryAt = now + 500;
       void this.request(slot, desired)
         .then((ready) => this.publications.push({ slot, ready }))

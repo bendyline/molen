@@ -46,6 +46,7 @@ import {
   type StageRunwayOptions,
 } from './stage-runway';
 import {
+  type EarthSequenceCast,
   type EarthSequenceDoc,
   type EarthSequenceValidation,
   earthSequenceLength,
@@ -107,6 +108,13 @@ export interface EarthStagePlayOptions {
    * ms (default 10 000). A sequence `prepare`d before starts at once.
    */
   prepareTimeoutMs?: number;
+  /**
+   * The seconds into the sequence, read every frame, in place of time moving with the frames: a
+   * ghost on the course clock (`() => view.courses.time - startedAt`). Before 0 the cast stands at
+   * the start, and it may stop or go back. Such a playback has no deadline in wall time: it ends at
+   * its length, or when it is cancelled.
+   */
+  clock?: () => number;
 }
 
 /** `view.stage.prepare` options. */
@@ -301,7 +309,8 @@ interface Prepared {
   until: number;
 }
 
-const actorKey = (type: string, livery: string | undefined): string => `${type}|${livery ?? ''}`;
+const actorKey = ({ type, livery, opacity }: EarthSequenceCast): string =>
+  `${type}|${livery ?? ''}|${opacity ?? 1}`;
 
 class Playback implements EarthStagePlayback {
   readonly id: string;
@@ -332,6 +341,7 @@ class Playback implements EarthStagePlayback {
     readonly shade: HTMLElement | undefined,
     id: string,
     prepareMs: number,
+    readonly clock: (() => number) | undefined,
   ) {
     this.id = id;
     this.length = earthSequenceLength(doc);
@@ -527,8 +537,7 @@ export class EarthStage {
     if (this.filmRun !== undefined) this.endFilm(this.filmRun, 'cancelled');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     const actors = new Map<string, StageActor>();
-    for (const member of sequence.cast)
-      actors.set(member.id, this.actorFor(member.type, member.livery, member));
+    for (const member of sequence.cast) actors.set(member.id, this.actorFor(member));
     const playback = new Playback(
       this,
       sequence,
@@ -536,11 +545,14 @@ export class EarthStage {
       options.shade,
       `stage-${++this.sequence}`,
       options.prepareTimeoutMs ?? PREPARE_MS,
+      options.clock,
     );
     this.current = playback;
-    // However frames run, it ends: preparation, three times its length, and ten seconds more.
+    // However frames run, it ends: preparation, three times its length, and ten seconds more. On a
+    // host's clock only the host knows when.
     const deadline = (options.prepareTimeoutMs ?? PREPARE_MS) + (playback.length * 3 + 10) * 1000;
-    playback.timers.push(setTimeout(() => this.end(playback, 'completed'), deadline));
+    if (options.clock === undefined)
+      playback.timers.push(setTimeout(() => this.end(playback, 'completed'), deadline));
     playback.timers.push(
       setTimeout(
         () => this.tryStart(playback, performance.now()),
@@ -574,7 +586,7 @@ export class EarthStage {
     const until = performance.now() + PREPARED_KEEP_MS;
     const actors: StageActor[] = [];
     for (const member of sequence.cast) {
-      const key = actorKey(member.type, member.livery);
+      const key = actorKey(member);
       const actor = new StageActor(member, this.host);
       this.prepared.push({ actor, key, until });
       actors.push(actor);
@@ -691,7 +703,11 @@ export class EarthStage {
         ? 0
         : Math.max(0, Math.min(MAX_STEP, (frame.now - playback.lastNow) / 1000));
     playback.lastNow = frame.now;
-    playback.time = Math.min(playback.length, playback.time + dt);
+    const clock = playback.clock?.();
+    playback.time = Math.min(
+      playback.length,
+      clock === undefined ? playback.time + dt : Number.isFinite(clock) ? Math.max(0, clock) : 0,
+    );
     const t = playback.time;
     // Markers reached, in order.
     const markers = [...(playback.doc.markers ?? [])].sort((a, b) => a.at - b.at);
@@ -847,12 +863,8 @@ export class EarthStage {
   }
 
   /** A prepared actor for a member, or a new one. */
-  private actorFor(
-    type: string,
-    livery: string | undefined,
-    member: EarthSequenceDoc['cast'][number],
-  ): StageActor {
-    const key = actorKey(type, livery);
+  private actorFor(member: EarthSequenceCast): StageActor {
+    const key = actorKey(member);
     const index = this.prepared.findIndex((entry) => entry.key === key);
     if (index >= 0) {
       const [entry] = this.prepared.splice(index, 1);

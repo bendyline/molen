@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.copenhagen_opera_house",
+  "kind": "static-structure",
+  "title": "Copenhagen Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.copenhagen_opera_house",
+        "output": "assets/places/u3/u3b/copenhagen_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31c35cd9a97e0b8d56f3d3d7c05dd5fd8e17572b1072738c5b5b5b2f0fa3517e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "copenhagen_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

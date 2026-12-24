@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hungarian_parliament_building",
+  "kind": "static-structure",
+  "title": "Hungarian Parliament Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hungarian_parliament_building",
+        "output": "assets/places/u2/u2m/hungarian_parliament_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f2fd1ac8207fddb2362464677bcf8c4cabbc950f7e12aa986ac237e9bd2167c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hungarian_parliament_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

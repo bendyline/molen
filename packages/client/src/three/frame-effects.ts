@@ -88,7 +88,10 @@ export function resolveBloom(
 export interface OcclusionSettings {
   /** How far away something may stand and still occlude. */
   radius: number;
-  /** At a distance the radius is at least this share of it, so a far street still has depth. */
+  /**
+   * At a distance the radius is at least this share of it, so a far street still has depth: seen
+   * from above. Toward the horizon it does not grow, and what is small there has no occlusion.
+   */
   growth: number;
   /** Share of the occlusion applied, 0 to 1. */
   strength: number;
@@ -245,6 +248,13 @@ float sunAt(ivec2 p, vec3 here, vec3 n, float away, vec2 size) {
  * ground truth ambient occlusion (Jimenez and others, 2016): in each of two slices through the
  * view, the highest thing on either side bounds what the surface sees of the sky, weighted by how
  * squarely it faces it. Things thin out of the horizon over the outer part of the radius.
+ *
+ * Far off and seen edge-on there is none. From an aircraft low over a town, the ground a kilometer out
+ * is so foreshortened that one texel lies 50 m behind the next, and a house is a few of them wide:
+ * what a search of 8 or 20 m found there was whichever tree crown or roof a texel happened to fall
+ * on. It changed with every meter flown, and shadows seemed to be cast again and again over a far row
+ * of houses. From higher up the same distance is laid out for the search to read, and stays: the depth
+ * of a city's streets from a kilometer above them is the best of this effect.
  */
 const OCCLUSION = `${HEAD}
 uniform highp sampler2D depthMap;
@@ -253,6 +263,8 @@ uniform vec2 planes;
 // Radius (m), its least share of the distance, reach (m), half-resolution pixels a meter spans at
 // one meter's distance.
 uniform vec4 occlusion;
+// The world's up, in view space.
+uniform vec3 skyward;
 ${VIEW}
 layout(location = 0) out float distanceOut;
 layout(location = 1) out vec4 facingOut;
@@ -280,6 +292,12 @@ const int SLICES = 2;
 const int STEPS = 6;
 // A rise this small is rounding, or a surface that is not quite flat.
 const float SLACK = 0.02;
+// Seen edge-on, a surface keeps its occlusion while the radius spans this many texels, and has none
+// left once it spans the fewer.
+const vec2 SPANNED = vec2(4.0, 10.0);
+// How far a view looks down, as the sine of the angle: edge-on up to the first, from above past the
+// second.
+const vec2 STEEP = vec2(0.1, 0.25);
 void main() {
   ivec2 frameSize = textureSize(depthMap, 0);
   vec2 size = vec2(frameSize);
@@ -310,7 +328,10 @@ void main() {
   open.y = sunAt(p, here, n, away, size);
   if (away >= occlusion.z) return;
   vec3 v = normalize(-here);
-  float radius = max(occlusion.x, occlusion.y * away);
+  float steep = smoothstep(STEEP.x, STEEP.y, dot(v, skyward));
+  float share = max(steep, smoothstep(SPANNED.x, SPANNED.y, occlusion.x * occlusion.w / away));
+  if (share <= 0.0) return;
+  float radius = max(occlusion.x, occlusion.y * away * steep);
   // No farther than a quarter of the picture: a wall at arm's length need not search all of it.
   float pixels = min(radius * occlusion.w / away, float(edge.y) * 0.25);
   if (pixels < 1.0) return;
@@ -353,7 +374,7 @@ void main() {
   }
   // Against what these slices see with nothing in the way: two of them stand for the half sphere
   // only roughly, and open ground must come out open to the last bit.
-  open.x = clamp(seen / max(whole, 1e-4), 0.0, 1.0);
+  open.x = mix(1.0, clamp(seen / max(whole, 1e-4), 0.0, 1.0), share);
 }`;
 
 /**
@@ -748,6 +769,8 @@ export class FrameEffects {
         occlusion?.reach ?? 0,
         ((p[5] as number) * height) / 4,
       );
+      const up = camera.matrixWorldInverse.elements;
+      gl.uniform3f(first.at('skyward'), up[4] as number, up[5] as number, up[6] as number);
       const toSun =
         contact && sun.copy(contact.toSun).transformDirection(camera.matrixWorldInverse);
       gl.uniform4f(

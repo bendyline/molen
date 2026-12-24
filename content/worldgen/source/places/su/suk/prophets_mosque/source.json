@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prophets_mosque",
+  "kind": "static-structure",
+  "title": "The Prophet's Mosque (Al-Masjid an-Nabawi), Medina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prophets_mosque",
+        "output": "assets/places/su/suk/prophets_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:394e615a2da08197967397cb8ec40697a4cbb3747d18416d29557022e2999203"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prophets_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

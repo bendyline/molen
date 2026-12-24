@@ -1364,6 +1364,8 @@ export function createTerrainSurfaceObject(
       ) {
         const side = Math.floor(d / 28) % 2 === 0 ? 1 : -1;
         const p = sampleTerrainLine(road.path, d, side * (road.width / 2 + 0.7));
+        // Past a cycle track along the curb, which is no place for a post.
+        [p.x, p.z] = network.offCycleways(p.x, p.z, Math.atan2(side * p.dx, -side * p.dz));
         if (
           !sidewalkAt(road, d) ||
           !inTile(p.x, p.z) ||
@@ -1453,7 +1455,10 @@ export function createTerrainSurfaceObject(
         const first = road.path.points[0] ?? [0, 0];
         const side = hash(first[0], first[1]) < 0.5 ? -1 : 1;
         const free = (x: number, z: number): boolean =>
-          inTile(x, z) && !blocked(x, z) && !network.occupied(x, z, 1.2, road);
+          inTile(x, z) &&
+          !blocked(x, z) &&
+          !network.occupied(x, z, 1.2, road) &&
+          !network.onCycleway(x, z, 0.5);
         const groundAt = (x: number, z: number): number =>
           context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z);
         let previous: Crossarm | undefined;
@@ -2045,8 +2050,10 @@ export function createTerrainSurfaceObject(
       if (opposite >= 0) phaseGroups[opposite] = phaseCount;
       phaseCount++;
     }
-    for (const { a, b, index: i, x, z, direction } of surfaceJunctionCorners(node, arms)) {
+    for (const corner of surfaceJunctionCorners(node, arms)) {
       if (fixtureCount >= maxFixtures) break;
+      const { a, b, index: i, direction } = corner;
+      const [x, z] = network.offCycleways(corner.x, corner.z, direction);
       if (!inTile(x, z) || blocked(x, z) || network.occupied(x, z, 0.4)) continue;
       const y =
         context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z) + 0.45;

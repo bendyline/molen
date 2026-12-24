@@ -1,0 +1,473 @@
+{
+  "id": "st_thomas_church_leipzig",
+  "planId": "st_thomas_church_leipzig",
+  "title": "St. Thomas Church, Leipzig",
+  "assetId": "molen.worldgen.structure.st_thomas_church_leipzig",
+  "wikidataId": "Q170402",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.3727686,
+    "latitude": 51.339351
+  },
+  "visualBrief": "The Lutheran church in Leipzig where Johann Sebastian Bach was cantor from 1723 and is buried: a late Gothic hall nave of 1482-96 under a very steep slate roof between white gables, a lower choir with a five-sided apse, a neo-Gothic west front of 1886-89, and a tower that rises from a square into a white octagon with gallery, dome and lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u30/st_thomas_church_leipzig/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_08_ies.jpg",
+    "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_45_ies.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_außen_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_Thomaskirche_(Leipzig)_west.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_außen_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_außen_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche.jpg",
+    "https://en.wikipedia.org/wiki/St._Thomas_Church,_Leipzig",
+    "https://www.openstreetmap.org/way/41803555 (building parts 187715426 to 187715433, 694223782 to 694223790, 704704444 to 704704458)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 68 m high",
+      "source": "https://en.wikipedia.org/wiki/St._Thomas_Church,_Leipzig"
+    },
+    {
+      "fact": "Nave roof ridge 46 m, eaves 19 m; nave 41.9 by 27.8 m; tower base 10.6 by 11.2 m; choir 25 m long to the ridge end, 9.7 m wide; heights and plans of forty building parts",
+      "source": "https://www.openstreetmap.org/way/41803555 (building parts 187715426 to 187715433, 694223782 to 694223790, 704704444 to 704704458)"
+    },
+    {
+      "fact": "Tower stages: stone to 20.6 m, square to 31 m, belt at 39.7 m, gallery at 49.5 m, dome from 55.5 to 59.5 m",
+      "source": "Measured on the photograph Leipzig (Rathausturm, Neues Rathaus) 08 ies.jpg against the mapped eaves and ridge"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 119.5,
+    "anchor": [
+      12.3727686,
+      51.339351
+    ],
+    "heading": 0.123918,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.3719988,
+      51.3391431,
+      12.3732616,
+      51.339526
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -53,
+          -7.6
+        ],
+        [
+          -51.3,
+          -9.4
+        ],
+        [
+          -46,
+          -9.4
+        ],
+        [
+          -46,
+          -17.9
+        ],
+        [
+          -28,
+          -17.9
+        ],
+        [
+          -28,
+          -19.9
+        ],
+        [
+          -18.1,
+          -19.9
+        ],
+        [
+          -18.1,
+          -16.4
+        ],
+        [
+          25.7,
+          -16.4
+        ],
+        [
+          25.7,
+          -8.8
+        ],
+        [
+          30.2,
+          -8.4
+        ],
+        [
+          34.1,
+          -4.6
+        ],
+        [
+          34.1,
+          3.6
+        ],
+        [
+          30.2,
+          7.6
+        ],
+        [
+          27.6,
+          8
+        ],
+        [
+          27.6,
+          14.5
+        ],
+        [
+          12.3,
+          15.4
+        ],
+        [
+          12.1,
+          17.1
+        ],
+        [
+          -18.6,
+          17.1
+        ],
+        [
+          -18.6,
+          19.4
+        ],
+        [
+          -27.8,
+          19.4
+        ],
+        [
+          -27.8,
+          18
+        ],
+        [
+          -42.4,
+          18
+        ],
+        [
+          -42.4,
+          15.4
+        ],
+        [
+          -46,
+          15.4
+        ],
+        [
+          -46,
+          8.7
+        ],
+        [
+          -51.3,
+          8.7
+        ],
+        [
+          -53,
+          7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The church with its porches, vestries and buttresses; the Thomashaus beside it stays."
+    },
+    "source": "https://www.openstreetmap.org/way/41803555",
+    "notes": "The square round the church is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u30/st_thomas_church_leipzig/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.93
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northeast",
+      "position": [
+        62,
+        14,
+        -62
+      ],
+      "lookAt": [
+        -8,
+        24,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-front",
+      "position": [
+        -112,
+        10,
+        -6
+      ],
+      "lookAt": [
+        -42,
+        21,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-from-above",
+      "position": [
+        10,
+        62,
+        110
+      ],
+      "lookAt": [
+        -8,
+        24,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "apse",
+      "position": [
+        84,
+        5,
+        22
+      ],
+      "lookAt": [
+        5,
+        26,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights between the mapped levels are read from photographs and may be off by about half a metre.",
+    "The figures of the portals and the blind arcade of the west front are left out or simplified; tracery is schematic.",
+    "The Thomashaus and the shop joined to the southwest corner are separate mapped buildings and are not part of the model, nor is the Bach monument on the south side."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -52.400001525878906,
+      -1.2000000476837158,
+      -18.700000762939453
+    ],
+    "max": [
+      32.79105758666992,
+      71,
+      18.600000381469727
+    ]
+  },
+  "size": [
+    85.19105911254883,
+    72.20000004768372,
+    37.30000114440918
+  ],
+  "mesh": {
+    "triangles": 20795,
+    "vertices": 45033,
+    "materials": 7,
+    "bytes": 1874828,
+    "sha256": "sha256:5080f8a6202a6b21d5f38f0d1c50be08d1ea4c5d5fb7f995295022ff0b8e60b8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

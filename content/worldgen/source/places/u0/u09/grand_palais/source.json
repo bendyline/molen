@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_palais",
+  "kind": "static-structure",
+  "title": "Grand Palais, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_palais",
+        "output": "assets/places/u0/u09/grand_palais/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61a4bffb2513796ca5877a083b7a341f4a56ed2ecaaea7011915bab8a8f3f22d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_palais",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

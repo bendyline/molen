@@ -7,8 +7,10 @@ import {
 } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import {
+  ARCH_ARCH_SHAPES,
   ARCH_LOD_FEATURES,
   ARCH_ROOF_TYPES,
+  ARCH_WINDOW_HEADS,
   type ArchStyleDoc,
   type NumberRange,
 } from './archstyle-types';
@@ -122,6 +124,12 @@ const roofChoice = z.strictObject({
     .strictObject({
       height: range('parapet height in meters'),
       thickness: z.number().positive().describe('Parapet thickness in meters.').default(0.3),
+      of: z
+        .enum(['trim', 'wall'])
+        .describe(
+          'What its faces are made of: the trim (default), or the wall carried on up under a coping of trim.',
+        )
+        .optional(),
     })
     .describe('Flat roofs only.')
     .optional(),
@@ -184,6 +192,175 @@ const roof = z.strictObject({
         )
         .optional(),
     })
+    .optional(),
+});
+
+const windowHeads = z
+  .array(z.enum([...ARCH_WINDOW_HEADS]))
+  .min(1)
+  .max(8);
+const archShape = z.enum([...ARCH_ARCH_SHAPES]);
+const everyBays = z.int().min(1).max(8);
+
+/** The ornament of an architectural style (facade-ornament.ts draws it). */
+const ornament = z.strictObject({
+  material: z
+    .enum(['trim', 'wall'])
+    .describe("What it is made of: the trim, or the wall's own material a shade lighter.")
+    .optional(),
+  heads: z
+    .strictObject({
+      principal: windowHeads
+        .describe('Over the windows of the first floor above the ground; one drawn per building.')
+        .optional(),
+      upper: windowHeads
+        .describe('Over the windows of the floors above that; one drawn per building.')
+        .optional(),
+    })
+    .describe(
+      'What stands over the windows: a stone lintel, a splayed jack arch, a keystone, a cornice, a triangular or segmental pediment (or the two alternating), a hood mould.',
+    )
+    .optional(),
+  arches: z
+    .strictObject({
+      floors: z
+        .enum(['principal', 'top', 'all'])
+        .describe('The floors above the ground whose windows are arched.'),
+      shape: archShape,
+    })
+    .describe('Windows with arched heads.')
+    .optional(),
+  ground: z
+    .strictObject({
+      form: z
+        .enum(['arcade', 'shops'])
+        .describe('One large opening to a bay: arched, or square under a fascia.'),
+      shape: archShape.describe('Shape of an arcade (default round).').optional(),
+    })
+    .describe("A ground floor of large openings in place of the style's windows there.")
+    .optional(),
+  rustication: z
+    .strictObject({
+      floors: z.int().min(1).max(12).describe('Storeys from the ground that have it.'),
+      course: z.number().min(0.2).max(1.2).describe('Height of a course, meters.'),
+    })
+    .describe('Channelled stone courses.')
+    .optional(),
+  quoins: z.boolean().describe('Dressed stones up the ends of each front.').optional(),
+  order: z
+    .strictObject({
+      form: z.enum(['pilaster', 'column']).describe('Flat pilasters or engaged half-columns.'),
+      every: everyBays.describe('One between every so many bays.'),
+      from: z.enum(['ground', 'first']).describe('Where it stands: the ground or the first floor.'),
+    })
+    .describe('A giant order rising through the storeys between the windows.')
+    .optional(),
+  belts: z
+    .enum(['ground', 'ends', 'all'])
+    .describe(
+      'String courses: over the ground floor, there and under the top floor, or at every floor.',
+    )
+    .optional(),
+  cornice: z
+    .strictObject({
+      form: z
+        .enum(['plain', 'dentil', 'modillion', 'bracket'])
+        .describe('What carries it: a bed mould alone, dentils, modillions or tall brackets.'),
+      height: z.number().min(0.2).max(2.5).describe('Height, meters.'),
+      depth: z.number().min(0.1).max(1.5).describe('Reach past the wall, meters.'),
+    })
+    .describe('The crowning cornice, drawn in place of `bands.cornice`.')
+    .optional(),
+  parapet: z
+    .enum(['balustrade', 'panels'])
+    .describe("Dressing of a flat roof's parapet.")
+    .optional(),
+  pediment: z
+    .strictObject({
+      form: z.enum(['triangular', 'segmental']),
+      probability: unit.describe('Share of buildings that have it.'),
+    })
+    .describe('A pediment over the middle bays of the longest front.')
+    .optional(),
+  portico: z
+    .strictObject({
+      columns: z.int().min(2).max(12).describe('Columns across its front.'),
+      depth: z.number().min(1).max(5).describe('Reach past the wall, meters.'),
+      storeys: z.int().min(1).max(6).describe('Storeys it rises through.'),
+      probability: unit.describe('Share of buildings that have it.'),
+    })
+    .describe('A columned porch in front of the door under a pediment.')
+    .optional(),
+  gable: z
+    .strictObject({
+      form: z.enum(['stepped', 'bell', 'mission']),
+      at: z
+        .enum(['end', 'centre'])
+        .describe('Over the end of a gabled roof, or on the middle of a long front.'),
+      probability: unit.describe('Share of buildings that have it.'),
+    })
+    .describe('A shaped gable.')
+    .optional(),
+  dormers: z
+    .strictObject({
+      every: everyBays.describe('One to every so many bays.'),
+      head: z.enum(['pediment', 'segmental', 'flat']),
+    })
+    .describe("Windows in a mansard's steep slope, in line with the bays below.")
+    .optional(),
+  oriels: z
+    .strictObject({
+      form: z.enum(['box', 'canted']),
+      every: everyBays.describe('One to every so many bays.'),
+      depth: z.number().min(0.3).max(1.5).describe('Reach past the wall, meters.'),
+      from: z.enum(['ground', 'first']).describe('The floor it starts at.'),
+      probability: unit.describe('Share of buildings that have them.'),
+    })
+    .describe('Projecting windows stacked up the front.')
+    .optional(),
+  balconies: z
+    .strictObject({
+      form: z.enum(['iron', 'stone']),
+      runs: z
+        .enum(['none', 'principal', 'ends'])
+        .describe('Running balconies: none, the principal floor, or that and the top floor.'),
+      windows: z.boolean().describe('A guard at each window without a running balcony.'),
+      stacks: z
+        .strictObject({
+          every: everyBays.describe('One at every so many bays, on each floor above the ground.'),
+          depth: z.number().min(0.4).max(2).describe('Projection, meters.'),
+          railing: z.enum(['solid', 'open']).describe('A solid parapet or slender rails.'),
+          awnings: unit
+            .describe('Share with a blind drawn out over them, in the paint color.')
+            .optional(),
+        })
+        .describe('Balconies of single flats, one above another up the front.')
+        .optional(),
+    })
+    .optional(),
+  piers: z
+    .strictObject({
+      every: everyBays.describe('One between every so many bays.'),
+      depth: z.number().min(0.05).max(1).describe('Projection, meters.'),
+      crown: z.number().min(0).max(2).describe('Rise past the roof, meters.'),
+      spandrels: z.boolean().describe('Colored panels between the floors of windows.'),
+    })
+    .describe('Upright piers between the bays.')
+    .optional(),
+  screens: z
+    .strictObject({
+      form: z.enum(['shelves', 'fins', 'grid', 'lattice']),
+      depth: z.number().min(0.15).max(1.5).describe('Projection, meters.'),
+    })
+    .describe('Shade: shelves over the windows, upright fins, both, or a lattice at each window.')
+    .optional(),
+  portal: z
+    .enum(['cornice', 'pediment', 'segmental', 'arch'])
+    .describe('The frame of the entrance.')
+    .optional(),
+  turret: z
+    .strictObject({ probability: unit.describe('Share of corner buildings that have one.') })
+    .describe('A domed turret on a street corner.')
     .optional(),
 });
 
@@ -279,6 +456,11 @@ const facade = z.strictObject({
             .default('pitched'),
         })
         .describe('A step in front of the entrance, under a small canopy.')
+        .optional(),
+      ornament: ornament
+        .describe(
+          "The ornament of an architectural style on the building's fronts, fitted to its bays and storeys; lists and probabilities are drawn once per building.",
+        )
         .optional(),
     })
     .describe(

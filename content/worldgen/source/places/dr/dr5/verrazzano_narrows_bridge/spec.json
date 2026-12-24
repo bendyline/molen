@@ -1,0 +1,659 @@
+{
+  "id": "verrazzano_narrows_bridge",
+  "planId": "verrazzano_narrows_bridge",
+  "title": "Verrazzano-Narrows Bridge",
+  "assetId": "molen.worldgen.structure.verrazzano_narrows_bridge",
+  "wikidataId": "Q125673",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0454415,
+    "latitude": 40.6063375
+  },
+  "visualBrief": "Othmar Ammann's suspension bridge across the Narrows between Staten Island and Brooklyn: a 1,298 m main span and two side spans of about 350 m hung from four cables in two pairs, two plain pale grey-green steel towers 211 m high with fluted legs, one arched portal near the top and an arched strut under the road, both decks of thirteen lanes inside one stiffening truss with a V web, granite-faced pedestals standing in rings of boulders, and concrete anchorages whose cable housings rise on either side of the road and slope down landward.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/verrazzano_narrows_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/375153091",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer",
+    "https://commons.wikimedia.org/wiki/File:VerrazanoBridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Verrazano_Bridge2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Verrazano_Bridge_from_Sandy_Hook.jpg",
+    "https://commons.wikimedia.org/wiki/File:Battery_Weed_by_Verrazano_Narrows.jpg",
+    "https://commons.wikimedia.org/wiki/File:Verrazano-Narrows_Bridge-NYC.jpg",
+    "https://commons.wikimedia.org/wiki/File:Verrazzano_-_Narrows_Bridge.jpg",
+    "https://en.wikipedia.org/wiki/Verrazzano%E2%80%93Narrows_Bridge"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main span 4,260 ft (1,298 m), side spans 1,215 ft (370 m), towers 693 ft (211 m) above mean high water, roadway 103 ft (31.4 m) wide, clearance 228 ft (69.5 m) at mid-span; upper deck opened 21 November 1964, lower deck 28 June 1969",
+      "source": "https://en.wikipedia.org/wiki/Verrazzano%E2%80%93Narrows_Bridge"
+    },
+    {
+      "fact": "Tower bases, pedestals, anchorages and deck edges in plan: towers at x = -648 and +648 m of the frame, legs together 40 m across the bridge and 15 m along it, pedestals 23 by 57 m, anchorages from 994 to 1,092 m from the middle",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Top of the upper road about 79 m at mid-span, 66 m at the towers and 52 m at the anchorages, and the cables' lowest point about 87 m, scaled from side views against the tower height",
+      "source": "https://commons.wikimedia.org/wiki/File:Verrazano_Bridge_from_Sandy_Hook.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0,
+    "anchor": [
+      -74.0454415,
+      40.6063375
+    ],
+    "heading": 0.399785,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is sea level: the pedestals stand in the Narrows and go down to -24 m, and the anchorages' bases go below the ground of each bank (22 to 28 m on Staten Island, 5 to 15 m in Brooklyn).",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "bounds": [
+      -74.057661,
+      40.6020705,
+      -74.033222,
+      40.6106045
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -658.6,
+          -20.6
+        ],
+        [
+          -638.8,
+          -20.6
+        ],
+        [
+          -638.8,
+          24.1
+        ],
+        [
+          -658.6,
+          24.1
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -658.6,
+            -20.6
+          ],
+          [
+            -638.8,
+            -20.6
+          ],
+          [
+            -638.8,
+            24.1
+          ],
+          [
+            -658.6,
+            24.1
+          ]
+        ],
+        [
+          [
+            640.6,
+            -25.1
+          ],
+          [
+            657,
+            -25.1
+          ],
+          [
+            657,
+            22
+          ],
+          [
+            640.6,
+            22
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The two tower blocks of the map, which the model's towers replace."
+    },
+    "source": "https://www.openstreetmap.org/way/375153091",
+    "notes": "Origin midway between the towers, +X to Brooklyn. replaceRoads takes the map's lower and upper roads off between the anchorages and hands their heights to the approach viaducts.",
+    "replaceRoads": {
+      "length": 2200,
+      "width": 30,
+      "outline": [
+        [
+          -1100,
+          -15
+        ],
+        [
+          1100,
+          -15
+        ],
+        [
+          1100,
+          15
+        ],
+        [
+          -1100,
+          15
+        ]
+      ],
+      "deckHeights": [
+        40.57,
+        40.57
+      ],
+      "deckEndpoints": [
+        [
+          -1100,
+          0
+        ],
+        [
+          1100,
+          0
+        ]
+      ],
+      "deckProfile": [
+        [
+          -1100,
+          40.57,
+          0
+        ],
+        [
+          -1000,
+          44.59,
+          0
+        ],
+        [
+          -800,
+          52.61,
+          0
+        ],
+        [
+          -648.15,
+          58.7,
+          0
+        ],
+        [
+          -500,
+          63.96,
+          0
+        ],
+        [
+          -350,
+          67.91,
+          0
+        ],
+        [
+          -200,
+          70.46,
+          0
+        ],
+        [
+          -100,
+          71.39,
+          0
+        ],
+        [
+          0,
+          71.7,
+          0
+        ],
+        [
+          100,
+          71.39,
+          0
+        ],
+        [
+          200,
+          70.46,
+          0
+        ],
+        [
+          350,
+          67.91,
+          0
+        ],
+        [
+          500,
+          63.96,
+          0
+        ],
+        [
+          648.15,
+          58.7,
+          0
+        ],
+        [
+          800,
+          52.61,
+          0
+        ],
+        [
+          1000,
+          44.59,
+          0
+        ],
+        [
+          1100,
+          40.57,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184418947703,
+        46858871,
+        35184418947720,
+        46858888,
+        35184418947706,
+        46858874,
+        35184494714525,
+        122625693
+      ],
+      "additionalDecks": [
+        {
+          "length": 2200,
+          "width": 30,
+          "outline": [
+            [
+              -1100,
+              -15
+            ],
+            [
+              1100,
+              -15
+            ],
+            [
+              1100,
+              15
+            ],
+            [
+              -1100,
+              15
+            ]
+          ],
+          "deckHeights": [
+            47.87,
+            47.87
+          ],
+          "deckEndpoints": [
+            [
+              -1100,
+              0
+            ],
+            [
+              1100,
+              0
+            ]
+          ],
+          "deckProfile": [
+            [
+              -1100,
+              47.87,
+              0
+            ],
+            [
+              -1000,
+              51.89,
+              0
+            ],
+            [
+              -800,
+              59.91,
+              0
+            ],
+            [
+              -648.15,
+              66,
+              0
+            ],
+            [
+              -500,
+              71.26,
+              0
+            ],
+            [
+              -350,
+              75.21,
+              0
+            ],
+            [
+              -200,
+              77.76,
+              0
+            ],
+            [
+              -100,
+              78.69,
+              0
+            ],
+            [
+              0,
+              79,
+              0
+            ],
+            [
+              100,
+              78.69,
+              0
+            ],
+            [
+              200,
+              77.76,
+              0
+            ],
+            [
+              350,
+              75.21,
+              0
+            ],
+            [
+              500,
+              71.26,
+              0
+            ],
+            [
+              648.15,
+              66,
+              0
+            ],
+            [
+              800,
+              59.91,
+              0
+            ],
+            [
+              1000,
+              51.89,
+              0
+            ],
+            [
+              1100,
+              47.87,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/verrazzano_narrows_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.92
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "roughness": 0.95
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 1.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-bridge-from-the-bay",
+      "position": [
+        -500,
+        160,
+        1900
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "staten-island-tower",
+      "position": [
+        -880,
+        40,
+        260
+      ],
+      "lookAt": [
+        -620,
+        95,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "upper-road",
+      "position": [
+        430,
+        100,
+        -52
+      ],
+      "lookAt": [
+        648,
+        105,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "brooklyn-anchorage",
+      "position": [
+        1230,
+        110,
+        190
+      ],
+      "lookAt": [
+        960,
+        45,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Road heights are scaled from photographs taken square on, to a couple of meters; the profile is a parabola between the towers and a straight grade beyond them.",
+    "Suspenders stand at every panel point of 15.1 m and are drawn thicker than the real ropes so that they stay visible; the lower lateral bracing of the truss is left out.",
+    "The anchorages follow the mapped plan; the slope of the housings and the depth of their base are read from the orthoimage and photographs.",
+    "The approach viaducts beyond the anchorages, their ramps and the toll plaza are the map's own.",
+    "The boulder rings are drawn as a low mound with loose rocks, not rock by rock."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1100,
+      -24,
+      -50
+    ],
+    "max": [
+      1100,
+      214.39999389648438,
+      50
+    ]
+  },
+  "size": [
+    2200,
+    238.39999389648438,
+    100
+  ],
+  "mesh": {
+    "triangles": 56732,
+    "vertices": 113484,
+    "materials": 6,
+    "bytes": 4769900,
+    "sha256": "sha256:fce25976b05dfe6eac242a9c6924d2116bd0fcb016ab76228b958ced42f8f222"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

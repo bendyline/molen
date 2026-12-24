@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alte_nationalgalerie",
+  "kind": "static-structure",
+  "title": "Alte Nationalgalerie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alte_nationalgalerie",
+        "output": "assets/places/u3/u33/alte_nationalgalerie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e9c3ba5f08b669e1864e5e8d527fcf8ac00c53ba9167c36d18b2d41a23d7d7e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alte_nationalgalerie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

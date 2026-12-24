@@ -516,6 +516,35 @@ describe('vehicle chase camera', () => {
     expect(chase(0.855, 4.643).position[1]).toBeCloseTo(2.95, 2);
   });
 
+  it('looks ahead of a short vehicle instead of down at it', () => {
+    // Skis: 1.8 m long, the rider's eyes 1.5 m up. The camera stands 4.8 m back and 2.2 m over
+    // the point it follows, and looks past the skier at a car's angle, not down at 25°.
+    const pose = chase(1.5, 1.8);
+    expect(pose.position[1]).toBeCloseTo(3.3, 2);
+    expect(pose.position[2]).toBeCloseTo(-4.8, 3);
+    expect(pose.pitch).toBeCloseTo((-14.5 * Math.PI) / 180, 3);
+    expect(pose.lookAt[1]).toBeCloseTo(1.1, 6);
+    expect(pose.lookAt[2]).toBeGreaterThan(3);
+  });
+
+  it('shortens to an obstruction behind the vehicle, not behind the point it aims at', () => {
+    const asked: Array<[number, number, number]> = [];
+    const pose = vehicleCameraPose(
+      { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
+      { driverEye: [0, 1.5, 0], length: 1.8 },
+      {
+        view: 'chase',
+        obstructionDistance: (from) => {
+          asked.push(from);
+          return 2.25;
+        },
+      },
+    );
+    expect(asked).toEqual([[0, 1.1, 0]]);
+    expect(Math.hypot(pose.position[1] - 1.1, pose.position[2])).toBeCloseTo(2, 6);
+    expect(pose.position[2]).toBeLessThan(0);
+  });
+
   it('rises over a tall roof, no higher than the old fixed chase', () => {
     // A city bus's camera stays above its ~3.2 m roof.
     expect(chase(1.95, 12).position[1]).toBeCloseTo(3.75, 2);

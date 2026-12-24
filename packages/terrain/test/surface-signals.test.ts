@@ -176,4 +176,48 @@ describe('intersection traffic signals', () => {
     expect(lit.visible).toBe(true);
     renderer.dispose();
   });
+
+  it('stands signal masts and name posts clear of a mapped cycle track', () => {
+    const { tile, context } = fixture();
+    // Where the poles of the corners east of the crossing stand, and a track through them.
+    const poles = (withTrack: boolean) => {
+      const transportation = tile.transportation.map((road, i) => ({
+        ...road,
+        name: i === 0 ? 'Pine Street' : '2nd Avenue',
+      }));
+      if (withTrack)
+        transportation.push({
+          class: 'path',
+          subclass: 'cycleway',
+          width: 3,
+          lines: [
+            [
+              [105.5 / 200, 0],
+              [105.5 / 200, 1],
+            ],
+          ],
+        } as never);
+      const object = createTerrainSurfaceObject({ ...tile, transportation }, context);
+      const mesh = object.getObjectByName('surface:street-fixtures') as THREE.InstancedMesh;
+      const found: [number, number][] = [];
+      const matrix = new THREE.Matrix4();
+      const [at, size] = [new THREE.Vector3(), new THREE.Vector3()];
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getMatrixAt(i, matrix);
+        matrix.decompose(at, new THREE.Quaternion(), size);
+        // Upright, thin and on the ground: a pole.
+        if (size.y > 1.5 && size.x < 0.6 && size.z < 0.6 && at.y - size.y / 2 < 1)
+          found.push([at.x, at.z]);
+      }
+      return { found, signals: object.userData.surfaceStats.trafficSignals as number };
+    };
+    const onTrack = ([x]: [number, number]): boolean => Math.abs(x - 105.5) < 1.5 + 0.3;
+    const before = poles(false);
+    expect(before.found.filter(onTrack).length).toBeGreaterThan(0);
+    const after = poles(true);
+    expect(after.found.filter(onTrack)).toEqual([]);
+    // Moved, not left out.
+    expect(after.signals).toBe(before.signals);
+    expect(after.found.length).toBe(before.found.length);
+  });
 });

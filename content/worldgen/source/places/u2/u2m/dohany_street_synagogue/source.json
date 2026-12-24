@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dohany_street_synagogue",
+  "kind": "static-structure",
+  "title": "Dohány Street Synagogue, Budapest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dohany_street_synagogue",
+        "output": "assets/places/u2/u2m/dohany_street_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddd60a54300c35929f562a0ab034df2c2597771b83148446879d30ae4972543a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dohany_street_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

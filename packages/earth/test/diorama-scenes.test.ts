@@ -206,6 +206,7 @@ describe('overrides with scenes by ref', () => {
       modelWater: true,
       pitches: true,
       sceneGroundLift: true,
+      corridors: true,
     });
     expect(Object.isFrozen(EARTH_OVERRIDE_FEATURES)).toBe(true);
   });

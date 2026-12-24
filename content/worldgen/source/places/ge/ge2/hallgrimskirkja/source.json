@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hallgrimskirkja",
+  "kind": "static-structure",
+  "title": "Hallgrímskirkja",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hallgrimskirkja",
+        "output": "assets/places/ge/ge2/hallgrimskirkja/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d986c290e419cfc4b068a083f6a1fa80c44e9543ecb5e72de4d4fd44d9aaab88"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hallgrimskirkja",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

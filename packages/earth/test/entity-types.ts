@@ -8,5 +8,7 @@ const read = (name: string): unknown =>
   );
 
 export const ENTITY_TYPES: TypeLibrary = createTypeLibrary(
-  ['entities.types.json', 'aircraft.types.json', 'vehicle.types.json'].map(read),
+  ['entities.types.json', 'aircraft.types.json', 'vehicle.types.json', 'cycle.types.json'].map(
+    read,
+  ),
 );

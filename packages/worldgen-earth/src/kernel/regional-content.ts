@@ -8,6 +8,7 @@ import {
   type ResolvedStylePack,
   type ScatterDoc,
   type ScatterRule,
+  type SelectionWhen,
   type StyleRule,
   validateScatter,
 } from '@bendyline/molen-worldgen/kernel';
@@ -94,6 +95,59 @@ export interface RegionalWater {
   river?: string;
 }
 
+/** The key of a style table, and of a plan's shares, that stands for the region's own family. */
+export const LOCAL_STYLES = 'local';
+
+/**
+ * Which buildings read which of a place's style tables: the conditions of `RegionalStyleMix`,
+ * written once for every place that shares them.
+ */
+export interface RegionalStylePlan {
+  id: string;
+  title: string;
+  /** First match wins, as in `RegionalProfile.buildings`. */
+  rules: Array<{
+    when?: SelectionWhen;
+    /**
+     * How much of its styles a building draws from each of the mix's `tables`, by name; `local`
+     * is the region's own construction family. A rule none of whose tables a mix has is not read.
+     */
+    shares: Record<string, number>;
+    /**
+     * Draw only on styles built at least this many storeys high (`RegionalCatalogDoc.styleStoreys`;
+     * one with no entry is built to any height). A rule this leaves nothing of is not read.
+     */
+    storeys?: number;
+    /** The entry of the mix's `local` that stands for the region's own family here. */
+    local: string;
+  }>;
+}
+
+/**
+ * The architectural styles of a place and their shares, read ahead of the region's own rules
+ * (`RegionalProfile.buildings`), so a town's centre is of its periods and the rest falls through
+ * to its construction family. Kept apart from the profiles because a city differs from its region
+ * without being one: `places` are circles on the globe, `regions` whole architectural regions.
+ */
+export interface RegionalStyleMix {
+  id: string;
+  title: string;
+  /** Architectural atlas region IDs it answers for. Each region has one mix at most. */
+  regions?: string[];
+  /**
+   * Cities it answers for ahead of any region: `[longitude, latitude]` and meters around it.
+   * Within `centre` meters the ground is downtown however few of its buildings the map has
+   * (`RegionalEnvironment.downtownAt`).
+   */
+  places?: Array<{ title: string; at: [number, number]; reach: number; centre?: number }>;
+  /** The `RegionalStylePlan` that says which buildings read which table. */
+  plan: string;
+  /** Weights by archstyle id, per table; `local` is the region's own family. */
+  tables: Record<string, Record<string, number>>;
+  /** The region's own styles by building type, drawn evenly. */
+  local: Record<string, string[]>;
+}
+
 export interface RegionalCatalogDoc {
   format: 'molen/regional-catalog@1';
   id: string;
@@ -111,6 +165,12 @@ export interface RegionalCatalogDoc {
   crops?: AgricultureCrop[];
   /** Named waters whose color is not their habitat's (`RegionalEnvironment.waterAt`). */
   waters?: RegionalWater[];
+  /** Architectural styles by region and city (`RegionalEnvironment.stylesAt`). */
+  styleMixes?: RegionalStyleMix[];
+  /** The conditions those mixes share. */
+  stylePlans?: RegionalStylePlan[];
+  /** The most storeys a style was built to, by archstyle id, for a plan rule's `storeys`. */
+  styleStoreys?: Record<string, number>;
   /** Bind architecture to this style-pack identity. Other hosts omit this whole module. */
   stylePack?: string;
 }
@@ -143,6 +203,9 @@ export interface RegionalLibrary {
   readonly populations: ReadonlyMap<string, RegionalWildlifePopulation>;
   readonly crops: ReadonlyMap<string, AgricultureCrop>;
   readonly waters: ReadonlyMap<string, RegionalWater>;
+  readonly styleMixes: ReadonlyMap<string, RegionalStyleMix>;
+  readonly stylePlans: ReadonlyMap<string, RegionalStylePlan>;
+  readonly styleStoreys: ReadonlyMap<string, number>;
   select(context: RegionalContext): RegionalSelection;
 }
 
@@ -247,6 +310,9 @@ export function createRegionalLibrary(
   const populations = new Map<string, RegionalWildlifePopulation>();
   const crops = new Map<string, AgricultureCrop>();
   const waters = new Map<string, RegionalWater>();
+  const styleMixes = new Map<string, RegionalStyleMix>();
+  const stylePlans = new Map<string, RegionalStylePlan>();
+  const styleStoreys = new Map<string, number>();
   for (const doc of ordered) {
     const replaced = new Set<string>();
     const local = new Set<string>();
@@ -283,6 +349,11 @@ export function createRegionalLibrary(
     for (const crop of doc.crops ?? [])
       insert(parseIgnoringUnknownKeys(agricultureCropSchema, crop), crops);
     for (const water of doc.waters ?? []) insert(water, waters);
+    for (const mix of doc.styleMixes ?? []) insert(mix, styleMixes);
+    for (const plan of doc.stylePlans ?? []) insert(plan, stylePlans);
+    // Catalogs come in dependency order: the one that builds on another has the last word.
+    for (const [style, storeys] of Object.entries(doc.styleStoreys ?? {}))
+      styleStoreys.set(style, storeys);
     for (const override of doc.overrides)
       if (!replaced.has(override)) throw new Error(`Unused regional override: ${override}`);
   }
@@ -342,6 +413,33 @@ export function createRegionalLibrary(
     scatters.set(id, doc);
     repainted.set(profile.id, doc);
   }
+  const checkStyles = (owner: string, styles: Iterable<string>): void => {
+    if (stylePack === undefined) return;
+    for (const style of styles)
+      if (stylePack.archstyles[style] === undefined)
+        throw new Error(`${owner} references missing style: ${style}`);
+  };
+  const mixed = new Map<string, string>();
+  for (const mix of styleMixes.values()) {
+    const owner = `Regional style mix ${mix.id}`;
+    const plan = stylePlans.get(mix.plan);
+    if (plan === undefined) throw new Error(`${owner} references missing plan: ${mix.plan}`);
+    for (const { local } of plan.rules)
+      if ((mix.local[local]?.length ?? 0) === 0)
+        throw new Error(`${owner} has no local styles for: ${local}`);
+    checkStyles(owner, Object.values(mix.local).flat());
+    for (const table of Object.values(mix.tables))
+      checkStyles(
+        owner,
+        Object.keys(table).filter((style) => style !== LOCAL_STYLES),
+      );
+    for (const region of mix.regions ?? []) {
+      const other = mixed.get(region);
+      if (other !== undefined)
+        throw new Error(`Region ${region} has two style mixes: ${other} and ${mix.id}`);
+      mixed.set(region, mix.id);
+    }
+  }
   for (let i = 0; i < sorted.length; i++) {
     const profile = sorted[i] as RegionalProfile;
     if (profile.agriculture !== undefined) {
@@ -355,14 +453,13 @@ export function createRegionalLibrary(
       throw new Error(`Missing regional shore scatter: ${profile.shore}`);
     if (profile.wildlife !== undefined && !populations.has(profile.wildlife))
       throw new Error(`Missing regional wildlife population: ${profile.wildlife}`);
-    if (stylePack !== undefined) {
-      for (const rule of profile.buildings ?? []) {
-        for (const style of [rule.style, ...(rule.variants ?? []).map((entry) => entry.style)]) {
-          if (stylePack.archstyles[style] === undefined)
-            throw new Error(`Regional profile ${profile.id} references missing style: ${style}`);
-        }
-      }
-    }
+    checkStyles(
+      `Regional profile ${profile.id}`,
+      (profile.buildings ?? []).flatMap((rule) => [
+        rule.style,
+        ...(rule.variants ?? []).map((entry) => entry.style),
+      ]),
+    );
     for (const other of sorted.slice(i + 1)) {
       if (profile.priority !== other.priority || !selectorsOverlap(profile.match, other.match))
         continue;
@@ -386,6 +483,9 @@ export function createRegionalLibrary(
     populations,
     crops,
     waters,
+    styleMixes,
+    stylePlans,
+    styleStoreys,
     select(context) {
       const selection: RegionalSelection = {};
       for (const profile of sorted) {

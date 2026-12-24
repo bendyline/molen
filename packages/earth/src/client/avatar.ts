@@ -9,8 +9,10 @@ import { AmbientFigures, type WalkerView } from '@bendyline/molen-ambient/client
 import {
   cycleRiderPose,
   type FigureData,
+  harnessPose,
   resolveFigureDescriptor,
 } from '@bendyline/molen-figures/client';
+import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import { Mountable, Mounted, Vehicle, VehicleState } from '@bendyline/molen-kernel/vehicles';
 import { Transform, type World } from '@bendyline/molen-kernel/world';
 import type * as THREE from 'three';
@@ -75,10 +77,14 @@ export function turnToward(current: number, target: number, step: number): numbe
 }
 
 /** How a seated figure is drawn (the rest of its `WalkerView` says who and where). */
-export type SeatedPose = Pick<WalkerView, 'mode' | 'anchor' | 'riding' | 'floor'>;
+export type SeatedPose = Pick<WalkerView, 'mode' | 'anchor' | 'riding' | 'floor' | 'hanging'> & {
+  /** Over the ground, m/s, of somebody who carries their craft on foot. */
+  speed?: number;
+};
 
 /**
- * How a figure mounted in a vehicle sits: astride a cycle by its saddle, anywhere else by its eye,
+ * How a figure mounted in a vehicle sits: astride a cycle by its saddle, hanging in a harness under
+ * a glider (on its feet until it is in the air), anywhere else by its eye,
  * with its feet on the floor below. `cockpitFloor` is the height of an aircraft's cockpit floor in
  * its own frame (`AircraftVisual.cockpit.floor`); without it the legs simply hang.
  */
@@ -93,6 +99,12 @@ export function seatedPose(
     ?.seats.find((candidate) => candidate.id === mounted.seat);
   const riding = cycleRiderPose(vehicle, world.get(mounted.vehicle, VehicleState), seat);
   if (riding !== undefined) return { mode: 'sit', anchor: 'pelvis', riding };
+  const craft = world.get(mounted.vehicle, AircraftState);
+  const hanging = harnessPose(world.get(mounted.vehicle, Aircraft), craft, seat);
+  if (hanging !== undefined) {
+    const speed = craft?.grounded ? Math.hypot(craft.velocity[0], craft.velocity[2]) : 0;
+    return { mode: speed > RUN_FROM ? 'run' : speed > 0.15 ? 'walk' : 'idle', speed, hanging };
+  }
   const floor = vehicle !== undefined ? CAR_FLOOR : cockpitFloor?.(mounted.vehicle);
   return {
     mode: 'sit',

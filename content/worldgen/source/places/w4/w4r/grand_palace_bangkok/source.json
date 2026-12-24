@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_palace_bangkok",
+  "kind": "static-structure",
+  "title": "Grand Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_palace_bangkok",
+        "output": "assets/places/w4/w4r/grand_palace_bangkok/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:845dde0cc7eb4e2f58456dbc5ef435301ccac9bf6e552afd368bcfaffbb222be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_palace_bangkok",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      },
+      {
+        "id": "thai",
+        "path": "models/thai.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -5,6 +5,7 @@
  * state: everything here is derived from components.
  */
 
+import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import { dmath, type TransformLike, type Vec3 } from '@bendyline/molen-kernel/determinism';
 import { Mountable, Mounted, Vehicle, VehicleState } from '@bendyline/molen-kernel/vehicles';
 import { Parent, Transform, type World } from '@bendyline/molen-kernel/world';
@@ -25,7 +26,7 @@ import {
   socketTransform,
   worldToFigure,
 } from './pose';
-import { cycleRiderPose } from './riding';
+import { cycleRiderPose, harnessPose } from './riding';
 import { deriveRig, type FigureRig } from './rig';
 import { figureSeed } from './seed';
 import type { ResolvedFigureDescriptor } from './types';
@@ -142,6 +143,14 @@ export function createFigureRuntime(world: World): FigureRuntime {
             world.get(mounted.vehicle, VehicleState),
             world.get(mounted.vehicle, Mountable)?.seats.find((seat) => seat.id === mounted.seat),
           );
+    const hanging =
+      mounted === undefined || !world.has(mounted.vehicle, Aircraft)
+        ? undefined
+        : harnessPose(
+            world.get(mounted.vehicle, Aircraft),
+            world.get(mounted.vehicle, AircraftState),
+            world.get(mounted.vehicle, Mountable)?.seats.find((seat) => seat.id === mounted.seat),
+          );
     const pose = evaluatePose(entry.rig, state, tick, {
       tickRate: world.tickRate,
       seed: entry.seed,
@@ -153,6 +162,7 @@ export function createFigureRuntime(world: World): FigureRuntime {
       ikBend: intent?.ikBend,
       anchor: anchorFor(id),
       riding,
+      hanging,
     });
     poseCache.set(id, { tick, pose });
     return pose;

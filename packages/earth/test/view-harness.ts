@@ -68,9 +68,11 @@ export function stubCreateViewer(actual: typeof Client) {
     renderer.scene.add(renderer.worldRoot);
     return {
       renderer,
-      setCamera: (pose: { position: number[]; lookAt: number[] }) => {
+      // A look-at target, or (from a cockpit) a rotation, as the renderer takes them.
+      setCamera: (pose: { position: number[]; lookAt?: number[]; rotation?: number[] }) => {
         camera.position.fromArray(pose.position);
-        camera.lookAt(new THREE.Vector3().fromArray(pose.lookAt));
+        if (pose.lookAt !== undefined) camera.lookAt(new THREE.Vector3().fromArray(pose.lookAt));
+        else if (pose.rotation !== undefined) camera.quaternion.fromArray(pose.rotation);
         camera.updateMatrixWorld();
       },
       renderFrame: () => {},

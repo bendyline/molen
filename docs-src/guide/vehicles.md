@@ -968,7 +968,9 @@ paint nodes named by `vehicle.visual`; dynamic visuals expose `update(steer, whe
 and `dispose()`. `signals` feeds the interior and `vehicle.visual.animation` bindings (see
 [exterior animation](vehicle-interiors.md#exterior-animation)); `bodyRoll` and `bodyPitch` among
 them keep the wheels planted. The camera helper accepts a transform, `vehicle.spec`, view, look offsets, and an
-optional obstruction-distance callback.
+optional obstruction-distance callback. Its chase view stands the vehicle's length and three
+meters back. Behind anything shorter than a compact car (a cycle, skis) it aims a few meters ahead,
+so it looks down at a car's 14° and shows what the rider is heading for.
 
 The driven vehicle casts its sun shadow from a map of its own, which travels with it: hosts pass
 `EarthVehicles.shadowSubject` (the mounted vehicle's model and its measured sphere, `undefined`

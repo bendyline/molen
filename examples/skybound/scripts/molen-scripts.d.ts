@@ -169,6 +169,11 @@ type MolenAircraftData = {
       tailwheel?: boolean;
       gearRebound?: number;
       pilotGTolerance?: number;
+      footLaunch?: {
+        runSpeed: number;
+        acceleration: number;
+      };
+      trimIncidence?: number;
       surfaces?: {
         dihedral: number;
         aileron: number;
@@ -261,6 +266,15 @@ type MolenAircraftData = {
       horizontalDrag: number;
       quadraticDrag: number;
       groundDeceleration: number;
+    };
+    harness?: {
+      settle?: number;
+      eye: [number, number, number];
+      seats: Record<string, {
+          hips: [number, number, number];
+          grips: [[number, number, number], [number, number, number]];
+          carry?: [[number, number, number], [number, number, number]];
+        }>;
     };
     gear?: {
       wheelbase?: number;
@@ -516,6 +530,7 @@ type MolenAircraftStateData = {
   yawRate?: number;
   elevator?: number;
   gearPosition?: number;
+  prone?: number;
   flapPosition?: number;
   pitchTrim?: number;
   elevatorTrim?: number;
@@ -2106,6 +2121,8 @@ type MolenVehicleStateData = {
   surfaceGrip?: number;
   surfaceRoughness?: number;
   snowDepth?: number;
+  floating?: number;
+  fallen?: number;
   stuck?: boolean;
   held?: number;
   track?: {

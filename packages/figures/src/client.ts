@@ -36,7 +36,7 @@ export type { FigureHusk, FigureHuskOptions } from './kernel/husk';
 export { figureHusk } from './kernel/husk';
 export type { FigurePose, PoseEvalOptions } from './kernel/pose';
 export { evaluatePose, worldToFigure } from './kernel/pose';
-export { cycleRiderPose } from './kernel/riding';
+export { cycleRiderPose, harnessPose } from './kernel/riding';
 export type { FigureRig } from './kernel/rig';
 export { figureSeed } from './kernel/seed';
 export type { FigureTier } from './kernel/skinned-mesh-builder';

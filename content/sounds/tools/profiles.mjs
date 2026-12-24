@@ -1464,6 +1464,27 @@ const PROFILES = {
     description: 'Wind over the open sleigh.',
     layers: [AIRFLOW(0.7)],
   },
+  'aircraft.glider': {
+    description:
+      'Wind in the wires and over the sail of a hang glider: louder the faster it flies.',
+    layers: [
+      {
+        name: 'airflow',
+        sound: 'aircraft.wind',
+        perspective: 'interior',
+        gainFrom: curve('aircraftState.airspeed', [
+          [5, 0],
+          [9, 0.22],
+          [14, 0.5],
+          [22, 1],
+        ]),
+        pitchFrom: curve('aircraftState.airspeed', [
+          [7, 0.75],
+          [20, 1.2],
+        ]),
+      },
+    ],
+  },
   'aircraft.heli.tandem': {
     description: 'A tandem-rotor Chinook (two-blade and medium recordings pitched down).',
     start: 'aircraft.start.turbine',
@@ -1504,6 +1525,7 @@ function aircraftFamily(id, spec) {
   if (spec.model === 'helicopter') return `aircraft.heli.${HELI[short] ?? 'medium'}`;
   if (short === 'p51d') return 'aircraft.prop.merlin';
   if (short === 'santas_sleigh') return 'aircraft.sleigh';
+  if (short === 'hang_glider') return 'aircraft.glider';
   if (short === 'mv_22b') return 'aircraft.tiltrotor';
   const engines = spec.engines ?? (spec.engine ? [spec.engine] : []);
   const e = engines[0] ?? {};

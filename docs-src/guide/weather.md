@@ -171,8 +171,8 @@ along the wind, cirrocumulus as fine ripples, cirrostratus as a milky veil. Clou
 mean wind, cumulus slowly boil, high layers ride faster, and all of them occlude celestial bodies,
 tint through dusk and night and take the scene's haze (less of it looking up). Fog with a `fogTop`
 fogs only the stretch of each surface view below the top on both backends. Under mature convective cells with
-precipitation, or with `clouds.virga`, soft curtains of rain or virga hang from the base, leaning
-downwind; `viewer.renderer.setCloudPeaks([{ x, z, height }])` names summits (absolute world
+precipitation, or with `clouds.virga`, soft curtains of rain, snow or virga hang from the base in the
+grey of its shade, leaning downwind and thinning into the sky with distance (snow's are the faintest); `viewer.renderer.setCloudPeaks([{ x, z, height }])` names summits (absolute world
 coordinates) that cap clouds stand over while `clouds.caps` is above 0. Rain and snow share a
 bounded camera-local
 particle batch with wind drift. Seed/time sampling is deterministic; floating-origin changes

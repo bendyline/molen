@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bojnice_castle",
+  "kind": "static-structure",
+  "title": "Bojnice Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bojnice_castle",
+        "output": "assets/places/u2/u2t/bojnice_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10001a17f69aa6f0fd532382c197adddde1d28f599a3f970e620496b9bc7b7fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bojnice_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

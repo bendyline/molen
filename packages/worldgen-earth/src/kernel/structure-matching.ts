@@ -375,6 +375,9 @@ export function orientMappedStructure(
   };
 }
 
+/** Ids of the structures `matchMapStructures` makes start with this. */
+export const MAP_RULE_STRUCTURE_PREFIX = 'map.';
+
 /** Emit at most 64 category structures per resident tile. Rule order defines preference. */
 export function matchMapStructures(
   tile: TerrainSemanticTile,
@@ -449,7 +452,7 @@ export function matchMapStructures(
           ? `${anchor[0].toFixed(7)},${anchor[1].toFixed(7)}`
           : `${'point' in feature ? 'poi' : 'building'}:${feature.id}`;
       result.push({
-        id: `map.${rule.id}.${stableId(key)}`,
+        id: `${MAP_RULE_STRUCTURE_PREFIX}${rule.id}.${stableId(key)}`,
         title: feature.name ?? rule.title,
         asset: rule.asset,
         anchor,

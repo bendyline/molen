@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_superga",
+  "kind": "static-structure",
+  "title": "Basilica of Superga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_superga",
+        "output": "assets/places/u0/u0j/basilica_of_superga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:987e9918b046cc66415f9bbbf6a1b577e706c593cb5f25998607df6a2abfb61c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_superga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "id": "grundtvigs_church",
+  "planId": "grundtvigs_church",
+  "title": "Grundtvig's Church",
+  "assetId": "molen.worldgen.structure.grundtvigs_church",
+  "wikidataId": "Q650849",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.533611,
+    "latitude": 55.7165845
+  },
+  "visualBrief": "P. V. Jensen-Klint's memorial to N. F. S. Grundtvig, built in 1921-1940 of some five million pale yellow bricks. The west front is three stepped gables side by side, ribbed like the pipes of an organ, the middle one 49 m high, over a wide stepped gable for the porch with three round portals. Behind the tower a tall nave under red tiles runs between aisles that break out on each side into three double-peaked stepped gables with long round-headed windows; the choir ends in half an octagon with free-standing flying piers.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/grundtvigs_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Pv_jensen-klint_05_grundtvig_memorial_church_1913-1940.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grundtvigskirken-nord-2005.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_-_rear_side_detail.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_2017-04-22_b.jpg",
+    "https://en.wikipedia.org/wiki/Grundtvig%27s_Church"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 49 m high, church 76 m long and 35 m wide, nave 22 m high inside; begun 1921, tower inaugurated 1927, finished 1940",
+      "source": "https://en.wikipedia.org/wiki/Grundtvig%27s_Church"
+    },
+    {
+      "fact": "Plan of the parts: tower slabs 10.3 and 23.6 m wide, porch 20.5 x 6 m and 17 m high, side gables 11.2 m wide and 23 m high, nave ridge 30 m, stair turrets, choir polygon and flying piers",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 32.5,
+    "anchor": [
+      12.533611,
+      55.7165845
+    ],
+    "heading": -1.591915,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.5332526,
+      55.716415,
+      12.5345317,
+      55.7167524
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.2,
+          22.2
+        ],
+        [
+          13.2,
+          22.2
+        ],
+        [
+          13.2,
+          17.2
+        ],
+        [
+          14.6,
+          17.2
+        ],
+        [
+          15.6,
+          4.6
+        ],
+        [
+          16.2,
+          4.6
+        ],
+        [
+          16.2,
+          -6.4
+        ],
+        [
+          18.4,
+          -6.4
+        ],
+        [
+          18.4,
+          -20.8
+        ],
+        [
+          16.2,
+          -20.8
+        ],
+        [
+          16.2,
+          -32
+        ],
+        [
+          13.4,
+          -32
+        ],
+        [
+          13.4,
+          -46
+        ],
+        [
+          14,
+          -50.2
+        ],
+        [
+          6.8,
+          -57.6
+        ],
+        [
+          -6.8,
+          -57.6
+        ],
+        [
+          -12.8,
+          -50.4
+        ],
+        [
+          -13.2,
+          -46
+        ],
+        [
+          -13.2,
+          -32
+        ],
+        [
+          -16.4,
+          -32
+        ],
+        [
+          -16.4,
+          -20.8
+        ],
+        [
+          -18.8,
+          -20.8
+        ],
+        [
+          -18.8,
+          -6.4
+        ],
+        [
+          -16.4,
+          -6.4
+        ],
+        [
+          -16.4,
+          4.6
+        ],
+        [
+          -15.4,
+          4.6
+        ],
+        [
+          -14.6,
+          17.2
+        ],
+        [
+          -13.2,
+          17.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped church and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/?mlat=55.7165845&mlon=12.533611",
+    "notes": "The site is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u3b/grundtvigs_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.85
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -10,
+        8,
+        95
+      ],
+      "lookAt": [
+        0,
+        22,
+        15
+      ],
+      "fov": 45
+    },
+    {
+      "name": "portals",
+      "position": [
+        -12,
+        4,
+        42
+      ],
+      "lookAt": [
+        1,
+        9,
+        18
+      ],
+      "fov": 55
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -90,
+        40,
+        45
+      ],
+      "lookAt": [
+        0,
+        18,
+        -14
+      ],
+      "fov": 45
+    },
+    {
+      "name": "choir",
+      "position": [
+        45,
+        25,
+        -105
+      ],
+      "lookAt": [
+        0,
+        14,
+        -25
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The south side is drawn as the mirror image of the north side.",
+    "The slots of the gables are single recesses; the finer mouldings between them are left out.",
+    "The back of the tower and the choir's outer piers are partly hidden in the open photographs and follow the mapped plan.",
+    "The housing round the church belongs to the design but is mapped as separate buildings and stays."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.549999237060547,
+      -1.2000000476837158,
+      -55.621665954589844
+    ],
+    "max": [
+      17.549999237060547,
+      49.099998474121094,
+      20.899999618530273
+    ]
+  },
+  "size": [
+    35.099998474121094,
+    50.29999852180481,
+    76.52166557312012
+  ],
+  "mesh": {
+    "triangles": 20812,
+    "vertices": 41040,
+    "materials": 5,
+    "bytes": 1730336,
+    "sha256": "sha256:526d55a88a5524bf401918d073e24202771ff0f62cc927ea34a3c078ab7021f0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

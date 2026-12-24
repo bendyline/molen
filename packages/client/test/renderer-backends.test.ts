@@ -6,6 +6,7 @@ import { applyEnvironment } from '../src/three/environment';
 import { BLOOM_DEFAULTS } from '../src/three/frame-effects';
 import { ReflectionProbe } from '../src/three/reflection-probe';
 import { Renderer, type RendererOptions } from '../src/three/renderer';
+import { enableScreenReflections } from '../src/three/screen-reflections';
 
 const factories = vi.hoisted(() => ({
   webgl: vi.fn(),
@@ -49,6 +50,19 @@ vi.mock('../src/three/webgpu-ambient-occlusion', () => ({
 }));
 
 const gl = { COLOR_BUFFER_BIT: 0x4000, colorMask: vi.fn(), clear: vi.fn() };
+
+/** A context whose browser gives this unmasked renderer name. */
+function namedContext(name: string) {
+  const UNMASKED_RENDERER_WEBGL = 0x9246;
+  return {
+    ...gl,
+    RENDERER: 0x1f01,
+    getExtension: vi.fn(() => ({ UNMASKED_RENDERER_WEBGL })),
+    getParameter: vi.fn((parameter: number) =>
+      parameter === UNMASKED_RENDERER_WEBGL ? name : 'WebKit WebGL',
+    ),
+  };
+}
 
 function fakeDriver() {
   return {
@@ -120,6 +134,70 @@ describe('renderer backend selection', () => {
   });
 
   afterEach(() => vi.unstubAllGlobals());
+
+  /** Whether the renderer puts the search for screen reflections in a material's shader. */
+  const builtWithSearch = (material: THREE.Material): boolean => {
+    const shader = {
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader,
+      vertexShader: '',
+      uniforms: {},
+    };
+    material.onBeforeCompile(shader as never, webgl as unknown as WebGLRenderer);
+    return shader.fragmentShader.includes('molenSeenAlong');
+  };
+
+  it('builds materials without the search for screen reflections until they are first on', async () => {
+    webgl.getContext.mockReturnValue(
+      namedContext('ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)'),
+    );
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    expect(renderer.screenReflectionsAvailable).toBe(true);
+    Object.assign(webgl, { toneMapping: THREE.ACESFilmicToneMapping });
+    const water = enableScreenReflections(new THREE.MeshPhysicalMaterial(), { own: true });
+    const plain = new THREE.MeshPhysicalMaterial();
+    const released = { water: vi.fn(), plain: vi.fn() };
+    water.addEventListener('dispose', released.water);
+    plain.addEventListener('dispose', released.plain);
+    renderer.scene.add(new THREE.Mesh(undefined, water), new THREE.Mesh(undefined, [plain, water]));
+    const searches = (): boolean => builtWithSearch(water);
+    // Off, as they are unless a host asks.
+    expect(searches()).toBe(false);
+    renderer.setScreenReflections(undefined);
+    expect(searches()).toBe(false);
+    expect(released.water).not.toHaveBeenCalled();
+    // First on: what was built without it is let go, to be built again.
+    renderer.setScreenReflections({});
+    expect(searches()).toBe(true);
+    expect(released.water).toHaveBeenCalledTimes(1);
+    expect(released.plain).not.toHaveBeenCalled();
+    // Off and on again, a uniform does it.
+    renderer.setScreenReflections(undefined);
+    renderer.setScreenReflections({ strength: 0.5 });
+    expect(searches()).toBe(true);
+    expect(released.water).toHaveBeenCalledTimes(1);
+    renderer.dispose();
+  });
+
+  // Its compiler fails on the water with the search, and the page loses its graphics context.
+  it.each([
+    ['Direct3D 11', 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)'],
+    ['a name hidden by the browser', 'WebKit WebGL'],
+    ['no name', undefined],
+  ])('never builds the search for screen reflections on %s, whatever is asked', async (_, name) => {
+    if (name !== undefined) webgl.getContext.mockReturnValue(namedContext(name));
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    Object.assign(webgl, { toneMapping: THREE.ACESFilmicToneMapping });
+    const water = enableScreenReflections(new THREE.MeshPhysicalMaterial(), { own: true });
+    const released = vi.fn();
+    water.addEventListener('dispose', released);
+    renderer.scene.add(new THREE.Mesh(undefined, water));
+    expect(renderer.screenReflectionsAvailable).toBe(false);
+    renderer.setScreenReflections({});
+    expect(renderer.screenReflections).toBeUndefined();
+    expect(builtWithSearch(water)).toBe(false);
+    expect(released).not.toHaveBeenCalled();
+    renderer.dispose();
+  });
 
   it.each([
     'webgl',
@@ -1159,23 +1237,16 @@ describe('renderer backend selection', () => {
     const hidden = await Renderer.create({ backend: 'webgl' });
     expect(hidden.softwareRasterizer).toBe(false);
     hidden.dispose();
-    const UNMASKED_RENDERER_WEBGL = 0x9246;
-    const context = (name: string) => ({
-      ...gl,
-      RENDERER: 0x1f01,
-      getExtension: vi.fn(() => ({ UNMASKED_RENDERER_WEBGL })),
-      getParameter: vi.fn((parameter: number) =>
-        parameter === UNMASKED_RENDERER_WEBGL ? name : 'WebKit WebGL',
-      ),
-    });
     webgl.getContext.mockReturnValue(
-      context('ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)'),
+      namedContext('ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)'),
     );
     const hardware = await Renderer.create({ backend: 'webgl' });
     expect(hardware.softwareRasterizer).toBe(false);
     hardware.dispose();
     webgl.getContext.mockReturnValue(
-      context('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)'),
+      namedContext(
+        'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)',
+      ),
     );
     const swiftShader = await Renderer.create({ backend: 'webgl' });
     expect(swiftShader.softwareRasterizer).toBe(true);

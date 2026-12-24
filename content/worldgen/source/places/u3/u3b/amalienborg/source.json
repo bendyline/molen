@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amalienborg",
+  "kind": "static-structure",
+  "title": "Amalienborg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amalienborg",
+        "output": "assets/places/u3/u3b/amalienborg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1802170c2df271515c6ddbb3f248dbb658a2142e2ac98181948c37cc2f116e60"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amalienborg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

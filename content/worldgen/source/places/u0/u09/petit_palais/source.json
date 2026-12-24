@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.petit_palais",
+  "kind": "static-structure",
+  "title": "Petit Palais, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.petit_palais",
+        "output": "assets/places/u0/u09/petit_palais/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91f9b41fa1abbcf370043b0ead19e3e15ef5b70a0e0076977276521416dbc0a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "petit_palais",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

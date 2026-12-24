@@ -25,7 +25,8 @@
  * Cost: walls times stretches, a handful of each, once per build of a building with `keepClear`.
  *
  * Related: types.ts (`KeepClearStretch`), building.ts (eaves), facade.ts and facade-details.ts
- * (verandas, awnings, porches, steps, balconies), stoops.ts, and the map binding's keep-clear.ts,
+ * (verandas, awnings, porches, steps, balconies), stoops.ts, interior-parking-site.ts (the ramp up
+ * to a garage's door), and the map binding's keep-clear.ts,
  * which finds the stretches near each footprint.
  */
 import type { KeepClearStretch, Vec2 } from './types';
@@ -81,7 +82,7 @@ export function leastRoom(rooms: ReadonlyMap<number, number> | undefined): numbe
  * Distance out from the wall at `a` (unit direction `ux, uz`, `length` long) to the near edge of
  * `stretch`'s carriageway where it passes in front of the wall; `Infinity` where it does not.
  */
-function roomBefore(
+export function roomBefore(
   a: Vec2,
   ux: number,
   uz: number,

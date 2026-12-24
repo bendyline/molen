@@ -15,6 +15,8 @@ it.each([
     const document = JSON.parse(await readFile(new URL('entity.types.json', directory), 'utf8'));
     const components = Object.values(document.types)[0].components;
     const spec = components.aircraft.spec;
+    // Somebody hanging under a wing has a bar in their hands and no cockpit.
+    if (spec.harness) continue;
     const source = JSON.parse(await readFile(new URL('source.json', directory), 'utf8'));
     const assetUrl = new URL(
       `../../../content/entities/${source.files.models[0].output}`,

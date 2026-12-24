@@ -44,7 +44,7 @@ profiles.set('santas-sleigh', {
     { id: 'tail', kind: 'navTail', position: [0.479, 0.986, -6.932] },
     { id: 'tail-right', kind: 'navTail', position: [-0.479, 0.986, -6.932] },
     { id: 'leader', kind: 'beacon', position: [0, 1.32, 6.98], pattern: false, radius: 0.28 },
-    { id: 'bow', kind: 'landing', position: [0, 1.049, -4.483], color: '#ffe2b4' },
+    { id: 'bow', kind: 'landing', position: [0, 1.049, -4.42], color: '#ffe2b4' },
   ],
 });
 profiles.set('airliner', {

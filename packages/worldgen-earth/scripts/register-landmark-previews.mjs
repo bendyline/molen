@@ -119,6 +119,7 @@ for (const { dir, spec, sourceHash, inputHash } of await authoredModels()) {
     ...(proposal.terrainReference ? { terrainReference: proposal.terrainReference } : {}),
     ...(proposal.bounds ? { bounds: proposal.bounds } : {}),
     ...(proposal.replaceRoads ? { replaceRoads: proposal.replaceRoads } : {}),
+    ...(proposal.surfacePassageIds ? { surfacePassageIds: proposal.surfacePassageIds } : {}),
     minLevel,
     status: preview ? 'preview' : historical ? 'historical' : 'draft',
     source: proposal.source,

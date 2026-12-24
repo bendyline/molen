@@ -340,6 +340,10 @@ greens, fairways, crops and woodland floor grow none. Grass stops at the edge of
 a street's sidewalk, a runway, a house's wall, water, and ground the land cover paves over as
 built-up.
 
+Lying [snow](snow.md) buries it: a tuft sinks by the snow's depth where it stands and is left out
+where the snow is deeper than it is tall, so a mown slope under 20 cm is white and a meadow shows
+its tips.
+
 `createTurf` (from `@bendyline/molen-worldgen/client`) makes a `THREE.LOD` that a renderer hands
 the view camera each frame. Every tuft within 28 m stands, they thin out to 68 m, and each
 shrinks over its last 8 m, so the sward frays into the ground's own texture. A tuft's place,
@@ -535,8 +539,9 @@ buildings, and places of worship. Three families (Japan; China, Korea and Taiwan
 Southeast Asia) add a tenth, the halls of their temples. Mapped use wins over neighborhood inference. Taller measured
 residential buildings select compatible apartment recipes; source footprint, height, and levels
 still control the generated geometry. Named precedents from the 120-entry structure library
-remain available explicitly. Without evidence of age, the ordinary catalog does not randomly
-assign an iconic historic building type to an untyped home. An untyped building on park, zoo,
+remain available explicitly. Without evidence of age, a family does not randomly
+assign an iconic historic building type to an untyped home; the styles of a dense centre are
+chosen by [place](#architectural-styles-by-place). An untyped building on park, zoo,
 recreation-ground or playground land, at any size, takes its family's civic recipe: a pavilion,
 museum or comfort station, not a house. A building the map types as a house keeps its house.
 
@@ -614,6 +619,87 @@ buildings of the same style draw related roof forms, wall and trim materials, pa
 and bay spacing. Each plan still has to qualify for its roof. Each building keeps its own
 height, slight color variation, window openings, door paint and props. Inferred lots keep
 their existing choice of style. A host map override keeps its own identity and colors.
+
+### Architectural styles by place
+
+A family says what a region's houses are made of. The streets of its towns are of their period and
+their city: Haussmann's Paris, the Gründerzeit blocks of Vienna, Chicago's commercial fronts, San
+Francisco's bay windows, Lima's box balconies, Jeddah's lattice houses, Yerevan's tuff, Singapore's
+shophouses, Hong Kong's walk-ups. The architectural catalog has 104 such styles
+(`molen.worldgen.world.*`), from the Italian palazzo and the classical exchange to Art Deco,
+panel housing, Brutalism and the glass tower, each with its own ornament. It says in what
+proportion they stand in 74 regions and round some 1,000 cities and towns. Those take in 453 of the
+547 cities outside Europe that GeoNames gives a million people; the others, 79 of them in China, read
+their region's:
+
+- `styleMixes` gives a place its shares. A mix names atlas `regions`, or `places`: circles on the
+  globe (`at: [longitude, latitude]`, `reach` in meters) for a city whose streets differ from its
+  region's. Where circles overlap, the city nearest for its reach answers. A place's `centre`, in
+  meters, is the part of the circle that is downtown whatever the map shows. `tables` holds the
+  shares by kind of building, and `local` lists the region's own family styles, which every table
+  may give a share to under the name `local`.
+- `stylePlans` says which buildings read which table, once for many places: a list of rules, each
+  with the `when` of a style rule and the `shares` of the tables it draws on. The catalog has three:
+  one for regions whose larger buildings are built like their houses, one for the others, and one
+  for those where an ordinary block of flats is a tower.
+- `styleStoreys` says how high each style was built. A plan's rule may name the `storeys` it is for,
+  and then draws only on styles that reach them, so a tower of thirty floors is never a shophouse.
+
+The two together are weighted style rules, read ahead of the family's own. What none of them
+matches falls through to the family, so a village stays in its region's houses. A catalog without
+them, or a region without a mix, builds as before. Two mixes for one region, an unknown plan and a
+style the pack does not have are errors.
+
+Most of the shares apply in a dense town centre, which the Earth binding reads off the map: a
+building has the `setting` `core` where 42% or more of the ground round it, itself left out, is
+built on, never below 28%, and by its own draw between. The densest block beside it counts at 80%
+of its worth, so a front on a square or a quay belongs to the centre behind it. That needs a map
+with the buildings on it, and much of Delhi, Dakar or Bamako has none. Inside a place's `centre` the
+`setting` is `downtown` and the map is not asked, and the shops and row houses invented for unmapped
+lots there are in the city's styles too, at their height. Those lots are laid out as rows on the
+street, not as houses in yards, whatever the region's own `lots` say. In the bundled catalog the blocks,
+rows and public buildings of both are in named styles by share; outside them blocks of flats, tall and
+public buildings and two rows in five are, and detached houses stay the family's. Buildings the
+map gives a use (a bank, a hotel, a museum, a ministry) are built in the place's styles too; a
+station, a mall or a sports hall keeps an exterior of its own.
+
+The shares are an estimate, built from two parts that can be corrected apart. How old a place's
+buildings are comes from a census where an open one was read (the 2021 EU census for much of
+Europe, the American Community Survey for the United States) and is a judgement elsewhere. Which
+styles each period built there is a judgement from the general literature; no survey counts
+buildings by style. In the engine repository both are in
+`content/ecology/source/architecture-mix.mjs` and, for groups of cities outside Europe,
+`architecture-mix-cities.mjs` beside it, with the source of each figure. City positions there are
+OpenStreetMap's (ODbL) and populations, which set how far a centre reaches, are GeoNames' (CC BY 4.0).
+
+```json
+{
+  "stylePlans": [
+    {
+      "id": "my.plan",
+      "rules": [
+        {
+          "when": { "setting": ["core", "downtown"], "areaMin": 60 },
+          "shares": { "centre": 1 },
+          "local": "flats"
+        }
+      ]
+    }
+  ],
+  "styleMixes": [
+    {
+      "id": "my.lyon",
+      "title": "Lyon",
+      "places": [{ "title": "Lyon", "at": [4.835, 45.76], "reach": 6000, "centre": 1200 }],
+      "plan": "my.plan",
+      "tables": {
+        "centre": { "molen.worldgen.world.haussmann": 60, "local": 40 }
+      },
+      "local": { "flats": ["molen.worldgen.regional.french.apartments"] }
+    }
+  ]
+}
+```
 
 Distant shells use the same grouping with a bounded set of representative colors for each
 style. The colors are approximate when the map combines several footprints. To test a region,

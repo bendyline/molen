@@ -13,6 +13,8 @@ import type { WorldgenGenerateRequest } from '../src/client/worker-bridge';
 import { createStructureIndex, type StructurePlacement } from '../src/kernel/structure-index';
 import { loadDefaultPack } from './helpers/pack';
 
+// Loaded once and outside a test's time limit: a thousand style documents.
+const pack = await loadDefaultPack();
 const rect = (a: number, b: number, c: number, d: number): [number, number][] => [
   [a, b],
   [c, b],
@@ -71,7 +73,6 @@ describe('the ground a landmark stands on', () => {
   });
 
   it('goes with the plants of every tile it reaches, and not with the buildings', async () => {
-    const pack = await loadDefaultPack();
     const seen: WorldgenGenerateRequest[] = [];
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const models = new ModelLibrary(async () => {

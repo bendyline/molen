@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shwedagon_pagoda",
+  "kind": "static-structure",
+  "title": "Shwedagon Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shwedagon_pagoda",
+        "output": "assets/places/w4/w4u/shwedagon_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a6430a5d89d0be5edf01e4d0ca5e5172bc3796a02289c10fd733192436a3da4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shwedagon_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

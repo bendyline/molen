@@ -165,6 +165,49 @@ describe('earth ambient life', () => {
     expect(ambient.surfaceSignalColor(head)).toBeUndefined();
     ambient.dispose();
   }, 60_000);
+  it('keeps a street closed to traffic clear', () => {
+    const parent = new THREE.Group();
+    const layer = new THREE.Group();
+    parent.add(layer);
+    const ambient = new EarthAmbient({
+      parent,
+      settings: { density: 1, pedestrians: true, rail: false, aircraft: false },
+    });
+    ambient.setBudget(earthPerformanceTier(3).ambient);
+    ambient.added(layer, tile(), context());
+    // The main road runs across the middle of the tile, a hundred-thousandth of a degree a meter.
+    const [x0, z0] = [ORIGIN[0], ORIGIN[1] + SIZE / 2];
+    ambient.setClosures(
+      [
+        {
+          line: [
+            [0, 0],
+            [SIZE * 1e-5, 0],
+          ],
+          width: 12,
+        },
+      ],
+      (latitude, longitude) => [x0 + longitude * 1e5, z0 - latitude * 1e5],
+    );
+    const observer = {
+      position: [ORIGIN[0] + SIZE / 2, 2, ORIGIN[1] + SIZE / 2] as [number, number, number],
+      direction: [0, 0, 1] as [number, number, number],
+    };
+    let seen = 0;
+    for (let i = 0; i < 240; i++) {
+      ambient.sync((i * 1000) / 60, observer);
+      ambient.update(1 / 60);
+      for (const [, a, t] of ambient.world.query(AmbientAgent, {
+        name: 'transform',
+      } as never) as Iterable<[string, { kind: string }, { pos: number[] }]>) {
+        if (a.kind !== 'car') continue;
+        seen++;
+        expect(Math.abs((t.pos[2] as number) - z0)).toBeGreaterThan(6);
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    ambient.dispose();
+  });
   it('spawns traffic on displayed tiles, drops it when the tile hides, and cleans up', () => {
     const parent = new THREE.Group();
     const layer = new THREE.Group();

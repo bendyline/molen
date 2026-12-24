@@ -133,6 +133,68 @@ test('the bundle is named by its inputs, never by the bytes a build produced', a
   assert.equal((await checkAssets({ root: one, log: quiet })).stamp.release, a.release);
 });
 
+test('line endings of text do not name a bundle; the bytes of a binary file do', async () => {
+  const root = await fixture({ source: '{\n"shape": "cube"\n}\n' });
+  const texture = 'inputs/texture.png';
+  const bytes = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0];
+  await asset(root, texture, Buffer.from(bytes));
+  const { key } = await assetInputs(root);
+  await asset(root, recipe, Buffer.from('{\r\n"shape": "cube"\r\n}\r\n'));
+  assert.equal((await assetInputs(root)).key, key);
+  await asset(root, recipe, Buffer.from('{\n\n"shape": "cube"\n}\n'));
+  assert.notEqual((await assetInputs(root)).key, key, 'any other whitespace is a change');
+  await asset(root, recipe, Buffer.from('{\n"shape": "cube"\n}\n'));
+  await asset(root, texture, Buffer.from(bytes.filter((byte) => byte !== 0x0d)));
+  assert.notEqual((await assetInputs(root)).key, key);
+});
+
+test('a file its generator only writes does not name a bundle, and no job may read it', async () => {
+  const written = 'content/source/glider/entity.types.json';
+  const root = await fixture({ data: ['inputs', 'content/source'] });
+  const declare = async (writeOnly) => {
+    const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
+    await asset(root, 'content/source/glider/generate.mjs', Buffer.from('export {};\n'));
+    const command = ['node', 'content/source/glider/generate.mjs'];
+    plan.generators = [{ id: 'glider', command, ...(writeOnly ? { writeOnly } : {}) }];
+    await asset(root, 'asset-build.json', Buffer.from(JSON.stringify(plan)));
+  };
+  const keys = async () => {
+    const found = [];
+    for (const lift of [1, 2]) {
+      await asset(root, written, Buffer.from(JSON.stringify({ lift })));
+      found.push((await assetInputs(root)).key);
+    }
+    return found;
+  };
+  await declare();
+  const [before, after] = await keys();
+  assert.notEqual(before, after);
+  await declare([written]);
+  const [one, two] = await keys();
+  assert.equal(one, two);
+
+  await asset(root, 'assets/test/model.glb');
+  await installFixture(root);
+  const record = (dependencies) =>
+    asset(
+      root,
+      '.artifacts/asset-build/jobs/other.json',
+      Buffer.from(JSON.stringify({ dependencies, products: [{ path: written }] })),
+    );
+  await record([]);
+  await packAssets({ root, log: quiet });
+  await record([{ kind: 'file', path: written, value: 'x' }]);
+  await assert.rejects(
+    packAssets({ root, log: quiet }),
+    /"writeOnly" that jobs read[\s\S]*glider\/entity\.types\.json: read by other/,
+  );
+
+  for (const invalid of [written, ['../outside.json'], ['content/source/glider/model.glb']]) {
+    await declare(invalid);
+    await assert.rejects(assetInputs(root), /Generator glider: "writeOnly" lists/);
+  }
+});
+
 test('packs, then restores exact bytes into a fresh checkout and reuses the archives offline', async () => {
   const bytes = Buffer.from(Array.from({ length: 8192 }, (_, n) => n % 251));
   const source = 'content/worldgen/source/places/c2/c23/test/models/source.glb';

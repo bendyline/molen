@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_alexandre_iii",
+  "kind": "static-structure",
+  "title": "Pont Alexandre III, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_alexandre_iii",
+        "output": "assets/places/u0/u09/pont_alexandre_iii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6302ebb8865aee0b503b26e5e4b4f548145f6fa432dd60160693ad440e8656d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_alexandre_iii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

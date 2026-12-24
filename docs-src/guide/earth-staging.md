@@ -86,6 +86,9 @@ shadow on the runway, the cockpit only when the camera is near, gear legs, flaps
 fans and lamps moving. The path's point is where its main wheels touch, so a rotating airliner
 lifts its nose about its wheels. Any other type is drawn as its still model.
 
+An `opacity` under 1 (down to 0.05) draws a member see-through and without a shadow, as a ghost to
+race against: the path of an earlier drive, a key about every second.
+
 ### Shots
 
 | `kind` | The camera | Fields |
@@ -137,6 +140,18 @@ be loaded is announced with a `message` event, and the sequence plays without it
 Time moves with the frames, at most a quarter second a frame, so a hitch slows a sequence rather
 than jumping it. While the view re-anchors its frame the sequence waits, and the cast and its paths
 are projected again into the new frame.
+
+`clock` puts a host's own time in place of that: a function read every frame that returns the seconds
+into the sequence. A ghost car on the [course clock](courses.md#the-course-clock) stands on the grid
+until the start (a time before 0 is the start), and stops when the view is paused:
+
+```ts
+view.stage.play({ ...ghost, player: 'free', skippable: false }, {
+  clock: () => view.courses.time - startedAt,
+});
+```
+
+A playback on a host's clock has no deadline in wall time, so cancel it when you are done with it.
 
 `started` resolves on the first staged frame, and `finished` with the outcome. Neither rejects,
 and both always settle: each playback has a deadline in wall time (its preparation allowance, three

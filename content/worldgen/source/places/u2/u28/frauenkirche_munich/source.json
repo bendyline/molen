@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frauenkirche_munich",
+  "kind": "static-structure",
+  "title": "Frauenkirche, Munich",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frauenkirche_munich",
+        "output": "assets/places/u2/u28/frauenkirche_munich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3754db5a36285b38c522e56bdc81240b1c590152b5dbc161882f308b07225d00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "frauenkirche_munich",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

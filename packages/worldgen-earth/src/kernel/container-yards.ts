@@ -52,7 +52,7 @@
  *
  * Gotchas:
  * - The finest level only; coarser tiles draw a terminal as its paved ground.
- * - Boxes are drawn, not solid: a walker passes through containers and crane legs.
+ * - Boxes are solid where they are drawn: walkers and vehicles stop at containers and crane legs.
  * - A quay is found from the tile's own water polygons, plus `around` when the host passes it.
  *   Without it, a terminal whose quay lies wholly in a neighbouring tile beyond the clip buffer
  *   has no quay here, so its yard is left paved. A quay two tiles away (past the eight around)

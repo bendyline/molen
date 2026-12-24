@@ -476,6 +476,12 @@ export interface BuildingRequest {
   labels: string[];
   /** Opaque surrounding label (e.g. the land class the outline sits in). */
   context?: string;
+  /**
+   * How built-up the surroundings are, for a rule's `setting`: `core` in a dense town centre,
+   * `downtown` in the middle of a listed city.
+   * Kept apart from `context`, which is the land the building stands on.
+   */
+  setting?: string;
   /** Local meters, any orientation; the analysis canonicalizes it. */
   outline: Vec2[];
   holes?: Vec2[][];
@@ -512,6 +518,12 @@ export interface BuildingRequest {
    * to read (wall-room.ts). The walls themselves stay where the outline puts them.
    */
   keepClear?: KeepClearStretch[];
+  /**
+   * Outline edges that face a street, for a building with neighbours against its walls. Its door
+   * is on one of them, and its style's ornament (`ArchOrnament`) stands on them alone: the walls
+   * behind keep plain windows and their cornice. Without it every free outer wall is a front.
+   */
+  streetEdges?: number[];
   /**
    * The most storeys the style may guess where neither `height` nor `levels` is supplied: what
    * the buildings around it justify. A use says what a building is for, not how tall it is.

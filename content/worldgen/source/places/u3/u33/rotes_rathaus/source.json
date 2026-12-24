@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rotes_rathaus",
+  "kind": "static-structure",
+  "title": "Rotes Rathaus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rotes_rathaus",
+        "output": "assets/places/u3/u33/rotes_rathaus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12ef1eef2e59aa4bdbb302a30064fa8b8905444899a223e2396f7dfc65311a91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rotes_rathaus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

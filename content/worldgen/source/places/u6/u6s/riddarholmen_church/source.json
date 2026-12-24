@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.riddarholmen_church",
+  "kind": "static-structure",
+  "title": "Riddarholmen Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.riddarholmen_church",
+        "output": "assets/places/u6/u6s/riddarholmen_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d1d8b6cfedf682e2e11a08361239b0c60c8cdf595acdd4d224a5ad65fd17020"
+      }
+    ],
+    "generators": [
+      {
+        "id": "riddarholmen_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

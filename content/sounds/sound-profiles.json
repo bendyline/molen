@@ -5,6 +5,18 @@
   "components": ["vehicle", "aircraft", "ambientAgent", "boat"],
   "match": [
     {
+      "profile": "aircraft.glider",
+      "when": {
+        "renderable.ref": ["molen.entities.aircraft.hang_glider"]
+      }
+    },
+    {
+      "profile": "aircraft.glider",
+      "when": {
+        "ambientAgent.type": ["molen.entities.aircraft.hang_glider"]
+      }
+    },
+    {
       "profile": "aircraft.heli.light",
       "when": {
         "renderable.ref": [
@@ -6120,6 +6132,24 @@
           "pitchFrom": {
             "signal": "aircraftState.airspeed",
             "curve": [[40, 0.85], [300, 1.25]]
+          }
+        }
+      ]
+    },
+    "aircraft.glider": {
+      "description": "Wind in the wires and over the sail of a hang glider: louder the faster it flies.",
+      "layers": [
+        {
+          "name": "airflow",
+          "sound": "aircraft.wind",
+          "perspective": "interior",
+          "gainFrom": {
+            "signal": "aircraftState.airspeed",
+            "curve": [[5, 0], [9, 0.22], [14, 0.5], [22, 1]]
+          },
+          "pitchFrom": {
+            "signal": "aircraftState.airspeed",
+            "curve": [[7, 0.75], [20, 1.2]]
           }
         }
       ]

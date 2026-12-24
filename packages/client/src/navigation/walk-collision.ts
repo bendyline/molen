@@ -54,6 +54,13 @@ export interface WalkCollisionOptions {
    */
   ignoreBranches?: boolean;
   /**
+   * Leave out what people stand under, meshes marked `userData.walkShelter` (default false): the
+   * open roof and posts over a platform or a bus stop. For finding the ground at a spot from above
+   * (`WalkController.place`'s `groundCollision`), where a roof otherwise says "indoors" and sends
+   * the body out from under it.
+   */
+  ignoreShelters?: boolean;
+  /**
    * Ground drawn over the ground the host stands its subject on (terrain's `isTerrainGroundDrape`:
    * land cover, paving). Their triangles stay in the tree, where a camera ray still stops at them,
    * and `isDrape` tells them apart, so the subject's own parts can pass over them as its wheels
@@ -90,6 +97,8 @@ function requireFinite(value: number, name: string, allowZero: boolean): number 
  * are never solid. Soft meshes (`userData.walkSoft`: shrubs, hedges, saplings) are solid unless
  * the neighborhood is built with `ignoreSoft`, as a vehicle's is, and a tree that carries its
  * trunk (`userData.walkTrunk`) is only that trunk with `ignoreBranches`, as a vehicle's is too.
+ * Shelters (`userData.walkShelter`: an open roof over a platform) are solid unless it is built
+ * with `ignoreShelters`, as the one a body's landing place is looked for in should be.
  * Land cover is a solid walking surface: its visible elevation can differ from bare terrain, and
  * full-tile land cover can replace the bare surface altogether.
  * A LOD may specify a stable physical level in `userData.walkCollisionLevel`. Its position
@@ -111,6 +120,7 @@ export class WalkCollision {
   private readonly instanceBounds: boolean;
   private readonly ignoreSoft: boolean;
   private readonly ignoreBranches: boolean;
+  private readonly ignoreShelters: boolean;
   private readonly drapes: ((mesh: THREE.Mesh) => boolean) | undefined;
   /** The tree's triangles from meshes `drapes` picked, for `isDrape`. */
   private drapeTriangles = new Set<THREE.Triangle>();
@@ -141,6 +151,7 @@ export class WalkCollision {
     this.instanceBounds = resolved.instanceBounds ?? false;
     this.ignoreSoft = resolved.ignoreSoft ?? false;
     this.ignoreBranches = resolved.ignoreBranches ?? false;
+    this.ignoreShelters = resolved.ignoreShelters ?? false;
     this.drapes = resolved.drapes;
   }
 
@@ -239,6 +250,7 @@ export class WalkCollision {
       if (this.ignoreVehicles && (object.userData.vehicleIds || object.userData.vehicleGeometry))
         return;
       if (this.ignoreSoft && object.userData.walkSoft === true) return;
+      if (this.ignoreShelters && object.userData.walkShelter === true) return;
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       // Water is a visual surface, not a solid floor.
       if (materials.every((material) => material.userData.terrainWaterMaterial === true)) return;

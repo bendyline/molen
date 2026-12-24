@@ -1,0 +1,416 @@
+{
+  "id": "basilica_of_superga",
+  "planId": "basilica_of_superga",
+  "title": "Basilica of Superga",
+  "assetId": "molen.worldgen.structure.basilica_of_superga",
+  "wikidataId": "Q1145261",
+  "category": "basilica",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.7675136,
+    "latitude": 45.0807037
+  },
+  "visualBrief": "Filippo Juvarra's votive church of 1717-31 on the hill above Turin: a round church in ochre stucco and pale stone with a tall columned drum, a brown lead dome with paired ribs and two tiers of dormers, a deep temple portico of eight columns at the head of a wide stair, two low wings carrying bell towers with clocks, open belfries and bulbous lead caps, and behind them the five-storey brick monastery round its square court, with rows of chimneys on its tiled roofs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0j/basilica_of_superga/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:La_basilica_al_tramonto.jpg",
+    "https://commons.wikimedia.org/wiki/File:Basilica_di_Superga_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Basilica_di_Superga_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:083SupergaBasilica.JPG",
+    "https://en.wikipedia.org/wiki/Basilica_of_Superga"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap parts: rotunda 32 m across with its centre at the anchor, portico front 31 m from the centre and 15.3 m wide, bell towers centred 24.7 m to either side, monastery 66 by 92 m round a court 32 by 40 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "75 m high; built 1717-1731 by Filippo Juvarra",
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_Superga"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 665,
+    "anchor": [
+      7.7675136,
+      45.0807037
+    ],
+    "heading": -1.251401,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      7.7669704,
+      45.0803862,
+      7.7689013,
+      45.0813052
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.5,
+          41.5
+        ],
+        [
+          -10.5,
+          18
+        ],
+        [
+          -22,
+          8
+        ],
+        [
+          -22,
+          2
+        ],
+        [
+          -37,
+          2
+        ],
+        [
+          -37,
+          -49
+        ],
+        [
+          -41.5,
+          -49
+        ],
+        [
+          -41.5,
+          -65
+        ],
+        [
+          -37,
+          -65
+        ],
+        [
+          -37,
+          -101
+        ],
+        [
+          -18,
+          -101
+        ],
+        [
+          -18,
+          -109.6
+        ],
+        [
+          16,
+          -109.6
+        ],
+        [
+          16,
+          -102
+        ],
+        [
+          36.5,
+          -102
+        ],
+        [
+          36.5,
+          2
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          10.5,
+          18
+        ],
+        [
+          10.5,
+          41.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/13136043",
+    "notes": "The dome stands at the anchor and +Z runs out through the portico; church, towers and monastery are one mapped building with its parts. The elevation data falls 8 m across the hilltop and includes some of the building, so the site is leveled to the square before the church in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u0j/basilica_of_superga/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.05
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-right",
+      "position": [
+        75,
+        30,
+        95
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front",
+      "position": [
+        0,
+        25,
+        120
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "monastery",
+      "position": [
+        110,
+        60,
+        -130
+      ],
+      "lookAt": [
+        0,
+        20,
+        -50
+      ],
+      "fov": 45
+    },
+    {
+      "name": "dome",
+      "position": [
+        40,
+        60,
+        45
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights are read from one long-lens photograph and scaled to the mapped plan and the published height, not surveyed.",
+    "The belfries are drawn square with corner columns; the real ones curve inward between them.",
+    "The rear of the monastery, its court and the light wells beside the choir are plain, with evenly spaced windows; the number of windows is estimated.",
+    "The terrace, its balustrades and the side steps are simplified; the hill around is leveled to the square before the church.",
+    "Capitals, brackets, the arms in the pediment and the clock faces are simplified.",
+    "A small annex against the north side of the monastery (from aerial building data only) is left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.099998474121094,
+      -1.2000000476837158,
+      -108.55000305175781
+    ],
+    "max": [
+      36.099998474121094,
+      75.19999694824219,
+      41.29999923706055
+    ]
+  },
+  "size": [
+    72.19999694824219,
+    76.3999969959259,
+    149.85000228881836
+  ],
+  "mesh": {
+    "triangles": 49012,
+    "vertices": 96200,
+    "materials": 6,
+    "bytes": 4055084,
+    "sha256": "sha256:987e9918b046cc66415f9bbbf6a1b577e706c593cb5f25998607df6a2abfb61c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

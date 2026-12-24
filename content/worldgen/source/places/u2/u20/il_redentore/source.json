@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.il_redentore",
+  "kind": "static-structure",
+  "title": "Il Redentore",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.il_redentore",
+        "output": "assets/places/u2/u20/il_redentore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9dd3f2af4a71fc3318a5cb00d30a3e06b2a34d165564ed68406cbf07584998e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "il_redentore",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

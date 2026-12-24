@@ -4,6 +4,7 @@ export default defineConfig({
   entry: [
     'src/client.ts',
     'src/sites.ts',
+    'src/routes.ts',
     'src/type-catalog.ts',
     'src/workers/elevation.ts',
     'src/workers/landcover.ts',
@@ -39,6 +40,8 @@ export default defineConfig({
         { name: 'transit', test: /[/\\]client[/\\](portals|guideway)\.ts$/ },
         // Site fitting: the pure `/sites` code both entries share, which imports no three.js.
         { name: 'sites', test: /[/\\]sites[/\\][a-z-]+\.ts$/ },
+        // Driving a given line: the pure `/routes` code, which imports no three.js either.
+        { name: 'routes', test: /[/\\]client[/\\]route-driver\.ts$/ },
         // What a view adds for it: the survey's tile observer and override ghosts.
         { name: 'site-tools', test: /[/\\]client[/\\](site-survey|override-preview)\.ts$/ },
         // Replays: the recorder and its clips, their playback, the replay cameras, director and

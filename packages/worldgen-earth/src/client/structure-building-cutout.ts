@@ -110,6 +110,26 @@ const TILE_SQUARE: Polygon = [
   ],
 ];
 
+/**
+ * What a cutout leaves of a generalized building counts as a piece from this mean thickness, in
+ * world metres. Simplified outlines stray from the model's by a metre or so, and the difference
+ * stood as a full-height wall beside the model: 500 m tall and 0.4 m thick beside Taipei 101.
+ */
+const LEAST_PIECE_THICKNESS = 2;
+/** Nor is one thinner than a step of the tile's own grid (MVT's usual extent) an outline. */
+const TILE_GRID = 4096;
+
+/** Twice a polygon's area over its perimeter: a strip's width, whatever way it bends. */
+function meanThickness(polygon: TerrainSemanticPolygon): number {
+  let perimeter = 0;
+  for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+    ring.forEach(([x, z], i) => {
+      const [nextX, nextZ] = ring[(i + 1) % ring.length] as Point;
+      perimeter += Math.hypot(nextX - x, nextZ - z);
+    });
+  return perimeter > 0 ? (2 * polygonArea(polygon)) / perimeter : 0;
+}
+
 /** Input tiles remain intact, allowing eviction to restore their original buildings. */
 export function withoutBuildingCutouts(
   tile: TerrainSemanticTile,
@@ -178,6 +198,9 @@ export function withoutBuildingCutouts(
       least,
     };
   });
+  const leastThickness = tile.buildingsGeneralized
+    ? Math.max(LEAST_PIECE_THICKNESS / context.tileSize, 1 / TILE_GRID)
+    : 0;
   let changed = false;
   const buildings = tile.buildings.flatMap((feature) => {
     // What a host placed is not the map's to trim: a landmark beside it leaves it whole.
@@ -241,7 +264,9 @@ export function withoutBuildingCutouts(
         const area = result.reduce((sum, p) => sum + polygonArea(p), 0);
         if (Math.abs(area - polygonArea(polygon)) <= 1e-12) return [polygon];
         featureChanged = true;
-        return result;
+        return leastThickness > 0
+          ? result.filter((piece) => meanThickness(piece) >= leastThickness)
+          : result;
       } catch {
         // Preserve malformed source data rather than erasing an unrelated map feature.
         return [polygon];

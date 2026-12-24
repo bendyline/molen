@@ -39,6 +39,8 @@ export interface FrameEffectsOptions {
   /** The ground a dark mirror with no block on it, and a map of the sky that is dull blue. */
   mirror?: boolean;
   reflections?: ScreenReflectionSettings;
+  /** In place of the courtyard: a street of houses 300 m away, seen from so many degrees up. */
+  street?: number;
   /** The camera lens as well, which draws the effects back into the frame rather than out. */
   lens?: LensSettings;
   /** The renderer's own target from the start, on a canvas without samples. */
@@ -109,6 +111,7 @@ window.frameEffectsQA = async ({
   leaves = false,
   mirror = false,
   reflections,
+  street,
   lens,
   offscreenFrame = false,
 }) => {
@@ -164,6 +167,17 @@ window.frameEffectsQA = async ({
     renderer.drawAfterLens(marker);
   }
   renderer.setCamera({ position: [0, 2.4, 8], lookAt: [0, 2.6, -12] });
+  if (street !== undefined) {
+    renderer.worldRoot.clear();
+    renderer.worldRoot.add(block('#9a9a9a', [0, -1, 0], [4_000, 1, 4_000]));
+    for (let i = -8; i <= 8; i++)
+      for (const z of [-8, 8]) renderer.worldRoot.add(block('#9a9a9a', [i * 11, 0, z], [8, 8, 8]));
+    const up = (street * Math.PI) / 180;
+    renderer.setCamera({
+      position: [0, 300 * Math.sin(up), 300 * Math.cos(up)],
+      lookAt: [0, 0, 0],
+    });
+  }
   renderer.setAmbientOcclusion(occlusion);
   renderer.setBloom(bloom);
   renderer.setContactShadows(contact);

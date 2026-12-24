@@ -223,6 +223,12 @@ few seconds instead of in one frame.
 - **Aircraft** fly straight corridors a few hundred metres up, or the approach and departure of an
   aerodrome within 6 km.
 
+A host closes ground to cars and pedestrians with
+`handle.setClosures([{ points: [[x, z], …], width }])`, for a street held for a race. Nobody spawns
+on it, those on it leave at once, drivers choose another turn, and the rest wait at its edge as at
+a red light. An empty list opens it. The Earth view offers the same in geographic points
+(`view.setTrafficClosures`).
+
 An agent's `transform` is where its body is, which is not always a point on its lane. A car rides
 its route on two points, where its axles are, and a rail car on its two trucks. The body lies along
 the line between them, so its front turns into a bend first and its middle passes a little inside

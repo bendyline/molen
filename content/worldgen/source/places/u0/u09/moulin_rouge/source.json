@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moulin_rouge",
+  "kind": "static-structure",
+  "title": "Moulin Rouge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moulin_rouge",
+        "output": "assets/places/u0/u09/moulin_rouge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c05ce02598f470dfe87a6b9c81227ad2ecf314b542f862b0cce46e7da9ac44a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moulin_rouge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

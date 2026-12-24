@@ -87,6 +87,8 @@ export interface EarthSequenceCast {
   type: string;
   /** A variant of the type's livery component. */
   livery?: string;
+  /** Less than 1 draws it see-through and without a shadow: a ghost of an earlier run (default 1). */
+  opacity?: number;
   /** The datum of keys that give none (default `ground`). */
   datum?: EarthSequenceDatum;
   /** Where it is, in time order. It is drawn from its first key's time to its last's. */
@@ -338,6 +340,12 @@ export const earthSequenceSchema: z.ZodType<EarthSequenceDoc> = z.strictObject({
         id: z.string().min(1).describe('A name for it, used by shots.'),
         type: z.string().min(1).describe('Entity type from the content packs.'),
         livery: z.string().min(1).describe('A variant of the type’s livery.').optional(),
+        opacity: z
+          .number()
+          .min(0.05)
+          .max(1)
+          .describe('Less than 1 draws it see-through and without a shadow (default 1).')
+          .optional(),
         datum: datum.optional().describe('Datum of keys that give none (default ground).'),
         path: z.array(key).min(1).max(512).describe('Keyframes in time order.'),
       }),
@@ -670,7 +678,7 @@ A sequence is one JSON document that the Earth view plays over the live map: thi
   "cast": [], "shots": [], "markers": [] }
 \`\`\`
 
-- \`cast\`: each \`{ "id", "type", "livery"?, "datum"?, "path": [keys] }\`. \`type\` is an entity type from the content packs (an aircraft type animates gear, flaps, lights and engines). It is drawn from its first key's time to its last's.
+- \`cast\`: each \`{ "id", "type", "livery"?, "opacity"?, "datum"?, "path": [keys] }\`. \`type\` is an entity type from the content packs (an aircraft type animates gear, flaps, lights and engines). It is drawn from its first key's time to its last's.
 - A key: \`{ "t", "latitude", "longitude", "altitude", "datum", "heading", "pitch", "roll", "gear", "flaps", "throttle", "lights" }\`; only \`t\`, \`latitude\` and \`longitude\` are required. \`altitude\` is meters above the \`datum\`: \`ground\` (the default: 0 is on the ground) or \`sea\`. Heading, pitch and roll follow the path when no key gives them. \`gear\` ("up"/"down"), \`flaps\` (0-1) and \`lights\` ({ "landing": true }) hold from their key on; \`throttle\` (0-1) eases between keys. Keys about a second apart move smoothly.
 - \`shots\`: each starts \`at\` a second and cuts to the next (\`until\` ends one early). Kinds: \`follow\` (rides behind \`on\`; \`distance\`, \`height\`, \`angle\`), \`spectator\` (stands at \`from\` and turns to watch \`on\`), \`flyby\` (beside the way ahead of \`on\`), \`fixed\` (\`from\` and \`look\`: a place or { "heading", "pitch" }), \`track\` (\`keys\` of camera places, each looking at its \`look\` or at \`on\`).
 - \`player\`: "hold" (default; the walker waits and keys are swallowed) or "free". \`skippable\` (default true): V or R ends it. \`fade\`: { "in": 0.5, "out": 0.5 } seconds through black.

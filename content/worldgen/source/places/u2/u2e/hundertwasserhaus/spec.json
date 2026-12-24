@@ -1,0 +1,402 @@
+{
+  "id": "hundertwasserhaus",
+  "planId": "hundertwasserhaus",
+  "title": "Hundertwasserhaus",
+  "assetId": "molen.worldgen.structure.hundertwasserhaus",
+  "wikidataId": "Q493126",
+  "category": "apartment building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.39404,
+    "latitude": 48.20746
+  },
+  "visualBrief": "Vienna's council block by Friedensreich Hundertwasser with Joseph Krawina (1983-85), on the corner of Kegelgasse and Löwengasse. Its storeys are a patchwork of white, blue, ochre, red, purple and orange cells between wavering lines of dark mosaic, no two windows alike and each with a coloured keystone. On Kegelgasse the old house front survives at the foot of the eastern houses, which carry a two-storey head, a gabled white bay on a pointed foot, iron balcony baskets and a grey mosaic wall swelling over the passage; the roofs step down as planted terraces to a blue house and a café terrace on bulging ceramic columns. On Löwengasse stand a glazed octagonal stair with a white chequered head, a pair of tall arches, balcony trays and a loggia with coloured columns. A gold and a dark onion dome and full-grown trees stand on the roofs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/hundertwasserhaus/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Hundertwasserhaus_Ansicht_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hundertwasserhaus_Ansicht_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blick_von_St_Othmar_auf_Hundertwasserhaus_DSC_9701w.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hundertwasser-Krawina-Haus_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Hundertwasser_House_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hundertwasserhaus_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hundertwasser-Krawina-Haus_13.JPG",
+    "https://commons.wikimedia.org/wiki/File:HwH_Wien_Foto_Webmaster_HwH_Archiv_Hundertwasser_Haus_Wien_13.JPG",
+    "https://www.openstreetmap.org/way/134545546",
+    "https://en.wikipedia.org/wiki/Hundertwasserhaus"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the block (35184506634378, mapped height 23 m, seven storeys) and of the café terrace roof (35184553816639); neighbours 17 m high on Löwengasse and across Kegelgasse",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1983-1985 by Friedensreich Hundertwasser with Joseph Krawina and Peter Pelikan; 52 apartments, four offices, 16 private and three communal terraces and about 250 trees and bushes",
+      "source": "https://en.wikipedia.org/wiki/Hundertwasserhaus"
+    },
+    {
+      "fact": "Address Kegelgasse 36-38, seven levels",
+      "source": "https://www.openstreetmap.org/way/134545546"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 161.65,
+    "anchor": [
+      16.39404,
+      48.20746
+    ],
+    "heading": -1.3375,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      16.3936112,
+      48.2071873,
+      16.3944751,
+      48.2076676
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.2,
+          -31.6
+        ],
+        [
+          5.8,
+          -31.8
+        ],
+        [
+          5.8,
+          -23.5
+        ],
+        [
+          26.4,
+          -23.5
+        ],
+        [
+          26.4,
+          20
+        ],
+        [
+          4,
+          25.2
+        ],
+        [
+          -2,
+          26.2
+        ],
+        [
+          -16.4,
+          28.8
+        ],
+        [
+          -19,
+          27
+        ],
+        [
+          -19,
+          15.6
+        ],
+        [
+          -16.6,
+          13
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/134545546",
+    "notes": "Heading from the longest mapped edge of the block: +X runs south along the court, so the Kegelgasse front faces -X and the Löwengasse front +Z. The ground is level within 0.3 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2e/hundertwasserhaus/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "paint": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.42,
+        "metallic": 0.35
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "leaf": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cafe-corner",
+      "position": [
+        -42,
+        14,
+        58
+      ],
+      "lookAt": [
+        -3,
+        12,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "kegelgasse",
+      "position": [
+        -52,
+        14,
+        -18
+      ],
+      "lookAt": [
+        -10,
+        12,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lowengasse",
+      "position": [
+        24,
+        12,
+        62
+      ],
+      "lookAt": [
+        8,
+        12,
+        18
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roofs-and-court",
+      "position": [
+        52,
+        58,
+        -48
+      ],
+      "lookAt": [
+        2,
+        12,
+        -2
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights (4.2 m ground floor, 2.95 m above) and the heights of the terraces, stair tower (30 m) and domes are estimated from photographs against the mapped 23 m and the seven storeys, not surveyed.",
+    "Colours follow the photographed cells of the Kegelgasse houses, the café corner and the Löwengasse front; the size and place of single windows is varied by rule within the right number per storey, not copied one by one.",
+    "The stretch of Kegelgasse behind the street trees, the court fronts, the east wing and the winter garden in the court are little photographed and simplified; the court garden is left to the ground.",
+    "The roof trees are plain faceted crowns in plausible places. The mosaic lines, tile patches, balcony ironwork, statues and lettering are reduced; the fountain and the uneven paving of the street are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.270000457763672,
+      -1.2000000476837158,
+      -30.368759155273438
+    ],
+    "max": [
+      25.049999237060547,
+      30.649999618530273,
+      26.929563522338867
+    ]
+  },
+  "size": [
+    42.31999969482422,
+    31.84999966621399,
+    57.298322677612305
+  ],
+  "mesh": {
+    "triangles": 34040,
+    "vertices": 68912,
+    "materials": 6,
+    "bytes": 2892920,
+    "sha256": "sha256:1814007787add232907ee2e8b8fc395275aa5e59874c31c89a7be693dc889422"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

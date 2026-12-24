@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_neuf_paris",
+  "kind": "static-structure",
+  "title": "Pont Neuf, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_neuf_paris",
+        "output": "assets/places/u0/u09/pont_neuf_paris/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:481d9defdebb0dfd4e6985b9cf82f6c72a7d73820f36f1e333716d369b124fee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_neuf_paris",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

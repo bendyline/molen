@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quirinal_palace",
+  "kind": "static-structure",
+  "title": "Quirinal Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quirinal_palace",
+        "output": "assets/places/sr/sr2/quirinal_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a22a151da8a0d420cd4d362d9b208cc94c0ab50eeae49209ed97ef5352815b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quirinal_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

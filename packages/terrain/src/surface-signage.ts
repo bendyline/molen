@@ -261,6 +261,13 @@ export function planSurfaceSigns(
     if (boards >= 48 || result.length >= maximum || !inside(sign.x, sign.z)) return;
     const clear = (x: number, z: number): boolean =>
       inside(x, z) && !blocked(x, z) && !network.occupied(x, z, 0.5, road);
+    // Beside the road, a sign stands past the cycle track that runs along the curb.
+    if (!sign.span)
+      [sign.x, sign.z] = network.offCycleways(
+        sign.x,
+        sign.z,
+        Math.atan2(-side * sign.dx, side * sign.dz),
+      );
     if (sign.span) {
       if (
         ![-1, 1].every((s) =>
@@ -665,8 +672,11 @@ export function planSurfaceSigns(
     if (names?.mount !== 'wall') {
       for (const { corner, first, second } of corners) {
         // A step in from the lamp's corner: on the sidewalk, near the curb ramp.
-        const x = corner.x - Math.cos(corner.direction) * 1.1,
-          z = corner.z - Math.sin(corner.direction) * 1.1;
+        const [x, z] = network.offCycleways(
+          corner.x - Math.cos(corner.direction) * 1.1,
+          corner.z - Math.sin(corner.direction) * 1.1,
+          corner.direction,
+        );
         if (!inside(x, z) || blocked(x, z) || network.occupied(x, z, 0.5)) continue;
         const { a, b } = corner;
         return [

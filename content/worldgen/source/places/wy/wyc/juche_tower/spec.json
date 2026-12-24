@@ -1,0 +1,362 @@
+{
+  "id": "juche_tower",
+  "planId": "juche_tower",
+  "title": "Juche Tower",
+  "assetId": "molen.worldgen.structure.juche_tower",
+  "wikidataId": "Q321697",
+  "category": "monumental tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.7636,
+    "latitude": 39.0176383
+  },
+  "visualBrief": "The Tower of the Juche Idea (1982) on the east bank of the Taedong in Pyongyang, opposite Kim Il Sung Square. A tapering shaft of white granite rises in eighteen stages from a stepped base with bands of carving and arched doors; on each side a broad slab stands out from the core, which carries a carved band and a ledge at every stage. The name stands in gilt letters high on the front and the back. Over the fluted head a gilt bowl holds the red flame, a faceted glass body in twisting folds that ends in three tongues, 170 m above the terrace. In front the double stair to the river side, planted blocks beside it, and the pedestal with the bronze group of a worker, a peasant woman and an intellectual holding up a hammer, a sickle and a brush, massed as three plain figures without features.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wyc/juche_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Juche_Tower_Pyongyang.JPG",
+    "https://commons.wikimedia.org/wiki/File:Juche_Tower_2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Juche_Tower_torch.jpg",
+    "https://commons.wikimedia.org/wiki/File:Laika_ac_Juche_Tower_(6894820471).jpg",
+    "https://commons.wikimedia.org/wiki/File:Juche_Tower_(15104597486).jpg",
+    "https://www.openstreetmap.org/way/594906049",
+    "https://en.wikipedia.org/wiki/Juche_Tower"
+  ],
+  "dimensions": [
+    {
+      "fact": "Heights and plan of the mapped OpenStreetMap building parts: stages topped at 15, 26, 36, 45.75, 54.75, 63.5, 72, 80, 87.5, 94.5, 101.25, 107.75, 114, 120, 125.75, 131.25, 136.25 and 144.75 m, the cross-shaped plan of each (18.4 m across at the foot, 8.5 m at the top), bowl 148.75 to 157.75 m, flame to 170 m (ways 257758155 to 257758159 and neighbours), base 49.8 m square (way 31647011)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Stair 90 m wide from the terrace to the forecourt and the statue's pedestal 15.8 x 13.3 m in it (ways 594906049, 594906119)",
+      "source": "https://www.openstreetmap.org/way/594906049"
+    },
+    {
+      "fact": "170 m high: a granite tower of 150 m with a 20 m torch; 18 stages on the front and back and 17 on the sides; the statue in front of it 30 m high",
+      "source": "https://en.wikipedia.org/wiki/Juche_Tower"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15,
+    "anchor": [
+      125.7636,
+      39.0176383
+    ],
+    "heading": -1.803972,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      125.7627257,
+      39.0171465,
+      125.7639703,
+      39.0183468
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -26.6,
+          -26.6
+        ],
+        [
+          27.4,
+          -26.6
+        ],
+        [
+          27.4,
+          42.2
+        ],
+        [
+          66.2,
+          42.2
+        ],
+        [
+          66.2,
+          62
+        ],
+        [
+          -66.2,
+          62
+        ],
+        [
+          -66.2,
+          42.2
+        ],
+        [
+          -26.6,
+          42.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -64.6,
+          44.6
+        ],
+        [
+          64.8,
+          44.6
+        ],
+        [
+          64.8,
+          60
+        ],
+        [
+          -64.6,
+          60
+        ]
+      ],
+      "basis": "The stair, its planted blocks and the pedestal are modelled down to five metres below the terrace; the terrain between the two levels would cut through the steps."
+    },
+    "source": "https://www.openstreetmap.org/way/31647011",
+    "notes": "The axis of the shaft stands 0.6 m from the anchor. Terrace, stair and forecourt are graded in terrain/site-grades.json: the terrace at 15 m, the forecourt at 11.4 m, the river front at 8.4 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wy/wyc/juche_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "pave": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "gilt": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.7
+      },
+      "flame": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "bronze": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.7
+          },
+          "flame": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "bronze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.7
+          },
+          "flame": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "bronze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.7
+          },
+          "flame": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "bronze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-from-the-river",
+      "position": [
+        0,
+        30,
+        300
+      ],
+      "lookAt": [
+        0,
+        80,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "bronze-group-and-base",
+      "position": [
+        22,
+        6,
+        105
+      ],
+      "lookAt": [
+        2,
+        14,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "torch",
+      "position": [
+        26,
+        140,
+        34
+      ],
+      "lookAt": [
+        0.6,
+        156,
+        0.4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-southeast",
+      "position": [
+        130,
+        60,
+        -190
+      ],
+      "lookAt": [
+        0,
+        76,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The bronze group is a work of art: it is only massed as three plain figures with simplified tools, without faces, clothes or modelling.",
+    "Heights of the base, the pedestal and the figures are scaled on the front photograph against the mapped stages; the back of the base was not seen and repeats the front.",
+    "The folds and facets of the flame follow a rule, not the real glazing. The carved bands and the letters are simplified. The inscriptions and dedication tablets are left out.",
+    "The six stone groups beside the tower, the pools with their fountains, the stelae, lamp posts and the lower stair to the river front are left out. The levels of terrace and forecourt are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -65.25,
+      -5.03000020980835,
+      -24.450000762939453
+    ],
+    "max": [
+      65.25,
+      170,
+      61.04999923706055
+    ]
+  },
+  "size": [
+    130.5,
+    175.03000020980835,
+    85.5
+  ],
+  "mesh": {
+    "triangles": 17383,
+    "vertices": 35461,
+    "materials": 5,
+    "bytes": 1488232,
+    "sha256": "sha256:e3680f4676c4beab3abec02a00eed84cb8954fa8a21571f2ad19d6f6606095bf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

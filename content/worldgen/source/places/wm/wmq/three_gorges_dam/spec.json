@@ -1,0 +1,406 @@
+{
+  "id": "three_gorges_dam",
+  "planId": "three_gorges_dam",
+  "title": "Three Gorges Dam",
+  "assetId": "molen.worldgen.structure.three_gorges_dam",
+  "wikidataId": "Q12514",
+  "category": "dam",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 111.00367,
+    "latitude": 30.82386
+  },
+  "visualBrief": "The concrete gravity dam across the Yangtze at Sandouping, 2.3 km long at one crest height of 185 m. The spillway stands in the middle: twenty-two surface chutes between curved piers over twenty-three deep outlets. On either side a power station stands at the foot of the dam, fourteen units on the left and twelve on the right, behind a trestle road and the humps of the penstocks, with fins under the crest beam. Two guide walls part the tailraces from the spillway basin. On the left bank are the block of the old temporary lock, the paired tower slabs of the ship lift with its slot and gantry road, and the bank wall; on the right the wall into the hillside and the intake tower of the underground station. Red gantry cranes stand along the crest.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wm/wmq/three_gorges_dam/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/894098127",
+    "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
+    "https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_2015-07-25.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_October_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Model_of_the_Three_Gorges_Dam.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dreischluchtendamm_modell.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam,_Yangtze_River,_Hubei_Province,_China_(46347268934).jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_(2872397048).jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_barage_Sanxia.jpg",
+    "https://commons.wikimedia.org/wiki/File:20260518-Scheepslift_van_de_Drieklovendam_(55309807268).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline of the dam, its spillway, station blocks, guide walls, temporary-lock block and ship lift, station by station",
+      "source": "https://www.openstreetmap.org/way/894098127"
+    },
+    {
+      "fact": "Outlines of both powerhouses and of the ship lift building",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Crest 185 m above sea level, 2,335 m long and 181 m high; reservoir 175 m at its normal level; 32 main turbines, 14 in the left station, 12 in the right and 6 underground; ship lift chamber 120 by 18 m with a lift of 113 m",
+      "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 60,
+    "anchor": [
+      111.00367,
+      30.82386
+    ],
+    "heading": 0.800408,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      110.9961289,
+      30.8166268,
+      111.0141894,
+      30.8313067
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -1030,
+          -5
+        ],
+        [
+          868,
+          -5
+        ],
+        [
+          1085,
+          -12
+        ],
+        [
+          1096,
+          -22
+        ],
+        [
+          1126,
+          -28
+        ],
+        [
+          1142,
+          66
+        ],
+        [
+          1170,
+          203
+        ],
+        [
+          1174,
+          262
+        ],
+        [
+          1114,
+          275
+        ],
+        [
+          1080,
+          80
+        ],
+        [
+          1050,
+          74
+        ],
+        [
+          868,
+          72
+        ],
+        [
+          868,
+          186
+        ],
+        [
+          197,
+          186
+        ],
+        [
+          190,
+          130
+        ],
+        [
+          -280,
+          130
+        ],
+        [
+          -300,
+          194
+        ],
+        [
+          -920,
+          194
+        ],
+        [
+          -960,
+          165
+        ],
+        [
+          -960,
+          92
+        ],
+        [
+          -917,
+          70
+        ],
+        [
+          -1030,
+          62
+        ]
+      ],
+      "minimumCoverage": 0.6,
+      "basis": "The two mapped powerhouses, the ship lift building and the detected roofs of the cranes, gate houses and trestle, all of which the model draws."
+    },
+    "source": "https://www.openstreetmap.org/way/894098127",
+    "notes": "The upstream face runs along z = 0 with +Z downstream; the plan is the mapped outline. Y = 0 is 60 m above sea level, so the crest stands at 185 m. The ground under the stations, the apron and the right guide wall is taken below the tail water in terrain/site-grades.json. Reservoir and tail water are one mapped water body (19646963): it needs a split at the dam, 175 m above and 66 m below."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wm/wmq/three_gorges_dam/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "hall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "hall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "hall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "hall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.3
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "downstream-from-left-bank",
+      "position": [
+        1250,
+        230,
+        620
+      ],
+      "lookAt": [
+        200,
+        60,
+        40
+      ],
+      "fov": 45
+    },
+    {
+      "name": "spillway",
+      "position": [
+        -20,
+        150,
+        520
+      ],
+      "lookAt": [
+        -45,
+        70,
+        30
+      ],
+      "fov": 45
+    },
+    {
+      "name": "left-power-station",
+      "position": [
+        720,
+        95,
+        330
+      ],
+      "lookAt": [
+        480,
+        65,
+        60
+      ],
+      "fov": 50
+    },
+    {
+      "name": "upstream",
+      "position": [
+        500,
+        220,
+        -620
+      ],
+      "lookAt": [
+        150,
+        90,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Profiles of the spillway piers, the chutes, the fins and the power stations are read from photographs between the published levels, not from drawings.",
+    "The five-step ship locks, cut into the hill a kilometre to the north, are not modelled. The underground station on the right bank shows only its intake tower.",
+    "The number of crane gantries and where they stand change; eight stand on the crest as in the photographs of 2009 to 2016.",
+    "The spillway is drawn with every gate shut. The outlets have no flowing water.",
+    "The tail water stands at about 66 m; the reservoir is drawn full at 175 m by the map water, not by the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1307,
+      -33,
+      -143.5
+    ],
+    "max": [
+      1302.5,
+      176.39999389648438,
+      669
+    ]
+  },
+  "size": [
+    2609.5,
+    209.39999389648438,
+    812.5
+  ],
+  "mesh": {
+    "triangles": 24111,
+    "vertices": 49281,
+    "materials": 5,
+    "bytes": 2066644,
+    "sha256": "sha256:10c8fe8992d38302a06df8480ebc0269e30d5452bb17ea6e94e58921d505a379"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

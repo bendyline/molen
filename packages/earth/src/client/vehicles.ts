@@ -651,6 +651,12 @@ export class EarthVehicles {
   private readonly ownsWorld: boolean;
   /** Adjust the driver's input before it reaches the vehicle (see {@link addInputFilter}). */
   private readonly inputFilters: ((id: string, input: VehicleInputData) => VehicleInputData)[] = [];
+  /** Ground kept free of parked cars ({@link setCleared}), and each group's cars on it. */
+  private cleared: readonly {
+    points: readonly (readonly [number, number])[];
+    width: number;
+  }[] = [];
+  private clearedIds = new WeakMap<THREE.Object3D, ReadonlySet<string>>();
   /** Rail vehicles standing in the shown yards at the last sync (terrain placements). */
   private railParked: VehiclePlacement[] = [];
   /** Where trains run up to: rail cars parked near these are kept ready (see {@link watchRails}). */
@@ -1019,6 +1025,43 @@ export class EarthVehicles {
     if (reach.parked !== undefined) this.parkedReach = reach.parked;
     if (reach.crowd !== undefined) this.crowdReach = reach.crowd;
   }
+  /**
+   * Strips of ground no parked car stands on, from the next {@link sync} on: a street closed for a
+   * race has its curbs empty too. Each is a line of world [x, z] and a width. Cars somebody has
+   * driven stay, and the rest are back in their places once the strips are gone.
+   */
+  setCleared(
+    strips: readonly { points: readonly (readonly [number, number])[]; width: number }[],
+  ): void {
+    this.cleared = strips.filter(({ points, width }) => points.length > 0 && width > 0);
+    this.clearedIds = new WeakMap();
+    this.lastSync = Number.NEGATIVE_INFINITY;
+  }
+  /** The parked cars of a surface group that stand on cleared ground: worked out once a group. */
+  private clearedOf(group: THREE.Object3D): ReadonlySet<string> | undefined {
+    if (this.cleared.length === 0) return undefined;
+    const known = this.clearedIds.get(group);
+    if (known !== undefined) return known;
+    const ids = new Set<string>();
+    for (const key of ['vehicles', 'curbVehicles'])
+      for (const { id, position, spec } of (group.userData[key] ?? []) as VehiclePlacement[])
+        if (spec.rail === undefined && this.isCleared(position[0], position[2])) ids.add(id);
+    this.clearedIds.set(group, ids);
+    return ids;
+  }
+  private isCleared(x: number, z: number): boolean {
+    return this.cleared.some(({ points, width }) =>
+      points.some((a, i) => {
+        const b = points[i + 1] ?? a;
+        const dx = b[0] - a[0],
+          dz = b[1] - a[1];
+        const length = dx * dx + dz * dz;
+        const t = length > 0 ? ((x - a[0]) * dx + (z - a[1]) * dz) / length : 0;
+        const at = Math.max(0, Math.min(1, t));
+        return Math.hypot(a[0] + dx * at - x, a[1] + dz * at - z) <= width / 2;
+      }),
+    );
+  }
   sync(now: number, observer?: [number, number, number]): void {
     if (this.disposed) return;
     if (now - this.lastSync < 200) return;
@@ -1029,9 +1072,9 @@ export class EarthVehicles {
     // The resident cars a crowd offered (`vehiclesNear`), which take models from nearer unless a
     // player has used them.
     const crowded = new Set<string>();
-    // A set: a tagged group can sit under another (a garage under its tile), and a batch seen
-    // twice would hide its cars.
-    const batches = new Set<THREE.Mesh>();
+    // A map: a tagged group can sit under another (a garage under its tile), and a batch seen
+    // twice would hide its cars. With each, its cars that stand on cleared ground.
+    const batches = new Map<THREE.Mesh, ReadonlySet<string> | undefined>();
     // The surface groups the terrain tagged as holding parked cars, shown under this root, and
     // their visible batches: walking the whole visible scene for them, five times a second, was
     // up to 28 ms of a frame over a town at High detail. A tagged group with a crowd too large to
@@ -1041,20 +1084,21 @@ export class EarthVehicles {
     const subject = observer ?? (mounted ? this.world.get(mounted, Transform)?.pos : undefined);
     for (const group of taggedTerrainObjects('parked-vehicles')) {
       if (!shownUnder(group, this.root)) continue;
+      const gone = this.clearedOf(group);
       for (const p of (group.userData.vehicles ?? []) as VehiclePlacement[])
-        if (!resident.has(p.id)) resident.set(p.id, p);
+        if (!resident.has(p.id) && !gone?.has(p.id)) resident.set(p.id, p);
       const crowd = group.userData.vehiclesNear as
         | ((position: readonly [number, number, number]) => readonly VehiclePlacement[])
         | undefined;
       if (crowd && subject)
         for (const p of crowd(subject))
-          if (!resident.has(p.id)) {
+          if (!resident.has(p.id) && !gone?.has(p.id)) {
             resident.set(p.id, p);
             crowded.add(p.id);
           }
       group.traverseVisible((object) => {
         if ((object as THREE.Mesh).isMesh && object.userData.vehicleIds)
-          batches.add(object as THREE.Mesh);
+          batches.set(object as THREE.Mesh, gone);
       });
     }
     this.railParked = [...resident.values()].filter((p) => p.spec.rail !== undefined);
@@ -1184,11 +1228,12 @@ export class EarthVehicles {
     }
     // Parent/child LOD overlap and regenerated tiles must never resurrect the car at its bay.
     const visible = new Set<string>();
-    for (const mesh of batches) {
+    for (const [mesh, gone] of batches) {
       const ids = mesh.userData.vehicleIds as string[];
       for (let i = 0; i < ids.length; i++) {
         const id = ids[i] as string;
         const hide =
+          gone?.has(id) === true ||
           this.active.has(id) ||
           (this.retained.has(id) && !this.claimed.has(id)) ||
           visible.has(id);

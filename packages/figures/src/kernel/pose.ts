@@ -87,6 +87,21 @@ export interface PoseEvalOptions {
    * cockpit floor below a pilot's eye). Legs too long to hang above it rest on it, reaching forward.
    */
   floor?: number;
+  /**
+   * Bipeds in a harness under a wing (a hang glider), which replaces `anchor` and `riding`. At
+   * `prone` 0 the body is on its feet in whatever gait the state says, its feet `ground` below the
+   * figure's origin and its hips over `hips`; at 1 it lies face down, head up, with its hips at
+   * `hips` moved by `shift` (a pilot's weight, meters sideways and forward). The hands go from
+   * `carry` to `grips`, left then right. Everything is relative to the figure's origin.
+   */
+  hanging?: {
+    prone: number;
+    hips: Vec3;
+    ground: number;
+    grips: [Vec3, Vec3];
+    carry?: [Vec3, Vec3];
+    shift?: [number, number];
+  };
   /** Saddle-relative contact points for a cycle rider, evaluated after the seated pose. */
   riding?: {
     lean: number;
@@ -123,6 +138,20 @@ export interface PoseEvalOptions {
 }
 
 const DEG = dmath.PI / 180;
+/** Lying face down in a harness: degrees each joint turns forward from standing, the head up. */
+const PRONE_JOINTS: readonly (readonly [joint: string, degrees: number])[] = [
+  ['hips', 84],
+  ['spine', -5],
+  ['chest', -9],
+  ['neck', -26],
+  ['head', -30],
+  ['upperLeg.l', 5],
+  ['upperLeg.r', 5],
+  ['lowerLeg.l', 9],
+  ['lowerLeg.r', 9],
+  ['foot.l', 52],
+  ['foot.r', 52],
+];
 const IDENTITY: Quat = [0, 0, 0, 1];
 
 /** Gait phase in [0, 1) at a (possibly fractional) tick. */
@@ -372,7 +401,8 @@ export function evaluatePose(
       ? out
       : { rig, local: new Float32Array(jointCount * 7) };
   const [cur, prev] = scratch(jointCount);
-  const riding = rig.archetype === 'biped' ? opts.riding : undefined;
+  const hanging = rig.archetype === 'biped' ? opts.hanging : undefined;
+  const riding = rig.archetype === 'biped' && hanging === undefined ? opts.riding : undefined;
   const stance = riding?.stance ?? 'seated';
   // A rider standing on a deck or a board stands on the idle pose, whatever the host's seat mode.
   const upright = riding !== undefined && stance !== 'seated';
@@ -419,6 +449,15 @@ export function evaluatePose(
       blendPose(cur, prev, swim, cur);
     }
   }
+  const prone = hanging === undefined ? 0 : dmath.smoothstep(dmath.clamp(hanging.prone, 0, 1));
+  if (prone > 0) {
+    modePose(rig, 'idle', 0, undefined, tick, opts.tickRate, seed, prev, undefined, 0);
+    for (const [name, degrees] of PRONE_JOINTS) {
+      const index = rig.index[name];
+      if (index !== undefined) rotateX(prev, index, degrees * DEG);
+    }
+    blendPose(cur, prev, prone, cur);
+  }
   if (opts.overrides !== undefined) {
     for (const [name, q] of Object.entries(opts.overrides)) {
       const index = rig.index[name];
@@ -460,6 +499,7 @@ export function evaluatePose(
   }
   writeLocals(rig, cur, pose.local);
   const needsModel =
+    hanging !== undefined ||
     opts.riding !== undefined ||
     opts.ik !== undefined ||
     (opts.lookTarget !== undefined && (opts.lookWeight ?? 1) > 0) ||
@@ -470,6 +510,40 @@ export function evaluatePose(
   let drop = 0;
   // How far a small seated rider slides forward and down the saddle to reach everything.
   let slide: Vec3 = [0, 0, 0];
+  // Where a body in a harness has the figure's origin, model space.
+  let slung: Vec3 | undefined;
+  if (hanging !== undefined) {
+    poseModelSpace(pose, model);
+    const index = rig.index.hips;
+    const hips = index === undefined ? [0, 0, 0] : readTransform(model, index).pos;
+    const [x, y, z] = hanging.hips;
+    const [across, ahead] = hanging.shift ?? [0, 0];
+    slung = [
+      (hips[0] ?? 0) - x - across * prone,
+      dmath.lerp(-hanging.ground, (hips[1] ?? 0) - y, prone),
+      (hips[2] ?? 0) - z - ahead * prone,
+    ];
+    for (const [k, effector] of (['hand.l', 'hand.r'] as const).entries()) {
+      const grip = hanging.grips[k as 0 | 1];
+      const from = hanging.carry?.[k as 0 | 1] ?? grip;
+      const out = k === 0 ? 1 : -1;
+      applyIk(
+        rig,
+        cur,
+        model,
+        effector,
+        [
+          dmath.lerp(from[0], grip[0], prone) + slung[0],
+          dmath.lerp(from[1], grip[1], prone) + slung[1],
+          dmath.lerp(from[2], grip[2], prone) + slung[2],
+        ],
+        0,
+        // Elbows out and down on foot, out to the sides lying down.
+        [out * 0.7, dmath.lerp(-0.7, 0.1, prone), dmath.lerp(-0.4, -0.5, prone)],
+      );
+    }
+    writeLocals(rig, cur, pose.local);
+  }
   if (riding !== undefined) {
     poseModelSpace(pose, model);
     const hips = rig.index.hips;
@@ -539,8 +613,8 @@ export function evaluatePose(
   // the body. Measured after, an eye-anchored passenger turning to the driver slid the other way
   // by as far as the eye swung, out through the door beside them.
   const pelvis = opts.anchor === 'pelvis';
-  let p: Vec3 | undefined;
-  if (opts.anchor !== undefined && opts.anchor !== 'origin') {
+  let p: Vec3 | undefined = slung;
+  if (slung === undefined && opts.anchor !== undefined && opts.anchor !== 'origin') {
     poseModelSpace(pose, model);
     if (pelvis) {
       const hips = rig.index.hips;
@@ -554,7 +628,7 @@ export function evaluatePose(
   const origin: Vec3 | undefined =
     p === undefined
       ? undefined
-      : pelvis
+      : pelvis && slung === undefined
         ? [p[0] - slide[0], p[1] + drop - slide[1], p[2] - slide[2]]
         : [p[0], p[1], p[2]];
   if (opts.lookTarget !== undefined && (opts.lookWeight ?? 1) > 0) {
@@ -578,6 +652,7 @@ export function evaluatePose(
       opts.floor !== undefined &&
       mode === 'sit' &&
       riding === undefined &&
+      hanging === undefined &&
       rig.archetype === 'biped' &&
       restFeet(rig, cur, model, p[1] - opts.floor)
     ) {

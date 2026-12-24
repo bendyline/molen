@@ -1,0 +1,407 @@
+{
+  "id": "frauenkirche_dresden",
+  "planId": "frauenkirche_dresden",
+  "title": "Frauenkirche, Dresden",
+  "assetId": "molen.worldgen.structure.frauenkirche_dresden",
+  "wikidataId": "Q157229",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.7415845,
+    "latitude": 51.051954
+  },
+  "visualBrief": "George Baehr's Lutheran church on the Neumarkt, built 1726-1743, destroyed in February 1945 and rebuilt 1993-2005 in the same pale Elbe sandstone. A square body with cut corners carries the bell-shaped stone dome, 91.23 m to the cross over the open lantern, with four stair turrets on the corners and a rounded choir to the east. The stones kept from the ruin are nearly black: the choir and the north-west corner stood through the collapse, and single dark blocks are scattered in the new walls and the dome.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u31/frauenkirche_dresden/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/23040893",
+    "https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest",
+    "https://commons.wikimedia.org/wiki/File:Dresden_Blick_vom_Rathausturm_auf_die_Frauenkirche.jpg",
+    "https://commons.wikimedia.org/wiki/File:00_8310_Dresden_-_Frauenkirche.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_(Frauenkirche)_in_Dresden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luftbild_Frauenkirche_Dresden_2014-03-29_-_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden_Neumarkt_Frauenkirche_2008.jpg",
+    "https://commons.wikimedia.org/wiki/File:FraunkircheSouth.jpg",
+    "https://de.wikipedia.org/wiki/Frauenkirche_(Dresden)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Height 91.23 m; 41.96 m wide and 50.02 m long; outer diameter of the dome 26.15 m; viewing platform at 67.06 m; lantern from about 62 m",
+      "source": "https://de.wikipedia.org/wiki/Frauenkirche_(Dresden)"
+    },
+    {
+      "fact": "Plan of the body with its cut corners, middle fronts and choir; corner turrets; dome and lantern in plan",
+      "source": "footprint.json (OpenStreetMap building parts) and Saxony's orthophoto"
+    },
+    {
+      "fact": "Main cornice 27.5 m, dome cornice 40.3-41.4 m, dome shell 44.8-61.2 m, turret tips 51.4 m, choir ridge 40 m",
+      "source": "Scaled from the long-lens photograph from the town hall tower (2025), between the published height, platform and dome diameter; the mapped heights of the turrets and dome base are lower than the photographs show"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 118.1,
+    "anchor": [
+      13.7415845,
+      51.051954
+    ],
+    "heading": -0.233874,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.7412318,
+      51.0517299,
+      13.7419964,
+      51.0521766
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.8,
+          -21.9
+        ],
+        [
+          -7.2,
+          -21.6
+        ],
+        [
+          7,
+          -21.6
+        ],
+        [
+          14.5,
+          -22.1
+        ],
+        [
+          21.7,
+          -15.1
+        ],
+        [
+          21.7,
+          -8.2
+        ],
+        [
+          24,
+          -8
+        ],
+        [
+          27.2,
+          -5.6
+        ],
+        [
+          29.3,
+          -1.4
+        ],
+        [
+          29.3,
+          1.6
+        ],
+        [
+          27.4,
+          5.5
+        ],
+        [
+          24,
+          8.1
+        ],
+        [
+          21.9,
+          8.4
+        ],
+        [
+          22,
+          14.8
+        ],
+        [
+          15.1,
+          22
+        ],
+        [
+          -14.8,
+          22
+        ],
+        [
+          -21.8,
+          15
+        ],
+        [
+          -21.9,
+          3
+        ],
+        [
+          -22,
+          -14.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/23040893",
+    "notes": "The axis of the dome is the origin; +X runs east to the choir. The Neumarkt falls 1.4 m from north to south in the elevation data, so the site is graded level."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u31/frauenkirche_dresden/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "hood": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "hood": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "hood": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "hood": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.07
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -20,
+        2,
+        95
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "northwest-corner",
+      "position": [
+        -60,
+        30,
+        -70
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "choir",
+      "position": [
+        85,
+        20,
+        40
+      ],
+      "lookAt": [
+        5,
+        38,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "aerial",
+      "position": [
+        -70,
+        95,
+        85
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The scattered dark stones follow the density and size seen in the photographs, not the position of each stone.",
+    "Capitals, vases and the crosses are simplified; the statues and the altar are left out.",
+    "Heights between the published ones are scaled from photographs, good to about 0.5 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.100000381469727,
+      -1.399999976158142,
+      -23.100000381469727
+    ],
+    "max": [
+      29.253557205200195,
+      91.2300033569336,
+      23.100000381469727
+    ]
+  },
+  "size": [
+    52.35355758666992,
+    92.63000333309174,
+    46.20000076293945
+  ],
+  "mesh": {
+    "triangles": 45301,
+    "vertices": 89319,
+    "materials": 6,
+    "bytes": 3762672,
+    "sha256": "sha256:829e251a7634c56d43293132bc1e8f959fea6994c451cb232bbc4d788f33f0e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

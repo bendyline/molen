@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_di_san_carlo",
+  "kind": "static-structure",
+  "title": "Teatro di San Carlo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_di_san_carlo",
+        "output": "assets/places/sr/sr6/teatro_di_san_carlo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc6755d546e30be9711c95cd2143b8f9b26ca78658243fa23bddf9b8f86d0965"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teatro_di_san_carlo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}
