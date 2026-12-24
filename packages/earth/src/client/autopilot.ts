@@ -27,10 +27,14 @@
  * slows where the water ahead runs out and, boxed in, stops and turns toward open water. It reads
  * only the drawn water: moored boats, piers and bridge piers are not in it.
  *
+ * Given a `route`, the car (or a skier, or a rider) drives that line instead of the lanes, as fast
+ * as its bends allow (route-driver.ts).
+ *
  * In an aircraft the autopilot is the airplane's (`EarthAircraft.engageAutopilot`).
  */
 
 import { LaneFollower, type TransportNetwork } from '@bendyline/molen-ambient/kernel';
+import type { RouteDriver } from './route-driver';
 
 /** What the walker is asked to do this frame, as `WalkController.update` takes it. */
 export interface WalkAutopilotInput {
@@ -173,9 +177,12 @@ export class DriveAutopilot {
   private steer = 0;
   /** The speed to hold, m/s. */
   speed: number = DRIVE_AUTOPILOT_SPEED;
+  /** A line of its own to drive, in place of the lanes. */
+  route: RouteDriver | undefined;
 
   /** Forget the route: the next step starts from the lane nearest the car. */
   reset(): void {
+    this.route = undefined;
     this.follower = undefined;
     this.network = undefined;
     this.steer = 0;
@@ -209,6 +216,7 @@ export class DriveAutopilot {
     dt: number,
     traffic?: DriveAutopilotTraffic,
   ): DriveAutopilotInput {
+    if (this.route !== undefined) return this.route.step(car, dt);
     const cycle = car.cycle === true;
     if (network !== this.network || cycle !== this.cycle) {
       this.network = network;

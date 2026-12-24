@@ -282,6 +282,7 @@ export function buildingMetrics(
   return {
     labels: request.labels,
     ...(request.context !== undefined ? { context: request.context } : {}),
+    ...(request.setting !== undefined ? { setting: request.setting } : {}),
     areaM2: analysis.area,
     perimeterM: analysis.perimeter,
     vertexCount: analysis.vertexCount,

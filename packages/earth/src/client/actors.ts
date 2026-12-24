@@ -960,7 +960,7 @@ export class EarthActorDirector {
     collision.update(stack.root, x, z);
     const walker = this.controller(actor);
     walker.reset(x, z);
-    const groundCollision = new WalkCollision({ ignoreVehicles: true });
+    const groundCollision = new WalkCollision({ ignoreVehicles: true, ignoreShelters: true });
     groundCollision.update(stack.root, x, z);
     if (!walker.place(collision, this.ground, groundCollision)) return;
     actor.pos = [walker.feet.x, walker.feet.y, walker.feet.z];

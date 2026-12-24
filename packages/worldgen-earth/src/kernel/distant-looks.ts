@@ -32,7 +32,8 @@ import { mappedAppearance } from './mapped-appearance';
 import { type RegionResolver, regionStyleRules } from './region';
 import type { RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
-import { hostBuildingChoices, type TileGeometry } from './semantic-adapter';
+import { ATTACHED_LABEL, hostBuildingChoices, type TileGeometry } from './semantic-adapter';
+import { townSettings } from './town-setting';
 
 export interface DistantLookOptions {
   pack: ResolvedStylePack;
@@ -150,8 +151,11 @@ export function distantBuildingLooks(
   const fallback = pack.root.defaults.style;
   const size = geom.size;
   const samples = options.samples ?? new Map<string, (DistantLook | undefined)[]>();
+  const settingAt = townSettings(tile, geom);
   interface Cell {
     regional: boolean;
+    /** Whether the place has styles of its own for its town centre. */
+    styled: boolean;
     rules: readonly StyleRule[];
     bounds: RuleBounds;
     /** The rule each kind of building matched (null: none, the fallback style). */
@@ -163,13 +167,16 @@ export function distantBuildingLooks(
     let cell = cells.get(key);
     if (cell === undefined) {
       const selection = environment?.at(x, z);
+      const styles = environment?.stylesAt(x, z) ?? [];
       const rules = [
+        ...styles,
         ...(selection?.buildings ?? []),
         ...(atlas !== undefined ? regionStyleRules(atlas, regions?.resolve(x, z)) : []),
         ...packRules,
       ];
       cell = {
         regional: selection?.architectureProfile !== undefined,
+        styled: styles.length > 0,
         rules,
         bounds: ruleBounds(rules),
         chosen: new Map(),
@@ -295,11 +302,19 @@ export function distantBuildingLooks(
     const z = geom.originZ + centroid[1] * size;
     const cell = cellAt(x, z);
     const street = cell.regional ? streetIdentityFor(x, z, geom.metersPerUnit, id) : undefined;
+    // Merged footprints say nothing of party walls: in a dense centre, they are its blocks.
+    const setting = cell.styled ? settingAt(centroid[0], centroid[1], 0, id) : undefined;
     const styleId = styleOf(
       cell,
-      labelKey,
+      setting === undefined ? labelKey : `${labelKey}\u0001${setting}`,
       street ?? id,
-      () => metricsOf(labels, context, area, polygon, height, levels),
+      () =>
+        setting === undefined
+          ? metricsOf(labels, context, area, polygon, height, levels)
+          : {
+              ...metricsOf([...labels, ATTACHED_LABEL], context, area, polygon, height, levels),
+              setting,
+            },
       context,
       area,
       polygon,

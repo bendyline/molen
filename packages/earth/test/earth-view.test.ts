@@ -756,7 +756,12 @@ describe('mountEarthView', () => {
     expect(view.ambientDensity).toBe(1);
     view.setAmbientDensity(Number.NaN);
     expect(view.ambientDensity).toBe(1);
+    // Streets may be closed and opened at any time, on a view without traffic too.
+    const street = { line: [[-122.33, 47.6] as const, [-122.329, 47.6] as const], width: 14 };
+    view.setTrafficClosures([street]);
+    view.setTrafficClosures([]);
     view.dispose();
+    view.setTrafficClosures([street]);
     const quiet = await mountEarthView({
       canvas: fakeCanvas() as unknown as HTMLCanvasElement,
       terrain: earth,
@@ -766,6 +771,7 @@ describe('mountEarthView', () => {
       ambient: false,
     });
     quiet.setAmbientDensity(1);
+    quiet.setTrafficClosures([street]);
     expect(quiet.ambientDensity).toBe(0);
     quiet.dispose();
   });

@@ -111,6 +111,12 @@ sapling-thin broadleaves and conifers), and Earth view's cars, rides and aircraf
 `ignoreSoft`, so a walker stops at a garden hedge while a car drives through it. Trees, palms,
 bamboo, cacti, logs and rocks stay solid for everyone.
 
+`WalkController.place` looks for the ground from above and takes anything more than three meters
+over the terrain for a roof, landing the body in the open beside it. Mark an open roof over a
+platform or a bus stop `userData.walkShelter = true` and build the `groundCollision` you hand
+`place` with `ignoreShelters: true`, and the body stands under it, clear of its posts. Earth view
+does so, and marks its [cableway](cableways.md) stations.
+
 Set `walker.sampleWaterHeight = (x, z) => ...` to enable automatic surface swimming. Return the
 water height in world meters, `null` on dry land, or `undefined` while water coverage is loading.
 The walker wades on shallow ground, floats with its feet `walker.swimDepth` (default

@@ -84,6 +84,8 @@ export interface WingRoofInput {
   surfaces: RoofSurfaces;
   /** +1 rises toward the wing far side, -1 toward the near side (shed only). */
   shedDirection: 1 | -1;
+  /** Mansard only: the wing's axis along which its ends are party walls, and rise upright. */
+  partyAxis?: 'u' | 'v';
 }
 
 const FASCIA_DEPTH = 0.15;
@@ -653,13 +655,21 @@ function buildMansard(input: WingRoofInput, out: MeshBufferBuilder): void {
   const inset = height / r2;
   const yT = input.eave + height;
   const yE = input.eave - o * r2;
+  // Between party walls the steep slopes face the street and the yard only: the roof runs on to
+  // the neighbours' and ends there in upright walls.
+  const party =
+    input.partyAxis === undefined ? undefined : input.partyAxis === input.wing.longAxis ? 'a' : 'b';
+  const ia = party === 'a' ? 0 : inset,
+    ib = party === 'b' ? 0 : inset;
+  const oa = party === 'a' ? 0 : o,
+    ob = party === 'b' ? 0 : o;
   const outer = {
-    a0: a0 - o,
-    a1: a1 + o,
-    b0: b0 - o,
-    b1: b1 + o,
+    a0: a0 - oa,
+    a1: a1 + oa,
+    b0: b0 - ob,
+    b1: b1 + ob,
   };
-  const inner = { a0: a0 + inset, a1: a1 - inset, b0: b0 + inset, b1: b1 - inset };
+  const inner = { a0: a0 + ia, a1: a1 - ia, b0: b0 + ib, b1: b1 - ib };
   const sides: Array<{ quad: [Vec3, Vec3, Vec3, Vec3]; normal: Vec3 }> = [
     {
       quad: [
@@ -698,21 +708,29 @@ function buildMansard(input: WingRoofInput, out: MeshBufferBuilder): void {
       normal: space.normal(-r2, 0, 1),
     },
   ];
-  for (const side of sides) {
+  const wall = input.surfaces.wall;
+  sides.forEach((side, index) => {
+    // The first and third run along the wing, the others across its ends.
+    const upright = party === (index % 2 === 0 ? 'b' : 'a');
+    const surface = upright ? wall : roof;
     out.addQuad(
-      roof.slot,
-      roof.ref,
+      surface.slot,
+      surface.ref,
       side.quad,
-      side.normal,
+      upright
+        ? index % 2 === 0
+          ? space.normal(0, index === 0 ? -1 : 1, 0)
+          : space.normal(index === 1 ? 1 : -1, 0, 0)
+        : side.normal,
       [
         [0, height + o],
         [1, height + o],
         [1, 0],
         [0, 0],
       ],
-      roof.color,
+      surface.color,
     );
-  }
+  });
   out.addQuad(
     roof.slot,
     roof.ref,
@@ -732,7 +750,7 @@ function buildMansard(input: WingRoofInput, out: MeshBufferBuilder): void {
     roof.color,
   );
   for (const side of ['b0', 'b1', 'a0', 'a1'] as const) {
-    addEaveTrim(space, side, input.eave, o, r2, input, out);
+    if (side[0] !== party) addEaveTrim(space, side, input.eave, o, r2, input, out);
   }
 }
 
@@ -991,6 +1009,8 @@ export function buildDeckRoof(
   spec: DeckRoofSpec,
   surfaces: RoofSurfaces,
   out: MeshBufferBuilder,
+  /** Receives the slopes' rise per meter of run, which a broad or thin plan makes gentler. */
+  measured?: { slope: number },
 ): number | undefined {
   let area = Math.abs(ringSignedArea(outline));
   let perimeter = ringLength(outline);
@@ -1022,6 +1042,7 @@ export function buildDeckRoof(
   }
   const height = Math.min(spec.maxHeight, run * spec.rise);
   const slope = height / run;
+  if (measured !== undefined) measured.slope = slope;
   const deck = spec.eave + height;
   const roof = surfaces.roof;
   const capped = out.addCap(

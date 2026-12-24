@@ -273,6 +273,15 @@ Binds archstyles and scatter rule sets to places on Earth: prioritized lon/lat r
                           },
                           "description": "Reject when the surrounding label matches."
                         },
+                        "setting": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                        },
                         "areaMin": {
                           "type": "number",
                           "minimum": 0,
@@ -467,6 +476,15 @@ Binds archstyles and scatter rule sets to places on Earth: prioritized lon/lat r
                       "minLength": 1
                     },
                     "description": "Reject when the surrounding label matches."
+                  },
+                  "setting": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
                   },
                   "areaMin": {
                     "type": "number",

@@ -201,6 +201,60 @@ them at load takes about 0.3 s in Node with the documents already read, up from 
 context (the page and each worker). The explorer's core style pack, which compresses its small
 documents together, grows from 2.17 MB to 2.35 MB.
 
+## December 2026: architectural styles by city
+
+The families say what a region's houses are made of. They had nothing to say of its town centres:
+a downtown block in Milan, Dublin or Oslo was the family's wall with punched windows, five storeys
+of it, where the street has giant orders, pedimented windows, rusticated arcades and balustrades.
+
+**What was added.**
+
+- An ornament kit in the worldgen kernel (`facade.details.ornament`): window heads, arches,
+  arcades and shopfronts, rustication, quoins, giant orders, belts, cornices with dentils,
+  modillions or brackets, balustrades, pediments, porticos, shaped gables, dormers, oriels, iron
+  and stone balconies, piers, sun screens, portals and corner turrets, fitted to the bays and
+  storeys a building has.
+- 86 styles made with it (`content/ecology/source/architecture-styles.mjs`), from the Italian
+  palazzo, the classical exchange, Haussmann, Gründerzeit and Georgian to Art Deco, panel housing,
+  Brutalism, the glass tower, the medina house, the haveli, the Straits shophouse, the shikumen
+  lane house and the Japanese pencil building.
+- Where they stand and in what proportion (`architecture-mix.mjs`): 128 mixes for 176 cities and
+  74 atlas regions, written to the regional catalog as `styleMixes` and `stylePlans`.
+- A dense centre told from the map (`setting: "core"`), and the walls that face a street
+  (`streetEdges`), so ornament is spent on the front and a court stays plain.
+
+**What the proportions rest on.** The age of a place's buildings, times what was built in each
+period. Ages come from the 2021 EU census for 32 mixes and the American Community Survey for 8; the
+other 88 are judgements, marked `estimate` in the source. Which styles each period built is a
+judgement everywhere: no survey counts buildings by style. Correct either in one place and
+regenerate.
+
+**Measured** on zoom-15 tiles of ten centres at High. Shares of all buildings: Paris 57%
+Haussmann and 13% older French classical; London 28% Georgian and 15% Victorian terraces; Dublin 24%
+Georgian, 12% Victorian terraces and 10% Edwardian baroque; Oslo 23% plain neoclassical and 22%
+Gründerzeit; Edinburgh 43% tenements; Milan 26% Umbertine, 12% postwar and 11% classical exchange;
+Vienna 28% Gründerzeit and 12% Ringstrasse palace; New York 34% brownstone rows and 13% Chicago
+commercial; Singapore 53% shophouses; Tokyo 76% its family's own houses. What stays plain in the
+European ones is mostly sheds and kiosks under 45 m². Every tile stayed in the vertex and material
+budgets it had. A detailed building costs 0.9 to 1.7 times what it did, so at one budget fewer are
+detailed (Dublin 233 to 176, London 113 to 88, Paris 74 to 63, Singapore 103 to 92, New York 63 to
+54, Milan 96 to 94). In the explorer, the minute after opening on central Milan built 76 tiles with
+the styles and 71 without. The regional catalog grew from 100 KB to 139 KB compressed.
+
+**Rules worth keeping.**
+
+- A row is drawn whole or not at all. A front whose columns or fins stop half way reads as broken;
+  one without them reads as plain. Members that do not all fit are set wider apart first.
+- Density alone does not make an old centre: Tokyo's suburbs are as built-up as Milan. Party walls,
+  storeys and size tell them apart.
+- A use moves into its city's architecture. A bank, a hotel or a ministry took one worldwide
+  exterior before; only stations, malls, halls and the like still do.
+
+**Still open.** Mapped roof shapes and construction dates are not in the basemap, so a street's
+period is a draw, not a fact, and neighbours of one real terrace may differ. Style shares outside
+Europe and the United States need census tables of their own. A distant building shows its style's
+color and roof, not its ornament.
+
 ## Still open
 
 Ordered by what a viewer would notice first.

@@ -132,6 +132,121 @@ export interface ArchRoof {
   features?: ArchRoofFeatures;
 }
 
+/**
+ * What stands over a window: a plain stone `lintel`; a splayed brick or stone `jack` arch; a lintel
+ * with a `keystone`; a `cornice` on the wall; a triangular `pediment` or a `segmental` one, or the
+ * two `alternating` bay by bay; a `hood` mould that turns down beside the head.
+ */
+export type ArchWindowHead =
+  | 'none'
+  | 'lintel'
+  | 'jack'
+  | 'keystone'
+  | 'cornice'
+  | 'pediment'
+  | 'segmental'
+  | 'alternating'
+  | 'hood';
+
+export const ARCH_WINDOW_HEADS: readonly ArchWindowHead[] = [
+  'none',
+  'lintel',
+  'jack',
+  'keystone',
+  'cornice',
+  'pediment',
+  'segmental',
+  'alternating',
+  'hood',
+];
+
+export type ArchArchShape = 'round' | 'segmental' | 'pointed' | 'horseshoe';
+
+export const ARCH_ARCH_SHAPES: readonly ArchArchShape[] = [
+  'round',
+  'segmental',
+  'pointed',
+  'horseshoe',
+];
+
+/**
+ * The carved and applied ornament of an architectural style, on a building's fronts (its free
+ * outer walls of any length; a courtyard's walls and party walls have none). Everything is fitted
+ * to the building's own bays, storeys and height, drawn in its own trim or wall material, and
+ * bounded per building. A list is a choice made once per building, and a `probability` a share of
+ * buildings, so one style is a street of different houses.
+ */
+export interface ArchOrnament {
+  /** What it is made of: the trim (default), or the wall's own stone, a shade lighter. */
+  material?: 'trim' | 'wall';
+  /** Over the windows of the principal floor (the first above the ground), and of those above. */
+  heads?: { principal?: ArchWindowHead[]; upper?: ArchWindowHead[] };
+  /** Windows with arched heads, on which floors above the ground. */
+  arches?: { floors: 'principal' | 'top' | 'all'; shape: ArchArchShape };
+  /**
+   * A ground floor of large openings, one to a bay, in place of the style's windows there: arched
+   * (`arcade`) or square under a fascia (`shops`).
+   */
+  ground?: { form: 'arcade' | 'shops'; shape?: ArchArchShape };
+  /** Courses of channelled stone over this many storeys from the ground, meters to a course. */
+  rustication?: { floors: number; course: number };
+  /** Dressed stones up the ends of each front, long and short by turns. */
+  quoins?: boolean;
+  /** A giant order between the windows: flat pilasters or engaged half-columns. */
+  order?: { form: 'pilaster' | 'column'; every: number; from: 'ground' | 'first' };
+  /** String courses: over the ground floor, there and under the top floor, or at every floor. */
+  belts?: 'ground' | 'ends' | 'all';
+  /** The crowning cornice, in place of `bands.cornice`: its height and reach, meters. */
+  cornice?: {
+    form: 'plain' | 'dentil' | 'modillion' | 'bracket';
+    height: number;
+    depth: number;
+  };
+  /** A flat roof's parapet: a balustrade between piers, or panels between them. */
+  parapet?: 'balustrade' | 'panels';
+  /** A pediment over the middle bays of the longest front. */
+  pediment?: { form: 'triangular' | 'segmental'; probability: number };
+  /** A columned porch in front of the door, this many storeys high, under a pediment. */
+  portico?: { columns: number; depth: number; storeys: number; probability: number };
+  /**
+   * A shaped gable: over the end of a gabled roof that faces the street (`end`), or standing on
+   * the middle of a long front (`centre`).
+   */
+  gable?: { form: 'stepped' | 'bell' | 'mission'; at: 'end' | 'centre'; probability: number };
+  /** Windows in a mansard's steep slope, one to every so many bays. */
+  dormers?: { every: number; head: 'pediment' | 'segmental' | 'flat' };
+  /** Windows projecting from the wall, stacked up the front, one to every so many bays. */
+  oriels?: {
+    form: 'box' | 'canted';
+    every: number;
+    depth: number;
+    from: 'ground' | 'first';
+    probability: number;
+  };
+  /**
+   * Balconies of iron or stone: running the length of the principal floor, or of that and the
+   * top floor (`ends`), and a guard at each other window.
+   */
+  balconies?: {
+    form: 'iron' | 'stone';
+    runs: 'none' | 'principal' | 'ends';
+    windows: boolean;
+    /**
+     * Balconies of single flats, one above another at every so many bays, behind a solid parapet
+     * or a railing; `awnings` is the share with a blind drawn out over them.
+     */
+    stacks?: { every: number; depth: number; railing: 'solid' | 'open'; awnings?: number };
+  };
+  /** Upright piers between the bays, rising past the roof by `crown` meters. */
+  piers?: { every: number; depth: number; crown: number; spandrels: boolean };
+  /** Shade: shelves over the windows, upright fins, both (`grid`), or a lattice at each window. */
+  screens?: { form: 'shelves' | 'fins' | 'grid' | 'lattice'; depth: number };
+  /** The frame of the entrance. */
+  portal?: 'cornice' | 'pediment' | 'segmental' | 'arch';
+  /** A domed turret on a street corner. */
+  turret?: { probability: number };
+}
+
 /** Metric facade ornament, fitted to actual bays and omitted when facade-bands is dropped. */
 export interface ArchFacadeDetails {
   /** Visual ground entrance when no structural interior opening already supplies one. */
@@ -147,6 +262,8 @@ export interface ArchFacadeDetails {
   veranda?: { depth: number; columns: boolean };
   /** A step in front of the entrance under a small canopy, on a seeded share of buildings. */
   porch?: { probability: number; depth: number; canopy: 'none' | 'flat' | 'pitched' };
+  /** The ornament of an architectural style; see {@link ArchOrnament}. */
+  ornament?: ArchOrnament;
 }
 
 export interface ArchFacade {

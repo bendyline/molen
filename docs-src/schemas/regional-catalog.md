@@ -814,6 +814,15 @@ Composable ecological and architectural channels with explicit dependency versio
                       },
                       "description": "Reject when the surrounding label matches."
                     },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                    },
                     "areaMin": {
                       "type": "number",
                       "minimum": 0,
@@ -2134,6 +2143,308 @@ Composable ecological and architectural channels with explicit dependency versio
           "title",
           "path",
           "reach"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "styleMixes": {
+      "description": "Architectural styles and their shares in a region or a city, read ahead of the profile's own `buildings`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regions": {
+            "description": "Architectural atlas region IDs it answers for.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "places": {
+            "description": "Cities it answers for, ahead of any region. The nearest for its reach wins.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "at": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -85,
+                      "maximum": 85
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Its middle, [longitude, latitude]."
+                },
+                "reach": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100000,
+                  "description": "Meters around it."
+                }
+              },
+              "required": [
+                "title",
+                "at",
+                "reach"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "plan": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "description": "The `stylePlans` entry that says which buildings read which table."
+          },
+          "tables": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "description": "Weights by archstyle id, per table; `local` is the region's own family."
+          },
+          "local": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "The region's own archstyles by building type, drawn evenly."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "plan",
+          "tables",
+          "local"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stylePlans": {
+      "description": "Which buildings read which table of a style mix: conditions that mixes share.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rules": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "when": {
+                  "type": "object",
+                  "properties": {
+                    "class": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match when any label equals or contains one of these words; \"house\" matches \"semidetached_house\" but not \"warehouse\"."
+                    },
+                    "notClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when any label matches one of these words."
+                    },
+                    "contextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match the surrounding label (e.g. the land class); 'none' matches an absent context."
+                    },
+                    "notContextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when the surrounding label matches."
+                    },
+                    "setting": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                    },
+                    "areaMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum footprint area in m²."
+                    },
+                    "areaMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum footprint area in m²."
+                    },
+                    "heightMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum known height in meters; never matches an unknown height."
+                    },
+                    "heightMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum known height in meters; never matches an unknown height."
+                    },
+                    "hasHeight": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) a known source height."
+                    },
+                    "levelsMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum floor count; roof choices also use resolved estimates."
+                    },
+                    "levelsMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum floor count; roof choices also use resolved estimates."
+                    },
+                    "elongationMin": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Minimum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "elongationMax": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Maximum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "rectangularityMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Minimum area / (width * depth), 0..1."
+                    },
+                    "rectangularityMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Maximum area / (width * depth), 0..1."
+                    },
+                    "verticesMax": {
+                      "type": "integer",
+                      "minimum": 3,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum outline vertex count after cleaning."
+                    },
+                    "holes": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) holes (courtyards)."
+                    },
+                    "wingsMin": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Minimum roof wing count (archstyle rules only)."
+                    },
+                    "wingsMax": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum roof wing count (archstyle rules only)."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "shares": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "description": "How much a building draws from each of a mix's tables; `local` is its region's own family. A rule none of whose tables a mix has is not read."
+                },
+                "local": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The entry of the mix's `local` that stands for the family here."
+                }
+              },
+              "required": [
+                "shares",
+                "local"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The first match wins."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "rules"
         ],
         "additionalProperties": false
       }

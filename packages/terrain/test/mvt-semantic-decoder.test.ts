@@ -604,6 +604,49 @@ describe('MVT decoder subclass, layer, and name', () => {
   });
 });
 
+it('leaves cable cars and lifts out of the ways on the ground, in either schema', () => {
+  const line = [
+    [
+      { x: 0, y: 1024 },
+      { x: 4096, y: 1024 },
+    ],
+  ];
+  const ways = (name: string, features: Record<string, string>[]): Uint8Array =>
+    encodeTile([
+      {
+        name,
+        features: features.map((properties, i) => ({
+          id: i + 1,
+          type: 2,
+          properties,
+          geometry: line,
+        })),
+      },
+    ]);
+  const context = {
+    address: { level: 15, x: 1, z: 1 },
+    content: 'features',
+    encoding: 'mvt',
+  } as const;
+  const protomaps = createProtomapsTerrainMvtDecoder().decode(
+    ways('roads', [
+      { kind: 'aerialway', kind_detail: 'cable_car', name: 'Table Mountain Cableway' },
+      { kind: 'aerialway', kind_detail: 'chair_lift' },
+      { kind: 'minor_road', kind_detail: 'residential', name: 'Tafelberg Road' },
+    ]),
+    { ...context, layers: ['transportation'] },
+  );
+  expect(protomaps.transportation.map((way) => way.name)).toEqual(['Tafelberg Road']);
+  const openMapTiles = createTerrainMvtSemanticDecoder().decode(
+    ways('transportation', [
+      { class: 'aerialway', subclass: 'gondola' },
+      { class: 'minor', subclass: 'residential' },
+    ]),
+    { ...context, layers: ['transportation'] },
+  );
+  expect(openMapTiles.transportation.map((way) => way.class)).toEqual(['minor']);
+});
+
 it('preserves parking polygons, aisle subtypes, and turning-link flags', () => {
   const tile = createProtomapsTerrainMvtDecoder().decode(
     encodeTile([

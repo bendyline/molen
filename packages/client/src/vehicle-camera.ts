@@ -38,6 +38,18 @@ export interface VehicleCameraPose {
 function chaseRise(eyeHeight: number): number {
   return Math.min(2.8, Math.max(1.85, eyeHeight + 0.7));
 }
+/** Slope of the flattest chase view down onto a short vehicle: a compact car's own, 14.5°. */
+const CHASE_SLOPE = Math.tan((14.5 * Math.PI) / 180);
+/**
+ * How far ahead of the vehicle the chase camera aims. The camera stands a vehicle's length and
+ * three meters back, so behind a bicycle or a pair of skis it stands close and, aimed at the
+ * rider, looks down at 25°: the ground at their feet fills the view and what they are heading for
+ * is cut off at its top. Aimed this far past a short vehicle it looks down no steeper than behind
+ * a car. Zero from about 4.2 m of length.
+ */
+function chaseAhead(rise: number, back: number): number {
+  return Math.max(0, rise / CHASE_SLOPE - back);
+}
 /** Seat-space cockpit and collision-shortened chase views for any vehicle host. */
 export function vehicleCameraPose(
   transform: { pos: [number, number, number]; rot: [number, number, number, number] },
@@ -59,17 +71,20 @@ export function vehicleCameraPose(
     .add(origin);
   let target = position.clone().add(direction);
   if (options.view === 'chase') {
-    target = origin.clone().add(new THREE.Vector3(0, 1.1, 0));
-    position = target
+    const pivot = origin.clone().add(new THREE.Vector3(0, 1.1, 0));
+    const back = spec.length + 3,
+      rise = chaseRise(spec.driverEye[1]);
+    position = pivot
       .clone()
-      .addScaledVector(direction, -spec.length - 3)
-      .add(new THREE.Vector3(0, chaseRise(spec.driverEye[1]), 0));
-    const distance = target.distanceTo(position),
-      hit = options.obstructionDistance?.(target.toArray(), position.toArray());
+      .addScaledVector(direction, -back)
+      .add(new THREE.Vector3(0, rise, 0));
+    const distance = pivot.distanceTo(position),
+      hit = options.obstructionDistance?.(pivot.toArray(), position.toArray());
     if (hit !== undefined && hit < distance) {
-      const offset = position.clone().sub(target).normalize();
-      position.copy(target).addScaledVector(offset, Math.max(0.2, hit - 0.25));
+      const offset = position.clone().sub(pivot).normalize();
+      position.copy(pivot).addScaledVector(offset, Math.max(0.2, hit - 0.25));
     }
+    target = pivot.addScaledVector(direction, chaseAhead(rise, back));
   }
   const forward = target.clone().sub(position).normalize();
   return {

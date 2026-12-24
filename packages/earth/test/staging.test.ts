@@ -461,6 +461,67 @@ describe('the staging player', () => {
     stage.dispose();
   });
 
+  it("runs on a host's clock: waits at the start, stops, goes back, ends at its length", async () => {
+    vi.useFakeTimers();
+    const { host } = fakeHost();
+    const stage = new EarthStage(host);
+    let clock = -3;
+    const playback = stage.play(sequence({ player: 'free', skippable: false }), {
+      clock: () => clock,
+    });
+    await settle();
+    let now = 0;
+    const frame = (): number => {
+      stage.frame({ now, camera: [0, 0, 0], night: 0 });
+      now += 1000;
+      return playback.time;
+    };
+    expect(frame()).toBe(0);
+    expect(frame()).toBe(0);
+    clock = 2;
+    expect(frame()).toBe(2);
+    expect(frame()).toBe(2);
+    clock = 1.5;
+    expect(frame()).toBe(1.5);
+    // Paused for an hour, it is still there.
+    vi.advanceTimersByTime(3_600_000);
+    expect(playback.state).toBe('playing');
+    clock = 1e6;
+    frame();
+    expect(playback.state).toBe('completed');
+    stage.dispose();
+  });
+
+  it('draws a see-through member in materials of its own', async () => {
+    const { host, root } = fakeHost();
+    const shared = new THREE.MeshStandardMaterial({ opacity: 0.8 });
+    host.loadModel = async () => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), shared);
+      mesh.castShadow = true;
+      return mesh;
+    };
+    const stage = new EarthStage(host);
+    const doc = sequence();
+    const [member] = doc.cast;
+    if (member === undefined) throw new Error('no cast');
+    stage.play({ ...doc, cast: [{ ...member, opacity: 0.5 }] });
+    await settle();
+    stage.frame({ now: 0, camera: [0, 0, 0], night: 0 });
+    const drawn: THREE.Mesh[] = [];
+    root.traverse((node) => {
+      if (node instanceof THREE.Mesh) drawn.push(node);
+    });
+    expect(drawn.length).toBeGreaterThan(0);
+    for (const mesh of drawn) {
+      const material = mesh.material as THREE.MeshStandardMaterial;
+      expect(material).not.toBe(shared);
+      expect(material.transparent).toBe(true);
+      expect(mesh.castShadow).toBe(false);
+    }
+    expect(shared.transparent).toBe(false);
+    stage.dispose();
+  });
+
   it('skips on the view or interact key when skippable, and not otherwise', async () => {
     const { host } = fakeHost();
     const stage = new EarthStage(host);

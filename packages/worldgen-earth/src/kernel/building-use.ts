@@ -598,15 +598,53 @@ function townStyle(
 }
 
 /**
+ * Uses that move into the architecture of their city: a Milanese bank, a Paris ministry and a
+ * Chicago office tower are in the styles of their streets. The rest (a station, a terminal, a
+ * mall, a sports hall, a fire station) are recognized by a building of their own.
+ */
+const STYLED_USES: ReadonlySet<BuildingUse> = new Set<BuildingUse>([
+  'office',
+  'skyscraper',
+  'apartments',
+  'apartment_tower',
+  'hotel',
+  'hospital',
+  'school',
+  'theatre',
+  'cinema',
+  'museum',
+  'civic',
+  'library',
+  'casino',
+  'nightclub',
+]);
+
+/**
+ * The class a use gives a building where a place's architectural styles are chosen, or undefined
+ * for a use that says nothing of it or that is only a tenant ({@link useOwnsExterior}): a town's
+ * museums and courts are read from other shares than its flats and shops.
+ */
+export function useStyleClass(
+  evidence: BuildingUseEvidence | undefined,
+  scale: { area: number; height?: number; attached?: boolean },
+): string | undefined {
+  if (evidence === undefined || !useOwnsExterior(evidence, scale)) return undefined;
+  if (PUBLIC_USES.has(evidence.use) || evidence.use === 'cinema' || evidence.use === 'hospital')
+    return 'civic';
+  return evidence.use === 'hotel' || evidence.use === 'office' ? evidence.use : undefined;
+}
+
+/**
  * Give a building request its use. Packs without the style keep their architecture, and so does
  * a building too small to be anything but an ordinary one the use occupies (`scale`, when given).
- * In an old town the use keeps its region's own building ({@link townStyle}).
+ * In an old town the use keeps its region's own building ({@link townStyle}), and one that a place
+ * builds in a named architectural style (`placed`) keeps that.
  */
 export function applyBuildingUse(
   request: BuildingRequest,
   evidence: BuildingUseEvidence,
   styles: ResolvedStylePack['archstyles'],
-  scale?: { area: number; height?: number; attached?: boolean },
+  scale?: { area: number; height?: number; attached?: boolean; placed?: boolean },
 ): void {
   // Ahead of any tenant: a cafe in the lobby does not make the tower a cafe.
   request.interiorLabels = [evidence.use, ...(request.interiorLabels ?? [])];
@@ -617,6 +655,10 @@ export function applyBuildingUse(
   // A regional place of worship is already in its region's stone and roof: keep it.
   if (evidence.use === 'place_of_worship' && /\.(worship|temple)(\.|$)/.test(request.style ?? ''))
     return;
+  if (scale?.placed === true && STYLED_USES.has(evidence.use)) {
+    request.labels = [evidence.use, ...request.labels];
+    return;
+  }
   const town =
     scale !== undefined ? townStyle(request.style, evidence.use, styles, scale) : undefined;
   if (town !== undefined) request.style = town;

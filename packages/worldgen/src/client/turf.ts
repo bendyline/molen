@@ -23,9 +23,14 @@
  * The mask is painted from the map's ground cover, which runs on over a tunnel. Where the host
  * cuts its drawn ground open down to a bore (a portal's mouth, an open cutting), its `open`
  * says so and no tuft stands there: they stood on the cut-away hillside's height, in the bore.
+ *
+ * Lying snow buries grass. The ground's material whitens under it but does not rise, so a tuft
+ * sinks by the snow's depth where it stands (`snowCover`): a mown slope is gone under 20 cm, and
+ * a meadow shows only its tips.
  */
 
 import { InstanceBatch, keepsViewLevels } from '@bendyline/molen-client/instancing';
+import { type SnowCoverData, snowCoverAt } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { readTurfRow } from '../kernel/turf';
 import type { TurfCover } from '../kernel/types';
@@ -85,6 +90,12 @@ export interface TurfSource {
    * on it (see `GroundOpenings`).
    */
   open?: GroundOpenings;
+  /**
+   * The snow lying on the ground now, undefined for none; its heights are those of `ground`. Tufts
+   * stand that much lower, and those it covers are left out. Asked every frame: they are chosen
+   * again when it returns another object.
+   */
+  snowCover?(): SnowCoverData | undefined;
 }
 
 /** Edge of the squares tufts are worked out in, meters. */
@@ -186,6 +197,8 @@ export class TurfObject extends THREE.LOD {
   private readonly centerZ: number;
   /** Where the camera was at the latest choice; NaN before the first. */
   private readonly chosenAt = new THREE.Vector3(Number.NaN, Number.NaN, Number.NaN);
+  /** The snow they were chosen under. */
+  private snow: SnowCoverData | undefined;
   /** Tufts by square (`row * columns + column` of `CHUNK` squares); empty squares hold `null`. */
   private readonly chunks = new Map<number, Float32Array | null>();
   /**
@@ -311,7 +324,9 @@ export class TurfObject extends THREE.LOD {
     // Ground that may be opened is asked about again when the host's openings may have changed,
     // and the tufts chosen again where an answer did, though the camera has not moved.
     const reopened = this.opened.size > 0 && this.watch?.due() === true && this.askOpened();
-    if (!reopened && local.distanceToSquared(this.chosenAt) < this.step * this.step) return;
+    const snowed = this.source.snowCover !== undefined && this.source.snowCover() !== this.snow;
+    if (!reopened && !snowed && local.distanceToSquared(this.chosenAt) < this.step * this.step)
+      return;
     this.chosenAt.copy(local);
     this.choose(local);
   }
@@ -359,6 +374,8 @@ export class TurfObject extends THREE.LOD {
       slot.max.set(-Infinity, -Infinity, -Infinity);
     }
     const { cover, radius, chunks } = this;
+    const snow = this.source.snowCover?.();
+    this.snow = snow;
     const minX = cover.originX,
       minZ = cover.originZ,
       maxX = minX + cover.columns * cover.cell,
@@ -424,6 +441,8 @@ export class TurfObject extends THREE.LOD {
           }
           if (tufts === null) continue;
           const opened = this.opened.get(key);
+          // One depth a square: across eight meters the snow lies as deep as makes no odds.
+          const buried = snow !== undefined ? snowCoverAt(snow, tufts[1] as number).depth : 0;
           for (let at = 0, index = 0; at < tufts.length; at += STRIDE, index++) {
             if (opened !== undefined && opened[index] === 1) continue;
             const x = tufts[at] as number,
@@ -436,6 +455,8 @@ export class TurfObject extends THREE.LOD {
             const reach = this.full + (tufts[at + 10] as number) * span;
             if (distance2 >= reach * reach) continue;
             const distance = Math.sqrt(distance2);
+            const size = Math.min(1, (reach - distance) / this.shrink);
+            if (buried > 0 && (tufts[at + 6] as number) * size <= buried) continue;
             // A tuft keeps its yaw across rebases and revisits. Reuse it to
             // vary thresholds without storing a second random per instance.
             const threshold = this.threshold + this.stagger * (tufts[at + 3] as number);
@@ -444,7 +465,7 @@ export class TurfObject extends THREE.LOD {
                 distance < this.detail * threshold ? 0 : distance < this.plain * threshold ? 1 : 2
               ];
             if (slot.fill >= slot.room) this.grow(slot, slot.fill + 1);
-            this.write(slot, tufts, at, Math.min(1, (reach - distance) / this.shrink));
+            this.write(slot, tufts, at, size, buried);
             drawn++;
           }
         }
@@ -545,9 +566,9 @@ export class TurfObject extends THREE.LOD {
     return out.length > 0 ? Float32Array.from(out) : null;
   }
 
-  private write(slot: Slot, tufts: Float32Array, at: number, size: number): void {
+  private write(slot: Slot, tufts: Float32Array, at: number, size: number, buried: number): void {
     const x = (tufts[at] as number) - this.centerX,
-      y = tufts[at + 1] as number,
+      y = (tufts[at + 1] as number) - buried,
       z = (tufts[at + 2] as number) - this.centerZ;
     const cos = tufts[at + 3] as number,
       sin = tufts[at + 4] as number;

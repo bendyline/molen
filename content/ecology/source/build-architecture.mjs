@@ -15,6 +15,9 @@ import {
   architectureLotPattern,
   architectureLotPlans,
 } from './architecture-lots.mjs';
+import { architectureMixes } from './architecture-mix.mjs';
+import { LOCAL_TYPES, mixTables, stylePlan } from './architecture-rules.mjs';
+import { architectureStyles, worldStyleDocument, worldStyleId } from './architecture-styles.mjs';
 import { architectureVariants } from './architecture-variants.mjs';
 import { roofTints } from './roof-tones.mjs';
 import { wallTints } from './wall-tones.mjs';
@@ -63,11 +66,15 @@ const repeat = {
   earth_adobe: [1.35, 0.75],
   stone_limestone: [2.4, 1.6],
   stone_sandstone: [1.8, 1.5],
+  stone_ashlar: [2.4, 1.5],
+  stone_granite: [2, 2],
+  stone_travertine: [2.4, 2.4],
   masonry_rubble: [1.8, 1.4],
   timber_frame: [3.6, 2.8],
   wood_board_batten: [1.8, 2],
   tile_mosaic: [0.6, 0.6],
   concrete_panel: [3, 2.5],
+  concrete_boardformed: [2.4, 2.4],
   shingle_asphalt: [2.5, 2.5],
   slate: [1.5, 1.6],
   tile_ceramic: [2.4, 2.4],
@@ -77,6 +84,7 @@ const repeat = {
   metal_standing_seam: [2.5, 3],
   metal_corrugated: [1.2, 2],
   metal_copper: [2.5, 3],
+  tile_glazed: [2.25, 2.1],
   membrane_coated: [6, 6],
 };
 const sources = {
@@ -206,7 +214,8 @@ const catalog = {
   scatters: [],
 };
 for (const key of Object.keys(pack.styles))
-  if (key.startsWith('molen.worldgen.regional.')) delete pack.styles[key];
+  if (key.startsWith('molen.worldgen.regional.') || key.startsWith('molen.worldgen.world.'))
+    delete pack.styles[key];
 
 /** Weighted material choices, each tinted from its own palette, plus the palettes themselves. */
 function materialChoices(list, prefix, style) {
@@ -236,6 +245,19 @@ function materialChoices(list, prefix, style) {
   });
   return { choices, union };
 }
+
+/** A family's rule for a building type: its style and, where streets need one, its rhythms. */
+const familyRule = (family, type, when) => ({
+  when,
+  style: id(family.id, type),
+  variants: (rhythm.has(type) ? ['', '.compact', '.open'] : ['']).map((suffix) => ({
+    style: `${id(family.id, type)}${suffix}`,
+    weight: 1,
+  })),
+});
+// Where a town's big buildings are its houses' big sisters, an unexplained large footprint is
+// a block of flats; elsewhere it is a shop or an office.
+const largeType = (family) => (family.urban === 'traditional' ? 'apartments' : 'commercial');
 
 for (const family of architectureFamilies) {
   const traditional = family.urban === 'traditional';
@@ -715,18 +737,9 @@ for (const family of architectureFamilies) {
       await write(path, variant);
     }
   }
-  const use = (type, when) => ({
-    when,
-    style: id(family.id, type),
-    variants: (rhythm.has(type) ? ['', '.compact', '.open'] : ['']).map((suffix) => ({
-      style: `${id(family.id, type)}${suffix}`,
-      weight: 1,
-    })),
-  });
+  const use = (type, when) => familyRule(family, type, when);
   const residential = [...classes.detached, ...classes.attached];
-  // Where a town's big buildings are its houses' big sisters, an unexplained large footprint is
-  // a block of flats; elsewhere it is a shop or an office.
-  const large = traditional ? 'apartments' : 'commercial';
+  const large = largeType(family);
   // Type-specific rules precede context guesses. A school in a residential block stays a school.
   const rules = [
     // A caller's explicit named architectural precedent remains available in every region.
@@ -808,20 +821,146 @@ for (const family of architectureFamilies) {
     buildings: rules,
   });
 }
-await write('regional.catalog.json', catalog);
-// Families come and go: a style file no family writes any more is stale, not content.
-const regionalDir = resolve(root, 'styles/regional');
-for (const entry of await readdir(regionalDir, { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue;
-  const full = resolve(entry.parentPath, entry.name);
-  if (written.has(full)) continue;
-  if (check) throw new Error(`Stale regional style: ${full}`);
-  await rm(full);
+
+// The world's named architectural styles (architecture-styles.mjs), one recipe each.
+const chimney = sources.detached.props.find((prop) => prop.id === 'chimney');
+const hvac = sources.commercial.props.find((prop) => prop.id === 'hvac');
+/** What stands on a style's roof: chimneys, plant, cisterns or solar heaters. */
+function roofProps({ chimneys, hvac: plant, tanks, solar }, style) {
+  const props = [];
+  const roofs = style.roof.choices.map((choice) => choice.type);
+  // A flat or mansard roof has no ridge to stand a stack on.
+  const ridged = !roofs.includes('flat') && !roofs.includes('mansard');
+  if (chimneys)
+    props.push({
+      ...structuredClone(chimney),
+      probability: chimneys,
+      count: range(1, 4),
+      perAreaM2: 110,
+      ...(ridged ? {} : { anchor: 'roof-flat' }),
+      roof: roofs,
+    });
+  if (plant)
+    props.push({
+      ...structuredClone(hvac),
+      count: range(1, 5),
+      perAreaM2: 280,
+      scale: range(1.1, 1.7),
+      lodTier: 0,
+    });
+  for (const [present, kind] of [
+    [tanks, 'tank'],
+    [solar, 'solar'],
+  ]) {
+    if (!present) continue;
+    if (kind === 'tank')
+      style.palettes.rooftop = palette(['#3a3b3e', '#ecece6', '#4f6f96', '#cfc6ae']);
+    props.push({
+      id: `rooftop-${kind}`,
+      model: `builtin:rooftop.${kind}`,
+      anchor: 'roof-flat',
+      probability: present,
+      count: range(1, 3),
+      perAreaM2: 90,
+      roof: ['flat'],
+      spacing: 2.4,
+      margin: 0.9,
+      scale: range(0.85, 1.15),
+      yaw: 'align-wall',
+      ...(kind === 'tank' ? { tintPalette: 'rooftop' } : {}),
+      lodTier: 0,
+    });
+  }
+  return props;
 }
-if (!check)
-  for (const entry of await readdir(regionalDir, { withFileTypes: true }))
-    if (entry.isDirectory() && (await readdir(resolve(regionalDir, entry.name))).length === 0)
-      await rm(resolve(regionalDir, entry.name), { recursive: true });
+const styleKit = {
+  base: sources.apartments,
+  materialChoices,
+  palette,
+  material,
+  flatRoofColors: roofTints(['#8f9190', '#7d7f7f', '#a3a29c', '#6f7171'], 'membrane_coated'),
+  props: roofProps,
+};
+for (const entry of architectureStyles) {
+  const path = `styles/world/${entry.id}.archstyle.json`;
+  pack.styles[worldStyleId(entry.id)] = path;
+  await write(path, worldStyleDocument(entry, styleKit));
+}
+
+// Where those styles stand, and in what share (architecture-mix.mjs).
+const familyOfRegion = new Map(
+  architectureFamilies.flatMap((family) => family.regions.map((region) => [region, family])),
+);
+const stylePlanId = (traditional) =>
+  `molen.worldgen.regional.plan.${traditional ? 'traditional' : 'modern'}`;
+catalog.stylePlans = [true, false].map((traditional) => ({
+  id: stylePlanId(traditional),
+  title: traditional ? 'Towns built in masonry' : 'Towns built since steel and concrete',
+  rules: stylePlan(traditional, {
+    classes,
+    untyped,
+    attachedLabel,
+    civicLand,
+    parkLand,
+    towerArea: TOWER_AREA,
+  }),
+}));
+catalog.styleMixes = architectureMixes.flatMap((mix) => {
+  const byFamily = new Map();
+  const under = (region) => {
+    const family = familyOfRegion.get(region);
+    if (family === undefined) throw new Error(`Style mix ${mix.id}: no family builds ${region}`);
+    if (!byFamily.has(family)) byFamily.set(family, { regions: [] });
+    return byFamily.get(family);
+  };
+  for (const region of mix.regions ?? []) under(region).regions.push(region);
+  if (mix.places !== undefined) under(mix.within ?? mix.regions[0]).places = mix.places;
+  return [...byFamily].map(([family, { regions, places }], index) => ({
+    id: `molen.worldgen.regional.styles.${mix.id}${index > 0 ? `.${family.id}` : ''}`,
+    title: mix.title,
+    ...(regions.length > 0 ? { regions } : {}),
+    ...(places !== undefined
+      ? {
+          places: places.map(([title, longitude, latitude, km]) => ({
+            title,
+            at: [longitude, latitude],
+            reach: km * 1000,
+          })),
+        }
+      : {}),
+    plan: stylePlanId(family.urban === 'traditional'),
+    tables: mixTables(mix),
+    local: Object.fromEntries(
+      LOCAL_TYPES.map((type) => [
+        type,
+        familyRule(family, type).variants.map((variant) => variant.style),
+      ]),
+    ),
+  }));
+});
+for (const mix of catalog.styleMixes)
+  for (const style of [
+    ...Object.values(mix.tables).flatMap(Object.keys),
+    ...Object.values(mix.local).flat(),
+  ])
+    if (style !== 'local' && pack.styles[style] === undefined)
+      throw new Error(`Style mix ${mix.id} names a style the pack does not have: ${style}`);
+await write('regional.catalog.json', catalog);
+// Families and styles come and go: a style file nothing writes any more is stale, not content.
+for (const directory of ['styles/regional', 'styles/world']) {
+  const styleDir = resolve(root, directory);
+  for (const entry of await readdir(styleDir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const full = resolve(entry.parentPath, entry.name);
+    if (written.has(full)) continue;
+    if (check) throw new Error(`Stale regional style: ${full}`);
+    await rm(full);
+  }
+  if (!check)
+    for (const entry of await readdir(styleDir, { withFileTypes: true }))
+      if (entry.isDirectory() && (await readdir(resolve(styleDir, entry.name))).length === 0)
+        await rm(resolve(styleDir, entry.name), { recursive: true });
+}
 // Preserve the manifest's established formatter and unrelated authoring changes.
 const previous = await read('stylepack.json');
 if (check) {
@@ -836,6 +975,8 @@ console.log(
     families: architectureFamilies.length,
     styles: Object.keys(pack.styles).filter((key) => key.startsWith('molen.worldgen.regional.'))
       .length,
+    worldStyles: architectureStyles.length,
     profiles: catalog.profiles.length,
+    styleMixes: catalog.styleMixes.length,
   }),
 );

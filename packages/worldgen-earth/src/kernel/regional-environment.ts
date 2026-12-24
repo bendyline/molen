@@ -2,6 +2,7 @@ import type { WildlifeChoice } from '@bendyline/molen-ambient/kernel';
 import {
   type PlantSeason,
   type ScatterDoc,
+  type StyleRule,
   seasonalPlantId,
   seasonalPlantPresets,
   surfaceInMonth,
@@ -18,6 +19,7 @@ import {
   type RegionalLibrary,
   type RegionalSelection,
 } from './regional-content';
+import { createRegionalStyles } from './regional-styles';
 import { createRegionalWaters, type RegionalWaterColors } from './regional-waters';
 import { alpineTreeline } from './treeline';
 import {
@@ -63,6 +65,11 @@ export interface RegionalEnvironment {
    */
   ground(surface: ScatterDoc['surface'], z: number): ScatterDoc['surface'];
   agricultureAt(x: number, z: number): RegionalSelection;
+  /**
+   * The rules of the architectural styles built at a point (a catalog's `styleMixes`): its city's,
+   * else its region's. Read ahead of `at(x, z).buildings`; empty where no mix answers.
+   */
+  stylesAt(x: number, z: number): readonly StyleRule[];
   modelAt(model: string, x: number, z: number): string;
   seasonAt(z: number): PlantSeason;
   /** Range + potential habitat + observed local context, before actual-surface placement. */
@@ -173,6 +180,7 @@ export function createRegionalEnvironment(
       ...namedWaterAt(x, z),
     };
   };
+  const mixAt = createRegionalStyles(library, metersPerUnit);
   const shoreAt = (x: number, z: number) => selectAt(x, z, shoreUsesRegions).shore;
   const agricultureUsesRegions = library.profiles.some(
     (profile) => profile.agriculture !== undefined && profile.match.regions !== undefined,
@@ -187,6 +195,7 @@ export function createRegionalEnvironment(
     scatterAt,
     waterAt,
     agricultureAt: (x, z) => selectAt(x, z, agricultureUsesRegions),
+    stylesAt: (x, z) => mixAt(x, z, () => regions?.resolve(x, z)?.id),
     modelAt,
     seasonAt,
     ground,

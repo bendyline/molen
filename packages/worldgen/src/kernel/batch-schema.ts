@@ -103,6 +103,11 @@ const buildingRequest = z.strictObject({
     .describe('Optional shared roof, wall and bay choices within one style.'),
   labels: z.array(z.string().min(1)).min(1).describe('Category labels, most specific first.'),
   context: z.string().min(1).describe('Surrounding label (e.g. land class).').optional(),
+  setting: z
+    .string()
+    .min(1)
+    .describe("How built-up the surroundings are, for a style rule's setting (e.g. core).")
+    .optional(),
   appearance: buildingAppearanceSchema.optional(),
   storefronts: z.array(storefrontSchema).max(12).optional(),
   signage: buildingSignageSchema.optional(),
@@ -154,6 +159,12 @@ const buildingRequest = z.strictObject({
     .array(z.int().min(0))
     .describe(
       'Outline edge indices shared with a neighbouring building: walls with no openings or trim.',
+    )
+    .optional(),
+  streetEdges: z
+    .array(z.int().min(0))
+    .describe(
+      "Outline edge indices that face a street, for a building with neighbours: its door and its style's ornament are on these.",
     )
     .optional(),
   keepClear: z

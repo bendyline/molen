@@ -419,6 +419,10 @@ actor walking with collision is a solid the car stops against. While a handler l
 reaching their feet at 1.5 m/s or more, on their level. Each contact counts once, and the same
 person again only after the vehicle has drawn a meter clear of them. Nothing happens to the person;
 what a strike costs or scores is the host's to decide. Only in drive mode (cars, buses, cycles).
+
+Gates to ski, drive or fly through, turn signs and landing targets are `view.courses`, and
+`coursecrossing` reports each one passed: see [Courses](courses.md). Chairlifts, gondolas, trams
+and funiculars to ride are `view.cableways`: see [Cableways](cableways.md).
 `StrikeWatch` is exported for hosts with their own vehicles.
 
 `view.vehicleStatus()` describes the car or aircraft the viewer is in for a HUD: speed and
@@ -938,8 +942,9 @@ and the trip arrives as any other. The view key or the interact key skips the re
 ```
 
 `path` holds the cab floor's centre at each stop, in stop order; `facing` is where its front looks
-(its back, toward the shaft, is closed). A trip a host starts with `travel` from nowhere in
-particular has no stop to leave from and fades as before; so does an `instant` one.
+(its back, toward the shaft, is closed). A trip a host starts with `travel` rides the cab when it
+names the stop it leaves from, `travel(id, 'observation', { from: 'base' })`, wherever the walker
+stands. Without `from` it has no stop to leave and fades as before; so does an `instant` one.
 
 `EarthPortals` in `@bendyline/molen-earth/client` is the same machinery for a host that runs its own
 walk loop (World Explorer does): `bind` it to the stream's root and the worldgen renderers'
@@ -1131,6 +1136,14 @@ area's. `mapOverridePoint(frame, [x, z])` gives the `[longitude, latitude]` of a
 frame, for anything the host places beside the override itself. `area` may instead be
 `{ bounds: [west, south, east, north] }`. A rectangle is 1 to 2000 m a side.
 
+`area` may also be a corridor, `{ line: [[longitude, latitude], …], width }`: the ground within
+half of `width` (1 to 200 m) of a line of 2 to 256 points, for a race course, a ski run or a
+parade route (`features.corridors`). Everything the table below says about the rectangle then
+holds for the corridor, corners rounded, and a line that ends where it starts is a loop that
+leaves the ground inside it alone. Its frame is north up with the origin in the middle of the
+line's bounds, which may be up to 5000 m a side; paths are cut at those bounds rather than at the
+corridor's edge. Only the tiles along the line are built again when it is set or removed.
+
 `clear` says what leaves the rectangle:
 
 | Flag | Default | Removes |
@@ -1175,7 +1188,8 @@ What stands there:
   `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 1024.
   A plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`, stands on the
   ground at its position: a fence panel, a post, site hoarding, anything thinner than the 1.5 m a
-  generated building needs on each side (narrower footprints are not built). It has no collision.
+  generated building needs on each side (narrower footprints are not built). It is as solid as it is
+  drawn: walkers and vehicles stop at it, so a row of them is a barrier across a road.
   `features.boxProps` says a view takes it.
 - **`ground`** patches lay another surface inside the cleared rectangle: a sandpit, a lawn, a
   plaza, or a sports pitch (`surface: 'pitch'`, `features.pitches`), drawn as molen draws a mapped
@@ -1258,7 +1272,7 @@ A host that composes overrides as data and must also run against an older view r
 `view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
 `@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
 `{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, wallBoards,
-groundWander, modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
+groundWander, modelGroundCutout, modelWater, pitches, sceneGroundLift, corridors }`. A view
 without the property takes none of those: no scene by ref, ground patches, paths or model ground
 fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
 override.
@@ -1716,6 +1730,21 @@ const view = await mountEarthView({ canvas, terrain, content, camera, ambient: {
 view.setAmbientEnabled(false);
 view.setAmbientDensity(1); // busier streets from now on (view.ambientDensity reads it)
 ```
+
+`view.setTrafficClosures` keeps streets clear, for a race or a procession. Each closure is a line
+of [longitude, latitude] points and a width in meters:
+
+```ts
+view.setTrafficClosures([{ line: route, width: 16 }]);
+view.setTrafficClosures([]); // open again
+```
+
+It acts at once and builds no tile again. Cars and people on the ground are taken away, drivers
+turn off before it where a junction offers another way, and the rest wait at its edge. `kinds`
+limits it to `['car']` or `['pedestrian']`. A bridge or a tunnel is closed only where it runs along
+the line, so a freeway over a closed street stays open. Where cars keep off, none stand parked: the
+ones at the curb and in lots within its width go when it closes and are back in their places when it
+opens, except a car somebody has driven. Cars inside a garage stay.
 
 Earth favors nearby junction approaches. A pedestrian can take the next available spawn
 slot to walk behind another on the same sidewalk. Some walkers pause at the curb before

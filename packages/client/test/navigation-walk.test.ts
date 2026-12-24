@@ -472,6 +472,78 @@ describe('streamed walk collision', () => {
     ).toBe(false);
   });
 
+  it('stands under a tree whose crown is overhead when the ground ignores branches', () => {
+    // A tall tree, its crown from four meters up and eight across, and flat ground.
+    const crown = new THREE.BoxGeometry(8, 4, 8).translate(0, 6, 0);
+    const trunk = new THREE.CylinderGeometry(0.4, 0.4, 8, 16, 1, true).translate(0, 4, 0);
+    const tree = new THREE.InstancedMesh(crown, new THREE.MeshBasicMaterial(), 1);
+    tree.setMatrixAt(0, new THREE.Matrix4());
+    tree.computeBoundingBox();
+    tree.computeBoundingSphere();
+    tree.userData.walkTrunk = trunk;
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial(),
+    );
+    const root = new THREE.Group();
+    root.add(tree, ground);
+    root.updateMatrixWorld(true);
+    const collision = new WalkCollision();
+    collision.update(root, 0, 0);
+    const stand = (x: number, ignoreBranches: boolean): THREE.Vector3 => {
+      const walker = new WalkController();
+      walker.reset(x, 0.3);
+      const from = new WalkCollision({ ignoreBranches });
+      from.update(root, 0, 0);
+      expect(walker.place(collision, () => 0, from)).toBe(true);
+      return walker.feet;
+    };
+    // The crown taken for a roof sends the body out from under it; the trunk alone does not.
+    expect(Math.hypot(stand(2, false).x, stand(2, false).z)).toBeGreaterThan(4);
+    expect(stand(2, true).x).toBeCloseTo(2, 5);
+  });
+
+  it('stands on a platform under its open roof when the ground ignores shelters', () => {
+    // A roof four meters up over a low platform, on one post, all marked as a shelter.
+    const roof = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.2, 10).translate(0, 4, 0),
+      new THREE.MeshBasicMaterial(),
+    );
+    const post = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 4, 0.4).translate(3, 2, 0),
+      new THREE.MeshBasicMaterial(),
+    );
+    for (const mesh of [roof, post]) mesh.userData.walkShelter = true;
+    const platform = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.3, 10).translate(0, 0.15, 0),
+      new THREE.MeshBasicMaterial(),
+    );
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial(),
+    );
+    const root = new THREE.Group();
+    root.add(roof, post, platform, ground);
+    root.updateMatrixWorld(true);
+    const collision = new WalkCollision();
+    collision.update(root, 0, 0);
+    const stand = (x: number, ignoreShelters: boolean): THREE.Vector3 => {
+      const walker = new WalkController();
+      walker.reset(x, 0);
+      const from = new WalkCollision({ ignoreShelters });
+      from.update(root, 0, 0);
+      expect(walker.place(collision, () => 0, from)).toBe(true);
+      return walker.feet;
+    };
+    expect(Math.hypot(stand(0, false).x, stand(0, false).z)).toBeGreaterThan(5);
+    const under = stand(0, true);
+    expect([under.x, under.z]).toEqual([0, 0]);
+    expect(under.y).toBeCloseTo(0.32, 2);
+    // The post is still solid to the body itself: asked into its side, they stand clear of it.
+    const beside = stand(3.25, true);
+    expect(Math.hypot(beside.x - 3, beside.z)).toBeGreaterThan(0.4);
+  });
+
   it('keeps meter-scale precision through floating-origin rebases', () => {
     const { root, walker, collision } = scene();
     const worldRoot = new THREE.Group();

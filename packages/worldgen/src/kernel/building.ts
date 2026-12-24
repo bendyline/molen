@@ -51,7 +51,7 @@ import {
 import { aspectSeed, type PackIdentity, sampleRange, unit01 } from './seed';
 import type { SignPlacement } from './sign-mesh';
 import { buildStoopBlocks, STOOP_STONE } from './stoops';
-import { buildStorefronts } from './storefronts';
+import { buildStorefronts, STOREFRONT_MIN_WIDTH, storefrontBays } from './storefronts';
 import {
   buildTowerTop,
   planSetbacks,
@@ -298,6 +298,21 @@ function partyWallAxis(
   return alongU >= alongV ? 'u' : 'v';
 }
 
+/** The walls under a gabled roof's ends: those across its ridge, with the gable's height. */
+function gabledEdges(outline: readonly Vec2[], ridge: Vec2, height: number): Map<number, number> {
+  const edges = new Map<number, number>();
+  for (let index = 0; index < outline.length; index++) {
+    const a = outline[index] as Vec2;
+    const b = outline[(index + 1) % outline.length] as Vec2;
+    const dx = b[0] - a[0],
+      dz = b[1] - a[1];
+    const length = Math.hypot(dx, dz);
+    if (length > 1 && Math.abs(dx * ridge[0] + dz * ridge[1]) < 0.1 * length)
+      edges.set(index, height);
+  }
+  return edges;
+}
+
 function wingRoofKind(recipe: BuildingRecipe): WingRoofKind | undefined {
   switch (recipe.roof.type) {
     case 'gable':
@@ -517,6 +532,8 @@ function generateBuildingGeometry(
   const party = outlineEdgesFor(input.request.partyEdges, input.request, outline);
   const closed: ReadonlySet<number> | undefined =
     party === undefined ? seams : new Set([...(seams ?? []), ...party]);
+  // The walls that face a street, where the caller says which do.
+  const streetward = outlineEdgesFor(input.request.streetEdges, input.request, outline);
   // A wall that carries a large sign takes no windows, at every detail tier, so none appear or
   // vanish behind the sign as the building is drawn nearer or farther.
   const signage = input.request.signage;
@@ -600,6 +617,10 @@ function generateBuildingGeometry(
   let dormerBudget = 16;
   let topAt: number | ((p: Vec2) => number) = eave;
   let deck: number | undefined;
+  // What the facade's ornament stands against: a mansard's steep slope, and the gables a roof
+  // turns to the walls under its ends, by outline edge (heights above the eave).
+  let attic: { height: number; slope: number } | undefined;
+  let gableEnds: Map<number, number> | undefined;
   // A stepped building's stages and the roof its top stands on (tower-tops.ts).
   let stages: SetbackPlan | undefined;
   let roofRing: readonly Vec2[] = outline;
@@ -607,6 +628,7 @@ function generateBuildingGeometry(
   if (decked) {
     // A mansard keeps its steep lower slope and low height; any other form rises at its pitch.
     const mansard = kind === 'mansard';
+    const measured = { slope: 0 };
     deck = buildDeckRoof(
       outline,
       holes,
@@ -620,7 +642,9 @@ function generateBuildingGeometry(
       },
       surfaces,
       out,
+      measured,
     );
+    if (mansard && deck !== undefined) attic = { height: deck - eave, slope: measured.slope };
   }
   const spireTip = spired
     ? buildSpireRoof(
@@ -698,9 +722,18 @@ function generateBuildingGeometry(
           tier: geometryTier,
           surfaces,
           shedDirection,
+          ...(kind === 'mansard' && inRow && partyAxis !== undefined
+            ? { partyAxis: partyAxis === 'u' ? ('v' as const) : ('u' as const) }
+            : {}),
         },
         out,
       );
+      if (kind === 'mansard' && usableWings.length === 1) {
+        // The steep slope as `buildMansard` raises it.
+        const slope = Math.max(recipe.roof.lowerRise, 1);
+        const halfMin = Math.min(wing.u1 - wing.u0, wing.v1 - wing.v0) / 2;
+        attic = { height: Math.min(2.2, 0.6 * halfMin * slope), slope };
+      }
       if (
         recipe.roof.dormers &&
         input.simplified !== true &&
@@ -767,6 +800,12 @@ function generateBuildingGeometry(
           const r0 = a0 + inset;
           const r1 = a1 - inset;
           const yR = eave + hd * rise;
+          if (kind === 'gable' && usableWings.length === 1 && hd * rise > 0.5)
+            gableEnds = gabledEdges(
+              outline,
+              directionToWorld(analysis.frame, along ? [1, 0] : [0, 1]),
+              hd * rise,
+            );
           const pa = toWorld(analysis.frame, along ? [r0, bc] : [bc, r0]);
           const pb = toWorld(analysis.frame, along ? [r1, bc] : [bc, r1]);
           const dir = directionToWorld(analysis.frame, along ? [1, 0] : [0, 1]);
@@ -864,6 +903,9 @@ function generateBuildingGeometry(
     }
     recipe.totalHeight = eave - wallBase;
     if (recipe.roof.parapet !== undefined) recipe.roof.parapet.height *= scale;
+    if (attic !== undefined) attic = { height: attic.height * scale, slope: attic.slope * scale };
+    if (gableEnds !== undefined)
+      gableEnds = new Map([...gableEnds].map(([edge, height]) => [edge, height * scale]));
     // Fit storeys into the actual wall envelope after reserving roof space. Explicit levels
     // describe the facade even when a tall single storey would fit several nominal floors.
     if (input.request.levels === undefined)
@@ -982,6 +1024,7 @@ function generateBuildingGeometry(
           ground,
           closed,
           interiorStoreys,
+          streetward,
         ))
       : undefined;
   if (site) record.interior = site;
@@ -1080,6 +1123,25 @@ function generateBuildingGeometry(
     podiumTop !== undefined ? () => podiumTop : typeof topAt === 'number' ? () => eave : topAt;
   const keepWindows = recipe.lodKeep.includes('facade-texture');
   const keepBands = input.simplified !== true && recipe.lodKeep.includes('facade-bands');
+  // On a front whose ornament starts over the ground floor, a shop's fascia ends under that line,
+  // the same at every tier; on any other it is a board of its own height.
+  const shopTop =
+    recipe.facade.details?.ornament !== undefined && recipe.groundFloorHeight >= 3.4
+      ? recipe.groundFloorHeight - 0.16
+      : undefined;
+  const shopfronts =
+    keepBands && shopTop !== undefined && input.request.storefronts !== undefined
+      ? storefrontBays(input.request.storefronts, outline, closed, signage?.baysPerEdge).flatMap(
+          ({ edge, bays }) =>
+            bays
+              .filter(({ width }) => width >= STOREFRONT_MIN_WIDTH)
+              .map(({ center, width }) => ({
+                edge,
+                start: center - width / 2,
+                end: center + width / 2,
+              })),
+        )
+      : undefined;
   let facade: FacadeStats | undefined;
   if (keepWindows || keepBands || input.request.access) {
     facade = buildFacade(
@@ -1114,7 +1176,17 @@ function generateBuildingGeometry(
         },
         trim: surfaces.trim,
         ...(keepBands && recipe.facade.details
-          ? { details: recipe.facade.details, roof: surfaces.roof, raised: recipe.minHeight > 0 }
+          ? {
+              details: recipe.facade.details,
+              roof: surfaces.roof,
+              wall: wallSurface,
+              raised: recipe.minHeight > 0,
+              ...(podiumTop === undefined && record.roof === 'flat' && recipe.roof.parapet
+                ? { parapet: recipe.roof.parapet.height }
+                : {}),
+              ...(attic !== undefined ? { attic } : {}),
+              ...(gableEnds !== undefined ? { gableEnds } : {}),
+            }
           : {}),
         // A simplified facade still shows where its building is entered: the style's entrance as
         // a bare door leaf, on the wall the detailed building would put it on.
@@ -1145,6 +1217,8 @@ function generateBuildingGeometry(
           : {}),
         ...(seams !== undefined ? { seamEdges: seams } : {}),
         ...(blind !== undefined ? { blindEdges: blind } : {}),
+        ...(streetward !== undefined ? { streetEdges: streetward } : {}),
+        ...(shopfronts !== undefined ? { shopfronts } : {}),
         ...(rooms !== undefined ? { wallRoom: rooms } : {}),
         ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
         // Walls on falling ground show the storeys the slope exposes, down toward the pavement.
@@ -1186,6 +1260,17 @@ function generateBuildingGeometry(
             color: recipe.parts.window.color,
           },
           trim: surfaces.trim,
+          // The stages above a setback carry on the style's ornament, but not its other details:
+          // those belong to the street.
+          ...(keepBands && recipe.facade.details?.ornament !== undefined
+            ? {
+                details: { ornament: recipe.facade.details.ornament },
+                roof: surfaces.roof,
+                wall: wallSurface,
+                ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
+                ...(recipe.roof.parapet ? { parapet: recipe.roof.parapet.height } : {}),
+              }
+            : {}),
         },
         out,
       );
@@ -1215,6 +1300,7 @@ function generateBuildingGeometry(
                 floors: recipe.floors,
               }
             : undefined,
+          shopTop,
         )
       : [];
   // A deck is too small and too high for what stands on a flat roof or lines its edge.

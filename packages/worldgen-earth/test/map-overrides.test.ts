@@ -563,6 +563,22 @@ describe('map override declarations', () => {
       validate('map-overrides', doc([{ ...warehouse(), actors: [{ id: 'guard', figure: {} }] }]))
         .ok,
     ).toBe(true);
+    // The ground along a line instead of a rectangle.
+    const along = (width: number) =>
+      doc([
+        {
+          id: 'course',
+          area: {
+            line: [
+              [10, 0],
+              [10.002, 0.001],
+            ],
+            width,
+          },
+        },
+      ]);
+    expect(validate('map-overrides', along(14)).ok).toBe(true);
+    expect(validate('map-overrides', along(0.5)).ok).toBe(false);
     // Ground patches, paths, a model's ground fit and a scene by ref are data too.
     const placed = {
       ...warehouse({

@@ -15557,6 +15557,16 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
       "type": "number",
       "minimum": 0
     },
+    "floating": {
+      "description": "On runners: meters the ground has dropped away under a body falling freely, taken up by the rider's legs or the sled's springs while the runners stay on the snow; past what those can reach it takes off. Present only while above zero.",
+      "type": "number",
+      "minimum": 0
+    },
+    "fallen": {
+      "description": "A skier or snowboarder down after a hard landing or a hit: seconds until they are up again, counting once they have slid to a stop. Down they neither steer nor push. Present only while above zero.",
+      "type": "number",
+      "minimum": 0
+    },
     "stuck": {
       "description": "Deep snow is holding the vehicle against its own drive: it cannot pull away from a stand.",
       "type": "boolean"

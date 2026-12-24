@@ -468,6 +468,22 @@ function withoutSeaDocks(water: TerrainWaterFeature[]): TerrainWaterFeature[] {
   });
 }
 
+/**
+ * A cable car, gondola or ski lift (OSM `aerialway=*`; Protomaps and OpenMapTiles file it with the
+ * roads as `aerialway`). Nothing of it lies on the ground, and every reader of a tile's
+ * transportation takes a way it does not know for a street: Cape Town's Table Mountain cableway was
+ * asphalt up the cliff, with traffic on it.
+ */
+function isAerialway(
+  properties: MvtProperties,
+  names: Pick<TerrainMvtSemanticPropertyNames, 'transportationClass' | 'transportationSubclass'>,
+): boolean {
+  return (
+    stringProperty(properties, names.transportationClass, '') === 'aerialway' ||
+    optionalStringProperty(properties, names.transportationSubclass) === 'aerialway'
+  );
+}
+
 function decodeTransportation(
   vectorTile: VectorTile,
   result: TerrainSemanticTile,
@@ -477,6 +493,7 @@ function decodeTransportation(
   budget: DecodeBudget,
 ): void {
   forEachFeature(vectorTile, layers.transportation, budget, (feature) => {
+    if (isAerialway(feature.properties, properties)) return;
     const lines = featureLines(feature, budget);
     if (lines.length === 0) return;
     const width = numberProperty(

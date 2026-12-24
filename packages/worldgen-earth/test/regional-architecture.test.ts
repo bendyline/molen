@@ -300,9 +300,10 @@ describe('ordinary regional architecture', () => {
   });
 
   it('covers every architectural atlas region, with a conservative worldwide fallback', () => {
-    // Forty-three profiles, each repeating the explicit precedents ahead of its own rules;
-    // still a bounded shared metadata payload (98 KB: about 2.3 KB a family).
-    expect(gzipSync(bytes).length).toBeLessThan(100_000);
+    // Forty-three profiles, each repeating the explicit precedents ahead of its own rules (98 KB:
+    // about 2.3 KB a family), and the architectural styles of 128 cities and regions (36 KB: under
+    // 300 bytes a place). Still a bounded payload, loaded once.
+    expect(gzipSync(bytes).length).toBeLessThan(145_000);
     for (const region of atlas.regions) {
       const profile = library.select({ regionId: region.id }).architectureProfile;
       expect(profile, region.id).toBeDefined();

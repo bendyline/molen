@@ -10,7 +10,8 @@
 // the host keeps the walker where it was while it rides, so that is where it already is.
 //
 // Session-local like the parachute and portals (no ECS), driven by the host's walk frame. Related:
-// dioramas.ts (the scenes and their mounts), earth-view.ts (`view.rides`, the riding sub-state of
+// dioramas.ts (the scenes and their mounts), cableways.ts (chairlifts and cable cars, the other
+// source of seats), earth-view.ts (`view.rides`, the riding sub-state of
 // walk mode, the interact chain), avatar.ts (the figure drawn seated on a seat).
 
 import { WalkCollision } from '@bendyline/molen-client/navigation';
@@ -160,6 +161,8 @@ export class EarthRides {
   /** Seats held by the walker or the host's actors: seat id → holder. */
   private readonly held = new Map<string, string>();
   private shade = 0;
+  /** What runs once the shade has fallen (`veil`). */
+  private veiled: (() => void) | undefined;
 
   constructor(private readonly options: EarthRidesOptions = {}) {}
 
@@ -294,6 +297,16 @@ export class EarthRides {
     return true;
   }
 
+  /**
+   * Behind the shade, change something about the ride that would look like a jump (a chair's place
+   * on its cable). False when not riding, or while the shade is falling already.
+   */
+  veil(change: () => void): boolean {
+    if (!this.ride || this.ride.forcing || this.veiled !== undefined) return false;
+    this.veiled = change;
+    return true;
+  }
+
   /** From the seat, or from outside the ride with the rider drawn seated. */
   setView(view: 'seat' | 'outside'): void {
     const ride = this.ride;
@@ -371,7 +384,17 @@ export class EarthRides {
     if (ride.forcing) {
       this.paint(Math.min(1, this.shade + (this.options.shade ? step / SHADE_OUT : 1)));
       if (this.shade >= 1) return this.end('forced');
-    } else if (ride.leaving) {
+    } else if (this.veiled !== undefined) {
+      this.paint(Math.min(1, this.shade + (this.options.shade ? step / SHADE_OUT : 1)));
+      if (this.shade >= 1) {
+        const change = this.veiled;
+        this.veiled = undefined;
+        change();
+      }
+    } else if (this.shade > 0) {
+      this.paint(Math.max(0, this.shade - step / SHADE_IN));
+    }
+    if (ride.leaving && !ride.forcing) {
       ride.probe -= step;
       if (ride.probe <= 0) {
         ride.probe = PROBE_INTERVAL;
@@ -423,6 +446,7 @@ export class EarthRides {
       this.held.delete(rideSeatId(ride.scene, ride.mount, ride.seat));
     }
     this.ride = undefined;
+    this.veiled = undefined;
     this.options.onChange?.(undefined, 'left', reason);
     return {
       kind: 'left',

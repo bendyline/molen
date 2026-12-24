@@ -237,6 +237,18 @@ export interface VehicleStateData extends VehicleDamageState {
   surfaceRoughness?: number;
   /** Meters of lying snow under the vehicle; absent on bare ground. */
   snowDepth?: number;
+  /**
+   * On runners (skis, a board, a sled): meters the ground has dropped away under a body falling
+   * freely, taken up by the rider's legs or the sled's springs while the runners stay on the snow.
+   * Past what those can reach it takes off. Present only while above zero.
+   */
+  floating?: number;
+  /**
+   * A skier or snowboarder down after a hard landing or a hit: seconds until they are up again,
+   * counting once they have slid to a stop. Down they neither steer nor push. Present only while
+   * above zero.
+   */
+  fallen?: number;
   /** Deep snow is holding the vehicle against its own drive. */
   stuck?: boolean;
   /**
@@ -777,6 +789,23 @@ export const PADDLE_FORCE = 300;
  * 60% of it, over the 0.35 m the rider pose (molen-figures' riding.ts) pushes it along.
  */
 const PADDLE_STRIDE = 0.6;
+/**
+ * Meters a rider's legs (or a sled's springs) can follow ground that drops away faster than they
+ * fall. The slopes of a height map meet at small angles every few meters, which at speed would
+ * otherwise be a hop each.
+ */
+const RUNNER_REACH = 0.35;
+/**
+ * A skier or boarder goes down when they meet the slope they land on faster than this straight into
+ * it, in m/s (about a 3 m drop to the flat; a drop onto a matching slope is hardly any), or land
+ * traveling this far off the way they point, or hit something at this speed.
+ */
+const RUNNER_LANDING = 7.5;
+const RUNNER_ASKEW = m.PI / 3;
+const RUNNER_HIT = 4;
+/** Seconds down once stopped, and how far over they lie, radians. */
+const RUNNER_DOWN = 1.1;
+const RUNNER_LYING = 1.15;
 
 /**
  * One car, substepped at 120 Hz or finer: a dynamic bicycle model. Each axle's tires turn slip
@@ -791,7 +820,8 @@ const PADDLE_STRIDE = 0.6;
  * A cycle is ridden: the rider leans it by steering (out of the turn first, then into it) and
  * holds it up by steering under the lean, and the lean is a real balance between gravity and
  * the tires' side force. Leaned tires push sideways by themselves (camber thrust). Runners
- * with a sidecut carve the turn their edge angle gives. Reverse is the back-pedal brake; with
+ * with a sidecut carve the turn their edge angle gives; on them a rider takes off where the ground
+ * drops away faster than their legs can follow, and falls on a hard landing or a hit. Reverse is the back-pedal brake; with
  * `cycle.paddle`, held once stopped, the rider walks it backward on their feet.
  *
  * A car whose spec has `wheels` stands on four of them instead of two axles: see
@@ -805,7 +835,7 @@ const PADDLE_STRIDE = 0.6;
 export function stepVehicle(
   t: TransformData,
   state: VehicleStateData,
-  input: VehicleInputData,
+  asked: VehicleInputData,
   spec: VehicleSpec,
   dt: number,
   env: VehicleEnvironment,
@@ -818,6 +848,9 @@ export function stepVehicle(
 } {
   let pos: [number, number, number] = [...t.pos];
   const next = { ...state, waitingForTerrain: false };
+  // A skier who is down slides to a stop on their side and gets up; until then nobody steers.
+  let down = state.fallen ?? 0;
+  const input = down > 0 ? { ...asked, throttle: 0, steering: 0, brake: true } : asked;
   if (spec.actuators)
     next.actuators = stepActuators(spec.actuators, state.actuators, input.actuators, dt);
   const travel = boostSpeedMultiplier(env.boostMode);
@@ -897,6 +930,11 @@ export function stepVehicle(
   const stiction = runners ? 0.05 : 0.5;
   let stuck = false;
   let heldFor = state.held ?? 0;
+  let floating = state.floating ?? 0;
+  /** Down they go, if this is somebody on skis or a board and not down already. */
+  const fall = (): void => {
+    if (runners && spec.cycle && down <= 0) down = RUNNER_DOWN;
+  };
   // A cycle balances on its tire line, so only the slope along it counts. Runners lie on the
   // snow: skis and a board also take the slope across them, measured over their own width.
   const tireLine = spec.cycle !== undefined && runners === undefined;
@@ -1183,7 +1221,9 @@ export function stepVehicle(
         frontHealth *
         (1 - riderSlide);
       let balanced: number;
-      if (runners?.sidecut) {
+      // Down, their skis hold no edge: they slide the way they were going.
+      if (down > 0) balanced = 0;
+      else if (runners?.sidecut) {
         // On edge a ski or board carves the arc its sidecut and edge angle give, no tighter
         // than the snow can hold at this speed.
         const carve =
@@ -1765,7 +1805,8 @@ export function stepVehicle(
       const leaning = spec.cycle
         ? m.min(
             0.98,
-            (1.1 * m.max(g * m.tan(m.abs(bodyRoll)), riderGrip)) / (m.max(friction, 0.05) * g),
+            (1.1 * m.max(down > 0 ? 0 : g * m.tan(m.abs(bodyRoll)), riderGrip)) /
+              (m.max(friction, 0.05) * g),
           )
         : 0;
       const useFront = m.max(leaning, m.min(1, m.abs(slipFront) / peakFront));
@@ -1975,13 +2016,14 @@ export function stepVehicle(
       if (spec.cycle) {
         const upright = m.clamp((speedNow - 1) / 1.5, 0, 1);
         // No further than the machine leans, or than the road could hold it at.
-        const most = m.min(spec.cycle.maxLean, m.atan(friction)) + 0.04;
-        if (runners?.sidecut)
-          // A skier or boarder sets the edge by moving over it.
+        const most = down > 0 ? RUNNER_LYING : m.min(spec.cycle.maxLean, m.atan(friction)) + 0.04;
+        if (runners && (runners.sidecut || down > 0)) {
+          // A skier or boarder sets the edge by moving over it. One who falls goes over to the
+          // side they were leaning to.
+          const wanted = down > 0 ? (bodyRoll < 0 ? -1 : 1) * RUNNER_LYING : riderLean * upright;
           bodyRollRate +=
-            (leanRate * leanRate * (riderLean * upright - bodyRoll) - 2 * leanRate * bodyRollRate) *
-            h;
-        else if (!next.grounded)
+            (leanRate * leanRate * (wanted - bodyRoll) - 2 * leanRate * bodyRollRate) * h;
+        } else if (!next.grounded)
           // In the air nothing tips it.
           bodyRollRate -= 2 * leanRate * bodyRollRate * h;
         // Balance: gravity tips the lean further, and the tire line moving out from under it
@@ -2045,11 +2087,19 @@ export function stepVehicle(
       tireLine ? [heights[0], heights[0], heights[1], heights[1]] : heights
     ) as [number, number, number, number];
     const support = (fl + fr + rl + rr) / 4;
-    const pitch = m.atan2((rl + rr - fl - fr) / 2, spec.wheelbase);
-    const roll = tireLine ? 0 : m.atan2((fr + rr - fl - rl) / 2, span);
+    let pitch = m.atan2((rl + rr - fl - fr) / 2, spec.wheelbase);
+    let roll = tireLine ? 0 : m.atan2((fr + rr - fl - rl) / 2, span);
+    let climbable = spec.maxStepHeight;
+    if (runners) {
+      // Nothing is too steep to slide on: they lie as steep as they can and go down it, or slow
+      // as they run up it. Only a step up is a wall, over what a slope climbs in the same way.
+      climbable += m.hypot(u, v) * h * travel * m.tan(spec.maxSlope);
+      pitch = m.clamp(pitch, -spec.maxSlope, spec.maxSlope);
+      roll = m.clamp(roll, -spec.maxSlope, spec.maxSlope);
+    }
     // Curbs are climbable; abrupt steps and slopes above 35 degrees are barriers.
     if (
-      support - pos[1] > spec.maxStepHeight ||
+      support - pos[1] > climbable ||
       m.abs(pitch) > spec.maxSlope ||
       m.abs(roll) > spec.maxSlope
     ) {
@@ -2063,6 +2113,10 @@ export function stepVehicle(
         body = release(pos);
         continue;
       }
+      if (runners && m.hypot(u, v) > RUNNER_HIT) {
+        impact = m.max(impact, m.hypot(u, v));
+        fall();
+      }
       u = 0;
       v = 0;
       r = 0;
@@ -2075,12 +2129,44 @@ export function stepVehicle(
       // wheels to say, below.
       candidate[1] = support;
       next.vy = 0 + (-u * m.tan(next.pitch) + v * m.tan(next.roll));
+    } else if (runners && next.grounded) {
+      // The rider falls freely over ground that drops away, their legs reaching after it, and is
+      // carried by ground that does not.
+      const rise = (support - pos[1]) / h;
+      const falling = next.vy - g * h;
+      floating = m.max(0, floating + (falling - rise) * h);
+      next.vy = floating > 0 ? falling : rise;
+      candidate[1] = support;
+      if (floating > RUNNER_REACH) {
+        // From where they stood: over an edge the ground under them is already partway down.
+        candidate[1] = m.max(support, pos[1] + falling * h);
+        next.grounded = false;
+        floating = 0;
+      }
+    } else if (runners) {
+      next.vy -= g * h;
+      candidate[1] += next.vy * h;
+      // A turn begun on the snow runs out in the air.
+      r -= r * m.min(1, 1.5 * h);
+      if (candidate[1] <= support) {
+        // How fast it meets the slope it lands on, straight into it.
+        const climb = -u * m.tan(pitch) + v * m.tan(roll);
+        const met = (climb - next.vy) / m.hypot(1, m.tan(pitch), m.tan(roll));
+        const askew = m.abs(m.atan2(v, u));
+        if (met > RUNNER_LANDING || (askew > RUNNER_ASKEW && m.hypot(u, v) > RUNNER_HIT)) {
+          impact = m.max(impact, met);
+          fall();
+        }
+        candidate[1] = support;
+        next.vy = climb;
+        next.grounded = true;
+      }
     } else {
       next.vy -= 9.81 * h;
       candidate[1] += next.vy * h;
       next.grounded = candidate[1] <= support + spec.supportTolerance;
     }
-    if (!wheels && next.grounded) {
+    if (!wheels && !runners && next.grounded) {
       if (!wasGrounded && next.vy < -2 && spec.collisionParts) {
         const landingPose: TransformData = {
           pos: candidate,
@@ -2282,6 +2368,7 @@ export function stepVehicle(
       // to climb. Kept, a car that had not moved for seconds read 20 m/s, its drive pushing
       // that back up every step, and shot off at it the moment it was steered free.
       heldFor = m.min(heldFor + h, 2 * HELD_STILL);
+      if (runners && impact > RUNNER_HIT) fall();
       if (heldFor >= HELD_STILL) {
         u = 0;
         v = 0;
@@ -2409,6 +2496,7 @@ export function stepVehicle(
     // fraction of a millimetre stays held, where starting over let its drive build half a meter
     // a second again before each stop. One that drives away is clear of it in a fifth of a second.
     heldFor = m.max(0, heldFor - h);
+    if (down > 0 && next.grounded && m.hypot(u, v) < 0.5) down = m.max(0, down - h);
     if (wheels) {
       // In the air, or over onto one pair of wheels: no longer a car in the plane of its road.
       // A car the road has just thrown up by one axle (a strut closed solid at the foot of a
@@ -2514,6 +2602,10 @@ export function stepVehicle(
   else delete next.surfaceRoughness;
   if (snowDepth > 0) next.snowDepth = snowDepth;
   else delete next.snowDepth;
+  if (floating > 0) next.floating = floating;
+  else delete next.floating;
+  if (down > 0) next.fallen = down;
+  else delete next.fallen;
   if (stuck) next.stuck = true;
   else delete next.stuck;
   // Only a vehicle on the road's plane is held: a free body answers a refusal itself.

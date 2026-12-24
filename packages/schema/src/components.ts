@@ -2508,6 +2508,18 @@ registerComponent(
       .describe(
         'Meters of lying snow under the vehicle (the weather snow cover, less what a ploughed road clears); absent on bare ground.',
       ),
+    floating: num
+      .nonnegative()
+      .optional()
+      .describe(
+        "On runners: meters the ground has dropped away under a body falling freely, taken up by the rider's legs or the sled's springs while the runners stay on the snow; past what those can reach it takes off. Present only while above zero.",
+      ),
+    fallen: num
+      .nonnegative()
+      .optional()
+      .describe(
+        'A skier or snowboarder down after a hard landing or a hit: seconds until they are up again, counting once they have slid to a stop. Down they neither steer nor push. Present only while above zero.',
+      ),
     stuck: z
       .boolean()
       .optional()
