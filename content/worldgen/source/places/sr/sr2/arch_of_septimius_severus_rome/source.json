@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_septimius_severus_rome",
+  "kind": "static-structure",
+  "title": "Arch of Septimius Severus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_septimius_severus_rome",
+        "output": "assets/places/sr/sr2/arch_of_septimius_severus_rome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bb91bcb4c038de786bf1ea57f1df7f6fceace5e4178c0857447e34ba256c817"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_septimius_severus_rome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zagreb_cathedral",
+  "kind": "static-structure",
+  "title": "Zagreb Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zagreb_cathedral",
+        "output": "assets/places/u2/u25/zagreb_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be834913afe2abe9a43d527dfddb2a0b6a8ddb8a2399f449737803f7592f3795"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zagreb_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

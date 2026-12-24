@@ -1,0 +1,297 @@
+{
+  "id": "memorial_to_the_murdered_jews_of_europe",
+  "planId": "memorial_to_the_murdered_jews_of_europe",
+  "title": "Memorial to the Murdered Jews of Europe",
+  "assetId": "molen.worldgen.structure.memorial_to_the_murdered_jews_of_europe",
+  "wikidataId": "Q160700",
+  "category": "memorial",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.378889,
+    "latitude": 52.513889
+  },
+  "visualBrief": "Peter Eisenman's field of 2,711 grey concrete slabs in central Berlin, opened in 2005. The slabs, all 2.38 m long and 0.95 m thick, stand in straight lines 0.95 m apart. At the edges they lie flush with the cobbles or knee high; toward the middle the floor sinks and the slabs rise to 4.7 m, so that their tops roll in long waves. The two open stairs of the underground Information Centre lie in the southeast corner.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u33/memorial_to_the_murdered_jews_of_europe/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:HolocaustMahnmalLuft.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_to_the_Murdered_Jews_of_Europeabove.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ebertstrasse_with_Reichstag,_Brandenburg_Gate_and_Holocaust_Memorial_in_2005.jpg",
+    "https://commons.wikimedia.org/wiki/File:Holocaust_Mahnmal_-_Ueberblick_(Overview_of_Holocaust_Memorial)_-_geo.hlipp.de_-_29161.jpg",
+    "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe",
+    "https://www.openstreetmap.org/way/166709624"
+  ],
+  "dimensions": [
+    {
+      "fact": "2,711 slabs of 2.38 by 0.95 m, 0.2 to 4.7 m high, on 19,000 square metres of sloping ground",
+      "source": "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe"
+    },
+    {
+      "fact": "2,604 slabs mapped one by one (man_made=stele, for example way 47335042) in 82 lines 1.90 m apart and 51 columns 3.32 m apart; kerb lines of the field (ways 1222591253, 1222591256, 1222591261); stairs of the Information Centre (ways 302247406, 302247407, 1521077402)",
+      "source": "https://www.openstreetmap.org/way/166709624"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 34.3,
+    "anchor": [
+      13.378889,
+      52.513889
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      13.3774039,
+      52.5131528,
+      13.380029,
+      52.5146691
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -100.61,
+          81.81
+        ],
+        [
+          77.23,
+          26.84
+        ],
+        [
+          41.77,
+          -86.69
+        ],
+        [
+          22.86,
+          -81.69
+        ],
+        [
+          11.7,
+          -79.45
+        ],
+        [
+          -2.66,
+          -78.79
+        ],
+        [
+          -81.58,
+          -69.34
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The field of slabs with the mapped Information Centre, which lies under it, inside its kerbs."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -98.76,
+          80.13
+        ],
+        [
+          74.84,
+          26.11
+        ],
+        [
+          40.49,
+          -84.54
+        ],
+        [
+          21.93,
+          -79.37
+        ],
+        [
+          11.04,
+          -77.04
+        ],
+        [
+          -2.89,
+          -76.3
+        ],
+        [
+          -79.78,
+          -67.6
+        ]
+      ],
+      "basis": "The floor of the field sinks up to 2.4 m under the streets; the model draws it from the kerb inward."
+    },
+    "source": "https://www.openstreetmap.org/way/166709624",
+    "notes": "The grid of the slabs runs along the model axes, east and south, as mapped. The street level round the field is graded level in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u33/memorial_to_the_murdered_jews_of_europe/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-south",
+      "position": [
+        -30,
+        32,
+        170
+      ],
+      "lookAt": [
+        -5,
+        -4,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast-stairs",
+      "position": [
+        92,
+        14,
+        48
+      ],
+      "lookAt": [
+        30,
+        0,
+        -10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-edge",
+      "position": [
+        -108,
+        5,
+        10
+      ],
+      "lookAt": [
+        -40,
+        0,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "waves-from-above",
+      "position": [
+        70,
+        60,
+        -120
+      ],
+      "lookAt": [
+        -10,
+        0,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The heights of the single slabs are not published. Two smooth waves, fitted to the photographs and to the greatest height of 4.7 m, stand for them, with a small scatter.",
+    "107 slabs that OpenStreetMap lacks are placed in the single gaps of full lines, up to the published number; those over the stairs are left out again, so the model draws 2,690.",
+    "At the street level two neighbouring slabs are drawn as one block, at the district and skyline levels whole columns as ridges.",
+    "The 41 trees on the west side are left out. The stairs of the Information Centre are walled openings with their upper steps; the centre itself lies underground and is not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -99.5,
+      -2.929997444152832,
+      -85.4000015258789
+    ],
+    "max": [
+      75.80000305175781,
+      2.93078875541687,
+      80.80000305175781
+    ]
+  },
+  "size": [
+    175.3000030517578,
+    5.860786199569702,
+    166.20000457763672
+  ],
+  "mesh": {
+    "triangles": 29427,
+    "vertices": 60811,
+    "materials": 2,
+    "bytes": 2544320,
+    "sha256": "sha256:7cc865c03088cbfc4ee24d0b5350b8d72dec30ce3bb88abd7b3096bf30d7d8e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

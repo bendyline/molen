@@ -1,0 +1,343 @@
+{
+  "id": "heroes_square_budapest",
+  "planId": "heroes_square_budapest",
+  "title": "Heroes' Square, Budapest",
+  "assetId": "molen.worldgen.structure.heroes_square_budapest",
+  "wikidataId": "Q299973",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.0781491,
+    "latitude": 47.5151298
+  },
+  "visualBrief": "The Millennium Monument in Heroes' Square, by the architect Albert Schickedanz and the sculptor György Zala, begun in 1896 for the thousandth year of the Hungarian conquest and finished in 1929. A fluted Corinthian column carries the Archangel Gabriel with the holy crown and the double cross; the seven chieftains of the Magyars sit on horseback round its foot. Behind it two quarter-circle colonnades hold fourteen bronze rulers and leaders between their columns, with bronze reliefs below, and end in piers with bronze groups: War and Peace in chariots beside the middle, Work and Welfare and Knowledge and Glory at the outer ends. The Memorial Stone of Heroes lies in front inside an iron fence.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2m/heroes_square_budapest/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/?mlat=47.51513&mlon=19.07815",
+    "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Heroes%E2%80%99_Square.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baloldali_oszlopcsarnok.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230421.Millennium_Monument_in_Budapest.-012.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230421.Millennium_Monument_in_Budapest.-014.1.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230421.Millennium_Monument_in_Budapest.-017.2.jpg",
+    "https://commons.wikimedia.org/wiki/File:03_2019_photo_Paolo_Villa_-_F0197809_bis_-_Budapest_-_Piazza_degli_eroi_-_Monumento_del_millennio.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Statues of the kings on two circles of 22.6 m radius about points 18.4 m either side of the column and 16.8 m behind it; memorial stone 7 x 10 m, its fence 9.8 x 19.8 m and 1.2 m high",
+      "source": "https://www.openstreetmap.org/?mlat=47.51513&mlon=19.07815"
+    },
+    {
+      "fact": "Platform 3.55 m, pedestal cornice 10.9 m, column shaft 12.5 to 30.1 m, capital to 33.1 m, wing tips 39.3 m; colonnade base 3.0 m, columns to 10.3 m, cornice 13.05 m, attic 15.3 m, chariots to about 20.3 m: a camera solved on the mapped statues for the front photograph (rms 0.25 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Heroes%E2%80%99_Square.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 108.3,
+    "anchor": [
+      19.0781491,
+      47.5151298
+    ],
+    "heading": -0.785398,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/?mlat=47.51513&mlon=19.07815",
+    "notes": "Nothing mapped is replaced. The two museums beside the square are more than 100 m off."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2m/heroes_square_budapest/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "shaft": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "bronze": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "relief": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.65,
+        "metallic": 0.2
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.3
+      }
+    },
+    "errorMeters": 3.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "shaft": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "shaft": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "shaft": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "relief": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        2.2,
+        78
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "left_colonnade",
+      "position": [
+        -12,
+        2,
+        6
+      ],
+      "lookAt": [
+        -27,
+        8,
+        -34
+      ],
+      "fov": 55
+    },
+    {
+      "name": "chieftains",
+      "position": [
+        8,
+        2,
+        20
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear",
+      "position": [
+        30,
+        26,
+        -92
+      ],
+      "lookAt": [
+        0,
+        12,
+        -16
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The bronzes are simple figures: the kings, chieftains, chariots and end groups show their place, size and posture, not their likenesses. The reliefs are a row of raised silhouettes.",
+    "The square's paving pattern is not modelled; the World draws its own ground there.",
+    "The monument has no mapped building outline, so none is replaced; trees or people of the World are not kept off it.",
+    "Heights come from one solved photograph and are good to about 0.3 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.86122131347656,
+      -1.2000000476837158,
+      -42.16361999511719
+    ],
+    "max": [
+      43.86122131347656,
+      39.29999923706055,
+      32.19731903076172
+    ]
+  },
+  "size": [
+    87.72244262695312,
+    40.49999928474426,
+    74.3609390258789
+  ],
+  "mesh": {
+    "triangles": 31521,
+    "vertices": 68763,
+    "materials": 4,
+    "bytes": 2856552,
+    "sha256": "sha256:9859fb0cbea04de1f3c5edbab6783c49164f59a44ca88f603249bf227a1d82ce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

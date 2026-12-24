@@ -1,0 +1,299 @@
+{
+  "id": "arch_of_constantine",
+  "planId": "arch_of_constantine",
+  "title": "Arch of Constantine",
+  "assetId": "molen.worldgen.structure.arch_of_constantine",
+  "wikidataId": "Q5786",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4906649,
+    "latitude": 41.8897631
+  },
+  "visualBrief": "The triple triumphal arch dedicated in AD 315, between the Palatine and the Colosseum: a white marble block with a tall middle arch and two lower ones, four free Corinthian columns of yellow marble on carved pedestals along each front, round Hadrianic reliefs in pairs over the side arches, a narrow frieze that runs round the ends, and a high attic with the inscription, eight reliefs of Marcus Aurelius and eight statues of Dacian captives. It stands on a low kerbed platform.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_constantine/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Arco_de_Constantino_-_Roma_009.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023-10-23-Triumphbogen-Constantin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arco_de_Constantino,_Roma,_Italia,_2022-09-15,_DD_78.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_Constantin_et_Colis%C3%A9e_(Rome).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_from_the_Colosseum_-_Rome,_Italy_-_DSC01410.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_(3).jpg",
+    "https://en.wikipedia.org/wiki/Arch_of_Constantine"
+  ],
+  "dimensions": [
+    {
+      "fact": "21 m high, 25.9 m wide and 7.4 m deep; middle arch 11.5 by 6.5 m, side arches 7.4 by 3.4 m",
+      "source": "https://en.wikipedia.org/wiki/Arch_of_Constantine"
+    },
+    {
+      "fact": "Mapped block 25.3 by 7.1 m, 21 m high; the railed platform 33 by 20 m",
+      "source": "footprint.json and OpenStreetMap"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 28.5,
+    "anchor": [
+      12.4906649,
+      41.8897631
+    ],
+    "heading": -0.226893,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.4904344,
+      41.8896371,
+      12.4908954,
+      41.8898891
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.2,
+          -10.4
+        ],
+        [
+          17.2,
+          -10.4
+        ],
+        [
+          17.2,
+          10.4
+        ],
+        [
+          -17.2,
+          10.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The anchor is the middle of the mapped block; +Z looks south along Via di San Gregorio. The outline is the railed platform. One grade levels the ground under it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_constantine/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "column": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.7
+      },
+      "letter": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "column": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "column": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "column": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        -8,
+        6,
+        44
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-east-above",
+      "position": [
+        30,
+        24,
+        -34
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-front",
+      "position": [
+        4,
+        5,
+        -36
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "middle-passage",
+      "position": [
+        3.5,
+        2.4,
+        15
+      ],
+      "lookAt": [
+        -1,
+        7,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The reliefs are stand-ins: figures, riders and standards in the right fields, not the carved scenes.",
+    "Projections of the columns and pedestals are read from oblique photographs and may be off by 0.2 m.",
+    "The iron railing round the platform is left out, so that walkers can pass through the arch.",
+    "The missing blocks and breaks of the cornices are not modelled.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.799999237060547,
+      -1.2999999523162842,
+      -10
+    ],
+    "max": [
+      16.799999237060547,
+      21.1200008392334,
+      10
+    ]
+  },
+  "size": [
+    33.599998474121094,
+    22.420000791549683,
+    20
+  ],
+  "mesh": {
+    "triangles": 57774,
+    "vertices": 117446,
+    "materials": 4,
+    "bytes": 4924152,
+    "sha256": "sha256:af5898c5e4975d0ced6c9eb9fba36a45c19df3246b07f663f915b5667f874aea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

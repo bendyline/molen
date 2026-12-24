@@ -1,0 +1,307 @@
+{
+  "id": "arch_of_septimius_severus_rome",
+  "planId": "arch_of_septimius_severus_rome",
+  "title": "Arch of Septimius Severus",
+  "assetId": "molen.worldgen.structure.arch_of_septimius_severus_rome",
+  "wikidataId": "Q162353",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4847388,
+    "latitude": 41.8928338
+  },
+  "visualBrief": "The triple triumphal arch of AD 203 at the north-west corner of the Roman Forum, below the Capitol: a white marble block with a tall coffered middle arch and two lower ones joined by small passages through the piers, four free fluted columns on carved pedestals along each front, worn reliefs of the Parthian wars in tiers over the side arches, Victories with trophies in the spandrels, and a high attic filled on both sides by the inscription.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_septimius_severus_rome/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_(Rome)_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_East.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arc_de_triomphe_de_Septime_S%C3%A9v%C3%A8re.png",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_(seen_from_Tabularium)_-_Roman_Forum_-_Rome_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arco_di_settimio_severo,_lato.JPG",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_-_Rome,_Italy_-_DSC01597.jpg",
+    "https://commons.wikimedia.org/wiki/File:0_Arc_de_Septime_S%C3%A9v%C3%A8re_-_Rome_(1).JPG",
+    "https://it.wikipedia.org/wiki/Arco_di_Settimio_Severo"
+  ],
+  "dimensions": [
+    {
+      "fact": "23.27 m wide and 11.2 m deep with its columns",
+      "source": "https://it.wikipedia.org/wiki/Arco_di_Settimio_Severo"
+    },
+    {
+      "fact": "Mapped block 23.3 by 7.7 m",
+      "source": "footprint.json and OpenStreetMap"
+    },
+    {
+      "fact": "About 20.9 m high, scaled from a nearly frontal photograph against the mapped width; Wikipedia gives 23 m (English) and 26.4 m (Italian), which the photographs do not support for the standing block",
+      "source": "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_(Rome)_(1).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 25.6,
+    "anchor": [
+      12.4847388,
+      41.8928338
+    ],
+    "heading": 0.935496,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.4845794,
+      41.8926953,
+      12.4849108,
+      41.8929654
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.3,
+          -6.6
+        ],
+        [
+          13.3,
+          -6.6
+        ],
+        [
+          13.3,
+          7.9
+        ],
+        [
+          -13.3,
+          7.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184503540422
+    ],
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The anchor is the middle of the mapped block; +Z looks east-south-east over the Forum. One grade levels the ground under the arch where the smoothed slope of the Capitol ran through it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/arch_of_septimius_severus_rome/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.94
+      },
+      "letter": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "letter": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "forum-front",
+      "position": [
+        -8,
+        6,
+        42
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "capitol-front-above",
+      "position": [
+        20,
+        22,
+        -36
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-corner",
+      "position": [
+        -28,
+        9,
+        24
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "middle-passage",
+      "position": [
+        4,
+        2.2,
+        15
+      ],
+      "lookAt": [
+        -0.5,
+        7,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The reliefs are stand-ins: tiers of figures, riders and towers in the right fields, not the carved scenes.",
+    "Breaks and missing blocks of the cornices and plinths are not modelled.",
+    "The level of the ground differs by about a metre between the two fronts today; the model stands on one level.",
+    "The lost bronze group on top is not drawn.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.100000381469727,
+      -1.5,
+      -7
+    ],
+    "max": [
+      13.100000381469727,
+      21.100000381469727,
+      7.800000190734863
+    ]
+  },
+  "size": [
+    26.200000762939453,
+    22.600000381469727,
+    14.800000190734863
+  ],
+  "mesh": {
+    "triangles": 56034,
+    "vertices": 114914,
+    "materials": 4,
+    "bytes": 4812132,
+    "sha256": "sha256:8bb91bcb4c038de786bf1ea57f1df7f6fceace5e4178c0857447e34ba256c817"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

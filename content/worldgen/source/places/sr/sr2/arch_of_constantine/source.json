@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_constantine",
+  "kind": "static-structure",
+  "title": "Arch of Constantine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_constantine",
+        "output": "assets/places/sr/sr2/arch_of_constantine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af5898c5e4975d0ced6c9eb9fba36a45c19df3246b07f663f915b5667f874aea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_constantine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

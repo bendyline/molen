@@ -1,0 +1,335 @@
+{
+  "id": "teatro_di_san_carlo",
+  "planId": "teatro_di_san_carlo",
+  "title": "Teatro di San Carlo",
+  "assetId": "molen.worldgen.structure.teatro_di_san_carlo",
+  "wikidataId": "Q628491",
+  "category": "opera house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.2496871,
+    "latitude": 40.8373882
+  },
+  "visualBrief": "The royal opera house of Naples, opened in 1737 and given its present front by Antonio Niccolini in 1810-1812: a base of dark rough stone with a porch of five open arches and carved panels, a balcony all round, a white loggia of fourteen Ionic columns, and a low gabled attic carrying the group of Parthenope between the crowns. Behind rise the plain tall halls of the auditorium and the stage with red roofs and long skylights, next to the brick-red bays that tie the theatre to the Royal Palace.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr6/teatro_di_san_carlo/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/29403569",
+    "https://commons.wikimedia.org/wiki/File:Napoli_-_Teatro_San_CarloFacciata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Napoli_-_Teatro_San_CarlodaViaSanCarlo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Napoli-1030606.jpg",
+    "https://commons.wikimedia.org/wiki/File:PiazzaTriesteTrento.JPG",
+    "https://commons.wikimedia.org/wiki/File:San_Carlo_Opera_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:Galleria_San_Martino._02.JPG"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building: front 42 m wide, 90 m deep, corner terrace 16 m wide toward the palace garden",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Balcony at 13.3 m, main cornice at 22.2 m, attic at 24.5 m, scaled from the 14 m deep side of the porch in a corner photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Napoli_-_Teatro_San_CarlodaViaSanCarlo.jpg"
+    },
+    {
+      "fact": "Arches 7 m apart and 3.7 m wide; columns 2.28 m apart, from the perspective of the front photograph and the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:Napoli_-_Teatro_San_CarloFacciata.jpg"
+    },
+    {
+      "fact": "Upper eaves about 31 m and stage roof about 44 m, from a long-lens view from San Martino",
+      "source": "https://commons.wikimedia.org/wiki/File:Galleria_San_Martino._02.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 30.5,
+    "anchor": [
+      14.2496871,
+      40.8373882
+    ],
+    "heading": -2.609267,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      14.2492052,
+      40.8368818,
+      14.2503995,
+      40.8378158
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -39,
+          27.5
+        ],
+        [
+          -23,
+          27.5
+        ],
+        [
+          -23,
+          41.6
+        ],
+        [
+          22.6,
+          41.6
+        ],
+        [
+          22.6,
+          -52
+        ],
+        [
+          -39,
+          -52
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/29403569",
+    "notes": "+Z runs out through the arched porch to Via San Carlo. The theatre is mapped as one building; the Royal Palace beside it is separate and stays. The site is leveled in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr6/teatro_di_san_carlo/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.86
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-left",
+      "position": [
+        -55,
+        22,
+        85
+      ],
+      "lookAt": [
+        -4,
+        16,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front",
+      "position": [
+        8,
+        6,
+        85
+      ],
+      "lookAt": [
+        0,
+        15,
+        39
+      ],
+      "fov": 45
+    },
+    {
+      "name": "square",
+      "position": [
+        80,
+        16,
+        30
+      ],
+      "lookAt": [
+        10,
+        16,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roofs",
+      "position": [
+        -70,
+        75,
+        -70
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs, not surveyed.",
+    "Reliefs, masks, statues and inscriptions are simplified; the panels are not copies.",
+    "The long side toward the palace garden is drawn from its first bays and from above; its bay count is estimated.",
+    "The stage house's rear and the wall toward the palace court are plain.",
+    "The porch is shown with plain doors; the foyers behind them are not built."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38,
+      -1.5,
+      -51.099998474121094
+    ],
+    "max": [
+      22.07200050354004,
+      45.54999923706055,
+      41
+    ]
+  },
+  "size": [
+    60.07200050354004,
+    47.04999923706055,
+    92.0999984741211
+  ],
+  "mesh": {
+    "triangles": 27771,
+    "vertices": 54173,
+    "materials": 5,
+    "bytes": 2286592,
+    "sha256": "sha256:dc6755d546e30be9711c95cd2143b8f9b26ca78658243fa23bddf9b8f86d0965"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

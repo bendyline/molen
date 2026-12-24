@@ -1,0 +1,376 @@
+{
+  "id": "church_of_the_gesu_rome",
+  "planId": "church_of_the_gesu_rome",
+  "title": "Church of the Gesù",
+  "assetId": "molen.worldgen.structure.church_of_the_gesu_rome",
+  "wikidataId": "Q719794",
+  "category": "landmark",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4798759,
+    "latitude": 41.8959353
+  },
+  "visualBrief": "The mother church of the Jesuits in Rome, by Vignola with a front by Giacomo della Porta, 1568-84: a travertine facade of two orders of paired pilasters joined by great scrolls, a double pediment over the door under Cardinal Farnese's inscription, a broad gabled nave between chapels, transepts of the same height, and an eight-sided brick drum with gabled dormers under a low leaden dome and lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/church_of_the_gesu_rome/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/25610962",
+    "https://commons.wikimedia.org/wiki/File:Church_of_the_Ges%C3%B9,_Rome.jpg",
+    "https://commons.wikimedia.org/wiki/File:Facade_of_Il_Ges%C3%B9_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Church_del_Ges%C3%B9_from_Vittoriano,_Rome,_Italy.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ges%C3%B9_(Roma)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Roma_-_chiesa_del_Ges%C3%B9_-_La_cupola.JPG",
+    "https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: 40.5 m wide over the chapels, 79.7 m from the front to the rooms behind the apse",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Published interior: 75 m long and 35 m wide",
+      "source": "https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9"
+    },
+    {
+      "fact": "Front, scaled to the mapped width: lower cornice 18.7 m, upper cornice 35 m, apex 41.2 m above the square",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Ges%C3%B9,_Rome.jpg"
+    },
+    {
+      "fact": "Drum cornice 47.2 m, dome to 58.4 m, lantern to 64.6 m, cross 67.8 m, scaled from the front's height",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_del_Ges%C3%B9_from_Vittoriano,_Rome,_Italy.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 34.9,
+    "anchor": [
+      12.4798759,
+      41.8959353
+    ],
+    "heading": -1.286308,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.479215,
+      41.8956284,
+      12.4803594,
+      41.8962121
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.7,
+          -35.4
+        ],
+        [
+          21.7,
+          -35.4
+        ],
+        [
+          21.7,
+          47.3
+        ],
+        [
+          19,
+          47.3
+        ],
+        [
+          19,
+          51.5
+        ],
+        [
+          -19,
+          51.5
+        ],
+        [
+          -19,
+          47.3
+        ],
+        [
+          -21.7,
+          47.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/25610962",
+    "notes": "The origin is under the dome and +Z runs down the nave to the front on Piazza del Gesu. The model replaces the mapped church; the Casa Professa beside it shares its south wall and stays. The ground is leveled in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/church_of_the_gesu_rome/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -20,
+        10,
+        110
+      ],
+      "lookAt": [
+        0,
+        20,
+        40
+      ],
+      "fov": 55
+    },
+    {
+      "name": "above",
+      "position": [
+        -95,
+        75,
+        75
+      ],
+      "lookAt": [
+        0,
+        28,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "apse",
+      "position": [
+        -60,
+        60,
+        -85
+      ],
+      "lookAt": [
+        0,
+        28,
+        -5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "door",
+      "position": [
+        12,
+        5,
+        70
+      ],
+      "lookAt": [
+        0,
+        11,
+        45
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs, not surveyed.",
+    "The windows of the north side and the rooms behind the apse are estimated; no open photograph shows them.",
+    "The bell cote's place on the plan is read from one long view.",
+    "Statues and the monogram's shield are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.299999237060547,
+      -1.2000000476837158,
+      -34.400001525878906
+    ],
+    "max": [
+      21.299999237060547,
+      67.80000305175781,
+      50.29999923706055
+    ]
+  },
+  "size": [
+    42.599998474121094,
+    69.00000309944153,
+    84.70000076293945
+  ],
+  "mesh": {
+    "triangles": 27074,
+    "vertices": 53678,
+    "materials": 6,
+    "bytes": 2261052,
+    "sha256": "sha256:7de7caa702df60efaa31e6859c55e0a7294d368ad30263e37178436beeb56959"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "id": "vittoriano_rome",
+  "planId": "vittoriano_rome",
+  "title": "Victor Emmanuel II Monument",
+  "assetId": "molen.worldgen.structure.vittoriano_rome",
+  "wikidataId": "Q506234",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.482984,
+    "latitude": 41.8947786
+  },
+  "visualBrief": "The white marble monument to the first king of united Italy, built 1885-1935 on the north slope of the Capitol. A stair as wide as the king's terrace climbs from Piazza Venezia in five flights between two gilded-bronze groups, winged lions and flag masts to the Altar of the Fatherland: a bowed wall of reliefs round the gold niche of the goddess Roma over the tomb of the Unknown Soldier. Above it the bronze Victor Emmanuel rides on a pedestal ringed by the noble cities of Italy. Side blocks with fountains, marble groups and columns of Victory flank him, and the whole is closed by a curved colonnade of sixteen columns between two temple-fronted propylaea carrying the quadrigas of Unity and Liberty.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/vittoriano_rome/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Altar_della_Patria_September_2015-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vittorianomap.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_back_of_the_Vittoriano.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altar_of_the_Fatherland_rooftop.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altare_della_Patria-July_2016_(80).jpg",
+    "https://commons.wikimedia.org/wiki/File:2016_-_Vittoriano_(Rome)_16.jpg",
+    "https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the terraces, stairs, blocks, colonnade and towers from the mapped building 52776559983078 and its parts; mapped heights 25 m (terrace), 60 m (colonnade), 62 m (tower cornices) and 70 m (quadriga platforms)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "135 m wide, 130 m deep, 70 m high, 81 m with the winged Victories; columns 15 m high; the equestrian statue is 12 m high and 10 m long; Botticino marble",
+      "source": "https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 25.5,
+    "anchor": [
+      12.482984,
+      41.8947786
+    ],
+    "heading": -2.853302,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.482188,
+      41.8939504,
+      12.4841767,
+      41.8954711
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          59,
+          -1
+        ],
+        [
+          58.6,
+          34.4
+        ],
+        [
+          52,
+          43
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          35,
+          34.6
+        ],
+        [
+          26,
+          41.5
+        ],
+        [
+          25.2,
+          72.8
+        ],
+        [
+          -25.2,
+          72.8
+        ],
+        [
+          -26,
+          41.5
+        ],
+        [
+          -35,
+          34.6
+        ],
+        [
+          -42,
+          43
+        ],
+        [
+          -52,
+          43
+        ],
+        [
+          -58.6,
+          34.4
+        ],
+        [
+          -59,
+          -9.6
+        ],
+        [
+          -65,
+          -9.6
+        ],
+        [
+          -65,
+          -35.2
+        ],
+        [
+          -77.4,
+          -35.2
+        ],
+        [
+          -78,
+          -61.6
+        ],
+        [
+          -75.6,
+          -61.8
+        ],
+        [
+          -75.8,
+          -92
+        ],
+        [
+          -35.8,
+          -91
+        ],
+        [
+          -37.4,
+          -70
+        ],
+        [
+          45.2,
+          -69.7
+        ],
+        [
+          45.6,
+          -74.3
+        ],
+        [
+          53,
+          -74.3
+        ],
+        [
+          53,
+          -78.6
+        ],
+        [
+          62,
+          -77.4
+        ],
+        [
+          70.8,
+          -75
+        ],
+        [
+          71,
+          -32.8
+        ],
+        [
+          65.6,
+          -32.8
+        ],
+        [
+          65.6,
+          -8.8
+        ],
+        [
+          59,
+          -8.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184502896378
+    ],
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The equestrian statue stands at the anchor; the heading runs from the colonnade down the stair to Piazza Venezia along the mapped terrace edges. Two grades level the forecourt at the piazza and lower the hill under the terraces."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/sr2/vittoriano_rome/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.82
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.6,
+        "metallic": 0.35
+      },
+      "plain": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.35
+          },
+          "plain": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.35
+          },
+          "plain": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.35
+          },
+          "plain": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "piazza-venezia",
+      "position": [
+        0,
+        8,
+        175
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front-right-above",
+      "position": [
+        120,
+        75,
+        140
+      ],
+      "lookAt": [
+        0,
+        30,
+        -15
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rear-left",
+      "position": [
+        -120,
+        95,
+        -170
+      ],
+      "lookAt": [
+        0,
+        40,
+        -30
+      ],
+      "fov": 45
+    },
+    {
+      "name": "altar-and-king",
+      "position": [
+        -22,
+        20,
+        62
+      ],
+      "lookAt": [
+        0,
+        26,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Levels between the mapped ones are read from one front photograph and may be off by about 1 m.",
+    "Statues, reliefs and the horsemen are faceted figures in the right places, sizes and poses; ornament finer than 0.2 m, inscriptions and the mosaics' pictures are omitted.",
+    "The stair between the king's terrace and the terrace of the colonnade, the interiors and the bronze doors are omitted; the propylaea are drawn open to the front and the outer side with a plain wall behind.",
+    "The hill behind is graded so that the terrace stands clear of it; the lawns and the iron fence in front are left to the map.",
+    "Colors are estimated from photographs: white Botticino marble, dark patinated bronze."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -77.1126937866211,
+      -1.2000000476837158,
+      -90.91815948486328
+    ],
+    "max": [
+      70.00385284423828,
+      80,
+      71.25
+    ]
+  },
+  "size": [
+    147.11654663085938,
+    81.20000004768372,
+    162.16815948486328
+  ],
+  "mesh": {
+    "triangles": 45138,
+    "vertices": 90572,
+    "materials": 5,
+    "bytes": 3805420,
+    "sha256": "sha256:9619ae9670ff91d9d70b5163d64f50316d8cbbf10f29db34a8ffc9cf63bdb8e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}
