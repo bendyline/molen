@@ -1,3 +1,11 @@
+## @bendyline/molen-schema [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.19...@bendyline/molen-schema@0.0.20) (2026-12-24)
+
+### Bug Fixes
+
+* More gfx work ([001a158](https://github.com/bendyline/molen/commit/001a1582d257d5b658a3533621a7b5314a2d2353))
+* Rail updates ([1332e2d](https://github.com/bendyline/molen/commit/1332e2d2f6edd997a765e47fd8fa2dde32e707f5))
+* Update aircraft models ([181407e](https://github.com/bendyline/molen/commit/181407eef97acef68199b59a8090d5a5d2f5e1e1))
+
 ## @bendyline/molen-schema [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.18...@bendyline/molen-schema@0.0.19) (2026-12-22)
 
 ### Bug Fixes

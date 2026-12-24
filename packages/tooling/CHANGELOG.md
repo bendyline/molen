@@ -1,3 +1,28 @@
+## @bendyline/molen-tooling [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.29...@bendyline/molen-tooling@0.0.30) (2026-12-24)
+
+### Bug Fixes
+
+* Content updates ([834fcfa](https://github.com/bendyline/molen/commit/834fcfab25c7495fd38f204dd0f162656b7bf143))
+* Graphics updates ([8badaf8](https://github.com/bendyline/molen/commit/8badaf83066f83af8254ecbaa1961d88ef186045))
+* More gfx work ([001a158](https://github.com/bendyline/molen/commit/001a1582d257d5b658a3533621a7b5314a2d2353))
+* Update aircraft models ([181407e](https://github.com/bendyline/molen/commit/181407eef97acef68199b59a8090d5a5d2f5e1e1))
+* Vehicle updates ([d8bf41f](https://github.com/bendyline/molen/commit/d8bf41fff675f9b2cbfaadb03bc20fcd14851f66))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.31
+* **@bendyline/molen-client:** upgraded to 0.0.29
+* **@bendyline/molen-figures:** upgraded to 0.0.29
+* **@bendyline/molen-kernel:** upgraded to 0.0.22
+* **@bendyline/molen-materials:** upgraded to 0.0.21
+* **@bendyline/molen-pack:** upgraded to 0.0.22
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.22
+* **@bendyline/molen-schema:** upgraded to 0.0.20
+* **@bendyline/molen-terrain:** upgraded to 0.0.30
+* **@bendyline/molen-worldgen:** upgraded to 0.0.29
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.30
+
 ## @bendyline/molen-tooling [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.28...@bendyline/molen-tooling@0.0.29) (2026-12-22)
 
 ### Bug Fixes
