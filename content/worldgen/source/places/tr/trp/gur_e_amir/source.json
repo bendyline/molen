@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gur_e_amir",
+  "kind": "static-structure",
+  "title": "Gur-e-Amir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gur_e_amir",
+        "output": "assets/places/tr/trp/gur_e_amir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ecbe941811dd834063f9b97d6269f8fc48e6992538bc9751e3ab01779313a14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gur_e_amir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

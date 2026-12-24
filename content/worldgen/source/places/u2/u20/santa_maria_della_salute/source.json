@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_maria_della_salute",
+  "kind": "static-structure",
+  "title": "Santa Maria della Salute",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_maria_della_salute",
+        "output": "assets/places/u2/u20/santa_maria_della_salute/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa35cc2b43df0a1c405930c6a34ccd4a212ee8b763d62d3487a140bd898b9610"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_maria_della_salute",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

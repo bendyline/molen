@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_our_lady_of_peace",
+  "kind": "static-structure",
+  "title": "Basilica of Our Lady of Peace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_peace",
+        "output": "assets/places/ec/ech/basilica_of_our_lady_of_peace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:db59e2b27fb51755c7dcf9a6a6742b475dd8692c5551daa1966cf8bd05a5a864"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_our_lady_of_peace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

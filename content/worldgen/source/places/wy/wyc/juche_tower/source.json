@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.juche_tower",
+  "kind": "static-structure",
+  "title": "Juche Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.juche_tower",
+        "output": "assets/places/wy/wyc/juche_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e3680f4676c4beab3abec02a00eed84cb8954fa8a21571f2ad19d6f6606095bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "juche_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

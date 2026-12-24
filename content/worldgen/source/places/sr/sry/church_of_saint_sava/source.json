@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_saint_sava",
+  "kind": "static-structure",
+  "title": "Church of Saint Sava",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_saint_sava",
+        "output": "assets/places/sr/sry/church_of_saint_sava/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c98668e13d909c2443c8bda4aa92430758b4f2baac261889df75af748173e073"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_saint_sava",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

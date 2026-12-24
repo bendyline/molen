@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meenakshi_temple",
+  "kind": "static-structure",
+  "title": "Meenakshi Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meenakshi_temple",
+        "output": "assets/places/t9/t9z/meenakshi_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e1e02907e10eb8b566a12910f0d7a362c83a840dbf910dab73694a7d600181d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meenakshi_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}
