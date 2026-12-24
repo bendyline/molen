@@ -1,3 +1,16 @@
+## @bendyline/molen-figures [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.29...@bendyline/molen-figures@0.0.30) (2026-12-24)
+
+### Bug Fixes
+
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+* **@bendyline/molen-client:** upgraded to 0.0.30
+
 ## @bendyline/molen-figures [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.28...@bendyline/molen-figures@0.0.29) (2026-12-24)
 
 
