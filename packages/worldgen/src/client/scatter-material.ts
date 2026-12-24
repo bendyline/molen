@@ -879,8 +879,13 @@ const GLSL = /* glsl */ `
   }
 `;
 
-/** three's lookup of a directional light's shadow ends here; what follows is the unshadowed case. */
-const UNSHADOWED = 'vDirectionalShadowCoord[ i ] ) : 1.0;';
+/**
+ * three's lookup of a directional light's shadow, up to its unshadowed case. The renderer's own hook
+ * has by then put its maps around three's call, so only the statement's two ends are named here:
+ * matched on the call's last argument, this did nothing from the day the hook gave it one more.
+ */
+const SHADOWED =
+  /(directLight\.color \*= \( directLight\.visible && receiveShadow \) \? [^;]*vDirectionalShadowCoord\[ i \][^;]*) : 1\.0;/;
 
 /**
  * Share of a crown's or prop's up-facing surface that lying snow whitens (see `enableSnowCover`):
@@ -999,8 +1004,8 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
       .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin)
       // Only while the sun's shadows are drawn: a parked map shades the near levels no more.
       .replace(
-        UNSHADOWED,
-        `vDirectionalShadowCoord[ i ] ) : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );
+        SHADOWED,
+        `$1 : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );
 		#if defined( MOLEN_SUN_OVER ) && UNROLLED_LOOP_INDEX == 0
 		if ( scatterLeaf > 0.0 && directLight.visible && receiveShadow )
 			scatterOver = molenSunOver( directionalShadowMap[ i ], directionalLightShadow.shadowIntensity, vDirectionalShadowCoord[ i ], inverseTransformDirection( directLight.direction, viewMatrix ), ${LEAF_OVER.toFixed(1)} );
@@ -1008,7 +1013,7 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
       );
     shader.fragmentShader = throughLeaves(shader.fragmentShader);
   };
-  material.customProgramCacheKey = (): string => 'worldgen-scatter@9';
+  material.customProgramCacheKey = (): string => 'worldgen-scatter@10';
   return enableSnowCover(material, SCATTER_SNOW, SCATTER_SNOW_FACING);
 }
 

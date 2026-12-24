@@ -122,6 +122,18 @@ describe('haze', () => {
     expect(built.uniforms.molenHaze).toBe(uniforms.molenHaze);
   });
 
+  it('passes nothing to a lit shader, whose pixels know where they are', () => {
+    // Guards three upgrades: if its names change, the fog's depth and ray are quietly passed again.
+    const { vertexShader, fragmentShader } = THREE.ShaderLib.standard;
+    const lit = { vertexShader, fragmentShader, uniforms: {} } as never as Parameters<
+      typeof injectHaze
+    >[0];
+    expect(injectHaze(lit, createHazeUniforms())).toBe(true);
+    expect(lit.vertexShader).not.toContain('fog');
+    expect(lit.fragmentShader).not.toMatch(/vFogDepth|vMolenHazeView/);
+    expect(lit.fragmentShader).toContain('molenFogColor');
+  });
+
   it('leaves alone a shader without every fog chunk, and raw shaders', () => {
     const uniforms = createHazeUniforms();
     const unfogged = shader({ fragmentShader: 'void main() {}' });

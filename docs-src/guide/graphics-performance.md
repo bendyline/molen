@@ -249,6 +249,17 @@ callback that refuses a tile's lamps whole. Traffic signal lenses are advanced t
 only on tiles whose lenses are within their draw distance (`updateSignals`). Over Osaka at night
 those two were 51 and 17 ms of each second of a flight.
 
+A lit shader on WebGL carries every feature from the start, switched by uniforms, so that nothing is
+compiled at dusk or when quality changes. That is only cheap if a feature costs nothing while it is
+off, and three habits keep it so. No texture is read inside a loop: three's unroller writes the soft
+shadows' loops out in full, because as loops they took a fifth of the time to draw a night frame in
+which none ran, and more by day. A light that gives no light, the sun at night, has no shadow looked up. And a pixel
+works out from its own place and normal what it can (`three/lit-inputs.ts`: the fog's depth, the
+haze's ray, its place in each shadow map) in place of 18 more numbers passed from every vertex.
+Together, on an Apple M5 Max in Chrome, these took 35-42% off the time to draw a frame over Osaka by
+day and by night, in its streets and in a Seattle suburb, for the same picture. Other GPUs have not
+been measured. A material of your own that adds to the lit shaders should do the same.
+
 Night lighting adds no three lights. Three's forward renderer lights every lit fragment with
 every light in the scene through the full physical model, and re-sends each light's uniforms to
 every program it switches to. Sixteen street lamps and eight headlight beams as point and spot

@@ -19,6 +19,12 @@ const shaderOf = (lib: {
     uniforms: {},
   }) as unknown as THREE.WebGLProgramParametersWithUniforms;
 
+const escaped = (text: string): string => text.replace(/[[\]]/g, '\\$&');
+
+/** The preprocessor condition closest above some text. */
+const guardOf = (shader: string, text: string): string =>
+  shader.slice(0, shader.indexOf(text)).match(/#if.*(?![\s\S]*#if)/)?.[0] ?? '';
+
 const CHOICE = 'molenSunShadow( UNROLLED_LOOP_INDEX, directionalShadowMap[ i ]';
 
 describe('the sun shadow lookup', () => {
@@ -48,6 +54,59 @@ describe('the sun shadow lookup', () => {
     expect(injectSunShadow(unlit, near, far, soft)).toBe(false);
     expect(unlit.fragmentShader).toBe(THREE.ShaderLib.basic.fragmentShader);
     expect(unlit.uniforms).toEqual({});
+  });
+
+  it('has a lit pixel work out the maps’ coordinates, and passes them where it cannot', () => {
+    const inject = (extra: object = {}): THREE.WebGLProgramParametersWithUniforms => {
+      const shader = Object.assign(shaderOf(THREE.ShaderLib.standard), extra);
+      injectSunShadow(
+        shader,
+        createNearShadowUniforms(),
+        createFarShadowUniforms(),
+        createSunSoftUniforms(),
+      );
+      return shader;
+    };
+    const coords = [
+      'vDirectionalShadowCoord[ i ]',
+      'vMolenNearShadowCoord',
+      'vMolenFarShadowCoord',
+    ];
+    // Guards three upgrades: if its names change, every value is quietly passed again.
+    const lit = inject();
+    for (const coord of coords) {
+      expect(lit.fragmentShader).toMatch(new RegExp(`${escaped(coord)} = [^;]*litPlace`));
+      // Only a flat-shaded one, which has no normal to go by, still has them passed.
+      expect(guardOf(lit.vertexShader, `${coord} = `)).toContain('defined( FLAT_SHADED )');
+    }
+    const bare = inject({ vertexNormals: false });
+    expect(bare.fragmentShader).not.toContain('litPlace');
+    expect(bare.vertexShader).toContain('#include <shadowmap_vertex>');
+    expect(guardOf(bare.vertexShader, 'vMolenNearShadowCoord = ')).not.toContain('FLAT_SHADED');
+  });
+
+  it('reads no texture inside a loop, and looks up no light that gives none', () => {
+    const lit = shaderOf(THREE.ShaderLib.standard);
+    injectSunShadow(
+      lit,
+      createNearShadowUniforms(),
+      createFarShadowUniforms(),
+      createSunSoftUniforms(),
+    );
+    // One such loop makes every lit pixel dearer, run or not (see sun-shadow.ts). three writes out
+    // those between its pragmas, if they are in the one form it knows.
+    const unrolled = lit.fragmentShader.replace(
+      /#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*\d+\s*;\s*i\s*<\s*\w+\s*;\s*i\s*\+\+\s*\)\s*{[\s\S]+?}\s+#pragma unroll_loop_end/g,
+      '',
+    );
+    expect(lit.fragmentShader).toContain('molenDisc[ UNROLLED_LOOP_INDEX * 2 ]');
+    expect(unrolled).not.toMatch(/\bfor\s*\(/);
+    expect(unrolled).not.toContain('unroll_loop');
+    const dark = lit.fragmentShader.indexOf(
+      'directLight.visible = directLight.color != vec3( 0.0 )',
+    );
+    expect(dark).toBeGreaterThan(0);
+    expect(dark).toBeLessThan(lit.fragmentShader.indexOf(CHOICE));
   });
 
   it('always gives its samplers a depth texture with a comparison', () => {

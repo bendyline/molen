@@ -26,6 +26,7 @@
 // copy of the same curve), packages/earth/src/client/atmosphere.ts (the Earth view's settings).
 
 import * as THREE from 'three';
+import { knowsPosition } from './lit-inputs';
 
 /** Aerial perspective settings, in scene units (meters in the Earth view). */
 export interface HazeSettings {
@@ -128,9 +129,11 @@ export function writeFogTop(
   else value.set(top, cameraHeight, 1, 0);
 }
 
+const RAY = 'varying vec3 vMolenHazeView;';
+
 const PARS_VERTEX = `
 #ifdef USE_FOG
-varying vec3 vMolenHazeView;
+${RAY}
 #endif`;
 
 const VERTEX = `
@@ -140,7 +143,7 @@ const VERTEX = `
 
 const PARS_FRAGMENT = `
 #ifdef USE_FOG
-varying vec3 vMolenHazeView;
+${RAY}
 uniform vec4 molenHaze;
 uniform vec4 molenHazeSun;
 uniform vec4 molenFogTop;
@@ -183,6 +186,7 @@ const MIX = `vec3 molenFogColor = fogColor;
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, molenFogColor, fogFactor );`;
 
 const THREE_MIX = 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );';
+const THREE_DEPTH = 'varying float vFogDepth;';
 
 /**
  * Give a WebGL shader the haze: true when it was added. A shader is left as it is unless it has
@@ -211,12 +215,32 @@ export function injectHaze(
     return false;
   const chunk = THREE.ShaderChunk.fog_fragment;
   if (!chunk.includes(THREE_MIX)) return false;
-  shader.vertexShader = shader.vertexShader
-    .replace(includes.parsVertex, `${includes.parsVertex}${PARS_VERTEX}`)
-    .replace(includes.vertex, `${includes.vertex}${VERTEX}`);
-  shader.fragmentShader = shader.fragmentShader
-    .replace(includes.parsFragment, `${includes.parsFragment}${PARS_FRAGMENT}`)
-    .replace(includes.fragment, chunk.replace(THREE_MIX, MIX));
+  const pars = THREE.ShaderChunk.fog_pars_fragment;
+  if (knowsPosition(shader) && pars.includes(THREE_DEPTH)) {
+    // Both of what fog needs passed, three's depth and the ray here, are the pixel's place.
+    shader.vertexShader = shader.vertexShader
+      .replace(includes.parsVertex, '')
+      .replace(includes.vertex, '');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        includes.parsFragment,
+        `${pars.replace(THREE_DEPTH, '')}${PARS_FRAGMENT.replace(RAY, '')}`,
+      )
+      .replace(
+        includes.fragment,
+        chunk
+          .replace(THREE_MIX, MIX)
+          .replaceAll('vFogDepth', 'vViewPosition.z')
+          .replaceAll('vMolenHazeView', '- vViewPosition'),
+      );
+  } else {
+    shader.vertexShader = shader.vertexShader
+      .replace(includes.parsVertex, `${includes.parsVertex}${PARS_VERTEX}`)
+      .replace(includes.vertex, `${includes.vertex}${VERTEX}`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(includes.parsFragment, `${includes.parsFragment}${PARS_FRAGMENT}`)
+      .replace(includes.fragment, chunk.replace(THREE_MIX, MIX));
+  }
   Object.assign(shader.uniforms, uniforms);
   return true;
 }
