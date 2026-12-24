@@ -10,6 +10,7 @@ import { cockpitText } from '../../../../../../packages/entities/scripts/aircraf
 import { stub } from '../../../../../../packages/entities/scripts/aircraft/console-panels.mjs';
 import {
   artArc,
+  artBox,
   artDisc,
   artText,
   faceDisc,
@@ -21,6 +22,7 @@ import {
 import {
   bezelGeometry,
   compassArt,
+  flangeGeometry,
   GAUGE_STYLES,
   needleParts,
 } from '../../../../../../packages/entities/scripts/aircraft/gauge-faces.mjs';
@@ -142,11 +144,14 @@ const INK = GAUGE_STYLES.period.ink;
 /**
  * The panel's gauges, turned from the flight model's state. Returns the interior's bindings with
  * the sources and derived readings they use. Faces, scales and the marks round the blind-flying
- * group follow the wartime USAAF cockpit photograph in REFERENCES.md.
+ * group follow the wartime USAAF cockpit photograph, and the places those of the bare panel, in
+ * REFERENCES.md.
  */
 export function addGauges(cabin, layout, { red, green }) {
-  const ins = instrumentGeometry(cabin, 'Mustang', { style: 'period' }),
+  // Square flanges with rounded corners, as the AN instrument cases have.
+  const ins = instrumentGeometry(cabin, 'Mustang', { style: 'period', flange: true }),
     { bindings, derived } = ins,
+    { panelZ } = layout,
     at = Object.fromEntries(layout.gauges.map((gauge) => [gauge.id, gauge]));
   Object.assign(derived, DERIVED);
   const dial = (id, source, scale, ticks, caption, options) =>
@@ -182,6 +187,11 @@ export function addGauges(cabin, layout, { red, green }) {
     ground: '#0d0e0e',
     bar: INK,
   });
+  // The vacuum gyro horizon had no pitch ladder: a white bar across a dark drum.
+  cabin.getObjectByName('Mustang-attitude-pitch').children[0].userData.molenGaugeArt.art =
+    artBox(0, -0.5, 2.1, 1.02, '#33383a') +
+    artBox(0, 0.5, 2.1, 1.02, '#0d0e0e') +
+    artBox(0, 0, 2.1, 0.03, INK);
   cardGyro(cabin, bindings, 'Mustang-heading', at.heading.position, at.heading.radius, {
     caption: 'DIRECTIONAL',
   });
@@ -323,17 +333,23 @@ export function addGauges(cabin, layout, { red, green }) {
 
   // Each case's four screws, and the white mark across the bottom of its rim that shows whether
   // the cover glass has slipped.
-  for (const { position, radius: r } of layout.gauges) {
-    const [gx, gy] = position;
-    for (const sx of [-1, 1])
-      for (const sy of [-1, 1])
-        still(
-          new T.CircleGeometry(0.0036, 6)
-            .rotateY(Math.PI)
-            .translate(gx + sx * r * 0.83, gy + sy * r * 0.83, 0.5328),
-          '#6b7274',
-        );
-    still(facePlate(0.0028, r * 0.11).translate(gx, gy - r * 1.01, z - 0.0055), INK);
+  // The kit gives most cases their flange and screws; these are built apart from it.
+  const bare = ['compass', 'heading', 'oxygen'],
+    unscrewed = [...bare, 'attitude'];
+  for (const { id, position, radius: r } of layout.gauges) {
+    const [gx, gy, gz] = position;
+    if (bare.includes(id))
+      still(flangeGeometry(r * 1.12, 0.0004).translate(gx, gy, gz), GAUGE_STYLES.period.bezel);
+    if (unscrewed.includes(id))
+      for (const sx of [-1, 1])
+        for (const sy of [-1, 1])
+          still(
+            new T.CircleGeometry(r * 0.072, 8)
+              .rotateY(Math.PI)
+              .translate(gx + sx * r * 0.963, gy + sy * r * 0.963, gz - 0.0006),
+            '#6d7478',
+          );
+    still(facePlate(0.0024, r * 0.11).translate(gx, gy - r * 1.01, gz - 0.0055), INK);
   }
   // The gyros' caging knobs.
   for (const [id, dx, dy] of [
@@ -342,18 +358,22 @@ export function addGauges(cabin, layout, { red, green }) {
   ]) {
     const { position, radius: r } = at[id];
     still(
-      stub(0.009, 0.0075, 0.014, 10).translate(position[0] + dx * r, position[1] + dy * r, 0.533),
+      stub(0.009, 0.0075, 0.014, 10).translate(
+        position[0] + dx * r,
+        position[1] + dy * r,
+        panelZ - 0.007,
+      ),
       '#15181a',
     );
   }
-  // White line round the blind-flying instruments, cut across its lower corner.
+  // White line round the flight instruments, from the panel's left edge across under the top row,
+  // down beside the gyro horizon and out through the foot past the climb gauge.
   const line = [
-    [0.262, 2.102],
-    [-0.232, 2.102],
-    [-0.232, 1.835],
-    [-0.202, 1.795],
-    [0.262, 1.795],
-    [0.262, 2.102],
+    [0.266, 2.1],
+    [-0.112, 2.1],
+    [-0.112, 1.948],
+    [-0.084, 1.925],
+    [-0.084, 1.848],
   ];
   line.slice(1).forEach(([bx, by], i) => {
     const [ax, ay] = line[i],
@@ -361,7 +381,7 @@ export function addGauges(cabin, layout, { red, green }) {
     still(
       facePlate(length + 0.003, 0.003)
         .rotateZ(Math.atan2(by - ay, bx - ax))
-        .translate((ax + bx) / 2, (ay + by) / 2, 0.5342),
+        .translate((ax + bx) / 2, (ay + by) / 2, panelZ - 0.0058),
       INK,
     );
   });
@@ -371,15 +391,15 @@ export function addGauges(cabin, layout, { red, green }) {
     ['gear-down-lamp', 'gearDown', green],
     ['gear-transit-lamp', 'gearMoving', red],
   ].entries()) {
-    const spot = [0.301 + i * 0.034, 1.945];
-    still(new T.TorusGeometry(0.0095, 0.0022, 6, 14).translate(...spot, 0.533), '#8b9193');
+    const spot = [0.112 - i * 0.036, 1.803];
+    still(new T.TorusGeometry(0.0095, 0.0022, 6, 14).translate(...spot, panelZ - 0.004), '#8b9193');
     still(
-      new T.CircleGeometry(0.0085, 14).rotateY(Math.PI).translate(...spot, 0.5325),
+      new T.CircleGeometry(0.0085, 14).rotateY(Math.PI).translate(...spot, panelZ - 0.0045),
       i ? '#4a1512' : '#123a22',
     );
     const lamp = new T.Group();
     lamp.name = `Mustang-${name}`;
-    lamp.position.set(...spot, 0.5315);
+    lamp.position.set(...spot, panelZ - 0.0055);
     const jewel = new T.Mesh(
       new T.SphereGeometry(0.0082, 12, 4, 0, Math.PI * 2, 0, Math.PI / 2)
         .rotateX(-Math.PI / 2)
@@ -401,6 +421,32 @@ export function addGauges(cabin, layout, { red, green }) {
     Object.entries(SOURCES).map(([name, [component, ...path]]) => [name, { component, path }]),
   );
   return { bindings, derived, sources };
+}
+
+/** A round instrument whose reading never moves: a printed face in a cased bezel, with an optional
+ * needle at `needle` radians from the top. */
+export function fixedGauge(parent, name, at, radius, art, needle) {
+  const s = GAUGE_STYLES.period,
+    frame = new T.Group();
+  frame.name = name;
+  frame.position.fromArray(at);
+  parent.add(frame);
+  frame.add(
+    printed(
+      faceDisc(radius, -0.0018, { segments: 24 }),
+      artDisc(1.02, s.rim) + artDisc(0.965, s.face) + art,
+      radius * 2,
+    ),
+    swatched(bezelGeometry(radius, { segments: 20 }), s.bezel),
+    swatched(flangeGeometry(radius * 1.12, 0.0004), s.bezel),
+  );
+  if (needle !== undefined) {
+    const pointer = swatchedParts(needleParts(radius * 0.8, { style: 'period' }));
+    pointer.position.z = -0.0045;
+    pointer.rotation.z = needle;
+    frame.add(pointer);
+  }
+  return frame;
 }
 
 /** The engine unit: oil temperature over oil pressure and fuel pressure, three needles in one
@@ -435,16 +481,16 @@ function engineUnit(cabin, ins, [x, y, z], radius) {
       },
     ];
   let art = artDisc(1.02, s.rim) + artDisc(0.965, s.face);
-  for (const { pivot, mid, range, word } of parts) {
-    const reach = 0.42,
+  for (const { id, pivot, mid, range, word } of parts) {
+    const reach = 0.36,
       [px, py] = [pivot[0], -pivot[1]];
     let scale = artArc((mid - 62) * DEG, (mid + 62) * DEG, reach, 0.02, s.ink);
-    for (const share of [0, 0.5, 1]) {
+    for (const share of id === 'fuel-pressure' ? [0, 1] : [0, 0.5, 1]) {
       const a = (mid - 62 + share * 124) * DEG;
       scale += artText(
         range[1] * share,
-        Math.sin(a) * (reach + 0.12),
-        -Math.cos(a) * (reach + 0.12),
+        Math.sin(a) * (reach + 0.1),
+        -Math.cos(a) * (reach + 0.1),
         0.11,
         { font: s.font, fill: s.ink },
       );
@@ -463,7 +509,7 @@ function engineUnit(cabin, ins, [x, y, z], radius) {
       id,
       // The pilot's right is -X.
       [x - pivot[0] * radius, y + pivot[1] * radius, z - 0.0045],
-      radius * 0.38,
+      radius * 0.33,
       'engine',
       reads.map(([engine, value]) => [
         engine,

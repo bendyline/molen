@@ -1,6 +1,11 @@
 import type { AircraftInputData, AircraftSpec } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
-import { aircraftAutopilot, initialAircraftState, stepAircraft } from '../src/aircraft';
+import {
+  aircraftAutopilot,
+  aircraftGroundAhead,
+  initialAircraftState,
+  stepAircraft,
+} from '../src/aircraft';
 import {
   airborneAircraft,
   FLIGHT_TRIAL_INPUT,
@@ -25,6 +30,9 @@ interface Flown {
   /** Whether the wing stalled at any time, and the least airspeed, m/s. */
   stalled: boolean;
   slowest: number;
+  /** After `settle`: how fast the nose moves, 99th percentile, and the lowest it points, deg. */
+  noseRate: number;
+  noseLow: number;
 }
 
 /** Fly `spec` on the autopilot from level flight heading +Z, over `ground`. */
@@ -50,7 +58,7 @@ function fly(
     seconds: number;
     settle?: number;
     ground?: (x: number, z: number) => number;
-    /** Steer by the least clearance over the next seconds of the path, as a host does. */
+    /** Tell it the airplane and the ground ahead, as a host does. */
     lookAhead?: boolean;
     direct?: boolean;
   },
@@ -62,6 +70,9 @@ function fly(
   let crashed = false;
   let stalled = false;
   let slowest = Number.POSITIVE_INFINITY;
+  let noseLow = Number.POSITIVE_INFINITY;
+  let last: number | undefined;
+  const rates: number[] = [];
   const base: AircraftInputData = {
     ...FLIGHT_TRIAL_INPUT,
     power,
@@ -72,25 +83,19 @@ function fly(
     seconds,
     environment: { groundHeight: ground },
     controls: (state, _seconds, transform) => {
-      let clearance: number | undefined;
-      if (lookAhead) {
-        clearance = state.altitudeAGL;
-        const [x, y, z] = transform.pos;
-        for (const t of [1.5, 3, 4.5, 6]) {
-          const ahead = y - ground(x + state.velocity[0] * t, z + state.velocity[2] * t);
-          clearance = Math.min(clearance, ahead);
-        }
-      }
-      return {
-        ...base,
-        ...aircraftAutopilot(
-          state,
-          { heading, height },
-          clearance === undefined ? {} : { clearance },
-        ),
-      };
+      const target = { heading, height };
+      const known = lookAhead
+        ? { spec, ahead: aircraftGroundAhead(state, transform.pos, target, ground) }
+        : {};
+      return { ...base, ...aircraftAutopilot(state, target, known) };
     },
     watch: (pose, at) => {
+      const nose = (pose.state.pitch * 180) / Math.PI;
+      if (at >= settle && last !== undefined) {
+        rates.push(Math.abs(nose - last) * 60);
+        noseLow = Math.min(noseLow, nose);
+      }
+      last = nose;
       crashed ||= pose.state.crashed;
       stalled ||= pose.state.stalled;
       slowest = Math.min(slowest, pose.state.airspeed);
@@ -102,7 +107,9 @@ function fly(
       return crashed;
     },
   });
-  return { end, low, high, bank, crashed, stalled, slowest };
+  rates.sort((a, b) => a - b);
+  const noseRate = rates[Math.floor(rates.length * 0.99)] ?? 0;
+  return { end, low, high, bank, crashed, stalled, slowest, noseRate, noseLow };
 }
 
 const turn = (a: number, b: number): number => {
@@ -205,10 +212,117 @@ describe('aircraftAutopilot', () => {
       lookAhead: true,
     });
     expect(run.crashed).toBe(false);
-    // Steering by the least clearance ahead keeps it at or above its height over the crests and
-    // lets it ride higher over the hollows between them.
+    // It keeps to its height over the crests and rides higher over the hollows between them.
     expect(run.low).toBeGreaterThan(100);
     expect(run.high).toBeLessThan(200);
+  });
+
+  // Ridges like the Oregon Coast Range's, 200 to 400 m high and 2 to 3 km apart. Steered by the
+  // least clearance of the next six seconds, the Mustang's nose went between 10 degrees down and 9
+  // up at 23 degrees a second, and with the controls direct the airliner stalled.
+  const range = (_x: number, z: number): number =>
+    200 + 130 * Math.sin(z / 400) + 70 * Math.sin(z / 173 + 1);
+  it.each([
+    ['a fighter', mustang, 140, 0.7, false],
+    ['a fighter with the controls direct', mustang, 140, 0.7, true],
+    ['an airliner with the controls direct', airliner, 200, 0.75, true],
+  ] as const)('keeps the nose of %s steady over steep hills', (_name, spec, speed, power, direct) => {
+    const run = fly(spec, {
+      speed,
+      altitude: 600,
+      power,
+      heading: 0,
+      height: 300,
+      seconds: 90,
+      settle: 15,
+      ground: range,
+      lookAhead: true,
+      direct,
+    });
+    expect(run.crashed).toBe(false);
+    expect(run.stalled).toBe(false);
+    expect(run.low).toBeGreaterThan(270);
+    expect(run.noseRate).toBeLessThan(4);
+  });
+
+  it('starts up a ridge from far off, and crosses a narrow valley without diving into it', () => {
+    // Level ground, a ridge 400 m high with its foot at 6 km, and a valley 1.5 km wide after it.
+    const ridge = (_x: number, z: number): number =>
+      z < 6000 ? 0 : z < 7500 ? ((z - 6000) / 1500) * 400 : z < 8500 ? 400 : z < 10000 ? 100 : 400;
+    const flown = { speed: 140, altitude: 300, power: 0.7, heading: 0, height: 300 };
+    const at = (seconds: number): Flown =>
+      fly(mustang, { ...flown, seconds, settle: 5, ground: ridge, lookAhead: true });
+    // On its way up before the foot of the ridge, with its height in hand at the top.
+    const foot = at(41).end;
+    expect(foot.transform.pos[2]).toBeLessThan(6000);
+    expect(foot.transform.pos[1]).toBeGreaterThan(350);
+    const over = at(72);
+    expect(over.end.transform.pos[2]).toBeGreaterThan(9500);
+    expect(over.low).toBeGreaterThan(260);
+    expect(over.noseLow).toBeGreaterThan(-4);
+  }, 30_000);
+
+  it('comes down again over low ground, at a height it was asked for', () => {
+    const run = fly(mustang, {
+      speed: 140,
+      altitude: 700,
+      power: 0.6,
+      heading: 0,
+      height: 300,
+      seconds: 120,
+      settle: 90,
+      ground: (_x, z) => (z < 3000 ? 400 : 0),
+      lookAhead: true,
+    });
+    expect(run.low).toBeGreaterThan(285);
+    expect(run.high).toBeLessThan(315);
+  });
+
+  it('keeps its height in a turn, where the bank takes some of the lift', () => {
+    const run = fly(mustang, {
+      speed: 140,
+      altitude: 300,
+      power: 0.7,
+      heading: 2.5,
+      height: 300,
+      seconds: 60,
+      lookAhead: true,
+    });
+    expect(run.bank).toBeGreaterThan(0.4);
+    expect(run.low).toBeGreaterThan(285);
+    expect(run.high).toBeLessThan(315);
+  });
+
+  it('holds an altitude, and climbs from it only for ground that comes near', () => {
+    const { state } = airborneAircraft(mustang, { speed: 110, altitude: 700, power: 0.7 });
+    const level = { ...state, altitudeAGL: 690, verticalSpeed: 0, airspeed: 110 };
+    const target = { heading: level.yaw, height: 80 };
+    const stick = (ahead: { distance: number; clearance: number }[], aboveAltitude = 0): number =>
+      aircraftAutopilot(level, target, { spec: mustang, aboveAltitude, ahead }).pitch;
+    expect(stick([{ distance: 1000, clearance: 500 }])).toBeCloseTo(0, 6);
+    expect(stick([{ distance: 1000, clearance: 20 }])).toBeGreaterThan(0.01);
+    expect(stick([], 50)).toBeLessThan(-0.01);
+    expect(stick([], -50)).toBeGreaterThan(0.01);
+  });
+
+  it('reads the ground round the turn it is making, and leaves out what is not known', () => {
+    const state = { ...initialAircraftState(0), velocity: [0, 0, 100] as [number, number, number] };
+    const seen: [number, number][] = [];
+    const ahead = aircraftGroundAhead(state, [0, 500, 0], { heading: Math.PI / 2 }, (x, z) => {
+      seen.push([x, z]);
+      return x > 1000 ? undefined : 120;
+    });
+    const [x, z] = seen.at(-1) as [number, number];
+    // Straight on it would be 2,500 m along +Z; the turn to +X takes it well off that line.
+    expect(x).toBeGreaterThan(1000);
+    expect(z).toBeLessThan(2100);
+    expect(ahead.length).toBeGreaterThan(10);
+    expect(ahead.length).toBeLessThan(seen.length);
+    for (const { clearance } of ahead) expect(clearance).toBe(380);
+    // Standing still there is no path to read.
+    expect(
+      aircraftGroundAhead(initialAircraftState(0), [0, 9, 0], { heading: 0 }, () => 0),
+    ).toEqual([]);
   });
 
   it('does not pull an airplane into a stall to reach a height it has not the power for', () => {
@@ -280,18 +394,13 @@ describe('aircraftAutopilot', () => {
     const seconds = 60;
     for (let tick = 0; tick < seconds * 30; tick++) {
       const { state, transform } = pose;
-      const [x, y, z] = transform.pos;
-      let clearance = state.altitudeAGL;
-      for (const t of [1.5, 3, 4.5, 6])
-        clearance = Math.min(
-          clearance,
-          y - ground(x + state.velocity[0] * t, z + state.velocity[2] * t),
-        );
-      const stick = aircraftAutopilot(
-        state,
-        { heading, height: 300 },
-        { clearance, guided: { flight, power } },
-      );
+      const target = { heading, height: 300 };
+      const ahead = aircraftGroundAhead(state, transform.pos, target, ground);
+      const stick = aircraftAutopilot(state, target, {
+        spec: sleigh,
+        ahead,
+        guided: { flight, power },
+      });
       pose = stepAircraft(transform, state, { ...input, ...stick }, sleigh, 1 / 30, {
         groundHeight: ground,
       });

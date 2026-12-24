@@ -3,7 +3,7 @@
  *
  * Frame: the nose faces +Z, +X is the pilot's left, Y is up and the origin is on the ground under
  * the main wheels. Like the repo's other taildraggers the airframe is authored in its flight datum
- * (thrust line y 1.58, wing reference (0, 1.08, 0), pilot eye (0, 2.28, 0.05) in interior.json)
+ * (thrust line y 1.58, wing reference (0, 1.08, 0), pilot eye (0, 2.35, 0.05) in interior.json)
  * and then posed rigidly in the real three-point attitude: pitched GROUND_ANGLE (13°) nose-up
  * about X and lifted so both main tyres and the short tail wheel touch the ground, with the
  * propeller hub 2.43 m up (the published 13 ft 4.5 in tail-down height to the upright blade tip).
@@ -70,7 +70,7 @@ const lacquer = mat('aluminium-lacquer', '#c2c7cb', 0.5, 0.42);
 const red = mat('signal-red-paint', '#b81d18', 0.12, 0.38);
 const olive = mat('olive-drab', '#4d5235', 0.04, 0.8);
 const dark = mat('cockpit-charcoal', '#172026', 0.05, 0.78);
-const green = mat('interior-green', '#53624a');
+const green = mat('interior-green', '#5b6846');
 const rubber = mat('rubber', '#16191a', 0, 0.9);
 const white = mat('ivory-markings', '#ecebe3', 0.02, 0.45);
 const blue = mat('instrument-sky', '#33729c');
@@ -403,7 +403,7 @@ function wheelGeometry(profile, center, sides = 28) {
 // ------------------------------------------------------------------------------ fuselage
 const SILL = 2.07;
 // The cockpit opening, windscreen, panel and gunsight sit 0.25 m further aft than the first
-// fit: the 3-view puts the windscreen base at about z 0.82 (it was 1.1). The pilot eye is unchanged.
+// fit: the 3-view puts the windscreen base at about z 0.82 (it was 1.1).
 const COCKPIT = { front: 0.83, rear: -0.95 };
 const SIDES = 40;
 // Stations, tail to nose: z, top, bottom, half width, height of the widest line, superellipse
@@ -1873,6 +1873,9 @@ function mustang() {
   const interior = addInterior(g, interiorLayout, {
     // Sidewall fittings follow the inner skin, including the narrowing below the canopy rail.
     cabinWidth: (y, z) => halfWidth(station(z), y, -0.018),
+    sill: SILL,
+    // The deck ahead of the cockpit, where the panel hood meets it under the windscreen.
+    deckTop: (x, z) => topAt(station(z), x),
     group,
     box,
     rod,
