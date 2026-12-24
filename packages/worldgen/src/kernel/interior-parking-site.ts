@@ -318,7 +318,10 @@ function doorCandidates(
       return { wall, score: gap * 6 - Math.min(wall.length, 60) * 0.25 };
     })
     .sort((a, b) => a.score - b.score || a.wall.edge - b.wall.edge);
-  return [...doors.slice(0, 2), ...ranked.slice(0, 4).map(({ wall }) => door(wall, wall.length / 2))];
+  return [
+    ...doors.slice(0, 2),
+    ...ranked.slice(0, 4).map(({ wall }) => door(wall, wall.length / 2)),
+  ];
 }
 
 /**
