@@ -17,12 +17,13 @@ const colors = {
 
 /** Where the leading edge is at `s` of the half span, and how deep the sail is behind it. */
 const leading = (s) => [HALF_SPAN * s, 2.27 + 0.18 * s, 1.34 - 2.5 * s - 0.12 * s * s];
-const chord = (s) => 2.66 * (1 - s) ** 0.92 + 0.62 * Math.min(1, s * 1.4) * (1 - 0.35 * s ** 6);
+const chord = (s) =>
+  2.66 * Math.pow(1 - s, 0.92) + 0.62 * Math.min(1, s * 1.4) * (1 - 0.35 * Math.pow(s, 6));
 /** Height of the upper surface over the chord line, as a share of the chord. */
 const upper = (c) =>
   c < 0.26
-    ? 0.115 * Math.sin((Math.PI / 2) * (c / 0.26)) ** 0.62
-    : 0.115 * (1 - ((c - 0.26) / 0.74) ** 1.7);
+    ? 0.115 * Math.pow(Math.sin((Math.PI / 2) * (c / 0.26)), 0.62)
+    : 0.115 * (1 - Math.pow((c - 0.26) / 0.74, 1.7));
 const lower = (c) => 0.012 * Math.sin(Math.PI * c) - 0.02 * Math.sin(Math.PI * Math.min(1, c * 3));
 
 /** A point of the sail: `s` along the half span, `c` along the chord. */
@@ -100,7 +101,8 @@ export function frame() {
 /** The straps from the keel to each harness, and the pilot's instrument on its downtube. */
 export function harness(hangs) {
   for (const [x, y, z] of hangs) {
-    tube(rubber, colors.strap, [x * 0.12, 2.17, 0.02], [x, y + 0.42, z + 0.02], 0.011, 5);
+    // Both straps start inside the keel tube, however far to the side the harness hangs.
+    tube(rubber, colors.strap, [x * 0.02, 2.2, 0.02], [x, y + 0.42, z + 0.02], 0.011, 5);
     box(alloy, colors.bright, [x, y + 0.42, z + 0.02], [0.05, 0.07, 0.03]);
     for (const reach of [0.2, -0.16])
       tube(rubber, colors.strap, [x, y + 0.42, z + 0.02], [x, y + 0.12, z + reach], 0.009, 5);

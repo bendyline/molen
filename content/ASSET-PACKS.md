@@ -52,6 +52,16 @@ runs again when their compiled code differs (`scripts/asset-engine.mjs`). Six la
 statues from `packages/figures` this way, through `worldgen-authored-places`. Rebuild the packages
 before `pnpm assets:build` so the job runs the new code.
 
+Two things that cannot change a GLB do not change the name either:
+
+- **Files a generator only writes.** A generator that writes a file among the source data, such as
+  the hang glider's `entity.types.json`, lists it in its job's `writeOnly`. No job may read it:
+  `pnpm assets:pack` fails when a job record shows one did. Most aircraft and vehicle generators
+  read the definition they write, so theirs stay inputs.
+- **Line endings.** A text file with CRLF hashes as the same file with LF, in the name, in the job
+  records' dependencies and in `pnpm content`'s step records. Binary files (those with a NUL in their
+  first 8,000 bytes, as Git decides it) hash byte for byte.
+
 ## Get the GLBs
 
 ### Model review images
