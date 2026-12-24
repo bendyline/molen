@@ -281,6 +281,12 @@ import {
   EarthLandmarkScenes,
 } from './dioramas';
 import { leaveDisposedShell } from './disposed-shell';
+import {
+  type EarthEmitterCraft,
+  EarthEmitterDirector,
+  type EarthEmitters,
+  earthEmitterBudget,
+} from './emitters';
 import { createEarthFleet, createEarthHarborFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
@@ -1684,10 +1690,15 @@ export interface EarthView {
   readonly overrides: EarthOverrides;
   /**
    * Gates, turn signs and landing targets laid over the map, reported as the viewer passes them
-   * (`coursecrossing`): a slalom, a circuit, air race pylons, a landing circle. Drawn only: they
-   * are not solid and change nothing on the map. The rules are the host's.
+   * (`coursecrossing`): a slalom, a circuit, air race pylons, a landing circle. Only barriers are
+   * solid, and nothing on the map changes. The rules are the host's.
    */
   readonly courses: EarthCourses;
+  /**
+   * Smoke, fire and water the host lets out, from a place on the map or from the craft the viewer
+   * is in: a column of smoke, a display aircraft's trail, a tanker's drop. Drawn only.
+   */
+  readonly emitters: EarthEmitters;
   /**
    * Chairlifts, gondolas and aerial trams between two places on the map, running and ready to ride
    * (`rides`): towers, ropes, a station with a deck at each end, and carriers going round. Boarding
@@ -5984,6 +5995,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
     });
     disposers.push(() => courses.dispose());
+    // Smoke, fire and water a host lets out (emitters.ts), on the same root.
+    const emitters = new EarthEmitterDirector({
+      prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+      onError: (error) => {
+        if (!disposed) report(error, 'emitter');
+      },
+    });
+    disposers.push(() => emitters.dispose());
     // Chairlifts and cable cars a host lays over the map (cableways.ts), on the same root.
     const cableways = new EarthCablewayDirector({
       prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
@@ -6705,6 +6724,57 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (listeners.coursecrossing.size > 0)
         for (const crossing of courses.watch(courseViewer(current)))
           emit('coursecrossing', crossing);
+    };
+
+    /** The craft the viewer is in, as smoke and water leave it: from the tail, and from below. */
+    const emitterCraft = (current: EarthStack): EarthEmitterCraft | undefined => {
+      if (mode !== 'drive' && mode !== 'fly') return undefined;
+      const id = mode === 'drive' ? current.vehicles?.mountedId : current.aircraft?.mountedId;
+      const at = id !== undefined ? current.world.get(id, Transform) : undefined;
+      if (id === undefined || at === undefined) return undefined;
+      const spec = current.world.get(id, Aircraft)?.spec;
+      const [, middle, forward] = spec?.centerOfMass ?? [0, 0.4, 0];
+      const point = (y: number, z: number): [number, number, number] =>
+        vehicleLocalPoint(at, [0, y, z]);
+      return {
+        id,
+        tail: point(middle, forward - (spec !== undefined ? spec.length * 0.55 : 2)),
+        belly: point(spec !== undefined ? 0 : 0.5, forward),
+        velocity: current.world.get(id, AircraftState)?.velocity ?? [
+          Math.sin(current.vehicles?.heading ?? 0) * (current.vehicles?.speed ?? 0),
+          0,
+          -Math.cos(current.vehicles?.heading ?? 0) * (current.vehicles?.speed ?? 0),
+        ],
+      };
+    };
+    const emitterCamera = {
+      position: new THREE.Vector3(),
+      right: new THREE.Vector3(),
+      up: new THREE.Vector3(),
+    };
+    const updateEmitters = (current: EarthStack, dt: number): void => {
+      if (emitters.idle) return;
+      const root = current.stream.object;
+      root.worldToLocal(emitterCamera.position.setFromMatrixPosition(renderer.camera.matrixWorld));
+      emitterCamera.right.setFromMatrixColumn(renderer.camera.matrixWorld, 0);
+      emitterCamera.up.setFromMatrixColumn(renderer.camera.matrixWorld, 1);
+      const wind = weather?.atmosphere?.windVelocity;
+      emitters.update(
+        {
+          root,
+          toWorld,
+          surfaceHeight: (x, z) => {
+            const ground = groundHeight(x, z);
+            const water = waterSurfaceAt(x, z);
+            return water == null ? ground : Math.max(water, ground ?? water);
+          },
+          wind: wind !== undefined ? [wind[0] ?? 0, wind[1] ?? 0, wind[2] ?? 0] : [0, 0, 0],
+          craft: emitterCraft(current),
+          camera: emitterCamera,
+          budget: earthEmitterBudget(level, lowMemory),
+        },
+        dt,
+      );
     };
 
     /** The frame event's view of the viewer. */
@@ -8813,6 +8883,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             now,
           });
         updateCourses(current, dt);
+        updateEmitters(current, dt);
         if (listeners.frame.size > 0) emit('frame', frameState(current, dt, now));
         // The walker's arrival and building (walker.whenPlaced, the buildingchange event).
         if (walkerPlaced.waiting && walkerApi.ready) walkerPlaced.settle(walkerApi.pose());
@@ -9532,6 +9603,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       dioramas: dioramaDirector,
       overrides: overridesApi,
       courses,
+      emitters,
       cableways,
       buildingAt({ latitude, longitude, radius = 6 }) {
         const [x, z] = toWorld(latitude, longitude);

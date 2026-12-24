@@ -623,19 +623,27 @@ their existing choice of style. A host map override keeps its own identity and c
 ### Architectural styles by place
 
 A family says what a region's houses are made of. The streets of its towns are of their period and
-their city: Haussmann's Paris, the Gründerzeit blocks of Vienna, Georgian and Victorian Dublin,
-Chicago's commercial fronts, Singapore's shophouses. The architectural catalog has 86 such styles
+their city: Haussmann's Paris, the Gründerzeit blocks of Vienna, Chicago's commercial fronts, San
+Francisco's bay windows, Lima's box balconies, Jeddah's lattice houses, Yerevan's tuff, Singapore's
+shophouses, Hong Kong's walk-ups. The architectural catalog has 104 such styles
 (`molen.worldgen.world.*`), from the Italian palazzo and the classical exchange to Art Deco,
-panel housing, Brutalism and the glass tower, each with its own ornament, and says in what
-proportion they stand where:
+panel housing, Brutalism and the glass tower, each with its own ornament. It says in what
+proportion they stand in 74 regions and round some 1,000 cities and towns. Those take in 453 of the
+547 cities outside Europe that GeoNames gives a million people; the others, 79 of them in China, read
+their region's:
 
 - `styleMixes` gives a place its shares. A mix names atlas `regions`, or `places`: circles on the
   globe (`at: [longitude, latitude]`, `reach` in meters) for a city whose streets differ from its
-  region's. Where circles overlap, the city nearest for its reach answers. `tables` holds the
+  region's. Where circles overlap, the city nearest for its reach answers. A place's `centre`, in
+  meters, is the part of the circle that is downtown whatever the map shows. `tables` holds the
   shares by kind of building, and `local` lists the region's own family styles, which every table
   may give a share to under the name `local`.
 - `stylePlans` says which buildings read which table, once for many places: a list of rules, each
-  with the `when` of a style rule and the `shares` of the tables it draws on.
+  with the `when` of a style rule and the `shares` of the tables it draws on. The catalog has three:
+  one for regions whose larger buildings are built like their houses, one for the others, and one
+  for those where an ordinary block of flats is a tower.
+- `styleStoreys` says how high each style was built. A plan's rule may name the `storeys` it is for,
+  and then draws only on styles that reach them, so a tower of thirty floors is never a shophouse.
 
 The two together are weighted style rules, read ahead of the family's own. What none of them
 matches falls through to the family, so a village stays in its region's houses. A catalog without
@@ -645,8 +653,12 @@ style the pack does not have are errors.
 Most of the shares apply in a dense town centre, which the Earth binding reads off the map: a
 building has the `setting` `core` where 42% or more of the ground round it, itself left out, is
 built on, never below 28%, and by its own draw between. The densest block beside it counts at 80%
-of its worth, so a front on a square or a quay belongs to the centre behind it. In the bundled catalog a core's blocks,
-rows and public buildings are in named styles by share; outside it blocks of flats, tall and
+of its worth, so a front on a square or a quay belongs to the centre behind it. That needs a map
+with the buildings on it, and much of Delhi, Dakar or Bamako has none. Inside a place's `centre` the
+`setting` is `downtown` and the map is not asked, and the shops and row houses invented for unmapped
+lots there are in the city's styles too, at their height. Those lots are laid out as rows on the
+street, not as houses in yards, whatever the region's own `lots` say. In the bundled catalog the blocks,
+rows and public buildings of both are in named styles by share; outside them blocks of flats, tall and
 public buildings and two rows in five are, and detached houses stay the family's. Buildings the
 map gives a use (a bank, a hotel, a museum, a ministry) are built in the place's styles too; a
 station, a mall or a sports hall keeps an exterior of its own.
@@ -656,7 +668,9 @@ buildings are comes from a census where an open one was read (the 2021 EU census
 Europe, the American Community Survey for the United States) and is a judgement elsewhere. Which
 styles each period built there is a judgement from the general literature; no survey counts
 buildings by style. In the engine repository both are in
-`content/ecology/source/architecture-mix.mjs`, with the source of each figure beside it.
+`content/ecology/source/architecture-mix.mjs` and, for groups of cities outside Europe,
+`architecture-mix-cities.mjs` beside it, with the source of each figure. City positions there are
+OpenStreetMap's (ODbL) and populations, which set how far a centre reaches, are GeoNames' (CC BY 4.0).
 
 ```json
 {
@@ -665,7 +679,7 @@ buildings by style. In the engine repository both are in
       "id": "my.plan",
       "rules": [
         {
-          "when": { "setting": ["core"], "areaMin": 60 },
+          "when": { "setting": ["core", "downtown"], "areaMin": 60 },
           "shares": { "centre": 1 },
           "local": "flats"
         }
@@ -676,7 +690,7 @@ buildings by style. In the engine repository both are in
     {
       "id": "my.lyon",
       "title": "Lyon",
-      "places": [{ "title": "Lyon", "at": [4.835, 45.76], "reach": 6000 }],
+      "places": [{ "title": "Lyon", "at": [4.835, 45.76], "reach": 6000, "centre": 1200 }],
       "plan": "my.plan",
       "tables": {
         "centre": { "molen.worldgen.world.haussmann": 60, "local": 40 }

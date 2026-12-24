@@ -17,7 +17,7 @@ export interface SelectionWhen {
   /** Match the surrounding label; the word `none` matches an absent context. */
   contextClass?: string[];
   notContextClass?: string[];
-  /** Match how built-up the surroundings are (`BuildingRequest.setting`), e.g. `core`. */
+  /** Match how built-up the surroundings are (`BuildingRequest.setting`), e.g. `core`, `downtown`. */
   setting?: string[];
   /** Footprint area bounds in m². */
   areaMin?: number;
@@ -84,7 +84,7 @@ export const whenSchema: z.ZodType<SelectionWhen> = z.strictObject({
   notContextClass: labelList.describe('Reject when the surrounding label matches.').optional(),
   setting: labelList
     .describe(
-      "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches.",
+      "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches.",
     )
     .optional(),
   areaMin: nonnegative.describe('Minimum footprint area in m².').optional(),

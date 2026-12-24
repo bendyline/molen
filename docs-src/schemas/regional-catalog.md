@@ -821,7 +821,7 @@ Composable ecological and architectural channels with explicit dependency versio
                         "type": "string",
                         "minLength": 1
                       },
-                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -2204,6 +2204,12 @@ Composable ecological and architectural channels with explicit dependency versio
                   "exclusiveMinimum": 0,
                   "maximum": 100000,
                   "description": "Meters around it."
+                },
+                "centre": {
+                  "description": "Meters around it that are downtown (a style rule's `setting` of `downtown`) however few of their buildings the map has. Omitted, only built-up ground makes a centre.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 20000
                 }
               },
               "required": [
@@ -2331,7 +2337,7 @@ Composable ecological and architectural channels with explicit dependency versio
                         "type": "string",
                         "minLength": 1
                       },
-                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -2426,6 +2432,12 @@ Composable ecological and architectural channels with explicit dependency versio
                   },
                   "description": "How much a building draws from each of a mix's tables; `local` is its region's own family. A rule none of whose tables a mix has is not read."
                 },
+                "storeys": {
+                  "description": "Draw only on styles built at least this many storeys high, by `styleStoreys`. A rule this leaves nothing of is not read.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
                 "local": {
                   "type": "string",
                   "minLength": 1,
@@ -2447,6 +2459,19 @@ Composable ecological and architectural channels with explicit dependency versio
           "rules"
         ],
         "additionalProperties": false
+      }
+    },
+    "styleStoreys": {
+      "description": "The most storeys a style was built to, by archstyle id, for a plan rule's `storeys`. A style with no entry is built to any height.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
       }
     },
     "animals": {

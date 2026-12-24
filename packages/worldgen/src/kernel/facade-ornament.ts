@@ -763,6 +763,13 @@ function chosenBays(count: number, every: number): number[] {
   return bays.filter((bay) => bay >= 0 && bay < count);
 }
 
+/** Lines between bays, every `every` from both ends of a front, so that each end has one. */
+function bothEnds(count: number, every: number): number[] {
+  const lines = new Set<number>();
+  for (let index = 0; index <= count / 2; index += every) lines.add(index).add(count - index);
+  return [...lines].sort((a, b) => a - b);
+}
+
 /** Storeys a front dresses: [index, floor height above ground, storey height]. */
 function storeysOf(edge: Edge, input: FacadeInput): [number, number, number][] {
   const from = input.from;
@@ -781,33 +788,68 @@ interface OrielPlan {
   depth: number;
 }
 
+/** The bays oriels stand in, before anything in their way is asked about. */
+const orielBays = (count: number, every: number): number[] => chosenBays(count, Math.max(every, 2));
+
+/**
+ * Where a front's door stands along its wall, if not in the middle. With oriels from the ground it
+ * is in the window bay nearest the middle that none of them has; in a front of two windows, as on
+ * most of the world's row houses, it is in one bay and leaves the other its window. In the middle
+ * it took both. A front made round its middle (a portico, a pediment, a shaped gable) keeps it.
+ */
+export function doorBesideWindows(
+  edge: Edge,
+  input: FacadeInput,
+  picks: OrnamentPicks,
+): number | undefined {
+  const { count, start, width } = baysOf(edge, input);
+  const oriels = picks.oriels ? picks.spec.oriels : undefined;
+  const ground = oriels?.from === 'ground' ? orielBays(count, oriels.every) : [];
+  const centred = picks.portico || picks.pediment || picks.gable;
+  if (ground.length === 0 && (count !== 2 || centred)) return undefined;
+  const taken = new Set(ground);
+  let beside: number | undefined;
+  for (let bay = 0; bay < count; bay++) {
+    if (taken.has(bay)) continue;
+    const center = start + (bay + 0.5) * width;
+    const off = Math.abs(center - edge.length / 2);
+    if (beside === undefined || off < Math.abs(beside - edge.length / 2) - 1e-6) beside = center;
+  }
+  return beside;
+}
+
 function planOriels(edge: Edge, input: FacadeInput, picks: OrnamentPicks): OrielPlan | undefined {
   const spec = picks.spec.oriels;
   if (spec === undefined || !picks.oriels || input.raised === true) return undefined;
   const depth = Math.min(spec.depth, roomInFront(input, edge.key) - 0.05);
   const bays = baysOf(edge, input);
   const storeys = storeysOf(edge, input);
-  const first = spec.from === 'ground' ? 0 : 1;
   const last = storeys.length - 1;
-  if (depth < 0.3 || bays.count < 1 || last < first || bays.width < 1.9) return undefined;
-  const [, y0] = storeys[first] as [number, number, number];
-  const chosen = chosenBays(bays.count, Math.max(spec.every, 2)).filter((bay) => {
-    const s0 = bays.start + bay * bays.width,
-      s1 = s0 + bays.width;
-    const door = input.entranceReservation;
-    if (first === 0 && door?.edge === edge.key && s1 > door.start - 0.3 && s0 < door.end + 0.3)
-      return false;
-    if (first === 0 && behindShop(input, edge, s0, s1)) return false;
-    return !input.structuralOpenings?.some(
-      (o) =>
-        o.edge === edge.key &&
-        o.top > y0 - 0.5 &&
-        s1 > (o.start ?? 0) - 0.3 &&
-        s0 < (o.end ?? edge.length) + 0.3,
-    );
-  });
-  if (chosen.length === 0) return undefined;
-  return { bays: new Set(chosen), first, last, depth };
+  if (depth < 0.3 || bays.count < 1 || bays.width < 1.9) return undefined;
+  const free = (first: number): number[] => {
+    const [, y0] = storeys[first] as [number, number, number];
+    return orielBays(bays.count, spec.every).filter((bay) => {
+      const s0 = bays.start + bay * bays.width,
+        s1 = s0 + bays.width;
+      const door = input.entranceReservation;
+      if (first === 0 && door?.edge === edge.key && s1 > door.start - 0.3 && s0 < door.end + 0.3)
+        return false;
+      if (first === 0 && behindShop(input, edge, s0, s1)) return false;
+      return !input.structuralOpenings?.some(
+        (o) =>
+          o.edge === edge.key &&
+          o.top > y0 - 0.5 &&
+          s1 > (o.start ?? 0) - 0.3 &&
+          s0 < (o.end ?? edge.length) + 0.3,
+      );
+    });
+  };
+  // Over a shop or a door that leaves no room beside it, those meant for the ground start above.
+  for (let first = spec.from === 'ground' ? 0 : 1; first <= Math.min(1, last); first++) {
+    const chosen = free(first);
+    if (chosen.length > 0) return { bays: new Set(chosen), first, last, depth };
+  }
+  return undefined;
 }
 
 /** The head of a floor's windows, by which floor it is. */
@@ -1244,9 +1286,9 @@ function buildOrder(front: Front): void {
   const y1 = front.top;
   const plinth = Math.min(0.5, w * 0.7),
     capital = Math.min(0.75, w * 0.95);
-  const every = carver.spread(spec.every, (n) => Math.floor(bays.count / n) + 1, ORDER_COST);
+  const every = carver.spread(spec.every, (n) => bothEnds(bays.count, n).length, ORDER_COST);
   if (every === undefined) return;
-  for (let index = 0; index <= bays.count; index += every) {
+  for (const index of bothEnds(bays.count, every)) {
     const s = Math.max(
       w / 2 + 0.08,
       Math.min(front.edge.length - w / 2 - 0.08, bays.start + index * bays.width),
@@ -1463,11 +1505,11 @@ function buildPiers(front: Front): void {
   const top = edge.top + (edge.flatTop ? parapet + spec.crown : 0);
   const every = carver.spread(
     Math.max(spec.every, Math.ceil(bays.count / 40)),
-    (n) => Math.floor(bays.count / n) + 1,
+    (n) => bothEnds(bays.count, n).length,
     top > edge.top + 0.05 ? 32 : 12,
   );
   if (every === undefined) return;
-  for (let index = 0; index <= bays.count; index += every) {
+  for (const index of bothEnds(bays.count, every)) {
     const s = Math.max(w / 2, Math.min(edge.length - w / 2, bays.start + index * bays.width));
     let y0 = input.from ?? input.base;
     if (taken(front, s - w / 2, s + w / 2, y0, edge.top)) {

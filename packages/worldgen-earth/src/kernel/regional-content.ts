@@ -113,6 +113,11 @@ export interface RegionalStylePlan {
      * is the region's own construction family. A rule none of whose tables a mix has is not read.
      */
     shares: Record<string, number>;
+    /**
+     * Draw only on styles built at least this many storeys high (`RegionalCatalogDoc.styleStoreys`;
+     * one with no entry is built to any height). A rule this leaves nothing of is not read.
+     */
+    storeys?: number;
     /** The entry of the mix's `local` that stands for the region's own family here. */
     local: string;
   }>;
@@ -129,8 +134,12 @@ export interface RegionalStyleMix {
   title: string;
   /** Architectural atlas region IDs it answers for. Each region has one mix at most. */
   regions?: string[];
-  /** Cities it answers for ahead of any region: `[longitude, latitude]` and meters around it. */
-  places?: Array<{ title: string; at: [number, number]; reach: number }>;
+  /**
+   * Cities it answers for ahead of any region: `[longitude, latitude]` and meters around it.
+   * Within `centre` meters the ground is downtown however few of its buildings the map has
+   * (`RegionalEnvironment.downtownAt`).
+   */
+  places?: Array<{ title: string; at: [number, number]; reach: number; centre?: number }>;
   /** The `RegionalStylePlan` that says which buildings read which table. */
   plan: string;
   /** Weights by archstyle id, per table; `local` is the region's own family. */
@@ -160,6 +169,8 @@ export interface RegionalCatalogDoc {
   styleMixes?: RegionalStyleMix[];
   /** The conditions those mixes share. */
   stylePlans?: RegionalStylePlan[];
+  /** The most storeys a style was built to, by archstyle id, for a plan rule's `storeys`. */
+  styleStoreys?: Record<string, number>;
   /** Bind architecture to this style-pack identity. Other hosts omit this whole module. */
   stylePack?: string;
 }
@@ -194,6 +205,7 @@ export interface RegionalLibrary {
   readonly waters: ReadonlyMap<string, RegionalWater>;
   readonly styleMixes: ReadonlyMap<string, RegionalStyleMix>;
   readonly stylePlans: ReadonlyMap<string, RegionalStylePlan>;
+  readonly styleStoreys: ReadonlyMap<string, number>;
   select(context: RegionalContext): RegionalSelection;
 }
 
@@ -300,6 +312,7 @@ export function createRegionalLibrary(
   const waters = new Map<string, RegionalWater>();
   const styleMixes = new Map<string, RegionalStyleMix>();
   const stylePlans = new Map<string, RegionalStylePlan>();
+  const styleStoreys = new Map<string, number>();
   for (const doc of ordered) {
     const replaced = new Set<string>();
     const local = new Set<string>();
@@ -338,6 +351,9 @@ export function createRegionalLibrary(
     for (const water of doc.waters ?? []) insert(water, waters);
     for (const mix of doc.styleMixes ?? []) insert(mix, styleMixes);
     for (const plan of doc.stylePlans ?? []) insert(plan, stylePlans);
+    // Catalogs come in dependency order: the one that builds on another has the last word.
+    for (const [style, storeys] of Object.entries(doc.styleStoreys ?? {}))
+      styleStoreys.set(style, storeys);
     for (const override of doc.overrides)
       if (!replaced.has(override)) throw new Error(`Unused regional override: ${override}`);
   }
@@ -469,6 +485,7 @@ export function createRegionalLibrary(
     waters,
     styleMixes,
     stylePlans,
+    styleStoreys,
     select(context) {
       const selection: RegionalSelection = {};
       for (const profile of sorted) {

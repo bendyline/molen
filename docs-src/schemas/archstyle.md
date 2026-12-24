@@ -691,7 +691,7 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                       "type": "string",
                       "minLength": 1
                     },
-                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                   },
                   "areaMin": {
                     "type": "number",
@@ -1060,7 +1060,7 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                       "type": "string",
                       "minLength": 1
                     },
-                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                    "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                   },
                   "areaMin": {
                     "type": "number",
@@ -1230,6 +1230,14 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "description": "Parapet thickness in meters."
+                  },
+                  "of": {
+                    "type": "string",
+                    "enum": [
+                      "trim",
+                      "wall"
+                    ],
+                    "description": "What its faces are made of: the trim (default), or the wall carried on up under a coping of trim."
                   }
                 },
                 "required": [
@@ -1344,7 +1352,7 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                         "type": "string",
                         "minLength": 1
                       },
-                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -1507,7 +1515,7 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                         "type": "string",
                         "minLength": 1
                       },
-                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                      "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
                     },
                     "areaMin": {
                       "type": "number",
@@ -3295,7 +3303,7 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                   "type": "string",
                   "minLength": 1
                 },
-                "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
               },
               "areaMin": {
                 "type": "number",

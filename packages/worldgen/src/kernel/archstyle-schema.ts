@@ -124,6 +124,12 @@ const roofChoice = z.strictObject({
     .strictObject({
       height: range('parapet height in meters'),
       thickness: z.number().positive().describe('Parapet thickness in meters.').default(0.3),
+      of: z
+        .enum(['trim', 'wall'])
+        .describe(
+          'What its faces are made of: the trim (default), or the wall carried on up under a coping of trim.',
+        )
+        .optional(),
     })
     .describe('Flat roofs only.')
     .optional(),

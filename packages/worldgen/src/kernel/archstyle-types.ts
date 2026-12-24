@@ -96,7 +96,8 @@ export interface ArchRoofChoice {
   lowerPitchDeg?: NumberRange;
   overhang?: NumberRange;
   ridge?: 'long-axis' | 'short-axis';
-  parapet?: { height: NumberRange; thickness: number };
+  /** `of`: what its faces are made of (default `trim`); its coping is always trim. */
+  parapet?: { height: NumberRange; thickness: number; of?: 'trim' | 'wall' };
   shedDirection?: 'downhill' | 'random' | 'long-axis';
 }
 

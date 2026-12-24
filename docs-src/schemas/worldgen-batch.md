@@ -2715,7 +2715,7 @@ A serialized generation request: labeled building outlines, optional labeled pol
                   "type": "string",
                   "minLength": 1
                 },
-                "description": "Match how built-up the surroundings are: 'core' is a dense town centre. A building with no setting never matches."
+                "description": "Match how built-up the surroundings are: 'core' is a dense town centre, 'downtown' the middle of a city a catalog lists. A building with no setting never matches."
               },
               "areaMin": {
                 "type": "number",

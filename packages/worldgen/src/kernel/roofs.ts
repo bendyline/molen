@@ -850,6 +850,8 @@ export function buildWingRoof(
 export interface ParapetSpec {
   height: number;
   thickness: number;
+  /** What its faces are made of (default `trim`); its coping is always trim. */
+  of?: 'trim' | 'wall';
 }
 
 /** Flat cap over the whole outline at `eave`, with an optional parapet ring. */
@@ -876,6 +878,7 @@ export function buildFlatRoof(
   if (!ok) return false;
   if (parapet === undefined || tier >= 2) return true;
   const trim = surfaces.trim;
+  const face = parapet.of === 'wall' ? surfaces.wall : trim;
   const top = eave + parapet.height;
   const inner = offsetRing(outline, -parapet.thickness);
   for (let index = 0; index < outline.length; index++) {
@@ -888,8 +891,8 @@ export function buildFlatRoof(
     const length = Math.hypot(dx, dz) || 1;
     const outward: Vec3 = [dz / length, 0, -dx / length];
     out.addQuad(
-      trim.slot,
-      trim.ref,
+      face.slot,
+      face.ref,
       [
         [a[0], eave, a[1]],
         [b[0], eave, b[1]],
@@ -903,11 +906,11 @@ export function buildFlatRoof(
         [length, parapet.height],
         [0, parapet.height],
       ],
-      trim.color,
+      face.color,
     );
     out.addQuad(
-      trim.slot,
-      trim.ref,
+      face.slot,
+      face.ref,
       [
         [ia[0], eave, ia[1]],
         [ib[0], eave, ib[1]],
@@ -921,7 +924,7 @@ export function buildFlatRoof(
         [length, parapet.height],
         [0, parapet.height],
       ],
-      trim.color,
+      face.color,
     );
     out.addQuad(
       trim.slot,

@@ -139,7 +139,7 @@ export interface RecipeRoof {
   ridge: 'long-axis' | 'short-axis';
   perWing: boolean;
   complexFootprint: 'flat' | 'wings';
-  parapet?: { height: number; thickness: number };
+  parapet?: { height: number; thickness: number; of?: 'trim' | 'wall' };
   shedDirection: 1 | -1;
   shedDownhill: boolean;
   dormers?: { perRidgeMeters: number; style: 'gable' | 'shed' };
@@ -538,6 +538,7 @@ export function resolveBuildingRecipe(
             sampleRange(choice.parapet.height, unit01(roofSeed, 4)),
           ),
           thickness: choice.parapet.thickness,
+          ...(choice.parapet.of !== undefined ? { of: choice.parapet.of } : {}),
         }
       : undefined;
   const roof: RecipeRoof = {

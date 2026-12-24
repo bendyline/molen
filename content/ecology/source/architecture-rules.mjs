@@ -10,10 +10,16 @@
  * building reads a table; elsewhere it is the blocks of flats, the tall, the public and the rows,
  * and houses stay their family's.
  *
+ * The middle of a city that lists a `centre` is `downtown`: it reads the core's tables, and there
+ * every plot is a shop or a tenement, touching its neighbours or not.
+ *
  * Gotchas:
- * - A small free-standing building in a core is matched only in a town of masonry. The dense suburbs of Japan are as
- *   built-up as an old European centre, and what tells them apart is that their houses stand
- *   clear of each other: a core's plots are read by their party walls, storeys or size.
+ * - A small free-standing building in a core is matched only in a town of masonry. The dense
+ *   suburbs of Japan are as built-up as an old European centre, and what tells them apart is that
+ *   their houses stand clear of each other: a core's plots are read by their party walls, storeys
+ *   or size.
+ * - A slim tall building has too little ground to be read as a tower, so the bands for tall
+ *   buildings come first and name the `storeys` a style must have been built to.
  * - `local` is the region's family. A mix of regions of several families is written once per
  *   family, since a mix names its local styles.
  */
@@ -42,7 +48,7 @@ export function mixTable(mix, kind, setting) {
 /** A table's style by its archstyle id: a world style, or a named precedent of the style catalog. */
 const styleId = (style) => precedentStyles[style] ?? worldStyleId(style);
 
-/** A table for the catalog: percent to a tenth, largest first, without what nobody would see. */
+/** A table for the catalog: whole percents, largest first, without what nobody would see. */
 function written(table) {
   const sum = Object.values(table).reduce((total, share) => total + share, 0);
   const kept = Object.entries(table).filter(([, share]) => share / sum >= LEAST_SHARE);
@@ -52,7 +58,7 @@ function written(table) {
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
       .map(([style, share]) => [
         style === 'local' ? style : styleId(style),
-        Math.round((1000 * share) / total) / 10,
+        Math.round((100 * share) / total),
       ]),
   );
 }
@@ -77,29 +83,106 @@ export function mixTables(mix) {
 export const LOCAL_TYPES = ['tower', 'civic', 'commercial', 'attached', 'apartments', 'detached'];
 
 /**
- * Which buildings read which table. Two plans differ where family rules do: in a town of the
- * older kind (`traditional`) a tower starts higher, and an unexplained large footprint is a block
- * of flats, not a shop or an office.
+ * The kinds of town. They differ where family rules do: in a town of the older kind
+ * (`traditional`) a tower starts higher, and an unexplained large footprint is a block of flats,
+ * not a shop or an office. `highrise` towns build their flats as slim towers: of ten buildings of
+ * nine storeys or more in São Paulo or Istanbul four are towers, where in Barcelona or Paris they
+ * are the tallest of the ordinary blocks.
  */
-export function stylePlan(traditional, kit) {
+export const STYLE_PLANS = {
+  traditional: { title: 'Towns built in masonry', traditional: true, highrise: false },
+  highrise: { title: 'Towns of masonry with towers of flats', traditional: true, highrise: true },
+  modern: { title: 'Towns built since steel and concrete', traditional: false, highrise: true },
+};
+
+/** Families of masonry towns that build high. */
+const HIGHRISE_FAMILIES = [
+  'anatolian',
+  'andean',
+  'arid',
+  'brazilian',
+  'latin',
+  'levantine',
+  'sahelian',
+  'southern_cone',
+];
+
+/** The plan of a family's towns. */
+export const stylePlanOf = (family) =>
+  family.urban !== 'traditional'
+    ? 'modern'
+    : HIGHRISE_FAMILIES.includes(family.id)
+      ? 'highrise'
+      : 'traditional';
+
+/** Which buildings read which table, in a kind of town (`STYLE_PLANS`). */
+export function stylePlan({ traditional, highrise }, kit) {
   const { classes, untyped, attachedLabel, towerArea } = kit;
   const large = traditional ? 'apartments' : 'commercial';
   const residential = [...classes.detached, ...classes.attached];
   // Everything whose use has a building type of its own, which a party wall does not change.
   const special = [...classes.civic, ...classes.industrial, ...classes.farm, ...classes.worship];
   const apart = ['industrial', 'farmyard', 'railway', 'port', ...kit.civicLand, ...kit.parkLand];
-  const rule = (shares, local, when) => ({
+  const rule = (shares, local, when, storeys) => ({
     when,
     shares: typeof shares === 'string' ? { [shares]: 1 } : shares,
+    ...(storeys !== undefined ? { storeys } : {}),
     local,
   });
-  const core = (shares, local, when) => rule(shares, local, { setting: ['core'], ...when });
+  const DENSE = ['core', 'downtown'];
+  const core = (shares, local, when) => rule(shares, local, { setting: DENSE, ...when });
+  // Buildings of flats or offices in bands of height, tallest first: `[storeys, meters, share of
+  // them that is a tower's]`. Where few flats are towers, those are told by their size alone.
+  const bands = [
+    [14, 45, 0.7],
+    [9, 30, 0.4],
+    [6, 21, 0],
+  ];
+  const tall = (setting, table) =>
+    bands.flatMap(([storeys, height, share]) =>
+      [{ levelsMin: storeys }, { heightMin: height }].map((high) =>
+        rule(
+          !highrise || share === 0
+            ? table
+            : { [table]: Math.round((1 - share) * 10) / 10, tower: share },
+          'apartments',
+          {
+            ...setting,
+            class: [
+              ...new Set([
+                ...classes.commercial,
+                ...residential,
+                ...classes.apartments,
+                ...untyped,
+                attachedLabel,
+              ]),
+            ],
+            notClass: special,
+            notContextClass: apart,
+            ...high,
+          },
+          storeys,
+        ),
+      ),
+    );
   const grandBlock = { 'core.grand': 0.5, 'core.block': 0.5 };
   return [
     ...[{ heightMin: traditional ? 50 : 35 }, { levelsMin: traditional ? 15 : 11 }].map((tall) =>
       rule('tower', 'tower', { class: classes.tower, ...tall, areaMin: towerArea }),
     ),
-    // A dense core.
+    ...tall({ setting: DENSE }, 'core.block'),
+    ...tall({}, 'town.block'),
+    // A dense core. A public building of many storeys is an office block with a public name.
+    ...(!highrise
+      ? []
+      : [{ levelsMin: 7 }, { heightMin: 32 }].map((high) =>
+          rule(
+            { 'core.grand': 0.5, 'core.block': 0.5 },
+            'civic',
+            { setting: DENSE, class: classes.civic, areaMin: 150, ...high },
+            7,
+          ),
+        )),
     core('core.grand', 'civic', { class: classes.civic, areaMin: 150 }),
     core('core.grand', 'civic', { class: untyped, contextClass: kit.civicLand, areaMin: 150 }),
     // Banks, head offices, exchanges and grand hotels.
@@ -137,16 +220,14 @@ export function stylePlan(traditional, kit) {
       }),
     ),
     // In a town of masonry what is left is a wing or a court building of its blocks. Elsewhere it
-    // is a house among houses, however close (Tokyo's suburbs), and stays its family's.
-    ...(traditional
-      ? [
-          core('core.row', 'attached', {
-            class: [...residential, ...untyped],
-            notContextClass: apart,
-            areaMin: 60,
-          }),
-        ]
-      : []),
+    // is a house among houses, however close (Tokyo's suburbs), and stays its family's, except
+    // downtown.
+    rule('core.row', 'attached', {
+      setting: traditional ? DENSE : ['downtown'],
+      class: [...residential, ...untyped],
+      notContextClass: apart,
+      areaMin: traditional ? 60 : 35,
+    }),
     // The rest of the town. Half its public buildings and three in five of its rows are plain
     // ones, of no style a passer-by would name.
     rule({ 'town.grand': 0.5, local: 0.5 }, 'civic', { class: classes.civic, areaMin: 300 }),

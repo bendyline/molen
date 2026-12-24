@@ -16,8 +16,21 @@ import {
   architectureLotPlans,
 } from './architecture-lots.mjs';
 import { architectureMixes } from './architecture-mix.mjs';
-import { LOCAL_TYPES, mixTables, stylePlan } from './architecture-rules.mjs';
-import { architectureStyles, worldStyleDocument, worldStyleId } from './architecture-styles.mjs';
+import { cityMixes } from './architecture-mix-cities.mjs';
+import {
+  LOCAL_TYPES,
+  mixTables,
+  STYLE_PLANS,
+  stylePlan,
+  stylePlanOf,
+} from './architecture-rules.mjs';
+import {
+  architectureStyles,
+  precedentStoreys,
+  tallestStoreys,
+  worldStyleDocument,
+  worldStyleId,
+} from './architecture-styles.mjs';
 import { architectureVariants } from './architecture-variants.mjs';
 import { roofTints } from './roof-tones.mjs';
 import { wallTints } from './wall-tones.mjs';
@@ -217,14 +230,20 @@ for (const key of Object.keys(pack.styles))
   if (key.startsWith('molen.worldgen.regional.') || key.startsWith('molen.worldgen.world.'))
     delete pack.styles[key];
 
-/** Weighted material choices, each tinted from its own palette, plus the palettes themselves. */
+/**
+ * Weighted material choices, each tinted from its own palette, plus the palettes themselves. A list
+ * may name one material twice, in two sets of colors (red brick and buff): each keeps its own.
+ */
 function materialChoices(list, prefix, style) {
   const union = [];
+  const uses = new Map();
   const total = list.reduce((sum, entry) => sum + entry.weight, 0);
   const tints = prefix === 'roof' ? roofTints : wallTints;
   const tinted = list.map((entry) => ({ ...entry, colors: tints(entry.colors, entry.material) }));
   const choices = tinted.map((entry) => {
-    const key = `${prefix}_${entry.material}`;
+    const use = (uses.get(entry.material) ?? 0) + 1;
+    uses.set(entry.material, use);
+    const key = `${prefix}_${entry.material}${use > 1 ? `_${use}` : ''}`;
     style.palettes[key] =
       prefix === 'roof' ? palette(entry.colors, roofJitter) : palette(entry.colors);
     // The whole part's palette, for readers that want one answer: every color at the weight it
@@ -891,12 +910,11 @@ for (const entry of architectureStyles) {
 const familyOfRegion = new Map(
   architectureFamilies.flatMap((family) => family.regions.map((region) => [region, family])),
 );
-const stylePlanId = (traditional) =>
-  `molen.worldgen.regional.plan.${traditional ? 'traditional' : 'modern'}`;
-catalog.stylePlans = [true, false].map((traditional) => ({
-  id: stylePlanId(traditional),
-  title: traditional ? 'Towns built in masonry' : 'Towns built since steel and concrete',
-  rules: stylePlan(traditional, {
+const stylePlanId = (name) => `molen.worldgen.regional.plan.${name}`;
+catalog.stylePlans = Object.entries(STYLE_PLANS).map(([name, { title, ...town }]) => ({
+  id: stylePlanId(name),
+  title,
+  rules: stylePlan(town, {
     classes,
     untyped,
     attachedLabel,
@@ -905,7 +923,12 @@ catalog.stylePlans = [true, false].map((traditional) => ({
     towerArea: TOWER_AREA,
   }),
 }));
-catalog.styleMixes = architectureMixes.flatMap((mix) => {
+// How high each style was built, for the plans' rules about tall buildings.
+catalog.styleStoreys = Object.fromEntries([
+  ...architectureStyles.map((entry) => [worldStyleId(entry.id), tallestStoreys(entry)]),
+  ...Object.entries(precedentStoreys),
+]);
+catalog.styleMixes = [...architectureMixes, ...cityMixes].flatMap((mix) => {
   const byFamily = new Map();
   const under = (region) => {
     const family = familyOfRegion.get(region);
@@ -921,14 +944,15 @@ catalog.styleMixes = architectureMixes.flatMap((mix) => {
     ...(regions.length > 0 ? { regions } : {}),
     ...(places !== undefined
       ? {
-          places: places.map(([title, longitude, latitude, km]) => ({
+          places: places.map(([title, longitude, latitude, km, centre]) => ({
             title,
             at: [longitude, latitude],
             reach: km * 1000,
+            ...(centre !== undefined ? { centre: Math.round(centre * 1000) } : {}),
           })),
         }
       : {}),
-    plan: stylePlanId(family.urban === 'traditional'),
+    plan: stylePlanId(stylePlanOf(family)),
     tables: mixTables(mix),
     local: Object.fromEntries(
       LOCAL_TYPES.map((type) => [

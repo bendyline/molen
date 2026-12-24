@@ -61,7 +61,11 @@ export interface InferredBuildingFeature extends TerrainBuildingFeature {
     partyEdges?: number[];
   };
 }
-/** The style of an invented lot: a house in a yard, a house in a row (`terrace`), or a shop. */
+/**
+ * The style of an invented lot: a house in a yard, a house in a row (`terrace`), or a shop. A
+ * style with `lots.levels` of its own is built to those in a row, whatever its block's pattern
+ * says: a city's shophouses among its region's houses.
+ */
 export type InfillStyleAt = (
   point: Vec2,
   use: 'house' | 'terrace' | 'commercial',
@@ -521,7 +525,7 @@ export function inferBuildingFootprints(
               );
           const deep = pattern.depth ?? ROW_DEPTH;
           const blockDepth = deep.min + unit01(blockHash, 3) * (deep.max - deep.min);
-          const tall = pattern.levels ?? ROW_LEVELS;
+          const tall = rowStyle?.lots?.levels ?? pattern.levels ?? ROW_LEVELS;
           const units = Array.from({ length: count }, (_, k) => {
             const unitHash = hashString(`${id}:u${k}`);
             return {

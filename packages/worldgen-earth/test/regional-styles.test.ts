@@ -156,6 +156,31 @@ describe('style mixes', () => {
     expect(rules[1]?.variants).toEqual([{ style: 'own.house', weight: 1 }]);
   });
 
+  it('draws only on styles built as high as the rule asks', () => {
+    const tall = (storeys: number, styleStoreys: ReadonlyMap<string, number>) =>
+      styleMixRules(
+        mix({ tables: { towers: { 'x.a': 60, 'x.b': 30, 'x.any': 10 } } }),
+        {
+          id: 'test.plan',
+          rules: [
+            { when: { class: ['tower'] }, shares: { towers: 1 }, storeys, local: 'flats' },
+            { when: { heightMin: 45 }, shares: { towers: 0.9, local: 0.1 }, local: 'flats' },
+          ],
+        },
+        styleStoreys,
+      ).map((rule) => (rule.variants ?? []).map(({ style }) => style));
+    const built = new Map([
+      ['x.a', 6],
+      ['x.b', 20],
+    ]);
+    // A style with no entry is built to any height, and a rule with no `storeys` asks for none.
+    const every = ['x.a', 'x.b', 'x.any', 'own.flat', 'own.flat.open'];
+    expect(tall(14, built)).toEqual([['x.b', 'x.any'], every]);
+    expect(tall(6, built)[0]).toEqual(['x.a', 'x.b', 'x.any']);
+    // A rule this leaves nothing of is not read, so the next one answers.
+    expect(tall(30, new Map([...built, ['x.any', 6]]))).toEqual([every]);
+  });
+
   it('answers with the city nearest for its reach, then the region, then nothing', () => {
     const only = (style: string) => ({ tables: { blocks: { [style]: 1 }, grand: { [style]: 1 } } });
     const styles = createRegionalStyles(
@@ -163,17 +188,26 @@ describe('style mixes', () => {
         stylePlans: new Map([[PLAN.id, PLAN]]),
         styleMixes: new Map(
           [
-            mix({ id: 'big', places: [{ at: [10, 50], reach: 30_000 }], ...only('x.big') }),
-            mix({ id: 'small', places: [{ at: [10.2, 50], reach: 4000 }], ...only('x.small') }),
+            mix({
+              id: 'big',
+              places: [{ title: 'Big', at: [10, 50], reach: 30_000, centre: 2000 }],
+              ...only('x.big'),
+            }),
+            mix({
+              id: 'small',
+              places: [{ title: 'Small', at: [10.2, 50], reach: 4000 }],
+              ...only('x.small'),
+            }),
             mix({ id: 'land', regions: ['land'], ...only('x.land') }),
           ].map((entry) => [entry.id, entry]),
         ),
+        styleStoreys: new Map(),
       },
       1,
     );
     const at = (lon: number, lat: number, region?: string): string | undefined => {
       const [x, z] = projectWgs84(lon, lat);
-      return styles(x, z, () => region)[0]?.style;
+      return styles.at(x, z, () => region)[0]?.style;
     };
     expect(at(10, 50, 'land')).toBe('x.big');
     // 14.3 km from the big city's middle, inside both circles, and in the small one's own streets.
@@ -184,6 +218,11 @@ describe('style mixes', () => {
     expect(at(9.55, 50, 'land')).toBe('x.land');
     expect(at(9.55, 50, 'sea')).toBeUndefined();
     expect(at(9.55, 50)).toBeUndefined();
+    // Downtown is measured on the ground too, and only where a place says how far it goes.
+    const downtown = (lon: number, lat: number) => styles.downtown(...projectWgs84(lon, lat));
+    expect(downtown(10.027, 50)).toBe(true);
+    expect(downtown(10.029, 50)).toBe(false);
+    expect(downtown(10.2, 50)).toBe(false);
   });
 
   it('refuses a mix whose plan or styles are missing, and two mixes of one region', () => {
@@ -229,6 +268,26 @@ describe('the world’s architectural styles', () => {
     expect(regions.size).toBeGreaterThan(60);
   });
 
+  it('tints each choice of material from colors of its own', () => {
+    // Red brick and buff brick are one material: written to one palette, only the last was seen.
+    for (const id of world)
+      for (const [slot, { choices }] of Object.entries(pack.archstyles[id]?.materials ?? {})) {
+        const palettes = choices.flatMap((choice) => choice.palette ?? []);
+        expect(new Set(palettes).size, `${id} ${slot}`).toBe(palettes.length);
+      }
+  });
+
+  it('says how high each was built, and has a tower for every city that lists one', () => {
+    expect(world.filter((id) => !library.styleStoreys.has(id))).toEqual([]);
+    expect([...library.styleStoreys.keys()].filter((id) => !(id in pack.archstyles))).toEqual([]);
+    for (const entry of library.styleMixes.values()) {
+      const highest = Math.max(
+        ...Object.keys(entry.tables.tower ?? {}).map((id) => library.styleStoreys.get(id) ?? 0),
+      );
+      if (entry.tables.tower) expect(highest, entry.id).toBeGreaterThanOrEqual(14);
+    }
+  });
+
   // A resident would know the streets by these: each city's leading style, and what is not there.
   it.each([
     ['Paris', 2.3322, 48.872, 'haussmann', 0.35, ['brownstone_row', 'straits_shophouse']],
@@ -237,6 +296,15 @@ describe('the world’s architectural styles', () => {
     ['Vienna', 16.369, 48.208, 'gruenderzeit', 0.2, ['haussmann', 'art_deco_tower']],
     ['Singapore', 103.844, 1.283, 'straits_shophouse', 0.15, ['haussmann', 'georgian_terrace']],
     ['Chicago', -87.63, 41.881, 'chicago_commercial', 0.1, ['haussmann', 'straits_shophouse']],
+    ['San Francisco', -122.42, 37.76, 'bay_victorian', 0.2, ['triple_decker', 'haussmann']],
+    ['Mexico City', -99.137, 19.433, 'spanish_portales', 0.1, ['bay_victorian', 'brownstone_row']],
+    ['Lima', -77.032, -12.047, 'limeno_balcony', 0.15, ['bay_victorian', 'victorian_commercial']],
+    ['Cairo', 31.243, 30.049, 'pera_apartment', 0.15, ['roshan_house', 'brownstone_row']],
+    ['Yerevan', 44.513, 40.179, 'armenian_tuff', 0.35, ['roshan_house', 'glass_tower']],
+    ['Mumbai', 72.833, 18.935, 'calcutta_classical', 0.15, ['tong_lau', 'straits_shophouse']],
+    ['Hong Kong', 114.17, 22.32, 'tong_lau', 0.2, ['hanok', 'bay_victorian']],
+    ['Tokyo', 139.77, 35.672, 'japanese_midrise', 0.35, ['hanok', 'tong_lau']],
+    ['Melbourne', 144.963, -37.814, 'victorian_commercial', 0.1, ['brownstone_row', 'haussmann']],
   ])('gives %s its own downtown', (_, lon, lat, leading, least, absent) => {
     const found = shares(rulesAt(lon, lat));
     expect(found.get(leading) ?? 0, JSON.stringify([...found])).toBeGreaterThan(least);
@@ -245,6 +313,26 @@ describe('the world’s architectural styles', () => {
     expect(found.size).toBeGreaterThan(4);
     expect(Math.max(...found.values())).toBeLessThan(0.75);
     expect(found.get('local') ?? 0).toBeLessThan(0.5);
+  });
+
+  it('builds towers in styles that reach them, wherever the city', () => {
+    for (const [lon, lat] of [
+      [114.17, 22.32],
+      [103.844, 1.283],
+      [-46.633, -23.547],
+      [28.04, -26.204],
+      [55.27, 25.2],
+      [72.833, 18.935],
+    ] as const) {
+      const found = shares(rulesAt(lon, lat), { labels: ['building'], levels: 30, height: 95 });
+      for (const [style, share] of found)
+        if (style !== 'local' && share > 0)
+          expect(
+            library.styleStoreys.get(`molen.worldgen.world.${style}`) ?? 0,
+            `${lon} ${lat} ${style}`,
+          ).toBeGreaterThanOrEqual(14);
+      expect(found.get('local') ?? 0, `${lon} ${lat}`).toBeLessThan(0.3);
+    }
   });
 
   it('dresses European downtowns in ornamented masonry', () => {
@@ -438,5 +526,69 @@ describe('a mapped town through the adapter', () => {
     expect(houses.filter((entry) => entry.style?.includes('.regional.')).length).toBeGreaterThan(
       24,
     );
+  });
+
+  it('builds the unmapped lots of a listed downtown in the city’s styles, at their height', () => {
+    // Streets and one mapped shed: most of Old Delhi's plots are missing from the map.
+    const streets = () => {
+      const tile = createEmptyTerrainSemanticTile();
+      for (const n of [0.15, 0.35, 0.55, 0.75, 0.95])
+        tile.transportation.push({
+          class: 'minor_road',
+          subclass: 'residential',
+          lines: [
+            [
+              [0, n],
+              [1, n],
+            ],
+            [
+              [n, 0],
+              [n, 1],
+            ],
+          ],
+        });
+      tile.buildings.push(building(1, rect(6, 6, 6, 6)));
+      return tile;
+    };
+    const flat = {
+      sampleHeight: () => 12,
+      slopeAt: () => 0,
+      normalAt: (): [number, number, number] => [0, 1, 0],
+    };
+    const lotsAt = (lon: number, lat: number) => {
+      const [originX, originZ] = projectWgs84(lon, lat);
+      const at = { ...geom, originX, originZ };
+      const options = { pack, atlas, environment, regions, buildingInfill: { seed: 719 } };
+      return semanticTileToBatch(streets(), at, options, flat).buildings.filter((entry) =>
+        entry.labels.includes('inferred'),
+      );
+    };
+    const named = (lots: ReturnType<typeof lotsAt>) =>
+      lots.filter((entry) => entry.style?.includes('.world.'));
+    const downtown = lotsAt(77.23, 28.655);
+    const suburb = lotsAt(77.45, 28.5);
+    expect(downtown.length).toBeGreaterThan(30);
+    expect(suburb.length).toBeGreaterThan(30);
+    expect(named(downtown).length).toBeGreaterThan(downtown.length * 0.4);
+    expect(new Set(named(downtown).map((entry) => entry.style)).size).toBeGreaterThan(1);
+    expect(named(suburb)).toEqual([]);
+    // The middle of Accra is rows, though its region builds most blocks as houses in yards. A
+    // block of 128 m is one or the other, so several tiles of each are read.
+    const rows = (places: [number, number][]): number => {
+      const lots = places.flatMap(([lon, lat]) => lotsAt(lon, lat));
+      return lots.filter((lot) => (lot.partyEdges?.length ?? 0) > 0).length / lots.length;
+    };
+    const steps = [0, 1, 2, 3];
+    const middle = rows(steps.map((step) => [-0.212 + step * 0.003, 5.549]));
+    const outside = rows(steps.map((step) => [-1.9 + step * 0.01, 7.4]));
+    expect(middle).toBeGreaterThan(0.9);
+    expect(outside).toBeLessThan(middle - 0.2);
+    // Its row stands on the street, and each lot is as high as its own style is built.
+    for (const lot of named(downtown)) {
+      const heights = pack.archstyles[lot.style ?? '']?.massing.heightFallback ?? [];
+      const most = Math.max(...heights.map((rule) => rule.levels.max));
+      expect(lot.levels ?? 0, lot.style).toBeLessThanOrEqual(most);
+      if (lot.partyEdges?.length) expect(lot.streetEdges).toEqual([0]);
+    }
   });
 });

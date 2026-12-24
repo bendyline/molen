@@ -477,7 +477,8 @@ export interface BuildingRequest {
   /** Opaque surrounding label (e.g. the land class the outline sits in). */
   context?: string;
   /**
-   * How built-up the surroundings are, for a rule's `setting`: `core` in a dense town centre.
+   * How built-up the surroundings are, for a rule's `setting`: `core` in a dense town centre,
+   * `downtown` in the middle of a listed city.
    * Kept apart from `context`, which is the land the building stands on.
    */
   setting?: string;

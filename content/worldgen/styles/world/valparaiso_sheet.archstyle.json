@@ -1,0 +1,582 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.world.valparaiso_sheet",
+  "title": "Valparaíso sheet-iron house",
+  "doc": "Tall timber houses clad in corrugated iron and painted every color, with box bays over the slope: Valparaíso, Punta Arenas, La Boca, and Iquique. (1870-1930.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "apartments",
+      "commercial",
+      "office",
+      "retail",
+      "hotel",
+      "residential",
+      "civic",
+      "yes"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 2.95,
+      "max": 3.26
+    },
+    "heightFallback": [
+      {
+        "when": {
+          "areaMax": 140
+        },
+        "levels": {
+          "min": 2,
+          "max": 3
+        }
+      },
+      {
+        "levels": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.3,
+        "max": 0.4
+      },
+      "exposeOnSlope": false
+    },
+    "wings": {
+      "split": "rectangles",
+      "maxWingSpan": 24,
+      "minWingArea": 16,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 3.2,
+      "max": 3.6
+    }
+  },
+  "roof": {
+    "perWing": true,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 0.2,
+      "max": 0.4
+    },
+    "complexFootprint": "wings",
+    "choices": [
+      {
+        "type": "hip",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 14,
+          "max": 22
+        }
+      },
+      {
+        "type": "gable",
+        "weight": 2,
+        "pitchDeg": {
+          "min": 14,
+          "max": 22
+        }
+      }
+    ],
+    "fallback": "hipped",
+    "partyRidge": "between"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 2.5,
+        "max": 2.75
+      },
+      "cornerMargin": 0.6
+    },
+    "windows": {
+      "style": "punched",
+      "width": {
+        "min": 1,
+        "max": 1.1
+      },
+      "height": {
+        "min": 1.66,
+        "max": 1.84
+      },
+      "sill": {
+        "min": 0.55,
+        "max": 0.65
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.43,
+          "max": 0.57
+        }
+      },
+      "floorLines": false
+    },
+    "details": {
+      "entrance": {
+        "width": 1.05,
+        "height": 2.4,
+        "style": "single"
+      },
+      "ornament": {
+        "heads": {
+          "principal": [
+            "lintel",
+            "cornice"
+          ],
+          "upper": [
+            "lintel"
+          ]
+        },
+        "belts": "ground",
+        "cornice": {
+          "form": "plain",
+          "height": 0.35,
+          "depth": 0.25
+        },
+        "oriels": {
+          "form": "box",
+          "every": 3,
+          "depth": 0.75,
+          "from": "first",
+          "probability": 0.6
+        },
+        "portal": "cornice"
+      }
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+          "weight": 8,
+          "palette": "wall_metal_corrugated",
+          "uvScale": [
+            1.2,
+            2
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.stucco",
+          "weight": 3,
+          "palette": "wall_stucco",
+          "uvScale": [
+            3,
+            2.5
+          ]
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        1.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+          "weight": 3,
+          "palette": "roof_metal_corrugated",
+          "uvScale": [
+            1.2,
+            2
+          ]
+        }
+      ],
+      "palette": "roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        4,
+        4
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "dressing",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false,
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_sash",
+          "weight": 1
+        }
+      ]
+    },
+    "flatRoof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane_coated",
+          "weight": 1
+        }
+      ],
+      "palette": "flat_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        6,
+        6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#d9a441",
+          "weight": 9.1
+        },
+        {
+          "color": "#c4614a",
+          "weight": 9.1
+        },
+        {
+          "color": "#5f8fa6",
+          "weight": 9.1
+        },
+        {
+          "color": "#7da07a",
+          "weight": 9.1
+        },
+        {
+          "color": "#e3d6b4",
+          "weight": 9.1
+        },
+        {
+          "color": "#b5746b",
+          "weight": 9.1
+        },
+        {
+          "color": "#8c9fb0",
+          "weight": 9.1
+        },
+        {
+          "color": "#efe9da",
+          "weight": 9.1
+        },
+        {
+          "color": "#dbb261",
+          "weight": 3.9
+        },
+        {
+          "color": "#cb7f63",
+          "weight": 3.9
+        },
+        {
+          "color": "#7ca7bd",
+          "weight": 3.9
+        },
+        {
+          "color": "#8cae8f",
+          "weight": 3.9
+        },
+        {
+          "color": "#e1cfa2",
+          "weight": 3.9
+        },
+        {
+          "color": "#c16a5a",
+          "weight": 3.9
+        },
+        {
+          "color": "#eae6dd",
+          "weight": 3.9
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#848d95",
+          "weight": 20
+        },
+        {
+          "color": "#8c979e",
+          "weight": 20
+        },
+        {
+          "color": "#845850",
+          "weight": 20
+        },
+        {
+          "color": "#959fa5",
+          "weight": 20
+        },
+        {
+          "color": "#788188",
+          "weight": 20
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#dfd7c2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b4aa93",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "wall_metal_corrugated": {
+      "entries": [
+        {
+          "color": "#d9a441",
+          "weight": 1
+        },
+        {
+          "color": "#c4614a",
+          "weight": 1
+        },
+        {
+          "color": "#5f8fa6",
+          "weight": 1
+        },
+        {
+          "color": "#7da07a",
+          "weight": 1
+        },
+        {
+          "color": "#e3d6b4",
+          "weight": 1
+        },
+        {
+          "color": "#b5746b",
+          "weight": 1
+        },
+        {
+          "color": "#8c9fb0",
+          "weight": 1
+        },
+        {
+          "color": "#efe9da",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco": {
+      "entries": [
+        {
+          "color": "#dbb261",
+          "weight": 1
+        },
+        {
+          "color": "#cb7f63",
+          "weight": 1
+        },
+        {
+          "color": "#7ca7bd",
+          "weight": 1
+        },
+        {
+          "color": "#8cae8f",
+          "weight": 1
+        },
+        {
+          "color": "#e1cfa2",
+          "weight": 1
+        },
+        {
+          "color": "#c16a5a",
+          "weight": 1
+        },
+        {
+          "color": "#eae6dd",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "dressing": {
+      "entries": [
+        {
+          "color": "#efece4",
+          "weight": 1
+        },
+        {
+          "color": "#e6e2d8",
+          "weight": 1
+        },
+        {
+          "color": "#f3f1ea",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof_metal_corrugated": {
+      "entries": [
+        {
+          "color": "#848d95",
+          "weight": 1
+        },
+        {
+          "color": "#8c979e",
+          "weight": 1
+        },
+        {
+          "color": "#845850",
+          "weight": 1
+        },
+        {
+          "color": "#959fa5",
+          "weight": 1
+        },
+        {
+          "color": "#788188",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.03,
+        "lightness": 0.045
+      }
+    },
+    "flat_roof": {
+      "entries": [
+        {
+          "color": "#6b7076",
+          "weight": 1
+        },
+        {
+          "color": "#5e6369",
+          "weight": 1
+        },
+        {
+          "color": "#7b7d7f",
+          "weight": 1
+        },
+        {
+          "color": "#53585d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape"
+        ]
+      }
+    ]
+  }
+}

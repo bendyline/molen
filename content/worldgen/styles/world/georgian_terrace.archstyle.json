@@ -79,7 +79,8 @@
             "min": 0.7,
             "max": 0.95
           },
-          "thickness": 0.35
+          "thickness": 0.35,
+          "of": "wall"
         }
       }
     ],
@@ -171,7 +172,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.brick",
           "weight": 4,
-          "palette": "wall_brick",
+          "palette": "wall_brick_2",
           "uvScale": [
             1.92,
             0.9
@@ -189,7 +190,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.brick",
           "weight": 2,
-          "palette": "wall_brick",
+          "palette": "wall_brick_3",
           "uvScale": [
             1.92,
             0.9
@@ -390,19 +391,48 @@
     "wall_brick": {
       "entries": [
         {
-          "color": "#69463b",
+          "color": "#a15d4c",
           "weight": 1
         },
         {
-          "color": "#774e41",
+          "color": "#915142",
           "weight": 1
         },
         {
-          "color": "#5b413a",
+          "color": "#ad6b57",
           "weight": 1
         },
         {
-          "color": "#80594e",
+          "color": "#864b3f",
+          "weight": 1
+        },
+        {
+          "color": "#9d6653",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_brick_2": {
+      "entries": [
+        {
+          "color": "#c2b290",
+          "weight": 1
+        },
+        {
+          "color": "#b7a37f",
+          "weight": 1
+        },
+        {
+          "color": "#cabe9f",
+          "weight": 1
+        },
+        {
+          "color": "#ad9c7e",
           "weight": 1
         }
       ],
@@ -432,6 +462,31 @@
         },
         {
           "color": "#f3ece0",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_brick_3": {
+      "entries": [
+        {
+          "color": "#69463b",
+          "weight": 1
+        },
+        {
+          "color": "#774e41",
+          "weight": 1
+        },
+        {
+          "color": "#5b413a",
+          "weight": 1
+        },
+        {
+          "color": "#80594e",
           "weight": 1
         }
       ],

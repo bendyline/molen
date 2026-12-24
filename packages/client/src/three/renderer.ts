@@ -92,9 +92,11 @@ import {
 import { installRendererListenerRelease } from './renderer-listeners';
 import {
   injectScreenReflections,
+  releaseReflectivePrograms,
   resolveScreenReflections,
   type ScreenReflectionSettings,
   ScreenReflections,
+  screenReflectionsCompile,
 } from './screen-reflections';
 import {
   focusDirectionalShadow,
@@ -251,15 +253,20 @@ function softwareAdapter(adapter: GPUAdapter): boolean {
   );
 }
 
-/** A WebGL context drawn by a software rasterizer, by its unmasked renderer string when exposed. */
-function softwareContext(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
+/** What a WebGL context says draws it, unmasked when the browser exposes that; '' when it says nothing. */
+function contextRendererName(gl: WebGLRenderingContext | WebGL2RenderingContext): string {
   try {
     const debug = gl.getExtension?.('WEBGL_debug_renderer_info');
     const name: unknown = gl.getParameter?.(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
-    return typeof name === 'string' && SOFTWARE_RASTERIZER.test(name);
+    return typeof name === 'string' ? name : '';
   } catch {
-    return false;
+    return '';
   }
+}
+
+/** A WebGL context drawn by a software rasterizer, by its unmasked renderer string when exposed. */
+function softwareContext(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
+  return SOFTWARE_RASTERIZER.test(contextRendererName(gl));
 }
 
 export interface RendererOptions {
@@ -664,6 +671,10 @@ export class Renderer {
   /** What water, wet streets and glass reflect of the last frame (screen-reflections.ts). */
   private readonly seen = new ScreenReflections();
   private seenSettings: Required<ScreenReflectionSettings> | undefined;
+  /** Whether materials are built with the search: from the first time the reflections are on. */
+  private seenBuilt = false;
+  /** `screenReflectionsAvailable`, once asked. */
+  private seenCompile: boolean | undefined;
   /** A float depth target made for the lens or effects where the canvas needs none for its depth. */
   private finishTarget: FloatDepthTarget | undefined;
   private finishTargetFailed = false;
@@ -1327,13 +1338,36 @@ export class Renderer {
    * lights in view, where they had the sky's map alone (see three/screen-reflections.ts). `{}`
    * takes `SCREEN_REFLECTION_DEFAULTS`; `undefined` turns them off. They read the last frame, which
    * the effects keep; `suspendAmbientOcclusion` suspends them too.
+   *
+   * No material has any of their code until they are first turned on, best before the first frame:
+   * later, the marked materials in the scene are built again. Where `screenReflectionsAvailable` is
+   * false they stay off, whatever is asked, and no material ever has it.
    */
   setScreenReflections(settings: ScreenReflectionSettings | undefined): void {
-    this.seenSettings = resolveScreenReflections(settings);
+    const wanted = resolveScreenReflections(settings);
+    this.seenSettings =
+      wanted === undefined || !this.screenReflectionsAvailable ? undefined : wanted;
     if (this.seenSettings === undefined) {
       this.seen.keep(undefined, this.camera, this.worldOrigin);
       this.releaseFinish();
+    } else if (!this.seenBuilt) {
+      this.seenBuilt = true;
+      releaseReflectivePrograms(this.scene);
     }
+  }
+
+  /**
+   * Whether `setScreenReflections` does anything here: on WebGL, and only where the browser says
+   * that something other than Direct3D draws it. Direct3D's compiler fails on them and the page loses
+   * its graphics context, so a browser that does not say counts as one that might (see
+   * three/screen-reflections.ts). That leaves out Chrome, Edge and Firefox on Windows.
+   */
+  get screenReflectionsAvailable(): boolean {
+    if (this.backend !== 'webgl') return false;
+    this.seenCompile ??= screenReflectionsCompile(
+      contextRendererName((this.three as THREE.WebGLRenderer).getContext()),
+    );
+    return this.seenCompile;
   }
 
   /** The reflections `setScreenReflections` set, with their defaults; undefined when off. */
@@ -1669,12 +1703,13 @@ export class Renderer {
           injectHaze(shader, this.hazeUniforms);
           injectLodFade(shader);
           injectAmbientShare(shader);
-          injectScreenReflections(
-            shader,
-            this.seen.uniforms,
-            material,
-            (this.three as THREE.WebGLRenderer).toneMapping,
-          );
+          if (this.seenBuilt)
+            injectScreenReflections(
+              shader,
+              this.seen.uniforms,
+              material,
+              (this.three as THREE.WebGLRenderer).toneMapping,
+            );
         },
       );
     }

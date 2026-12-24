@@ -305,6 +305,132 @@ describe('ornament on a wall', () => {
     return out.finalize();
   };
 
+  /** The front of a row house `width` across, of three storeys, with a door, and its parts. */
+  const house = (width: number, ornament: ArchOrnament, extra: Partial<FacadeInput> = {}) => {
+    const mesh = facade(ornament, {
+      rings: [
+        [
+          [0, 0],
+          [width, 0],
+          [width, 12],
+          [0, 12],
+        ],
+      ],
+      topAt: () => 9.9,
+      floorCount: 3,
+      blindEdges: new Set([1, 3]),
+      details: { ornament, entrance: { width: 1, height: 2.2, style: 'single' } },
+      ...extra,
+    } as Partial<FacadeInput>);
+    const all = points(mesh);
+    /** Where along the front the glass of a floor runs, to the nearest half meter. */
+    const glass = (floor: number): number[] => {
+      const at = new Set<number>();
+      for (const group of mesh.groups) {
+        if (group.slot !== 'window') continue;
+        for (let index = group.start; index < group.start + group.count; index++) {
+          const [x, y, z] = all[mesh.indices[index] as number] as [number, number, number];
+          if (z < 1 && y > floor * 3.3 + 0.7 && y < floor * 3.3 + 2.6)
+            at.add(Math.round(x * 2) / 2);
+        }
+      }
+      return [...at].sort((a, b) => a - b);
+    };
+    return { front: all.filter((p) => p[2] < -0.02), glass };
+  };
+
+  it('stands the door of a two-window house beside its window, not between the two', () => {
+    const plain = house(7.4, { belts: 'all' });
+    const upper = plain.glass(1),
+      ground = plain.glass(0);
+    // One of the two windows upstairs has one under it; the door, with a pane of its own, has the
+    // other's place.
+    const ends = [upper[0], upper.at(-1)] as number[];
+    expect(new Set(ends).size).toBe(2);
+    expect(ends.filter((x) => ground.includes(x))).toHaveLength(1);
+    // A front made round its middle keeps its door there.
+    const centred = house(7.4, {
+      belts: 'all',
+      pediment: { form: 'triangular', probability: 1 },
+      portal: 'arch',
+    });
+    const portal = centred.front.filter((p) => p[1] < 2 && p[2] < -0.05).map((p) => p[0]);
+    expect((Math.min(...portal) + Math.max(...portal)) / 2).toBeCloseTo(3.7, 1);
+  });
+
+  it('runs a bay from the ground beside the door, and from the first floor where none fits', () => {
+    const oriels = {
+      form: 'canted',
+      every: 2,
+      depth: 0.7,
+      from: 'ground',
+      probability: 1,
+    } as const;
+    const lowest = (width: number): number =>
+      Math.min(
+        ...house(width, { oriels })
+          .front.filter((p) => p[2] < -0.5)
+          .map((p) => p[1]),
+      );
+    expect(lowest(7.4)).toBeLessThan(1);
+    // One window wide: the bay is over the door.
+    expect(lowest(5)).toBeGreaterThan(2.4);
+    expect(lowest(5)).toBeLessThan(5);
+  });
+
+  it('stands pilasters and piers at both ends of a front, however many bays it has', () => {
+    for (const ornament of [
+      { order: { form: 'pilaster', every: 2, from: 'first' } },
+      { piers: { every: 2, depth: 0.4, crown: 0, spandrels: false } },
+    ] as ArchOrnament[])
+      for (const width of [4.4, 7.4, 10.4, 16.4]) {
+        const at = house(width, ornament)
+          .front.filter((p) => p[1] > 4 && p[1] < 9 && p[2] < -0.08)
+          .map((p) => p[0]);
+        expect(at.length, `${width}`).toBeGreaterThan(0);
+        // The same from either end: a pilaster on one side only reads as a mistake.
+        expect(Math.min(...at), `${width}`).toBeCloseTo(width - Math.max(...at), 1);
+      }
+  });
+
+  it('draws the bay in to a front that holds none, and leaves a sliver blank', () => {
+    const wide = { bayWidth: 4.6 };
+    expect(house(5, { belts: 'all' }, wide).glass(1).length).toBeGreaterThan(0);
+    expect(house(2.6, { belts: 'all' }, wide).glass(1)).toEqual([]);
+  });
+
+  it('has its shops and its door at the street, however far that is below the level floor', () => {
+    const shops: ArchOrnament = { ground: { form: 'shops' }, belts: 'all', portal: 'cornice' };
+    const door = { width: 1, height: 2.2, style: 'single' as const };
+    /** The front's ground `drop` meters down, the building's level floor and its back at 0. */
+    const down = (drop: number, extra: Partial<FacadeInput> = {}) =>
+      house(11, shops, {
+        groundAt: (_x: number, z: number) => (z < 0 ? -drop : 0),
+        details: { ornament: shops, entrance: door },
+        ...extra,
+      });
+    const flat = down(0);
+    // Two storeys down: every floor is dressed as the one two above it is on level ground.
+    const low = down(6.6);
+    expect(low.glass(-2)).toEqual(flat.glass(0));
+    expect(low.glass(0)).toEqual(flat.glass(1));
+    expect(low.glass(0)).not.toEqual(flat.glass(0));
+    expect(Math.min(...low.front.map((p) => p[1]))).toBeCloseTo(-6.6, 0);
+    // The street a little higher or lower than a floor line changes the ground floor's height,
+    // not the lines above it.
+    for (const drop of [5.9, 7.4]) {
+      const between = down(drop);
+      expect(between.glass(1)).toEqual(flat.glass(1));
+      expect(between.glass(0)).toEqual(flat.glass(1));
+      expect(Math.min(...between.front.map((p) => p[1]))).toBeLessThan(-drop + 0.5);
+    }
+    // Steps are enough for a small drop, and a real way in keeps the floor it opens from.
+    expect(down(1.2).glass(0)).toEqual(flat.glass(0));
+    const open = { edge: 0, bottom: 0, top: 2.2, start: 5, end: 6, kind: 'door' as const };
+    const real = { structuralOpenings: [open] };
+    expect(down(6.6, real).glass(0)).toEqual(down(0, real).glass(0));
+  });
+
   it('finishes a row it starts: every bay of a floor is dressed, or none is', () => {
     const rows: ArchOrnament[] = [
       { heads: { principal: ['pediment'], upper: ['pediment'] } },

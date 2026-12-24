@@ -31,6 +31,11 @@
  * Tables are read by the kind of building: `block` (flats, offices, shops on more than a house
  * plot), `row` (a house plot), `grand` (public buildings and large offices). A period gives them
  * together or apart. `tower` and `house` are not split by period.
+ *
+ * `places` are `[name, longitude, latitude, reach]` in kilometers, and outside Europe a fifth
+ * number: how far the middle reaches whose plots are downtown however few of them are mapped
+ * (`centre`, regional-styles.ts). Europe's are mapped well enough to be told by their density.
+ * Other cities outside Europe are in architecture-mix-cities.mjs.
  */
 
 /** How much of each period stands in a dense centre, and outside it, against the whole stock. */
@@ -44,19 +49,19 @@ export const SETTING_FACTORS = {
 /** Public buildings of each period, where a region names none of its own. */
 const civicMid = { stripped_classical: 70, art_deco: 15, neoclassical_palace: 15 };
 const civicPost = { brutalist: 35, international_style: 30, postwar_modern: 20, local: 15 };
-const civicLate = { contemporary_infill: 50, postmodern: 15, local: 35 };
+export const civicLate = { contemporary_infill: 50, postmodern: 15, local: 35 };
 
-const postWest = {
+export const postWest = {
   block: { postwar_modern: 72, international_style: 13, brutalist: 9, panel_housing: 6 },
   row: { postwar_modern: 45, local: 55 },
   grand: civicPost,
 };
-const lateWest = {
+export const lateWest = {
   block: { contemporary_infill: 72, postmodern: 18, local: 10 },
   row: { contemporary_infill: 35, local: 65 },
   grand: civicLate,
 };
-const postEast = {
+export const postEast = {
   block: { panel_housing: 48, stalinist: 20, postwar_modern: 27, brutalist: 5 },
   row: { postwar_modern: 40, local: 60 },
   grand: { stalinist: 35, brutalist: 30, postwar_modern: 20, stripped_classical: 15 },
@@ -71,24 +76,24 @@ const lateSouth = {
   row: { mediterranean_apartment: 25, contemporary_infill: 15, local: 60 },
   grand: civicLate,
 };
-const postAmerica = {
+export const postAmerica = {
   block: { international_style: 40, postwar_modern: 32, brutalist: 16, local: 12 },
   row: { postwar_modern: 40, local: 60 },
   grand: civicPost,
 };
-const lateAmerica = {
+export const lateAmerica = {
   block: { contemporary_infill: 52, postmodern: 33, local: 15 },
   row: { contemporary_infill: 40, local: 60 },
   grand: { contemporary_infill: 45, postmodern: 25, local: 30 },
 };
-const postLatin = {
+export const postLatin = {
   block: { tropical_modern: 45, mediterranean_apartment: 30, postwar_modern: 25 },
-  row: { local: 80, tropical_modern: 20 },
+  row: { local: 55, tropical_modern: 25, mediterranean_apartment: 20 },
   grand: { tropical_modern: 55, brutalist: 30, international_style: 15 },
 };
-const lateLatin = {
+export const lateLatin = {
   block: { mediterranean_apartment: 40, contemporary_infill: 30, local: 30 },
-  row: { local: 90, contemporary_infill: 10 },
+  row: { local: 55, mediterranean_apartment: 25, contemporary_infill: 20 },
   grand: civicLate,
 };
 const postAsia = {
@@ -116,6 +121,16 @@ const allLocal = { block: { local: 100 }, row: { local: 100 }, grand: { local: 1
 const towersOld = { art_deco_tower: 35, international_tower: 30, glass_tower: 20, local: 15 };
 const towersPostwar = { international_tower: 40, glass_tower: 35, local: 25 };
 const towersNew = { glass_tower: 45, international_tower: 15, local: 40 };
+/** Flats first: the point blocks of an East Asian estate, and the balconied slab of warm cities. */
+export const towersAsia = { estate_tower: 48, glass_tower: 30, international_tower: 8, local: 14 };
+const towersJapan = { estate_tower: 34, glass_tower: 36, international_tower: 18, local: 12 };
+export const towersWarm = {
+  balcony_tower: 48,
+  glass_tower: 26,
+  international_tower: 14,
+  local: 12,
+};
+export const towersGulf = { glass_tower: 46, balcony_tower: 36, international_tower: 10, local: 8 };
 
 export const architectureMixes = [
   // --- France ---
@@ -1474,14 +1489,14 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'istanbul',
     title: 'Istanbul and İzmir',
     places: [
-      ['Istanbul', 28.977, 41.03, 9],
-      ['İzmir', 27.139, 38.425, 5],
+      ['Istanbul', 28.977, 41.03, 22, 2.4],
+      ['İzmir', 27.139, 38.425, 12, 1.4],
     ],
     within: 'library.anatolia',
     ages: [7, 6, 32, 55],
@@ -1502,7 +1517,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'levant',
@@ -1535,12 +1550,12 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 100 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'beirut',
     title: 'Beirut',
-    places: [['Beirut', 35.508, 33.893, 5]],
+    places: [['Beirut', 35.508, 33.893, 5, 2]],
     within: 'library.levant',
     ages: [6, 13, 45, 36],
     source: 'estimate',
@@ -1556,14 +1571,14 @@ export const architectureMixes = [
     },
     post: postSouth,
     late: lateSouth,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'tel_aviv',
     title: 'Tel Aviv and Haifa',
     places: [
-      ['Tel Aviv', 34.773, 32.075, 6],
-      ['Haifa', 34.992, 32.812, 4],
+      ['Tel Aviv', 34.773, 32.075, 6, 2.2],
+      ['Haifa', 34.992, 32.812, 4, 1],
     ],
     within: 'library.levant',
     ages: [1, 16, 43, 40],
@@ -1583,14 +1598,14 @@ export const architectureMixes = [
       block: { mediterranean_apartment: 80, brutalist: 10, postwar_modern: 10 },
     },
     late: lateSouth,
-    tower: { glass_tower: 65, local: 35 },
+    tower: { glass_tower: 46, balcony_tower: 40, international_tower: 14 },
   },
   {
     id: 'jerusalem',
     title: 'Jerusalem, Amman and Bethlehem',
     places: [
-      ['Jerusalem', 35.219, 31.779, 9],
-      ['Amman', 35.93, 31.953, 12],
+      ['Jerusalem', 35.219, 31.779, 9, 1.5],
+      ['Amman', 35.93, 31.953, 12, 1.2],
     ],
     within: 'library.levant',
     ages: [4, 9, 35, 52],
@@ -1629,7 +1644,7 @@ export const architectureMixes = [
     },
     post: postEast,
     late: { block: { contemporary_infill: 60, local: 40 }, row: { local: 100 }, grand: civicLate },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'iran',
@@ -1657,7 +1672,7 @@ export const architectureMixes = [
       row: { iranian_brick: 35, local: 65 },
       grand: { iranian_brick: 40, local: 60 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'arabia',
@@ -1677,14 +1692,14 @@ export const architectureMixes = [
       row: { local: 65, gulf_modern: 35 },
       grand: { gulf_modern: 65, contemporary_infill: 35 },
     },
-    tower: { glass_tower: 65, local: 35 },
+    tower: towersGulf,
   },
   {
     id: 'sanaa',
     title: "Sana'a and Shibam",
     places: [
-      ["Sana'a", 44.21, 15.353, 5],
-      ['Shibam', 48.627, 15.927, 2],
+      ["Sana'a", 44.21, 15.353, 12, 1.7],
+      ['Shibam', 48.627, 15.927, 2, 0.6],
     ],
     within: 'library.arabia',
     ages: [30, 15, 20, 35],
@@ -1737,15 +1752,16 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { mauresque: 40, local: 60 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'casablanca',
     title: 'Casablanca, Rabat and Tunis',
     places: [
-      ['Casablanca', -7.618, 33.59, 7],
-      ['Rabat', -6.842, 34.02, 4],
-      ['Tunis', 10.182, 36.8, 4],
+      ['Casablanca', -7.618, 33.59, 12, 2.2],
+      ['Rabat', -6.842, 34.02, 8, 1.4],
+      ['Tunis', 10.182, 36.8, 10, 1.5],
+      ['Tangier', -5.812, 35.785, 7, 1.2],
     ],
     within: 'library.maghreb',
     ages: [4, 18, 38, 40],
@@ -1770,14 +1786,14 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'algiers',
     title: 'Algiers and Oran',
     places: [
-      ['Algiers', 3.06, 36.765, 5],
-      ['Oran', -0.642, 35.7, 4],
+      ['Algiers', 3.06, 36.765, 11, 2],
+      ['Oran', -0.642, 35.7, 8, 1.4],
     ],
     within: 'library.maghreb',
     ages: [12, 16, 34, 38],
@@ -1829,14 +1845,14 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 100 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'cairo',
     title: 'Khedivial Cairo and Alexandria',
     places: [
-      ['Downtown Cairo', 31.24, 30.05, 1.8],
-      ['Alexandria', 29.9, 31.199, 3],
+      ['Downtown Cairo', 31.24, 30.05, 8, 1.6],
+      ['Alexandria', 29.9, 31.199, 12, 2],
     ],
     within: 'library.nile',
     ages: [18, 26, 32, 24],
@@ -1861,7 +1877,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 100 },
     },
-    tower: towersPostwar,
+    tower: { balcony_tower: 34, international_tower: 34, glass_tower: 24, local: 8 },
   },
   {
     id: 'west_africa',
@@ -1881,7 +1897,7 @@ export const architectureMixes = [
     },
     post: postAfrica,
     late: lateAfrica,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'sahel',
@@ -1928,15 +1944,15 @@ export const architectureMixes = [
     },
     post: postAfrica,
     late: lateAfrica,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'swahili_coast',
     title: 'Swahili coast towns',
     places: [
-      ['Zanzibar', 39.19, -6.162, 3],
-      ['Mombasa', 39.675, -4.058, 3],
-      ['Lamu', 40.903, -2.27, 2],
+      ['Zanzibar', 39.19, -6.162, 3, 0.9],
+      ['Mombasa', 39.675, -4.058, 3, 1],
+      ['Lamu', 40.903, -2.27, 2, 0.6],
     ],
     within: 'library.east_africa',
     ages: [28, 12, 25, 35],
@@ -1957,18 +1973,18 @@ export const architectureMixes = [
   {
     id: 'asmara',
     title: 'Asmara',
-    places: [['Asmara', 38.931, 15.334, 4]],
+    places: [['Asmara', 38.931, 15.334, 4, 1.6]],
     within: 'library.east_africa',
     ages: [4, 52, 20, 24],
     source: 'estimate',
     old: {
       block: { umbertine: 60, colonial_veranda: 40 },
-      row: { local: 100 },
+      row: { umbertine: 60, local: 40 },
       grand: { neoclassical_palace: 60, romanesque_revival: 40 },
     },
     mid: {
       block: { italian_rationalist: 45, streamline_moderne: 40, umbertine: 15 },
-      row: { local: 60, streamline_moderne: 40 },
+      row: { streamline_moderne: 46, umbertine: 30, local: 24 },
       grand: { italian_rationalist: 100 },
     },
     post: postAfrica,
@@ -2006,10 +2022,10 @@ export const architectureMixes = [
     id: 'cape',
     title: 'Cape Town and the Winelands',
     places: [
-      ['Cape Town', 18.42, -33.925, 6],
-      ['Stellenbosch', 18.86, -33.936, 3],
-      ['Paarl', 18.96, -33.73, 4],
-      ['Franschhoek', 19.12, -33.91, 3],
+      ['Cape Town', 18.42, -33.925, 13, 1.5],
+      ['Stellenbosch', 18.86, -33.936, 3, 0.7],
+      ['Paarl', 18.96, -33.73, 4, 0.6],
+      ['Franschhoek', 19.12, -33.91, 3, 0.4],
     ],
     within: 'library.south_africa',
     ages: [9, 10, 36, 45],
@@ -2066,7 +2082,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: { glass_tower: 35, local: 65 },
+    tower: { panel_housing: 34, glass_tower: 28, balcony_tower: 24, local: 14 },
   },
   {
     id: 'moscow',
@@ -2095,7 +2111,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: { glass_tower: 35, local: 65 },
+    tower: { glass_tower: 38, panel_housing: 28, balcony_tower: 22, local: 12 },
   },
   {
     id: 'petersburg',
@@ -2139,7 +2155,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { gulf_modern: 30, local: 70 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   // --- South Asia ---
   {
@@ -2168,12 +2184,12 @@ export const architectureMixes = [
       row: { south_asian_concrete: 45, local: 55 },
       grand: { local: 70, contemporary_infill: 30 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'mumbai',
     title: 'South Mumbai',
-    places: [['South Mumbai', 72.832, 18.945, 6]],
+    places: [['South Mumbai', 72.832, 18.945, 22, 3.5]],
     within: 'library.south_asia',
     ages: [16, 22, 34, 28],
     source: 'estimate',
@@ -2203,15 +2219,14 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 100 },
     },
-    tower: { glass_tower: 45, international_tower: 25, local: 30 },
+    tower: { balcony_tower: 48, glass_tower: 32, international_tower: 20 },
   },
   {
     id: 'kolkata',
-    title: 'Kolkata, Chennai, Puducherry and Yangon',
+    title: 'Kolkata and Puducherry',
     places: [
-      ['Kolkata', 88.355, 22.572, 8],
-      ['Chennai', 80.285, 13.09, 5],
-      ['Puducherry', 79.832, 11.934, 2.5],
+      ['Kolkata', 88.355, 22.572, 17, 2.6],
+      ['Puducherry', 79.832, 11.934, 2.5, 1],
     ],
     within: 'library.south_asia',
     ages: [14, 16, 32, 38],
@@ -2236,20 +2251,20 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 100 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'haveli_towns',
     title: 'Haveli towns of the northwest',
     places: [
-      ['Jaipur', 75.827, 26.924, 4],
-      ['Jaisalmer', 70.912, 26.912, 2],
-      ['Jodhpur', 73.022, 26.295, 3],
-      ['Udaipur', 73.683, 24.579, 2.5],
-      ['Bikaner', 73.305, 28.017, 2.5],
-      ['Ahmedabad', 72.587, 23.024, 2.5],
-      ['Old Delhi', 77.23, 28.655, 1.8],
-      ['Lahore', 74.314, 31.583, 1.8],
+      ['Jaipur', 75.827, 26.924, 9, 1.9],
+      ['Jaisalmer', 70.912, 26.912, 2, 0.7],
+      ['Jodhpur', 73.022, 26.295, 7, 1.2],
+      ['Udaipur', 73.683, 24.579, 2.5, 1.1],
+      ['Bikaner', 73.305, 28.017, 2.5, 1.1],
+      ['Ahmedabad', 72.587, 23.024, 12, 1.8],
+      ['Old Delhi', 77.23, 28.655, 1.8, 1.5],
+      ['Lahore', 74.314, 31.583, 14, 1.4],
     ],
     within: 'library.south_asia',
     ages: [24, 14, 26, 36],
@@ -2279,9 +2294,9 @@ export const architectureMixes = [
     id: 'kathmandu',
     title: 'Kathmandu Valley',
     places: [
-      ['Kathmandu', 85.31, 27.705, 2.5],
-      ['Patan', 85.325, 27.673, 1.5],
-      ['Bhaktapur', 85.429, 27.672, 1.5],
+      ['Kathmandu', 85.31, 27.705, 6, 1.5],
+      ['Patan', 85.325, 27.673, 1.5, 0.8],
+      ['Bhaktapur', 85.429, 27.672, 1.5, 0.8],
     ],
     within: 'library.south_asia',
     ages: [14, 8, 20, 58],
@@ -2333,15 +2348,15 @@ export const architectureMixes = [
       row: { local: 70, south_asian_concrete: 30 },
       grand: { local: 100 },
     },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'goa',
     title: 'Goa and Fort Kochi',
     places: [
-      ['Panaji', 73.828, 15.498, 4],
-      ['Margao', 73.958, 15.274, 3],
-      ['Fort Kochi', 76.243, 9.966, 2],
+      ['Panaji', 73.828, 15.498, 4, 0.9],
+      ['Margao', 73.958, 15.274, 3, 0.7],
+      ['Fort Kochi', 76.243, 9.966, 2, 0.8],
     ],
     within: 'in.malabar',
     ages: [16, 14, 25, 45],
@@ -2387,20 +2402,21 @@ export const architectureMixes = [
     },
     post: postAsia,
     late: lateAsia,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'vietnam',
     title: 'Vietnamese cities',
     places: [
-      ['Hanoi', 105.85, 21.03, 14],
-      ['Haiphong', 106.684, 20.857, 7],
-      ['Huế', 107.585, 16.464, 6],
-      ['Da Nang', 108.215, 16.06, 9],
-      ['Hội An', 108.33, 15.878, 3],
-      ['Nha Trang', 109.194, 12.243, 6],
-      ['Ho Chi Minh City', 106.695, 10.776, 18],
-      ['Cần Thơ', 105.783, 10.034, 7],
+      ['Hanoi', 105.85, 21.03, 14, 2.4],
+      ['Haiphong', 106.684, 20.857, 7, 1.3],
+      ['Huế', 107.585, 16.464, 6, 1.2],
+      ['Da Nang', 108.215, 16.06, 9, 1.3],
+      ['Hội An', 108.33, 15.878, 3, 0.8],
+      ['Nha Trang', 109.194, 12.243, 6, 1],
+      ['Biên Hòa', 106.824, 10.945, 7, 1],
+      ['Ho Chi Minh City', 106.695, 10.776, 18, 2.6],
+      ['Cần Thơ', 105.783, 10.034, 7, 1],
     ],
     within: 'library.mainland_southeast_asia',
     ages: [2, 5, 18, 75],
@@ -2426,28 +2442,28 @@ export const architectureMixes = [
       grand: { indochine_colonial: 35, contemporary_infill: 65 },
     },
     house: { local: 45, vietnamese_tube: 55 },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'mekong_capitals',
     title: 'Phnom Penh, Vientiane and Luang Prabang',
     places: [
-      ['Phnom Penh', 104.92, 11.565, 7],
-      ['Battambang', 103.2, 13.1, 3],
-      ['Vientiane', 102.61, 17.965, 6],
-      ['Luang Prabang', 102.135, 19.89, 2.5],
+      ['Phnom Penh', 104.92, 11.565, 10, 2],
+      ['Battambang', 103.2, 13.1, 3, 0.8],
+      ['Vientiane', 102.61, 17.965, 6, 1.2],
+      ['Luang Prabang', 102.135, 19.89, 2.5, 0.8],
     ],
     within: 'library.mainland_southeast_asia',
     ages: [3, 7, 30, 60],
     source: 'estimate',
     old: {
       block: { indochine_colonial: 70, straits_shophouse: 20, local: 10 },
-      row: { indochine_colonial: 30, straits_shophouse: 35, local: 35 },
+      row: { indochine_colonial: 38, straits_shophouse: 50, local: 12 },
       grand: { indochine_colonial: 100 },
     },
     mid: {
       block: { indochine_colonial: 65, streamline_moderne: 20, local: 15 },
-      row: { straits_shophouse: 40, local: 60 },
+      row: { straits_shophouse: 46, indochine_colonial: 28, local: 26 },
       grand: { indochine_colonial: 100 },
     },
     post: {
@@ -2456,14 +2472,15 @@ export const architectureMixes = [
       grand: { tropical_modern: 100 },
     },
     late: lateAsia,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'yangon',
     title: 'Yangon and Mawlamyine',
     places: [
-      ['Yangon', 96.16, 16.776, 5],
-      ['Mawlamyine', 97.628, 16.49, 3],
+      ['Yangon', 96.16, 16.776, 12, 1.7],
+      ['Mawlamyine', 97.628, 16.49, 3, 0.8],
+      ['Mandalay', 96.084, 21.975, 8, 1.2],
     ],
     within: 'library.mainland_southeast_asia',
     ages: [10, 16, 26, 48],
@@ -2480,7 +2497,7 @@ export const architectureMixes = [
     },
     post: postAsia,
     late: lateAsia,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'maritime_southeast_asia',
@@ -2500,18 +2517,17 @@ export const architectureMixes = [
     },
     post: postAsia,
     late: lateAsia,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'straits',
     title: 'Straits Settlements towns',
     places: [
-      ['Singapore', 103.851, 1.289, 5],
-      ['George Town', 100.336, 5.418, 4],
-      ['Melaka', 102.248, 2.195, 3],
-      ['Kuala Lumpur', 101.695, 3.147, 4],
-      ['Ipoh', 101.08, 4.597, 3],
-      ['Phuket Town', 98.389, 7.884, 2],
+      ['George Town', 100.336, 5.418, 8, 1.4],
+      ['Melaka', 102.248, 2.195, 3, 0.9],
+      ['Kuala Lumpur', 101.695, 3.147, 13, 1.5],
+      ['Ipoh', 101.08, 4.597, 3, 0.9],
+      ['Phuket Town', 98.389, 7.884, 2, 0.6],
     ],
     within: 'library.maritime_southeast_asia',
     ages: [8, 14, 32, 46],
@@ -2541,7 +2557,7 @@ export const architectureMixes = [
       row: { asian_rowshop: 65, local: 35 },
       grand: civicLate,
     },
-    tower: { glass_tower: 55, international_tower: 25, local: 20 },
+    tower: { glass_tower: 40, balcony_tower: 34, international_tower: 18, estate_tower: 8 },
   },
   {
     id: 'philippines',
@@ -2561,7 +2577,7 @@ export const architectureMixes = [
     },
     post: postAsia,
     late: lateAsia,
-    tower: towersNew,
+    tower: towersWarm,
   },
   // --- East Asia ---
   {
@@ -2590,12 +2606,12 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: { local: 60, contemporary_infill: 40 },
     },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'shanghai',
     title: 'Shanghai',
-    places: [['Shanghai', 121.475, 31.23, 7]],
+    places: [['Shanghai', 121.475, 31.23, 21, 3]],
     within: 'library.china',
     ages: [4, 14, 24, 58],
     source: 'estimate',
@@ -2619,12 +2635,12 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: { glass_tower: 50, art_deco_tower: 5, postmodern: 15, local: 30 },
+    tower: { estate_tower: 42, glass_tower: 40, postmodern: 13, art_deco_tower: 5 },
   },
   {
     id: 'beijing',
     title: 'Beijing',
-    places: [['Beijing', 116.395, 39.915, 6]],
+    places: [['Beijing', 116.395, 39.915, 19, 4]],
     within: 'library.china',
     ages: [6, 6, 32, 56],
     source: 'estimate',
@@ -2648,17 +2664,16 @@ export const architectureMixes = [
       row: { siheyuan: 55, local: 45 },
       grand: { contemporary_infill: 60, chinese_great_roof: 40 },
     },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'lingnan',
     title: 'Guangzhou, Hong Kong, Xiamen and Haikou',
     places: [
-      ['Guangzhou', 113.257, 23.122, 6],
-      ['Hong Kong', 114.17, 22.3, 9],
-      ['Xiamen', 118.08, 24.456, 4],
-      ['Haikou', 110.345, 20.045, 3],
-      ['Shantou', 116.677, 23.354, 3],
+      ['Guangzhou', 113.257, 23.122, 16, 2.6],
+      ['Xiamen', 118.08, 24.456, 4, 1.4],
+      ['Haikou', 110.345, 20.045, 3, 0.9],
+      ['Shantou', 116.677, 23.354, 3, 0.9],
     ],
     within: 'library.china',
     ages: [1, 9, 38, 52],
@@ -2683,12 +2698,12 @@ export const architectureMixes = [
       row: { asian_rowshop: 70, local: 30 },
       grand: civicLate,
     },
-    tower: { glass_tower: 40, international_tower: 15, local: 45 },
+    tower: towersAsia,
   },
   {
     id: 'macau',
     title: 'Macau',
-    places: [['Macau', 113.545, 22.193, 3]],
+    places: [['Macau', 113.545, 22.193, 3, 1.5]],
     within: 'library.china',
     ages: [5, 9, 34, 52],
     source: 'estimate',
@@ -2712,16 +2727,21 @@ export const architectureMixes = [
       row: { asian_rowshop: 85, local: 15 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'treaty_ports',
     title: 'Harbin, Qingdao, Dalian and Tianjin',
     places: [
-      ['Harbin', 126.632, 45.775, 4],
-      ['Qingdao', 120.32, 36.066, 3],
-      ['Dalian', 121.644, 38.92, 3],
-      ['Tianjin', 117.2, 39.12, 4],
+      ['Harbin', 126.632, 45.775, 12, 2],
+      ['Qingdao', 120.32, 36.066, 11, 1.6],
+      ['Dalian', 121.644, 38.92, 10, 1.4],
+      ['Tianjin', 117.2, 39.12, 15, 2],
+      ['Wuhan (Hankou)', 114.29, 30.582, 16, 2.2],
+      ['Shenyang', 123.455, 41.795, 14, 2],
+      ['Changchun', 125.322, 43.885, 12, 1.8],
+      ['Jinan', 117, 36.665, 13, 1.7],
+      ['Yantai', 121.39, 37.538, 9, 1.4],
     ],
     within: 'library.china',
     ages: [4, 8, 30, 58],
@@ -2746,7 +2766,7 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'korea',
@@ -2775,7 +2795,7 @@ export const architectureMixes = [
       grand: civicLate,
     },
     house: { korean_villa: 45, local: 55 },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'taiwan',
@@ -2803,7 +2823,7 @@ export const architectureMixes = [
       row: { asian_rowshop: 70, local: 30 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersAsia,
   },
   {
     id: 'japan',
@@ -2831,15 +2851,15 @@ export const architectureMixes = [
       row: { local: 90, japanese_midrise: 10 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersJapan,
   },
   {
     id: 'kyoto',
     title: 'Kyoto, Nara and Kanazawa',
     places: [
-      ['Kyoto', 135.762, 35.008, 4.5],
-      ['Nara', 135.828, 34.68, 2],
-      ['Kanazawa', 136.656, 36.566, 3],
+      ['Kyoto', 135.762, 35.008, 4.5, 2],
+      ['Nara', 135.828, 34.68, 2, 0.7],
+      ['Kanazawa', 136.656, 36.566, 3, 0.9],
     ],
     within: 'jp',
     ages: [5, 7, 30, 58],
@@ -2864,7 +2884,7 @@ export const architectureMixes = [
       row: { local: 92, machiya: 8 },
       grand: civicLate,
     },
-    tower: towersNew,
+    tower: towersJapan,
   },
   // --- Australasia and the Pacific ---
   {
@@ -2898,8 +2918,8 @@ export const architectureMixes = [
     id: 'sydney_melbourne',
     title: 'Sydney and Melbourne',
     places: [
-      ['Sydney', 151.207, -33.875, 7],
-      ['Melbourne', 144.965, -37.814, 7],
+      ['Sydney', 151.207, -33.875, 7, 1.5],
+      ['Melbourne', 144.965, -37.814, 7, 1.7],
     ],
     within: 'library.australia',
     ages: [11, 13, 32, 44],
@@ -2929,10 +2949,10 @@ export const architectureMixes = [
     id: 'queensland',
     title: 'Queensland towns',
     places: [
-      ['Brisbane', 153.026, -27.47, 14],
-      ['Townsville', 146.817, -19.26, 9],
-      ['Cairns', 145.772, -16.922, 8],
-      ['Rockhampton', 150.512, -23.378, 7],
+      ['Brisbane', 153.026, -27.47, 14, 1.3],
+      ['Townsville', 146.817, -19.26, 9, 0.6],
+      ['Cairns', 145.772, -16.922, 8, 0.7],
+      ['Rockhampton', 150.512, -23.378, 7, 0.6],
     ],
     within: 'library.australia',
     ages: [4, 10, 37, 49],
@@ -2950,7 +2970,7 @@ export const architectureMixes = [
     post: postWest,
     late: lateWest,
     house: { queenslander: 32, local: 68 },
-    tower: { international_tower: 30, glass_tower: 50, local: 20 },
+    tower: { glass_tower: 46, international_tower: 26, balcony_tower: 22, local: 6 },
   },
   {
     id: 'new_zealand',
@@ -3004,6 +3024,26 @@ export const architectureMixes = [
     id: 'north_america',
     title: 'North America',
     regions: ['library.north_america', 'us.pnw'],
+    places: [
+      ['Houston', -95.363, 29.76, 8, 1.4],
+      ['Dallas', -96.798, 32.781, 8, 1.3],
+      ['Fort Worth', -97.331, 32.755, 6, 1],
+      ['San Antonio', -98.493, 29.424, 8, 1.3],
+      ['Austin', -97.743, 30.268, 6, 1.2],
+      ['Denver', -104.994, 39.747, 8, 1.6],
+      ['Salt Lake City', -111.891, 40.762, 6, 1.2],
+      ['Kansas City', -94.583, 39.1, 7, 1.2],
+      ['Oklahoma City', -97.516, 35.468, 6, 0.9],
+      ['Omaha', -95.937, 41.258, 6, 1],
+      ['Atlanta', -84.39, 33.755, 8, 1.4],
+      ['Charlotte', -80.843, 35.227, 6, 1],
+      ['Nashville', -86.779, 36.163, 6, 1],
+      ['Memphis', -90.052, 35.145, 6, 1],
+      ['Louisville', -85.757, 38.254, 6, 1.1],
+      ['Cincinnati', -84.512, 39.103, 6, 1.4],
+      ['Indianapolis', -86.158, 39.768, 6, 1.1],
+      ['Columbus', -82.999, 39.961, 6, 1.1],
+    ],
     ages: [6, 11, 35, 48],
     source: 'acs',
     old: {
@@ -3038,6 +3078,12 @@ export const architectureMixes = [
     id: 'northeast',
     title: 'Northeastern North America',
     regions: ['us.northeast'],
+    places: [
+      ['Pittsburgh', -80, 40.441, 6, 1.3],
+      ['Buffalo', -78.878, 42.886, 6, 1.1],
+      ['Rochester', -77.612, 43.156, 5, 0.9],
+      ['Albany', -73.755, 42.652, 5, 1],
+    ],
     ages: [15, 21, 36, 28],
     source: 'acs',
     old: {
@@ -3076,10 +3122,10 @@ export const architectureMixes = [
   {
     id: 'new_york',
     title: 'New York',
-    places: [['New York', -73.97, 40.745, 11]],
+    places: [['New York', -73.97, 40.745, 18]],
     within: 'us.northeast',
-    ages: [18, 26, 33, 23],
-    source: 'estimate',
+    ages: [20, 29, 32, 19],
+    source: 'acs',
     old: {
       block: {
         brownstone_row: 28,
@@ -3101,16 +3147,15 @@ export const architectureMixes = [
     tower: { art_deco_tower: 34, international_tower: 28, glass_tower: 26, postmodern: 12 },
   },
   {
-    id: 'boston_philadelphia',
-    title: 'Boston, Philadelphia and Baltimore',
+    id: 'philadelphia',
+    title: 'Philadelphia and Baltimore',
     places: [
-      ['Boston', -71.064, 42.356, 5],
-      ['Philadelphia', -75.16, 39.951, 6],
-      ['Baltimore', -76.614, 39.292, 5],
+      ['Philadelphia', -75.16, 39.951, 6, 2],
+      ['Baltimore', -76.614, 39.292, 5, 1.6],
     ],
     within: 'us.northeast',
-    ages: [20, 24, 32, 24],
-    source: 'estimate',
+    ages: [21, 32, 32, 15],
+    source: 'acs',
     old: {
       block: {
         georgian_terrace: 26,
@@ -3136,12 +3181,12 @@ export const architectureMixes = [
     id: 'chicago',
     title: 'Chicago and the Great Lakes cities',
     places: [
-      ['Chicago', -87.63, 41.883, 10],
-      ['Milwaukee', -87.91, 43.04, 5],
-      ['Detroit', -83.048, 42.333, 6],
-      ['Cleveland', -81.692, 41.5, 5],
-      ['St. Louis', -90.193, 38.628, 5],
-      ['Minneapolis', -93.268, 44.978, 5],
+      ['Chicago', -87.63, 41.883, 10, 2],
+      ['Milwaukee', -87.91, 43.04, 5, 1.2],
+      ['Detroit', -83.048, 42.333, 6, 1.2],
+      ['Cleveland', -81.692, 41.5, 5, 1.1],
+      ['St. Louis', -90.193, 38.628, 5, 1.2],
+      ['Minneapolis', -93.268, 44.978, 5, 1.2],
     ],
     within: 'library.north_america',
     ages: [15, 23, 37, 25],
@@ -3168,39 +3213,62 @@ export const architectureMixes = [
     tower: { art_deco_tower: 26, international_tower: 36, glass_tower: 26, postmodern: 12 },
   },
   {
+    id: 'montreal',
+    title: 'Montréal',
+    places: [['Montréal', -73.573, 45.51, 11, 3]],
+    within: 'us.northeast',
+    ages: [11, 15, 44, 30],
+    source: 'estimate',
+    old: {
+      block: {
+        montreal_plex: 44,
+        commercial_classical: 16,
+        second_empire: 14,
+        chicago_commercial: 14,
+        italianate_main_street: 12,
+      },
+      row: { montreal_plex: 80, second_empire: 14, local: 6 },
+      grand: { second_empire: 40, beaux_arts: 40, neoclassical_palace: 20 },
+    },
+    mid: {
+      block: { montreal_plex: 34, art_deco: 26, chicago_commercial: 28, stripped_classical: 12 },
+      row: { montreal_plex: 85, local: 15 },
+      grand: { stripped_classical: 60, beaux_arts: 40 },
+    },
+    post: postAmerica,
+    late: lateAmerica,
+    tower: { international_tower: 42, glass_tower: 32, balcony_tower: 16, art_deco_tower: 10 },
+    house: { montreal_plex: 26, local: 74 },
+  },
+  {
     id: 'quebec',
-    title: 'Montréal and Québec',
+    title: 'Québec and Trois-Rivières',
     places: [
-      ['Montréal', -73.57, 45.508, 7],
-      ['Québec', -71.21, 46.813, 4],
+      ['Québec', -71.21, 46.813, 6, 1.8],
+      ['Trois-Rivières', -72.54, 46.343, 4, 0.8],
     ],
     within: 'us.northeast',
     ages: [14, 16, 38, 32],
     source: 'estimate',
     old: {
-      block: {
-        second_empire: 28,
-        commercial_classical: 20,
-        french_classical: 20,
-        italianate_main_street: 16,
-        chicago_commercial: 16,
-      },
-      row: { second_empire: 40, french_classical: 25, local: 35 },
+      block: { french_classical: 44, second_empire: 30, montreal_plex: 18, chicago_commercial: 8 },
+      row: { french_classical: 50, second_empire: 26, montreal_plex: 24 },
       grand: { second_empire: 45, beaux_arts: 35, neoclassical_palace: 20 },
     },
     mid: {
-      block: { art_deco: 45, chicago_commercial: 40, stripped_classical: 15 },
-      row: { local: 100 },
+      block: { montreal_plex: 40, art_deco: 30, chicago_commercial: 18, stripped_classical: 12 },
+      row: { montreal_plex: 70, local: 30 },
       grand: { stripped_classical: 60, beaux_arts: 40 },
     },
     post: postAmerica,
     late: lateAmerica,
-    tower: { art_deco_tower: 12, international_tower: 45, glass_tower: 28, local: 15 },
+    tower: { international_tower: 52, glass_tower: 24, balcony_tower: 18, art_deco_tower: 6 },
   },
   {
     id: 'federal_core',
     title: 'Washington',
     regions: ['us.federal_core'],
+    places: [['Washington', -77.036, 38.905, 6, 1.8]],
     ages: [16, 27, 32, 25],
     source: 'acs',
     old: {
@@ -3229,6 +3297,12 @@ export const architectureMixes = [
     id: 'southwest',
     title: 'US Southwest',
     regions: ['us.southwest'],
+    places: [
+      ['Phoenix', -112.074, 33.448, 8, 1.2],
+      ['Tucson', -110.971, 32.222, 6, 0.9],
+      ['Las Vegas', -115.145, 36.17, 5, 0.8],
+      ['El Paso', -106.487, 31.759, 6, 1],
+    ],
     ages: [1, 3, 34, 62],
     source: 'acs',
     old: {
@@ -3277,6 +3351,12 @@ export const architectureMixes = [
     id: 'florida',
     title: 'Florida',
     regions: ['us.florida'],
+    places: [
+      ['Miami', -80.193, 25.774, 7, 1.2],
+      ['Jacksonville', -81.657, 30.328, 6, 0.9],
+      ['Tampa', -82.457, 27.947, 6, 1],
+      ['Ybor City', -82.437, 27.961, 2, 0.8],
+    ],
     ages: [1, 3, 35, 61],
     source: 'acs',
     old: {
@@ -3295,15 +3375,16 @@ export const architectureMixes = [
     },
     late: lateAmerica,
     house: { local: 94, mission_revival: 6 },
-    tower: towersNew,
+    tower: { balcony_tower: 42, glass_tower: 34, international_tower: 14, local: 10 },
   },
   {
     id: 'miami_beach',
     title: 'Miami Beach',
-    places: [['Miami Beach', -80.133, 25.79, 3.2]],
+    places: [['Miami Beach', -80.133, 25.79, 3.2, 1]],
     within: 'us.florida',
-    ages: [1, 40, 38, 21],
-    source: 'estimate',
+    // Nothing here is older than 1915, so its "1939 or earlier" is nearly all of the second period.
+    ages: [1, 17, 52, 30],
+    source: 'acs',
     old: {
       block: { mission_revival: 100 },
       row: { mission_revival: 100 },
@@ -3324,21 +3405,22 @@ export const architectureMixes = [
       row: { local: 100 },
       grand: civicLate,
     },
-    tower: { glass_tower: 55, international_tower: 30, local: 15 },
+    tower: { balcony_tower: 48, glass_tower: 38, international_tower: 14 },
   },
   {
     id: 'new_orleans',
     title: 'New Orleans and the Gulf ports',
     places: [
-      ['New Orleans', -90.066, 29.957, 6],
-      ['Mobile', -88.043, 30.692, 3],
-      ['Galveston', -94.79, 29.305, 3],
-      ['Savannah', -81.092, 32.077, 3],
-      ['Charleston', -79.931, 32.777, 3],
+      ['New Orleans', -90.066, 29.957, 6, 1.6],
+      ['Mobile', -88.043, 30.692, 3, 0.7],
+      ['Galveston', -94.79, 29.305, 3, 0.6],
+      ['Savannah', -81.092, 32.077, 3, 1.1],
+      ['Charleston', -79.931, 32.777, 3, 1.1],
     ],
     within: 'library.north_america',
-    ages: [20, 16, 34, 30],
-    source: 'estimate',
+    // New Orleans's own.
+    ages: [16, 24, 36, 24],
+    source: 'acs',
     old: {
       block: {
         creole_gallery: 58,
@@ -3363,6 +3445,10 @@ export const architectureMixes = [
     id: 'hawaii',
     title: 'Hawaii',
     regions: ['us.hawaii'],
+    places: [
+      ['Honolulu', -157.86, 21.309, 8, 1.3],
+      ['Waikīkī', -157.828, 21.28, 3, 1],
+    ],
     ages: [1, 5, 48, 46],
     source: 'acs',
     old: {
@@ -3382,7 +3468,7 @@ export const architectureMixes = [
     },
     post: { ...postAmerica, block: { tropical_modern: 45, international_style: 25, local: 30 } },
     late: lateAmerica,
-    tower: { international_tower: 30, glass_tower: 35, local: 35 },
+    tower: { balcony_tower: 46, glass_tower: 28, international_tower: 26 },
   },
   // --- Latin America and the Caribbean ---
   {
@@ -3403,12 +3489,12 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'mexico_city',
     title: 'Mexico City',
-    places: [['Mexico City', -99.143, 19.428, 7]],
+    places: [['Mexico City', -99.143, 19.428, 24, 2.6]],
     within: 'library.mexico',
     ages: [6, 13, 42, 39],
     source: 'estimate',
@@ -3430,7 +3516,7 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: { international_tower: 38, glass_tower: 34, art_deco_tower: 6, local: 22 },
+    tower: { glass_tower: 36, international_tower: 32, balcony_tower: 24, art_deco_tower: 8 },
   },
   {
     id: 'central_america',
@@ -3450,7 +3536,7 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'andes',
@@ -3470,7 +3556,7 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'caribbean',
@@ -3491,16 +3577,16 @@ export const architectureMixes = [
     post: postLatin,
     late: lateLatin,
     house: { local: 90, chattel: 10 },
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'havana',
     title: 'Havana, San Juan and Santo Domingo',
     places: [
-      ['Havana', -82.365, 23.135, 6],
-      ['Santiago de Cuba', -75.829, 20.021, 3],
-      ['San Juan', -66.115, 18.465, 2.5],
-      ['Santo Domingo', -69.884, 18.474, 2],
+      ['Havana', -82.365, 23.135, 6, 2.6],
+      ['Santiago de Cuba', -75.829, 20.021, 3, 1.2],
+      ['San Juan', -66.115, 18.465, 2.5, 0.8],
+      ['Santo Domingo', -69.884, 18.474, 2, 0.8],
     ],
     within: 'library.caribbean',
     ages: [18, 24, 34, 24],
@@ -3537,15 +3623,16 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: { international_tower: 25, glass_tower: 25, local: 50 },
+    tower: { balcony_tower: 72, international_tower: 14, glass_tower: 14 },
   },
   {
     id: 'rio_sao_paulo',
     title: 'Rio de Janeiro and São Paulo',
     places: [
-      ['Rio de Janeiro', -43.18, -22.91, 9],
-      ['São Paulo', -46.637, -23.548, 9],
-      ['Santos', -46.329, -23.96, 4],
+      ['Rio de Janeiro', -43.18, -22.91, 14, 2.2],
+      ['Copacabana and Ipanema', -43.191, -22.975, 5, 2.2],
+      ['São Paulo', -46.637, -23.548, 20, 3],
+      ['Santos', -46.329, -23.96, 4, 1],
     ],
     within: 'library.brazil',
     ages: [3, 9, 44, 44],
@@ -3567,7 +3654,7 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: { international_tower: 28, glass_tower: 24, art_deco_tower: 5, local: 43 },
+    tower: { balcony_tower: 54, international_tower: 24, glass_tower: 16, art_deco_tower: 6 },
   },
   {
     id: 'southern_cone',
@@ -3587,14 +3674,14 @@ export const architectureMixes = [
     },
     post: postLatin,
     late: lateLatin,
-    tower: towersNew,
+    tower: towersWarm,
   },
   {
     id: 'buenos_aires',
     title: 'Buenos Aires and Montevideo',
     places: [
-      ['Buenos Aires', -58.392, -34.605, 9],
-      ['Montevideo', -56.185, -34.905, 6],
+      ['Buenos Aires', -58.392, -34.605, 9, 3.5],
+      ['Montevideo', -56.185, -34.905, 6, 1.8],
     ],
     within: 'library.southern_south_america',
     ages: [10, 19, 40, 31],
@@ -3626,6 +3713,6 @@ export const architectureMixes = [
       grand: civicPost,
     },
     late: lateSouth,
-    tower: { international_tower: 22, glass_tower: 33, art_deco_tower: 5, local: 40 },
+    tower: { balcony_tower: 54, glass_tower: 22, international_tower: 19, art_deco_tower: 5 },
   },
 ];

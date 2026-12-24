@@ -113,7 +113,7 @@ import {
   buildingClipBuffer,
   PROTOMAPS_TILE_BUFFER,
 } from './tile-edges';
-import { CORE_SETTING, townSettings } from './town-setting';
+import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from './town-setting';
 import { turfRequestFromTile } from './turf';
 import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
 
@@ -460,11 +460,31 @@ const INFILL_STYLE_OUTLINE: Vec2[] = [
 ];
 
 /**
+ * How the unmapped blocks of a listed downtown are laid out: as rows at the back of the footway,
+ * whatever share of them its region builds so. Yards are for the town round it: the middle of
+ * Dakar was bungalows behind garden walls. All of them, since a block draws its pattern whole:
+ * a share left over is not a house here and there but a street of gardens.
+ */
+const DOWNTOWN_LOTS = { rows: 1, setback: { min: 0, max: 0.4 } };
+
+/** The storeys a style has where nothing says how many: its last rule, for a plot of any size. */
+function plotStoreys(style: ArchStyleDoc): { min: number; max: number } | undefined {
+  const { heightFallback } = style.massing;
+  return (heightFallback.find((rule) => rule.when?.areaMax !== undefined) ?? heightFallback.at(-1))
+    ?.levels;
+}
+
+/**
  * The style of an invented lot, as a mapped building of its use would be styled where it stands.
  * The infill asks once per lot and once per block for every frontage slot, tens of thousands of
  * times on a zoom-13 tile, but the answer only depends on the region, the regional profile's
  * rules, the use and the block: one tile remembers it by those, and measures the fixed outline
  * once per use (measuring it was most of each answer).
+ *
+ * In the middle of a listed city (`RegionalEnvironment.downtownAt`) a shop or a house of a row is
+ * one of the city's own styles, at that style's height, as the mapped plots beside it are. Half
+ * of Delhi's or Dakar's old streets are invented, and they were all their region's plain houses.
+ * A house is asked for first, for its block's pattern: there, that is `DOWNTOWN_LOTS`.
  */
 function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions): InfillStyleAt {
   const metrics = new Map<string, BuildingMetrics>();
@@ -475,7 +495,10 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
   return (point, use, identity) => {
     const world: Vec2 = [geom.originX + point[0], geom.originZ + point[1]];
     const region = options.regions?.resolve(...world);
-    const regional = options.environment?.at(...world).buildings;
+    const downtown = options.environment?.downtownAt(...world) === true;
+    const city = downtown && use !== 'house' ? options.environment?.stylesAt(...world) : undefined;
+    // A city's rules and its region's are different lists, so either tells the answers apart.
+    const regional = city?.length ? city : options.environment?.at(...world).buildings;
     let byRules = chosen.get(region);
     if (byRules === undefined) {
       byRules = new Map();
@@ -486,7 +509,7 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       styles = new Map();
       byRules.set(regional, styles);
     }
-    const key = `${use}|${identity}`;
+    const key = `${use}${downtown ? '|downtown' : ''}|${identity}`;
     if (styles.has(key)) return styles.get(key);
     let measured = metrics.get(use);
     if (measured === undefined) {
@@ -500,8 +523,24 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       measured = buildingMetrics(request, analyzeFootprint(request.outline));
       metrics.set(use, measured);
     }
+    if (city?.length) {
+      const { levels: _, ...plot } = measured;
+      const placed = selectStyle(
+        city,
+        { ...plot, setting: DOWNTOWN_SETTING },
+        options.pack.root.defaults.style,
+        `f:${identity}`,
+      );
+      const doc = placed.ruleIndex < 0 ? undefined : options.pack.archstyles[placed.style];
+      if (doc !== undefined && !FAMILY_STYLE.test(placed.style)) {
+        const levels = plotStoreys(doc);
+        const style = levels === undefined ? doc : { ...doc, lots: { ...doc.lots, levels } };
+        styles.set(key, style);
+        return style;
+      }
+    }
     const rules = [
-      ...(regional ?? []),
+      ...(options.environment?.at(...world).buildings ?? []),
       ...(options.atlas ? regionStyleRules(options.atlas, region) : []),
       ...options.pack.root.defaults.rules,
     ];
@@ -511,7 +550,11 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
       options.pack.root.defaults.style,
       `f:${identity}`,
     );
-    const style = options.pack.archstyles[selected.style];
+    const own = options.pack.archstyles[selected.style];
+    const style =
+      downtown && use === 'house' && own !== undefined
+        ? { ...own, lots: { ...own.lots, ...DOWNTOWN_LOTS } }
+        : own;
     styles.set(key, style);
     return style;
   };
@@ -815,7 +858,8 @@ export function semanticTileToBatch(
               ...(infill.yard ? { yard: infill.yard } : {}),
               groundOutline: infill.groundOutline,
               ...(infill.style ? { style: infill.style } : {}),
-              ...(infill.partyEdges ? { partyEdges: infill.partyEdges } : {}),
+              // A row's lot is laid out from its front edge back (frontage-infill.ts).
+              ...(infill.partyEdges ? { partyEdges: infill.partyEdges, streetEdges: [0] } : {}),
             }
           : {}),
         ...(piece.groundPolygon !== undefined
@@ -920,7 +964,9 @@ export function semanticTileToBatch(
           ? []
           : (options.environment?.stylesAt(world[0], world[1]) ?? []);
       if (styles.length > 0) {
-        const setting = settingAt(centroidUv[0], centroidUv[1], areaM2, request.identity);
+        const setting = options.environment?.downtownAt(world[0], world[1])
+          ? DOWNTOWN_SETTING
+          : settingAt(centroidUv[0], centroidUv[1], areaM2, request.identity);
         if (setting !== undefined) {
           request.setting = setting;
           if (request.fallbackLevelsMax !== undefined) request.fallbackLevelsMax = coreCeiling;

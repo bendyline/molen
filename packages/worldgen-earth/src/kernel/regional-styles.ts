@@ -9,6 +9,10 @@
  * buildings read which table. Together they are weighted rules like the family's own, read ahead
  * of them; what none of them matches falls through to the family.
  *
+ * A style also has a height it was built to (`styleStoreys`). A plan's rules for tall buildings name
+ * the storeys they are for, and draw on the styles that reach them: without that, a slim tower in
+ * Hong Kong was an arcaded shophouse of thirty floors.
+ *
  * Gotchas:
  * - Where circles overlap, the city nearest for its reach answers, so a small old town keeps its
  *   streets inside the circle of the metropolis beside it.
@@ -26,10 +30,17 @@ import {
 
 const NONE: readonly StyleRule[] = [];
 
-/** A mix's shares under its plan's conditions, as rules a style is selected by. */
-export function styleMixRules(mix: RegionalStyleMix, plan: RegionalStylePlan): StyleRule[] {
+/**
+ * A mix's shares under its plan's conditions, as rules a style is selected by. `styleStoreys` is
+ * the most storeys each style was built to.
+ */
+export function styleMixRules(
+  mix: RegionalStyleMix,
+  plan: RegionalStylePlan,
+  styleStoreys: ReadonlyMap<string, number> = new Map(),
+): StyleRule[] {
   const rules: StyleRule[] = [];
-  for (const { when, shares, local } of plan.rules) {
+  for (const { when, shares, storeys, local } of plan.rules) {
     const weights = new Map<string, number>();
     const add = (style: string, weight: number): void => {
       weights.set(style, (weights.get(style) ?? 0) + weight);
@@ -49,7 +60,9 @@ export function styleMixRules(mix: RegionalStyleMix, plan: RegionalStylePlan): S
       }
     }
     if (!listed) continue;
-    const variants = [...weights].map(([style, weight]) => ({ style, weight }));
+    const variants = [...weights]
+      .filter(([style]) => storeys === undefined || (styleStoreys.get(style) ?? storeys) >= storeys)
+      .map(([style, weight]) => ({ style, weight }));
     let first = variants[0];
     for (const entry of variants)
       if (first === undefined || entry.weight > first.weight) first = entry;
@@ -59,12 +72,20 @@ export function styleMixRules(mix: RegionalStyleMix, plan: RegionalStylePlan): S
   return rules;
 }
 
-/** Look up style rules by world x, z; `region` is asked only where no city answers. */
+/** The styles of a catalog's places, by world x, z. */
+export interface RegionalStyles {
+  /** The rules in force at a point; `region` is asked only where no city answers. */
+  at(x: number, z: number, region: () => string | undefined): readonly StyleRule[];
+  /** Whether a point is within the `centre` of a listed city. */
+  downtown(x: number, z: number): boolean;
+}
+
+/** Look up a library's style mixes by place. */
 export function createRegionalStyles(
-  library: Pick<RegionalLibrary, 'styleMixes' | 'stylePlans'>,
+  library: Pick<RegionalLibrary, 'styleMixes' | 'stylePlans' | 'styleStoreys'>,
   metersPerUnit: number,
-): (x: number, z: number, region: () => string | undefined) => readonly StyleRule[] {
-  if (library.styleMixes.size === 0) return () => NONE;
+): RegionalStyles {
+  if (library.styleMixes.size === 0) return { at: () => NONE, downtown: () => false };
   // A view is in one or two of the hundred: rules are worked out where they are first asked for,
   // and kept, so one place always answers with the same list.
   const known = new Map<RegionalStyleMix, readonly StyleRule[]>();
@@ -72,39 +93,51 @@ export function createRegionalStyles(
     let rules = known.get(mix);
     if (rules === undefined) {
       const plan = library.stylePlans.get(mix.plan);
-      rules = plan === undefined ? NONE : styleMixRules(mix, plan);
+      rules = plan === undefined ? NONE : styleMixRules(mix, plan, library.styleStoreys);
       known.set(mix, rules);
     }
     return rules;
   };
   const regional = new Map<string, RegionalStyleMix>();
-  const cities: Array<{ x: number; z: number; reach: number; mix: RegionalStyleMix }> = [];
+  const cities: Array<{
+    x: number;
+    z: number;
+    reach: number;
+    centre: number;
+    mix: RegionalStyleMix;
+  }> = [];
   for (const mix of library.styleMixes.values()) {
     for (const region of mix.regions ?? []) regional.set(region, mix);
-    for (const { at, reach } of mix.places ?? []) {
+    for (const { at, reach, centre = 0 } of mix.places ?? []) {
       const [x, z] = projectWgs84(at[0], at[1]);
+      const projected = metersPerUnit / dmath.cos((at[1] * dmath.PI) / 180);
       cities.push({
         x: x * metersPerUnit,
         z: z * metersPerUnit,
-        reach: (reach * metersPerUnit) / dmath.cos((at[1] * dmath.PI) / 180),
+        reach: reach * projected,
+        centre: centre * projected,
         mix,
       });
     }
   }
-  return (x, z, region) => {
-    let best: RegionalStyleMix | undefined;
-    let nearest = 1;
-    for (const city of cities) {
-      const share = dmath.hypot(x - city.x, z - city.z) / city.reach;
-      if (share < nearest) {
-        nearest = share;
-        best = city.mix;
+  const downtowns = cities.filter((city) => city.centre > 0);
+  return {
+    at(x, z, region) {
+      let best: RegionalStyleMix | undefined;
+      let nearest = 1;
+      for (const city of cities) {
+        const share = dmath.hypot(x - city.x, z - city.z) / city.reach;
+        if (share < nearest) {
+          nearest = share;
+          best = city.mix;
+        }
       }
-    }
-    if (best === undefined) {
-      const id = region();
-      if (id !== undefined) best = regional.get(id);
-    }
-    return best === undefined ? NONE : rulesOf(best);
+      if (best === undefined) {
+        const id = region();
+        if (id !== undefined) best = regional.get(id);
+      }
+      return best === undefined ? NONE : rulesOf(best);
+    },
+    downtown: (x, z) => downtowns.some((city) => dmath.hypot(x - city.x, z - city.z) < city.centre),
   };
 }

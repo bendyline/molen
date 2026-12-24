@@ -79,7 +79,8 @@
             "min": 0.9,
             "max": 1.1
           },
-          "thickness": 0.35
+          "thickness": 0.35,
+          "of": "wall"
         }
       }
     ],
@@ -172,7 +173,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.brick",
           "weight": 1,
-          "palette": "wall_brick",
+          "palette": "wall_brick_2",
           "uvScale": [
             1.92,
             0.9
@@ -345,19 +346,23 @@
     "wall_brick": {
       "entries": [
         {
-          "color": "#c2b290",
+          "color": "#a15d4c",
           "weight": 1
         },
         {
-          "color": "#b7a37f",
+          "color": "#915142",
           "weight": 1
         },
         {
-          "color": "#cabe9f",
+          "color": "#ad6b57",
           "weight": 1
         },
         {
-          "color": "#ad9c7e",
+          "color": "#864b3f",
+          "weight": 1
+        },
+        {
+          "color": "#9d6653",
           "weight": 1
         }
       ],
@@ -375,6 +380,31 @@
         },
         {
           "color": "#cfcac2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_brick_2": {
+      "entries": [
+        {
+          "color": "#c2b290",
+          "weight": 1
+        },
+        {
+          "color": "#b7a37f",
+          "weight": 1
+        },
+        {
+          "color": "#cabe9f",
+          "weight": 1
+        },
+        {
+          "color": "#ad9c7e",
           "weight": 1
         }
       ],

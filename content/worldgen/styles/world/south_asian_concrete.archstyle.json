@@ -2,7 +2,7 @@
   "format": "molen/archstyle@1",
   "id": "molen.worldgen.world.south_asian_concrete",
   "title": "South Asian concrete block",
-  "doc": "A concrete frame in bright render with a sunshade over every window, balconies and a water tank: any street in Dhaka, Karachi, Pune or Kathmandu. (1970-today.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
+  "doc": "A concrete frame in bright render with a sunshade over every window, balconies and a water tank: any street in Dhaka, Karachi, Pune or Kathmandu, and much of the newer town from Dakar and Lagos to Nairobi and the Gulf. (1970-today.) A prior for an ordinary mapped building: its outline, height, use and colors take precedence.",
   "version": 1,
   "applicability": {
     "classes": [
@@ -79,7 +79,8 @@
             "min": 0.9,
             "max": 1.1
           },
-          "thickness": 0.35
+          "thickness": 0.35,
+          "of": "wall"
         }
       }
     ],
@@ -170,7 +171,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.stucco",
           "weight": 4,
-          "palette": "wall_stucco",
+          "palette": "wall_stucco_2",
           "uvScale": [
             3,
             2.5
@@ -179,7 +180,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.stucco",
           "weight": 3,
-          "palette": "wall_stucco",
+          "palette": "wall_stucco_3",
           "uvScale": [
             3,
             2.5
@@ -188,7 +189,7 @@
         {
           "ref": "matgraph:molen.worldgen.material.stucco",
           "weight": 3,
-          "palette": "wall_stucco",
+          "palette": "wall_stucco_4",
           "uvScale": [
             3,
             2.5
@@ -407,6 +408,97 @@
       }
     },
     "wall_stucco": {
+      "entries": [
+        {
+          "color": "#dbb261",
+          "weight": 1
+        },
+        {
+          "color": "#cb7f63",
+          "weight": 1
+        },
+        {
+          "color": "#7ca7bd",
+          "weight": 1
+        },
+        {
+          "color": "#8cae8f",
+          "weight": 1
+        },
+        {
+          "color": "#e1cfa2",
+          "weight": 1
+        },
+        {
+          "color": "#c16a5a",
+          "weight": 1
+        },
+        {
+          "color": "#eae6dd",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco_2": {
+      "entries": [
+        {
+          "color": "#e6e2d8",
+          "weight": 1
+        },
+        {
+          "color": "#ddd6c4",
+          "weight": 1
+        },
+        {
+          "color": "#eae8e3",
+          "weight": 1
+        },
+        {
+          "color": "#d5d2cc",
+          "weight": 1
+        },
+        {
+          "color": "#e3dac5",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco_3": {
+      "entries": [
+        {
+          "color": "#edeff3",
+          "weight": 1
+        },
+        {
+          "color": "#e6e7e8",
+          "weight": 1
+        },
+        {
+          "color": "#f1f4fa",
+          "weight": 1
+        },
+        {
+          "color": "#dfe0e1",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco_4": {
       "entries": [
         {
           "color": "#e5d9bd",

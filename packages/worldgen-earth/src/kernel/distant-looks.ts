@@ -33,7 +33,7 @@ import { type RegionResolver, regionStyleRules } from './region';
 import type { RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
 import { ATTACHED_LABEL, hostBuildingChoices, type TileGeometry } from './semantic-adapter';
-import { townSettings } from './town-setting';
+import { DOWNTOWN_SETTING, townSettings } from './town-setting';
 
 export interface DistantLookOptions {
   pack: ResolvedStylePack;
@@ -303,7 +303,11 @@ export function distantBuildingLooks(
     const cell = cellAt(x, z);
     const street = cell.regional ? streetIdentityFor(x, z, geom.metersPerUnit, id) : undefined;
     // Merged footprints say nothing of party walls: in a dense centre, they are its blocks.
-    const setting = cell.styled ? settingAt(centroid[0], centroid[1], 0, id) : undefined;
+    const setting = !cell.styled
+      ? undefined
+      : environment?.downtownAt(x, z)
+        ? DOWNTOWN_SETTING
+        : settingAt(centroid[0], centroid[1], 0, id);
     const styleId = styleOf(
       cell,
       setting === undefined ? labelKey : `${labelKey}\u0001${setting}`,

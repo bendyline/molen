@@ -34,6 +34,14 @@ import type { TileGeometry } from './semantic-adapter';
 /** The setting of a dense town centre, as style rules name it. */
 export const CORE_SETTING = 'core';
 
+/**
+ * The setting of the middle of a listed city (`RegionalEnvironment.downtownAt`). There the map is
+ * not asked how built-up the ground is: Old Delhi, Dakar and Bamako have too few of their buildings
+ * mapped to read as centres. And a plot that stands clear of its neighbours by a hand's width is
+ * still a shop in a row, where on other dense ground it is a house (Tokyo's suburbs).
+ */
+export const DOWNTOWN_SETTING = 'downtown';
+
 /** Built-up share of the ground round a building: none below, all from. */
 export const CORE_FROM: Readonly<{ none: number; full: number }> = { none: 0.28, full: 0.42 };
 

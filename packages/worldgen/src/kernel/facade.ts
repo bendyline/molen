@@ -37,6 +37,7 @@ import {
   buildOrnateFront,
   buildOrnateWindows,
   buildTurret,
+  doorBesideWindows,
   isFront,
   ornamentBudget,
   pickOrnament,
@@ -549,11 +550,13 @@ function buildBands(
   stats: FacadeStats,
   before: Edge | undefined,
   after: Edge | undefined,
+  /** The facade as a neighbouring wall has it, where that is not the same (`onItsStreet`). */
+  standing: (edge: Edge) => FacadeInput,
 ) {
   const runs = bandsOf(edge, input);
   if (runs.length === 0) return;
-  const beforeRuns = before !== undefined ? bandsOf(before, input) : [];
-  const afterRuns = after !== undefined ? bandsOf(after, input) : [];
+  const beforeRuns = before !== undefined ? bandsOf(before, standing(before)) : [];
+  const afterRuns = after !== undefined ? bandsOf(after, standing(after)) : [];
   for (const run of runs) {
     let start =
       before !== undefined && beforeRuns.some((other) => sameBand(other, run))
@@ -842,12 +845,121 @@ function buildLowerStoreys(
   }
 }
 
+/** Metres of wall that take a window and its piers: a front with less stays blank. */
+const NARROW_BAY = 1.8;
+
+/**
+ * The bay of an architectural style, drawn in to a front that holds none of its own. Wide windows
+ * between piers (a Chicago front's bay is over four meters) left the narrow plots of a row without
+ * any.
+ */
+function fittedBay(input: FacadeInput): number {
+  const ring = input.rings[0] ?? [];
+  let front = 0;
+  for (let index = 0; index < ring.length; index++) {
+    if (input.seamEdges?.has(index) || input.blindEdges?.has(index)) continue;
+    front = Math.max(front, edgeOf(ring, index, 0, input).length);
+  }
+  const room = front - 2 * input.cornerMargin;
+  return room >= NARROW_BAY ? Math.min(input.bayWidth, room) : input.bayWidth;
+}
+
+/** A front this far below the building's level floor, meters, has a ground floor of its own. */
+const STREET_DROP = 1.6;
+/** The most a ground floor grows to reach the street; what is left is a plinth, with steps. */
+const STREET_STRETCH = 1.2;
+/** The lowest ground floor a front is given, meters. */
+const LOW_GROUND_FLOOR = 2.6;
+
+/**
+ * A front of an architectural style as it stands on its street. A building's level floor is near
+ * the mean ground round it, so on a hillside, or on rough elevation data, one front can stand
+ * storeys below that: its shops were on the third floor, over plain windows. Such a front is
+ * dressed from the highest ground along it. The storeys above keep their lines, so they meet the
+ * other walls', and the ground floor is made higher or lower by what is left over. A front with
+ * a real way in, or a shop built against it, keeps the level floor those stand on.
+ */
+function onItsStreet(edge: Edge, input: FacadeInput): FacadeInput {
+  const { groundAt, base, floorHeight } = input;
+  if (groundAt === undefined || input.from !== undefined || input.raised === true) return input;
+  if (input.openGroundEdges?.has(edge.key)) return input;
+  if (input.shopfronts?.some((shop) => shop.edge === edge.key)) return input;
+  const wayIn = input.structuralOpenings?.some(
+    (o) => o.edge === edge.key && o.kind !== 'window' && o.bottom < base + 0.5,
+  );
+  if (wayIn) return input;
+  let high = Number.NEGATIVE_INFINITY;
+  const steps = Math.max(2, Math.ceil(edge.length / 3));
+  for (let step = 0; step <= steps; step++) {
+    const s = (edge.length * step) / steps;
+    high = Math.max(
+      high,
+      groundAt(
+        edge.a[0] + edge.dir[0] * s + edge.normal[0] * 0.3,
+        edge.a[1] + edge.dir[1] * s + edge.normal[2] * 0.3,
+      ),
+    );
+  }
+  const drop = base - high;
+  if (!(drop >= STREET_DROP) || !Number.isFinite(drop)) return input;
+  const lowest = Math.max(LOW_GROUND_FLOOR, (input.details?.entrance?.height ?? 0) + 0.35);
+  let storeys = Math.floor(drop / floorHeight);
+  let left = drop - storeys * floorHeight;
+  if (left > floorHeight / 2 && input.groundFloorHeight + left - floorHeight >= lowest) {
+    storeys++;
+    left -= floorHeight;
+  }
+  left = Math.min(left, STREET_STRETCH);
+  return {
+    ...input,
+    base: base - storeys * floorHeight - left,
+    groundFloorHeight: input.groundFloorHeight + left,
+    ...(input.floorCount !== undefined ? { floorCount: input.floorCount + storeys } : {}),
+  };
+}
+
 /** Emit windows and bands for every edge of the rings; returns what was placed. */
 export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeStats {
+  if (input.details?.ornament !== undefined) input = { ...input, bayWidth: fittedBay(input) };
   const stats: FacadeStats = { windows: 0, storefronts: 0, bands: 0 };
+  // A wall that is dressed at all: a cut seam, a party wall, a sliver or a wall too low gets
+  // nothing, and its neighbours' bands end square against it.
+  const dressed = (ring: readonly Vec2[], index: number, ringIndex: number): Edge | undefined => {
+    if (ringIndex === 0 && input.seamEdges?.has(index) === true) return undefined;
+    if (ringIndex === 0 && input.blindEdges?.has(index) === true) return undefined;
+    const edge = edgeOf(ring, index, ringIndex, input);
+    return edge.length < 0.5 || edge.top - input.base < 1.2 ? undefined : edge;
+  };
+  // An architectural style's ornament: courses round every free outer wall, the rest on the fronts.
+  const picks =
+    input.relief === true && input.windowStrips !== true && input.details?.ornament !== undefined
+      ? pickOrnament(input.details.ornament, input.salt)
+      : undefined;
+  const outer = input.rings[0] ?? [];
+  // Which walls are fronts: those on a street, where any that could be one is.
+  const streets = new Set<number>();
+  const onStreet = (edge: Edge): boolean => streets.size === 0 || streets.has(edge.key);
+  let longest = 0;
+  if (picks !== undefined)
+    for (let index = 0; index < outer.length; index++)
+      longest = Math.max(longest, dressed(outer, index, 0)?.length ?? 0);
+  if (picks !== undefined && input.streetEdges !== undefined)
+    for (const index of input.streetEdges) {
+      const edge = index < outer.length ? dressed(outer, index, 0) : undefined;
+      if (edge !== undefined && isFront(edge, longest)) streets.add(edge.key);
+    }
+  // A style's street fronts have their ground floor at the street, wherever the level floor is.
+  const standings = new Map<number, FacadeInput>();
+  const standing = (edge: Edge): FacadeInput => {
+    if (picks === undefined || !isFront(edge, longest) || !onStreet(edge)) return input;
+    const own = standings.get(edge.key) ?? onItsStreet(edge, input);
+    standings.set(edge.key, own);
+    return own;
+  };
   let entrance = input.details?.entrance;
   let entranceEdge: Edge | undefined;
   let entranceStoop: Stoop | undefined;
+  let threshold = input.base;
   // Interior generation owns actual traversable openings. This fallback is facade appearance,
   // and must never paste an opaque panel across a door the walker can enter.
   if (
@@ -885,10 +997,18 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
           ...entrance,
           width: Math.min(entrance.width, entranceEdge.length - 2 * input.cornerMargin),
         };
+      // Asked without `relief`: a door stands where it does at every level of detail.
+      const ornament = input.details?.ornament;
+      const beside =
+        input.entranceAt || ornament === undefined
+          ? undefined
+          : doorBesideWindows(entranceEdge, input, pickOrnament(ornament, input.salt));
+      const middle = entranceEdge.length / 2;
+      const reach = Math.max(0, middle - entrance.width / 2 - input.cornerMargin);
       const target = input.entranceAt
         ? (input.entranceAt[0] - entranceEdge.a[0]) * entranceEdge.dir[0] +
           (input.entranceAt[1] - entranceEdge.a[1]) * entranceEdge.dir[1]
-        : entranceEdge.length / 2;
+        : Math.max(middle - reach, Math.min(middle + reach, beside ?? middle));
       let center = input.entranceAt
         ? Math.max(
             entrance.width / 2 + input.cornerMargin,
@@ -896,6 +1016,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
           )
         : target;
       const wall = stoopWall(entranceEdge, input.cornerMargin);
+      threshold = standing(entranceEdge).base;
       // On a slope the door moves along its wall toward where the ground meets it, unless a path
       // leads to it.
       if (input.groundAt !== undefined)
@@ -903,7 +1024,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
           wall,
           entrance.width,
           target,
-          input.base,
+          threshold,
           input.groundAt,
           input.entranceAt ? 20 : 0.5,
         ).center;
@@ -915,13 +1036,14 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
           wall,
           start,
           end,
-          input.base + 0.035,
+          threshold + 0.035,
           input.groundAt,
           roomInFront(input, entranceEdge.key),
         );
         if (entranceStoop !== undefined)
           input = { ...input, stoops: [...(input.stoops ?? []), entranceStoop] };
       }
+      standings.clear();
     }
   }
   // One seeded draw per building decides whether its entrance has the style's porch.
@@ -962,32 +1084,6 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
   const detailBudget = { remaining: 3600 };
   const lower: Edge[] = [];
   let remainingEdges = input.rings.reduce((count, ring) => count + ring.length, 0);
-  // A wall that is dressed at all: a cut seam, a party wall, a sliver or a wall too low gets
-  // nothing, and its neighbours' bands end square against it.
-  const dressed = (ring: readonly Vec2[], index: number, ringIndex: number): Edge | undefined => {
-    if (ringIndex === 0 && input.seamEdges?.has(index) === true) return undefined;
-    if (ringIndex === 0 && input.blindEdges?.has(index) === true) return undefined;
-    const edge = edgeOf(ring, index, ringIndex, input);
-    return edge.length < 0.5 || edge.top - input.base < 1.2 ? undefined : edge;
-  };
-  // An architectural style's ornament: courses round every free outer wall, the rest on the fronts.
-  const picks =
-    input.relief === true && input.windowStrips !== true && input.details?.ornament !== undefined
-      ? pickOrnament(input.details.ornament, input.salt)
-      : undefined;
-  const outer = input.rings[0] ?? [];
-  // Which walls are fronts: those on a street, where any that could be one is.
-  const streets = new Set<number>();
-  const onStreet = (edge: Edge): boolean => streets.size === 0 || streets.has(edge.key);
-  let longest = 0;
-  if (picks !== undefined)
-    for (let index = 0; index < outer.length; index++)
-      longest = Math.max(longest, dressed(outer, index, 0)?.length ?? 0);
-  if (picks !== undefined && input.streetEdges !== undefined)
-    for (const index of input.streetEdges) {
-      const edge = index < outer.length ? dressed(outer, index, 0) : undefined;
-      if (edge !== undefined && isFront(edge, longest)) streets.add(edge.key);
-    }
   const fronts: { edge: Edge; layout: FacadeDetailWindow[] }[] = [];
   input.rings.forEach((ring, ringIndex) => {
     for (let index = 0; index < ring.length; index++) {
@@ -995,28 +1091,30 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       const edge = dressed(ring, index, ringIndex);
       if (edge === undefined) continue;
       const layout: FacadeDetailWindow[] = [];
+      const own = standing(edge);
       const front = picks !== undefined && isFront(edge, longest);
       // A wall behind the street front keeps plain windows of the same rhythm.
       if (front && onStreet(edge)) fronts.push({ edge, layout });
       if (front && input.windows?.style === 'punched')
-        buildOrnateWindows(edge, input, picks, onStreet(edge), out, stats, layout);
-      else buildWindows(edge, input, out, stats, layout);
+        buildOrnateWindows(edge, own, picks, onStreet(edge), out, stats, layout);
+      else buildWindows(edge, own, out, stats, layout);
       if (input.groundAt !== undefined) lower.push(edge);
       const joined = input.bands !== undefined && ring.length > 2;
       buildBands(
         edge,
-        input,
+        own,
         out,
         stats,
         joined ? dressed(ring, (index + ring.length - 1) % ring.length, ringIndex) : undefined,
         joined ? dressed(ring, (index + 1) % ring.length, ringIndex) : undefined,
+        standing,
       );
       if (input.details) {
         // Share ornament across the whole perimeter, independent of which edge appears first.
         // Unspent shares from small/blank walls remain available to the later edges.
         const allowance = Math.floor(detailBudget.remaining / (remainingEdges + 1));
         const edgeBudget = { remaining: allowance };
-        buildFacadeDetails(edge, input, layout, out, edgeBudget);
+        buildFacadeDetails(edge, own, layout, out, edgeBudget);
         detailBudget.remaining -= allowance - edgeBudget.remaining;
       }
     }
@@ -1036,7 +1134,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       if (edge === undefined) continue;
       const before = dressed(outer, (index + outer.length - 1) % outer.length, 0),
         after = dressed(outer, (index + 1) % outer.length, 0);
-      buildOrnateCourses(edge, input, picks, onStreet(edge), before, after, out, budget);
+      buildOrnateCourses(edge, standing(edge), picks, onStreet(edge), before, after, out, budget);
       if (
         after !== undefined &&
         fronts.some((front) => front.edge.key === edge.key) &&
@@ -1049,7 +1147,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       const even = budget.remaining / (fronts.length - index);
       const allowance = Math.floor(index === 0 ? Math.min(budget.remaining, even * 1.5) : even);
       const share = { remaining: allowance };
-      buildOrnateFront(edge, input, picks, layout, index === 0, out, share);
+      buildOrnateFront(edge, standing(edge), picks, layout, index === 0, out, share);
       budget.remaining -= allowance - share.remaining;
     });
   }
@@ -1057,7 +1155,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
   // openings are all an interior's real ones has no window material to spend, and a batch counts
   // every material group.
   if (input.groundAt !== undefined && stats.windows + stats.storefronts > 0)
-    for (const edge of lower) buildLowerStoreys(edge, input, out, stats);
+    for (const edge of lower) buildLowerStoreys(edge, standing(edge), out, stats);
   if (
     entrance !== undefined &&
     entranceEdge !== undefined &&
@@ -1065,7 +1163,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
   ) {
     const edge = entranceEdge,
       { start, end } = input.entranceReservation;
-    const bottom = input.base + 0.035,
+    const bottom = threshold + 0.035,
       top = bottom + entrance.height;
     const plain = input.plainEntrance === true;
     if (entranceStoop !== undefined) buildStoopBlocks(entranceStoop, stoneOf(input), out);
@@ -1076,7 +1174,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
         porch,
         start,
         end,
-        input.base,
+        threshold,
         top,
         out,
         entranceStoop === undefined ? undefined : stoopReach(entranceStoop),

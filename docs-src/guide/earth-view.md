@@ -422,7 +422,8 @@ what a strike costs or scores is the host's to decide. Only in drive mode (cars,
 
 Gates to ski, drive or fly through, turn signs and landing targets are `view.courses`, and
 `coursecrossing` reports each one passed: see [Courses](courses.md). Chairlifts, gondolas, trams
-and funiculars to ride are `view.cableways`: see [Cableways](cableways.md).
+and funiculars to ride are `view.cableways`: see [Cableways](cableways.md). Smoke,
+fire and water are `view.emitters`: see [Emitters](emitters.md).
 `StrikeWatch` is exported for hosts with their own vehicles.
 
 `view.vehicleStatus()` describes the car or aircraft the viewer is in for a HUD: speed and
@@ -1412,7 +1413,8 @@ they are. A custom host has the same effects through `EarthViewEffects`, or thro
 
 A fifth is off unless asked for: `screenEffects: { reflections: true }` has water, wet streets and
 near windows reflect the buildings and lights in view
-([`Renderer.setScreenReflections`](sky.md#screen-reflections)). It is a prototype.
+([`Renderer.setScreenReflections`](sky.md#screen-reflections)). It is a prototype, and does nothing in
+browsers on Windows, which draw with Direct3D.
 
 At the same levels the sun's shadows blur with distance from what casts them
 (`Renderer.setShadowSoftness`, in the [sky guide](sky.md)).
