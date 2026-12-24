@@ -51,6 +51,13 @@ it shows none. **In an aircraft** with glass displays, one of them (the NAV page
 navigation display) shows the same map from the pilot's seat, zoomed out with your ground speed.
 `?gps=0` keeps the still displays the cabins print.
 
+**Driving hard** slides the tires. Full throttle in a fast car spins its driven wheels and leaves
+two black stripes; full throttle in a bend steps a rear-drive car's tail out; **Shift** is the
+handbrake, for a quick turn round; **W** and **Space** together at a stand burn the rear tires.
+Grass, gravel, sand, mud and snow each grip, shake and mark in their own way.
+`?handling=assisted` keeps a car in line, `?handling=direct` takes every driver aid away, and
+`?tires=0` leaves no marks, smoke or dust.
+
 **Living places** plays six scripted dioramas at registered geographic sites. Choose a place
 and press **Visit**, or open `?diorama=football`, `airport`, `little-league`, `fireworks`, `fair`
 or `market`. Scenes load within 450 meters and unload beyond 550 meters. They run in separate

@@ -1,12 +1,13 @@
-// Keep only one region's payload in memory while building. Source JSON stays in the core so
+// Keep only the regions being compressed in memory while building. Source JSON stays in the core so
 // styles, material graphs, catalogs and asset bounds are available before a model is requested.
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { createPack, describePack, sha256 } from '@bendyline/molen-pack';
-import { listPackSource, openFilePack } from '@bendyline/molen-pack/node';
+import { createPack } from '@bendyline/molen-pack';
+import { listPackSource } from '@bendyline/molen-pack/node';
 import { encodeStructureGeohash } from '@bendyline/molen-worldgen-earth/kernel';
+import { buildArchives, writeArchive } from './regional-archive.mjs';
 
 const MiB = 1024 * 1024;
 /** The core's model routing table; written by the build, never a source file. */
@@ -76,20 +77,6 @@ function includedRelative(base, relative, selected) {
   return path;
 }
 
-async function writeArchive(outDir, built, maxBytes) {
-  if (built.bytes.length > maxBytes)
-    throw new Error(`Built archive exceeds limit: ${built.manifest.id}`);
-  const digest = await sha256(built.bytes);
-  const file = `${built.manifest.id}-${digest.slice(7, 19)}.zip`;
-  await writeFile(join(outDir, file), built.bytes);
-  return {
-    version: built.manifest.version,
-    file,
-    size: built.bytes.length,
-    contentHash: built.manifest.contentHash,
-  };
-}
-
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
@@ -131,6 +118,8 @@ export async function buildRegionalPacks(
     reuseFromDir,
     // 'store' skips deflate for a local test build; see PackOptions.compression.
     compression,
+    // Threads that build archives; by default as many as the machine and the work call for.
+    workers,
     onBuilt = () => {},
   } = {},
 ) {
@@ -216,68 +205,40 @@ export async function buildRegionalPacks(
     path,
     bytes: new Uint8Array(await readFile(join(source.dir, path))),
   });
-  for (const shard of shards) {
-    const archiveLimit = shard.maxArchiveBytes ?? maxShardBytes;
-    const files = [];
-    for (const model of shard.models)
-      for (const path of model.paths) {
-        files.push(await read(path));
-        routes.files[path] = shard.id;
-      }
-    if (config.notice && !files.some((file) => file.path === config.notice))
-      files.push(await read(config.notice));
-    const packOptions = {
-      id: shard.id,
-      version: config.version,
-      title: `${config.title ?? config.id}: ${shard.region}`,
-      ...(config.license ? { license: config.license } : {}),
-      ...(config.notice ? { notice: config.notice } : {}),
-      ...(compression ? { compression } : {}),
+  const tasks = shards.map((shard) => {
+    const paths = shard.models.flatMap((model) => model.paths);
+    for (const path of paths) routes.files[path] = shard.id;
+    if (config.notice && !paths.includes(config.notice)) paths.push(config.notice);
+    return {
+      sourceDir: source.dir,
+      outDir: target,
+      paths,
+      size: shard.size,
+      maxBytes: shard.maxArchiveBytes ?? maxShardBytes,
+      cached: [
+        { directory: target, entry: index.packs[shard.id] },
+        { directory: reuseFromDir, entry: reuseIndex?.packs[shard.id] },
+      ].filter(({ entry }) => entry !== undefined),
+      options: {
+        id: shard.id,
+        version: config.version,
+        title: `${config.title ?? config.id}: ${shard.region}`,
+        ...(config.license ? { license: config.license } : {}),
+        ...(config.notice ? { notice: config.notice } : {}),
+        ...(compression ? { compression } : {}),
+      },
     };
-    const described = await describePack(files, packOptions);
-    for (const [path, entry] of Object.entries(described.entries))
-      modelHashes.set(path, entry.sha256);
-    let entry;
-    for (const [directory, previous] of [
-      [target, index.packs[shard.id]],
-      [reuseFromDir, reuseIndex?.packs[shard.id]],
-    ]) {
-      if (!directory || entry) continue;
-      if (
-        previous?.contentHash === described.contentHash &&
-        previous.version === config.version &&
-        previous.size <= archiveLimit &&
-        /^[a-zA-Z0-9_.-]+\.zip$/.test(previous.file) &&
-        previous.file.startsWith(`${shard.id}-`)
-      ) {
-        let cached;
-        try {
-          const archive = join(directory, previous.file);
-          if ((await stat(archive)).size !== previous.size) continue;
-          cached = await openFilePack(archive, {
-            expect: { contentHash: described.contentHash },
-          });
-          if (
-            ['id', 'version', 'title', 'license', 'notice'].every(
-              (field) => cached.manifest[field] === described[field],
-            )
-          ) {
-            if (resolve(directory) !== target) await copyFile(archive, join(target, previous.file));
-            entry = previous;
-          }
-        } catch {
-          /* Missing or invalid cached archives are rebuilt below. */
-        } finally {
-          cached?.close();
-        }
-      }
-    }
-    if (!entry)
-      entry = await writeArchive(target, await createPack(files, packOptions), archiveLimit);
-    entries[shard.id] = entry;
-    routes.archives[shard.id] = { contentHash: entry.contentHash };
-    onBuilt(shard.id, entry);
-  }
+  });
+  await buildArchives(tasks, {
+    workers,
+    onBuilt: (at, { entry, hashes }) => {
+      const { id } = shards[at];
+      for (const [path, hash] of hashes) modelHashes.set(path, hash);
+      entries[id] = entry;
+      routes.archives[id] = { contentHash: entry.contentHash };
+      onBuilt(id, entry);
+    },
+  });
   const core = [];
   for (const path of source.paths) if (!moved.has(path)) core.push(await read(path));
   // A concurrent asset import must not publish metadata referring to absent or stale bytes.

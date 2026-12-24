@@ -1,5 +1,5 @@
 import { existsSync, writeFileSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { sha256 } from '@bendyline/molen-pack';
@@ -234,6 +234,71 @@ describe('regional content build', () => {
       await rm(root, { recursive: true, force: true });
     }
   });
+  it('builds the same files on worker threads as on one, reported in order', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'molen-regional-workers-'));
+    if (!resolve(root).startsWith(join(resolve(tmpdir()), 'molen-regional-workers-')))
+      throw new Error('Unexpected temporary directory');
+    try {
+      const source = join(root, 'source');
+      await mkdir(source);
+      await writeFile(
+        join(source, 'molen-pack.source.json'),
+        JSON.stringify({
+          format: 'molen/pack-source@1',
+          id: 'example.styles',
+          version: '1',
+          notice: 'NOTICE.md',
+        }),
+      );
+      await writeFile(join(source, 'NOTICE.md'), 'Notice');
+      const placements = [];
+      for (let i = 0; i < 6; i++) {
+        const dir = join(source, `m${i}`);
+        await mkdir(dir);
+        await writeFile(
+          join(dir, 'asset.json'),
+          JSON.stringify({
+            format: 'molen/asset@1',
+            kind: 'model',
+            id: `example.m${i}`,
+            files: { main: 'model.glb' },
+          }),
+        );
+        // The first archive is by far the slowest, so later ones finish before it.
+        const bytes = new Uint8Array(i === 0 ? 2_000_000 : 2_000);
+        for (let at = 0; at < bytes.length; at++) bytes[at] = (at * at + i) >> 5;
+        await writeFile(join(dir, 'model.glb'), bytes);
+        placements.push({ asset: `example.m${i}`, anchor: [-150 + i * 40, 10] });
+      }
+      const build = async (name: string, workers: number) => {
+        const outDir = join(root, name);
+        const order: string[] = [];
+        await buildRegionalPacks(source, {
+          outDir,
+          placements,
+          workers,
+          onBuilt: (id: string) => order.push(id),
+        });
+        const files = (await readdir(outDir)).sort();
+        return {
+          order,
+          files,
+          bytes: await Promise.all(files.map((file) => readFile(join(outDir, file)))),
+        };
+      };
+      const one = await build('one', 1);
+      expect(one.files).toHaveLength(8);
+      expect(await build('three', 3)).toEqual(one);
+
+      await rm(join(source, 'NOTICE.md'));
+      await mkdir(join(source, 'NOTICE.md'));
+      await expect(build('failed', 3)).rejects.toThrow();
+      expect(existsSync(join(root, 'failed/index.json'))).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it('splits dense regions deterministically and rejects oversized bundles', () => {
     const models = ['c', 'a', 'b'].map((path) => ({ path, size: 6000, anchor: [-122.3, 47.6] }));
     const options = { id: 'example.styles', maxShardBytes: 10_000 };

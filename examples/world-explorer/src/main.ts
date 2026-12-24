@@ -45,6 +45,7 @@ import {
   createEarthSky,
   createEarthTilePreloader,
   createEarthWorldgen,
+  createRegionalGrass,
   createRegionalGroundColor,
   createRegionalWaterTint,
   createSnowPace,
@@ -60,6 +61,7 @@ import {
   EarthAudioTerrain,
   type EarthDioramaOptions,
   type EarthFleet,
+  EarthGroundSurface,
   EarthHarbors,
   EarthMovingMap,
   EarthNightLighting,
@@ -1315,6 +1317,14 @@ async function main(): Promise<void> {
     : !params.has('freeze');
   const ambientTiles = ambientWanted ? new SemanticTileBuffer() : undefined;
   const audioTerrain = new EarthAudioTerrain();
+  // What a wheel rolls on, read from the tiles the ground is painted from. (The audio terrain is
+  // for footsteps: it puts grass within a few meters of a lane's middle, on the lane beside it.)
+  const groundSurface = new EarthGroundSurface({
+    ...(worldgen?.environment !== undefined
+      ? { grassAt: createRegionalGrass(worldgen.environment) }
+      : {}),
+    paveBuiltUp: worldgen !== undefined,
+  });
   let audioTerrainSample: ReturnType<EarthAudioTerrain['sample']> | undefined;
   let audioTerrainAt = -Infinity;
   /** The camera is inside a tunnel bore: its walls ring. */
@@ -1371,6 +1381,14 @@ async function main(): Promise<void> {
       content.airports,
     );
   };
+  /** The land cover's tiles, for the ground's sounds and for what wheels roll on. */
+  const observeGround = (
+    renderer: WorldgenSemanticRenderers['classification'],
+  ): WorldgenSemanticRenderers['classification'] =>
+    observeSemanticTiles(
+      observeSemanticTiles(renderer, audioTerrain.observer),
+      groundSurface.observer,
+    );
   const waterMesh = earthWaterMeshOptions(content.waterFeatures, loaded.descriptor);
   if (adaptive && !semanticDemo && declaredSemantics.length > 0) {
     try {
@@ -1465,12 +1483,11 @@ async function main(): Promise<void> {
                 renderer: withEarthAirports(
                   withEarthLandcoverPatches(
                     explorerOverrides.wrap(
-                      wildlifeCover !== undefined
-                        ? observeSemanticTiles(
-                            observeSemanticTiles(worldgen.classification, wildlifeCover),
-                            audioTerrain.observer,
-                          )
-                        : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                      observeGround(
+                        wildlifeCover !== undefined
+                          ? observeSemanticTiles(worldgen.classification, wildlifeCover)
+                          : worldgen.classification,
+                      ),
                     ),
                     landcoverPatches,
                     metersPerUnit,
@@ -1491,13 +1508,12 @@ async function main(): Promise<void> {
               landcoverLayer: {
                 renderer: withEarthAirports(
                   explorerOverrides.wrap(
-                    observeSemanticTiles(
+                    observeGround(
                       createDefaultTerrainSemanticRenderer({
                         renderWater: false,
                         renderTransportation: false,
                         renderBuildings: false,
                       }),
-                      audioTerrain.observer,
                     ),
                   ),
                   content.airports,
@@ -2159,6 +2175,7 @@ async function main(): Promise<void> {
   const sailingWind = (): readonly number[] =>
     weatherOf(vehicles.world)?.atmosphere?.windVelocity ??
     earthPrevailingWind(frameLatitude, vehicles.world.tick / vehicles.world.tickRate);
+  const handling = params.get('handling');
   const vehicles: EarthVehicles = new EarthVehicles({
     root: stream.object,
     sampleHeight,
@@ -2189,8 +2206,12 @@ async function main(): Promise<void> {
     ...(plates ? { plates } : {}),
     track: explorerTrains.rail.network,
     ...(movingMap !== undefined ? { map: movingMap } : {}),
-    // Cars grip, drag and shake by the mapped road or land cover under them.
-    surfaceAt: (x, z) => audioTerrain.sample(x, z).surface,
+    // Cars grip, drag and shake by the road or land cover drawn under them.
+    surfaceAt: (x, z) => groundSurface.at(x, z),
+    // `?handling=assisted` keeps a car in line, `direct` drives it without any aids.
+    ...(handling === 'assisted' || handling === 'direct' ? { handling } : {}),
+    // `?tires=0` leaves no rubber, tracks, smoke or dust.
+    ...(params.get('tires') === '0' ? { tireEffects: false as const } : {}),
   });
   explorerTrains.attach(vehicles, content.types);
   // The last seconds of play, kept to replay and export as a video: everything in the vehicles'
@@ -2637,6 +2658,7 @@ async function main(): Promise<void> {
       harbors?.dispose();
       effects.dispose();
       audioTerrain.clear();
+      groundSurface.clear();
       controllerControls.dispose();
       input.dispose();
       airportPopulation?.dispose();

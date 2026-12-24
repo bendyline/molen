@@ -919,6 +919,46 @@ Left as found:
 - The world's edges themselves. Planting strips and lawns 13 to 30 cm below a graded street are
   the terrain grid's, not the curb generator's.
 
+### Cars that slide: `sport`, loose ground, rubber (2026-12-24)
+
+Asked for more realistic, livelier driving (spin-outs, launches, braking, fishtailing, drifting),
+black rubber under hard acceleration, different driving surfaces, and because braking on S felt
+slow. Harness: `.artifacts/car-feel/`.
+
+What was there: the tires, differentials and brakes were right and the driver was too good.
+Traction and stability control, anti-lock and self-countersteering held every car inside its grip,
+so nothing ever slid. Braking was already at road-test figures (0.95 to 0.97 g); it felt weak
+because nothing squealed, marked or smoked, and the chase camera was bolted to the body, which hid
+the dive. `driveVehicle` also dropped `brakePedal` and `controlMode`, so no host could ask for less
+help. In the World Explorer the surface came from the footstep sampler, which reports grass within
+a few meters of a lane's middle: cars drove down paved lanes with half their wheels on turf.
+
+- **`controlMode: 'sport'`** (`vehicle-wheels.ts`, the `SPORT_*` constants) loosens the same
+  controllers. Earth hosts give it to a player's car; the autopilot asks for `assisted`.
+- **`assisted` is unchanged on pavement**, bit for bit over 254 drives, so the ledger, the trial
+  cards and the calibration stand. It does differ on rough and loose ground.
+- **Loose ground** (`VehicleSurface.loose`) flattens the tire curve past its peak and takes up to
+  45% of the stiffness. Each wheel now has its own looseness, drag and bumps (`bumpLength`).
+- **`wheelSlide`** is how fast each tire slides: it drives the marks and smoke
+  (`TireEffects`, client) and the squeal of wheels spinning at a stand.
+
+| From 100 km/h, dry | `assisted` | `sport` |
+|---|---|---|
+| Bendy Sedan | 39.4 m, 0.97 g | 35.2 m, 1.10 g |
+| Ford F-150 | 42.6 m | 38.2 m |
+| Bendy Sports Coupe | 34.0 m | 31.8 m |
+| Toyota GR Supra | 32.2 m | 30.2 m |
+
+Trap: on loose ground a tire peaks at so much more slip that anything measured against its peak
+(when stability control steps in, how far the driver lets the car wander) comes too late. The first
+version sent an F-150 on gravel, flat out with nobody steering, round in circles at 36 km/h instead
+of on at over 100. Both are now judged against the road tire's peak. Test: `vehicle-sport.test.ts`
+"drives on flat out with nobody steering".
+
+Left as found: the pack's stopping distances on loose ground are short (the drag of rough ground
+adds to the brakes), and a car held on power in a bend with the steering at full lock swings between
+about 10° and 30° instead of settling.
+
 ## Where v1 stood
 
 ### Flight, measured

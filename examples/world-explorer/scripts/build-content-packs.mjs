@@ -16,9 +16,16 @@ import { CONTENT_PACKS, prebuildContent } from './refresh-content-packs.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const content = resolve(root, '../../content');
 const outDir = resolve(root, 'public/packs');
-// MOLEN_PACK_COMPRESSION=store writes the packs uncompressed. Deflating about 2 GB of models in
-// JavaScript is 90% of this build (13 minutes on a CI runner); a test run only reads them locally.
+// MOLEN_PACK_COMPRESSION=store writes the packs uncompressed. Deflating the models in JavaScript is
+// most of this build, and a test run only reads them locally.
 const compression = process.env.MOLEN_PACK_COMPRESSION === 'store' ? 'store' : undefined;
+
+// Several examples run this as their prebuild; a build that already ran it says so
+// (scripts/build-site-inputs.mjs).
+if (process.env.MOLEN_SKIP_PACK_BUILD === '1') {
+  console.log('Content packs: already built by this run.');
+  process.exit(0);
+}
 
 await buildPlacementCatalogs();
 for (const name of CONTENT_PACKS) {

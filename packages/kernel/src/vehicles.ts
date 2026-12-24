@@ -31,6 +31,7 @@ export { vehiclePartProbes } from './vehicle-damage';
 
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
+import { looseStiffness, tirePeakAngle } from './dynamics/wheel';
 import { applyGlassCrash, type GlassCrashLoad, installGlass } from './glass';
 import { approach, quatNormalize, quatRotateVec3, yawOf } from './math3d';
 import { type RailEnvironment, stepConsist, stepRailContacts } from './rail-consists';
@@ -97,6 +98,7 @@ import { vehicleRotation } from './vehicle-rotation';
 import {
   initialWheelsState,
   restOnStops,
+  sportSlideShare,
   stepWheels,
   strutReach,
   type WheelsState,
@@ -129,8 +131,14 @@ export interface VehicleInputData extends JsonObject {
    * `assisted` (the default): the steering is held to what the tires can use and countersteers
    * a slide, and the car has its traction, stability and anti-lock controls. `direct`: the
    * steering is the wheel angle and none of those act: the bare car.
+   *
+   * `sport` is a car driven for the fun of it, on four struts (`VehicleSpec.wheels`; anything
+   * else drives as `assisted`). The controllers it has are still on, set to let the tires slide:
+   * the driven wheels spin up under hard power, the tail can be steered out on the throttle and
+   * held there, and past about 40° of slide nothing catches it. The brakes are quicker, and
+   * brake and throttle held together at a stand spin a rear-driven car's wheels on the spot.
    */
-  controlMode?: 'assisted' | 'direct';
+  controlMode?: 'assisted' | 'direct' | 'sport';
 }
 export interface VehicleStateData extends VehicleDamageState {
   actuators?: ActuatorPositions;
@@ -217,6 +225,12 @@ export interface VehicleStateData extends VehicleDamageState {
   };
   /** 0–1: how far the tires are past their grip (sliding, wheelspin or locked wheels). */
   skid?: number;
+  /**
+   * With wheels on struts: how fast each tire slides over the ground, m/s, in the order of
+   * `wheelSpin`: what it leaves in rubber, smoke or thrown dirt. 0 for a tire that grips or
+   * carries nothing; absent while none slides.
+   */
+  wheelSlide?: [number, number, number, number];
   /** With a powertrain: the selected gear, -1 reverse and 1 upward the forward gears. */
   gear?: number;
   /** With a powertrain: engine speed in rev/min. */
@@ -447,6 +461,7 @@ export function placeVehicle(
   delete placed.wheelRoad;
   delete placed.wheelRoadRate;
   delete placed.wheelSpent;
+  delete placed.wheelSlide;
   delete placed.bodyHeave;
   delete placed.bodyHeaveRate;
   delete placed.stuck;
@@ -483,36 +498,67 @@ export interface VehicleSurface {
    * on a road that is ploughed and packed down by traffic.
    */
   snow?: number;
+  /**
+   * 0–1: how far the ground gives way under a tire; 0 (the default) is a road. On loose ground a
+   * car on four struts answers its steering more slowly, slides progressively instead of letting
+   * go, and keeps nearly all its grip while it does.
+   */
+  loose?: number;
+  /**
+   * Meters between the bumps `roughness` shakes a car on four struts over: about 1.5 for a
+   * gravel road's washboard or a field's rows, 5 (the default) and up for a meadow or dunes.
+   */
+  bumpLength?: number;
 }
 /**
  * Stock surfaces by the names map data uses for roads and land cover. Pavement is the baseline;
- * loose and soft ground grips less, drags more and is rougher. `grass` is rough open ground (a
- * meadow, a verge); `lawn` is mown turf; `field` is cultivated ground, ploughed or in a crop's
- * rows; `scrub` is brush and heath; `leaves` is a forest floor.
+ * loose and soft ground grips less, drags more, is rougher and lets a tire slide. `grass` is
+ * rough open ground (a meadow, a verge); `lawn` is mown turf; `field` is cultivated ground,
+ * ploughed or in a crop's rows; `scrub` is brush and heath; `leaves` is a forest floor.
  */
 export const VEHICLE_SURFACES: Readonly<Record<string, VehicleSurface>> = {
   asphalt: { grip: 1, drag: 0, roughness: 0, snow: PLOUGHED },
   concrete: { grip: 1, drag: 0, roughness: 0, snow: PLOUGHED },
   paved: { grip: 1, drag: 0, roughness: 0, snow: PLOUGHED },
-  metal: { grip: 0.75, drag: 0, roughness: 0.1, snow: PLOUGHED },
-  wood: { grip: 0.85, drag: 0.05, roughness: 0.2, snow: PLOUGHED },
-  stone: { grip: 0.9, drag: 0.05, roughness: 0.35, snow: PLOUGHED },
-  gravel: { grip: 0.62, drag: 0.35, roughness: 0.45 },
-  dirt: { grip: 0.68, drag: 0.3, roughness: 0.5 },
-  lawn: { grip: 0.6, drag: 0.45, roughness: 0.45 },
-  grass: { grip: 0.55, drag: 0.6, roughness: 0.6 },
-  field: { grip: 0.5, drag: 0.9, roughness: 0.8 },
-  scrub: { grip: 0.5, drag: 0.9, roughness: 0.85 },
-  leaves: { grip: 0.5, drag: 0.7, roughness: 0.75 },
-  sand: { grip: 0.5, drag: 1.6, roughness: 0.4 },
-  mud: { grip: 0.42, drag: 1.4, roughness: 0.55 },
-  snow: { grip: 0.35, drag: 0.6, roughness: 0.3 },
+  metal: { grip: 0.75, drag: 0, roughness: 0.1, snow: PLOUGHED, bumpLength: 1 },
+  wood: { grip: 0.85, drag: 0.05, roughness: 0.2, snow: PLOUGHED, bumpLength: 1.2 },
+  stone: { grip: 0.9, drag: 0.05, roughness: 0.35, snow: PLOUGHED, bumpLength: 1.1 },
+  gravel: { grip: 0.62, drag: 0.35, roughness: 0.45, loose: 0.9, bumpLength: 1.6 },
+  dirt: { grip: 0.68, drag: 0.3, roughness: 0.5, loose: 0.5, bumpLength: 3.2 },
+  lawn: { grip: 0.6, drag: 0.45, roughness: 0.45, loose: 0.35, bumpLength: 6 },
+  grass: { grip: 0.55, drag: 0.6, roughness: 0.6, loose: 0.4, bumpLength: 5 },
+  field: { grip: 0.5, drag: 0.9, roughness: 0.8, loose: 0.8, bumpLength: 1.8 },
+  scrub: { grip: 0.5, drag: 0.9, roughness: 0.85, loose: 0.7, bumpLength: 3 },
+  leaves: { grip: 0.5, drag: 0.7, roughness: 0.75, loose: 0.8, bumpLength: 2.6 },
+  sand: { grip: 0.5, drag: 1.6, roughness: 0.4, loose: 1, bumpLength: 8 },
+  mud: { grip: 0.42, drag: 1.4, roughness: 0.55, loose: 0.9, bumpLength: 4 },
+  snow: { grip: 0.35, drag: 0.6, roughness: 0.3, loose: 0.8, bumpLength: 6 },
 };
 /** The stock surface for a map surface name; undefined (pavement) for names it does not know. */
 export function vehicleSurface(kind: string | undefined): VehicleSurface | undefined {
   return kind !== undefined && Object.hasOwn(VEHICLE_SURFACES, kind)
     ? VEHICLE_SURFACES[kind]
     : undefined;
+}
+/** `VehicleSurface.bumpLength` where a surface gives none, and the height such bumps shake by, m. */
+const BUMP_LENGTH = 5;
+const BUMP_HEIGHT = 0.02;
+/**
+ * Three trains of bumps on rough ground: which way each runs (a unit vector), how long it is
+ * against `VehicleSurface.bumpLength`, and where it starts. They cross, so no heading runs along
+ * them all.
+ */
+const BUMP_TRAINS: readonly (readonly [number, number, number, number])[] = [
+  [0.956, 0.292, 1, 0],
+  [-0.208, 0.978, 1.31, 1.7],
+  [0.731, -0.682, 0.63, 4.1],
+];
+/** Bumps under X/Z too small to be in the ground a host reports, about -1.7 to 1.7. */
+function surfaceBump(x: number, z: number, length: number): number {
+  let sum = 0;
+  for (const [ax, az, scale, phase] of BUMP_TRAINS)
+    sum += m.sin((((x * ax + z * az) / (length * scale)) % 1) * m.TAU + phase);
+  return 0.577 * sum;
 }
 /** The wheel radius in meters the stock surfaces' drag is measured for: a car's. */
 const SURFACE_WHEEL_RADIUS = 0.33;
@@ -752,6 +798,16 @@ function contactNormal(
  */
 const TIP_ANGLE = 0.08;
 /**
+ * The driver of a `sport` car winds on lock in this share of the time, and turns the front tires
+ * this share of the way to their peak slip.
+ */
+const SPORT_HANDS = 0.8;
+const SPORT_LOCK = 0.85;
+/** Slide of the tail (rad) from which they start to unwind it; they hold it at about half again. */
+const SPORT_HOLD = 0.3;
+/** Share of the slip a wheel held straight allows its front tires, given up on loose ground. */
+const LOOSE_HANDS = 0.9;
+/**
  * Seconds a road vehicle may be held where it was, its moves refused, before it is taken to be
  * pressed against what refuses it and keeps no speed (`VehicleStateData.held`): longer than a hit
  * takes to bounce or scrape it away.
@@ -922,9 +978,6 @@ export function stepVehicle(
     // Snow falling onto snow costs little more: the cover already set the grip.
     weather += (m.max(weather, 0.85) - weather) * cover;
   }
-  // Rough ground also drags in proportion to the speed: m/s² for each m/s, added to the surface's
-  // drag wherever the tires meet the ground below.
-  const roughDrag = roughGroundDrag(roughness, spec);
   // Runners meet Coulomb friction: it holds them on a slope too gentle to beat it and lets go
   // on a steeper one. Tires roll, so their resistance fades toward a stand.
   const stiction = runners ? 0.05 : 0.5;
@@ -945,9 +998,19 @@ export function stepVehicle(
   const friction = (spec.grip / g) * road;
   const frictionRear = ((spec.rearGrip ?? spec.grip) / g) * road;
   const stiffness = spec.corneringStiffness ?? 18;
-  // Slip angle at which a tire's side force peaks.
-  const peakFront = (TIRE_PEAK * TIRE_SHAPE * friction) / stiffness;
   const car = spec.cycle === undefined;
+  // How loose the ground is: its own looseness, or that of the snow lying on it. Traffic packs
+  // the snow on a road hard.
+  const looseUnder = (ground: VehicleSurface | undefined): number => {
+    const bare = ground?.loose ?? 0;
+    if (!(lying.coverage > 0)) return bare;
+    const snow = (VEHICLE_SURFACES.snow?.loose ?? 0) * (0.5 + 0.5 * (ground?.snow ?? 1));
+    return bare + (snow - bare) * lying.coverage;
+  };
+  const struts = car && !runners && spec.wheels !== undefined && spec.wheelTrack > 0;
+  const looseness = struts ? looseUnder(surface) : 0;
+  // Slip angle at which a tire's side force peaks.
+  const peakFront = tirePeakAngle(friction, looseStiffness(stiffness, looseness), looseness);
   // A cycle's rear tire is the wider and stiffer of its two, which is what keeps the tail
   // behind the front at speed.
   const stiffnessRear = car ? stiffness : 1.35 * stiffness;
@@ -956,6 +1019,7 @@ export function stepVehicle(
   const rollBalance = spec.rollBalance ?? 0.6;
   // Direct control: the bare car, with the steering wheel on the wheels and no controllers.
   const direct = input.controlMode === 'direct';
+  const sport = input.controlMode === 'sport' && struts;
   // A rider feathers the throttle as traction control would.
   const tractionControl = (spec.tractionControl ?? true) && !direct;
   const stabilityControl = (spec.stabilityControl ?? true) && car && !direct;
@@ -989,6 +1053,7 @@ export function stepVehicle(
   let bodyRoll = state.bodyRoll ?? 0;
   let bodyRollRate = state.bodyRollRate ?? 0;
   let skid = 0;
+  let slide: [number, number, number, number] | undefined;
   let impact = 0;
   const impacts: GlassCrashLoad[] = [];
   // The rider's balance: how high the mass sits over the tire line, and how briskly the rider
@@ -1009,10 +1074,7 @@ export function stepVehicle(
   // Camber thrust as the slip angle that would make the same side force.
   const camber = spec.cycle && !runners ? (spec.cycle.camber ?? 0.9) / stiffness : 0;
   // Four wheels on struts, where the spec has them.
-  const geometry =
-    car && !runners && spec.wheels && spec.wheelTrack > 0
-      ? wheelsGeometry(spec, baseMass)
-      : undefined;
+  const geometry = struts ? wheelsGeometry(spec, baseMass) : undefined;
   let wheels: WheelsState | undefined;
   if (geometry) {
     wheels = initialWheelsState(geometry, u / spec.wheelRadius);
@@ -1104,8 +1166,15 @@ export function stepVehicle(
     body = release(pos);
     if (body) body.velocity[1] += state.vy;
   }
-  // The road under each wheel against the road under the middle of the car: split grip.
+  // The road under each wheel against the road under the middle of the car: split grip, soft
+  // ground dragging at one side, bumps under the wheels that are off the pavement.
   const patch: [number, number, number, number] = [1, 1, 1, 1];
+  const loose: [number, number, number, number] = [looseness, looseness, looseness, looseness];
+  const length = surface?.bumpLength ?? BUMP_LENGTH;
+  const bumps: [number, number, number, number] = [length, length, length, length];
+  const rough: [number, number, number, number] = [roughness, roughness, roughness, roughness];
+  // The yaw moment of uneven drag, N·m left positive for each kg of the car's mass.
+  let dragMoment = 0;
   if (geometry && env.surface && surface) {
     const sy = m.sin(state.yaw);
     const cy = m.cos(state.yaw);
@@ -1114,10 +1183,27 @@ export function stepVehicle(
       const x = geometry.x[i] ?? 0;
       const z = geometry.z[i] ?? 0;
       const under = env.surface(pos[0] + sy * z + cy * x, pos[2] + cy * z - sy * x, pos[1]);
-      if (under && middle > 0)
-        patch[i] = (under.grip + m.max(0, 1 - under.grip) * 0.5 * tread) / middle;
+      if (!under) continue;
+      if (middle > 0) patch[i] = (under.grip + m.max(0, 1 - under.grip) * 0.5 * tread) / middle;
+      loose[i] = looseUnder(under);
+      bumps[i] = under.bumpLength ?? BUMP_LENGTH;
+      const bare = 1 - lying.coverage;
+      const extra =
+        (under.drag - surface.drag) *
+        (1 - 0.4 * tread) *
+        surfaceWheelScale(spec.wheelRadius) *
+        bare *
+        0.25;
+      surfaceDrag += extra;
+      dragMoment += extra * x;
+      rough[i] = roughness + (under.roughness - surface.roughness) * bare;
     }
+    surfaceDrag = m.max(0, surfaceDrag);
+    roughness = m.max(0, (rough[0] + rough[1] + rough[2] + rough[3]) / 4);
   }
+  // Rough ground also drags in proportion to the speed: m/s² for each m/s, added to the surface's
+  // drag wherever the tires meet the ground below.
+  const roughDrag = roughGroundDrag(roughness, spec);
   let drivenSpeed = u;
   if (wheels) {
     const share = spec.drive === 'rear' ? 0 : spec.drive === 'all' ? 0.4 : 1;
@@ -1174,16 +1260,29 @@ export function stepVehicle(
       // the way it is traveling: let go and it countersteers by itself, as caster does.
       // Holding the wheel straight, the tires still grip up to a third of their peak.
       const want = m.clamp(input.steering, -1, 1);
-      const most = 0.75 * peakFront;
+      // A sport driver holding the wheel into a slide of the tail unwinds it as the slide grows,
+      // straight along the way the car is going at the angle it can be held at and against the
+      // slide past that. Pulling the handbrake, they want it to come round.
+      const tail = m.atan2(v - rear * r, m.max(m.abs(u), 3));
+      const into =
+        sport && !input.handbrake && u > 4
+          ? 1 - 1.4 * m.smoothstep(m.abs(tail) / (SPORT_HOLD * sportSlideShare(frictionRear)) - 1)
+          : 1;
+      const most = (sport ? SPORT_LOCK : 0.75) * peakFront;
       const full = m.min(spec.maxSteer / fade, lock + most);
       const steering = want * full * frontHealth;
-      const rest = 0.35 * peakFront;
+      // (On loose ground they feel the tail go sooner: its tires give long before they peak.)
+      const rest = 0.35 * peakFront * (1 - LOOSE_HANDS * m.min(1, 3 * looseness));
       // Below a jogging pace the wheels simply point where they are turned.
-      const slack = (1 - m.clamp((speedNow - 4) / 6, 0, 1)) * 2 * spec.maxSteer;
+      // (A sport driver who has let go catches a tail that slides at any speed.)
+      const catches = sport ? (1 - m.abs(want)) * m.smoothstep((m.abs(tail) - 0.1) / 0.15) : 0;
+      const slack = (1 - m.clamp((speedNow - 4) / 6, 0, 1)) * 2 * spec.maxSteer * (1 - catches);
       // Wheel angle at which the front tires roll without slipping.
       const align = -m.atan2((v + front * r) * (u < 0 ? -1 : 1), m.max(m.abs(u), 3));
-      const right = rest + (want > 0 ? (most - rest) * want : 0) + slack;
-      const left = rest + (want < 0 ? (most - rest) * -want : 0) + slack;
+      const right =
+        (rest + (want > 0 ? (most - rest) * want : 0)) * (want > 0 && tail > 0 ? into : 1) + slack;
+      const left =
+        (rest + (want < 0 ? (most - rest) * -want : 0)) * (want < 0 && tail < 0 ? into : 1) + slack;
       const held = m.clamp(
         m.clamp(steering, align - left, align + right),
         -spec.maxSteer,
@@ -1192,7 +1291,10 @@ export function stepVehicle(
       // Turning in takes the same time at any speed, half as long again on a highway as
       // parking, and the wheel centers twice as fast. Past the lock the turn needs, the driver winds
       // on the rest slowly, feeling for grip. A sliding tire snaps the wheel round by itself.
-      const lockTime = (spec.maxSteer / spec.steeringRate) * (1 + 0.5 * m.min(1, m.abs(u) / 20));
+      const lockTime =
+        (sport ? SPORT_HANDS : 1) *
+        (spec.maxSteer / spec.steeringRate) *
+        (1 + 0.5 * m.min(1, m.abs(u) / 20));
       const away = held - next.steer;
       const rate =
         held !== steering && m.abs(align) > peakFront
@@ -1287,6 +1389,17 @@ export function stepVehicle(
     const planted = feet > 0 && throttle === 0 && u < -0.02;
     const braking =
       input.brake || opposing || planted || (spec.cycle !== undefined && throttle < 0 && !paddling);
+    // The pedal: how hard it is pressed, or how far a stick is held against the way it rolls.
+    const pedal = !braking
+      ? 0
+      : input.brake
+        ? m.clamp(input.brakePedal ?? 1, 0, 1)
+        : sport && opposing
+          ? m.min(1, 1.15 * m.abs(throttle))
+          : 1;
+    // Brake and throttle together at a stand: the front brakes hold it while the rear wheels spin.
+    const burnout =
+      sport && spec.drive === 'rear' && input.brake && throttle > 0.3 && m.abs(u) < 3 && !body;
     // The moving air around the body: drag, lift and crosswind are relative to it.
     const sx = m.sin(next.yaw);
     const cz = m.cos(next.yaw);
@@ -1301,6 +1414,7 @@ export function stepVehicle(
     let fy = 0;
     let moment = 0;
     skid = 0;
+    slide = undefined;
     let spinning = false;
     // The engine turns with the wheels in flight too, so the gearbox steps either way.
     let drive = 0;
@@ -1328,7 +1442,7 @@ export function stepVehicle(
         // On four wheels the engine is geared to the driven wheels, which may be spinning, and
         // its inertia is theirs to spin up.
         wheels ? drivenSpeed : u,
-        braking || governed || paddling ? 0 : m.abs(throttle),
+        (braking && !burnout) || governed || paddling ? 0 : m.abs(throttle),
         direction,
         h,
         wheels ? 0 : mass,
@@ -1338,7 +1452,7 @@ export function stepVehicle(
       // Under braking the converter or clutch lets the engine go: the brakes stop the car,
       // not the flywheel.
       drivelineInertia =
-        (braking ? 0 : 1) *
+        (braking && !burnout ? 0 : 1) *
         (powertrain.inertia ??
           (powertrain.curve === 'electric' ? 0.06 : 0.1 + powertrain.power / 1_000_000)) *
         result.ratio *
@@ -1366,15 +1480,17 @@ export function stepVehicle(
             frictionRear * m.max(0.03, rearHealth) * patch[2],
             frictionRear * m.max(0.03, rearHealth) * patch[3],
           ],
+          loose,
           drive,
           frontDrive,
           health: [frontHealth, rearHealth],
           drivelineInertia,
-          brake: braking ? (input.brake ? m.clamp(input.brakePedal ?? 1, 0, 1) : 1) : 0,
+          brake: pedal,
           handbrake: input.handbrake === true,
           antiLock: (spec.wheels?.antiLock ?? true) && !direct,
           traction: tractionControl,
           stability: stabilityControl,
+          sport,
           h,
         },
         steer: delta,
@@ -1601,6 +1717,7 @@ export function stepVehicle(
       hung = out.travel;
       next.grounded = out.wheelsDown > 0;
       skid = out.skid;
+      slide = out.slide;
       assist = m.max(assist, out.assist);
       drivenSpeed = out.drivenSpeed;
       next.wheelAngle =
@@ -1695,18 +1812,23 @@ export function stepVehicle(
     // What the tires or runners push with along the vehicle, before any resistance.
     let propel = 0;
     if (wheels && geometry) {
-      const bump = next.grounded ? roughness * m.min(1, speedNow / 8) : 0;
+      const shake = next.grounded && roughness > 0 ? m.min(1, speedNow / 8) : 0;
       // What each strut meets: the road under its own wheel, and on a rough surface the
       // ripples too small to be in the ground the host reports.
       let offsets: [number, number, number, number] | undefined = roadUnder;
-      if (bump > 0) {
+      if (shake > 0) {
         offsets = [0, 0, 0, 0];
         for (let i = 0; i < 4; i++) {
           const x = geometry.x[i] ?? 0;
           const z = geometry.z[i] ?? 0;
-          const ripple = (pos[0] + sx * z + cz * x) * 1.9 + (pos[2] + cz * z - sx * x) * 2.3;
+          const length = bumps[i] ?? BUMP_LENGTH;
+          // Close-set bumps are lower ones.
           offsets[i] =
-            0.02 * bump * (m.sin(ripple * 0.22) + m.sin(ripple * 0.47 + 1.7)) +
+            BUMP_HEIGHT *
+              m.min(1, m.sqrt(length / BUMP_LENGTH)) *
+              m.max(0, rough[i] ?? 0) *
+              shake *
+              surfaceBump(pos[0] + sx * z + cz * x, pos[2] + cz * z - sx * x, length) +
             (roadUnder?.[i] ?? 0);
         }
       }
@@ -1727,15 +1849,18 @@ export function stepVehicle(
           frictionRear * m.max(0.03, rearHealth) * patch[2],
           frictionRear * m.max(0.03, rearHealth) * patch[3],
         ],
+        loose,
         drive,
         frontDrive,
         health: [frontHealth, rearHealth],
         drivelineInertia,
-        brake: braking ? (input.brake ? m.clamp(input.brakePedal ?? 1, 0, 1) : 1) : 0,
+        brake: pedal,
         handbrake: input.handbrake === true,
         antiLock: (spec.wheels?.antiLock ?? true) && !direct,
-        traction: tractionControl,
+        traction: tractionControl && !burnout,
         stability: stabilityControl,
+        sport,
+        ...(burnout ? { lineLock: true } : {}),
         lift: mass * (spec.aerodynamicLift ?? 0) * airForward * airForward,
         ...(offsets ? { bump: offsets } : {}),
         ...(rising ? { roadRate: rising } : {}),
@@ -1758,8 +1883,9 @@ export function stepVehicle(
               (2 - frontHealth - rearHealth) * 1.5) *
             m.clamp(u / stiction, -1, 1);
         fy = out.left;
-        moment = out.moment;
+        moment = out.moment + mass * dragMoment * m.clamp(u / stiction, -1, 1);
         skid = out.skid;
+        slide = out.slide;
         assist = m.max(assist, out.assist);
       }
     } else if (next.grounded) {
@@ -2079,6 +2205,9 @@ export function stepVehicle(
       u = 0;
       v = 0;
       r = 0;
+      // Held still, its tires neither squeal nor smoke.
+      skid = 0;
+      slide = undefined;
       next.vy = 0;
       next.waitingForTerrain = true;
       break;
@@ -2589,6 +2718,8 @@ export function stepVehicle(
     else delete next.wheelSpent;
   }
   next.skid = skid;
+  if (slide?.some((speed) => speed > 0)) next.wheelSlide = slide;
+  else delete next.wheelSlide;
   if (engine) {
     next.gear = engine.gear;
     next.rpm = engine.rpm;
@@ -2933,6 +3064,8 @@ export function driveVehicle(world: World, actor: string, input: VehicleInputDat
     steering: m.clamp(input.steering, -1, 1),
     brake: input.brake,
     ...(input.handbrake === undefined ? {} : { handbrake: input.handbrake }),
+    ...(input.brakePedal === undefined ? {} : { brakePedal: m.clamp(input.brakePedal, 0, 1) }),
+    ...(input.controlMode === undefined ? {} : { controlMode: input.controlMode }),
     ...mechanismInput(
       input.actuators === undefined ? world.get(mounted.vehicle, VehicleInput) : input,
     ),

@@ -15220,11 +15220,12 @@ Required: `throttle`, `steering`, `brake`
       "maximum": 1
     },
     "controlMode": {
-      "description": "assisted (default): the steering is held to what the tires can use and countersteers a slide, and the car has its traction, stability and anti-lock controls. direct: steering is the wheel angle and none of those act.",
+      "description": "assisted (default): the steering is held to what the tires can use and countersteers a slide, and the car has its traction, stability and anti-lock controls. sport: the same controls, set to let the tires slide: wheelspin under hard power, and a tail that steps out and can be held there or lost (cars with wheels on struts; others drive as assisted). direct: steering is the wheel angle and none of those act.",
       "type": "string",
       "enum": [
         "assisted",
-        "direct"
+        "direct",
+        "sport"
       ]
     }
   },
@@ -15645,6 +15646,31 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
       "type": "number",
       "minimum": 0,
       "maximum": 1
+    },
+    "wheelSlide": {
+      "description": "With wheels on struts: how fast each tire slides over the ground in m/s, front left, front right, rear left, rear right: what it leaves in rubber, smoke or thrown dirt. 0 for a tire that grips; absent while none slides.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
     },
     "gear": {
       "description": "Selected gear with a powertrain: -1 reverse, 1 upward forward gears.",

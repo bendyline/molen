@@ -67,7 +67,7 @@
     "dev:packages": "pnpm --filter \"./packages/**\" -r exec tsdown && pnpm --filter \"./packages/**\" -r --parallel exec tsdown --watch",
     "predocs:site:gen": "node scripts/workspace-run.mjs build",
     "predocs:site:check": "node scripts/workspace-run.mjs --filter \"./packages/**\" build",
-    "predocs:site:build": "node scripts/workspace-run.mjs build"
+    "predocs:site:build": "node scripts/build-site-inputs.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.0",

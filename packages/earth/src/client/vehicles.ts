@@ -4,6 +4,7 @@ import { MOVING_CASTERS, readModelSignals, type ShadowSubject } from '@bendyline
 import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import {
+  ChaseMotion,
   createSpeedometerView,
   createVehicleClusterGauges,
   createVehicleVisual,
@@ -13,6 +14,9 @@ import {
   type SpeedometerUnit,
   type SpeedometerView,
   setParkedVehicleHidden,
+  TireEffects,
+  type TireEffectsOptions,
+  type TireEffectsSubject,
   type VehicleCameraPose,
   type VehicleClusterGauges,
   type VehicleVisual,
@@ -69,6 +73,7 @@ import {
   Transform,
   type TransformData,
   World,
+  weatherOf,
 } from '@bendyline/molen-kernel/world';
 import {
   type AircraftCollisionProbe,
@@ -78,6 +83,7 @@ import {
   type BoatStateData,
   boostSpeedMultiplier,
   type ComponentMap,
+  resolveWeather,
   type VehicleData,
   type VehiclePlacement,
   type VehicleSpec,
@@ -409,6 +415,7 @@ function mooredBoatId(key: string): string {
   return `earth-moored-${key}`;
 }
 
+const NO_WIND = [0, 0, 0] as const;
 /** Meters between surface lookups for a moving car, and how long one stays fresh. */
 const SURFACE_CELL = 2;
 const SURFACE_FRESH_MS = 1500;
@@ -496,7 +503,21 @@ export interface EarthVehiclesOptions {
    * speedometer, numbered and live, with a working tachometer beside it (`findVehicleCluster`).
    */
   speedUnit?: 'km/h' | 'mph';
+  /**
+   * How the cars a player drives handle (`VehicleInputData.controlMode`): `sport` (the default)
+   * lets the tires slide, `assisted` keeps the car in line, `direct` has no driver aids at all.
+   * An input that names its own mode keeps it; so do cycles, boats and trains, which have none.
+   */
+  handling?: VehicleHandling;
+  /**
+   * The rubber, tracks, smoke and dust cars leave (`TireEffects`): how much of each is kept, or
+   * false for none. Default: all of it.
+   */
+  tireEffects?: false | TireEffectsOptions;
 }
+
+/** How a player's car handles: see {@link EarthVehiclesOptions.handling}. */
+export type VehicleHandling = NonNullable<VehicleInputData['controlMode']>;
 
 /**
  * Drivable parked cars for an Earth view. The ECS world (on the main thread, from the SES-free
@@ -547,6 +568,14 @@ export class EarthVehicles {
   readonly boatEnvironment: BoatEnvironment;
   private readonly water: EarthWater;
   view: 'cockpit' | 'chase' = 'cockpit';
+  /** How the player's car handles, for a host to change at any time ({@link EarthVehiclesOptions.handling}). */
+  handling: VehicleHandling = 'sport';
+  /** What tires leave on the ground and in the air; undefined when the host wants none. */
+  readonly tireEffects: TireEffects | undefined;
+  private readonly chaseMotion = new ChaseMotion();
+  /** The car {@link chaseMotion} follows, and the tick it and the tires were last drawn at. */
+  private chased: string | undefined;
+  private drivenTick = -1;
   lookYaw: number = 0;
   lookPitch: number = 0;
   /**
@@ -681,6 +710,7 @@ export class EarthVehicles {
   private readonly obstacles: ((box: OBB, except?: string) => boolean) | undefined;
   private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
   private readonly windAt: (() => readonly number[] | undefined) | undefined;
+  private readonly surfaceAt: EarthVehiclesOptions['surfaceAt'];
   private readonly occupants: (() => EarthTrafficOccupants | undefined) | undefined;
   private readonly plates: EarthPlates | undefined;
   /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
@@ -709,6 +739,7 @@ export class EarthVehicles {
     this.obstacles = options.obstacles;
     this.moorings = options.moorings;
     this.windAt = options.wind;
+    this.surfaceAt = options.surfaceAt;
     this.occupants = options.occupants;
     this.plates = options.plates;
     // A destination's distance in the road units the cluster reads (a boat's plotter: nautical).
@@ -719,10 +750,14 @@ export class EarthVehicles {
             distanceUnit: options.speedUnit === 'mph' ? 'mi' : 'km',
           });
     this.clusterUnit = options.speedUnit ?? 'km/h';
+    if (options.handling !== undefined) this.handling = options.handling;
+    this.tireEffects =
+      options.tireEffects === false ? undefined : new TireEffects(options.tireEffects);
     const root = this.root;
     this.object.name = 'earth:vehicles';
     this.object.userData[MOVING_CASTERS] = true;
     root.add(this.object);
+    if (this.tireEffects) root.add(this.tireEffects.group);
     if (!this.world.exists(PLAYER))
       this.world.spawnRaw({ transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] } }, PLAYER);
     this.environment = {
@@ -744,8 +779,7 @@ export class EarthVehicles {
       ...(options.track !== undefined ? { track: options.track } : {}),
       ...(options.surfaceAt !== undefined
         ? {
-            surface: (x: number, z: number, y?: number) =>
-              this.surfaceUnder(x, z, y, options.surfaceAt),
+            surface: (x: number, z: number, y?: number) => this.surfaceUnder(x, z, y)?.surface,
           }
         : {}),
     };
@@ -766,23 +800,24 @@ export class EarthVehicles {
    */
   private readonly surfaceCells = new Map<
     string,
-    { surface: VehicleSurface | undefined; at: number }
+    { surface: VehicleSurface | undefined; kind: string | undefined; at: number }
   >();
   private surfaceUnder(
     x: number,
     z: number,
     y: number | undefined,
-    surfaceAt: ((x: number, z: number) => string | undefined) | undefined,
-  ): VehicleSurface | undefined {
+  ): { surface: VehicleSurface | undefined; kind: string | undefined } | undefined {
+    if (this.surfaceAt === undefined) return undefined;
     if (y !== undefined && sampleTerrainTunnel(this.root, x, y, z) !== undefined) return undefined;
     const key = `${Math.floor(x / SURFACE_CELL)},${Math.floor(z / SURFACE_CELL)}`;
     const now = performance.now();
     const known = this.surfaceCells.get(key);
-    if (known !== undefined && now - known.at < SURFACE_FRESH_MS) return known.surface;
+    if (known !== undefined && now - known.at < SURFACE_FRESH_MS) return known;
     if (this.surfaceCells.size > 256) this.surfaceCells.clear();
-    const surface = vehicleSurface(surfaceAt?.(x, z));
-    this.surfaceCells.set(key, { surface, at: now });
-    return surface;
+    const kind = this.surfaceAt(x, z);
+    const cell = { surface: vehicleSurface(kind), kind, at: now };
+    this.surfaceCells.set(key, cell);
+    return cell;
   }
   /**
    * The mounted car's driveline for a HUD: gear (-1 reverse) out of `gears` forward gears (1
@@ -2696,7 +2731,11 @@ export class EarthVehicles {
             ? { ...input, steering: Math.max(-1, Math.min(1, input.steering + lean)) }
             : input;
         const filtered = this.inputFilters.reduce((value, filter) => filter(id, value), ridden);
+        const spec = this.world.get(id, Vehicle)?.spec;
         driveVehicle(this.world, PLAYER, {
+          ...(spec !== undefined && spec.cycle === undefined && spec.rail === undefined
+            ? { controlMode: this.handling }
+            : {}),
           ...filtered,
           actuators: { ...this.world.get(id, VehicleInput)?.actuators, ...filtered.actuators },
         });
@@ -3092,6 +3131,85 @@ export class EarthVehicles {
     }
     this.paintMap();
     this.driveCluster();
+    this.followDriving();
+  }
+  /** The chase camera's answer to the driving, and what the tires leave, for the ticks just run. */
+  private followDriving(): void {
+    const ticks = this.world.tick - this.drivenTick;
+    if (ticks === 0) return;
+    // Set back or far ahead (a replay, another world state): carry on from here.
+    const first = this.drivenTick < 0 || ticks < 0 || ticks > this.world.tickRate;
+    this.drivenTick = this.world.tick;
+    const dt = first ? 0 : ticks / this.world.tickRate;
+    const id = this.mountedId;
+    const state = id === undefined ? undefined : this.world.get(id, VehicleState);
+    if (first || id !== this.chased) this.chaseMotion.reset();
+    this.chased = id;
+    if (state !== undefined) this.chaseMotion.update(state, dt);
+    if (this.tireEffects === undefined) return;
+    if (first) this.tireEffects.clear();
+    const subjects: TireEffectsSubject[] = [];
+    for (const [other, transform, vehicle, driven] of this.world.query(
+      Transform,
+      Vehicle,
+      VehicleState,
+    )) {
+      if (other !== id && driven.wheelSlide === undefined) continue;
+      const subject = this.tireSubject(other, transform.pos, vehicle.spec, driven);
+      if (subject) subjects.push(subject);
+    }
+    const weather = weatherOf(this.world);
+    const falling = weather === undefined ? undefined : resolveWeather(weather).precipitation;
+    this.tireEffects.update(subjects, dt, {
+      wet: falling?.kind === 'rain' ? Math.min(1, 0.4 + falling.intensity) : 0,
+      wind: weather?.atmosphere?.windVelocity ?? NO_WIND,
+    });
+  }
+  /** A car's four tires on the road under them; undefined for one without wheels on struts. */
+  private tireSubject(
+    id: string,
+    pos: readonly number[],
+    spec: VehicleSpec,
+    state: VehicleStateData,
+  ): TireEffectsSubject | undefined {
+    const { wheelLoad } = state;
+    if (wheelLoad === undefined || spec.cycle !== undefined || spec.rail !== undefined)
+      return undefined;
+    const sin = Math.sin(state.yaw);
+    const cos = Math.cos(state.yaw);
+    const slope = Math.tan(state.pitch);
+    const bank = Math.tan(state.roll);
+    const base = (pos[1] ?? 0) - (state.bodyHeave ?? 0);
+    const quarter = (spec.mass * 9.81) / 4;
+    const width = Math.max(0.16, Math.min(0.4, 0.2 + 0.6 * (spec.wheelRadius - 0.31)));
+    const snowy = (state.snowDepth ?? 0) > 0.01;
+    const wheels = wheelLoad.map((load, i) => {
+      const left = (i % 2 === 0 ? 0.5 : -0.5) * spec.wheelTrack;
+      const ahead = (i < 2 ? 0.5 : -0.5) * spec.wheelbase;
+      const x = (pos[0] ?? 0) + sin * ahead + cos * left;
+      const z = (pos[2] ?? 0) + cos * ahead - sin * left;
+      const y = base - ahead * slope + left * bank + (state.wheelRoad?.[i] ?? 0);
+      const surface = snowy ? 'snow' : this.surfaceUnder(x, z, y)?.kind;
+      return {
+        x,
+        y,
+        z,
+        width,
+        slide: state.wheelSlide?.[i] ?? 0,
+        // Off the plane of its road (in the air, over on its side) it marks nothing.
+        load: state.freeBody === undefined && state.grounded ? load / quarter : 0,
+        ...(surface !== undefined ? { surface } : {}),
+      };
+    });
+    const across = state.lateralSpeed ?? 0;
+    return {
+      id,
+      yaw: state.yaw,
+      pitch: state.pitch,
+      roll: state.roll,
+      velocity: [sin * state.speed + cos * across, cos * state.speed - sin * across],
+      wheels,
+    };
   }
   /**
    * Set a sailboat's sails under way and furl them at rest (see {@link SAIL_SET_SPEED}), and trim a
@@ -3319,7 +3437,21 @@ export class EarthVehicles {
       .get(id, Mountable)
       ?.seats.find((s) => s.id === mounted?.seat && s.role === 'passenger');
     const eye = seat ? { driverEye: seat.position, length: vehicle.spec.length } : vehicle.spec;
+    const state = this.world.get(id, VehicleState);
+    const { spec } = vehicle;
+    // Behind a car on its wheels the camera stands on the road and answers what the car does.
+    const chase =
+      state !== undefined &&
+      state.wheelLoad !== undefined &&
+      state.freeBody === undefined &&
+      !('cycle' in spec && spec.cycle !== undefined);
     return vehicleCameraPose(transform, eye, {
+      ...(chase && state !== undefined
+        ? {
+            chase: this.chaseMotion.pose,
+            road: vehicleRotation(state.yaw, state.pitch, state.roll),
+          }
+        : {}),
       view: this.view,
       lookYaw: this.lookYaw,
       lookPitch: this.lookPitch,
@@ -3507,5 +3639,6 @@ export class EarthVehicles {
     this.speedometer = undefined;
     this.object.removeFromParent();
     this.collision.clear();
+    this.tireEffects?.dispose();
   }
 }

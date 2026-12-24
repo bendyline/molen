@@ -2052,7 +2052,7 @@ type MolenVehicleInputData = {
   brake: boolean;
   handbrake?: boolean;
   brakePedal?: number;
-  controlMode?: 'assisted' | 'direct';
+  controlMode?: 'assisted' | 'direct' | 'sport';
 };
 /** Snapshot-safe chassis state. Speeds in m/s, angles in radians; owned by installVehicles. */
 type MolenVehicleStateData = {
@@ -2103,6 +2103,7 @@ type MolenVehicleStateData = {
     still?: number;
   };
   skid?: number;
+  wheelSlide?: [number, number, number, number];
   gear?: number;
   rpm?: number;
   engineLoad?: number;

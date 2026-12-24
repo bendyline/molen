@@ -72,6 +72,8 @@ export interface CarBodyStep {
   travel: Four;
   /** 0–1: the worst any loaded tire is past its grip. */
   skid: number;
+  /** How fast each contact patch slides over the ground, m/s (`WheelForces.slide`). */
+  slide: Four;
   /** 0–1: how hard traction or stability control is intervening. */
   assist: number;
   /** Road speed the driven wheels are turning at, m/s. */
@@ -154,6 +156,7 @@ export function stepCarBody(body: CarBody, input: CarBodyInput): CarBodyStep {
         landed: [],
         travel: [-reach, -reach, -reach, -reach],
         skid: 0,
+        slide: [0, 0, 0, 0],
         assist: 0,
         drivenSpeed: 0,
       };
@@ -339,6 +342,7 @@ export function stepCarBody(body: CarBody, input: CarBodyInput): CarBodyStep {
     landed,
     travel,
     skid,
+    slide: tires.slide,
     assist: tires.assist,
     drivenSpeed: controls.frontDrive * frontSpeed + (1 - controls.frontDrive) * rearSpeed,
   };

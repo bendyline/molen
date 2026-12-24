@@ -3,6 +3,7 @@ import { dmath as m } from './dmath';
 import { boxInertia } from './dynamics/rigid-body';
 import {
   LONGITUDINAL_GRIP,
+  looseStiffness,
   SLIP_REFERENCE_SPEED,
   slipRatio,
   stepAxle,
@@ -69,6 +70,47 @@ export interface WheelsGeometry {
 }
 
 const G = 9.81;
+
+/**
+ * The player's car (`controlMode: 'sport'`). Its controllers are the ones a sporting car has with
+ * its button pressed: they let the tires slide, and step in before the slide is lost.
+ *
+ * Traction control lets the driven wheels ask for this many times what their tires can hold, and
+ * eases off from `SPORT_SPIN` times the slip where they pull hardest: they spin up, smoke and
+ * leave rubber off the line, at 20 to 35% slip, and still push with nearly all their grip.
+ */
+const SPORT_TORQUE = 1.3;
+const SPORT_SPIN = 2.5;
+const SPORT_SPIN_FADE = 2.5;
+/** Off the line it judges their slip as if the car were already going this fast, m/s. */
+const SPORT_SPIN_SPEED = 9;
+/**
+ * Stability control leaves the tail alone up to the first of these slip angles (rad, about 22°)
+ * and is doing all it can by the second (about 43°): between them it brakes the outside front
+ * wheel and eases the engine to hold the slide. Past the second the car is going round.
+ */
+const SPORT_SLIDE = 0.38;
+const SPORT_SPUN = 0.75;
+/**
+ * How much of its dry-road slide a sport car is given where its tires grip by `friction`: down to
+ * a third of it on ice, where there is far less to catch the car with.
+ */
+export function sportSlideShare(friction: number): number {
+  return m.clamp(0.2 + 0.8 * (friction / 0.9), 0.35, 1);
+}
+/**
+ * The ledger's grip is fitted to skidpad figures on the tires cars are sold on; on good warm ones
+ * a road car stops about a tenth shorter. Straight-line braking only: it corners as fitted.
+ */
+const SPORT_BRAKES = 1.04;
+/** Anti-lock brakes hold the tires just past their peak, where they squeal and leave a mark. */
+const SPORT_ANTILOCK = 1.06;
+/**
+ * The handbrake pulls this many times what a rear tire holds: enough to lock it in about a tenth
+ * of a second, so a tap steps the tail out and a held lever swings it round.
+ */
+const SPORT_HANDBRAKE = 1.6;
+
 /** A sprung body past this lean has left what the model describes; it is held there. */
 const MAX_BODY_ANGLE = 0.3;
 
@@ -281,6 +323,8 @@ export interface WheelControls {
   u: number;
   /** Peak side friction of the road under each wheel at a quarter of the weight. */
   friction: Readonly<Four>;
+  /** How loose the ground under each wheel is (`VehicleSurface.loose`); absent on a road. */
+  loose?: Readonly<Four>;
   /** Force the driveline would put down without slip, N (signed), and the front axle's share. */
   drive: number;
   frontDrive: number;
@@ -295,6 +339,10 @@ export interface WheelControls {
   antiLock: boolean;
   traction: boolean;
   stability: boolean;
+  /** The controllers let the tires slide and step in before the slide is lost. */
+  sport?: boolean;
+  /** Brake and throttle together at a stand: the front brakes hold while the rear wheels spin. */
+  lineLock?: boolean;
   h: number;
 }
 
@@ -316,6 +364,11 @@ export interface WheelForces {
   lateral: Four;
   /** 0–1: how far each tire is past its grip. */
   over: Four;
+  /**
+   * How fast each contact patch slides over the road, m/s, by how far it is past its grip: 0 for
+   * a tire that grips or carries nothing.
+   */
+  slide: Four;
   /** 0–1: how hard traction or stability control is intervening. */
   assist: number;
 }
@@ -346,6 +399,8 @@ export interface WheelsOutput {
   moment: number;
   /** 0–1: the worst any tire is past its grip. */
   skid: number;
+  /** How fast each contact patch slides over the road, m/s (`WheelForces.slide`). */
+  slide: Four;
   /** 0–1: how hard traction or stability control is intervening. */
   assist: number;
   /** Road speed the driven wheels are turning at, m/s: what the engine is geared to. */
@@ -365,7 +420,13 @@ export function wheelForces(
   const { spec, geometry, mass, u, h } = input;
   const { rolling, angle, load } = contacts;
   const radius = spec.wheelRadius;
-  const stiffness = spec.corneringStiffness ?? 18;
+  const sport = input.sport === true;
+  const loose = (i: number): number => input.loose?.[i] ?? 0;
+  const rated = spec.corneringStiffness ?? 18;
+  const stiffness: Four = [0, 0, 0, 0];
+  for (let i = 0; i < 4; i++) stiffness[i] = looseStiffness(rated, loose(i));
+  const peakAngle = (i: number, friction: number): number =>
+    tirePeakAngle(friction, stiffness[i] ?? rated, loose(i));
   const sensitivity = spec.tireLoadSensitivity ?? 0.25;
   const quarter = (mass * G) / 4;
   // A tire's friction falls as its load rises, so the heavier and the stiffer-sprung axle
@@ -375,15 +436,31 @@ export function wheelForces(
     grip[i] =
       (input.friction[i] ?? 0) *
       m.clamp(1 - sensitivity * ((load[i] ?? 0) / quarter - 1), 0.55, 1.25);
+  if (sport && input.brake > 0)
+    for (let i = 0; i < 4; i++) {
+      const use = m.min(1, m.abs(angle[i] ?? 0) / peakAngle(i, m.max(grip[i] ?? 0, 0.01)));
+      const bite = (SPORT_BRAKES - 1) * (1 - loose(i));
+      grip[i] = (grip[i] ?? 0) * (1 + bite * input.brake * (1 - use * use));
+    }
 
   // A wheel already past its peak (a patch of ice, a bump) holds only its sliding grip. The
   // controllers ease off far enough below that for the road to bring it back: from full at
   // the peak slip to under two thirds at twice it.
-  const recovery = (i: number, way: number): number => {
-    const peak = tirePeakRatio(m.max(grip[i] ?? 0, 0.01), stiffness);
+  const slipPastPeak = (i: number, way: number): number => {
+    const peak = tirePeakRatio(m.max(grip[i] ?? 0, 0.01), stiffness[i] ?? rated, loose(i));
     const slip = way * slipRatio(spin[i] ?? 0, radius, rolling[i] ?? 0);
-    return m.clamp(1 - 0.37 * ((slip - peak) / peak), 0.63, 1);
+    return (slip - peak) / peak;
   };
+  const recovery = (i: number, way: number): number =>
+    m.clamp(1 - 0.37 * slipPastPeak(i, way), 0.63, 1);
+  /**
+   * A driven wheel's slip over the slip where it pulls hardest on a road, as sport traction control
+   * sees it. Loose ground wants more, but a tire that has it holds the tail no better than ice.
+   */
+  const spinning = (i: number, way: number): number =>
+    (way * ((spin[i] ?? 0) * radius - (rolling[i] ?? 0))) /
+    m.max(m.abs(rolling[i] ?? 0), SPORT_SPIN_SPEED) /
+    tirePeakRatio(m.max(grip[i] ?? 0, 0.01), rated);
   let assist = 0;
   let drive = input.drive;
   const brake: Four = [0, 0, 0, 0];
@@ -393,8 +470,13 @@ export function wheelForces(
   let catchTorque = 0;
   if (input.stability && !input.handbrake && u > 5) {
     const rearSlip = ((angle[2] ?? 0) + (angle[3] ?? 0)) / 2;
-    const rearPeak = tirePeakAngle(((grip[2] ?? 0) + (grip[3] ?? 0)) / 2 || 1e-3, stiffness);
-    const catching = m.smoothstep((m.abs(rearSlip) / rearPeak - 0.7) / 0.6);
+    // Judged as on a road: loose ground takes far more slip to give its best, and by then the
+    // tail is a long way out.
+    const rearPeak = tirePeakAngle(((grip[2] ?? 0) + (grip[3] ?? 0)) / 2 || 1e-3, rated);
+    const room = sportSlideShare(((grip[2] ?? 0) + (grip[3] ?? 0)) / 2);
+    const catching = sport
+      ? m.smoothstep((m.abs(rearSlip) / room - SPORT_SLIDE) / (SPORT_SPUN - SPORT_SLIDE))
+      : m.smoothstep((m.abs(rearSlip) / rearPeak - 0.7) / 0.6);
     if (catching > 0) {
       // Tail sliding left: brake the left front, and the other way about.
       const outside = rearSlip > 0 ? 0 : 1;
@@ -421,7 +503,9 @@ export function wheelForces(
       if (asked <= 0) continue;
       const hold = (i: number): number => {
         const friction = m.max(grip[i] ?? 0, 0.01);
-        const use = m.min(1, m.abs(angle[i] ?? 0) / tirePeakAngle(friction, stiffness));
+        // Power is what keeps a sliding tail out: sport leaves the rear tires all they have.
+        const use =
+          sport && axle === 1 ? 0 : m.min(1, m.abs(angle[i] ?? 0) / peakAngle(i, friction));
         return (
           LONGITUDINAL_GRIP * friction * (load[i] ?? 0) * m.sqrt(m.max(0.05, 1 - (0.9 * use) ** 2))
         );
@@ -434,11 +518,23 @@ export function wheelForces(
         2 * geometry.wheelInertia +
         input.drivelineInertia * (axle === 0 ? frontShare : 1 - frontShare);
       const way = m.sign(axleDrive[axle]);
+      // How far the wheels already spin past the slip where they pull hardest eases it off. A
+      // car backing up is only being parked: its wheels are not let go.
+      const loosened = sport && way > 0;
+      const eased = loosened
+        ? m.clamp(
+            1 -
+              (m.max(spinning(axle * 2, way), spinning(axle * 2 + 1, way)) - SPORT_SPIN) /
+                SPORT_SPIN_FADE,
+            0.1,
+            1,
+          )
+        : m.min(recovery(axle * 2, way), recovery(axle * 2 + 1, way));
       const traction =
-        0.97 *
+        (loosened ? SPORT_TORQUE : 0.97) *
         (locked * (a + b) + (1 - locked) * 2 * m.min(a, b)) *
         (1 + turning / (mass * radius * radius)) *
-        m.min(recovery(axle * 2, way), recovery(axle * 2 + 1, way));
+        eased;
       if (asked <= traction) continue;
       assist = m.max(assist, m.min(1, (asked - traction) / m.max(traction, 1)));
       axleDrive[axle] *= traction / asked;
@@ -448,16 +544,16 @@ export function wheelForces(
   // of what its tire can take, the rear pair less while they are cornering so the tail stays in
   // line, and eases the engine's own braking where that alone is too much. The handbrake
   // clamps the rear pair.
-  const capacity = mass * spec.brakeDeceleration * radius;
+  const capacity = mass * spec.brakeDeceleration * radius * (sport ? SPORT_BRAKES : 1);
   const bias = spec.brakeBias ?? 0.65;
   const eased: Four = [1, 1, 1, 1];
   // What each tire can take, short of its peak.
   const holds: Four = [0, 0, 0, 0];
   for (let i = 0; i < 4; i++) {
     const friction = m.max(grip[i] ?? 0, 0.01);
-    const use = m.min(1, m.abs(angle[i] ?? 0) / tirePeakAngle(friction, stiffness));
+    const use = m.min(1, m.abs(angle[i] ?? 0) / peakAngle(i, friction));
     holds[i] =
-      0.95 *
+      (sport ? SPORT_ANTILOCK : 0.95) *
       LONGITUDINAL_GRIP *
       friction *
       (load[i] ?? 0) *
@@ -484,13 +580,21 @@ export function wheelForces(
       if (engine > hold) eased[i] = hold / engine;
       torque = m.min(torque, m.max(0, hold - engine));
     }
-    if (input.handbrake && i >= 2) torque = m.max(torque, capacity);
+    if (input.handbrake && i >= 2)
+      torque = m.max(
+        torque,
+        sport
+          ? SPORT_HANDBRAKE * LONGITUDINAL_GRIP * (grip[i] ?? 0) * (load[i] ?? 0) * radius
+          : capacity,
+      );
+    if (input.lineLock) torque = i < 2 ? capacity : 0;
     brake[i] = torque;
   }
   const next: Four = [0, 0, 0, 0];
   const longitudinal: Four = [0, 0, 0, 0];
   const lateral: Four = [0, 0, 0, 0];
   const over: Four = [0, 0, 0, 0];
+  const slide: Four = [0, 0, 0, 0];
   for (const axle of [0, 1] as const) {
     const first = axle * 2;
     const share = axle === 0 ? frontShare : 1 - frontShare;
@@ -510,7 +614,8 @@ export function wheelForces(
       slipAngle: angle[i] ?? 0,
       load: load[i] ?? 0,
       friction: grip[i] ?? 0,
-      stiffness,
+      stiffness: stiffness[i] ?? rated,
+      loose: loose(i),
     });
     const steps = stepAxle({
       left: side(first),
@@ -528,9 +633,18 @@ export function wheelForces(
       longitudinal[i] = wheel.forces.longitudinal;
       lateral[i] = wheel.forces.lateral;
       over[i] = wheel.forces.over;
+      if (wheel.forces.over > 0) {
+        const along = rolling[i] ?? 0;
+        slide[i] =
+          wheel.forces.over *
+          m.hypot(
+            wheel.spin * radius - along,
+            m.tan(angle[i] ?? 0) * m.max(m.abs(along), SLIP_REFERENCE_SPEED),
+          );
+      }
     }
   }
-  return { spin: next, longitudinal, lateral, over, assist };
+  return { spin: next, longitudinal, lateral, over, slide, assist };
 }
 
 /**
@@ -665,6 +779,7 @@ export function stepWheels(state: WheelsState, input: WheelsInput): WheelsOutput
     left,
     moment,
     skid,
+    slide: tires.slide,
     assist,
     drivenSpeed: input.frontDrive * frontSpeed + (1 - input.frontDrive) * rearSpeed,
   };

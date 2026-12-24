@@ -434,7 +434,12 @@ import {
   EarthTrains,
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
-import { type EarthSailStatus, EarthVehicles } from './vehicles';
+import {
+  type EarthSailStatus,
+  EarthVehicles,
+  type EarthVehiclesOptions,
+  type VehicleHandling,
+} from './vehicles';
 import { type EarthScreenEffects, EarthViewEffects, earthDrawsOffscreen } from './view-effects';
 import {
   type EarthViewInsets,
@@ -1094,6 +1099,17 @@ export interface EarthViewOptions {
    * `'km/h'`). A boat's reads knots.
    */
   speedUnit?: 'km/h' | 'mph';
+  /**
+   * How the car the viewer drives handles (default `'sport'`: its tires can be made to slide).
+   * `'assisted'` keeps it in line and `'direct'` has no driver aids. The autopilot always drives
+   * `'assisted'`.
+   */
+  handling?: VehicleHandling;
+  /**
+   * The rubber, tracks, smoke and dust cars leave, and how much of each is kept (default: all of
+   * it); false for none.
+   */
+  tireEffects?: EarthVehiclesOptions['tireEffects'];
   /**
    * A moving map on a driven car's centre screen and on a flown aircraft's map display, in place
    * of the still map they print (default true): the streamed roads and water turned to the way
@@ -3744,6 +3760,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(movingMap !== undefined ? { map: movingMap } : {}),
                 // The car's own cluster reads speed in the view's units.
                 ...(options.speedUnit !== undefined ? { speedUnit: options.speedUnit } : {}),
+                ...(options.handling !== undefined ? { handling: options.handling } : {}),
+                ...(options.tireEffects !== undefined ? { tireEffects: options.tireEffects } : {}),
                 obstacles: (box, except) =>
                   (ambient?.blocks(box, except) ?? false) ||
                   (aircraft?.blocks(box, except) ?? false) ||
@@ -7673,6 +7691,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         right: frameInput.move.right,
         brake: frameInput.jump,
       };
+      let piloted = false;
       if (autopilot) {
         if (Math.abs(drive.forward) > 0.3 || Math.abs(drive.right) > 0.3 || drive.brake) {
           endAutopilot('Autopilot off · you are driving');
@@ -7720,6 +7739,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   trafficAhead(current, mounted, at, heading),
                 );
             drive = { forward: auto.throttle, right: auto.steering, brake: auto.brake };
+            piloted = true;
             if (driveAutopilot.route?.done) endAutopilot();
           }
         }
@@ -7752,6 +7772,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(pedal > 0.02 && !drive.brake && !holding ? { brakePedal: pedal } : {}),
           // Sprint (Shift) doubles as the handbrake while driving.
           handbrake: frameInput.sprint,
+          // The autopilot drives a car that keeps its line.
+          ...(piloted ? { controlMode: 'assisted' as const } : {}),
         },
         frameInput.lean,
       );

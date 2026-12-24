@@ -1246,6 +1246,50 @@
           ]
         },
         {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
           "name": "rough",
           "sound": "vehicle.tire.rough",
           "gain": 0.55,
@@ -1448,6 +1492,50 @@
               "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
         },
         {
           "name": "rough",
@@ -1654,6 +1742,50 @@
           ]
         },
         {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
           "name": "rough",
           "sound": "vehicle.tire.rough",
           "gain": 0.55,
@@ -1856,6 +1988,50 @@
               "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
         },
         {
           "name": "rough",
@@ -2062,6 +2238,50 @@
           ]
         },
         {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
           "name": "rough",
           "sound": "vehicle.tire.rough",
           "gain": 0.55,
@@ -2227,6 +2447,50 @@
               "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
         },
         {
           "name": "rough",
@@ -2473,6 +2737,50 @@
           ]
         },
         {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
           "name": "rough",
           "sound": "vehicle.tire.rough",
           "gain": 0.55,
@@ -2675,6 +2983,50 @@
               "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
         },
         {
           "name": "rough",
@@ -2881,6 +3233,50 @@
           ]
         },
         {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
           "name": "rough",
           "sound": "vehicle.tire.rough",
           "gain": 0.55,
@@ -3083,6 +3479,50 @@
               "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "spin-front",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.0",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.0",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
+        },
+        {
+          "name": "spin-rear",
+          "sound": "vehicle.skid",
+          "gainFrom": [
+            {
+              "signal": "vehicleState.wheelSlide.2",
+              "curve": [[1.2, 0], [4, 0.45], [14, 0.8]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[2, 1], [6, 0]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "vehicleState.wheelSlide.2",
+            "curve": [[2, 0.92], [18, 1.12]]
+          }
         },
         {
           "name": "rough",

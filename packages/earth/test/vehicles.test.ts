@@ -22,7 +22,7 @@ import { PLACEMENT_STRIDE } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { ambientContentFromTypes, EarthAmbient } from '../src/client/ambient';
-import { EarthVehicles } from '../src/client/vehicles';
+import { EarthVehicles, type EarthVehiclesOptions } from '../src/client/vehicles';
 import { ENTITY_TYPES } from './entity-types';
 
 function setup() {
@@ -1625,4 +1625,103 @@ it('lays a live cluster on the driven car: a numbered speedometer left, the tach
     vehicles.dispose();
     vi.unstubAllGlobals();
   }
+});
+
+describe('driving for the feel of it', () => {
+  const MUSTANG = 'molen.entities.vehicle.ford_mustang_2024';
+  function garage(options: Partial<EarthVehiclesOptions> = {}) {
+    const root = new THREE.Group();
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+      ...options,
+    });
+    const id = vehicles.spawn(MUSTANG, [0, 0, 0], 0) as string;
+    expect(vehicles.board(id)).toBe(true);
+    const go = (seconds: number, input: Partial<Parameters<EarthVehicles['update']>[1]>): void => {
+      for (let i = 0; i < seconds * 60; i++) {
+        vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false, ...input });
+        vehicles.render();
+      }
+    };
+    return { root, vehicles, id, go };
+  }
+
+  it('lets a player’s car slide unless told otherwise, and leaves an input its own mode', () => {
+    const { vehicles, id, go } = garage();
+    const mode = () => vehicles.world.get(id, VehicleInput)?.controlMode;
+    go(0.1, { throttle: 0.2 });
+    expect(mode()).toBe('sport');
+    // The autopilot asks for a car that keeps its line.
+    go(0.1, { throttle: 0.2, controlMode: 'assisted' });
+    expect(mode()).toBe('assisted');
+    vehicles.handling = 'direct';
+    go(0.1, { throttle: 0.2 });
+    expect(mode()).toBe('direct');
+    vehicles.dispose();
+    const steady = garage({ handling: 'assisted' });
+    steady.go(0.1, { throttle: 0.2 });
+    expect(steady.vehicles.world.get(steady.id, VehicleInput)?.controlMode).toBe('assisted');
+    steady.vehicles.dispose();
+  });
+
+  it('leaves rubber behind a hard launch, beside the cars and not among them', () => {
+    const { root, vehicles, go } = garage();
+    expect(vehicles.tireEffects?.group.parent).toBe(root);
+    go(1.5, { throttle: 1 });
+    expect(vehicles.tireEffects?.stats.rubber).toBeGreaterThan(8);
+    expect(vehicles.tireEffects?.stats.puffs).toBeGreaterThan(0);
+    expect(vehicles.tireEffects?.stats.tracks).toBe(0);
+    // Getting out does not wipe the road.
+    const { rubber } = vehicles.tireEffects?.stats ?? { rubber: 0 };
+    vehicles.release();
+    go(0.2, { brake: true });
+    expect(vehicles.tireEffects?.stats.rubber).toBe(rubber);
+    vehicles.dispose();
+    expect(root.getObjectByName('tire-effects')).toBeUndefined();
+  });
+
+  it('leaves none for a gentle start, nor for a host that wants none', () => {
+    const gentle = garage();
+    gentle.go(2, { throttle: 0.25 });
+    expect(gentle.vehicles.tireEffects?.stats).toEqual({ rubber: 0, tracks: 0, puffs: 0 });
+    gentle.vehicles.dispose();
+    const none = garage({ tireEffects: false });
+    none.go(1, { throttle: 1 });
+    expect(none.vehicles.tireEffects).toBeUndefined();
+    expect(none.root.getObjectByName('tire-effects')).toBeUndefined();
+    none.vehicles.dispose();
+  });
+
+  it('presses tracks where its wheels are on soft ground, under those wheels only', () => {
+    // The left wheels (at higher X, facing +Z) run along the verge.
+    const { vehicles, go } = garage({ surfaceAt: (x) => (x > 0 ? 'dirt' : 'asphalt') });
+    go(3, { throttle: 0.3 });
+    expect(vehicles.tireEffects?.stats.tracks).toBeGreaterThan(5);
+    expect(vehicles.tireEffects?.stats.rubber).toBe(0);
+    const group = vehicles.tireEffects?.group as THREE.Group;
+    const tracks = group.getObjectByName('tire-tracks') as THREE.Mesh;
+    const position = tracks.geometry.getAttribute('position');
+    for (let i = 0; i < (tracks.geometry.drawRange.count / 6) * 4; i++)
+      expect(position.getX(i) + tracks.position.x).toBeGreaterThan(0.3);
+    vehicles.dispose();
+  });
+
+  it('stands the chase camera back as the car leaps away and close as it stops', () => {
+    const { vehicles, id, go } = garage();
+    vehicles.view = 'chase';
+    const gap = (): number =>
+      (vehicles.world.get(id, Transform)?.pos[2] ?? 0) - (vehicles.cameraPose()?.position[2] ?? 0);
+    const usual = gap();
+    go(1, { throttle: 1 });
+    expect(gap()).toBeGreaterThan(usual + 0.15);
+    go(1, { throttle: 1 });
+    go(0.6, { throttle: -1 });
+    expect(gap()).toBeLessThan(usual - 0.2);
+    go(4, { brake: true });
+    expect(gap()).toBeCloseTo(usual, 2);
+    vehicles.dispose();
+  });
 });

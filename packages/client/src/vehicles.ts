@@ -44,6 +44,7 @@ import {
 } from './vehicle-proxy';
 import { enableSnowCover } from './weather/snow-cover';
 
+export { ChaseMotion, type ChaseMotionPose, type ChaseMotionState } from './chase-motion';
 export { type RailVehicleProxyDimensions, railVehicleProxyGeometry } from './rail-proxy';
 export {
   createSpeedometerView,
@@ -55,6 +56,14 @@ export {
   speedometerAngle,
   speedometerScale,
 } from './speedometer';
+export {
+  TireEffects,
+  type TireEffectsAir,
+  type TireEffectsOptions,
+  type TireEffectsSubject,
+  type TireEffectsWheel,
+  tireMarkStrength,
+} from './tire-effects';
 export type { VehicleCameraOptions, VehicleCameraPose } from './vehicle-camera';
 export { vehicleCameraPose } from './vehicle-camera';
 export {
