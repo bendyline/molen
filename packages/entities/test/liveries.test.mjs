@@ -33,7 +33,7 @@ for (const path of project.types) {
     // studied from photographs of real units would reproduce railroad trade dress.
     if (id.startsWith('molen.entities.rail.')) continue;
     // The sleigh has a fixed, original lacquer finish and no real operator schemes.
-    if (id === 'molen.entities.aircraft.santas_sleigh') continue;
+    if (/\.(santas_sleigh|hang_glider)$/.test(id)) continue;
     painted.set(id, components);
     if (definition.doc?.startsWith('Bendy ')) bendy.add(id);
   }

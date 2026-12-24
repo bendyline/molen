@@ -2924,6 +2924,20 @@ const airplanePhysicsSchema = z.strictObject(
       .describe(
         'Sustained positive g the pilot holds before vision dims. Default 4.5, or 6.5 when maxLoadFactor is 7.5 or more.',
       ),
+    footLaunch: z
+      .strictObject({
+        runSpeed: num.positive().describe('Fastest run in m/s.'),
+        acceleration: num.positive().describe('How fast the run gathers, in m/s².'),
+      })
+      .optional()
+      .describe(
+        "Launched and landed on foot (a hang glider): on the ground the power input is the pilot's run.",
+      ),
+    trimIncidence: num
+      .optional()
+      .describe(
+        'Angle of attack in radians the wing trims itself to, hands off: a weight-shift wing, whose stick sets a speed. Default: holds the flight path.',
+      ),
     surfaces: z
       .object({
         dihedral: num.describe('Effective wing dihedral in radians.'),
@@ -3366,7 +3380,9 @@ const aircraftSpecSchema = z
       pilotEye: vec3,
       engine: aircraftEngineSchema
         .optional()
-        .describe('Single engine, implicitly named main. Supply exactly one of engine or engines.'),
+        .describe(
+          'Single engine, implicitly named main. Supply engine or engines, not both; an airplane with neither is a glider.',
+        ),
       engines: z
         .array(aircraftEngineSchema.extend({ id: aircraftEngineId }))
         .min(1)
@@ -3385,6 +3401,33 @@ const aircraftSpecSchema = z
         .optional()
         .describe('Fictional fixed-gear airplane with powered hover in place of wing physics.'),
       helicopter: helicopterPhysicsSchema.optional(),
+      harness: z
+        .strictObject({
+          settle: num
+            .min(0)
+            .optional()
+            .describe('Meters the craft is set down lower with nobody under it. Default 0.'),
+          eye: vec3.describe("The pilot's eye lying down; pilotEye is it standing."),
+          seats: z
+            .record(
+              z.string(),
+              z.strictObject({
+                hips: vec3.describe('Their hips in flight; on the ground they stand over them.'),
+                grips: z
+                  .tuple([vec3, vec3])
+                  .describe('Hands on the control bar in flight, left then right.'),
+                carry: z
+                  .tuple([vec3, vec3])
+                  .optional()
+                  .describe('Hands on the frame while standing. Default: grips.'),
+              }),
+            )
+            .describe('By seat id, in model coordinates.'),
+        })
+        .optional()
+        .describe(
+          'People hang under the wing: on their feet on the ground, lying face down in flight.',
+        ),
       gear: z
         .strictObject({
           wheelbase: num
@@ -3801,11 +3844,12 @@ const aircraftSpecSchema = z
           path: ['poweredLift'],
           message: 'Vectored engines require poweredLift and a forward +Z thrust axis.',
         });
-    if ((value.engine === undefined) === (value.engines === undefined))
+    const glider = value.airplane !== undefined && value.poweredLift === undefined;
+    if (value.engine === undefined ? value.engines === undefined && !glider : value.engines)
       ctx.addIssue({
         code: 'custom',
         path: ['engines'],
-        message: 'Supply exactly one of engine or engines.',
+        message: 'Supply exactly one of engine or engines (neither for a glider).',
       });
     if (value.model === 'helicopter' && value.engines !== undefined)
       ctx.addIssue({
@@ -4246,6 +4290,11 @@ registerComponent(
       .describe(
         'Landing gear: 0 up and locked, 1 down and locked, between them in transit. Fixed undercarriages stay down.',
       ),
+    prone: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe('With a harness: from standing (0) to lying face down (1).'),
     flapPosition: num
       .min(0)
       .max(1)

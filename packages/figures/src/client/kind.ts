@@ -19,7 +19,13 @@ import type {
   MountedData,
   VehicleStateData,
 } from '@bendyline/molen-kernel/vehicles';
-import type { EntityId, JsonObject, VehicleData } from '@bendyline/molen-schema';
+import type {
+  AircraftData,
+  AircraftStateData,
+  EntityId,
+  JsonObject,
+  VehicleData,
+} from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import type {
   FigureAnchor,
@@ -30,7 +36,7 @@ import type {
 } from '../kernel/components';
 import { resolveFigureDescriptor } from '../kernel/descriptor';
 import { evaluatePose, type FigurePose, worldToFigure } from '../kernel/pose';
-import { cycleRiderPose } from '../kernel/riding';
+import { cycleRiderPose, harnessPose } from '../kernel/riding';
 import type { FigureRig } from '../kernel/rig';
 import { figureSeed } from '../kernel/seed';
 import type { FigureTier } from '../kernel/skinned-mesh-builder';
@@ -247,6 +253,20 @@ class FigureHandle implements KindHandle {
               (seat) => seat.id === mounted.seat,
             ),
           );
+    const aircraft =
+      mounted === undefined
+        ? undefined
+        : (mirror?.peek(mounted.vehicle, 'aircraft') as AircraftData | undefined);
+    const hanging =
+      mounted === undefined || aircraft === undefined
+        ? undefined
+        : harnessPose(
+            aircraft,
+            mirror?.peek(mounted.vehicle, 'aircraftState') as AircraftStateData | undefined,
+            (mirror?.peek(mounted.vehicle, 'mountable') as MountableData | undefined)?.seats.find(
+              (seat) => seat.id === mounted.seat,
+            ),
+          );
     this.pose = evaluatePose(
       this.rig,
       state,
@@ -262,6 +282,7 @@ class FigureHandle implements KindHandle {
         ikBend: intent?.ikBend,
         anchor: this.anchor(),
         riding,
+        hanging,
       },
       this.pose,
     );

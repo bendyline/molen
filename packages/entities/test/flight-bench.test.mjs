@@ -23,10 +23,12 @@ const spec = (suffix) => types[`molen.entities.aircraft.${suffix}`].components.a
 
 it('covers every aerodynamic aircraft and distinguishes sourced anchors from estimates', () => {
   // Fictional guided craft have no wing or rotor to calibrate. Their speed, hover
-  // and brake contracts are exercised directly in santas-sleigh.test.mjs.
-  const aerodynamic = Object.keys(types).filter(
-    (id) => !types[id].components.aircraft.spec.guidedFlight,
-  );
+  // and brake contracts are exercised directly in santas-sleigh.test.mjs. A glider has no level
+  // cruise: the kernel's hang-glider.test.ts flies it.
+  const aerodynamic = Object.keys(types).filter((id) => {
+    const { spec } = types[id].components.aircraft;
+    return !spec.guidedFlight && (spec.engine ?? spec.engines);
+  });
   expect(performanceLedger.aircraft.map((p) => p.id).sort()).toEqual(aerodynamic.sort());
   for (const p of performanceLedger.aircraft) {
     expect(performanceLedger.sources[p.reference.source].url).toMatch(/^https:\/\//);

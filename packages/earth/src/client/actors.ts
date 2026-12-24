@@ -88,9 +88,11 @@ export type EarthActorBehaviour =
   /**
    * Walk to the door nearest the seat and sit: `seat` names one, otherwise the first free
    * `passenger` seat. `force` seats the actor at once from anywhere, moving or not; the host
-   * decides when the vehicle leaves.
+   * decides when the vehicle leaves. An aircraft is otherwise boarded with its engine stopped;
+   * `running` lets the actor walk up and climb in while it stands on the ground with its engine
+   * running, as a helicopter's passengers do under a turning rotor.
    */
-  | { kind: 'board'; vehicle: string; seat?: string; force?: boolean }
+  | { kind: 'board'; vehicle: string; seat?: string; force?: boolean; running?: boolean }
   /**
    * Sit on a ride's seat in a scene (see `EarthView.rides`): `seat` names one (an
    * `EarthRideSeat.id`), otherwise the free seat nearest the viewer's on the ride the viewer is
@@ -321,8 +323,11 @@ function checkBehaviour(behaviour: EarthActorBehaviour): EarthActorBehaviour {
   return behaviour;
 }
 
-/** Whether a vehicle is moving (or an aircraft is not shut down on the ground). */
-function vehicleMoving(world: World, vehicle: string): boolean {
+/**
+ * Whether a vehicle is moving (or an aircraft is not shut down on the ground; with `running`, its
+ * engine does not count, only whether it stands on the ground).
+ */
+function vehicleMoving(world: World, vehicle: string, running = false): boolean {
   const boat = world.get(vehicle, BoatState);
   if (boat)
     return (
@@ -335,8 +340,8 @@ function vehicleMoving(world: World, vehicle: string): boolean {
     air !== undefined &&
     (!air.grounded ||
       Math.hypot(...air.velocity) > 0.7 ||
-      air.rpm >= 0.12 ||
-      Object.values(air.engines ?? {}).some((engine) => engine.rpm >= 0.12))
+      (!running &&
+        (air.rpm >= 0.12 || Object.values(air.engines ?? {}).some((engine) => engine.rpm >= 0.12))))
   );
 }
 
@@ -1409,7 +1414,8 @@ export class EarthActorDirector {
       else this.raise('no-seat');
       return STAND;
     }
-    if (vehicleMoving(world, vehicle)) {
+    const running = behaviour.running === true;
+    if (vehicleMoving(world, vehicle, running)) {
       this.raise('moving');
       return STAND;
     }
@@ -1435,7 +1441,14 @@ export class EarthActorDirector {
       if (this.now >= actor.retryAt) {
         actor.retryAt = this.now + 400;
         world.patch(actor.id, Transform, { pos: [...actor.pos] });
-        if (mountEntity(world, actor.id, vehicle, seat.id)) {
+        // The kernel opens an aircraft's door only with its engine stopped; an actor told to board
+        // a running one has walked to that door, so it is seated from there.
+        const hot = running && vehicleMoving(world, vehicle) && reach <= mount.reach + 0.7;
+        if (
+          hot
+            ? this.seatNow(world, actor, vehicle, seat)
+            : mountEntity(world, actor.id, vehicle, seat.id)
+        ) {
           this.boarded(world, actor, vehicle, seat.id);
           return STAND;
         }

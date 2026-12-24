@@ -43,6 +43,7 @@ import {
   aircraftAutopilot,
   aircraftCollisionParts,
   aircraftCollisionProbes,
+  aircraftEngines,
   aircraftTotalFuelFlow,
   flyAircraft,
   IDLE_AIRCRAFT_INPUT,
@@ -78,6 +79,7 @@ import {
   type AircraftStateData,
   aircraftLightGroupOn,
   aircraftLightGroups,
+  aircraftPilotEye,
   type LiveryData,
   type VehicleSpec,
 } from '@bendyline/molen-schema';
@@ -385,6 +387,8 @@ export class EarthAircraft {
    */
   private readonly standing = new Map<string, { x: number; z: number; ground: number }>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** The stick has been forward since a launch run on foot ({@link carry}). */
+  private runHeld = false;
   /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
   private hold:
     | { id: string; target: AircraftAutopilotTarget; altitude?: number | undefined }
@@ -1542,6 +1546,7 @@ export class EarthAircraft {
       if (next.yaw === 0) next.yaw = held.yaw;
     }
     next.brake = controls.brake || this.cockpitBrake;
+    if (flownSpec?.airplane?.footLaunch) this.carry(next, controls.throttle, state);
     // The crew works the light switches the pilot has not taken over.
     if (flownSpec && state) {
       const actuators = this.lightCrew.apply(
@@ -1553,6 +1558,30 @@ export class EarthAircraft {
     }
     this.controls = next;
     flyAircraft(this.world, PLAYER, next);
+  }
+
+  /**
+   * A craft launched on foot has the pilot's legs for a power lever: on the ground the stick held
+   * forward (or the lever pushed) runs, and anything else stands still. The stick still held
+   * forward from the run does not pull the bar in: it has to be let go once first.
+   */
+  private carry(
+    next: AircraftInputData,
+    lever: number,
+    state: AircraftStateData | undefined,
+  ): void {
+    next.engine = false;
+    delete next.engines;
+    if (state?.grounded === false) {
+      next.power = 0;
+      if (next.pitch >= 0) this.runHeld = false;
+      else if (this.runHeld) next.pitch = 0;
+      return;
+    }
+    next.power = Math.min(1, Math.max(0, -next.pitch, lever));
+    next.brake ||= next.power === 0;
+    next.pitch = Math.max(0, next.pitch);
+    this.runHeld = next.power > 0;
   }
 
   /** Set the throttle/collective directly, 0..1 (e.g. from an on-screen lever). */
@@ -1650,6 +1679,9 @@ export class EarthAircraft {
       }
       visual.object.position.fromArray(t.pos);
       visual.object.quaternion.fromArray(t.rot);
+      const settle = this.world.get(id, Aircraft)?.spec.harness?.settle;
+      if (settle !== undefined && state.grounded && !this.manned(id))
+        visual.object.position.y -= settle;
       if (camera !== undefined) {
         const distantApron =
           apron &&
@@ -1843,7 +1875,11 @@ export class EarthAircraft {
       this.pilotSeat = id;
       this.pilotMotion.reset();
     }
-    return aircraftCameraPose(t, aircraft.spec, {
+    const { spec } = aircraft;
+    // A pilot in a harness lies down once in the air: their eye goes with them.
+    const seen =
+      spec.harness === undefined ? spec : { ...spec, pilotEye: aircraftPilotEye(spec, state) };
+    return aircraftCameraPose(t, seen, {
       view: this.view,
       lookYaw: this.lookYaw,
       lookPitch: this.lookPitch,
@@ -1981,7 +2017,9 @@ export class EarthAircraft {
     airborne: NonNullable<EarthAircraftPlacement['airborne']>,
   ): void {
     const airplane = spec.model === 'airplane';
-    const speed = airborne.speed ?? (airplane ? 70 : 12);
+    const powered = aircraftEngines(spec).length > 0;
+    const speed =
+      airborne.speed ?? (airplane ? (powered ? 70 : 1.3 * (spec.airplane?.stallSpeed ?? 20)) : 12);
     const t = this.world.get(id, Transform);
     const ground = t ? this.sampleHeight(t.pos[0], t.pos[2]) : undefined;
     const altitude = t?.pos[1] ?? 0;
@@ -1998,8 +2036,9 @@ export class EarthAircraft {
       airspeed: speed,
       pitch: trim,
       ...(airplane ? { pitchTrim: trim } : {}),
-      rpm: 1,
+      rpm: powered ? 1 : 0,
       grounded: false,
+      ...(spec.harness ? { prone: 1 } : {}),
       altitudeAGL: t !== undefined && ground !== undefined ? t.pos[1] - ground : 0,
     };
     if (t) this.world.set(id, Transform, { ...t, rot: vehicleRotation(yaw, -state.pitch, 0) });
@@ -2013,10 +2052,16 @@ export class EarthAircraft {
           : airplane
             ? 0.72
             : 0.56),
-      engine: true,
+      engine: powered,
       gear: !airplane || !!spec.guidedFlight,
       brake: false,
     });
+  }
+
+  /** Whether anybody is aboard: the viewer, or an actor. */
+  private manned(id: string): boolean {
+    for (const [, mounted] of this.world.query(Mounted)) if (mounted.vehicle === id) return true;
+    return false;
   }
 
   private canOccupy(t: TransformData, spec: AircraftSpec, id: string): boolean {
