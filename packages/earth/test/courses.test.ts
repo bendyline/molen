@@ -62,7 +62,7 @@ describe('EarthCourseDirector drawing', () => {
       courses,
       frame((x) => 50 - (x - FAR) / 4, root),
     );
-    const box = bounds(root, 'tint');
+    const box = bounds(root, 'cloth');
     expect(box.min.x).toBeCloseTo(FAR - 4.75, 1);
     expect(box.max.x).toBeCloseTo(FAR + 4.75, 1);
     // The west pole's top, on ground a meter up; the east pole's foot, sunk, a meter down.
@@ -71,7 +71,7 @@ describe('EarthCourseDirector drawing', () => {
     const group = root.getObjectByName('course:run') as THREE.Group;
     expect(group.userData.walkIgnore).toBe(true);
     group.traverse((object) => expect(object.userData.walkIgnore).toBe(true));
-    for (const value of mesh(root, 'tint').geometry.getAttribute('position').array)
+    for (const value of mesh(root, 'cloth').geometry.getAttribute('position').array)
       expect(Math.abs(value)).toBeLessThan(1000);
   });
 
@@ -97,10 +97,10 @@ describe('EarthCourseDirector drawing', () => {
     await settle(courses, at);
     expect(group.visible).toBe(true);
     // Prepared, with no ground: every vertex on one point.
-    expect(bounds(root, 'tint').getSize(new THREE.Vector3()).length()).toBe(0);
+    expect(bounds(root, 'cloth').getSize(new THREE.Vector3()).length()).toBe(0);
     streamed = true;
     await settle(courses, at);
-    expect(bounds(root, 'tint').max.y).toBeCloseTo(52.1, 2);
+    expect(bounds(root, 'cloth').max.y).toBeCloseTo(52.1, 2);
   });
 
   it('follows ground that streams in finer, and stands again after a re-anchor as it was', async () => {
@@ -113,8 +113,8 @@ describe('EarthCourseDirector drawing', () => {
     courses.setState('run', 'a', 'passed');
     ground = 53;
     await settle(courses, at);
-    expect(bounds(root, 'tint').max.y).toBeCloseTo(55.1, 2);
-    const painted = [...mesh(root, 'tint').geometry.getAttribute('color').array];
+    expect(bounds(root, 'cloth').max.y).toBeCloseTo(55.1, 2);
+    const painted = [...mesh(root, 'cloth').geometry.getAttribute('color').array];
     // A new stream root, with its own frame.
     courses.update(undefined);
     expect(root.children).toHaveLength(0);
@@ -123,8 +123,8 @@ describe('EarthCourseDirector drawing', () => {
       courses,
       frame(() => ground, next),
     );
-    expect(bounds(next, 'tint').max.y).toBeCloseTo(55.1, 2);
-    expect([...mesh(next, 'tint').geometry.getAttribute('color').array]).toEqual(painted);
+    expect(bounds(next, 'cloth').max.y).toBeCloseTo(55.1, 2);
+    expect([...mesh(next, 'cloth').geometry.getAttribute('color').array]).toEqual(painted);
   });
 
   it('colors a gate by its state, hides it, and marks the next one with a beacon', async () => {
@@ -137,7 +137,7 @@ describe('EarthCourseDirector drawing', () => {
     expect(courses.setState('walk', 'a', 'next')).toBe(false);
     await settle(courses, frame(undefined, root));
     const colors = (): number[] => [
-      ...mesh(root, 'tint').geometry.getAttribute('color').array.slice(0, 3),
+      ...mesh(root, 'cloth').geometry.getAttribute('color').array.slice(0, 3),
     ];
     expect(colors()).toEqual([0, 0, 1]);
     const beacon = mesh(root, 'beacon');
@@ -149,11 +149,11 @@ describe('EarthCourseDirector drawing', () => {
     courses.setState('run', 'b', 'next');
     expect(beacon.visible).toBe(true);
     expect(beacon.position.z).toBeCloseTo(-40, 3);
-    const before = bounds(root, 'tint').min.z;
+    const before = bounds(root, 'cloth').min.z;
     courses.setState('run', 'b', 'hidden');
     expect(before).toBeLessThan(-39);
     // Collapsed on its own middle, and no longer drawn in any color.
-    const position = mesh(root, 'tint').geometry.getAttribute('position');
+    const position = mesh(root, 'cloth').geometry.getAttribute('position');
     const last = position.count - 1;
     expect([position.getX(last), position.getZ(last)]).toEqual([0, expect.closeTo(-40, 3)]);
     expect(beacon.visible).toBe(false);
@@ -165,7 +165,11 @@ describe('EarthCourseDirector drawing', () => {
     courses.set(
       course(
         [
-          gate('arch', { style: 'arch', width: 12, heading: 0.7 }),
+          gate('arch', { style: 'arch', width: 12, heading: 0.7, checkered: true }),
+          gate('aloft', { style: 'arch', width: 12, heading: 5, altitude: 90 }),
+          gate('poles', { heading: 1.2 }),
+          gate('flags', { style: 'flags', width: 6, heading: 3.3 }),
+          gate('buoys', { style: 'buoys', width: 28, heading: 4.4 }),
           gate('hoop', { style: 'hoop', width: 20, altitude: 300 }),
           gate('pylons', { style: 'pylons', width: 40, heading: 2 }),
           gate('target', { style: 'target', width: 30 }),
@@ -185,9 +189,67 @@ describe('EarthCourseDirector drawing', () => {
     const flat = bounds(root, 'flat');
     expect(flat.min.y).toBeCloseTo(50.14, 2);
     expect(flat.getSize(new THREE.Vector3()).x).toBeCloseTo(30, 1);
-    windsOutward(mesh(root, 'neutral').geometry);
+    for (const part of ['neutral', 'cloth']) windsOutward(mesh(root, part).geometry);
     courses.dispose();
     expect(root.children).toHaveLength(0);
+  });
+
+  it('says which styles it draws, and draws each', async () => {
+    const courses = new EarthCourseDirector();
+    expect(courses.styles).toContain('flags');
+    expect(courses.styles).toContain('buoys');
+    for (const style of courses.styles) {
+      const root = new THREE.Group();
+      courses.set(course([gate('g', { style })]));
+      await settle(courses, frame(undefined, root));
+      const drawn = (root.getObjectByName('course:run') as THREE.Group).children.filter(
+        (child) => child.name !== 'course:beacon',
+      );
+      expect(drawn.length > 0, style).toBe(style !== 'none');
+    }
+  });
+
+  it('has smaller buoys at a narrow gate, and none in the way through', async () => {
+    const tall = async (width: number): Promise<number> => {
+      const courses = new EarthCourseDirector();
+      const root = new THREE.Group();
+      courses.set(course([gate('g', { style: 'buoys', width })]));
+      await settle(courses, frame(undefined, root));
+      const cloth = bounds(root, 'cloth');
+      const origin = (root.getObjectByName('course:run') as THREE.Group).position.x;
+      const position = mesh(root, 'cloth').geometry.getAttribute('position');
+      for (let v = 0; v < position.count; v++)
+        expect(Math.abs(position.getX(v) + origin - FAR)).toBeGreaterThan(width / 2 - 0.01);
+      return cloth.max.y - 50;
+    };
+    expect(await tall(28)).toBeCloseTo(3.6, 1);
+    expect(await tall(9)).toBeCloseTo(1.62, 1);
+    expect(await tall(3)).toBeCloseTo(1.44, 1);
+  });
+
+  it('keeps an arch clear of the way through, level over ground that falls across it', async () => {
+    const courses = new EarthCourseDirector();
+    const root = new THREE.Group();
+    courses.set(course([gate('g', { style: 'arch', width: 10, height: 5 })]));
+    // A meter in ten, down to the east.
+    await settle(
+      courses,
+      frame((x) => 50 - (x - FAR) / 10, root),
+    );
+    // The banner hangs over the higher tower's ground, 5.45 m to the west.
+    const banner = bounds(root, 'cloth');
+    expect(banner.min.y).toBeCloseTo(50.545 + 5, 2);
+    expect(banner.max.y).toBeCloseTo(50.545 + 6, 2);
+    // Nothing stands between the towers below it.
+    const position = mesh(root, 'neutral').geometry.getAttribute('position');
+    const origin = (root.getObjectByName('course:run') as THREE.Group).position.x;
+    for (let v = 0; v < position.count; v++)
+      if (position.getY(v) < 55)
+        expect(Math.abs(position.getX(v) + origin - FAR)).toBeGreaterThan(4.99);
+    // Both towers reach the banner, from their own ground.
+    const metal = bounds(root, 'neutral');
+    expect(metal.min.y).toBeCloseTo(49.455 - 0.6, 2);
+    expect(metal.max.y).toBeCloseTo(50.545 + 6.12, 1);
   });
 
   it('draws barriers in blocks that follow the ground, solid to whatever runs into them', async () => {
@@ -241,7 +303,10 @@ function windsOutward(geometry: THREE.BufferGeometry): void {
     b.fromBufferAttribute(position, index.getX(i + 1));
     c.fromBufferAttribute(position, index.getX(i + 2));
     n.fromBufferAttribute(normal, index.getX(i));
-    expect(b.sub(a).cross(c.sub(a)).dot(n)).toBeGreaterThan(0);
+    const facing = b.sub(a).cross(c.sub(a));
+    // Where a body closes to a point, one triangle of each pair has no area and draws nothing.
+    if (facing.length() < 1e-6) continue;
+    expect(facing.dot(n)).toBeGreaterThan(0);
   }
 }
 

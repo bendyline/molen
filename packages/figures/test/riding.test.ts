@@ -1,5 +1,13 @@
 import { readFileSync } from 'node:fs';
-import type { MountableData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
+import {
+  initialVehicleState,
+  type MountableData,
+  RUNNER_ACROSS_ANGLE,
+  stepVehicle,
+  type VehicleInputData,
+  type VehicleStateData,
+} from '@bendyline/molen-kernel/vehicles';
+import type { TransformData } from '@bendyline/molen-kernel/world';
 import type { VehicleData } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import {
@@ -124,6 +132,120 @@ describe('standing, sideways and handlebar riders', () => {
     expect(foot[1] + seat.position[1]).toBeLessThan(0.12);
     expect(foot[0] + seat.position[0]).toBeLessThan(-0.15);
     expect(riding?.push).toBe(1);
+  });
+
+  /** The poses a rider on runners goes through, from the simulation itself. */
+  const working = (
+    slug: string,
+    input: Partial<VehicleInputData>,
+    speed: number,
+    ticks: number,
+  ) => {
+    const { vehicle } = riderComponents('cycles', slug);
+    const states: VehicleStateData[] = [];
+    let at = {
+      transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] } as TransformData,
+      state: { ...initialVehicleState(), speed },
+    };
+    for (let tick = 0; tick < ticks; tick++) {
+      at = stepVehicle(
+        at.transform,
+        at.state,
+        { throttle: 0, steering: 0, brake: false, ...input },
+        vehicle.spec,
+        1 / 60,
+        {
+          groundHeight: () => 0,
+          weather: {
+            snowCover: { level: -1e5, transition: 0, depth: 0.5, depthGain: 0, maxDepth: 10 },
+          },
+        },
+      );
+      if (tick % 6 === 5) states.push(at.state);
+    }
+    return states;
+  };
+
+  it.each([
+    ['digging in', { dig: true }, 0, 66],
+    ['digging in under way', { dig: true }, 6, 66],
+    ['turning round the right pole', { pivot: 1 }, 7, 60],
+    ['turning round the left pole', { pivot: -1 }, 7, 60],
+    ['skidding', { skid: 1 }, 12, 60],
+    ['backing up', { throttle: -1 }, 0, 120],
+  ] as const)('keeps a skier on the skis and hands on both poles: %s', (_name, input, speed, ticks) => {
+    const { vehicle, mountable } = riderComponents('cycles', 'skis');
+    const seat = mountable.seats[0];
+    const grips = vehicle.spec.cycle?.grips;
+    const states = working('skis', input, speed, ticks);
+    expect(states.some((s) => s.poles !== undefined || s.across !== undefined)).toBe(true);
+    for (const state of states) {
+      const riding = cycleRiderPose(vehicle, state, seat);
+      if (!riding || !seat || !grips) throw new Error('No rider pose');
+      // Each hand is asked for where the pole's grip has gone (the bar turned with the steering).
+      if (state.poles && Math.abs(state.steer) < 1e-6)
+        for (const [i, carry] of [state.poles.left, state.poles.right].entries())
+          for (let axis = 0; axis < 3; axis++)
+            expect(riding.ik[i === 0 ? 'hand.l' : 'hand.r']?.[axis]).toBeCloseTo(
+              (grips[i]?.[axis] ?? 0) + (carry.reach[axis] ?? 0) - (seat.position[axis] ?? 0),
+              6,
+            );
+      // Boots never leave the bindings: the two stay as far apart as the skis are.
+      const [left, right] = [riding.ik['foot.l'], riding.ik['foot.r']];
+      if (!left || !right) throw new Error('No boots');
+      expect(Math.hypot(left[0] - right[0], left[2] - right[2])).toBeCloseTo(0.26, 6);
+      for (const body of bodies) {
+        const { errors } = contactErrors(body, riding);
+        for (const [name, error] of Object.entries(errors))
+          expect(error, `${body.height} ${name} ${JSON.stringify(state)}`).toBeLessThan(
+            name.startsWith('foot') ? 0.02 : 0.12,
+          );
+      }
+    }
+  });
+
+  it("turns the skier's legs and the boarder's whole body with runners thrown across", () => {
+    for (const slug of ['skis', 'snowboard']) {
+      const { vehicle, mountable } = riderComponents('cycles', slug);
+      const at = (across: number) =>
+        cycleRiderPose(vehicle, { steer: 0, across } as VehicleStateData, mountable.seats[0]);
+      expect(at(0)?.across, slug).toBeUndefined();
+      // Tips to the right is a turn to the right: negative about the up axis.
+      expect(at(1)?.across, slug).toBeCloseTo(-RUNNER_ACROSS_ANGLE, 9);
+      expect(at(-1)?.across, slug).toBeCloseTo(RUNNER_ACROSS_ANGLE, 9);
+      expect(at(1)?.crouch, slug).toBeGreaterThan(0.5);
+      const feet = (across: number): number[] => {
+        const ik = at(across)?.ik;
+        const [l, r] = [ik?.['foot.l'], ik?.['foot.r']];
+        if (!l || !r) throw new Error('No feet');
+        return [l[0] - r[0], l[2] - r[2]];
+      };
+      const [x0 = 0, z0 = 0] = feet(0);
+      const [x1 = 0, z1 = 0] = feet(1);
+      const turned = Math.acos((x0 * x1 + z0 * z1) / (Math.hypot(x0, z0) * Math.hypot(x1, z1)));
+      expect(turned, slug).toBeCloseTo(RUNNER_ACROSS_ANGLE, 6);
+    }
+  });
+
+  it('puts the hand of a boarder down on the side they turn to', () => {
+    const { vehicle, mountable } = riderComponents('cycles', 'snowboard');
+    const hands = (plant: number) => {
+      const ik = cycleRiderPose(
+        vehicle,
+        { steer: 0, plant } as VehicleStateData,
+        mountable.seats[0],
+      )?.ik;
+      return { left: ik?.['hand.l'] ?? [0, 0, 0], right: ik?.['hand.r'] ?? [0, 0, 0] };
+    };
+    const rest = hands(0);
+    const toRight = hands(1);
+    expect(toRight.right[0]).toBeLessThan(-0.4);
+    expect(toRight.right[1]).toBeLessThan(rest.right[1] - 0.3);
+    expect(toRight.left).toEqual(rest.left);
+    const toLeft = hands(-1);
+    expect(toLeft.left[0]).toBeGreaterThan(0.4);
+    expect(toLeft.left[1]).toBeLessThan(rest.left[1] - 0.3);
+    expect(toLeft.right).toEqual(rest.right);
   });
 
   it.each([

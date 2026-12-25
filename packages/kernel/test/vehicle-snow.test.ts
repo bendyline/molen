@@ -382,3 +382,226 @@ describe('runners in the air', () => {
     drive(5, coasting, skis, wall, parked(3), (r) => expect(r.state.fallen).toBeUndefined());
   });
 });
+
+describe('a rider working the runners', () => {
+  const snowy = (degrees: number, depth = 0.5): VehicleEnvironment => ({
+    groundHeight: slope(degrees),
+    weather: { snowCover: snow(depth) },
+  });
+  const pair = molenVehicle('molen.entities.cycle.skis').spec;
+  const board = molenVehicle('molen.entities.cycle.snowboard').spec;
+  const rides: [string, VehicleSpec][] = [
+    ['skis', pair],
+    ['snowboard', board],
+  ];
+  const backing = (): VehicleInputData => ({ throttle: -1, steering: 0, brake: false });
+  const digging = (): VehicleInputData => ({ ...coasting(), dig: true });
+  const pivoting = (pivot: number) => (): VehicleInputData => ({ ...coasting(), pivot });
+  const skidding = (): VehicleInputData => ({ ...coasting(), skid: 1 });
+
+  it.each(rides)('%s: does nothing new unless asked, bit for bit', (_name, spec) => {
+    const turning = (): VehicleInputData => ({ throttle: 0.5, steering: 0.4, brake: false });
+    const plain = drive(5, turning, spec, snowy(12));
+    const asked = drive(
+      5,
+      () => ({ ...turning(), dig: false, pivot: 0, skid: 0 }),
+      spec,
+      snowy(12),
+    );
+    expect(asked).toEqual(plain);
+    for (const key of ['stroke', 'plant', 'across', 'poles'] as const)
+      expect(plain.state[key], key).toBeUndefined();
+  });
+
+  it('leaves wheels alone: a car and a skateboard ignore all three', () => {
+    for (const spec of [sedan, skateboard]) {
+      const plain = drive(3, floored, spec, { groundHeight: flat });
+      const asked = drive(3, () => ({ ...floored(), dig: true, pivot: 1, skid: 1 }), spec, {
+        groundHeight: flat,
+      });
+      expect(asked).toEqual(plain);
+    }
+  });
+
+  it.each(
+    rides,
+  )('%s: back up at a shuffle, on snow or bare ground, up a hill or down', (name, spec) => {
+    for (const env of [snowy(0), { groundHeight: flat }, snowy(20), snowy(-20)]) {
+      const end = drive(6, backing, spec, env, parked(), (r) =>
+        // Never sliding on forward down the hill between two steps.
+        expect(r.state.speed).toBeLessThanOrEqual(1e-9),
+      );
+      expect(end.state.speed, name).toBeLessThan(-0.4);
+      expect(end.state.speed, name).toBeGreaterThan(-1);
+      expect(end.transform.pos[2], name).toBeLessThan(-2);
+      expect(end.state.paddle, name).toBe(1);
+    }
+  });
+
+  it.each(
+    rides,
+  )('%s: stop from speed before backing up, and stand where they were let go', (_name, spec) => {
+    let forward = true;
+    const end = drive(9, backing, spec, snowy(8), parked(8), (r) => {
+      if (r.state.speed < 0) forward = false;
+      // Backward only ever after a stop: the feet or poles are not down at speed.
+      if (r.state.speed > 0.5) expect(r.state.paddle ?? 0).toBe(0);
+    });
+    expect(forward).toBe(false);
+    // Facing down 8 degrees with the brake on, they hold; it is gravity that starts them again.
+    const held = drive(3, braking, spec, snowy(8), end);
+    expect(held.state.speed).toBe(0);
+  });
+
+  it.each([
+    ['skis', pair, 5, 8],
+    ['snowboard', board, 3.5, 6],
+  ] as const)('%s: dig in to pick up speed the plain push never reaches', (_name, spec, soon, late) => {
+    const pushed = drive(12, floored, spec, snowy(0)).state.speed;
+    expect(drive(3, digging, spec, snowy(0)).state.speed).toBeGreaterThan(soon);
+    const dug = drive(12, digging, spec, snowy(0)).state.speed;
+    expect(dug).toBeGreaterThan(late);
+    expect(dug).toBeGreaterThan(pushed * 1.5);
+    // It tells down a hill too, and never beats the machine's own top speed.
+    const run = drive(6, coasting, spec, snowy(10)).state.speed;
+    expect(drive(6, digging, spec, snowy(10)).state.speed).toBeGreaterThan(run + 1);
+  });
+
+  it('pushes in strokes, and finishes one that is only tapped', () => {
+    const gains: number[] = [];
+    let before = 0;
+    let strokes = 0;
+    let phase = 0;
+    drive(5, digging, pair, snowy(0), parked(), (r) => {
+      const at = r.state.stroke ?? 0;
+      if (at < phase) strokes++;
+      phase = at;
+      gains.push(r.state.speed - before);
+      before = r.state.speed;
+    });
+    expect(strokes).toBeGreaterThanOrEqual(4);
+    // Between two pushes it only glides.
+    expect(Math.min(...gains.slice(60))).toBeLessThan(0);
+    expect(Math.max(...gains)).toBeGreaterThan(0.03);
+    const tap = drive(1.2, (_state, time) => (time < 0.1 ? digging() : coasting()), pair, snowy(0));
+    expect(tap.state.speed).toBeGreaterThan(1.5);
+    expect(tap.state.stroke).toBeUndefined();
+    expect(tap.state.poles).toBeUndefined();
+  });
+
+  it.each(rides)('%s: turn harder round a planted pole or hand than by steering', (_name, spec) => {
+    const steered = (steering: number) => (): VehicleInputData => ({ ...coasting(), steering });
+    for (const speed of [6, 12]) {
+      const carved = drive(1.5, steered(1), spec, snowy(0), parked(speed));
+      const swung = drive(1.5, pivoting(1), spec, snowy(0), parked(speed));
+      // Right is a falling yaw.
+      expect(carved.state.yaw).toBeLessThan(-0.2);
+      expect(swung.state.yaw).toBeLessThan(carved.state.yaw * 1.4);
+      expect(swung.state.speed).toBeLessThan(carved.state.speed);
+      expect(swung.state.plant).toBe(1);
+      // The other way it is the mirror image.
+      const left = drive(1.5, pivoting(-1), spec, snowy(0), parked(speed));
+      expect(left.state.yaw).toBeCloseTo(-swung.state.yaw, 6);
+      expect(left.state.plant).toBe(-1);
+    }
+    // Let go, the pole comes back up.
+    const done = drive(
+      1,
+      coasting,
+      spec,
+      snowy(0),
+      drive(1, pivoting(1), spec, snowy(0), parked(8)),
+    );
+    expect(done.state.plant).toBeUndefined();
+  });
+
+  it.each(rides)('%s: step round on the spot at a stand', (_name, spec) => {
+    const end = drive(1.5, pivoting(-1), spec, snowy(0));
+    expect(end.state.yaw).toBeGreaterThan(0.4);
+    expect(Math.hypot(end.transform.pos[0], end.transform.pos[2])).toBeLessThan(0.3);
+  });
+
+  it.each(
+    rides,
+  )('%s: thrown across the way they slow to a stop, still going the same way', (_name, spec) => {
+    let most = 0;
+    const end = drive(4, skidding, spec, snowy(0), parked(15), (r) => {
+      most = Math.max(most, Math.abs(r.state.across ?? 0));
+      // Across is only how they lie: the way they are going does not swing round with them.
+      expect(Math.abs(r.state.yaw)).toBeLessThan(0.05);
+      if (r.state.across && r.state.speed > 5) expect(r.state.skid).toBeGreaterThan(0);
+    });
+    expect(most).toBe(1);
+    expect(end.state.speed).toBe(0);
+    expect(end.transform.pos[2]).toBeGreaterThan(8);
+    // A glide the same time long would hardly have slowed.
+    expect(drive(4, coasting, spec, snowy(0), parked(15)).state.speed).toBeGreaterThan(9);
+    // On a hill it stops them too, holds them there, and lets them run on when released.
+    const hill = drive(10, skidding, spec, snowy(20), parked(15));
+    expect(hill.state.speed).toBe(0);
+    const away = drive(3, coasting, spec, snowy(20), hill);
+    expect(away.state.across).toBeUndefined();
+    expect(away.state.speed).toBeGreaterThan(3);
+  });
+
+  it('keeps both feet on a board that coasts, turns or skids, and flat on the snow across the way', () => {
+    // Never pushed off since it was mounted: the rear foot is not on its way down for a kick.
+    for (const [spec, env] of [
+      [board, snowy(10)],
+      [skateboard, { groundHeight: slope(4) }],
+    ] as const)
+      expect(drive(2, coasting, spec, env, parked(6)).state.kick).toBe(0);
+    expect(drive(1, pivoting(1), board, snowy(10), parked(8)).state.kick).toBe(0);
+    // Mid-kick, throwing the board across brings the foot back.
+    const kicking = drive(0.5, digging, board, snowy(0), parked(4));
+    expect(kicking.state.kick).toBe(1);
+    const thrown = drive(0.5, () => ({ ...skidding(), steering: 1 }), board, snowy(0), kicking);
+    expect(thrown.state.kick).toBe(0);
+    // Turning as it skids, the rider still leans, but the board is not stood up on one end.
+    const skid = drive(1, () => ({ ...skidding(), steering: 1 }), board, snowy(0), parked(12));
+    expect(Math.abs(skid.state.bodyRoll ?? 0)).toBeGreaterThan(0.2);
+    expect(Math.abs(skid.transform.rot[2])).toBeLessThan(0.01);
+  });
+
+  it('skids toward the turn it is in, and only once moving', () => {
+    const into = (steering: number): number =>
+      drive(0.5, () => ({ ...skidding(), steering }), pair, snowy(0), parked(12)).state.across ?? 0;
+    expect(into(0.5)).toBeGreaterThan(0.9);
+    expect(into(-0.5)).toBeLessThan(-0.9);
+    expect(drive(1, skidding, pair, snowy(0)).state.across).toBeUndefined();
+  });
+
+  it('carries the poles only while they are worked, each in its own hand', () => {
+    const poles = (controls: () => VehicleInputData, seconds: number, speed = 0) =>
+      drive(seconds, controls, pair, snowy(0), parked(speed)).state.poles;
+    expect(poles(coasting, 1, 6)).toBeUndefined();
+    const push = poles(digging, 0.3);
+    expect(push?.left).toEqual(push?.right);
+    // Turning right, the right pole goes down out to the right and the left stays in the air.
+    const turn = poles(pivoting(1), 1, 8);
+    expect(turn?.right.reach[0]).toBeLessThan(0);
+    expect(turn?.right.reach[1]).toBeLessThan(0);
+    expect(turn?.left.reach[1]).toBeGreaterThan(0);
+    // Backing up they are planted ahead (tips forward, a negative tilt), half a step apart.
+    const back = poles(backing, 3);
+    expect(back?.left.tilt).toBeLessThan(0);
+    expect(back?.right.tilt).toBeLessThan(0);
+    expect(back?.left.tilt).not.toBeCloseTo(back?.right.tilt ?? 0, 2);
+    // A boarder has none.
+    expect(drive(0.3, digging, board, snowy(0)).state.poles).toBeUndefined();
+  });
+
+  it('does none of it lying down after a fall', () => {
+    const down = parked(9);
+    down.state.fallen = 0.8;
+    const asked = drive(
+      0.5,
+      () => ({ ...digging(), pivot: 1, skid: 1 }),
+      pair,
+      snowy(0),
+      structuredClone(down),
+    );
+    const left = drive(0.5, coasting, pair, snowy(0), structuredClone(down));
+    expect(asked).toEqual(left);
+  });
+});

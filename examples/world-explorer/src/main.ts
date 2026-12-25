@@ -2208,7 +2208,7 @@ async function main(): Promise<void> {
     ...(movingMap !== undefined ? { map: movingMap } : {}),
     // Cars grip, drag and shake by the road or land cover drawn under them.
     surfaceAt: (x, z) => groundSurface.at(x, z),
-    // `?handling=assisted` keeps a car in line, `direct` drives it without any aids.
+    // `?handling=assisted` keeps a car in line, `direct` drives it without any aids (G switches).
     ...(handling === 'assisted' || handling === 'direct' ? { handling } : {}),
     // `?tires=0` leaves no rubber, tracks, smoke or dust.
     ...(params.get('tires') === '0' ? { tireEffects: false as const } : {}),
@@ -2878,7 +2878,9 @@ async function main(): Promise<void> {
       help.textContent = snowRides.includes(kind)
         ? kind.endsWith('.snowmobile')
           ? 'W throttle · S brake, then reverse · A/D steer · Space brake · L headlight · R step off · V change view'
-          : 'Point downhill to slide · A/D or Q/E carve · S or Space stop on the edges · W push along the flat · R step off · V change view'
+          : kind.endsWith('.skis')
+            ? 'Point downhill to slide · A/D carve · Q/E plant a pole and turn hard · C dig the poles in to speed up · Z skid sideways to slow down · S stop, then back up · Space stop · W push along the flat · R step off · V change view'
+            : 'Point downhill to slide · A/D carve · Q/E hand down and turn hard · C kick to speed up · Z skid sideways to slow down · S stop, then back up · Space stop · W push along the flat · R step off · V change view'
         : 'W ride (push on a skateboard) · S brake · A/D or Q/E steer and lean · R step off · V change view · drag to look';
     } else help.textContent = vehicles.message || 'No room to set a ride down here';
     canvas.focus();
@@ -2937,7 +2939,7 @@ async function main(): Promise<void> {
           ? trainHelp
           : vehicles.mountedId && vehicles.isBoat(vehicles.mountedId)
             ? boatHelp
-            : 'W/S accelerate / brake / reverse · A/D steer · Space brake · Shift handbrake · 1–4 doors · 5 hood · 6 rear access · K wipers · L lights · R exit · V change view · drag to look';
+            : 'W/S accelerate / brake / reverse · A/D steer · Space brake · Shift handbrake · G handling · 1–4 doors · 5 hood · 6 rear access · K wipers · L lights · R exit · V change view · drag to look';
     }
   };
   // The "Replace building" controls act on the scene from here on: its stream, its vehicles and
@@ -3405,6 +3407,8 @@ async function main(): Promise<void> {
     if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
     if ((frameInput.recover ?? 0) > 0) vehicles.recover();
     if ((frameInput.uncouple ?? 0) > 0) explorerTrains.uncouple();
+    // G steps a car through sport, assisted and direct handling; the status line names it.
+    vehicles.switchHandling(frameInput.handling ?? 0);
     // The driven car or the flown aircraft casts from a sun map of its own where there is one
     // (WebGL). Without it, from the seat it leaves a map too coarse for its cabin: last frame's.
     const ownShadow = viewer.renderer.setShadowSubject(
@@ -3442,6 +3446,9 @@ async function main(): Promise<void> {
         brake: fullBrake || brakePedal > 0.02,
         ...(!fullBrake && brakePedal > 0.02 ? { brakePedal } : {}),
         handbrake: frameInput.sprint,
+        // On skis or a snowboard: C digs in, Z skids (Q/E, the lean, swing round a pole).
+        ...(frameInput.dig ? { dig: true } : {}),
+        ...(frameInput.skid !== undefined ? { skid: frameInput.skid } : {}),
       },
       frameInput.lean,
     );
@@ -4160,7 +4167,7 @@ async function main(): Promise<void> {
             : flight.message ||
               (vehicles.mountedId
                 ? ((vehicles.waiting ? undefined : explorerTrains.status()) ??
-                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
+                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)}${vehicles.carHandling === undefined ? '' : ` · ${vehicles.carHandling}`} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
                 : vehicles.message ||
                   (nearDoor
                     ? doorPrompt(nearDoor)

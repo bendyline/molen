@@ -217,7 +217,7 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up (orbit: zoom), Z/C straight down/up, Shift sprint | left stick move, right stick look, bumpers up/down, triggers straight down/up |
-| `walk`, `drive` | WASD/arrows move ([progressive](#progressive-keys)), Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers, C uncouples a train's cars and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `walk`, `drive` | WASD/arrows move ([progressive](#progressive-keys)), Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers, C uncouples a train's cars or [digs in on skis](snow.md#what-the-rider-does-on-them), Z skids them, G switches a car's [handling](vehicles.md#sport-handling) and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
 | `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder (all [progressive](#progressive-keys)), Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, X [autopilot](autopilot.md), Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 
 The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
@@ -237,9 +237,18 @@ positions switches commanded since the last frame (`gearCommand`, `engineCommand
 `parkingBrakeCommand`, `flapSteps`); see [Levers and switches](controllers.md#levers-and-switches).
 
 In the `drive` profile a held Q or E adds `lean` (-1..1, right positive), Backspace adds
-`recover` presses and C adds `uncouple` presses, which only [trains](earth-view.md#trains) use. The lean is for ridden machines, where the steering asks for a lean:
+`recover` presses, C adds `uncouple` presses, which only [trains](earth-view.md#trains) use, and G
+adds `handling` presses, which only cars use (`EarthVehicles.switchHandling(presses)` acts on them,
+and the Earth view does it for you). The lean is for ridden machines, where the steering asks for a lean:
 `EarthVehicles.update(dt, input, lean)` adds it to the steering of a cycle or a board and ignores
-it in a car, and the Earth view passes it through. A mapped brake pedal adds `brakePedal` (0..1).
+it in a car, and the Earth view passes it through. On skis or a snowboard it is a hard turn round a
+planted pole instead (`VehicleInputData.pivot`). A mapped brake pedal adds `brakePedal` (0..1).
+
+Two more are for [skis and a snowboard](snow.md#what-the-rider-does-on-them): `dig` is true while C
+is held, and `skid` (0..1) is present while Z is. Pass both on in the vehicle's input; other
+vehicles ignore them. Neither has a default gamepad or touch binding. Their actions,
+`NAVIGATION_ACTIONS.digIn` and `NAVIGATION_ACTIONS.skid`, can be mapped on the **Controls** screen
+or driven with `input.map.setVirtual(...)`.
 
 A key pressed with Ctrl held is never read as its action, so chords stay the browser's and the
 host's: the World Explorer ejects from an aircraft on Ctrl+J, where J alone moves a powered-lift

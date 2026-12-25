@@ -1941,6 +1941,10 @@ type MolenVehicleData = {
       pushSpeed?: number;
       flat?: boolean;
       sidecut?: number;
+      dig?: {
+        force: number;
+        power: number;
+      };
     };
     cycle?: {
       maxLean: number;
@@ -2053,6 +2057,9 @@ type MolenVehicleInputData = {
   handbrake?: boolean;
   brakePedal?: number;
   controlMode?: 'assisted' | 'direct' | 'sport';
+  dig?: boolean;
+  pivot?: number;
+  skid?: number;
 };
 /** Snapshot-safe chassis state. Speeds in m/s, angles in radians; owned by installVehicles. */
 type MolenVehicleStateData = {
@@ -2083,6 +2090,21 @@ type MolenVehicleStateData = {
   kick?: number;
   paddle?: number;
   paddleAngle?: number;
+  stroke?: number;
+  plant?: number;
+  across?: number;
+  poles?: {
+    left: {
+      reach: [number, number, number];
+      tilt: number;
+      cant: number;
+    };
+    right: {
+      reach: [number, number, number];
+      tilt: number;
+      cant: number;
+    };
+  };
   lateralSpeed?: number;
   yawRate?: number;
   bodyPitch?: number;

@@ -121,6 +121,14 @@ export interface PoseEvalOptions {
      * vertical while the feet follow the skis.
      */
     level?: number;
+    /** Upright riders: 0 at their usual height to 1 sunk deep into the knees. */
+    crouch?: number;
+    /**
+     * Upright riders on runners thrown across the way: radians their feet are turned with them,
+     * to the left positive. A standing rider's hips follow half of it while the shoulders stay
+     * facing down the way; a sideways rider turns with the board and looks down the way.
+     */
+    across?: number;
     /**
      * Seated riders: every point their feet must reach whatever the crank (saddle-relative: the
      * footrests, or the pedal circle). A rider with legs too short for them slides forward and
@@ -466,7 +474,10 @@ export function evaluatePose(
   }
   // A sideways rider faces the board's right side; pushing off turns them forward.
   const push = stance === 'sideways' ? dmath.clamp(riding?.push ?? 0, 0, 1) : 0;
-  const bodyYaw = stance === 'sideways' ? dmath.lerp(-84 * DEG, -18 * DEG, push) : 0;
+  const across = upright ? (riding?.across ?? 0) : 0;
+  const crouch = upright ? dmath.clamp(riding?.crouch ?? 0, 0, 1) : 0;
+  const bodyYaw =
+    stance === 'sideways' ? dmath.lerp(-84 * DEG, -18 * DEG, push) + across : 0.5 * across;
   if (riding !== undefined) {
     // Replace the chair's upright torso with the posture authored for these handlebars.
     const spine = rig.index.spine;
@@ -481,7 +492,8 @@ export function evaluatePose(
         setQuat(cur, hips, [0, dmath.sin(bodyYaw / 2), 0, dmath.cos(bodyYaw / 2)]);
       if (chest !== undefined)
         setQuat(cur, chest, [0, dmath.sin(open / 2), 0, dmath.cos(open / 2)]);
-      const look = -bodyYaw - open;
+      // (No further round than a neck and shoulders turn, on their toes across the way.)
+      const look = dmath.clamp(-bodyYaw - open, -1.7, 1.7);
       const neck = rig.index.neck,
         head = rig.index.head;
       if (neck !== undefined) rotateY(cur, neck, 0.4 * look);
@@ -493,8 +505,10 @@ export function evaluatePose(
       const turn = riding.turn ?? 0;
       const sway = turn * (upright ? 0.3 : 0.75) - (riding.level ?? 0);
       if (hips !== undefined) setQuat(cur, hips, [0, 0, dmath.sin(sway / 2), dmath.cos(sway / 2)]);
+      if (hips !== undefined) rotateY(cur, hips, bodyYaw);
+      const facing = turn - bodyYaw;
       if (chest !== undefined)
-        setQuat(cur, chest, [0, dmath.sin(turn / 2), 0, dmath.cos(turn / 2)]);
+        setQuat(cur, chest, [0, dmath.sin(facing / 2), 0, dmath.cos(facing / 2)]);
     }
   }
   writeLocals(rig, cur, pose.local);
@@ -548,7 +562,7 @@ export function evaluatePose(
     poseModelSpace(pose, model);
     const hips = rig.index.hips;
     const origin = hips === undefined ? [0, 0, 0] : readTransform(model, hips).pos;
-    if (upright) drop = fitHips(rig, model, origin, riding.ik, stance, push);
+    if (upright) drop = fitHips(rig, model, origin, riding.ik, stance, push, crouch);
     else {
       if (riding.reach !== undefined) slide = fitSeat(rig, model, origin, riding.reach);
       const afoot = dmath.clamp(riding.afoot ?? 0, 0, 1);
@@ -584,7 +598,9 @@ export function evaluatePose(
     poseModelSpace(pose, model);
     // Keep the shoes level on the pedals/footrests as the knees flex. A standing rider's rear
     // foot splays out; a sideways rider's feet lie across the board, turning forward to push.
-    const feet = footYaws(riding.ik, stance, push);
+    const feet = across === 0 ? footYaws(riding.ik, stance, push) : [across, across];
+    if (across !== 0 && stance === 'sideways')
+      for (const [k, yaw] of footYaws(riding.ik, stance, push).entries()) feet[k] = yaw + across;
     for (const [k, name] of (['foot.l', 'foot.r'] as const).entries()) {
       const index = rig.index[name];
       const joint = index === undefined ? undefined : rig.joints[index];
@@ -703,7 +719,8 @@ function restFeet(rig: FigureRig, buf: PoseBuffer, model: Float32Array, floor: n
 /**
  * How far an upright rider's hips must drop below the seat (negative: rise) so the farther foot
  * reaches its target with the knee slightly bent: nearly straight standing, a soft crouch riding
- * sideways, the push leg reaching for the ground. Feet are seat-relative, as `riding.ik`.
+ * sideways, the push leg reaching for the ground, and deeper with `crouch` (0–1). Feet are
+ * seat-relative, as `riding.ik`.
  */
 function fitHips(
   rig: FigureRig,
@@ -712,8 +729,9 @@ function fitHips(
   ik: Partial<Record<FigureIkEffector, Vec3>>,
   stance: 'seated' | 'standing' | 'sideways',
   push: number,
+  crouch = 0,
 ): number {
-  const extension = stance === 'standing' ? 0.97 : dmath.lerp(0.9, 0.97, push);
+  const extension = (stance === 'standing' ? 0.97 : dmath.lerp(0.9, 0.97, push)) - 0.12 * crouch;
   let drop = Number.NEGATIVE_INFINITY;
   for (const effector of ['foot.l', 'foot.r'] as const) {
     const goal = ik[effector];

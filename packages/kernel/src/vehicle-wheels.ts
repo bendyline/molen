@@ -185,6 +185,16 @@ const SOLID_STOP = 1.5;
  */
 const TIRE_GIVE = 0.09;
 /**
+ * The most upward speed a wheel riding up an edge on a solid strut hands its corner of the body,
+ * m/s. The road under it can be rising at several times that (a 25 cm edge at 30 km/h rises at
+ * 4 m/s), but only for the few hundredths of a second the tire takes to climb, and most of the
+ * blow goes into the carcass, the rim and the bushings. Handed on in full it threw a car half a
+ * meter to a meter into the air off a tall curb at 20 to 30 km/h. The body is still carried up
+ * the edge with the wheel, and on a ramp, which goes on rising, its springs bring it up to the
+ * ramp's own climb within a car's length.
+ */
+const STOP_KICK = 0.5;
+/**
  * A strut that was closed solid opens against this many times its usual damping, until it is
  * within this share of its travel of the ride height again. The energy of a blow that used up
  * the whole travel goes into the stop and the damper; given back through the spring it would
@@ -246,7 +256,10 @@ export function restOnStops(
       pitch -= (push * z) / geometry.pitchInertia;
       roll += (push * x) / geometry.rollInertia;
       const closing =
-        (roadRate?.[i] ?? 0) - state.heaveRate + state.pitchRate * z - state.rollRate * x;
+        m.min(STOP_KICK, roadRate?.[i] ?? 0) -
+        state.heaveRate +
+        state.pitchRate * z -
+        state.rollRate * x;
       if (!(closing > 0)) continue;
       const blow = closing / give;
       heaveRate += blow / mass;

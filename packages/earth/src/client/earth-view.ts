@@ -439,6 +439,7 @@ import {
   EarthVehicles,
   type EarthVehiclesOptions,
   type VehicleHandling,
+  vehicleHandlingLabel,
 } from './vehicles';
 import { type EarthScreenEffects, EarthViewEffects, earthDrawsOffscreen } from './view-effects';
 import {
@@ -1101,7 +1102,8 @@ export interface EarthViewOptions {
   speedUnit?: 'km/h' | 'mph';
   /**
    * How the car the viewer drives handles (default `'sport'`: its tires can be made to slide).
-   * `'assisted'` keeps it in line and `'direct'` has no driver aids. The autopilot always drives
+   * `'assisted'` keeps it in line and `'direct'` has no driver aids. The viewer switches with G
+   * in drive mode, and a `message` event names the new one. The autopilot always drives
    * `'assisted'`.
    */
   handling?: VehicleHandling;
@@ -3043,6 +3045,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const overrideSet = createMapOverrideSet<EarthOverride>(initialOverrides);
 
     let stack: EarthStack | undefined;
+    /** How the viewer's cars handle: the host's option until they switch it, and across stacks. */
+    let handling = options.handling;
     /** The host's cover over the view (`setCovered`), as the stream's focus. */
     let covered = coverFocus(options.covered);
     // Where every stack's moving maps point (setMapDestination).
@@ -3760,7 +3764,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(movingMap !== undefined ? { map: movingMap } : {}),
                 // The car's own cluster reads speed in the view's units.
                 ...(options.speedUnit !== undefined ? { speedUnit: options.speedUnit } : {}),
-                ...(options.handling !== undefined ? { handling: options.handling } : {}),
+                ...(handling !== undefined ? { handling } : {}),
                 ...(options.tireEffects !== undefined ? { tireEffects: options.tireEffects } : {}),
                 obstacles: (box, except) =>
                   (ambient?.blocks(box, except) ?? false) ||
@@ -7674,6 +7678,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         !current.trains.uncouple()
       )
         emit('message', { text: current.trains.message });
+      const switched = vehicles.switchHandling(frameInput.handling ?? 0);
+      if (switched !== undefined) {
+        handling = switched;
+        emit('message', { text: vehicleHandlingLabel(switched) });
+      }
       filmExterior(vehicles);
       stepVehicleView(vehicles, frameInput.view > 0);
       const zoom = zoomView(vehicles, frameInput.zoom);
@@ -7745,7 +7754,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
       }
       // Auto hold: a car at rest with no throttle stays put, even parked on a slope.
-      const holding = drive.forward === 0 && Math.abs(vehicles.speed) < 0.6;
+      // (Not a skier digging their poles in to get going.)
+      const holding =
+        drive.forward === 0 &&
+        Math.abs(vehicles.speed) < 0.6 &&
+        !vehicles.pushingOff(frameInput.dig);
       if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
       // The driven car casts from a sun map of its own where there is one (WebGL). Without it,
       // from the driver's seat the car leaves a map too coarse for its cabin: last frame's. The
@@ -7772,6 +7785,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(pedal > 0.02 && !drive.brake && !holding ? { brakePedal: pedal } : {}),
           // Sprint (Shift) doubles as the handbrake while driving.
           handbrake: frameInput.sprint,
+          // On skis or a snowboard: C digs in, Z skids (Q/E, the lean, swing round a pole).
+          ...(frameInput.dig ? { dig: true } : {}),
+          ...(frameInput.skid !== undefined ? { skid: frameInput.skid } : {}),
           // The autopilot drives a car that keeps its line.
           ...(piloted ? { controlMode: 'assisted' as const } : {}),
         },

@@ -161,6 +161,13 @@ export interface RunnerSpec extends JsonObject {
    * snowboard. Absent, the runner turns as it is steered.
    */
   sidecut?: number;
+  /**
+   * What the rider of a cycle on runners puts into speeding up while `vehicleInput.dig` is held:
+   * double pushes of the poles, or with `cycle.kick` a boarder's kicks. `force` (newtons, averaged
+   * over a push) is what they give from a stand and `power` (watts) what they can keep up, so the
+   * push fades with speed. Absent, `dig` does nothing.
+   */
+  dig?: { force: number; power: number };
 }
 
 /**

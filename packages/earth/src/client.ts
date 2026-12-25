@@ -793,6 +793,7 @@ export {
   EarthVehicles,
   type EarthVehiclesOptions,
   type VehicleHandling,
+  vehicleHandlingLabel,
 } from './client/vehicles';
 export {
   type EarthEffectsRenderer,

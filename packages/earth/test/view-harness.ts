@@ -50,6 +50,7 @@ export function stubCreateViewer(actual: typeof Client) {
       setShadowSoftness: () => {},
       // As before a first frame: nothing is drawn, so there is no sky to mirror.
       mirroredSky: () => false,
+      setWeather: () => {},
       setWeatherTimeOverride: () => {},
       drawAfterLens: () => () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),

@@ -418,7 +418,17 @@ export function carBodyGroundContacts(
         normal: [-body.velocity[0] / along, 0, -body.velocity[2] / along],
         depth: along * h + 0.01,
       });
-    else contacts.push({ point, normal: [0, 1, 0], depth });
+    else {
+      // The ground as it lies. Taken as level, a hillside met the car's own way down it as a
+      // fall: at 50 km/h down a 1 in 4 slope a hub touching the ground was a 3 m/s blow straight
+      // up, and three of those rolled the car over on open ground.
+      const normal = groundNormal(
+        ground,
+        groundHeight(point[0] + SLOPE_SAMPLE, point[2], point[1]) ?? ground,
+        groundHeight(point[0], point[2] + SLOPE_SAMPLE, point[1]) ?? ground,
+      );
+      contacts.push({ point, normal, depth: depth * normal[1] });
+    }
     return true;
   };
   for (const corner of outline.corners) {

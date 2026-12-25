@@ -96,7 +96,10 @@ already (see [below](#in-an-earth-view)).
 `vehicle.spec.runners` is for what slides: skis, a snowboard, a snowmobile's skis and track.
 
 ```json
-"runners": { "friction": 0.05, "bareDrag": 3.5, "pushSpeed": 4.5, "flat": true }
+"runners": {
+  "friction": 0.05, "bareDrag": 3.5, "pushSpeed": 4.5, "flat": true,
+  "dig": { "force": 220, "power": 750 }
+}
 ```
 
 | Field | Meaning |
@@ -105,6 +108,7 @@ already (see [below](#in-an-earth-view)).
 | `bareDrag` | Resistance in m/s² off the snow, where runners scrape bare ground; default 3. |
 | `pushSpeed` | Fastest the rider's own pushing drives it; gravity may take it on to `maxSpeed`. Absent, `engineForce` works up to `maxSpeed`. |
 | `flat` | A cycle whose runners stay flat on the snow in a turn (a pair of skis) instead of banking as one plank (a snowboard). The lean stays in `vehicleState.bodyRoll` for the rider's pose. |
+| `dig` | A rider who can dig in to speed up: `force` in newtons is the most one push gives, averaged over the stroke, and `power` in watts limits it as the speed rises. |
 
 On lying snow a vehicle with runners keeps its full `grip` (edges and paddles bite), floats over
 any depth, and is never stuck. Friction is Coulomb friction: it holds the vehicle on a slope too
@@ -129,6 +133,29 @@ up again 1.1 s later. A snowmobile does not fall.
 Steep ground is not a wall to runners. They lie on it as steep as `maxSlope` allows and slide on
 down; only a step up stops them.
 
+### What the rider does on them
+
+A skier or snowboarder (a `cycle` on `runners`) does more than steer. Three fields of
+`VehicleInputData` ask for it, and a vehicle without a rider on runners ignores them:
+
+| Input | What it does | In `vehicleState` |
+| --- | --- | --- |
+| `dig: true` | Digs in to speed up, where the spec has `runners.dig`: a skier pushes off both poles, a boarder kicks with the rear foot, once every 0.95 s while it is true. A push once begun is finished, so a tap is one push. | `stroke`, 0–1 through each push |
+| `pivot`, -1..1 | A harder turn than `steering` gives, right positive: the pole on that side is planted (a boarder reaches a hand down) and the rider swings round it, on a tighter arc and at more cost in speed. At a stand they step round on the spot. | `plant`, eased from 0 to ±1 |
+| `skid`, 0..1 | Throws the runners across the way they are going to slow down, by up to 85% of `brakeDeceleration` and more on a steeper slope. The path stays the same, and let go, they come round to it again. | `across`, eased from 0 to ±1, tips to the right positive |
+
+```js
+driveVehicle(world, 'player', { throttle: 0, steering: 0, brake: false, dig: true });
+```
+
+Held back on the throttle, they stop and then back up at a shuffle, by the same
+[`cycle.paddle`](vehicles.md#riding-cycles) that walks a bicycle backward. A skier pushes off the
+poles for it and a boarder steps with the rear foot; neither slides on down the hill in between.
+
+On skis, `vehicleState.poles` says where each hand carries its pole while they work them. The
+stock model's pole nodes and the rider's hands both follow it. All of these fields are absent
+while the rider only slides, steers and brakes.
+
 ## The three rides
 
 The `molen.entities` pack carries three types, drivable through `installVehicles` like any
@@ -136,13 +163,17 @@ The `molen.entities` pack carries three types, drivable through `installVehicles
 
 | Type | What it is | Controls |
 | --- | --- | --- |
-| `molen.entities.cycle.skis` | A pair of 1.70 m all-mountain skis with bindings and two poles. The rider stands over them with a hand on each pole. | Point downhill to slide. Steering carves. Brake, or back on the throttle, stops on the edges. Throttle poles along the flat to 4.5 m/s. |
-| `molen.entities.cycle.snowboard` | A 1.56 m twin-tip board with strap bindings. The rider stands across it, left foot forward. | As skis; the board banks into its turns, and throttle skates it along the flat to 3.5 m/s. |
+| `molen.entities.cycle.skis` | A pair of 1.70 m all-mountain skis with bindings and two poles. The rider stands over them with a hand on each pole. | Point downhill to slide. Steering carves. Brake, or back on the throttle, stops on the edges, and back held on backs up at 0.8 m/s. Throttle poles along the flat to 4.5 m/s; [digging in](#what-the-rider-does-on-them) goes on past that, to about 10 m/s on the flat. |
+| `molen.entities.cycle.snowboard` | A 1.56 m twin-tip board with strap bindings. The rider stands across it, left foot forward. | As skis; the board banks into its turns, and throttle skates it along the flat to 3.5 m/s. With no poles, the rider digs in with a hard kick and turns hard with a hand reaching down inside the turn. |
 | `molen.entities.vehicle.snowmobile` | A two-up trail sled: a lugged track, two steered skis, handlebars, a headlamp. | Throttle and brake as a car, reverse included. It floats over snow a car is stuck in, and drags on bare ground. |
 
 On a 25° slope the skis reach about 105 km/h; their hard limit is `maxSpeed`, 38 m/s. The poles
 stand planted at rest and swing back in the hands once moving. None of the three joins traffic
 or parks on streets.
+
+In the Earth view and anything else that reads the `drive` profile of
+[`NavigationInputSource`](navigation.md), C digs in, Q and E turn hard, Z skids, S stops and then
+backs up, and W, A, D and Space do as on a bicycle.
 
 ## Rendering
 

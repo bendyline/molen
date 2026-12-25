@@ -96,6 +96,22 @@ import {
 import { type PowertrainState, stepPowertrain } from './vehicle-powertrain';
 import { vehicleRotation } from './vehicle-rotation';
 import {
+  KICKS_PER_SECOND,
+  PIVOT_BITE,
+  PIVOT_CURVE,
+  PIVOT_LEAN,
+  PIVOT_STEP,
+  PIVOT_STEP_SPEED,
+  type PoleCarry,
+  poleCarries,
+  RUNNER_BACKING_EASE,
+  SKID_BRAKE,
+  SKID_EDGE,
+  SKID_FROM,
+  STROKE_SECONDS,
+  strokePush,
+} from './vehicle-runners';
+import {
   initialWheelsState,
   restOnStops,
   sportSlideShare,
@@ -112,6 +128,7 @@ export {
   stepPowertrain,
 } from './vehicle-powertrain';
 export { vehicleRotation } from './vehicle-rotation';
+export { type PoleCarry, RUNNER_ACROSS_ANGLE, strokeBend } from './vehicle-runners';
 
 import { weatherOf } from './weather';
 import { windField } from './wind';
@@ -139,6 +156,24 @@ export interface VehicleInputData extends JsonObject {
    * brake and throttle held together at a stand spin a rear-driven car's wheels on the spot.
    */
   controlMode?: 'assisted' | 'direct' | 'sport';
+  /**
+   * On skis or a snowboard: the rider digs in to speed up. A skier pushes off both poles, a
+   * boarder kicks with the rear foot, again and again while it is true, and a push once begun is
+   * finished. See `RunnerSpec.dig`; without it this does nothing.
+   */
+  dig?: boolean;
+  /**
+   * On skis or a snowboard: a harder turn than `steering` asks for, -1..1, right positive. The
+   * rider plants the pole on that side (a boarder puts a hand down), sets the edges hard and
+   * swings round it, tighter and at more cost in speed; at a stand they step round on the spot.
+   * It turns by itself, and adds to `steering`.
+   */
+  pivot?: number;
+  /**
+   * On skis or a snowboard: 0..1, throw them across the way they are going and skid, to slow down.
+   * The way does not change: let go, they come round to it again.
+   */
+  skid?: number;
 }
 export interface VehicleStateData extends VehicleDamageState {
   actuators?: ActuatorPositions;
@@ -167,6 +202,27 @@ export interface VehicleStateData extends VehicleDamageState {
   paddle?: number;
   /** Cycles with `cycle.paddle`: the phase of the feet's backward walk, radians. */
   paddleAngle?: number;
+  /**
+   * On runners: phase of the hard push under way (`VehicleInputData.dig`), 0–1: a double push of
+   * the poles, or a boarder's kick. Present only during one.
+   */
+  stroke?: number;
+  /**
+   * On runners: the hard turn the rider is making round a planted pole or hand, -1 (left) to 1
+   * (right), eased. Present only while there is one.
+   */
+  plant?: number;
+  /**
+   * On runners: how far they are thrown across the way to scrub speed, -1 (tips to the left) to 1
+   * (to the right), eased; at 1 they are turned `RUNNER_ACROSS_ANGLE`. `yaw` stays the way they
+   * are going. Present only while they are.
+   */
+  across?: number;
+  /**
+   * Skis: where the hands carry the two poles while they work them: how far each hand has moved
+   * from its grip, and the pole's lean about it. Present only then; the poles hang otherwise.
+   */
+  poles?: { left: PoleCarry; right: PoleCarry };
   /** Sideways speed in m/s, positive to the left: the slide. */
   lateralSpeed?: number;
   /** Yaw rate in rad/s, positive turning left. */
@@ -798,6 +854,19 @@ function contactNormal(
  */
 const TIP_ANGLE = 0.08;
 /**
+ * Beyond these a body has left its struts and the plane they stand on: this many times the
+ * suspension's travel above it, or this lean (rad) against it. Held to the plane there, a car
+ * running off a ramp's lip was pulled down after the falling ground at 10 m/s.
+ */
+const LEFT_STRUTS = 2;
+const LEFT_LEAN = 0.29;
+/**
+ * Roll stability control: up on the wheels of one side, a car with stability control brakes them
+ * until they slide, which leaves them this share of their grip. Tires that hold trip a car
+ * sliding sideways over themselves; tires that slide let it down again.
+ */
+const ROLL_CONTROL = 0.45;
+/**
  * The driver of a `sport` car winds on lock in this share of the time, and turns the front tires
  * this share of the way to their peak slip.
  */
@@ -877,8 +946,10 @@ const RUNNER_LYING = 1.15;
  * holds it up by steering under the lean, and the lean is a real balance between gravity and
  * the tires' side force. Leaned tires push sideways by themselves (camber thrust). Runners
  * with a sidecut carve the turn their edge angle gives; on them a rider takes off where the ground
- * drops away faster than their legs can follow, and falls on a hard landing or a hit. Reverse is the back-pedal brake; with
- * `cycle.paddle`, held once stopped, the rider walks it backward on their feet.
+ * drops away faster than their legs can follow, and falls on a hard landing or a hit. That rider
+ * can also dig in to speed up, swing hard round a planted pole and throw the runners across the
+ * way to slow down (vehicle-runners.ts). Reverse is the back-pedal brake; with `cycle.paddle`,
+ * held once stopped, the rider walks it backward on their feet, or pushes off their poles.
  *
  * A car whose spec has `wheels` stands on four of them instead of two axles: see
  * vehicle-wheels.ts. Everything around the tires (steering, powertrain, air, terrain, snow,
@@ -906,7 +977,10 @@ export function stepVehicle(
   const next = { ...state, waitingForTerrain: false };
   // A skier who is down slides to a stop on their side and gets up; until then nobody steers.
   let down = state.fallen ?? 0;
-  const input = down > 0 ? { ...asked, throttle: 0, steering: 0, brake: true } : asked;
+  const input =
+    down > 0
+      ? { ...asked, throttle: 0, steering: 0, brake: true, dig: false, pivot: 0, skid: 0 }
+      : asked;
   if (spec.actuators)
     next.actuators = stepActuators(spec.actuators, state.actuators, input.actuators, dt);
   const travel = boostSpeedMultiplier(env.boostMode);
@@ -992,9 +1066,20 @@ export function stepVehicle(
   // snow: skis and a board also take the slope across them, measured over their own width.
   const tireLine = spec.cycle !== undefined && runners === undefined;
   const span = spec.cycle ? spec.width : spec.wheelTrack;
-  // A pair of skis stays flat on the snow through a turn; the lean is the rider's alone.
-  const banks = runners?.flat === true ? 0 : 1;
-  const road = weather * surfaceGrip;
+  // A pair of skis stays flat on the snow through a turn; the lean is the rider's alone. A board
+  // banks with its rider, less as it is thrown across the way: the lean would lift one end of it.
+  const banks = runners?.flat === true ? 0 : 1 - m.abs(state.across ?? 0);
+  // Somebody on skis or a board works them beyond the steering (see vehicle-runners.ts).
+  const rider = runners !== undefined && spec.cycle !== undefined;
+  const digging = rider && runners?.dig !== undefined && input.dig === true;
+  const pivot = rider ? m.clamp(input.pivot ?? 0, -1, 1) : 0;
+  const skidding = rider ? m.clamp(input.skid ?? 0, 0, 1) : 0;
+  const steering = pivot === 0 ? input.steering : m.clamp(input.steering + pivot, -1, 1);
+  let plant = state.plant ?? 0;
+  let across = state.across ?? 0;
+  // Edges set hard with the weight on a planted pole hold more, and let the rider lean further.
+  const road = weather * surfaceGrip * (1 + PIVOT_BITE * m.abs(plant));
+  const maxLean = (spec.cycle?.maxLean ?? 0) + PIVOT_LEAN * m.abs(plant);
   const friction = (spec.grip / g) * road;
   const frictionRear = ((spec.rearGrip ?? spec.grip) / g) * road;
   const stiffness = spec.corneringStiffness ?? 18;
@@ -1239,7 +1324,7 @@ export function stepVehicle(
     // Tire friction may impose a lower limit, particularly in wet or snowy weather. A car's
     // lock is the angle that turns it as hard as its tires can corner.
     const corneringLimit = spec.cycle
-      ? m.min(0.8 * friction * g, g * m.tan(spec.cycle.maxLean))
+      ? m.min(0.8 * friction * g, g * m.tan(maxLean))
       : friction * g;
     const lock = m.min(
       spec.maxSteer / fade,
@@ -1318,7 +1403,7 @@ export function stepVehicle(
       const tail = m.abs(m.atan2(v - rear * r, m.max(m.abs(u), 3)));
       riderSlide = m.clamp(tail / m.max(peakRear, 1e-3) - 0.5, 0, 1);
       riderLean =
-        m.clamp(input.steering, -1, 1) *
+        m.clamp(steering, -1, 1) *
         m.atan((0.85 * corneringLimit) / g) *
         frontHealth *
         (1 - riderSlide);
@@ -1329,7 +1414,8 @@ export function stepVehicle(
         // On edge a ski or board carves the arc its sidecut and edge angle give, no tighter
         // than the snow can hold at this speed.
         const carve =
-          m.smoothstep(m.abs(bodyRoll) / 0.12) / (runners.sidecut * m.max(m.cos(bodyRoll), 0.3));
+          (m.smoothstep(m.abs(bodyRoll) / 0.12) / (runners.sidecut * m.max(m.cos(bodyRoll), 0.3))) *
+          (1 + PIVOT_CURVE * m.abs(plant));
         const held = corneringLimit / m.max(u * u, 1);
         balanced = m.sign(bodyRoll) * m.atan(wheelbase * m.min(carve, held));
         // Faster than the edge can hold its arc, the runner is across its path and skidding:
@@ -1364,7 +1450,8 @@ export function stepVehicle(
         riderGrip = m.abs(needed) * upright;
         riderSide = needed;
       }
-      const pointed = m.clamp(input.steering, -1, 1) * lock * frontHealth;
+      // (Stepping round a planted pole they lift the runners round: nothing is steered.)
+      const pointed = m.clamp(steering, -1, 1) * lock * frontHealth * (1 - m.abs(plant));
       next.steer = approach(
         next.steer,
         m.clamp(upright * balanced + (1 - upright) * pointed, -spec.maxSteer, spec.maxSteer),
@@ -1378,6 +1465,20 @@ export function stepVehicle(
         (h * spec.steeringRate) / fade,
       );
     const delta = next.steer;
+    if (rider) {
+      plant = approach(plant, next.grounded ? pivot : 0, h * 5);
+      // Thrown across toward the turn they are in, or else to the left: a boarder's heel side.
+      const side =
+        across !== 0
+          ? m.sign(across)
+          : steering !== 0
+            ? m.sign(steering)
+            : m.abs(bodyRoll) > 0.05
+              ? m.sign(bodyRoll)
+              : -1;
+      const thrown = skidding > 0 && next.grounded && (across !== 0 || speedNow > SKID_FROM);
+      across = approach(across, thrown ? side * skidding : 0, h * 4);
+    }
     const opposing = throttle * u < -0.1;
     // A cycle's reverse is its back-pedal brake. With `cycle.paddle` its rider also walks it
     // backward: held in reverse once it has stopped, the brake lets go and the feet come down
@@ -1467,6 +1568,9 @@ export function stepVehicle(
       drive = throttle * spec.engineForce * vehiclePartAuthority(spec, next, 'engine');
     if (body && wheels && geometry && outline) {
       const before: CarBody = { ...body };
+      const [fl, fr, rl, rr] = body.load;
+      const rolling =
+        stabilityControl && fl + rl > 0 !== fr + rr > 0 && m.abs(v) > 0.5 ? ROLL_CONTROL : 1;
       const groundAt = (x: number, z: number, y?: number): number | undefined =>
         env.groundHeight(x, z, y);
       const out = stepCarBody(body, {
@@ -1475,10 +1579,10 @@ export function stepVehicle(
           geometry,
           mass,
           friction: [
-            friction * m.max(0.03, frontHealth) * patch[0],
-            friction * m.max(0.03, frontHealth) * patch[1],
-            frictionRear * m.max(0.03, rearHealth) * patch[2],
-            frictionRear * m.max(0.03, rearHealth) * patch[3],
+            friction * m.max(0.03, frontHealth) * patch[0] * rolling,
+            friction * m.max(0.03, frontHealth) * patch[1] * rolling,
+            frictionRear * m.max(0.03, rearHealth) * patch[2] * rolling,
+            frictionRear * m.max(0.03, rearHealth) * patch[3] * rolling,
           ],
           loose,
           drive,
@@ -2064,7 +2168,14 @@ export function stepVehicle(
         (paddleSpec.force ?? PADDLE_FORCE) *
         feet *
         m.min(1, -throttle) *
-        m.clamp((paddleSpec.speed + u) / 0.25, 0, 1);
+        m.clamp((paddleSpec.speed + u) / (runners ? RUNNER_BACKING_EASE : 0.25), 0, 1);
+    // Digging in: a skier's poles push while their tips are in the snow, a boarder's foot all the
+    // while it is down. Hard from a stand, and at speed no more than the rider's power can give.
+    const shoves = runners?.dig !== undefined && next.grounded && !braking && across === 0;
+    if (shoves && runners.dig)
+      fx +=
+        m.min(runners.dig.force, runners.dig.power / m.max(u, 1)) *
+        (!next.stroke ? 0 : spec.cycle?.kick ? (next.kick ?? 0) : strokePush(next.stroke));
     fx -= mass * spec.aerodynamicResistance * air * airForward;
     fy -= sideForce;
     if (car) moment -= sideForce * 0.1 * wheelbase;
@@ -2073,7 +2184,13 @@ export function stepVehicle(
     // Gravity along the terrain under the wheels: downhill ahead (nose down) and to the low side.
     const slopeForward = next.grounded ? g * m.sin(next.pitch) : 0;
     const slopeLeft = next.grounded ? -g * m.sin(next.roll) : 0;
-    const du = (feltForward + slopeForward + r * v) * h;
+    // Thrown across the way, the runners plough the snow (or scrape the ground) sideways.
+    const scrub =
+      across !== 0 && next.grounded
+        ? m.abs(across) * (SKID_BRAKE * spec.brakeDeceleration + SKID_EDGE * m.abs(slopeForward))
+        : 0;
+    let du = (feltForward + slopeForward + r * v) * h;
+    if (scrub > 0) du -= scrub * m.clamp(u / stiction, -1, 1) * h;
     const dv = (feltLeft + slopeLeft - r * u) * h;
     r += (moment / inertia) * h;
     u += du;
@@ -2082,7 +2199,10 @@ export function stepVehicle(
     const crawl = m.max(0, 1 - m.hypot(u, v) / 4);
     if (crawl > 0 && next.grounded) {
       const pull = m.min(1, crawl * 20 * h) * m.min(frontHealth, rearHealth);
-      r += ((-u * m.tan(delta)) / wheelbase - r) * pull;
+      // Too slow to swing round a planted pole, a rider steps round it.
+      const step =
+        plant === 0 ? 0 : plant * PIVOT_STEP * m.max(0, 1 - m.hypot(u, v) / PIVOT_STEP_SPEED);
+      r += ((-u * m.tan(delta)) / wheelbase - step - r) * pull;
       v -= v * pull;
     }
     if (braking && m.abs(u) < spec.brakeDeceleration * h * 2) {
@@ -2090,6 +2210,13 @@ export function stepVehicle(
       if (input.brake && m.abs(v) < 0.5) v = 0;
       if (input.brake && m.abs(r) < 0.05) r = 0;
     }
+    // Across the slope on their edges they stand, unless it is too steep for them to hold.
+    if (scrub > m.abs(slopeForward) && m.abs(u) < scrub * h * 2) u = 0;
+    // Backing up a slope they step on their edges: they never slide on down it between steps.
+    if (paddling && runners && u > 0) u = 0;
+    // Nor back down it, once they stop backing.
+    if (runners && feet > 0 && throttle === 0 && u < 0 && u > -spec.brakeDeceleration * h * 2)
+      u = 0;
     // A car at rest with no throttle holds itself. Runners hold only where friction beats the
     // slope (static friction a little above sliding): otherwise gravity starts them.
     const resistance = spec.rollingResistance + surfaceDrag;
@@ -2097,6 +2224,8 @@ export function stepVehicle(
     if (
       !braking &&
       throttle === 0 &&
+      !digging &&
+      !next.stroke &&
       !slides &&
       m.abs(u) < 0.05 &&
       m.abs(v) < 0.05 &&
@@ -2142,7 +2271,7 @@ export function stepVehicle(
       if (spec.cycle) {
         const upright = m.clamp((speedNow - 1) / 1.5, 0, 1);
         // No further than the machine leans, or than the road could hold it at.
-        const most = down > 0 ? RUNNER_LYING : m.min(spec.cycle.maxLean, m.atan(friction)) + 0.04;
+        const most = down > 0 ? RUNNER_LYING : m.min(maxLean, m.atan(friction)) + 0.04;
         if (runners && (runners.sidecut || down > 0)) {
           // A skier or boarder sets the edge by moving over it. One who falls goes over to the
           // side they were leaning to.
@@ -2603,13 +2732,26 @@ export function stepVehicle(
     if (kick) {
       // A push-powered rider pushes once per stride under power, no slower than a push from
       // rest takes; a push under way when the power stops finishes, then holds at zero.
-      const pushing = throttle > 0 && !braking && next.grounded;
+      const pushing =
+        (throttle > 0 || digging || !!next.stroke) && !braking && next.grounded && across === 0;
       const phase = next.pedalAngle ?? 0;
       if (pushing || phase !== 0) {
-        const advanced = phase + m.max(m.max(0, u) / kick.stride, 0.9) * m.TAU * h;
+        const pace = m.max(m.max(0, u) / kick.stride, digging ? 1.2 : 0.9);
+        const advanced = phase + (rider ? m.min(KICKS_PER_SECOND, pace) : pace) * m.TAU * h;
         next.pedalAngle = !pushing && advanced >= m.TAU ? 0 : advanced % m.TAU;
       }
-      next.kick = approach(next.kick ?? 0, pushing || next.pedalAngle !== 0 ? 1 : 0, h * 4);
+      // Throwing the board across takes both feet on it.
+      if (across !== 0) next.pedalAngle = 0;
+      next.kick = approach(next.kick ?? 0, pushing || (next.pedalAngle ?? 0) !== 0 ? 1 : 0, h * 4);
+    }
+    if (rider && runners?.dig) {
+      // A push begun is finished, and the next follows while the rider digs.
+      const pushing = digging && shoves;
+      const phase = next.stroke ?? 0;
+      if (pushing || phase > 0) {
+        const advanced = phase + h / STROKE_SECONDS;
+        next.stroke = advanced < 1 ? advanced : pushing ? advanced - 1 : 0;
+      }
     }
     if (paddleSpec !== undefined) {
       // The feet come down to walk it backward and stay down until it has stopped; the walk
@@ -2639,7 +2781,15 @@ export function stepVehicle(
         !thrown &&
         m.abs(wheels.pitch) > TIP_ANGLE &&
         (wheels.pitch > 0 ? wheels.load[2] + wheels.load[3] : wheels.load[0] + wheels.load[1]) <= 0;
-      if (!next.grounded || rolled || pitched) body = release(pos);
+      // Or the ground has dropped from under it faster than it falls: at a crawl its struts let
+      // it down after it.
+      const left =
+        geometry !== undefined &&
+        m.hypot(u, v) > 1 &&
+        (wheels.heave > LEFT_STRUTS * geometry.travel ||
+          m.abs(wheels.pitch) > LEFT_LEAN ||
+          m.abs(wheels.roll) > LEFT_LEAN);
+      if (!next.grounded || rolled || pitched || left) body = release(pos);
     }
   }
   let pose: TransformData;
@@ -2737,6 +2887,22 @@ export function stepVehicle(
   else delete next.floating;
   if (down > 0) next.fallen = down;
   else delete next.fallen;
+  if (rider) {
+    if (plant !== 0) next.plant = plant;
+    else delete next.plant;
+    if (across !== 0) {
+      next.across = across;
+      next.skid = m.max(skid, m.abs(across) * m.min(1, m.abs(u) / 3));
+    } else delete next.across;
+    if (!next.stroke) delete next.stroke;
+    const grip = spec.cycle?.grips[0][1];
+    const poles =
+      runners?.dig && spec.cycle?.kick === undefined && grip !== undefined
+        ? poleCarries({ ...next, plant }, grip)
+        : undefined;
+    if (poles) next.poles = poles;
+    else delete next.poles;
+  }
   if (stuck) next.stuck = true;
   else delete next.stuck;
   // Only a vehicle on the road's plane is held: a free body answers a refusal itself.
@@ -3066,11 +3232,24 @@ export function driveVehicle(world: World, actor: string, input: VehicleInputDat
     ...(input.handbrake === undefined ? {} : { handbrake: input.handbrake }),
     ...(input.brakePedal === undefined ? {} : { brakePedal: m.clamp(input.brakePedal, 0, 1) }),
     ...(input.controlMode === undefined ? {} : { controlMode: input.controlMode }),
+    ...riderInput(input),
     ...mechanismInput(
       input.actuators === undefined ? world.get(mounted.vehicle, VehicleInput) : input,
     ),
   });
   return true;
+}
+/** What a rider on runners asks beyond steering, each only while it is asked for. */
+function riderInput(input: VehicleInputData): Pick<VehicleInputData, 'dig' | 'pivot' | 'skid'> {
+  const asked = (value: number | undefined, least: number): number =>
+    value !== undefined && Number.isFinite(value) ? m.clamp(value, least, 1) : 0;
+  const pivot = asked(input.pivot, -1);
+  const skid = asked(input.skid, 0);
+  return {
+    ...(input.dig === true ? { dig: true } : {}),
+    ...(pivot !== 0 ? { pivot } : {}),
+    ...(skid !== 0 ? { skid } : {}),
+  };
 }
 function mechanismInput(input?: VehicleInputData): Pick<VehicleInputData, 'actuators'> {
   return input?.actuators ? { actuators: { ...input.actuators } } : {};

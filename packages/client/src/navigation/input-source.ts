@@ -45,6 +45,8 @@ export const NAVIGATION_ACTIONS: {
   readonly yawRight: 'nav-yaw-right';
   readonly leanLeft: 'nav-lean-left';
   readonly leanRight: 'nav-lean-right';
+  readonly digIn: 'nav-dig-in';
+  readonly skid: 'nav-skid';
   readonly engine: 'nav-engine';
   readonly gear: 'nav-gear';
   readonly flaps: 'nav-flaps';
@@ -52,6 +54,7 @@ export const NAVIGATION_ACTIONS: {
   readonly cyclic: 'nav-cyclic';
   readonly recover: 'nav-recover';
   readonly uncouple: 'nav-uncouple';
+  readonly handling: 'nav-handling';
   readonly horn: 'nav-horn';
   readonly propeller: 'nav-propeller';
   readonly mixture: 'nav-mixture';
@@ -97,6 +100,8 @@ export const NAVIGATION_ACTIONS: {
   yawRight: 'nav-yaw-right',
   leanLeft: 'nav-lean-left',
   leanRight: 'nav-lean-right',
+  digIn: 'nav-dig-in',
+  skid: 'nav-skid',
   engine: 'nav-engine',
   gear: 'nav-gear',
   flaps: 'nav-flaps',
@@ -104,6 +109,7 @@ export const NAVIGATION_ACTIONS: {
   cyclic: 'nav-cyclic',
   recover: 'nav-recover',
   uncouple: 'nav-uncouple',
+  handling: 'nav-handling',
   horn: 'nav-horn',
   propeller: 'nav-propeller',
   mixture: 'nav-mixture',
@@ -211,8 +217,10 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  * drive use R to interact (board or leave a vehicle), Space to jump or brake, Shift to sprint
  * or pull the handbrake, and V to switch the vehicle view; on foot Q/E step sideways as A/D do
  * (and F interacts too), and in a vehicle Q/E lean the rider of a cycle, Backspace recovers a
- * stopped vehicle and C uncouples a train's cars; H (or a gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose down/up, A/D (or ←/→)
- * bank, Q/E work the rudder or pedals, Z/C (or numpad −/+, Page Down/Up) lower and raise
+ * stopped vehicle, C uncouples a train's cars and G switches how a car handles; on skis or a
+ * snowboard C digs in to speed up, Z skids to slow down and Q/E turn hard. H (or a
+ * gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose
+ * down/up, A/D (or ←/→) bank, Q/E work the rudder or pedals, Z/C (or numpad −/+, Page Down/Up) lower and raise
  * throttle or collective, and Ctrl stays free for browser shortcuts such as Ctrl+W and for a
  * host's own chords. In a vehicle or an aircraft − and = zoom the view out and in while held
  * (`NavigationInput.zoom`, which the wheel adds to; see view-zoom.ts). I toggles the engine, G
@@ -322,7 +330,10 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
         KeyQ: A.leanLeft,
         KeyE: A.leanRight,
         Backspace: A.recover,
+        // One key for two hosts' uses: a train's cars let go, and a skier digs their poles in.
         KeyC: A.uncouple,
+        KeyZ: A.skid,
+        KeyG: A.handling,
         // No road vehicle has a tail hook; H is the horn, as in most driving games.
         KeyH: A.horn,
       },
@@ -422,10 +433,26 @@ export interface NavigationInput {
   /** Presses of the rail uncoupling key in the drive profile (C); only trains have a use for it. */
   uncouple?: number;
   /**
+   * Presses of the handling key in the drive profile (G): each switches a car to the next of
+   * `sport`, `assisted` and `direct` (`VehicleInputData.controlMode`). Other vehicles have none.
+   */
+  handling?: number;
+  /**
    * Held rider lean in the drive profile (Q/E), -1..1 (right positive), present while held.
-   * It is for ridden machines (a cycle, a board); hosts ignore it in a car.
+   * It is for ridden machines (a cycle, a board); hosts ignore it in a car. On skis or a
+   * snowboard it is a hard turn (`VehicleInputData.pivot`).
    */
   lean?: number;
+  /**
+   * true while a skier or boarder digs in to speed up in the drive profile (C held, which a press
+   * of also counts in `uncouple`; or `nav-dig-in`). See `VehicleInputData.dig`.
+   */
+  dig?: boolean;
+  /**
+   * How far a skier or boarder throws them across the way to slow down in the drive profile (Z),
+   * 0..1, present while held. See `VehicleInputData.skid`.
+   */
+  skid?: number;
   /** Edge-triggered model mechanism toggles; unsupported mechanisms are ignored by hosts. */
   actuators?: Record<string, number>;
   /**
@@ -541,6 +568,7 @@ export class NavigationInputSource {
   private boostPresses = 0;
   private autopilotPresses = 0;
   private uncouplePresses = 0;
+  private handlingPresses = 0;
   private actuatorPresses: Record<string, number> = {};
   private profile: NavigationProfileName;
   private readonly pilotPresses = {
@@ -631,6 +659,9 @@ export class NavigationInputSource {
       this.map.onPress(A.uncouple, () => {
         this.uncouplePresses++;
       }),
+      this.map.onPress(A.handling, () => {
+        this.handlingPresses++;
+      }),
       this.map.onReset(() => {
         this.keyAxes.reset();
         this.pointer.reset();
@@ -639,6 +670,7 @@ export class NavigationInputSource {
         this.boostPresses = 0;
         this.autopilotPresses = 0;
         this.uncouplePresses = 0;
+        this.handlingPresses = 0;
         this.actuatorPresses = {};
         this.pilotPresses.engine = 0;
         this.pilotPresses.gear = 0;
@@ -719,6 +751,9 @@ export class NavigationInputSource {
     const keyed = this.keyAxes.step(dt, { device: (action) => this.map.deviceValue(action) });
     const keys = this.keyAxes.active ? this.keyAxes.state() : undefined;
     const lean = this.profile === 'drive' ? (keyed.lean ?? v(A.leanRight) - v(A.leanLeft)) : 0;
+    const riding = this.profile === 'drive';
+    const dig = riding && (v(A.digIn) !== 0 || v(A.uncouple) !== 0);
+    const skid = riding ? Math.min(1, v(A.skid)) : 0;
     const ascend = v(A.ascend) - v(A.descend);
     const input: NavigationInput = {
       move: {
@@ -750,7 +785,12 @@ export class NavigationInputSource {
       ...(this.profile === 'drive' && this.uncouplePresses > 0
         ? { uncouple: this.uncouplePresses }
         : {}),
+      ...(this.profile === 'drive' && this.handlingPresses > 0
+        ? { handling: this.handlingPresses }
+        : {}),
       ...(lean !== 0 ? { lean } : {}),
+      ...(dig ? { dig } : {}),
+      ...(skid > 0 ? { skid } : {}),
       ...(this.profile === 'drive' && v(A.horn) !== 0 ? { horn: true } : {}),
       ...(this.profile === 'drive' && this.map.hasAxis(A.brakePedal)
         ? { brakePedal: v(A.brakePedal) }
@@ -763,6 +803,7 @@ export class NavigationInputSource {
     this.boostPresses = 0;
     this.autopilotPresses = 0;
     this.uncouplePresses = 0;
+    this.handlingPresses = 0;
     this.pilotPresses.engine = 0;
     this.pilotPresses.gear = 0;
     this.pilotPresses.flaps = 0;

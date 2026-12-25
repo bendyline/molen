@@ -519,6 +519,18 @@ export interface EarthVehiclesOptions {
 /** How a player's car handles: see {@link EarthVehiclesOptions.handling}. */
 export type VehicleHandling = NonNullable<VehicleInputData['controlMode']>;
 
+/** The order the handling key steps through, and what a player is told about each. */
+const HANDLING_LABELS: Readonly<Record<VehicleHandling, string>> = {
+  sport: 'Sport handling · the tires can be made to slide',
+  assisted: 'Assisted handling · the car keeps its line',
+  direct: 'Direct handling · no driver aids',
+};
+
+/** What to tell a player whose car now handles this way (`EarthVehicles.switchHandling`). */
+export function vehicleHandlingLabel(handling: VehicleHandling): string {
+  return HANDLING_LABELS[handling];
+}
+
 /**
  * Drivable parked cars for an Earth view. The ECS world (on the main thread, from the SES-free
  * `@bendyline/molen-kernel/world`) is the source of truth; terrain tiles only draw dormant cars as
@@ -2656,6 +2668,29 @@ export class EarthVehicles {
     return this.repair(id);
   }
   /**
+   * How the car the player drives handles ({@link handling}); undefined outside a car: a cycle, a
+   * boat and a train handle one way, and a passenger has no say.
+   */
+  get carHandling(): VehicleHandling | undefined {
+    const id = this.mountedId;
+    const spec = id === undefined ? undefined : this.world.get(id, Vehicle)?.spec;
+    if (spec === undefined || spec.cycle !== undefined || spec.rail !== undefined) return undefined;
+    return this.ridingAsPassenger(id) ? undefined : this.handling;
+  }
+  /**
+   * Step {@link handling} on by `presses` of the handling key (`NavigationInput.handling`): from
+   * `sport` to `assisted`, `direct` and back to `sport`, at any speed. Every car the player drives
+   * from then on handles that way. Returns the new one, or undefined, changing nothing, outside a
+   * car ({@link carHandling}).
+   */
+  switchHandling(presses = 1): VehicleHandling | undefined {
+    const from = this.carHandling;
+    if (from === undefined || !(presses > 0)) return undefined;
+    const order = Object.keys(HANDLING_LABELS) as VehicleHandling[];
+    this.handling = order[(order.indexOf(from) + Math.floor(presses)) % order.length] ?? from;
+    return this.handling;
+  }
+  /**
    * Clear a derailment: every rail car lying at rest off its track within `radius` meters of rail
    * car `id` is lifted back onto the nearest free track, `id` itself first, then from the nearest
    * out. Returns the ids re-railed; none while they still slide.
@@ -2698,9 +2733,20 @@ export class EarthVehicles {
     return true;
   }
   /**
+   * Whether the rider of skis or a snowboard is in the middle of a hard push, or starts one with
+   * `dig`: a host that holds a resting vehicle on its brake lets go for it. False on anything else.
+   */
+  pushingOff(dig = false): boolean {
+    const id = this.mountedId;
+    if (id === undefined || this.world.get(id, Vehicle)?.spec.runners?.dig === undefined)
+      return false;
+    return dig || this.world.get(id, VehicleState)?.stroke !== undefined;
+  }
+  /**
    * Drive the mounted vehicle and step the world this facade owns. `lean` (-1..1, right
    * positive) is the rider's own on a cycle or a board: a ridden machine's steering asks for a
-   * lean, so it adds to the steering there. Every other vehicle ignores it.
+   * lean, so it adds to the steering there; on skis or a snowboard it is a hard turn round a
+   * planted pole (`VehicleInputData.pivot`). Every other vehicle ignores it.
    */
   update(dt: number, driver: VehicleInputData, lean = 0): void {
     this.settleSpawned();
@@ -2708,7 +2754,16 @@ export class EarthVehicles {
     // Held where it stands until its model shows (see `unshown`).
     const input =
       id !== undefined && this.unshown.has(id)
-        ? { ...driver, throttle: 0, steering: 0, brake: true, handbrake: true }
+        ? {
+            ...driver,
+            throttle: 0,
+            steering: 0,
+            brake: true,
+            handbrake: true,
+            dig: false,
+            pivot: 0,
+            skid: 0,
+          }
         : driver;
     if (id && this.data(id)) {
       // A rail car's leader reads the ground for the whole train: keep the collision
@@ -2726,9 +2781,12 @@ export class EarthVehicles {
           anchor: input.handbrake === true,
         });
       else {
+        const machine = this.world.get(id, Vehicle)?.spec;
         const ridden =
-          lean !== 0 && Number.isFinite(lean) && this.world.get(id, Vehicle)?.spec.cycle
-            ? { ...input, steering: Math.max(-1, Math.min(1, input.steering + lean)) }
+          lean !== 0 && Number.isFinite(lean) && machine?.cycle
+            ? machine.runners
+              ? { ...input, pivot: Math.max(-1, Math.min(1, (input.pivot ?? 0) + lean)) }
+              : { ...input, steering: Math.max(-1, Math.min(1, input.steering + lean)) }
             : input;
         const filtered = this.inputFilters.reduce((value, filter) => filter(id, value), ridden);
         const spec = this.world.get(id, Vehicle)?.spec;

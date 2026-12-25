@@ -252,8 +252,9 @@ describe('rolling over', () => {
   });
 
   it('happens to a tall, narrow motorhome on tires that grip harder than it can stand', () => {
-    // On its own tires this one slides before it tips; on stickier ones it does not.
-    const spec = { ...motorhome.spec, grip: 1.0 * G };
+    // On its own tires this one slides before it tips; on stickier ones it does not, unless its
+    // stability control lets them go (next test).
+    const spec = { ...motorhome.spec, grip: 1.0 * G, stabilityControl: false };
     // Half its track over the height of its mass, against the grip of its tires.
     expect(spec.wheelTrack / 2 / spec.centerOfMass[1]).toBeLessThan(0.75);
     expect(motorhome.spec.grip / G).toBeLessThan(0.75);
@@ -280,6 +281,16 @@ describe('rolling over', () => {
     expect(end.transform.pos[1]).toBeGreaterThan(0.4 * spec.width);
     expect(end.transform.pos[1]).toBeLessThan(0.6 * spec.width);
     expect(end.impact).toBeGreaterThan(2);
+  });
+
+  it('is caught by stability control, which lets go of the tires that would trip it', () => {
+    const spec = { ...motorhome.spec, grip: 1.0 * G };
+    let twoWheels = 0;
+    const end = run(spec, 26, fishhook(14), { groundHeight: flat }, standing(), (drive) => {
+      if (drive.state.freeBody) twoWheels++;
+    });
+    expect(twoWheels).toBeGreaterThan(0);
+    expect(upright(end)).toBeGreaterThan(0.95);
   });
 
   it('tips on a tilting table near the angle its track and the height of its mass give', () => {
@@ -536,5 +547,141 @@ describe('a car lying off its wheels', () => {
     // So its driver can get out, onto the road under it.
     expect(unmountEntity(world, 'driver', { groundHeight: flat })).toBe(true);
     expect(world.get('driver', Transform)?.pos[1]).toBeCloseTo(0.02, 6);
+  });
+});
+
+describe('slow hits and rough ground', () => {
+  const bronco = molenVehicle('molen.entities.vehicle.ford_bronco_2025');
+  /** How far the lowest of the four tires is above the ground under it. */
+  const daylight = (drive: Drive, spec: typeof sedan.spec, ground: Ground): number =>
+    Math.min(
+      ...[spec.wheelbase / 2, -spec.wheelbase / 2].flatMap((z) =>
+        [spec.wheelTrack / 2, -spec.wheelTrack / 2].map((x) => {
+          const at = quatRotateVec3(drive.transform.rot, [x, 0, z]);
+          const [px = 0, py = 0, pz = 0] = drive.transform.pos;
+          return py + at[1] - (ground(px + at[0], pz + at[2]) ?? 0);
+        }),
+      ),
+    );
+  /** A car already rolling at `speed` along a road that rises `grade` for each meter ahead. */
+  const rolling = (speed: number, grade = 0): Drive => {
+    const start = standing();
+    start.state.pitch = -Math.atan(grade);
+    start.state.speed = speed;
+    start.state.bodyHeaveRate = speed * grade;
+    return start;
+  };
+
+  it('takes a tall edge at town speed without being thrown into the air', () => {
+    // A 25 cm edge at 13, 18 and 22 mph: a hop, where it used to fly half a meter to a meter up.
+    const edge: Ground = (_x, z) => (z > 12 ? 0.25 : 0);
+    for (const vehicle of [bronco, sedan])
+      for (const speed of [6, 8, 10]) {
+        let most = 0;
+        let steepest = 1;
+        const end = run(
+          vehicle.spec,
+          5,
+          (_time, state) => pull(state.speed < speed ? 0.5 : 0),
+          { groundHeight: edge },
+          rolling(speed),
+          (drive) => {
+            most = Math.max(most, daylight(drive, vehicle.spec, edge));
+            steepest = Math.min(steepest, upright(drive));
+          },
+        );
+        expect(end.transform.pos[2]).toBeGreaterThan(14);
+        expect(most).toBeLessThan(0.2);
+        expect(steepest).toBeGreaterThan(Math.cos((22 * Math.PI) / 180));
+      }
+  });
+
+  it('flies off a short ramp, and falls no faster than anything falls', () => {
+    // Five meters of ramp at 15 degrees: its struts are still closed from the foot of it as its
+    // front wheels leave the lip.
+    const ramp: Ground = (_x, z) => (z > 12 && z < 17 ? (z - 12) * 0.268 : 0);
+    let most = 0;
+    let falling = 0;
+    let hardest = 0;
+    run(
+      bronco.spec,
+      1.7,
+      () => pull(0.3),
+      { groundHeight: ramp },
+      rolling(14),
+      (drive) => {
+        const rate = drive.state.freeBody?.velocity[1] ?? drive.state.bodyHeaveRate ?? 0;
+        if (daylight(drive, bronco.spec, ramp) > 0) hardest = Math.max(hardest, falling - rate);
+        falling = rate;
+        most = Math.max(most, daylight(drive, bronco.spec, ramp));
+      },
+    );
+    expect(most).toBeGreaterThan(1);
+    // Held to its struts it was dragged down after the ramp's end at 10 m/s, in a tick or two.
+    expect(hardest).toBeLessThan(1);
+  });
+
+  it('is not struck by a hillside it is only running down', () => {
+    // Half a meter off a 1 in 3 slope, going down along it and turning over a little: it comes
+    // down on two wheels and a hub, and settles onto the other two.
+    const grade = -1 / 3;
+    const hill: Ground = (_x, z) => grade * z;
+    const start = rolling(14, grade);
+    start.transform = {
+      pos: [0, 0.5, 0],
+      rot: vehicleRotation(0, Math.atan(-grade), 0),
+    };
+    start.state.freeBody = { velocity: [0, 14 * grade, 14], omega: [0, 0, 1.5] };
+    start.state.grounded = false;
+    let steepest = 1;
+    const end = run(
+      bronco.spec,
+      2,
+      () => pull(0),
+      { groundHeight: hill },
+      start,
+      (drive) => {
+        const up = quatRotateVec3(drive.transform.rot, [0, 1, 0]);
+        steepest = Math.min(steepest, (up[1] - grade * up[2]) / Math.hypot(1, grade));
+      },
+    );
+    // Taken for level, the ground met it at 7 m/s and threw it onto its side wheels (34 degrees).
+    expect(end.impact).toBeLessThan(1.5);
+    expect(steepest).toBeGreaterThan(Math.cos((24 * Math.PI) / 180));
+  });
+
+  it('slides over a street edge on a hillside, at any angle, on its wheels and without a crash', () => {
+    for (const [gx, gz] of [
+      [0, 0],
+      [0.2, -0.25],
+      [0, -0.3],
+      [0.25, 0],
+    ] as const)
+      for (const angle of [30, 60, 90, 135])
+        for (const speed of [6, 9]) {
+          const ground: Ground = (x, z) => (z > 8 ? 0.2 : 0) + gx * x + gz * z;
+          // Sliding along +Z with its nose turned off the way it is going.
+          const yaw = (-angle * Math.PI) / 180;
+          const sin = Math.sin(yaw);
+          const cos = Math.cos(yaw);
+          const start = standing([0, 0, 0], yaw);
+          start.state.pitch = -Math.atan(gx * sin + gz * cos);
+          start.state.roll = Math.atan(gx * cos - gz * sin);
+          start.transform.rot = vehicleRotation(yaw, start.state.pitch, start.state.roll);
+          start.state.speed = speed * cos;
+          start.state.lateralSpeed = -speed * sin;
+          start.state.bodyHeaveRate = speed * gz;
+          const end = run(
+            bronco.spec,
+            4,
+            (time) => ({ ...pull(0), brake: time > 1, controlMode: 'sport' }),
+            { groundHeight: ground },
+            start,
+          );
+          const up = quatRotateVec3(end.transform.rot, [0, 1, 0]);
+          const lean = (up[1] - gx * up[0] - gz * up[2]) / Math.hypot(1, gx, gz);
+          expect(lean).toBeGreaterThan(0.95);
+          expect(end.impact).toBeLessThan(3);
+        }
   });
 });

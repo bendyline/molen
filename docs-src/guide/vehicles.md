@@ -250,7 +250,10 @@ without the tires' give it left the road for most of a second. A strut that was 
 has spent its travel: it opens again slowly, against several times its usual damping, instead of
 throwing the car off the road it has just been carried up (`wheelSpent`, present only while
 one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
-forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.
+forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14. The blow
+itself lifts that corner of the body at no more than half a meter a second, however fast the edge
+was met: the springs and tires carry the car up from there. Over a 25 cm edge at 15 to 30 km/h
+that is a lurch of 8 to 15°, with the whole car never more than about 10 cm clear of the ground.
 
 Each wheel follows the road under it on its tire, at about 12 Hz. Below about 35 km/h it climbs
 an edge over the ground it covers instead, about half a meter for most of a curb's height, so a
@@ -281,13 +284,16 @@ becomes a free rigid body, six degrees of freedom on the same four struts and ti
 - it is in the air: off a ledge, a ramp or a crest taken too fast;
 - one whole side of its wheels, or one end, has come off the road and the body has leaned
   past about 5° on the other pair;
+- the road has dropped out from under its struts, or leans away from the body further than they
+  reach: it falls from there as anything falls, and is not drawn down after the road;
 - the ground falls away ahead more steeply than `maxSlope` (the car goes over the edge, where
   it used to stop at it; a slope that steep rising ahead is still a barrier).
 
 Free, each wheel finds its own ground and pushes along the body's own up axis, the tires,
 differentials, brakes and controllers work as they did, and where no wheel reaches, the body
 meets the ground itself: on its sills, the corners of its roof and its bottomed wheels, with
-friction and very little bounce. What follows is not scripted:
+friction and very little bounce. The ground is met square to its own slope: a car running down a
+hill is not struck by it for the height it is losing. What follows is not scripted:
 
 - **A jump.** A car leaves a ramp with the climb the ramp gave it, flies a ballistic arc
   (the player's travel boost carries it four times as far), pitches nose-down off a ledge
@@ -298,6 +304,7 @@ friction and very little bounce. What follows is not scripted:
   fleet does on its own tires; every one slides first. The motorhomes, the box truck and the
   bus come closest (half the track over the height of mass is 0.68 to 0.8, on tires that
   hold 0.5 to 0.8 g), and go over with a little help: a side slope, or stickier tires.
+  Stability control works against it (see below).
 - **A tumble.** Down a bank it rolls and slides without gaining energy, and comes to rest on
   its wheels, its side or its roof.
 
@@ -355,7 +362,10 @@ rear-drive car without aids comes round on power. `tractionControl` (default on)
 engine off to hold the tires at their limit instead, and brakes a spinning inside wheel.
 `stabilityControl` (default on) watches the rear tires: when they slide past their peak it
 brakes the outside front wheel, which turns the car back into line, slows it and cuts the
-engine. `vehicleState.assist` reports how hard either is working, for a dashboard light. Set
+engine. It also stops a car tripping over its own tires: with both wheels of one side in the air it
+lets go of nearly half the grip of the other two, so a car sliding sideways goes on sliding on them
+instead of rolling over. `controlMode: 'direct'` has none of this, and there a slide across a slope
+can still turn a tall car over. `vehicleState.assist` reports how hard either is working, for a dashboard light. Set
 them to `false` for a car built without them. The handbrake suspends stability control so a
 handbrake turn still works.
 
@@ -574,7 +584,11 @@ steps out.
 A player's car handles as `sport` (see [Sport handling](#sport-handling)); the autopilot drives
 `assisted`. `mountEarthView({ handling: 'assisted' })`, the same option of `EarthVehicles`, or its
 `handling` field at any time, picks another, and an input that names a `controlMode` keeps it.
-World Explorer reads `?handling=assisted` or `direct`.
+The player switches with **G** while driving, from `sport` to `assisted` to `direct` and round
+again, at any speed. The Earth view says which with a `message` event and keeps the choice for every
+car after it; another host passes `NavigationInput.handling` to `switchHandling(presses)`, which
+returns the new mode, or undefined outside a car, and shows `vehicleHandlingLabel(mode)`.
+World Explorer also starts in the one `?handling=assisted` or `direct` names.
 
 Tires leave what they do on the ground: black rubber where they spin, lock or slide on pavement,
 tread tracks and scars on soft ground and snow, smoke off a sliding tire and dust off dry dirt,
@@ -896,8 +910,9 @@ the skateboard, the rider pushes off), **S** and **Space** brake, **A/D** steer 
 rider, which on a ridden machine is the same request), **V** changes view,
 and **R** steps off once stopped. None has powered reverse. Two more ride on runners over lying
 snow, `skis` and a `snowboard`, beside the `molen.entities.vehicle.snowmobile`: gravity moves
-them down a slope, and [Snow cover](snow.md#the-three-rides) describes them. The Earth view API
-accepts the full type ID:
+them down a slope, and [Snow cover](snow.md#the-three-rides) describes them. On those two **C**
+digs in to speed up, **Q/E** swing round a planted pole for a harder turn than **A/D**, and **Z**
+throws them across the way to slow down. The Earth view API accepts the full type ID:
 
 ```js
 view.setMode('drive', { vehicle: 'molen.entities.cycle.city_bicycle', force: true });
@@ -942,8 +957,9 @@ idles in first meanwhile. Let go, the planted feet stop it. `vehicleState.paddle
 (feet up) to 1 (feet down) and `vehicleState.paddleAngle` is the phase of the walk; brake lamps
 go out while the feet push. The rider pose walks a seated rider's two feet half a step apart
 beside the machine, coming down off a tall saddle as far as the legs need (`riding.afoot`), and a
-standing or sideways rider's rear foot, the front one keeping the deck. The stock bicycles,
-mopeds, scooters and motorcycles have it; boards, skis and the snowboard do not.
+standing or sideways rider's rear foot, the front one keeping the deck; a skier keeps both boots
+in the bindings and pushes off the poles. The stock bicycles, mopeds, scooters, motorcycles, skis
+and snowboard have it; the two skateboards do not.
 
 The driver seat is a pelvis anchor. `cycle.riderLean`, `handlebarPivot`, `grips`, `footrests` and
 optional `pedals` describe metric contact points in model space. The figures capability and

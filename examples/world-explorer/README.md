@@ -55,8 +55,9 @@ navigation display) shows the same map from the pilot's seat, zoomed out with yo
 two black stripes; full throttle in a bend steps a rear-drive car's tail out; **Shift** is the
 handbrake, for a quick turn round; **W** and **Space** together at a stand burn the rear tires.
 Grass, gravel, sand, mud and snow each grip, shake and mark in their own way.
-`?handling=assisted` keeps a car in line, `?handling=direct` takes every driver aid away, and
-`?tires=0` leaves no marks, smoke or dust.
+**G** switches how the car handles: sport, assisted (it keeps its line) and direct (no driver aids).
+`?handling=assisted` or `?handling=direct` starts in one of the others, and `?tires=0` leaves no
+marks, smoke or dust.
 
 **Living places** plays six scripted dioramas at registered geographic sites. Choose a place
 and press **Visit**, or open `?diorama=football`, `airport`, `little-league`, `fireworks`, `fair`
@@ -469,7 +470,9 @@ Press P on foot for a personal ride: a skateboard, an electric skateboard or a s
 scooter, set down a step ahead and boarded. Each press brings the next one; R steps off, and Q/E
 lean a ridden machine as A/D do. Standing
 on lying snow the bag holds skis, a snowboard and a snowmobile instead: point the skis downhill
-and they slide, A/D or Q/E carve, S or Space stops on the edges. `?ride=skis` (or `snowboard`,
+and they slide, A/D carve, Q/E plant a pole and turn harder, C digs the poles in to speed up (a
+boarder kicks), Z throws them across the way to slow down, S or Space stops on the edges, and S held
+on backs up. `?ride=skis` (or `snowboard`,
 `snowmobile`, `skateboard`…) with `navigation=walk` starts on one, so
 `?lat=46.822&lon=-121.728&yaw=1.57&navigation=walk&ride=skis&mode=human` opens on the Muir
 Snowfield of Mount Rainier, skis pointed down it. In regions

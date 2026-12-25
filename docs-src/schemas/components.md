@@ -14249,6 +14249,27 @@ Required: `kind`, `color`, `spec`, `visual`
               "description": "Sidecut radius in meters: on edge the runner carves a turn of this radius times the cosine of the lean. Absent, it turns as it is steered.",
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "dig": {
+              "description": "What the rider of a cycle on runners puts into vehicleInput.dig: double pushes of a skier's poles, or a boarder's kicks (cycle.kick). Absent: dig does nothing.",
+              "type": "object",
+              "properties": {
+                "force": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Push from a stand, newtons averaged over a push (about 220 on poles)."
+                },
+                "power": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "What the rider keeps up, watts: the push fades with speed."
+                }
+              },
+              "required": [
+                "force",
+                "power"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -15227,6 +15248,22 @@ Required: `throttle`, `steering`, `brake`
         "direct",
         "sport"
       ]
+    },
+    "dig": {
+      "description": "On skis or a snowboard with runners.dig: dig in to speed up while true. A skier pushes off both poles, a boarder kicks with the rear foot; a push once begun is finished.",
+      "type": "boolean"
+    },
+    "pivot": {
+      "description": "On skis or a snowboard: a harder turn than steering asks for, -1..1, right positive. The rider plants the pole (or a hand) on that side and swings round it, tighter and losing more speed; at a stand they step round on the spot. Turns by itself and adds to steering.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "skid": {
+      "description": "On skis or a snowboard: throw them across the way they are going and skid to slow down, 0..1. The way does not change.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
     }
   },
   "required": [
@@ -15431,6 +15468,93 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
     "paddleAngle": {
       "description": "Cycles with cycle.paddle: the phase of the rider's backward walk, radians.",
       "type": "number"
+    },
+    "stroke": {
+      "description": "On runners: phase of the hard push under way (vehicleInput.dig), a double push of the poles or a boarder's kick. Present only during one.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "plant": {
+      "description": "On runners: the hard turn being made round a planted pole or hand, -1 left to 1 right, eased. Present only while there is one.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "across": {
+      "description": "On runners: how far they are thrown across the way to scrub speed, -1 (tips left) to 1 (tips right), eased; 1 is 1.2 radians. yaw stays the way they are going. Present only while they are.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "poles": {
+      "description": "Skis: where the hands carry the poles while they work them. Present only then; the poles hang from the grips otherwise.",
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "object",
+          "properties": {
+            "reach": {
+              "minItems": 3,
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Meters the hand has moved from its grip: left, up and forward."
+            },
+            "tilt": {
+              "type": "number",
+              "description": "Radians the pole leans about the hand, its tip back positive."
+            },
+            "cant": {
+              "type": "number",
+              "description": "Radians the pole leans about the hand, its tip left positive."
+            }
+          },
+          "required": [
+            "reach",
+            "tilt",
+            "cant"
+          ],
+          "additionalProperties": false,
+          "description": "The pole in the left hand."
+        },
+        "right": {
+          "type": "object",
+          "properties": {
+            "reach": {
+              "minItems": 3,
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Meters the hand has moved from its grip: left, up and forward."
+            },
+            "tilt": {
+              "type": "number",
+              "description": "Radians the pole leans about the hand, its tip back positive."
+            },
+            "cant": {
+              "type": "number",
+              "description": "Radians the pole leans about the hand, its tip left positive."
+            }
+          },
+          "required": [
+            "reach",
+            "tilt",
+            "cant"
+          ],
+          "additionalProperties": false,
+          "description": "The pole in the right hand."
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
     },
     "lateralSpeed": {
       "description": "Sideways speed in meters per second, positive to the left: the slide.",

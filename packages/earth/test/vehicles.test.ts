@@ -1235,6 +1235,45 @@ it('adds the rider lean to the steering of a cycle and leaves a car alone', () =
   }
 });
 
+it('turns the rider lean into a hard turn on skis, and lets a dig through a held brake', () => {
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const input = () => vehicles.world.get(ridden, VehicleInput);
+    const ridden = vehicles.spawn('molen.entities.cycle.skis', [0, 0, 0], 0) as string;
+    expect(vehicles.pushingOff(true)).toBe(false);
+    expect(vehicles.board(ridden)).toBe(true);
+    // Beside the steering, not on top of it: Q/E is another turn than A/D here.
+    vehicles.update(1 / 60, { throttle: 0, steering: 0.25, brake: false }, 1);
+    expect(input()).toMatchObject({ steering: 0.25, pivot: 1 });
+    vehicles.update(1 / 60, { throttle: 0, steering: 0.25, brake: false }, 0);
+    expect(input()?.pivot).toBeUndefined();
+    // A resting vehicle's held brake lets go for a skier who digs in, until the push is done.
+    expect(vehicles.pushingOff()).toBe(false);
+    expect(vehicles.pushingOff(true)).toBe(true);
+    vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false, dig: true, skid: 0.5 });
+    expect(input()).toMatchObject({ dig: true, skid: 0.5 });
+    vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false, dig: true });
+    vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false });
+    expect(input()?.dig).toBeUndefined();
+    expect(vehicles.pushingOff()).toBe(true);
+    for (let i = 0; i < 90; i++)
+      vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false });
+    expect(vehicles.pushingOff()).toBe(false);
+    // Nothing else digs in.
+    expect(vehicles.exit()).toBeDefined();
+    const car = vehicles.spawn(SEDAN, [20, 0, 0], 0) as string;
+    expect(vehicles.board(car)).toBe(true);
+    expect(vehicles.pushingOff(true)).toBe(false);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
 describe('getting out of a crashed car', () => {
   /** Flat ground, and a tree at x 0, z 60: a trunk and a cone crown from `crownBase` up. */
   function grove(crownBase = 3): THREE.Group {
@@ -1665,6 +1704,33 @@ describe('driving for the feel of it', () => {
     steady.go(0.1, { throttle: 0.2 });
     expect(steady.vehicles.world.get(steady.id, VehicleInput)?.controlMode).toBe('assisted');
     steady.vehicles.dispose();
+  });
+
+  it('steps a car through its three ways of handling, and nothing else', () => {
+    const { vehicles, id, go } = garage();
+    const mode = () => vehicles.world.get(id, VehicleInput)?.controlMode;
+    // No press, no change.
+    expect(vehicles.switchHandling(0)).toBeUndefined();
+    expect(vehicles.carHandling).toBe('sport');
+    for (const next of ['assisted', 'direct', 'sport', 'assisted'] as const) {
+      expect(vehicles.switchHandling()).toBe(next);
+      // At any speed: the next step drives that way.
+      go(0.1, { throttle: 1 });
+      expect(mode()).toBe(next);
+    }
+    // Two presses in one frame are two steps.
+    expect(vehicles.switchHandling(2)).toBe('sport');
+    // On foot there is no car to switch.
+    vehicles.release();
+    expect(vehicles.carHandling).toBeUndefined();
+    expect(vehicles.switchHandling()).toBeUndefined();
+    expect(vehicles.handling).toBe('sport');
+    // A bicycle handles one way.
+    const bicycle = vehicles.spawn('molen.entities.cycle.city_bicycle', [20, 0, 0], 0) as string;
+    expect(vehicles.board(bicycle)).toBe(true);
+    expect(vehicles.carHandling).toBeUndefined();
+    expect(vehicles.switchHandling()).toBeUndefined();
+    vehicles.dispose();
   });
 
   it('leaves rubber behind a hard launch, beside the cars and not among them', () => {

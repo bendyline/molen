@@ -271,8 +271,11 @@ view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
   lock, and Space to jump. The camera is first person until the host gives the walker a body; then V
   switches to a camera behind it (see [Walking](#walking-place-pose-avatar-and-third-person)).
 - **drive**: while walking, press R (or `setMode('drive')`) next to a parked car to get in. W/S
-  drive, A/D steer (Q/E lean a cycle or a board the same way), Space brakes, V steps through the
-  cockpit, chase and flyby views (see **Flyby view** below), and R gets out. A car
+  drive, A/D steer (Q/E lean a cycle or a board the same way; [on skis](snow.md#the-three-rides)
+  they turn harder, C digs in to speed up and Z skids to slow down), Space brakes, V steps through the
+  cockpit, chase and flyby views (see **Flyby view** below), and R gets out. G switches how the car
+  handles, from [sport](vehicles.md#sport-handling) to assisted to direct and round again, and a
+  `message` event names the new one; the `handling` mount option sets the first. A car
   at rest with no throttle holds itself, even on a slope. Cars come from the entities content
   pack. `message` events explain when entering or leaving is blocked, for example "Move closer to
   the door". From any mode, `setMode('drive', { vehicle: true })` puts the viewer in a car in the
