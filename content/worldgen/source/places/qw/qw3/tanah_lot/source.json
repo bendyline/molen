@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tanah_lot",
+  "kind": "static-structure",
+  "title": "Tanah Lot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tanah_lot",
+        "output": "assets/places/qw/qw3/tanah_lot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c004aa996934b1b8323bad272483106ef9cb439aef7a4fcee351b9d04593532"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tanah_lot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

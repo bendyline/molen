@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_vernon",
+  "kind": "static-structure",
+  "title": "Mount Vernon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_vernon",
+        "output": "assets/places/dq/dqc/mount_vernon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7681b4783ab366c3f1b166d42ef26d1a297574b10bd5e5c5caa4ae883d762d5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_vernon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "id": "victoria_memorial_kolkata",
+  "planId": "victoria_memorial_kolkata",
+  "title": "Victoria Memorial",
+  "assetId": "molen.worldgen.structure.victoria_memorial_kolkata",
+  "wikidataId": "Q1356352",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 88.342551,
+    "latitude": 22.544963
+  },
+  "visualBrief": "The Victoria Memorial in Kolkata, a museum of white Makrana marble raised between 1906 and 1921 in memory of Queen Victoria to the design of William Emerson. Two long ranges with square domed towers on their corners stand either side of two courts closed by curved colonnades, and a dome on a ring of columns rises 56 m over the central hall to a bronze angel. It stands on a low terrace in the gardens at the south end of the Maidan.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tu/tun/victoria_memorial_kolkata/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_Kolkata,_West_Bengal_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_(Kolkata)-_Top_side_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_(Front_View),_Kolkata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kolkata_Victoria_Memorial_South_side.JPG",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_South_Side.jpg",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_Kolkata_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Victoria_memorial_Back_side.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_of_Victoria_Memorial,_Kolkata_in_January,_2015.JPG",
+    "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata"
+  ],
+  "dimensions": [
+    {
+      "fact": "338 by 228 ft (103 by 69.5 m), 184 ft (56 m) high; the central chamber 64 ft across; the Angel of Victory 16 ft tall; white Makrana marble, 1906 to 1921, by William Emerson",
+      "source": "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata"
+    },
+    {
+      "fact": "Outline with the four corner towers and the frontispieces of the two long fronts, 104 by 71 m to the towers and 79 m over the frontispieces",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Terrace 1.8 m, roof parapet of the ranges 16.6 m, frontispiece 23 m, corner towers 34 m with their domes, ring of columns round the drum 22 to 32 m, dome 45 m: scaled from a frontal picture of a long front on the published height and width",
+      "source": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_Kolkata,_West_Bengal_(1).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 9.2,
+    "anchor": [
+      88.342551,
+      22.544963
+    ],
+    "heading": -0.191986,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      88.3418928,
+      22.5444537,
+      88.3432092,
+      22.5454723
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -60,
+          -46
+        ],
+        [
+          60,
+          -46
+        ],
+        [
+          60,
+          46
+        ],
+        [
+          -60,
+          46
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Replaces the mapped memorial building."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tu/tun/victoria_memorial_kolkata/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.7
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "metal": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metalness": 0.4
+      },
+      "pave": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metalness": 0.4
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metalness": 0.4
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metalness": 0.4
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-front",
+      "position": [
+        40,
+        4,
+        -105
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "court-side",
+      "position": [
+        100,
+        14,
+        18
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "tower",
+      "position": [
+        68,
+        8,
+        -58
+      ],
+      "lookAt": [
+        46,
+        17,
+        -28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "dome",
+      "position": [
+        38,
+        40,
+        -40
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The building is drawn the same turned half round: both long fronts after the one seen straight on, both court sides after the one seen straight on.",
+    "The Angel of Victory and the marble groups over the frontispieces and round the dome are simple figures, not likenesses.",
+    "The halls inside are not modelled; the rear of the frontispiece arch is closed by a dark wall with three doors.",
+    "The statues in the garden, the memorial arch to the south, the gates and the lakes are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.25,
+      -1.2000000476837158,
+      -44.650001525878906
+    ],
+    "max": [
+      58.25,
+      56.79999923706055,
+      44.650001525878906
+    ]
+  },
+  "size": [
+    116.5,
+    57.99999928474426,
+    89.30000305175781
+  ],
+  "mesh": {
+    "triangles": 48625,
+    "vertices": 96141,
+    "materials": 5,
+    "bytes": 4047732,
+    "sha256": "sha256:ab5f893159358cc21662f8547549051c052a329786b0b7affcfba9b0394b35a6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

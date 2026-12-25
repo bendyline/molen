@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_bombonera",
+  "kind": "static-structure",
+  "title": "La Bombonera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_bombonera",
+        "output": "assets/places/69/69y/la_bombonera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24f4f185853c4fcd359df775c26024c210a32a50243204029a3628f6da88bf3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_bombonera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

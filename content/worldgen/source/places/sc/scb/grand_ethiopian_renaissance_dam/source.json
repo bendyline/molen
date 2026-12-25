@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_ethiopian_renaissance_dam",
+  "kind": "static-structure",
+  "title": "Grand Ethiopian Renaissance Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_ethiopian_renaissance_dam",
+        "output": "assets/places/sc/scb/grand_ethiopian_renaissance_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a8d0b34ee1448008761a33d4b874d9021235eaefd04eeff9293df77fb1d4386"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_ethiopian_renaissance_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "id": "national_museum_of_china",
+  "planId": "national_museum_of_china",
+  "title": "National Museum of China",
+  "assetId": "molen.worldgen.structure.national_museum_of_china",
+  "wikidataId": "Q1074318",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.3952,
+    "latitude": 39.9037063
+  },
+  "visualBrief": "The National Museum of China on the east side of Tiananmen Square: the stone building of 1959, one of the Ten Great Buildings, with its open gate of twelve square piers between two pylons, red drape, wreath and star, tall windows between pilasters and glazed orange eaves; inside its wings stand the glass halls of 2011 (gmp) under broad stepped bronze roofs on white brackets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wx/wx4/national_museum_of_china/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/National_Museum_of_China",
+    "https://commons.wikimedia.org/wiki/File:Forbidden_City_View_of_National_Museum_(9862956853).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_China,_Beijing.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_del_Museo_Nacional_de_China_-_2026_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:20200110_National_Museum_of_China-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_China_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_del_Museo_Nacional_de_China_-_2026_-_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_China_(54137045840).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_China_and_building_of_Ministry_of_Public_Security_from_Gate_of_Heavenly_Peace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Beijing_(November_2016)_-_067.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corner_of_facade_of_National_Museum_of_China.jpg",
+    "https://commons.wikimedia.org/wiki/File:Beijing-Nationalmuseum-04-2012-gje.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Front 313 m long, 40 m high, 149 m deep in the plan of 1959; new halls by gmp reopened in 2011",
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_China"
+    },
+    {
+      "fact": "Plans of the gate, pylons, wings, side porticoes, new halls and their skylights (mapped building parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Eave of the wings 27 m, gate 30 m, its parapet 33 m, new hall roofs 35.6 and 41.3 m: read off the photographs by the 40 m of the pylons and the mapped plan",
+      "source": "https://commons.wikimedia.org/wiki/File:20200110_National_Museum_of_China-3.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 48.5,
+    "anchor": [
+      116.3952,
+      39.9037063
+    ],
+    "heading": -1.544616,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      116.3940701,
+      39.9021036,
+      116.396703,
+      39.9053055
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -176,
+          -68
+        ],
+        [
+          -160.5,
+          -68
+        ],
+        [
+          -160.5,
+          -78
+        ],
+        [
+          -129.5,
+          -78
+        ],
+        [
+          -129.5,
+          -125
+        ],
+        [
+          129.5,
+          -125
+        ],
+        [
+          129.5,
+          -78
+        ],
+        [
+          160.5,
+          -78
+        ],
+        [
+          160.5,
+          -68
+        ],
+        [
+          176,
+          -68
+        ],
+        [
+          176,
+          83
+        ],
+        [
+          58,
+          83
+        ],
+        [
+          58,
+          95
+        ],
+        [
+          -58,
+          95
+        ],
+        [
+          -58,
+          83
+        ],
+        [
+          -176,
+          83
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/8607825",
+    "notes": "The axis of the gate is the middle of the mapped front; +Z runs west to Tiananmen Square. Y = 0 is the ground at 48.5 m, graded level in terrain/site-grades.json with the square beside it: the elevation data here holds the buildings themselves."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wx/wx4/national_museum_of_china/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "tile_glazed",
+        "roughness": 0.5
+      },
+      "bronze": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-square",
+      "position": [
+        -90,
+        10,
+        220
+      ],
+      "lookAt": [
+        0,
+        18,
+        60
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -190,
+        130,
+        220
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "gate",
+      "position": [
+        20,
+        4,
+        112
+      ],
+      "lookAt": [
+        0,
+        20,
+        68
+      ],
+      "fov": 60
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -250,
+        14,
+        60
+      ],
+      "lookAt": [
+        -150,
+        14,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The two halves of the plan are drawn alike; the mapped parts differ by one or two metres between north and south.",
+    "The back and the roofs of the lower ring on the east side have no open photograph: windows there repeat the north side.",
+    "The name on the pylon stands as plain bars, and the pictures of the drape, frieze and shields are simplified; banners, exhibition posters and the sculptures in front are left out.",
+    "Rooms, stairs and the forecourt paving behind the gate are plain; doors are closed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -173.89999389648438,
+      -1.2000000476837158,
+      -122
+    ],
+    "max": [
+      173.89999389648438,
+      42.5,
+      92.5
+    ]
+  },
+  "size": [
+    347.79998779296875,
+    43.700000047683716,
+    214.5
+  ],
+  "mesh": {
+    "triangles": 17459,
+    "vertices": 34919,
+    "materials": 5,
+    "bytes": 1469840,
+    "sha256": "sha256:00b416d760ce8bee8ac0e14321fdd0102fc5d6352d02fc7af323c9ea844e712c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

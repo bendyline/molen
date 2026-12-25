@@ -1,0 +1,325 @@
+{
+  "id": "national_air_and_space_museum",
+  "planId": "national_air_and_space_museum",
+  "title": "National Air and Space Museum",
+  "assetId": "molen.worldgen.structure.national_air_and_space_museum",
+  "wikidataId": "Q752669",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.019838,
+    "latitude": 38.888139
+  },
+  "visualBrief": "The Smithsonian's National Air and Space Museum on the National Mall (Gyo Obata of HOK, 1976), as renewed between 2018 and 2026: four plain blocks clad in new pale stone, each with one long slot under the roof line, glass halls between them under saw-tooth skylights, three stone boxes floating over the glazed ground floor on Independence Avenue, and the white wing-shaped canopy of the new entrance on the Mall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_air_and_space_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://docs.overturemaps.org/attribution/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/National_Air_and_Space_Museum",
+    "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_(55256212753).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_viewed_from_across_Independence_Avenue,_December_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_-_2024_Construction_(53840041116).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_(2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:2014-04-04-National-Air-and-Space-Museum-Washington-DC.jpg",
+    "https://commons.wikimedia.org/wiki/File:02638-National-Air-and-Space-Museum_(27207089402).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 208.5 by 68.4 m, turned 0.95 degrees; blocks 25.5 m wide with halls of 35.5 m between them",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the terrace at 5.85 m: blocks 24.7 m, glass halls 19.2-20.1 m, spine 23.5 m, southern boxes 19.3 m, end skylights 23.2-24.2 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Canopy 54.6 m from tip to tip; crest 10.6 m, valleys 3.3 m, tips 6.3 m, back corners 1 m over the terrace; slots 18.65-21.6 m up, 22.4 m wide",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_(55256212753).jpg"
+    },
+    {
+      "fact": "Curtain wall in panes of about 1.5 by 3 m; floating boxes 3.6 m clear of the terrace",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Air_and_Space_Museum_-_2024_Construction_(53840041116).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.85,
+    "anchor": [
+      -77.019838,
+      38.888139
+    ],
+    "heading": 0.016581,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0210517,
+      38.887813,
+      -77.0186221,
+      38.8885975
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -104.6,
+          -34.8
+        ],
+        [
+          -26.2,
+          -34.8
+        ],
+        [
+          -27.5,
+          -50.5
+        ],
+        [
+          27.9,
+          -50.5
+        ],
+        [
+          26.2,
+          -34.8
+        ],
+        [
+          104.8,
+          -34.8
+        ],
+        [
+          104.8,
+          34.5
+        ],
+        [
+          -104.6,
+          34.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/16159112",
+    "notes": "-Z faces the National Mall, +X runs east. Y = 0 is the terrace round the building; walls and platforms go down 3 m, the land falls about 1.3 m to Jefferson Drive and to Independence Avenue."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_air_and_space_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mall-entrance",
+      "position": [
+        -12,
+        3,
+        -105
+      ],
+      "lookAt": [
+        0,
+        9,
+        -30
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northwest-above",
+      "position": [
+        -190,
+        75,
+        -130
+      ],
+      "lookAt": [
+        -10,
+        5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "independence-avenue",
+      "position": [
+        150,
+        12,
+        95
+      ],
+      "lookAt": [
+        20,
+        10,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-end",
+      "position": [
+        -160,
+        14,
+        35
+      ],
+      "lookAt": [
+        -90,
+        10,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The sculptures in front of both doors (Ad Astra by Richard Lippold and Continuum by Charles O. Perry) and Delta Solar are in copyright and are left out, plinths included.",
+    "The Bezos Learning Center under construction at the east end, and the site of the restaurant taken down in 2022, are left empty.",
+    "Heights and skylights on the roof are those of 2014; the renewal kept the building's form but may have changed plant on the roof.",
+    "The lettering, plants, bollards and rails are left out; the glass is one dark tone with no view into the halls."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -104.26499938964844,
+      -3.049999952316284,
+      -53.400001525878906
+    ],
+    "max": [
+      104.26499938964844,
+      25.600000381469727,
+      45.400001525878906
+    ]
+  },
+  "size": [
+    208.52999877929688,
+    28.65000033378601,
+    98.80000305175781
+  ],
+  "mesh": {
+    "triangles": 16000,
+    "vertices": 32144,
+    "materials": 4,
+    "bytes": 1351996,
+    "sha256": "sha256:3c49f0c8182c25ec16b95f8d695d3a979208bdcaf9dbaf482429c2d4aaf2479d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

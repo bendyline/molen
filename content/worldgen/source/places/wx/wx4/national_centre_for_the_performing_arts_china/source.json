@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_centre_for_the_performing_arts_china",
+  "kind": "static-structure",
+  "title": "National Centre for the Performing Arts (China)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_centre_for_the_performing_arts_china",
+        "output": "assets/places/wx/wx4/national_centre_for_the_performing_arts_china/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cfbdfef5691d5521e43450a8b2086682d5dbee429245021a78770aaf86a83a1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_centre_for_the_performing_arts_china",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

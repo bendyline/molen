@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_colon",
+  "kind": "static-structure",
+  "title": "Teatro Colón",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_colon",
+        "output": "assets/places/69/69y/teatro_colon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8a9eeb41e72db716760ca4678cf3ad02c9fd8033fb086f57ad18cd79c643eb5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teatro_colon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

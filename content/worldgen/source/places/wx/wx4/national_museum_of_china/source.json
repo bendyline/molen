@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_china",
+  "kind": "static-structure",
+  "title": "National Museum of China",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_china",
+        "output": "assets/places/wx/wx4/national_museum_of_china/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00b416d760ce8bee8ac0e14321fdd0102fc5d6352d02fc7af323c9ea844e712c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_china",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

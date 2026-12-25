@@ -1,0 +1,403 @@
+{
+  "id": "somnath_temple",
+  "planId": "somnath_temple",
+  "title": "Somnath Temple",
+  "assetId": "molen.worldgen.structure.somnath_temple",
+  "wikidataId": "Q1143887",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 70.4012495,
+    "latitude": 20.8880025
+  },
+  "visualBrief": "The Somnath Temple at Prabhas Patan as rebuilt from 1950 in the Chaulukya manner of western India: three stepped, diamond-shaped bodies in a row above a level garden by the sea. The curved spire over the sanctum rises from a cluster of smaller spires to a gold pot, with a tall flagstaff and red flag beside it; the closed middle hall and the open two-storey front hall carry stepped roofs set with stone bells, with pillared porches, carved balcony walls and marble steps. The Digvijay gate with its three small pyramids stands to the north-east.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/te/ted/somnath_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://commons.wikimedia.org/wiki/File:Somanath_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:Somanath_mandir_(cropped).jpg",
+    "https://commons.wikimedia.org/wiki/File:%22Aerial_view_of_Somnath_temple_01,_Prabhas_Patan_Gujarat.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22Aerial_view_of_Somnath_temple_02,_Prabhas_Patan_Gujarat.jpg",
+    "https://commons.wikimedia.org/wiki/File:Somnath_Temple_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_of_Somnath,_Guj.jpg",
+    "https://commons.wikimedia.org/wiki/File:Somnath_Temple_morning_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moonset_at_Somnath_Temple.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Three joined diamonds, 66.4 m long in all: sanctum 29.3 m across the corners, middle hall 36.3 m, front hall 32.3 m; gate 26 by 20 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Top of the gold pot about 45 m, spire neck 41 m, flagstaff about 53 m, both hall roofs about 22 m, first eave 7 m, second eave 11 m: from a camera solved on one photograph against five corners of the mapped plan (7 px rms in a 1102 px picture)",
+      "source": "https://commons.wikimedia.org/wiki/File:Somanath_Temple.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 17.4,
+    "anchor": [
+      70.4012495,
+      20.8880025
+    ],
+    "heading": -0.010472,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      70.4008938,
+      20.8878013,
+      70.4018491,
+      20.8884854
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -37,
+          -0.3
+        ],
+        [
+          -18.6,
+          -18.7
+        ],
+        [
+          -12.6,
+          -13
+        ],
+        [
+          -3.4,
+          -23
+        ],
+        [
+          8,
+          -11.6
+        ],
+        [
+          16.9,
+          -20.3
+        ],
+        [
+          37.2,
+          0
+        ],
+        [
+          16.9,
+          20.3
+        ],
+        [
+          7.6,
+          11.2
+        ],
+        [
+          -3.4,
+          22.4
+        ],
+        [
+          -12.8,
+          12.6
+        ],
+        [
+          -18.6,
+          18.2
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -37,
+            -0.3
+          ],
+          [
+            -18.6,
+            -18.7
+          ],
+          [
+            -12.6,
+            -13
+          ],
+          [
+            -3.4,
+            -23
+          ],
+          [
+            8,
+            -11.6
+          ],
+          [
+            16.9,
+            -20.3
+          ],
+          [
+            37.2,
+            0
+          ],
+          [
+            16.9,
+            20.3
+          ],
+          [
+            7.6,
+            11.2
+          ],
+          [
+            -3.4,
+            22.4
+          ],
+          [
+            -12.8,
+            12.6
+          ],
+          [
+            -18.6,
+            18.2
+          ]
+        ],
+        [
+          [
+            32,
+            -54
+          ],
+          [
+            61.8,
+            -54
+          ],
+          [
+            61.8,
+            -30.8
+          ],
+          [
+            32,
+            -30.8
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Replaces the mapped temple and the mapped gate; the small buildings between them stay."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/te/ted/somnath_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.6
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.65
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-side",
+      "position": [
+        12,
+        14,
+        72
+      ],
+      "lookAt": [
+        -4,
+        17,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-hall-northeast",
+      "position": [
+        57,
+        15,
+        -19
+      ],
+      "lookAt": [
+        8,
+        12,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "gate-and-temple",
+      "position": [
+        98,
+        16,
+        -46
+      ],
+      "lookAt": [
+        20,
+        14,
+        -22
+      ],
+      "fov": 48
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -55,
+        60,
+        75
+      ],
+      "lookAt": [
+        0,
+        12,
+        -10
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The trident on the flagstaff is drawn about half again its real width and with four outer prongs, so that it reads as a trident from every side; the board under it is drawn smaller than it is.",
+    "No published height was found in an open source; the heights are photogrammetric estimates from one picture, good to about 1.5 m at the top of the spire and 0.7 m at the eaves.",
+    "The steps of the plan (four to a side) and the widths of the porches are read from photographs and set round the mapped diamonds, whose straight sides run through the middle of the real steps.",
+    "Statues, niches, relief groups and column carving are plain blocks; the two later box shafts beside the middle porches, scaffolding and railings are left out.",
+    "The gate is drawn from its east front; its west front mirrors it and its sides are plain. The mapped outbuildings, the arcades of the garden and the old platform west of the sanctum are not modelled.",
+    "Colours are taken from daylight pictures; the temple is often shown floodlit in yellow."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.900001525878906,
+      -1.5,
+      -52.29999923706055
+    ],
+    "max": [
+      60,
+      53.400001525878906,
+      21.200000762939453
+    ]
+  },
+  "size": [
+    92.9000015258789,
+    54.900001525878906,
+    73.5
+  ],
+  "mesh": {
+    "triangles": 31187,
+    "vertices": 65951,
+    "materials": 4,
+    "bytes": 2751172,
+    "sha256": "sha256:799840bc4c9720dddfb1a6d3dfa0424e1390c2307a1e2625b02a70b9c2a98ac6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "id": "minar_e_pakistan",
+  "planId": "minar_e_pakistan",
+  "title": "Minar-e-Pakistan",
+  "assetId": "molen.worldgen.structure.minar_e_pakistan",
+  "wikidataId": "Q996962",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.3094707,
+    "latitude": 31.5925045
+  },
+  "visualBrief": "The Minar-e-Pakistan in Lahore marks the place where the Lahore Resolution, the call for separate Muslim states in British India, was passed in March 1940. Finished in 1968 to the design of Nasreddin Murat-Khan, the tower rises 62 m on ten white ribs out of a flower of ten concrete petals. It stands on a five-pointed star of red stone between two crescent pools, on stone platforms that run from rough blocks at the foot to polished marble at the top.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tt/tts/minar_e_pakistan/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://commons.wikimedia.org/wiki/File:Top_Aerial_View_of_Minar_e_Pakistan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_by_ZILL_NIAZI_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_by_ZILL_NIAZI_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minar_e_Pakistan_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_(34977).jpg",
+    "https://commons.wikimedia.org/wiki/File:Inside_View_of_Minar-e-Pakistan_-_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minar_e_Pakistan_2025-02-13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_View_of_Minar-e-Pakistan.JPG",
+    "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_2011.JPG",
+    "https://en.wikipedia.org/wiki/Minar-e-Pakistan"
+  ],
+  "dimensions": [
+    {
+      "fact": "Base about 8 m above the ground and the tower 62 m on it, about 70 m in all; petals 9 m high; the whole 97.5 m across; four platforms; reinforced concrete with stone and marble, small steel dome",
+      "source": "https://en.wikipedia.org/wiki/Minar-e-Pakistan"
+    },
+    {
+      "fact": "Middle of the tower, the round walk about 51 m from it, the two straight sides that meet in the south corner, and the walks from the north-east and south-west",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Round terrace 24.4 m in radius, crescent pools out to 31.9 m, upper platform 38 m, star points 24 m, feet of the ten legs 11.8 m, bridges, steps and their directions: measured in a picture taken straight down, on the published width of the whole",
+      "source": "https://commons.wikimedia.org/wiki/File:Top_Aerial_View_of_Minar_e_Pakistan.jpg"
+    },
+    {
+      "fact": "Galleries at 41.5 and 49.5 m, lantern 51 to 58 m, dome 60.5 m, bands and floors between the ribs, outline of legs, petals and shaft: scaled from a frontal picture on the published 62 m, allowing for the camera looking up",
+      "source": "https://commons.wikimedia.org/wiki/File:Minar_e_Pakistan_2021.jpg"
+    },
+    {
+      "fact": "Heights of the platforms, 2 m, 1.3 m, 1.9 m and 0.5 m from the walk to the star: from an oblique aerial picture and the number of steps, 6 m in all",
+      "source": "https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_by_ZILL_NIAZI_3.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 210.5,
+    "anchor": [
+      74.3094707,
+      31.5925045
+    ],
+    "heading": 0.05236,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      74.30885,
+      31.5917676,
+      74.3100837,
+      31.5930341
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -56,
+          -56
+        ],
+        [
+          56,
+          -56
+        ],
+        [
+          56,
+          42
+        ],
+        [
+          20,
+          82
+        ],
+        [
+          0,
+          82
+        ],
+        [
+          -56,
+          42
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Replaces the mapped tower; the platforms were not mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tt/tts/minar_e_pakistan/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "white": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.75
+      },
+      "shell": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "pave": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "steel": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metalness": 0.5
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "white": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "shell": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metalness": 0.5
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "white": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "shell": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metalness": 0.5
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "white": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "shell": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "pave": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "steel": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metalness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-east",
+      "position": [
+        120,
+        60,
+        -10
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-corner",
+      "position": [
+        12,
+        7,
+        118
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "flower",
+      "position": [
+        -22,
+        12,
+        26
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "top",
+      "position": [
+        16,
+        60,
+        22
+      ],
+      "lookAt": [
+        0,
+        56,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The platforms add up to 6 m under the star and the model is 68 m high; the published 8 m and 70 m could not be found in the pictures.",
+    "The inscriptions on the drum and the lattice of the vault are left out; the stair in the core is a plain winding band.",
+    "The crescent pools are drawn dry with their green and red stone floors, as the aerial pictures show them.",
+    "The garden, the pond and the paths stay as the World draws them."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -54,
+      -1.2000000476837158,
+      -54
+    ],
+    "max": [
+      54,
+      68.05000305175781,
+      78.82542419433594
+    ]
+  },
+  "size": [
+    108,
+    69.25000309944153,
+    132.82542419433594
+  ],
+  "mesh": {
+    "triangles": 19628,
+    "vertices": 39514,
+    "materials": 5,
+    "bytes": 1661176,
+    "sha256": "sha256:3c89df863ac746502abf2257064d2a403a44d766a915b05e1e9f690a7dd5e94d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

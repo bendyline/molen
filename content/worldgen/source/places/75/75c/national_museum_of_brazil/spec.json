@@ -1,0 +1,370 @@
+{
+  "id": "national_museum_of_brazil",
+  "planId": "national_museum_of_brazil",
+  "title": "National Museum of Brazil",
+  "assetId": "molen.worldgen.structure.national_museum_of_brazil",
+  "wikidataId": "Q1850416",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.226149,
+    "latitude": -22.905663
+  },
+  "visualBrief": "The National Museum of Brazil in the Paço de São Cristóvão, the former imperial palace in the Quinta da Boa Vista in Rio de Janeiro: two projecting wings, a middle of three granite doors under tall arched windows and a pediment, iron balconies along two floors, cream pilasters on yellow plaster, and a balustrade with white statues, over tiled ranges round two courts. The palace burned out on 2 September 2018; the entrance block stands here as restored in 2022.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/75/75c/national_museum_of_brazil/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/National_Museum_of_Brazil",
+    "https://commons.wikimedia.org/wiki/File:26012018-DJI_0500.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_(Rio_de_Janeiro)_DJI_0508-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_(Rio_de_Janeiro)_DJI_0516-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909141158.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909142042.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909143434.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909141910.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909142058.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909143136.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909143257.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909143821.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_-_Rio_de_Janeiro_-_20220909142126.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museu_Nacional_,_Rio_de_Janeiro_donation_01.jpg",
+    "https://www.openstreetmap.org/relation/11926476"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the palace (74 m wide, 106 m deep), its wings and set-backs",
+      "source": "https://www.openstreetmap.org/relation/11926476"
+    },
+    {
+      "fact": "First balcony 4.6 m, second 12 m, cornice 18.2 m, balustrade 19.7 m, top of the pediment 21.2 m, ridges behind 22 to 24.6 m: fitted from an aerial photograph with the mapped plan",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_Nacional_(Rio_de_Janeiro)_DJI_0508-1.jpg"
+    },
+    {
+      "fact": "Number, spacing and size of the windows of the entrance fronts, and the layout of the roofs: read in the same photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Museu_Nacional_(Rio_de_Janeiro)_DJI_0508-1.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 28.5,
+    "anchor": [
+      -43.226149,
+      -22.905663
+    ],
+    "heading": 1.775,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -43.227065,
+      -22.9061771,
+      -43.2257513,
+      -22.9052694
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -40.2,
+          -87.6
+        ],
+        [
+          40.2,
+          -87.6
+        ],
+        [
+          40.2,
+          21.6
+        ],
+        [
+          -40.2,
+          21.6
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -40.2,
+            -87.6
+          ],
+          [
+            40.2,
+            -87.6
+          ],
+          [
+            40.2,
+            21.6
+          ],
+          [
+            -40.2,
+            21.6
+          ]
+        ],
+        [
+          [
+            -23.4,
+            29.4
+          ],
+          [
+            23.4,
+            29.4
+          ],
+          [
+            23.4,
+            36.8
+          ],
+          [
+            -23.4,
+            36.8
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/11926476",
+    "notes": "+Z is the entrance front towards the garden (east, heading 101.7 degrees), +X north. Y = 0 is the forecourt, about 28.5 m above sea level. The forecourt road between the front and the garden balustrade stays the map's own."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/75/75c/national_museum_of_brazil/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 7,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.16
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "entrance-front",
+      "position": [
+        -28,
+        16,
+        95
+      ],
+      "lookAt": [
+        0,
+        9,
+        8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "garden-balustrade",
+      "position": [
+        10,
+        2.2,
+        50
+      ],
+      "lookAt": [
+        2,
+        9,
+        12
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        70,
+        62,
+        75
+      ],
+      "lookAt": [
+        0,
+        8,
+        -25
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rear",
+      "position": [
+        -75,
+        50,
+        -140
+      ],
+      "lookAt": [
+        0,
+        8,
+        -40
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The entrance block is drawn as its outside was finished in 2022. The ranges behind it were still being rebuilt in the newest open photographs; their roofs are drawn as they stood in January 2018, which the rebuilding repeats, and their side and rear walls and windows are estimated.",
+    "Heights are read from one aerial photograph with a fitted camera, to about 0.7 m.",
+    "The plan is made symmetrical; the mapped wings differ by up to 0.6 m.",
+    "The statues on the balustrade are plain standing figures; reliefs in the blind arches and the ironwork of the balconies are simplified.",
+    "Scaffolding, hoardings, banners and the trees of the garden court are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.599998474121094,
+      -1.600000023841858,
+      -87.25
+    ],
+    "max": [
+      39.599998474121094,
+      24.776668548583984,
+      36.2599983215332
+    ]
+  },
+  "size": [
+    79.19999694824219,
+    26.376668572425842,
+    123.5099983215332
+  ],
+  "mesh": {
+    "triangles": 27252,
+    "vertices": 52888,
+    "materials": 5,
+    "bytes": 2234160,
+    "sha256": "sha256:faaec675e4b2b623046d53c4a5959c45238e01718d8f04a1c2a53db92ea1500d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

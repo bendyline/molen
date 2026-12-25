@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kashi_vishwanath_temple",
+  "kind": "static-structure",
+  "title": "Kashi Vishwanath Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kashi_vishwanath_temple",
+        "output": "assets/places/tu/tu7/kashi_vishwanath_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1e6b40375d583e2bbd2b29af219b882072390d125be7061902befed78190926"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kashi_vishwanath_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

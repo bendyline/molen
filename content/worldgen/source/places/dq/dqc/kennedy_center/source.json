@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kennedy_center",
+  "kind": "static-structure",
+  "title": "Kennedy Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kennedy_center",
+        "output": "assets/places/dq/dqc/kennedy_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:291c860a030c6da1c9a296777f9b2c992c2f433d645a799fd4d6d6bae2534bd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kennedy_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

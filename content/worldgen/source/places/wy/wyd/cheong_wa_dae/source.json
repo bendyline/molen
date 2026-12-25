@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cheong_wa_dae",
+  "kind": "static-structure",
+  "title": "Cheong Wa Dae",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cheong_wa_dae",
+        "output": "assets/places/wy/wyd/cheong_wa_dae/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a204fff2ade7552fe9305b58ca8aad615e5112728ba69377656c37c9fb8caf51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cheong_wa_dae",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_cathedral_of_romania",
+  "kind": "static-structure",
+  "title": "National Cathedral of Romania",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_cathedral_of_romania",
+        "output": "assets/places/sx/sxf/national_cathedral_of_romania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13fc477f58b06d199ab096223699e0661120c492cb9358e8f0fde4ffdcb4d0fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_cathedral_of_romania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

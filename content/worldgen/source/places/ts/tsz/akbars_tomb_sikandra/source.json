@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.akbars_tomb_sikandra",
+  "kind": "static-structure",
+  "title": "Akbar's Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.akbars_tomb_sikandra",
+        "output": "assets/places/ts/tsz/akbars_tomb_sikandra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d06a374d57428a4144679b052153ffc5ffdc43c71815bafcf875ff4a27f2ed4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "akbars_tomb_sikandra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

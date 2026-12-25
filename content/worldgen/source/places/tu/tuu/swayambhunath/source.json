@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swayambhunath",
+  "kind": "static-structure",
+  "title": "Swayambhunath",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swayambhunath",
+        "output": "assets/places/tu/tuu/swayambhunath/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e5ab414e303092f6074bff73ca63dfa4a8c5c71049b5bf220cb25c4c22ffe9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swayambhunath",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

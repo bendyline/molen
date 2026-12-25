@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.water_cube",
+  "kind": "static-structure",
+  "title": "Water Cube",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.water_cube",
+        "output": "assets/places/wx/wx4/water_cube/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f25b2fab479185018d12bec7cbd38458a53819317fdc921a9c54e0fba0991fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "water_cube",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

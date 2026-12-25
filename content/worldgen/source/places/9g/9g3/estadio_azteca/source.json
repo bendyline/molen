@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_azteca",
+  "kind": "static-structure",
+  "title": "Estadio Azteca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_azteca",
+        "output": "assets/places/9g/9g3/estadio_azteca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:692d3a7894ebe3754f7b7c68af5601d527670283398510fac54c64f9a2c98ee2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "estadio_azteca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

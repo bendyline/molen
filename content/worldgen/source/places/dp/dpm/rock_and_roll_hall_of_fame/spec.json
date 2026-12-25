@@ -1,0 +1,301 @@
+{
+  "id": "rock_and_roll_hall_of_fame",
+  "planId": "rock_and_roll_hall_of_fame",
+  "title": "Rock and Roll Hall of Fame",
+  "assetId": "molen.worldgen.structure.rock_and_roll_hall_of_fame",
+  "wikidataId": "Q179191",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.695694,
+    "latitude": 41.508577
+  },
+  "visualBrief": "The Rock and Roll Hall of Fame on Cleveland's North Coast Harbor: a white tower standing in the water with two nested glass tents leaning on it from the plaza. A round hall on a single concrete column hangs on one side, the skewed box of the theater flies out over the harbor on the other, and a white terrace crosses the tower's north face, all in white metal panels.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dpm/rock_and_roll_hall_of_fame/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Rock_and_Roll_Hall_of_Fame",
+    "https://commons.wikimedia.org/wiki/File:Iconic_Architecture-_Rock_and_Roll_Hall_of_Fame_Exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Facade_of_Rock_%26_Roll_Hall_of_Fame_and_Museum,_Cleveland_(by_Adam_Jones).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rock_%26_Roll_Hall_of_Fame_(51155667653).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rock_%26_Roll_Hall_of_Fame_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lake_Erie_Coastal_Ohio_Trail_-_Rock_and_Roll_Hall_of_Fame_and_Museum_-_NARA_-_7719854.jpg",
+    "https://commons.wikimedia.org/wiki/File:North_Coast_Harbor_2025-12-13_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clouds_next_to_the_Rock_and_Roll_Hall_of_Fame_-_Flickr_-_Jason_Pratt.jpg",
+    "https://commons.wikimedia.org/wiki/File:Morning_Light_on_the_Rock_Hall_(8849058137).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the harbor quay level: plaza 7.1 m, tower 50.5 m and 20 m square, apex of the front tent 40.8 m, theater roof up to 35 m, round hall 15.2 to 21.6 m with its drum to 30 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Front slopes of the glass tents fall 45 degrees from the tower to the plaza",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Designed by I. M. Pei, opened in 1995",
+      "source": "https://en.wikipedia.org/wiki/Rock_and_Roll_Hall_of_Fame"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 174.96,
+    "anchor": [
+      -81.695694,
+      41.508577
+    ],
+    "heading": -0.176278,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -81.6959209,
+      41.5080458,
+      -81.6950373,
+      41.5089851
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -22.6,
+          -26
+        ],
+        [
+          -6,
+          -45
+        ],
+        [
+          47.5,
+          -45.5
+        ],
+        [
+          47.5,
+          51.5
+        ],
+        [
+          14,
+          53.8
+        ],
+        [
+          -7.6,
+          49
+        ],
+        [
+          -12.6,
+          12
+        ],
+        [
+          -12.6,
+          -3
+        ],
+        [
+          -22.6,
+          -19
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Origin on the tower axis; +X looks to the plaza, -X over the harbor. Y = 0 is 175.0 m, about 1.7 m over the harbor water the World draws; the plaza is at Y = 7.1. Tower and column go 5 m below Y = 0 into the water."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dpm/rock_and_roll_hall_of_fame/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-plaza",
+      "position": [
+        120,
+        20,
+        55
+      ],
+      "lookAt": [
+        10,
+        20,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-side",
+      "position": [
+        25,
+        14,
+        -120
+      ],
+      "lookAt": [
+        5,
+        20,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "harbor",
+      "position": [
+        -110,
+        16,
+        -25
+      ],
+      "lookAt": [
+        0,
+        22,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "round-hall",
+      "position": [
+        -35,
+        10,
+        95
+      ],
+      "lookAt": [
+        6,
+        20,
+        25
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The building as it stood before the extension toward the science center: that part is left out.",
+    "The red letters on the plaza, banners, the summer stage and its tent, and the roof plant in the tower are left out.",
+    "The glass is drawn as solid dark panes with its bars; the space frame behind it is only hinted at.",
+    "The height of the undersides over the water is estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.600000381469727,
+      -5,
+      -44.099998474121094
+    ],
+    "max": [
+      46,
+      50.5,
+      51.7599983215332
+    ]
+  },
+  "size": [
+    66.60000038146973,
+    55.5,
+    95.8599967956543
+  ],
+  "mesh": {
+    "triangles": 2656,
+    "vertices": 5688,
+    "materials": 3,
+    "bytes": 238932,
+    "sha256": "sha256:e969d26e09a42f83aedf66936c3336c0b9ed10ede1cf98be1c8801428dfb17d5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

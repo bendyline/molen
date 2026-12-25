@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_air_and_space_museum",
+  "kind": "static-structure",
+  "title": "National Air and Space Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_air_and_space_museum",
+        "output": "assets/places/dq/dqc/national_air_and_space_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c49f0c8182c25ec16b95f8d695d3a979208bdcaf9dbaf482429c2d4aaf2479d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_air_and_space_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

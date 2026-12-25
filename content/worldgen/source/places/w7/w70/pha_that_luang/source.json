@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pha_that_luang",
+  "kind": "static-structure",
+  "title": "Pha That Luang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pha_that_luang",
+        "output": "assets/places/w7/w70/pha_that_luang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd5df3869a547abaf058ecd81f88bf1ea2f99b7575501a9fecfc9258a2698518"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pha_that_luang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "id": "graceland",
+  "planId": "graceland",
+  "title": "Graceland",
+  "assetId": "molen.worldgen.structure.graceland",
+  "wikidataId": "Q545360",
+  "category": "historic_house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.02295,
+    "latitude": 35.04597
+  },
+  "visualBrief": "Graceland in Memphis, Tennessee: a two-storey Colonial Revival house of 1939 in tan limestone with dark green shutters and a white portico of four columns, its white wings, rear additions and trophy building, the kidney-shaped pool, the Meditation Garden with a round fountain and curved pergola, and down the lawn the fieldstone wall and the music gates on the boulevard.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yp/graceland/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://en.wikipedia.org/wiki/Graceland",
+    "https://commons.wikimedia.org/wiki/File:Graceland_mansion_IMG_2857.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_mansion_IMG_2866.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_mansion_IMG_2957.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rear_view_of_Graceland,_the_home_of_Elvis_Presley.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_(5864942057).jpg",
+    "https://commons.wikimedia.org/wiki/File:Gates,_Graceland,_Memphis,_Tennessee_LCCN2010630456.tif",
+    "https://commons.wikimedia.org/wiki/File:Memphis_TN_2012-12-25_003.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_(8728816231).jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_2_(8728819561).jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_mansion_IMG_2942.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_mansion_IMG_2947_pool.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Graceland_home_of_Elvis_Presley_and_The_Wall_of_Love.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main house 19.3 by 10.9 m, eaves 6.4 m and ridge 9.6 m over the ground; portico ridge 8.5 m; chimney 10.9 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "The wall on the boulevard stands about 2 m high, 10 m below the house, 170 to 186 m in front of it",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Built in 1939 to the design of Furbringer and Ehrman",
+      "source": "https://en.wikipedia.org/wiki/Graceland"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 88,
+    "anchor": [
+      -90.02295,
+      35.04597
+    ],
+    "heading": -1.462586,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -90.0230876,
+      35.0451976,
+      -90.0225571,
+      35.0462814
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -33.4,
+          -13
+        ],
+        [
+          -29.7,
+          -13
+        ],
+        [
+          -29.7,
+          -27
+        ],
+        [
+          -20.2,
+          -27
+        ],
+        [
+          -20.2,
+          -37
+        ],
+        [
+          -9,
+          -37
+        ],
+        [
+          -9,
+          -14.6
+        ],
+        [
+          8.5,
+          -14.6
+        ],
+        [
+          18,
+          -11.9
+        ],
+        [
+          23.5,
+          -16
+        ],
+        [
+          51.8,
+          -16
+        ],
+        [
+          51.8,
+          -11
+        ],
+        [
+          66,
+          -11.2
+        ],
+        [
+          71,
+          -9.4
+        ],
+        [
+          77,
+          -10.8
+        ],
+        [
+          83,
+          -9.2
+        ],
+        [
+          86.6,
+          -3
+        ],
+        [
+          86,
+          3.2
+        ],
+        [
+          82,
+          7.4
+        ],
+        [
+          70,
+          7.6
+        ],
+        [
+          52,
+          8.2
+        ],
+        [
+          15,
+          6.6
+        ],
+        [
+          9,
+          12.4
+        ],
+        [
+          -2,
+          12.4
+        ],
+        [
+          -2,
+          6.4
+        ],
+        [
+          -26.5,
+          3
+        ],
+        [
+          -26.5,
+          -4
+        ],
+        [
+          -33.4,
+          -4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+Z looks down the lawn to the boulevard (west), +X south. Y = 0 is the ground at the house, 88.0 m. The wall and gates stand about ten metres lower on the World ground and reach well below it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9yp/graceland/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        16,
+        3.5,
+        36
+      ],
+      "lookAt": [
+        2,
+        3.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-north-west",
+      "position": [
+        -34,
+        8,
+        34
+      ],
+      "lookAt": [
+        -4,
+        3,
+        -3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "back",
+      "position": [
+        -14,
+        9,
+        -46
+      ],
+      "lookAt": [
+        4,
+        3,
+        -6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "garden",
+      "position": [
+        60,
+        4,
+        16
+      ],
+      "lookAt": [
+        79,
+        -1.5,
+        -2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "music-gates",
+      "position": [
+        -71,
+        -6.5,
+        186
+      ],
+      "lookAt": [
+        -69,
+        -7.6,
+        170
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The memorials are plain slabs without names, and the cross with its figures is left out; the gates show only staves and notes, not the guitar player.",
+    "The racquetball building, the barn and the mobile homes stay plain mapped buildings.",
+    "Hedges, flower beds, drives and white curbs, benches and the writing on the wall are left out.",
+    "The depth of the pergola and the height of its brick wall are estimated; the board fronts under the trees are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -77.02400207519531,
+      -13,
+      -31.75
+    ],
+    "max": [
+      85.59867858886719,
+      10.899999618530273,
+      186.13999938964844
+    ]
+  },
+  "size": [
+    162.6226806640625,
+    23.899999618530273,
+    217.88999938964844
+  ],
+  "mesh": {
+    "triangles": 14969,
+    "vertices": 30997,
+    "materials": 4,
+    "bytes": 1298288,
+    "sha256": "sha256:d8b2567065476f810a2d57d4a7920bb779479e79d11dd1d8bddacccefc424b64"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

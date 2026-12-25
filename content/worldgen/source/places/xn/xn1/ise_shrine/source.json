@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ise_shrine",
+  "kind": "static-structure",
+  "title": "Ise Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ise_shrine",
+        "output": "assets/places/xn/xn1/ise_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c048d5580f708fbed1ecf39c59d841bc2d781dd33a9ce0ba107621af5351bbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ise_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

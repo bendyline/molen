@@ -1,0 +1,386 @@
+{
+  "id": "national_museum_of_natural_history_washington",
+  "planId": "national_museum_of_natural_history_washington",
+  "title": "National Museum of Natural History",
+  "assetId": "molen.worldgen.structure.national_museum_of_natural_history_washington",
+  "wikidataId": "Q148554",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.02595,
+    "latitude": 38.8912
+  },
+  "visualBrief": "The Smithsonian's granite museum of 1904-1911 on the north side of the National Mall: a long front of giant-order bays under low metal roofs with skylights, the octagonal pavilion of the rotunda with four gables and half-round windows, a Corinthian portico with six columns, a stepped drum and a saucer dome in golden tile; behind it the wing to Constitution Avenue, two ranges with dormers, the built-over courts and the two plain wings of the 1960s.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_natural_history_washington/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History,_Washington.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_-_2026_(55255088887).jpg",
+    "https://commons.wikimedia.org/wiki/File:Smithsonian_National_Museum_of_Natural_History_-_facade_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_(side).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dome_of_the_National_Museum_of_Natural_History_(27205579074).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History,_USA_(2085004411).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_-_Madison_Drive_-_2026_(55256219324).jpg",
+    "https://commons.wikimedia.org/wiki/File:Federal_Triangle_-_facing_east_(cropped).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 274 by 109 m of the mapped building, turned 0.8 degrees",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the ground at 3.2 m: main cornice 20.2 m, attic 25 m, roofs 27.5 m with skylights to 29 m, gables 38.1 m, dome 51 m, 1960s wings 20.2 / 24.1 / 29.8 m, courts 30.4 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Dome tile 22.4 m across on a drum with a cornice of 26.9 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Bays 5.28 m; portico columns 13.3 m tall",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_-_Madison_Drive_-_2026_(55256219324).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.2,
+    "anchor": [
+      -77.02595,
+      38.8912
+    ],
+    "heading": 0.013963,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0275773,
+      38.8906301,
+      -77.0243677,
+      38.8917629
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -140.4,
+          -44
+        ],
+        [
+          -90,
+          -44
+        ],
+        [
+          -81,
+          -44
+        ],
+        [
+          -81,
+          -50
+        ],
+        [
+          -75,
+          -55.6
+        ],
+        [
+          -23.2,
+          -55.4
+        ],
+        [
+          -23.2,
+          -62.3
+        ],
+        [
+          18.8,
+          -62.3
+        ],
+        [
+          18.8,
+          -56
+        ],
+        [
+          70.4,
+          -56
+        ],
+        [
+          76.4,
+          -50.6
+        ],
+        [
+          76.4,
+          -46.2
+        ],
+        [
+          136.9,
+          -46
+        ],
+        [
+          136.9,
+          15
+        ],
+        [
+          85.5,
+          15
+        ],
+        [
+          85.5,
+          45.4
+        ],
+        [
+          21.4,
+          45.4
+        ],
+        [
+          21.4,
+          63
+        ],
+        [
+          -24.2,
+          63
+        ],
+        [
+          -24.2,
+          45.4
+        ],
+        [
+          -89,
+          45.4
+        ],
+        [
+          -89,
+          15.6
+        ],
+        [
+          -140.4,
+          15.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/66418787",
+    "notes": "+Z faces the National Mall, +X runs east. Y = 0 is the ground round the building (3.0-3.4 m); the land rises 3 m to Madison Drive, where the steps meet it. The sheds southwest and east of the building and the guardhouses on Constitution Avenue stay the map's."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_natural_history_washington/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "dome": {
+        "slot": "trim",
+        "graph": "tile_flat",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "dome": {
+            "slot": "trim",
+            "graph": "tile_flat",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "dome": {
+            "slot": "trim",
+            "graph": "tile_flat",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "dome": {
+            "slot": "trim",
+            "graph": "tile_flat",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mall-front",
+      "position": [
+        20,
+        16,
+        150
+      ],
+      "lookAt": [
+        -2,
+        22,
+        30
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southwest-above",
+      "position": [
+        -190,
+        85,
+        140
+      ],
+      "lookAt": [
+        -30,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -70,
+        40,
+        -150
+      ],
+      "lookAt": [
+        -10,
+        14,
+        -20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "portico",
+      "position": [
+        26,
+        9,
+        88
+      ],
+      "lookAt": [
+        -2,
+        20,
+        40
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The bison bronzes of 2026 beside the steps are sculpture in copyright and are left out; their plinths stand empty.",
+    "The north front is known only from one oblique picture: its middle wing is given five bays between narrow end windows, and the entrance is simplified.",
+    "The sunken service drive along the south front is not dug: the walls simply go down to the ground there. The steps on the Mall side are run down to the World's ground.",
+    "Stone joints, carving, banners and machinery on the roofs are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -139.1999969482422,
+      -1.600000023841858,
+      -62
+    ],
+    "max": [
+      135.5,
+      51.29999923706055,
+      62
+    ]
+  },
+  "size": [
+    274.6999969482422,
+    52.899999260902405,
+    124
+  ],
+  "mesh": {
+    "triangles": 32049,
+    "vertices": 63485,
+    "materials": 4,
+    "bytes": 2672836,
+    "sha256": "sha256:5c747c89c298a9e64f058bed3abc7bfd553e473d3480ad94cc2b400f818e3366"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

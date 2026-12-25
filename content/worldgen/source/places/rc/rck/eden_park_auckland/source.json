@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eden_park_auckland",
+  "kind": "static-structure",
+  "title": "Eden Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eden_park_auckland",
+        "output": "assets/places/rc/rck/eden_park_auckland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35bb7c81f0d7e13ea4ad685d7cec9f8d39f76006aba1db9d59aeb6a96081f8d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eden_park_auckland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

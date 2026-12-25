@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caesars_superdome",
+  "kind": "static-structure",
+  "title": "Superdome, New Orleans",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caesars_superdome",
+        "output": "assets/places/9v/9vr/caesars_superdome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13bf0396415d715e36c2f4c20718690fd3c3602a6ddf6f05b37641d523f089a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caesars_superdome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ivan_the_great_bell_tower",
+  "kind": "static-structure",
+  "title": "Ivan the Great Bell Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ivan_the_great_bell_tower",
+        "output": "assets/places/uc/ucf/ivan_the_great_bell_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72eb7470973aeb436eeb1abe05fe2df7486dd7207e6e8d64dc75ee4493347365"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ivan_the_great_bell_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

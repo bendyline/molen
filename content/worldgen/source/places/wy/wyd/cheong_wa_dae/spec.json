@@ -1,0 +1,337 @@
+{
+  "id": "cheong_wa_dae",
+  "planId": "cheong_wa_dae",
+  "title": "Cheong Wa Dae",
+  "assetId": "molen.worldgen.structure.cheong_wa_dae",
+  "wikidataId": "Q494577",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.97486,
+    "latitude": 37.58648
+  },
+  "visualBrief": "The Blue House, home of South Korea's presidents, in Seoul: the main office building completed in 1991, with a granite ground floor and terrace, a second storey under a great hip-and-gable roof of blue-green glazed tiles between white ridges, a columned porch, and a smaller hall under the same roof at either end of its forecourt.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wyd/cheong_wa_dae/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/539791492",
+    "https://en.wikipedia.org/wiki/Blue_House",
+    "https://commons.wikimedia.org/wiki/File:청와대_본관_정면.jpg",
+    "https://commons.wikimedia.org/wiki/File:청와대_본관_외관_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:청와대_본관_외관_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:청와대_본관_입구_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:청와대_본관_2층.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240720_청와대_본관_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Blue_House_(Cheongwadae)_garden_0681&2&3-07.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main hall eaves at 15 m and ridge at 25 m; ground floor with its terrace 7 m high",
+      "source": "https://www.openstreetmap.org/way/539791492"
+    },
+    {
+      "fact": "Building about 112 m wide and 77 m deep over all; main roof 65 x 39 m; end halls about 32 x 24 m, 17 m high",
+      "source": "https://www.openstreetmap.org/way/539791492"
+    },
+    {
+      "fact": "Main building completed in 1991, roofed with about 150,000 blue tiles",
+      "source": "https://en.wikipedia.org/wiki/Blue_House"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 76,
+    "anchor": [
+      126.97486,
+      37.58648
+    ],
+    "heading": 0.116937,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      126.9741213,
+      37.5860054,
+      126.9755738,
+      37.5869296
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -60.5,
+          -43.5
+        ],
+        [
+          58,
+          -43.5
+        ],
+        [
+          58,
+          46
+        ],
+        [
+          -60.5,
+          46
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/539791492",
+    "notes": "The main office building with its forecourt; Y = 0 is the paving of the forecourt."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wy/wyd/cheong_wa_dae/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.45
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.45
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.45
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.45
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-above",
+      "position": [
+        -55,
+        42,
+        105
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front",
+      "position": [
+        4,
+        4,
+        66
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "porch",
+      "position": [
+        14,
+        3,
+        36
+      ],
+      "lookAt": [
+        -2,
+        6,
+        10
+      ],
+      "fov": 60
+    },
+    {
+      "name": "west-hall",
+      "position": [
+        -78,
+        12,
+        58
+      ],
+      "lookAt": [
+        -35,
+        8,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-east",
+      "position": [
+        85,
+        45,
+        -95
+      ],
+      "lookAt": [
+        0,
+        8,
+        -10
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights of details between the mapped levels are read from photographs.",
+    "The north side is hidden from the public ways; its windows are regular bays, not surveyed.",
+    "The lawn, the residence, Chunchugwan, Yeongbingwan and the office blocks are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -59.5,
+      -2.4000000953674316,
+      -42.5
+    ],
+    "max": [
+      57,
+      26.290000915527344,
+      45
+    ]
+  },
+  "size": [
+    116.5,
+    28.690001010894775,
+    87.5
+  ],
+  "mesh": {
+    "triangles": 16460,
+    "vertices": 32926,
+    "materials": 5,
+    "bytes": 1385976,
+    "sha256": "sha256:a204fff2ade7552fe9305b58ca8aad615e5112728ba69377656c37c9fb8caf51"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

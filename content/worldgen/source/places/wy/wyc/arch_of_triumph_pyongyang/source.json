@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_triumph_pyongyang",
+  "kind": "static-structure",
+  "title": "Arch of Triumph, Pyongyang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_triumph_pyongyang",
+        "output": "assets/places/wy/wyc/arch_of_triumph_pyongyang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d76bcd5482dde3d5fb4d40eb83e9a5068af98d6af0a8d95ded646235839a748b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_triumph_pyongyang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

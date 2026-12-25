@@ -1,0 +1,335 @@
+{
+  "id": "hanging_temple",
+  "planId": "hanging_temple",
+  "title": "Hanging Temple",
+  "assetId": "molen.worldgen.structure.hanging_temple",
+  "wikidataId": "Q1276887",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.7083832,
+    "latitude": 39.6595946
+  },
+  "visualBrief": "The Hanging Temple (Xuankong Si) near Datong: some forty small timber halls held on a cliff over Jinxia Gorge by beams and slender posts: a walled court with two gilded pavilions and a long hall, the three-storeyed south tower, a plank walk past two shrines and the three-storeyed north tower, with the band of rock they lean on.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wx/wx0/hanging_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Hanging_Temple",
+    "https://commons.wikimedia.org/wiki/File:Hangingtemple20190929.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hanging_Temple_03.2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hanging_Temple_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250604_Xuankong_Si_(122059).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hunyuan_Xuankong_Si_2013.08.30_09-02-11.jpg",
+    "https://commons.wikimedia.org/wiki/File:CHINA_-_Shanxi_-_Vue_lat%C3%A9rale_du_temple_Xuankong_(2179764914).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_15.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_05.JPG"
+  ],
+  "dimensions": [
+    {
+      "fact": "Built into the west wall of Jinxia Gorge, about 75 m over the ground; 40 halls and pavilions; the buildings climb from the gate in the south to the north",
+      "source": "https://en.wikipedia.org/wiki/Hanging_Temple"
+    },
+    {
+      "fact": "Line and direction of the cliff (way 587459639) and the footpath through the temple",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Places, widths and heights of the halls, floors, eaves, posts and ledges: scaled off a frontal photograph, with standing visitors taken as 1.7 m; south tower 8 m wide with floors 3.5 m apart, whole chain from the south pavilion to the north platform 55 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Hangingtemple20190929.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1270,
+    "anchor": [
+      113.7083832,
+      39.6595946
+    ],
+    "heading": 1.850049,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      113.7079758,
+      39.6591841,
+      113.7086128,
+      39.6599283
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -40,
+          -26
+        ],
+        [
+          36,
+          -26
+        ],
+        [
+          36,
+          9
+        ],
+        [
+          -40,
+          9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/587459639",
+    "notes": "The anchor stands on the mapped cliff line; +X follows it to the northwest and +Z looks out over the gorge. Y = 0 is the floor of the court at 1,270 m, just clear of the World's slope at the back of the court; the rock's foot runs out into the slope some 35 to 40 m below it. The heights of that slope stand in the recipe, so that the rim of the rock meets it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wx/wx0/hanging_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.75
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_glazed",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.75
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.75
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.75
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-gorge",
+      "position": [
+        -5,
+        -6,
+        95
+      ],
+      "lookAt": [
+        -2,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "towers",
+      "position": [
+        14,
+        8,
+        36
+      ],
+      "lookAt": [
+        7,
+        9,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "court",
+      "position": [
+        -42,
+        10,
+        30
+      ],
+      "lookAt": [
+        -16,
+        2,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-above",
+      "position": [
+        25,
+        48,
+        70
+      ],
+      "lookAt": [
+        -3,
+        4,
+        -5
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The map has no building here, and the World's ground is a smooth slope of 55 to 60 degrees, not a cliff: a band of rock about 100 m long is part of the model and runs out into that slope at its foot, top and ends. Its ochre is kept close round the halls and fades to the dark gray-brown of the World's cliff; the real cliff is ochre and gray throughout and goes on for about 100 m above and to both sides.",
+    "The temple stands about 65 m over the valley floor of the World's elevation, between the published 50 and 75 m, where the slope lets the court clear the ground.",
+    "Depths of the halls are estimated from oblique photographs; the rock follows the ledges in outline and is freely shaped in detail.",
+    "Inscriptions on the cliff and boulder, statues and interiors are left out; brackets and lattices are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63,
+      -52.599998474121094,
+      -36.02957534790039
+    ],
+    "max": [
+      58,
+      48.854591369628906,
+      30.456872940063477
+    ]
+  },
+  "size": [
+    121,
+    101.45458984375,
+    66.48644828796387
+  ],
+  "mesh": {
+    "triangles": 16682,
+    "vertices": 39322,
+    "materials": 5,
+    "bytes": 1619116,
+    "sha256": "sha256:bb760a5251f9e937a398ae2d3a0de3bc0ee86c53263e3cdb4ba29f79899442fc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kennedy_launch_complex_39",
+  "kind": "static-structure",
+  "title": "Kennedy Space Center Launch Complex 39",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kennedy_launch_complex_39",
+        "output": "assets/places/dj/djn/kennedy_launch_complex_39/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9ba7aefc9579cd6c905fd314c9f1b07449e05ddaa1eecc24b6ed38cf2e6ea6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kennedy_launch_complex_39",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}
