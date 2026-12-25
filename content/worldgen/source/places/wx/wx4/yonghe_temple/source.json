@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yonghe_temple",
+  "kind": "static-structure",
+  "title": "Yonghe Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yonghe_temple",
+        "output": "assets/places/wx/wx4/yonghe_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aed00eb4297e999fd8e9e3dfe8918b2134cc8cd2dbc7bb6aa1b7330f21f63dbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yonghe_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "hall",
+        "path": "models/hall.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

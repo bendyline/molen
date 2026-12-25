@@ -1257,14 +1257,7 @@ that need it. With `detailCells: { size }` a batch at a level that draws cards i
 batch per cell of that many meters, each cell choosing its own level, and is the single batch
 again from its first level without cards: a batch shows one level for all of its plants, measured
 from its nearest point, so a camera at the edge of a quarter tile of forest drew every crown in it
-with cards. The semantic renderers pass 160 m. On WebGL the same option draws ground cover (a model
-that is near detail only, of the scatter material) by cells while the camera is near the ground, so
-that a walker at the edge of a batch does not draw every tuft in it: along the ground the far ones
-are out of sight. From the air they are not, so a cell reaches farther the higher the camera is over
-it (as before up to 3 m, twice as far 20 m above that, and as the square), and once every cell would
-be drawn, some 40 to 60 m up, the batch is one draw of all its plants, as it is without the option.
-The cells draw runs of the batch's own buffers, in which its plants stand in order of their cells,
-and are made only for batches a camera comes near at that height. And a batch whose crowns cover more than half of
+with cards. The semantic renderers pass 160 m. And a batch whose crowns cover more than half of
 the ground it spans (closed forest: 0.9 to 2.3 in a quarter tile of rainforest, measured over a
 hectare at least so that a few street trees are never dense) keeps less of its card levels' reach
 in proportion, down to 0.3 of it: beyond the nearest trees a closed canopy reads the same drawn as

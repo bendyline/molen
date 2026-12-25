@@ -840,7 +840,7 @@ const PROP_VANISH_PIXELS = 1.5;
  * (`detailCells`). A finest tile's quarter is 610 m across at the equator and a coarser tile is
  * one batch of kilometers, shown close while its children stream in under an aircraft: at 160 m a
  * quarter is 16 cells, and the crowns drawn with cards are those around the camera, not every one
- * in the batches it stands near. Ground cover is drawn by the same cells near the ground (WebGL).
+ * in the batches it stands near.
  */
 const PLANT_DETAIL_CELL_METERS = 160;
 

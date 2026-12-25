@@ -1,0 +1,389 @@
+{
+  "id": "bhimashankar_temple",
+  "planId": "bhimashankar_temple",
+  "title": "Bhimashankar Temple",
+  "assetId": "molen.worldgen.structure.bhimashankar_temple",
+  "wikidataId": "Q1093326",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.5360443,
+    "latitude": 19.0720041
+  },
+  "visualBrief": "A small temple of dark olive-brown basalt. Its curved tower carries rows of little ribbed spires at the foot and a stack of half-spires up the middle of each face, ending in ribbed stone discs and a gilt pot with orange swallow-tailed flags. In front stands a wide low hall with scalloped arches between stout pillars, a pale sloping roof and a stone parapet with pots; a black tapering lamp tower and a bronze bell between red posts stand in the court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/te/tek/bhimashankar_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/443086246",
+    "https://en.wikipedia.org/wiki/Bhimashankar_Temple",
+    "https://commons.wikimedia.org/wiki/File:Temple_front_view3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_top_view1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bhimashankar_temple,_Maharashtra.JPG",
+    "https://commons.wikimedia.org/wiki/File:Temple_front_view_2.jpg",
+    "https://qualla.com/bhimashankar-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped outline: hall 13.2 m wide and 16.4 m long, with a narrower part 8.2 m long behind it",
+      "source": "https://www.openstreetmap.org/way/443086246"
+    },
+    {
+      "fact": "Tower about 13 m to the finial, 5.3 m across its eave at 4.5 m; hall eave 4 m and parapet 5.2 m high; from cameras solved together on four photographs, scaled by the mapped width of the hall",
+      "source": "https://commons.wikimedia.org/wiki/File:Temple_top_view1.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 913,
+    "anchor": [
+      73.5360443,
+      19.0720041
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paved court in front of the hall; walls, pillars and the lamp plinth go down 0.6 to 1.5 m below it.",
+    "bounds": [
+      73.5359264,
+      19.071943,
+      73.5361631,
+      19.0720652
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.8,
+          -4.2
+        ],
+        [
+          -6.8,
+          12.5
+        ],
+        [
+          6.8,
+          12.5
+        ],
+        [
+          6.8,
+          -4.2
+        ],
+        [
+          4,
+          -4.2
+        ],
+        [
+          4,
+          -5.2
+        ],
+        [
+          3.3,
+          -5.2
+        ],
+        [
+          3.3,
+          -12.4
+        ],
+        [
+          -3.3,
+          -12.4
+        ],
+        [
+          -3.3,
+          -5.2
+        ],
+        [
+          -4,
+          -5.2
+        ],
+        [
+          -4,
+          -4.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped temple outline with 0.2 m to spare; no other mapped building touches it."
+    },
+    "source": "https://www.openstreetmap.org/way/443086246",
+    "notes": "Origin in the middle of the mapped outline; +Z runs east along its axis to the front door, +X north. The hall fills the wide part of the outline, the block and the tower the narrow part behind it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/te/tek/bhimashankar_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_basalt",
+        "roughness": 0.95
+      },
+      "slab": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "lamp": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "gold": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.8
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "lamp": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "lamp": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "lamp": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-steps-in-front-of-the-court-as-in-the-photograph",
+      "position": [
+        2.4,
+        3.3,
+        25.7
+      ],
+      "lookAt": [
+        1.9,
+        3.9,
+        10
+      ],
+      "fov": 61
+    },
+    {
+      "name": "shrine-from-the-south-as-in-the-photograph",
+      "position": [
+        -21.5,
+        2,
+        -6.2
+      ],
+      "lookAt": [
+        -2,
+        7,
+        -6.6
+      ],
+      "fov": 32
+    },
+    {
+      "name": "tower-over-the-hall-roof",
+      "position": [
+        2.5,
+        3.35,
+        26.2
+      ],
+      "lookAt": [
+        1.2,
+        6.6,
+        0
+      ],
+      "fov": 26
+    },
+    {
+      "name": "at-the-hall-front",
+      "position": [
+        4.6,
+        1.7,
+        17.6
+      ],
+      "lookAt": [
+        1.2,
+        2.9,
+        11
+      ],
+      "fov": 68
+    },
+    {
+      "name": "from-the-air-south-east",
+      "position": [
+        -20,
+        20,
+        28
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "No published sizes were found; everything is scaled by the mapped width of the hall, so heights may be off by about 5 percent.",
+    "The distance between tower and hall is good to about 1 m.",
+    "Only the east front and the south side of the shrine are seen. The west and north faces repeat the south one, and the north side of the hall repeats the south side, of which only the rear bay is seen.",
+    "Sheet-metal awnings, railings, wires, the loudspeaker pole and the retaining wall north of the hall are left out.",
+    "The place of the lamp tower comes from one photograph and may be 1 m off."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.599999904632568,
+      -1.5,
+      -9.680000305175781
+    ],
+    "max": [
+      6.71999979019165,
+      14.753904342651367,
+      19.3700008392334
+    ]
+  },
+  "size": [
+    13.319999694824219,
+    16.253904342651367,
+    29.05000114440918
+  ],
+  "mesh": {
+    "triangles": 62468,
+    "vertices": 127730,
+    "materials": 6,
+    "bytes": 5351428,
+    "sha256": "sha256:e8a276f4c6d4959eb8b3ddbf4e5c46b041012a975bab0296a8f6baafb33aeefd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

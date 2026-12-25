@@ -1,0 +1,405 @@
+{
+  "id": "united_kingdom_infrared_telescope",
+  "planId": "united_kingdom_infrared_telescope",
+  "title": "United Kingdom Infrared Telescope",
+  "assetId": "molen.worldgen.structure.united_kingdom_infrared_telescope",
+  "wikidataId": "Q848021",
+  "category": "observatory",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -155.4703233,
+    "latitude": 19.8224829
+  },
+  "visualBrief": "A ribbed aluminium dome 19 m across on a round white building, with sixteen hooded ventilation openings round its lower half, a shutter raised over the crown, and a white wing with a flat overhanging roof behind it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e9/united_kingdom_infrared_telescope/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/19.82248/-155.47032",
+    "https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff",
+    "https://commons.wikimedia.org/wiki/File:UK_Infrared_Telescope._Mauna_Kea_Summit_(503970)_(21483676623).jpg",
+    "https://commons.wikimedia.org/wiki/File:UKIRT.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maunakea_Observatories_(noirlab-20150328-tbad-overflight1-310-cc).jpg",
+    "https://qualla.com/united-kingdom-infrared-telescope/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Dome about 19 m across, wing 30 by 11 m running east",
+      "source": "https://www.openstreetmap.org/#map=19/19.82248/-155.47032"
+    },
+    {
+      "fact": "Round wall 8 m high, vents from 10.5 to 13.3 m, crown of the dome 19.6 m, top of the shutter about 20.4 m, wing roof 7.5 m, worked out from the angles of one photograph with the mapped size for scale",
+      "source": "https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff"
+    },
+    {
+      "fact": "Dome of 24 ribs, vents one rib space wide, shutter about 6 m wide",
+      "source": "https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff"
+    },
+    {
+      "fact": "Pairs and rows of vents repeat on the far side; the shutter ends short of the back of the dome",
+      "source": "https://commons.wikimedia.org/wiki/File:UKIRT.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4194.3,
+    "anchor": [
+      -155.4703233,
+      19.8224829
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the ground at the west foot of the round building; the concrete foot goes down 3 m below it.",
+    "bounds": [
+      -155.4704175,
+      19.8223943,
+      -155.4700913,
+      19.822597
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.9,
+          -12.7
+        ],
+        [
+          24.3,
+          -12.7
+        ],
+        [
+          24.3,
+          -0.5
+        ],
+        [
+          9.9,
+          -0.5
+        ],
+        [
+          9.56,
+          2.56
+        ],
+        [
+          8.11,
+          5.68
+        ],
+        [
+          5.68,
+          8.11
+        ],
+        [
+          2.56,
+          9.56
+        ],
+        [
+          -0.86,
+          9.86
+        ],
+        [
+          -4.18,
+          8.97
+        ],
+        [
+          -7,
+          7
+        ],
+        [
+          -8.97,
+          4.18
+        ],
+        [
+          -9.86,
+          0.86
+        ],
+        [
+          -9.56,
+          -2.56
+        ],
+        [
+          -8.11,
+          -5.68
+        ],
+        [
+          -6.9,
+          -7.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its dome, which the model replaces; the neighbouring telescope to the north-east is left alone."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/19.82248/-155.47032",
+    "notes": "Origin on the axis of the mapped dome, +X east along the wing, +Z south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/8e/8e9/united_kingdom_infrared_telescope/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.88
+      },
+      "silver": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.55
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-west",
+      "position": [
+        -36.3,
+        0.7,
+        30.5
+      ],
+      "lookAt": [
+        0,
+        9.3,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "door",
+      "position": [
+        -19,
+        2.2,
+        18
+      ],
+      "lookAt": [
+        -3,
+        7,
+        2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "vents",
+      "position": [
+        -22,
+        13,
+        -8
+      ],
+      "lookAt": [
+        0,
+        12.6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "crown",
+      "position": [
+        -15,
+        27,
+        3
+      ],
+      "lookAt": [
+        -1,
+        18.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-east",
+      "position": [
+        56,
+        9,
+        -44
+      ],
+      "lookAt": [
+        6,
+        8,
+        -3
+      ],
+      "fov": 34
+    },
+    {
+      "name": "air",
+      "position": [
+        -46,
+        52,
+        -58
+      ],
+      "lookAt": [
+        4,
+        6,
+        -3
+      ],
+      "fov": 32
+    }
+  ],
+  "limitations": [
+    "The dome is shown closed with its slit toward the east, as in the daylight photograph; in use it turned.",
+    "The ground is shown level at the height of the west foot. The real ground rises by some metres along the south side of the wing.",
+    "Doors and lower windows of the wing are estimated; the photographs used show its north wall only from afar.",
+    "The front of the shutter near its foot is estimated from a night photograph."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.958539962768555,
+      -3,
+      -12.800000190734863
+    ],
+    "max": [
+      24.399999618530273,
+      20.448402404785156,
+      14.28095531463623
+    ]
+  },
+  "size": [
+    34.35853958129883,
+    23.448402404785156,
+    27.080955505371094
+  ],
+  "mesh": {
+    "triangles": 13718,
+    "vertices": 27420,
+    "materials": 5,
+    "bytes": 1154892,
+    "sha256": "sha256:3736bf32110b2406566048ce362f15438f1ee225254abcdad071735cd63b0830"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

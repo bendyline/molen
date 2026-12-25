@@ -1,0 +1,406 @@
+{
+  "id": "maruoka_castle",
+  "planId": "maruoka_castle",
+  "title": "Maruoka Castle",
+  "assetId": "molen.worldgen.structure.maruoka_castle",
+  "wikidataId": "Q1143892",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.2721248,
+    "latitude": 36.1523584
+  },
+  "visualBrief": "A small keep on a high base of dark field stones: a broad storey of brown boards under white plaster, one great roof with its gable to the front and a dormer gable on each side, and a narrow lookout with a pale railed balcony on heavy beams, all roofed with tan stone tiles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn2/maruoka_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/36.15236/136.27212",
+    "https://commons.wikimedia.org/wiki/File:Maruoka_Castle_20100529-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maruoka_Castle_20100529-02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Keep_of_Maruoka_Castle_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Keep_of_Maruoka_Castle_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maruoka-jo_Sakura.JPG",
+    "https://commons.wikimedia.org/wiki/File:Maruoka_stone.jpg",
+    "https://qualla.com/maruoka-castle/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Floors of 137, 40 and 40 square metres; two roofs, three storeys; roofs of stone tiles; base of uncut field stones",
+      "source": "https://commons.wikimedia.org/wiki/File:Maruoka_stone.jpg"
+    },
+    {
+      "fact": "Mapped plan 13.3 m by 12.1 m, taken as the edge of the great roof",
+      "source": "https://www.openstreetmap.org/#map=19/36.15236/136.27212"
+    },
+    {
+      "fact": "Stone base 6.7 m, first storey 11.2 by 12 m, eaves at 9.4 m, balcony floor 13.5 m, lookout 5.7 by 6.9 m, upper eaves 15.5 m, ridge 18.2 m, and the windows and bay, measured by fitting the camera to the published floors",
+      "source": "https://commons.wikimedia.org/wiki/File:Maruoka_Castle_20100529-01.jpg"
+    },
+    {
+      "fact": "Entrance 1.6 m wide with its middle 3 m south of the middle of the front, stairs 2 m wide between their curbs, loopholes and the front window, measured by fitting the camera to the same floors",
+      "source": "https://commons.wikimedia.org/wiki/File:Maruoka_Castle_20100529-02.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 17.6,
+    "anchor": [
+      136.2721248,
+      36.1523584
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the courtyard at the foot of the base; the ground tiles are level there within 0.4 m, and the stone goes down 2 m below it.",
+    "bounds": [
+      136.2720402,
+      36.1522955,
+      136.2722094,
+      36.1524213
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -7,
+          -7.6
+        ],
+        [
+          7,
+          -7.6
+        ],
+        [
+          7,
+          7.6
+        ],
+        [
+          -7,
+          7.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped keep, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/36.15236/136.27212",
+    "notes": "Origin in the middle of the mapped keep, its front with the stairs to the east."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn2/maruoka_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "boards": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "rows": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "paint": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northeast",
+      "position": [
+        16.74,
+        1.81,
+        25.27
+      ],
+      "lookAt": [
+        0.52,
+        10.26,
+        1.49
+      ],
+      "fov": 36.4
+    },
+    {
+      "name": "gable",
+      "position": [
+        9,
+        13,
+        20
+      ],
+      "lookAt": [
+        0,
+        13.5,
+        2
+      ],
+      "fov": 40
+    },
+    {
+      "name": "stairs",
+      "position": [
+        -9.87,
+        1.34,
+        17.54
+      ],
+      "lookAt": [
+        4.78,
+        16.78,
+        -3.59
+      ],
+      "fov": 32.9
+    },
+    {
+      "name": "southwest",
+      "position": [
+        -24,
+        5,
+        -24
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "air",
+      "position": [
+        22,
+        34,
+        26
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 34
+    }
+  ],
+  "limitations": [
+    "The west side is not in the photographs at hand: it repeats the gable of the front, and its windows are estimates.",
+    "The tablet gives the height as 22 m; the photographs, scaled by the published floors, give 19.6 m to the tip of the shachi, which is used here.",
+    "On the south side a planted slope covers the lower part of the stone base; the model shows the whole wall.",
+    "The memorial stones, hedges and trees around the base are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.904172897338867,
+      -2,
+      -9.294469833374023
+    ],
+    "max": [
+      8.904309272766113,
+      19.900999069213867,
+      17.346126556396484
+    ]
+  },
+  "size": [
+    17.80848217010498,
+    21.900999069213867,
+    26.640596389770508
+  ],
+  "mesh": {
+    "triangles": 21511,
+    "vertices": 43885,
+    "materials": 6,
+    "bytes": 1841600,
+    "sha256": "sha256:8890b57517e9fea769c2101dadf865546610819031bf630579ebc4a372180900"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -10,6 +10,10 @@
 // catalog (molen-earth's withTypeCatalog): a role and documents generated from its types documents,
 // found only in the pack. The check leaves them out when it compares a pack with content/, and a
 // staged pack without a catalog is repackaged with one.
+//
+// Models arrive apart from the commits that add their metadata, and a model not fetched yet is left
+// out of worldgen's packs (`allowMissingModels`) and named in the log. It used to fail the build,
+// and the previous one was served: every style and catalog edit since was missing from the viewer.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -258,11 +262,16 @@ export async function refreshContentPacks({
     try {
       if (isRegional) {
         const placements = (await readStructurePlacements()).entries;
-        const { core, removed } = await buildRegionalPacks(sourceDir, {
+        const { core, removed, missingModels } = await buildRegionalPacks(sourceDir, {
           outDir,
           placements,
           compression,
+          allowMissingModels: true,
         });
+        if (missingModels.length)
+          log(
+            `  left out ${missingModels.length} models that are not on this machine (${sample(missingModels)}); pnpm dev:prepare fetches them.`,
+          );
         log(`  ${core.file} and its regional archives in ${seconds(Date.now() - buildStartedMs)}`);
         if (removed.length) log(`  removed ${removed.length} superseded archives`);
       } else {

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pagoda_of_fogong_temple",
+  "kind": "static-structure",
+  "title": "Pagoda of Fogong Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pagoda_of_fogong_temple",
+        "output": "assets/places/wx/wx0/pagoda_of_fogong_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44c429830b078b120d585190f739ee29ffda9ec96f0e1692683b6c411d6a7424"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pagoda_of_fogong_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

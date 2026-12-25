@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hanalei_pier",
+  "kind": "static-structure",
+  "title": "Hanalei Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hanalei_pier",
+        "output": "assets/places/87/87y/hanalei_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c779ef1a1ee5af5eed1f5b5c1d42017c9a148d907eb57ca867106436d1ee1ce4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hanalei_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

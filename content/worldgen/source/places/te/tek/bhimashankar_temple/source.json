@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bhimashankar_temple",
+  "kind": "static-structure",
+  "title": "Bhimashankar Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bhimashankar_temple",
+        "output": "assets/places/te/tek/bhimashankar_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8a276f4c6d4959eb8b3ddbf4e5c46b041012a975bab0296a8f6baafb33aeefd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bhimashankar_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

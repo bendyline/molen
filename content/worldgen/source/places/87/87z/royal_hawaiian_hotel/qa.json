@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.royal_hawaiian_hotel",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:96ae0679eb6d1c2aaf641cbaf68f1bd47fe5b5670f9afb6803d3f5ca2c89359c",
+  "sourceHash": "sha256:539120b9b9c31419b99a4513b1290daf0cf31ad8cfcfcff3cbba8080361d4ef8",
+  "runtimeHash": "sha256:46711a4d544c5590aa902c3c0a4fd1c7c839c1b4200df13a8e71416880c4e074",
+  "captureReportHash": "sha256:ed2be3dd433cf213f886877f8e3b9acb9a36751287771e5e89319861bb35f712",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-north.png",
+      "shots/air-west.png",
+      "shots/annex.png",
+      "shots/crest-detail.png",
+      "shots/crest-from-the-lawn.png",
+      "shots/entrance.png",
+      "shots/from-the-sea.png",
+      "shots/round-gables.png",
+      "shots/tower.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photograph from the lawn (2024), two from the sea and the one of the entrance garden. The curved gable with its crest, four rows of three windows over the roofed terrace, the three-bay loggia, the wings with blinds and lattice balconies, the paired round gables, the stair towers and the belfry stand in the same order and proportion. I scaled the lawn photograph by the mapped loggia: loggia 8.0 m, window rows and gable top within about 0.3 m of the model. Weaker: the crest and its two shells are simplified, the dark glass is plain, and the north wings carry only the common window rhythm.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=royal_hawaiian_hotel --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-north.png",
+      "medium-fi/air-west.png",
+      "medium-fi/annex.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crest-detail.png",
+      "medium-fi/crest-from-the-lawn.png",
+      "medium-fi/entrance.png",
+      "medium-fi/from-the-sea.png",
+      "medium-fi/round-gables.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The pink walls, green blinds and tiled hips stay legible at noon and in late light. At block and skyline distance the gable, the two stair towers and the domed tower keep the hotel recognisable. The four levels hold one outline and one set of colours; the skyline level drops the windows and keeps two patches of colour for the crest.",
+    "captureReportHash": "sha256:99a434d8b0f9142c0add57bb5c9551d21e9137d45a302693ebac1384ca35e548",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=royal_hawaiian_hotel"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plan from the mapped outline; six storeys and the date are published. Heights are scaled from photographs with a storey of 3.2 m, and the wing parapet then agrees with the mapped 17 m. The north side, the west side of the spine, the arches of the entrance arcade and the bays of the annex are estimates and are listed as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:bb9bd15a303368958bc589611e855260c7ed80b7206ce404fa30e453f44236e2",
+    "notes": [
+      "The model covers the mapped hotel and the one-storey annex that shares its walls; the Royal Tower east of the annex stays with the map.",
+      "The front faces the beach to the south, as in the photographs with Diamond Head to the east.",
+      "The ground tiles are level here and the walls go 1.2 m below them. The place check says ok: four mapped pieces cleared, 1 m² of bare ground left."
+    ]
+  }
+}

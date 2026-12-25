@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_taiwan_museum",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:8006a1f9e02e2f5c320c925281d0ca25205f2a1a2e7e5d09355b2f993badec11",
+  "sourceHash": "sha256:e6488715ea8d052a589a920c22da1b59206eb3a20f0a96252953c96bb86a65ea",
+  "runtimeHash": "sha256:67ecd40789fa36ec907f10f1065a279b33a001c088a5028abad888168d0c9179",
+  "captureReportHash": "sha256:1b77c3e50df8778561a96e261e95d175c2d5c3e26a92dadcf73b5b5c4cd279a3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/avenue.png",
+      "shots/back.png",
+      "shots/dome.png",
+      "shots/front.png",
+      "shots/north-west.png",
+      "shots/portico.png",
+      "shots/wing.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs from the gate and the avenue, the closer views of the portico and dome, the wings and the aerial view. The six fluted columns, three doors, carved pediment with its shield, attic with panels, square tower, ribbed green dome, long wings with half columns and the pavilions with stepped skylights agree. The first version had a ring of twelve black windows under the dome; it was refitted to the closed dark copper drum with eight panelled blocks that the photographs show. Weaker: the relief in the pediment is simplified, the name over the columns, the banners and the two bronze oxen are left out, and the glass lift is a plain box.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_taiwan_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/avenue.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/dome.png",
+      "medium-fi/front.png",
+      "medium-fi/north-west.png",
+      "medium-fi/portico.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/wing.png"
+    ],
+    "notes": "At street distance the portico, the rows of windows and the drum read clearly at noon and in late light. The four levels keep the same outline and colours; the farthest one drops the windows of the wings, which leaves them plain cream. No flicker, gap or missing face seen. The copper of drum and dome looks a little darker than in the brightest photographs.",
+    "captureReportHash": "sha256:da253147116145e42926550ccf74e8ec0372bc606cc2071149144cb8ad1d2565",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_taiwan_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped outline. A camera fit on two photographs, made for this review, gives column tops at 11.3 m, the cornice at 13.9 m, the gable at 17.9 m and the dome at 30.4 m, all within about half a metre of the model; the tower comes out 0.7 m higher than modelled. The map's 11 and 14 m contradict the photographs. The back repeats the front on the strength of one old photograph."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6ff5a029f90415bf4d21c048784abb64e01f73defc5a806181349bd79b66bab5",
+    "notes": [
+      "The model covers the mapped museum with its tower and lift; the portico faces north down the avenue to the station, and the second one faces the park.",
+      "The place check gives ok and clear, with no bare ground left. The small mapped structure in front of the west pavilion keeps its place outside the walls.",
+      "The stairs reach beyond the mapped outline on both sides, onto open paving."
+    ]
+  }
+}

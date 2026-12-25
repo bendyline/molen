@@ -479,6 +479,69 @@ describe('createTerrainWaterStages', () => {
     expect(levels?.[1]).toBeCloseTo(24, 1);
   });
 
+  it('stands every canal of a named town at one level, and lowers its bed clear of the quays', async () => {
+    // The lake's outline as a canal, which is flowing water and staged nowhere else.
+    const canal = featuresFor({ class: 'water', subclass: 'canal' });
+    const at = (x: number, z: number): [number, number] => [
+      (360 * x) / pyramid.rootSize - 180,
+      (Math.atan(Math.sinh(Math.PI * (1 - (2 * z) / pyramid.rootSize))) * 180) / Math.PI,
+    ];
+    const center = at((LAKE.west + LAKE.east) / 2, (LAKE.north + LAKE.south) / 2);
+    const stagesIn = (
+      levelGround?: { center: [number, number]; radius: number; ground: number }[],
+    ) =>
+      createTerrainWaterStages({
+        native: canal,
+        tiles: canal,
+        pyramid,
+        sourceMinLevel: 0,
+        sourceMaxLevel: LEVEL,
+        heights: heightsFor(() => 3.6),
+        seaLevel: 0,
+        ...(levelGround ? { levelGround } : {}),
+      });
+    expect(terrainWaterStageOf(await stagedPolygon(stagesIn(), 3))).toBeUndefined();
+    const town = stagesIn([{ center, radius: 1_000_000, ground: 3.6 }]);
+    for (const x of [3, 4])
+      expect(terrainWaterStageOf(await stagedPolygon(town, x))).toEqual({ level: 0, sea: true });
+    const far = stagesIn([{ center: at(3000, 3000), radius: 1_000_000, ground: 3.6 }]);
+    expect(terrainWaterStageOf(await stagedPolygon(far, 3))).toBeUndefined();
+
+    const heights = heightsFor(() => 3.6);
+    const ctx = await contextFor(heights, { level: LEVEL, x: 4, z: 3 });
+    const leveled = await town.transformHeightfield(ctx, heights);
+    // The quay, and the ground run on under the water to its edge, stand at street height.
+    for (const z of [LAKE.south + 1, LAKE.south - 1, LAKE.south - 5])
+      expect(leveled.sampleHeight(1100, z)).toBeCloseTo(3.6, 2);
+    expect(leveled.sampleHeight(1100, 876)).toBeCloseTo(0, 2);
+  });
+
+  it('lets the outline a distant tile read give way to the finest tiles, whatever their ids', async () => {
+    // A map that merges a tile's water names it anew in each: 7 far off, a canal of its own near by.
+    const features: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        const polygon = piece(address.x, address.z, address.level);
+        if (polygon)
+          tile.water = [
+            address.level === LEVEL
+              ? { id: 100 + address.x, class: 'canal', polygons: [polygon] }
+              : { id: 7, class: 'water', polygons: [polygon] },
+          ];
+        return tile;
+      },
+    };
+    const stages = stagesFor(domed, features);
+    const box = [1140, 860, 1160, 890] as const;
+    const signal = new AbortController().signal;
+    await stages.source.load({ level: LEVEL - 1, x: 1, z: 1 }, signal);
+    await stages.source.load({ level: LEVEL - 1, x: 2, z: 1 }, signal);
+    expect(stages.correctReferenceGround(pyramid, box)).toBeDefined();
+    await stages.source.load({ level: LEVEL, x: 3, z: 3 }, signal);
+    await stages.source.load({ level: LEVEL, x: 4, z: 3 }, signal);
+    expect(stages.correctReferenceGround(pyramid, box)).toBeUndefined();
+  });
+
   it('reads the ground in fields the stream places in a frame of its own', async () => {
     // A lake the data holds at 12 m in land at 15 m. Read at the pyramid's positions, fields
     // placed three tiles south gave every lattice point the land along their north edge: 15 m.

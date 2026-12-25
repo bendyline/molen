@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dwarkadhish_temple",
+  "kind": "static-structure",
+  "title": "Dwarkadhish Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dwarkadhish_temple",
+        "output": "assets/places/te/tec/dwarkadhish_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28cfba2ae4a70243517375b26b1914648f946d7e03d20f33eaf53ab00d456e79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dwarkadhish_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

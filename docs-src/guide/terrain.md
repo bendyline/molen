@@ -758,6 +758,12 @@ shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns th
 a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
 stages itself as it is, as the Earth view does for the `water-features` document's entries.
 
+In a `levelGround` town all water except the sea, pools and fountains stands at one level, canals
+and rivers included: the entry's `water`, or the sea's surface without one. The ground stays at
+street height up to a quay's edge, where the shoreline cuts it, and only the bed further out is
+lowered. Keep `ground` at least 1 m plus the water offset (0.65 m by default) above `water`, or 3.2 m
+above the datum for a town at the sea's level, so that no canal covers its own paths.
+
 Given `seaLevel`, the same transform also brings down the ground under the mapped sea (`ocean` and
 `sea`), in every tile it reaches. Where the survey of the land stops at the coast, Terrarium fills
 the sea from a far coarser grid that takes in the hills beside it. Off Lanikai, Oʻahu, it read
@@ -1081,6 +1087,14 @@ all use the corrected samples. Local authored packages keep their original heigh
 Pass `filterElevation: false` to the package opening, stream or height-source options to inspect
 the original DEM, or `true` to enable the same filter for a local package. Archive files are never
 rewritten.
+
+`levelGround` levels low, flat towns whose elevation data measured their roofs. Terrarium holds the
+middle of Amsterdam at 7 to 13 m, on streets that stand at 0.8 m. Each entry names a town's `center`
+(`[longitude, latitude]`), `radius` and `ground`, the height of its streets, all in meters. Ground in
+the circle is held between `ground` and one meter below it, and past its edge it eases into the
+surrounding heights over a kilometer. It is applied as tiles are decoded, on the page and in the
+elevation worker, so every level of detail, road grading and ground queries read the same heights.
+Give the same list to the pyramid stream and to `waterStages`. Local packages ignore it.
 
 Adaptive quality budgets include `maxSurfaceTileResolution` (33 economy, 65 balanced, 129 high).
 This limits render geometry without reducing the decoded heightfield used for sampling, feature

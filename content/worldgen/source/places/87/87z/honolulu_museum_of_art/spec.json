@@ -1,0 +1,456 @@
+{
+  "id": "honolulu_museum_of_art",
+  "planId": "honolulu_museum_of_art",
+  "title": "Honolulu Museum of Art",
+  "assetId": "molen.worldgen.structure.honolulu_museum_of_art",
+  "wikidataId": "Q128316",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.84852,
+    "latitude": 21.30415
+  },
+  "visualBrief": "Low white plastered galleries under steep, weathered tile roofs, laid round open courts; on the street a wide lanai of square piers with a pair of stone lions, steps through to the central court, and there a tall wall with a round-headed niche.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87z/honolulu_museum_of_art/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/498277284",
+    "https://npgallery.nps.gov/AssetDetail/NRIS/72000415",
+    "https://en.wikipedia.org/wiki/Honolulu_Museum_of_Art",
+    "https://commons.wikimedia.org/wiki/File:Honolulu_Museum_of_Art_-_entrance_veranda.JPG",
+    "https://commons.wikimedia.org/wiki/File:Courtyard_at_the_Honolulu_Museum_of_Art.tif",
+    "https://commons.wikimedia.org/wiki/File:Honolulu_-_Honolulu_Museum_of_Art_-_20160727131915.jpg",
+    "https://commons.wikimedia.org/wiki/File:Japanese_tea_house_on_the_grounds_of_the_Honolulu_Museum_of_Art_.JPG",
+    "https://qualla.com/honolulu-museum-of-art/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 131.6 m by 74.8 m with five open courts",
+      "source": "https://www.openstreetmap.org/way/498277284"
+    },
+    {
+      "fact": "One and two storeys, stone walls with white textured plaster, a columned entrance lanai, a high pitched tile roof and five courts; a wing added in the north-west corner in 1960",
+      "source": "https://npgallery.nps.gov/AssetDetail/NRIS/72000415"
+    },
+    {
+      "fact": "Built in 1927 to designs by Bertram Goodhue, finished by Hardie Phillip; two-storey Luce pavilion added in 2001",
+      "source": "https://en.wikipedia.org/wiki/Honolulu_Museum_of_Art"
+    },
+    {
+      "fact": "Entrance front 46.8 m wide with seven bays of about 4.4 m, the middle one 5.3 m; plastered piers about 0.65 m square and the entrance pair 1.5 m wide and 0.75 m deep; piers 3.6 m high, eaves about 4.6 m and ridge about 10.5 m above the lawn; estimated by fitting the photograph's camera to the mapped width of the front",
+      "source": "https://commons.wikimedia.org/wiki/File:Honolulu_Museum_of_Art_-_entrance_veranda.JPG"
+    },
+    {
+      "fact": "Niche wall 10.4 m wide and 8.5 m high with an arch 5.5 m wide, scaled by the mapped width of the central court",
+      "source": "https://commons.wikimedia.org/wiki/File:Courtyard_at_the_Honolulu_Museum_of_Art.tif"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 10.52,
+    "anchor": [
+      -157.84852,
+      21.30415
+    ],
+    "heading": -0.374104,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The site falls about 3 m from the back to the street, in the ground tiles as in the photograph, where a flight of steps climbs from the lanai to the courts. Y = 0 is the ground at the anchor; the lawn at the entrance is at -1.65 m, the courts at -0.3 m, and all walls go down to -3.2 m.",
+    "bounds": [
+      -157.8491477,
+      21.3037218,
+      -157.8478321,
+      21.3046478
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -68.6,
+          -32.6
+        ],
+        [
+          -37,
+          -32.6
+        ],
+        [
+          -37,
+          -31.7
+        ],
+        [
+          64.2,
+          -31.7
+        ],
+        [
+          64.2,
+          -19.7
+        ],
+        [
+          48.7,
+          -19.7
+        ],
+        [
+          48.7,
+          -2.7
+        ],
+        [
+          63,
+          -2.7
+        ],
+        [
+          63,
+          15.4
+        ],
+        [
+          48.2,
+          15.4
+        ],
+        [
+          48.2,
+          31.4
+        ],
+        [
+          20.4,
+          31.4
+        ],
+        [
+          20.4,
+          43.2
+        ],
+        [
+          -27.7,
+          43.2
+        ],
+        [
+          -27.7,
+          33
+        ],
+        [
+          -55.2,
+          33
+        ],
+        [
+          -55.2,
+          3.4
+        ],
+        [
+          -68.6,
+          3.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped museum, which the model replaces, with its courts; the buildings north and west of it stay."
+    },
+    "source": "https://www.openstreetmap.org/way/498277284",
+    "notes": "Origin near the middle of the mapped museum, square to its walls, the entrance to South Beretania Street. The story's coordinates fall in the park across the street, so the anchor comes from the map."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87z/honolulu_museum_of_art/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.82
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.82
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.82
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.82
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "entrance-lanai",
+      "position": [
+        11,
+        0.2,
+        52
+      ],
+      "lookAt": [
+        -4,
+        1.6,
+        41
+      ],
+      "fov": 62
+    },
+    {
+      "name": "entrance-low",
+      "position": [
+        -3.6,
+        0,
+        60
+      ],
+      "lookAt": [
+        -3.6,
+        2.4,
+        42
+      ],
+      "fov": 55
+    },
+    {
+      "name": "steps",
+      "position": [
+        -5.6,
+        0,
+        47
+      ],
+      "lookAt": [
+        -3.4,
+        1,
+        37
+      ],
+      "fov": 60
+    },
+    {
+      "name": "niche",
+      "position": [
+        1,
+        1.5,
+        25.5
+      ],
+      "lookAt": [
+        -0.2,
+        3.8,
+        13
+      ],
+      "fov": 72
+    },
+    {
+      "name": "lanai-piers",
+      "position": [
+        14,
+        0.2,
+        50
+      ],
+      "lookAt": [
+        4,
+        1,
+        40
+      ],
+      "fov": 50
+    },
+    {
+      "name": "air-front",
+      "position": [
+        40,
+        60,
+        100
+      ],
+      "lookAt": [
+        -4,
+        0,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "air-north-west",
+      "position": [
+        -100,
+        60,
+        -80
+      ],
+      "lookAt": [
+        -5,
+        0,
+        -2
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Only the entrance front and one court are drawn from photographs; the side and back ranges are simple hipped roofs on the mapped plan with estimated heights and windows.",
+    "The photograph of the niche wall does not name its court. It is placed at the north end of the central court, whose width gives the lanais a likely height; at the south end the higher front roof would show behind it.",
+    "The niche photograph is old and in black and white: the wall may have changed since, and the colours of its tile panels are assumed.",
+    "The two-storey block on the east side is taken for the pavilion of 2001 because its mapped area fits the published size of its galleries.",
+    "The heights of the entrance front come from one photograph and may be out by about a tenth.",
+    "The tea house, the banners on the piers, trees and planting are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -68.213134765625,
+      -3.200000047683716,
+      -32.213138580322266
+    ],
+    "max": [
+      63.81313705444336,
+      12.074999809265137,
+      46.220001220703125
+    ]
+  },
+  "size": [
+    132.02627182006836,
+    15.274999856948853,
+    78.43313980102539
+  ],
+  "mesh": {
+    "triangles": 9553,
+    "vertices": 18991,
+    "materials": 6,
+    "bytes": 801952,
+    "sha256": "sha256:a9f7863f8b093766690c88f8f77312dd2a06b70a177b0574a39dc189574ab507"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

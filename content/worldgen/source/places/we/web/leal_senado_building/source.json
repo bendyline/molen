@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leal_senado_building",
+  "kind": "static-structure",
+  "title": "Leal Senado Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leal_senado_building",
+        "output": "assets/places/we/web/leal_senado_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:151b6322753d2a90f9f0643924410c507b62fe12bb3e0e615f6aab7f0625b73d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leal_senado_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "gothic",
+        "path": "models/gothic.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

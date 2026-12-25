@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_saket",
+  "kind": "static-structure",
+  "title": "Golden Mount of Wat Saket",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_saket",
+        "output": "assets/places/w4/w4r/wat_saket/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:319cf966572a676fa59007390222509c27da93daafa9bb5c4ccf5f0bd2da5616"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_saket",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

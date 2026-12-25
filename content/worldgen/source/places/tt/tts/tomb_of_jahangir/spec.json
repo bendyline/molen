@@ -1,0 +1,387 @@
+{
+  "id": "tomb_of_jahangir",
+  "planId": "tomb_of_jahangir",
+  "title": "Tomb of Jahangir",
+  "assetId": "molen.worldgen.structure.tomb_of_jahangir",
+  "wikidataId": "Q1678536",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.3031431,
+    "latitude": 31.6225743
+  },
+  "visualBrief": "The Mughal emperor Jahangir's mausoleum of 1637 at Lahore: a wide, low, flat-roofed square of red sandstone inlaid with white marble, pointed arches along every side, and an eight-sided minaret with zigzag bands, four galleries and a marble kiosk at each corner; no dome.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tt/tts/tomb_of_jahangir/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/31.62257/74.30314",
+    "https://en.wikipedia.org/wiki/Tomb_of_Jahangir",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Jahangir_Tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:White_marble_cupolas_cap_minarets_at_the_Tomb_of_Jahangir.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arcades_-_Jahangir%E2%80%99s_Tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minaret_and_arcades_-_Tomb_of_Jahangir.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jahangir_tomb_roof_top.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minaret_of_Jahangir%27s_Tomb,_Lahore.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arches_of_Jahangir%27s_Tomb.jpg",
+    "https://qualla.com/tomb-of-jahangir/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Storey 6.7 m high, minarets 30 m high",
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Jahangir"
+    },
+    {
+      "fact": "Platform 80.9 m by 77.8 m as mapped; modelled 80 m square",
+      "source": "https://www.openstreetmap.org/#map=19/31.62257/74.30314"
+    },
+    {
+      "fact": "Walls 63.6 m apart, five arches 4.9 m from middle to middle on each side of a porch 11.7 m wide, platform 1.3 m high: from a camera fitted to the aerial photograph and scaled by the mapped platform",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Jahangir_Tomb.jpg"
+    },
+    {
+      "fact": "Galleries of the minarets 7.0, 11.7, 16.1 and 20.3 m and dome top about 26 m over the platform, from the same fitted camera",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Jahangir_Tomb.jpg"
+    },
+    {
+      "fact": "Wall 6.9 m over the platform to the top of its cornice; heights within it (springing, apex, bands, fields of inlay) scaled by the storey",
+      "source": "https://commons.wikimedia.org/wiki/File:Minaret_and_arcades_-_Tomb_of_Jahangir.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 216.5,
+    "anchor": [
+      74.3031431,
+      31.6225743
+    ],
+    "heading": -1.558218,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the garden walk round the platform; the sides of the platform go down 1.6 m below it.",
+    "bounds": [
+      74.3027104,
+      31.6222014,
+      74.3035758,
+      31.6229472
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -41,
+          -40.5
+        ],
+        [
+          41,
+          -40.5
+        ],
+        [
+          41,
+          40.5
+        ],
+        [
+          -41,
+          40.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped platform, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/31.62257/74.30314",
+    "notes": "Origin in the middle of the mapped platform, square to it, the front looking west towards the Akbari Sarai."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tt/tts/tomb_of_jahangir/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "red": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.6
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "tile_mosaic",
+        "roughness": 0.9
+      },
+      "inlay": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.9
+          },
+          "inlay": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.9
+          },
+          "inlay": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.9
+          },
+          "inlay": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "minaret-and-arcade",
+      "position": [
+        -10.5,
+        3.2,
+        41
+      ],
+      "lookAt": [
+        -25,
+        9.5,
+        33
+      ],
+      "fov": 66
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        73.3,
+        64.3,
+        73.6
+      ],
+      "lookAt": [
+        -6,
+        1,
+        -2
+      ],
+      "fov": 62
+    },
+    {
+      "name": "front",
+      "position": [
+        0,
+        2.4,
+        96
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "corner",
+      "position": [
+        47,
+        2.6,
+        49
+      ],
+      "lookAt": [
+        31,
+        10.5,
+        31
+      ],
+      "fov": 66
+    },
+    {
+      "name": "porch",
+      "position": [
+        11,
+        3,
+        40.5
+      ],
+      "lookAt": [
+        2,
+        5,
+        32
+      ],
+      "fov": 62
+    },
+    {
+      "name": "kiosk",
+      "position": [
+        43,
+        20,
+        44
+      ],
+      "lookAt": [
+        32.8,
+        23,
+        32.8
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The mapped outline is the platform; the walls and minarets on it are placed by a camera fitted to one aerial photograph.",
+    "The inlay is simplified: real fields hold vases, flowers and stars at a finer scale.",
+    "The chamber of the cenotaph inside is not modelled; the walk behind the arches has a plain ceiling instead of net vaults.",
+    "The railing is modelled whole on all four sides; parts of it are missing in photographs.",
+    "The garden, its walks and the Akbari Sarai beside it are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -42.599998474121094,
+      -1.600000023841858,
+      -42.599998474121094
+    ],
+    "max": [
+      42.599998474121094,
+      28.31999969482422,
+      42.599998474121094
+    ]
+  },
+  "size": [
+    85.19999694824219,
+    29.919999718666077,
+    85.19999694824219
+  ],
+  "mesh": {
+    "triangles": 57780,
+    "vertices": 115014,
+    "materials": 6,
+    "bytes": 4837508,
+    "sha256": "sha256:02c3b3d8dfbac2b9c022da58641a13fd286a9a7ea615ad9c16d9fa235483e8b2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

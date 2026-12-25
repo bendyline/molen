@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sarawak_state_museum",
+  "kind": "static-structure",
+  "title": "Sarawak State Museum (old building)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sarawak_state_museum",
+        "output": "assets/places/w2/w2q/sarawak_state_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e430571e951f91968ee65654e459bddc58d39247bf6aea97d14e11a45a9e6a8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sarawak_state_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

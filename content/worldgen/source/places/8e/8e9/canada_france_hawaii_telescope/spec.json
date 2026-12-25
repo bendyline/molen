@@ -1,0 +1,422 @@
+{
+  "id": "canada_france_hawaii_telescope",
+  "planId": "canada_france_hawaii_telescope",
+  "title": "Canada-France-Hawaii Telescope",
+  "assetId": "molen.worldgen.structure.canada_france_hawaii_telescope",
+  "wikidataId": "Q1031946",
+  "category": "observatory",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -155.4688328,
+    "latitude": 19.8253329
+  },
+  "visualBrief": "A white dome 32 m across, nearly a full sphere, on a round corrugated building with a gallery at its waist: two rails run right over it with the shutter between them, above rows of vents and portholes and four hooded windows at the foot.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e9/canada_france_hawaii_telescope/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/19.82533/-155.46883",
+    "https://cfht.hawaii.edu/en/about/CFHT_FS_v1-2",
+    "https://commons.wikimedia.org/wiki/File:Canada-France_Telescope._Mauna_Kea_Summit_(503954)_(22034057766).jpg",
+    "https://commons.wikimedia.org/wiki/File:Canada-France-Hawaii_Telescope.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mauna_Kea_Summit_2021-06-16_24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canada_France_and_Gemini_North_Telescope._Mauna_Kea_Summit_(503952)_(22031500202).jpg",
+    "https://commons.wikimedia.org/wiki/File:Canada-France-Hawaii-Telescope-dome.jpeg",
+    "https://qualla.com/canada-france-hawaii-telescope/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Dome 32 m in diameter, building 38 m high",
+      "source": "https://cfht.hawaii.edu/en/about/CFHT_FS_v1-2"
+    },
+    {
+      "fact": "Building about 30 m across, gallery 32.7 m, slit 9.4 m wide on a line from south-south-west to north-north-east",
+      "source": "https://www.openstreetmap.org/#map=19/19.82533/-155.46883"
+    },
+    {
+      "fact": "Floor of the gallery 10.3 m, joint under the turning dome 13.8 m, portholes 16.4 m, vents 19.9 to 25.1 m, scaled by the mapped width of the gallery",
+      "source": "https://commons.wikimedia.org/wiki/File:Canada-France_Telescope._Mauna_Kea_Summit_(503954)_(22034057766).jpg"
+    },
+    {
+      "fact": "Monitor tower about 8.5 m high, some 50 m south of the dome, placed from two photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:Mauna_Kea_Summit_2021-06-16_24.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4172.4,
+    "anchor": [
+      -155.4688328,
+      19.8253329
+    ],
+    "heading": -0.333358,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the levelled site at the height of the ground tiles; the concrete foot goes down 3 m below it.",
+    "bounds": [
+      -155.4689976,
+      19.8251779,
+      -155.468668,
+      19.8254879
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          0,
+          17.3
+        ],
+        [
+          4.48,
+          16.71
+        ],
+        [
+          8.65,
+          14.98
+        ],
+        [
+          12.23,
+          12.23
+        ],
+        [
+          14.98,
+          8.65
+        ],
+        [
+          16.71,
+          4.48
+        ],
+        [
+          17.3,
+          0
+        ],
+        [
+          16.71,
+          -4.48
+        ],
+        [
+          14.98,
+          -8.65
+        ],
+        [
+          12.23,
+          -12.23
+        ],
+        [
+          8.65,
+          -14.98
+        ],
+        [
+          4.48,
+          -16.71
+        ],
+        [
+          0,
+          -17.3
+        ],
+        [
+          -4.48,
+          -16.71
+        ],
+        [
+          -8.65,
+          -14.98
+        ],
+        [
+          -12.23,
+          -12.23
+        ],
+        [
+          -14.98,
+          -8.65
+        ],
+        [
+          -16.71,
+          -4.48
+        ],
+        [
+          -17.3,
+          0
+        ],
+        [
+          -16.71,
+          4.48
+        ],
+        [
+          -14.98,
+          8.65
+        ],
+        [
+          -12.23,
+          12.23
+        ],
+        [
+          -8.65,
+          14.98
+        ],
+        [
+          -4.48,
+          16.71
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its parts, which the model replaces; nothing else stands near."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/19.82533/-155.46883",
+    "notes": "Origin on the axis of the mapped dome, +Z along the mapped slit toward the south-south-west."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/8e/8e9/canada_france_hawaii_telescope/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "sheet": {
+        "slot": "wall",
+        "graph": "metal_corrugated",
+        "roughness": 0.62
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      },
+      "white": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sheet": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.62
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sheet": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.62
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sheet": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.62
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-gemini",
+      "position": [
+        -10,
+        16,
+        205
+      ],
+      "lookAt": [
+        4,
+        17,
+        0
+      ],
+      "fov": 15
+    },
+    {
+      "name": "approach-road",
+      "position": [
+        48,
+        6,
+        92
+      ],
+      "lookAt": [
+        4,
+        17,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "foot",
+      "position": [
+        16,
+        2,
+        34
+      ],
+      "lookAt": [
+        5,
+        7,
+        10
+      ],
+      "fov": 62
+    },
+    {
+      "name": "shutter",
+      "position": [
+        -22,
+        22,
+        34
+      ],
+      "lookAt": [
+        0,
+        23,
+        6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "air",
+      "position": [
+        52,
+        58,
+        -48
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "The dome is shown closed with its shutter toward the south-south-west, on the mapped line of the slit; in use it turns.",
+    "The vents are shown closed and are placed every 15 degrees as far as photographs show them.",
+    "The north side of the building is not shown by the photographs used; its doors are estimated.",
+    "The monitor tower is not mapped; its place is accurate to a few metres.",
+    "Cabinets, pipes, fences and vehicles round the site are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.350000381469727,
+      -3,
+      -16.69829750061035
+    ],
+    "max": [
+      16.899999618530273,
+      38,
+      53.400001525878906
+    ]
+  },
+  "size": [
+    33.25,
+    41,
+    70.09829902648926
+  ],
+  "mesh": {
+    "triangles": 20770,
+    "vertices": 41440,
+    "materials": 5,
+    "bytes": 1744248,
+    "sha256": "sha256:6de4acb3a439ea0ef65ef1f9c37c144c9ebfcb4fad8228612ad5a6bb6e7173dc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "id": "nanchan_temple",
+  "planId": "nanchan_temple",
+  "title": "Nanchan Temple",
+  "assetId": "molen.worldgen.structure.nanchan_temple",
+  "wikidataId": "Q1239887",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.1137913,
+    "latitude": 38.7012695
+  },
+  "visualBrief": "A small Tang timber hall of 782 facing south from a brick platform with a paved terrace: three bays of red-brown boards with an open doorway and two barred windows over brick sills, plain red plaster walls at the ends and behind, a single large bracket set on each column with cream plaster between, and a very low grey hip-and-gable roof reaching 2.3 m past the walls, with bird-headed ornaments at the ends of its short ridge.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ww/wwb/nanchan_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/38.70127/113.11379",
+    "https://en.wikipedia.org/wiki/Nanchan_Temple",
+    "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E6%AD%A3%E9%9D%A2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wutai_2009_512.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E5%B7%A6%E4%BE%A7%E9%9D%A2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wutai_2009_509.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nanchan_Temple_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Wutai_Nanchan_Si_2013.08.28_13-35-11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wutai_Nanchan_Si_2013.08.28_13-37-58.jpg",
+    "https://qualla.com/nanchan-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Hall 11.75 m wide and 10 m deep, three bays by three, twelve columns on the outside and none within, five-puzuo bracket sets, hip-and-gable roof, terrace in front, built 782",
+      "source": "https://en.wikipedia.org/wiki/Nanchan_Temple"
+    },
+    {
+      "fact": "Eaves 16.6 by 14.4 m, from the mapped outline, which is wider than the hall by the reach of its eaves",
+      "source": "https://www.openstreetmap.org/#map=19/38.70127/113.11379"
+    },
+    {
+      "fact": "Columns 3.84 m, middle bay 4.99 m and side bays 3.38 m, eave at 5.2 m, ridge at 8 m over the platform, ridge-end ornaments 1.4 m high and 8 m apart: scaled from the front view by the width of the hall",
+      "source": "https://commons.wikimedia.org/wiki/File:Wutai_2009_512.jpg"
+    },
+    {
+      "fact": "Doorway 2.05 by 2.5 m, windows 1.36 by 1.18 m over sills of 1.4 m, beams and panels: scaled from the front view",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E6%AD%A3%E9%9D%A2.jpg"
+    },
+    {
+      "fact": "Platform 0.9 m, terrace 0.78 m high and about 7 m deep, five steps in front, side steps on the west: scaled from the view from the south-west",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E5%B7%A6%E4%BE%A7%E9%9D%A2.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 837.4,
+    "anchor": [
+      113.1137913,
+      38.7012695
+    ],
+    "heading": 0.299498,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level of the court before the terrace; the brick platform goes 2 m into the ground.",
+    "bounds": [
+      113.1136712,
+      38.7011823,
+      113.1139114,
+      38.7013567
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.6,
+          -7.5
+        ],
+        [
+          8.6,
+          -7.5
+        ],
+        [
+          8.6,
+          7.5
+        ],
+        [
+          -8.6,
+          7.5
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -8.6,
+            -7.5
+          ],
+          [
+            8.6,
+            -7.5
+          ],
+          [
+            8.6,
+            7.5
+          ],
+          [
+            -8.6,
+            7.5
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline of the hall, which the model replaces, with 0.3 m around it."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/38.70127/113.11379",
+    "notes": "Origin at the middle of the mapped outline and square to it; the front looks south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/ww/wwb/nanchan_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.8
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "brick": {
+        "slot": "door",
+        "graph": "brick",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "court",
+      "position": [
+        1.9,
+        1.65,
+        23
+      ],
+      "lookAt": [
+        0.45,
+        3.8,
+        5
+      ],
+      "fov": 51.5
+    },
+    {
+      "name": "steps",
+      "position": [
+        0,
+        1.65,
+        18.9
+      ],
+      "lookAt": [
+        0,
+        4.91,
+        5
+      ],
+      "fov": 57
+    },
+    {
+      "name": "south-west",
+      "position": [
+        -9.6,
+        1.95,
+        14.9
+      ],
+      "lookAt": [
+        -1.2,
+        3.4,
+        3.5
+      ],
+      "fov": 57
+    },
+    {
+      "name": "end-wall",
+      "position": [
+        8.6,
+        1.7,
+        8.6
+      ],
+      "lookAt": [
+        6.6,
+        4.1,
+        3.5
+      ],
+      "fov": 66
+    },
+    {
+      "name": "bracket-set",
+      "position": [
+        8.2,
+        1.8,
+        8.2
+      ],
+      "lookAt": [
+        6.2,
+        5.4,
+        5.4
+      ],
+      "fov": 34
+    },
+    {
+      "name": "ridge",
+      "position": [
+        -9,
+        4.6,
+        17
+      ],
+      "lookAt": [
+        -3,
+        7.7,
+        0.5
+      ],
+      "fov": 30
+    },
+    {
+      "name": "air",
+      "position": [
+        -22,
+        17,
+        26
+      ],
+      "lookAt": [
+        0,
+        3,
+        2.5
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "The back of the hall was not seen: it is drawn as a plain red wall like the ends.",
+    "Bracket sets keep the number, reach and rounded ends of their arms in the closeup, but plain blocks; the lean and rise of the columns towards the corners are left out.",
+    "The statues inside are left out; the doorway shows a dark room.",
+    "The gate, the side halls, the court walls and the pines are not on the map and are left out.",
+    "The incense burner on the terrace, seen in older photographs only, is left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.550000190734863,
+      -2,
+      -7.216990947723389
+    ],
+    "max": [
+      8.308018684387207,
+      10.180000305175781,
+      14.949999809265137
+    ]
+  },
+  "size": [
+    16.85801887512207,
+    12.180000305175781,
+    22.166990756988525
+  ],
+  "mesh": {
+    "triangles": 18016,
+    "vertices": 36384,
+    "materials": 6,
+    "bytes": 1529612,
+    "sha256": "sha256:81b51c47fa701573eb0b94749789d0fbc33bbd676d00ee1d432528fae127fd6f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

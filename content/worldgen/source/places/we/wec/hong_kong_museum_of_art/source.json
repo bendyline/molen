@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hong_kong_museum_of_art",
+  "kind": "static-structure",
+  "title": "Hong Kong Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hong_kong_museum_of_art",
+        "output": "assets/places/we/wec/hong_kong_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa5aab7f66d07377ce5eb7797a8f6f1d8dd232c317319b0cb1b786afdfffc6eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hong_kong_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

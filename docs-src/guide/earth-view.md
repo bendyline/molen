@@ -2063,6 +2063,13 @@ the retained terrain. Hosts composing their own renderer can provide `waterFeatu
 `createDefaultTerrainSemanticRenderer`. Its `elevation` is the final height in the terrain
 frame, in meters. Unmatched features use the terrain sampler.
 
+The optional `level-ground` document (`molen/earth-level-ground@1`) lists towns whose elevation
+data measured their roofs, chiefly the Dutch canal towns. Each of its `towns` has a `center`,
+`radius`, `ground` and, inland, a `water` level; `loadEarthContent` returns them as `levelGround`,
+and the view passes them to the terrain stream and the water staging (see `levelGround` in the
+terrain guide). In a listed town, give a landmark with a `sea-level` datum, and any site grade, the
+town's `ground` rather than the height the raw elevation data has there.
+
 If a Protomaps feature spans a dam or several river branches, add `stageOutline` to its
 fixed-elevation entry. This ring of WGS84 `[longitude, latitude]` points limits the fixed
 stage to the part of the mapped water inside it. Water outside the ring uses the terrain

@@ -166,8 +166,10 @@ node packages/tooling/dist/cli.mjs --help
 For app development, `pnpm install && pnpm dev:prepare` prepares the local assets and browser
 packs once. Subsequent `pnpm dev` launches compile engine code, then repackage any browser pack
 whose files under `content/` changed since it was built (unchanged packs cost a few seconds of
-checking); they never fetch or generate models. `pnpm dev:content` rebuilds every pack and its
-placement catalogs explicitly, and `MOLEN_DEV_PACKS=reuse pnpm dev` starts on the packs as built.
+checking); they never fetch or generate models. Landmarks whose models are not on the machine yet
+are left out of the packs and counted in the log until `pnpm dev:prepare` fetches them.
+`pnpm dev:content` rebuilds every pack and its placement catalogs explicitly, and
+`MOLEN_DEV_PACKS=reuse pnpm dev` starts on the packs as built.
 
 One invariant matters more than the rest: **build before you typecheck or test**, because packages
 consume each other's `dist`. The root scripts encode it.

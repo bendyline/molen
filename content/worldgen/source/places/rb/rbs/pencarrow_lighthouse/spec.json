@@ -1,0 +1,346 @@
+{
+  "id": "pencarrow_lighthouse",
+  "planId": "pencarrow_lighthouse",
+  "title": "Pencarrow Lighthouse",
+  "assetId": "molen.worldgen.structure.pencarrow_lighthouse",
+  "wikidataId": "Q2068609",
+  "category": "lighthouse",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.8500366,
+    "latitude": -41.3589028
+  },
+  "visualBrief": "A white tapering octagonal tower of cast-iron plates on a bare headland, with a bracketed gallery round it and an eight-sided lantern under a dark roof with a ball and an arrow vane.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/rb/rbs/pencarrow_lighthouse/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/node/1907945529",
+    "https://en.wikipedia.org/wiki/Pencarrow_Lighthouse",
+    "https://commons.wikimedia.org/wiki/File:Upper_lighthouse_at_Pencarrow_Head.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pencarrow_2_(21_of_58).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pencarrow_Head,_Wellington,_New_Zealand_from_Santa_Regina,_24_Feb._2007.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arahura_2004Livery.jpg",
+    "https://qualla.com/pencarrow-lighthouse/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 11.5 m high, octagonal, of cast iron, white with a black lantern roof",
+      "source": "https://en.wikipedia.org/wiki/Pencarrow_Lighthouse"
+    },
+    {
+      "fact": "Tower 5.1 m across its corners at the foot and 3.2 m under the gallery, gallery 5.5 m across, lantern 3.3 m across, door 1.06 m wide, plates 0.76 m high: from two photographs whose cameras were solved together (mean error 2.4 pixels in 1600), scaled to the published height taken from the plinth to the top of the ball",
+      "source": "https://commons.wikimedia.org/wiki/File:Upper_lighthouse_at_Pencarrow_Head.jpg"
+    },
+    {
+      "fact": "Plinth 7 m across its corners, with a path in two steps leaving the corner beside the door",
+      "source": "https://commons.wikimedia.org/wiki/File:Upper_lighthouse_at_Pencarrow_Head.jpg"
+    },
+    {
+      "fact": "The door faces about 57 degrees east of north, worked out from the faces seen from the sea and the positions of the old and the new lighthouse",
+      "source": "https://commons.wikimedia.org/wiki/File:Pencarrow_Head,_Wellington,_New_Zealand_from_Santa_Regina,_24_Feb._2007.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 83,
+    "anchor": [
+      174.8500366,
+      -41.3589028
+    ],
+    "heading": 2.146755,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the ground at the foot of the concrete plinth on the top of the headland; the plinth goes down 2 m below it.",
+    "source": "https://www.openstreetmap.org/node/1907945529",
+    "notes": "Origin on the tower's axis at the mapped position, +Z through the door to the north-east. No outline is mapped, so the plan comes from photographs."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/rb/rbs/pencarrow_lighthouse/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "iron": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.62
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "iron": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "iron": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "iron": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "door-side",
+      "position": [
+        4.18,
+        0.9,
+        12.42
+      ],
+      "lookAt": [
+        -0.05,
+        5.6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "plaque-side",
+      "position": [
+        9.23,
+        -0.1,
+        10.26
+      ],
+      "lookAt": [
+        -0.3,
+        5.4,
+        0.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gallery",
+      "position": [
+        4.25,
+        3.2,
+        7.36
+      ],
+      "lookAt": [
+        0,
+        7.6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-sea",
+      "position": [
+        49.5,
+        1.6,
+        -49.5
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 14
+    },
+    {
+      "name": "lantern",
+      "position": [
+        8.46,
+        8.6,
+        3.08
+      ],
+      "lookAt": [
+        0,
+        8.9,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "air",
+      "position": [
+        -11.47,
+        19,
+        16.38
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The two seaward faces with windows are drawn like the ones photographed close up; the open photographs show them only from ships.",
+    "The direction of the door is worked out from ships' photographs and may be some degrees off.",
+    "The bare clay round the plinth is left to the map; the ground falls away faster in the elevation tiles than in the photographs.",
+    "The lower lighthouse of 1906 on the beach is a separate building and is not part of this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.2502081394195557,
+      -2,
+      -3.2502081394195557
+    ],
+    "max": [
+      4.187598705291748,
+      12.420000076293945,
+      5.304721832275391
+    ]
+  },
+  "size": [
+    7.437806844711304,
+    14.420000076293945,
+    8.554929971694946
+  ],
+  "mesh": {
+    "triangles": 6764,
+    "vertices": 13650,
+    "materials": 6,
+    "bytes": 576080,
+    "sha256": "sha256:064a17745a023402395ee24c7d73853749b1838c04e9062af7689dc3a352317c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.foguang_temple",
+  "kind": "static-structure",
+  "title": "Foguang Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.foguang_temple",
+        "output": "assets/places/ww/wwb/foguang_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df0a45e8bad229fe4feb98c05dd1ef2305a9d2985dd0d2c48030ee69d2730b0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "foguang_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "hall",
+        "path": "models/hall.mjs"
+      },
+      {
+        "id": "dougong",
+        "path": "models/dougong.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

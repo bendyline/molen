@@ -15,7 +15,8 @@
  *
  * Gotchas:
  * - Where circles overlap, the city nearest for its reach answers, so a small old town keeps its
- *   streets inside the circle of the metropolis beside it.
+ *   streets inside the circle of the metropolis beside it. A circle drawn round the middle of a
+ *   wider one is that city's old centre and answers first: by its reach it never would.
  * - Distance is measured in projected metres corrected for latitude, as `regional-waters.ts` does.
  */
 import { dmath } from '@bendyline/molen-kernel/determinism';
@@ -121,17 +122,29 @@ export function createRegionalStyles(
     }
   }
   const downtowns = cities.filter((city) => city.centre > 0);
+  const centres = cities.filter((city) =>
+    cities.some((round) => {
+      const room = Math.min(city.reach, round.reach - city.reach);
+      return (
+        Math.abs(city.x - round.x) < room && dmath.hypot(city.x - round.x, city.z - round.z) < room
+      );
+    }),
+  );
   return {
     at(x, z, region) {
-      let best: RegionalStyleMix | undefined;
-      let nearest = 1;
-      for (const city of cities) {
-        const share = dmath.hypot(x - city.x, z - city.z) / city.reach;
-        if (share < nearest) {
-          nearest = share;
-          best = city.mix;
+      const nearestOf = (circles: typeof cities): RegionalStyleMix | undefined => {
+        let best: RegionalStyleMix | undefined;
+        let nearest = 1;
+        for (const city of circles) {
+          const share = dmath.hypot(x - city.x, z - city.z) / city.reach;
+          if (share < nearest) {
+            nearest = share;
+            best = city.mix;
+          }
         }
-      }
+        return best;
+      };
+      let best = nearestOf(centres) ?? nearestOf(cities);
       if (best === undefined) {
         const id = region();
         if (id !== undefined) best = regional.get(id);

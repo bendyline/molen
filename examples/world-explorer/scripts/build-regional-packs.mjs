@@ -1,7 +1,7 @@
 // Keep only the regions being compressed in memory while building. Source JSON stays in the core so
 // styles, material graphs, catalogs and asset bounds are available before a model is requested.
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createPack } from '@bendyline/molen-pack';
@@ -120,6 +120,9 @@ export async function buildRegionalPacks(
     compression,
     // Threads that build archives; by default as many as the machine and the work call for.
     workers,
+    // Build without the models whose files are not on this machine: each keeps its metadata in the
+    // core and gets no route, so a viewer that asks for one keeps what the map has there.
+    allowMissingModels = false,
     onBuilt = () => {},
   } = {},
 ) {
@@ -142,6 +145,7 @@ export async function buildRegionalPacks(
     else anchors.set(entry.asset, entry.anchor);
   }
   const models = [];
+  const missingModels = [];
   const moved = new Set();
   const aliasIds = {};
   for (const path of source.paths.filter(
@@ -150,6 +154,14 @@ export async function buildRegionalPacks(
     const sidecar = JSON.parse(await readFile(join(source.dir, path), 'utf8'));
     if (sidecar.format !== 'molen/asset@1' || sidecar.kind !== 'model') continue;
     const base = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
+    if (
+      allowMissingModels &&
+      typeof sidecar.files?.main === 'string' &&
+      !existsSync(join(source.dir, base, sidecar.files.main))
+    ) {
+      missingModels.push(path);
+      continue;
+    }
     const main = includedRelative(base, sidecar.files?.main, selected);
     // Check the starting snapshot before spending minutes compressing regional archives.
     // The later core check still rejects metadata changed while those archives were built.
@@ -248,10 +260,16 @@ export async function buildRegionalPacks(
       'Content source file list changed during regional build; rerun after imports finish',
     );
   const corePaths = new Set(core.map((file) => file.path));
+  const missing = new Set(missingModels);
   for (const file of core) {
     if (!file.path.endsWith('.json')) continue;
     const doc = JSON.parse(new TextDecoder().decode(file.bytes));
-    if (doc.format === 'molen/asset@1' && doc.kind === 'model' && doc.hash) {
+    if (
+      doc.format === 'molen/asset@1' &&
+      doc.kind === 'model' &&
+      doc.hash &&
+      !missing.has(file.path)
+    ) {
       const base = file.path.slice(0, file.path.lastIndexOf('/') + 1);
       if (modelHashes.get(`${base}${doc.files.main}`) !== doc.hash)
         throw new Error(`Model changed during regional build: ${file.path}`);
@@ -294,5 +312,5 @@ export async function buildRegionalPacks(
   await rename(temporary, join(target, 'index.json'));
   for (const entry of Object.values(entries)) keep.add(entry.file);
   const removed = await removeSupersededArchives(target, config.id, keep, { since: startedMs });
-  return { index, routes, core: entries[config.id], shards: entries, removed };
+  return { index, routes, core: entries[config.id], shards: entries, removed, missingModels };
 }

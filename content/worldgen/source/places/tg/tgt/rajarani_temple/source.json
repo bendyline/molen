@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rajarani_temple",
+  "kind": "static-structure",
+  "title": "Rajarani Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rajarani_temple",
+        "output": "assets/places/tg/tgt/rajarani_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81dde845be52fe16cb1795f8fac40c5890b3d5ffed08cc860aea9eb42133ed0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rajarani_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

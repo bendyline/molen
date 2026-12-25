@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kurobe_dam",
+  "kind": "static-structure",
+  "title": "Kurobe Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kurobe_dam",
+        "output": "assets/places/xn/xn9/kurobe_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2329525ae55da98314c838e9051d970616614d2cf0b947d3f316f20b03a4d371"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kurobe_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bitchu_matsuyama_castle",
+  "kind": "static-structure",
+  "title": "Bitchu Matsuyama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bitchu_matsuyama_castle",
+        "output": "assets/places/wy/wyp/bitchu_matsuyama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a3f14e388773544f39dcc58dd8327df7f3439b2482770861ad57036e097578f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bitchu_matsuyama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

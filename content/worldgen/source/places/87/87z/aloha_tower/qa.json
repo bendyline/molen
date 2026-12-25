@@ -1,0 +1,56 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.aloha_tower",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:e4b11aa79e67d21900ef89b57164959be7f1b2408345a0969c2202191087cd8e",
+  "sourceHash": "sha256:83126565909bc48f3ffbcae193892e96aef63addfcabcd903ebd6cafd6756b58",
+  "runtimeHash": "sha256:643885e8d131fa5892e15753f84dbfbbf81e885f2d619cb867ec0e46d977bf48",
+  "captureReportHash": "sha256:577fa81f541c826cd192ca91c724227762d1c6c07480c63f92264eb9f6c12633",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/across-the-harbour.png",
+      "shots/air.png",
+      "shots/base.png",
+      "shots/crown.png",
+      "shots/palm-walk.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs from the palm walk, Sand Island and close by. The broad base with its great arches, the three columns of windows, the clocks, ALOHA on every face, the round-headed corner piers, the octagonal roof and the copper gallery with its mast all read as in the photographs. The mast's yard is thin and shows only near by.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=aloha_tower --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Pale walls, dark windows and green trim stay legible at noon and in late light, at street, block and skyline distance. The four levels keep one silhouette; the skyline level drops the windows to a tone and keeps the arch, the crown and the green cap.",
+    "captureReportHash": "sha256:47690d55ee788e14acc9f9ea670d652e8cc561bf5b3e612229fcd969f531385d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=aloha_tower"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights follow the published 184 feet and 40-foot mast; those between are scaled from photographs. The clocks show one fixed time, and the stays of the mast are left out. The placed library capture was not completed: the capture tool stops with an error of its own after writing its pictures."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:63024b7aaee871be40ef41bb8681ae9396bd98242c570dd197bbd62f61642c8c",
+    "notes": [
+      "The model covers the mapped tower (OpenStreetMap, 12.8 m by 12.1 m) and is square to its walls; the marketplace beside it stays with the map.",
+      "Ground tiles are level under the plan and the walls go 1.2 m below it.",
+      "Checked against the published building tiles: one building replaced, no other touched, no bare ground left."
+    ]
+  }
+}

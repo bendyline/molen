@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heian_shrine",
+  "kind": "static-structure",
+  "title": "Heian Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heian_shrine",
+        "output": "assets/places/xn/xn0/heian_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6313ba521feb51cfa6a901beace9682e052c888c4898631be0b3d506a49821e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heian_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "halls",
+        "path": "models/halls.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

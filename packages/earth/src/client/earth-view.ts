@@ -3401,6 +3401,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(pkg.coordinateSpace.kind === 'geospatial' || pkg.surface?.seaLevel !== undefined
                   ? { seaLevel: pkg.surface?.seaLevel ?? 0 }
                   : {}),
+                ...(content?.levelGround ? { levelGround: content.levelGround } : {}),
                 ...(waterFeatures?.size
                   ? {
                       exclude: (feature: TerrainWaterFeature) =>
@@ -3619,6 +3620,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ...budget,
             ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
             ...(elevationWorker !== undefined ? { elevationWorker } : {}),
+            ...(content?.levelGround ? { levelGround: content.levelGround } : {}),
             // Decoded height tiles gather over a flight (64 by default, megabytes each).
             ...profile.heightCache,
             admission: renderer.admission,

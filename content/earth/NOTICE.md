@@ -105,6 +105,10 @@ is also where the ODbL derivative data below is offered.
   (https://github.com/tilezen/joerd/blob/master/docs/attribution.md; reproduced in full in the
   `molen.worldgen.default` notice).
 
+**Level ground** (`terrain/level-ground.json`): street heights read from the Actueel
+Hoogtebestand Nederland (AHN), Rijkswaterstaat and the Dutch water authorities, via PDOK, CC0 1.0
+(https://service.pdok.nl/rws/ahn/wcs/v1_0).
+
 **Land-cover patches and water features** (`terrain/landcover-patches.json`,
 `hydrology/water-features.json`): outlines from © OpenStreetMap contributors (ODbL 1.0), seven
 patch outlines from the ČÚZK orthophoto of the Czech Republic, © ČÚZK, CC BY 4.0, and one paving

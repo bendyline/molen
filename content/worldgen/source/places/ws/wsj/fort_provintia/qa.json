@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.fort_provintia",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:2d4f2a835b583b7bd774a358f66a25d93c1773e0ce0dca6be78433c6df93637b",
+  "sourceHash": "sha256:55c663fa1eff0de2e01569b064b41ebf7c78d7ce71f6d7e1e7b6da72eab324fc",
+  "runtimeHash": "sha256:22eb6aac67f0c29747cb7084909ad70149c27aeee7df9984a771fda55e4bba7c",
+  "captureReportHash": "sha256:f74c5c145b2b8926f5465502f81ee5e7a6fdf27a7c079de86bcdb6e9d9b781fe",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/gable.png",
+      "shots/garden.png",
+      "shots/stairs.png",
+      "shots/steles.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the 2007 photograph from the garden (photo 2), measured side by side, and with the photographs of the roof corners, tiles, scroll window and parapet and the old photograph of both pavilions. The two storeys, straight eaves with lifted corners, grey gable with swallowtail ridge, hanging posts, painted upper floor behind the balcony, brick wall with its scroll window, openwork parapet and the row of nine steles agree in place, proportion and colour. Weaker: the steles stand on plain blocks because hedges hide their bases, and the patches of stain on the terrace wall are one even band.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=fort_provintia --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/gable.png",
+      "medium-fi/garden.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stairs.png",
+      "medium-fi/steles.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the roofs, balcony, window and steles read well at noon and in late light; the walls under the deep eaves are dark at noon, as in the photographs. At block and skyline distance the two stepped red roofs on the pale terrace stay recognisable. The four levels keep outline and colours; the skyline level draws the upper floors in one plum tone and drops the steles' carving and the tendrils on the corners.",
+    "captureReportHash": "sha256:ee5eaa7408a96dd350e41d87597265d6ff4a1eaaabe5d52b76f7a7d600722c7c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=fort_provintia"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The eaves and the turn of 2 degrees between the pavilions are mapped. All heights are scaled from the photograph from the garden by the mapped eaves; the ratios of roof, balcony, wall and terrace in the capture match that photograph within about 2 per cent. The terrace outline behind the front, the stairs, and the sides and backs of both pavilions are estimates and are named as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:88d849bbcdcc653d298bc68e429f130d072f30b8bb803690dedb89003abf08ed",
+    "notes": [
+      "The model covers both mapped pavilions, the Haishen Temple in front to the south with the steles facing the garden. The terrace and stairs reach past the mapped eaves, where the map shows no building.",
+      "The neighbours, a shop 8 m and a small temple 14 m away, keep clear. The place check gives ok with no bared footing; the site grade sets the garden at 13.6 m."
+    ]
+  }
+}

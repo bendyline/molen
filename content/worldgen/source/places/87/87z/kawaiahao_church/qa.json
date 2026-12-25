@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kawaiahao_church",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:d01fbc0fc68051b2c98669ccf061c07a344768bc637803c86976ddc25ce3b341",
+  "sourceHash": "sha256:01d2d5963b436b5910de8d780866ce1ed6ea3fd69e693de22c824d7436358389",
+  "runtimeHash": "sha256:0a43cc6392d2b23863d46fec2de1c9ba431329633314e9c335001207b6be4476",
+  "captureReportHash": "sha256:aff3f86b917f8c4cc4a0089695648fc3182389d9598b9c7306ecf3611d474575",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/from-the-gate.png",
+      "shots/front-corner.png",
+      "shots/king-street-side.png",
+      "shots/steps.png",
+      "shots/tower-clock.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs of the front from the gate, the front corner, the King Street side and the back, and with the measured drawings and photographs of HABS HI-14. Ten windows a side in two rows with the door in the seventh bay, four white columns half against the wall, orange side doors and dark middle door, clock faces, louvred belfry windows and battlements agree in number and place, and the tan coral stone with paler dressings matches the daylight photographs. Weaker than the photographs: the stone joints are more even than the real coral blocks, and the roof covering and the covered stair on the south-west side rest on the 1966 survey alone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kawaiahao_church --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-gate.png",
+      "medium-fi/front-corner.png",
+      "medium-fi/king-street-side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/steps.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-clock.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Tower, white porch and long brown roof read clearly in the street, block and skyline frames at noon and in late light. The four levels keep the same outline and colours; clocks and columns are still there at district level.",
+    "captureReportHash": "sha256:a6a0fc981b4c1e34c477e38e5e972f8a7f93afcab8ab84874c6d2a5e538aa2ce",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kawaiahao_church"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Walls of 23.7 by 43.5 m are written on the survey's plan. The heights, tower, clocks and bays are read from its elevations by those widths, and three photographs fitted together agree with them within about 0.3 m. The shelter on the King Street side is sized by eye and the texts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:15788652cf365acffd3b8f12385e2a8f1f387b59c188735f3fbe7e9877757cff",
+    "notes": [
+      "The roof edge follows the mapped outline of 25.0 by 44.4 m, the walls stand inside it and the porch faces Punchbowl Street, as in the photograph through the front gate.",
+      "The place check reports ok: one building cleared, no bare ground, no neighbour touched.",
+      "The ground is level in the tiles and in the photographs; walls and steps go below it, so nothing floats."
+    ]
+  }
+}

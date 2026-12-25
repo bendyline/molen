@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avukana_buddha_statue",
+  "kind": "static-structure",
+  "title": "Avukana Buddha Statue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avukana_buddha_statue",
+        "output": "assets/places/tc/tc3/avukana_buddha_statue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d274de99718ea26174b17fb8c188d4b5f57fab31ed50640890b8fc7319616a78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avukana_buddha_statue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

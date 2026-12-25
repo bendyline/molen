@@ -70,6 +70,7 @@ import {
 } from './diorama-scenes';
 import type { EarthFleetContent } from './fleet';
 import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
+import { type EarthLevelGround, readEarthLevelGround } from './level-ground';
 import { withModelArchives } from './model-archives';
 import { earthLowMemoryDevice } from './performance';
 import {
@@ -216,6 +217,8 @@ export interface EarthContent {
   /** Observed, geographically bounded ground cover missing from the native vector tiles. */
   landcoverPatches?: EarthLandcoverPatches;
   siteGrades?: EarthSiteGrades;
+  /** Low, flat towns whose elevation data measured their roofs, and the level of their canals. */
+  levelGround?: EarthLevelGround;
   /** Source-checked corrections to selected mapped approaches and their landmark origins. */
   roadAlignments?: EarthRoadAlignments | EarthRoadAlignmentDocument;
   /** Shared lettering faces loaded from the Earth pack, if available. */
@@ -817,6 +820,11 @@ export async function loadEarthContent(
     earthPack && gradePath
       ? earthPack.readJson(gradePath).then(readEarthSiteGrades)
       : Promise.resolve(undefined);
+  const levelPath = earthPack?.manifest.provides['level-ground']?.[0];
+  const levelGroundRead =
+    earthPack && levelPath
+      ? earthPack.readJson(levelPath).then(readEarthLevelGround)
+      : Promise.resolve(undefined);
   const alignmentsPath = earthPack?.manifest.provides['road-alignments']?.[0];
   const roadAlignmentsRead =
     earthPack && alignmentsPath
@@ -839,6 +847,7 @@ export async function loadEarthContent(
     waterFeaturesResult,
     landcoverResult,
     siteGradesResult,
+    levelGroundResult,
     roadAlignmentsResult,
     platesResult,
   ] = await Promise.allSettled([
@@ -851,6 +860,7 @@ export async function loadEarthContent(
     waterFeaturesRead,
     landcoverRead,
     siteGradesRead,
+    levelGroundRead,
     roadAlignmentsRead,
     platesRead,
   ]);
@@ -864,6 +874,7 @@ export async function loadEarthContent(
     waterFeaturesResult,
     landcoverResult,
     siteGradesResult,
+    levelGroundResult,
     roadAlignmentsResult,
     platesResult,
   ];
@@ -887,6 +898,7 @@ export async function loadEarthContent(
   const waterFeatures = value(waterFeaturesResult);
   const landcoverPatches = value(landcoverResult);
   const siteGrades = value(siteGradesResult);
+  const levelGround = value(levelGroundResult);
   const roadAlignments = value(roadAlignmentsResult);
   const plates = value(platesResult);
   const styleIndex =
@@ -919,6 +931,7 @@ export async function loadEarthContent(
     ...(waterFeatures ? { waterFeatures } : {}),
     ...(landcoverPatches ? { landcoverPatches } : {}),
     ...(siteGrades ? { siteGrades } : {}),
+    ...(levelGround ? { levelGround } : {}),
     ...(roadAlignments ? { roadAlignments } : {}),
     ...(fonts ? { fonts } : {}),
     ...(roadSigns ? { roadSigns } : {}),

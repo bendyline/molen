@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.akasaka_palace",
+  "kind": "static-structure",
+  "title": "Akasaka Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.akasaka_palace",
+        "output": "assets/places/xn/xn7/akasaka_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2df4da06a1d79accbee82fa262027257f70aed133c03805871fbe7462413dff3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "akasaka_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "classic",
+        "path": "models/classic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

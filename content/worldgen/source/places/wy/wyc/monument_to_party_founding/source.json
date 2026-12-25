@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_to_party_founding",
+  "kind": "static-structure",
+  "title": "Monument to Party Founding",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_to_party_founding",
+        "output": "assets/places/wy/wyc/monument_to_party_founding/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c117e9a89102243903138f5e611edac0fc9107ad1def3ae5429ea70853162fb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_to_party_founding",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

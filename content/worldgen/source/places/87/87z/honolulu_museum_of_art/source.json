@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.honolulu_museum_of_art",
+  "kind": "static-structure",
+  "title": "Honolulu Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.honolulu_museum_of_art",
+        "output": "assets/places/87/87z/honolulu_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9f7863f8b093766690c88f8f77312dd2a06b70a177b0574a39dc189574ab507"
+      }
+    ],
+    "generators": [
+      {
+        "id": "honolulu_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

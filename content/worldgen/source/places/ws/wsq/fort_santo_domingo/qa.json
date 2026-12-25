@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.fort_santo_domingo",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:0bf71d2ae98fdcdff0393ee1cbd4442d425b45a663e9e4791ede80db4964c0c1",
+  "sourceHash": "sha256:707bbb7682d22add42ab370a62f17ee82e411123dacbe6fdacff5b648e84f5d3",
+  "runtimeHash": "sha256:4b947f0581b56809a33185eb136a0b84c238f89120ad32840111d54870ca9a05",
+  "captureReportHash": "sha256:2b331501ef1c0518e4ddd43adfb5079d36b60e5fad0bc89ffedf02d138346a63",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/corner.png",
+      "shots/lookout.png",
+      "shots/north-east.png",
+      "shots/terrace.png",
+      "shots/yard.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared side by side with four photographs of the south-west corner, on frames from nearly the same places. The red walls with their stepped parapet and grey copings, the brick lookout on five brackets with the flagpole, the raised line of the old gable, the brick terrace with its battlements and five arches, the roofed porch with blue-green shutters, the stairs beside the yard wall and the cannons agree. The first version showed diagonal shadow ribs and light specks on the west wall and an open gap between the stairs and the lawn wall; it was refitted. Weaker: the rubble walls are drawn with regular stone courses, the parapet of the lawn wall has a small open joint at its bend, and the flags are left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=fort_santo_domingo --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/corner.png",
+      "medium-fi/lookout.png",
+      "medium-fi/north-east.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/terrace.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/yard.png"
+    ],
+    "notes": "At noon and in late light the red block, the brick terrace and the porch read clearly at street distance, and the walls are now even. The four levels keep the outline and the colours; the farthest drops openings and brackets. The red lies between the salmon and the deep red of the photographs, on the strong side. The yard sinks into the flat ground of the test scene because it lies about 2 m lower than the fort in place.",
+    "captureReportHash": "sha256:0c88ec1a86cf61d5d3a46eea1de17440e1b727f53beca3b857ce46e9f4683ab9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=fort_santo_domingo"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The side of 15.6 m lies between the published 15.25 m and the mapped 16.8 m, and facts.json says so. The other sizes come from the author's camera fit to five photographs; this review checked the proportions by eye against four of them and did not fit them again. The north and east walls are not photographed as a whole, so their windows are assumed; the second lookout is published. The walls and rooms of the yard follow the map."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:efe7bed774b1299991997e1ed4d48292ddbcb3dd13f3b101e9aeccf43adde590",
+    "notes": [
+      "The model covers the mapped fort, porch and yard, the terrace towards the river in the south and the yard in the west; the terrace, stairs and lawn reach a few metres beyond the mapped outline, and no neighbour is touched.",
+      "The place check gives ok and clear, with 8 m2 of bare ground left and no bare footing.",
+      "Two site grades hold the fort at 27 m and the yard at 24.9 m. Between them coarse terrain may still cover the foot of the stairs, which the test scene cannot show."
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imperial_ancestral_temple",
+  "kind": "static-structure",
+  "title": "Imperial Ancestral Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imperial_ancestral_temple",
+        "output": "assets/places/wx/wx4/imperial_ancestral_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6f26551c91072fd410aefc624808c47b17949069021ac1418fe04377d1e7b3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imperial_ancestral_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "hall",
+        "path": "models/hall.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      },
+      {
+        "id": "terrace",
+        "path": "models/terrace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

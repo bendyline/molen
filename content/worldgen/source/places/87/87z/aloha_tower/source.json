@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aloha_tower",
+  "kind": "static-structure",
+  "title": "Aloha Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aloha_tower",
+        "output": "assets/places/87/87z/aloha_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83126565909bc48f3ffbcae193892e96aef63addfcabcd903ebd6cafd6756b58"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aloha_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

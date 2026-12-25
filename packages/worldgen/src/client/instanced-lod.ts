@@ -3,7 +3,6 @@ import {
   InstanceBatch,
   keepsViewLevels,
   lodFadeOriginal,
-  SMALL_CASTER,
   setLodFadeMaterial,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
@@ -52,9 +51,6 @@ export interface InstancedPlacementLodOptions {
    * level without cards outward it is the single batch again, so distant ground costs no more
    * draws. A batch of fewer than `minInstances` plants (default 48) stays whole, as does one no
    * wider than a cell.
-   *
-   * On WebGL ground cover (a model that is near detail only, of the scatter material) is drawn by
-   * such cells too, while the camera is near the ground: see `GroundCells`.
    */
   detailCells?: { size: number; minInstances?: number };
   /**
@@ -197,38 +193,6 @@ const CARD_HANDOVER = 0.25;
  * a walker can see: about 165 m from a batch's edge at a 2 pixel budget on a 1080-line view.
  */
 const NEAR_ONLY_REACH = 0.65;
-
-/**
- * How the reach of ground cover's cells (`GroundCells`) grows with the camera's height over them:
- * it is the batch's own up to a standing eye (or a car's or a truck's cab), and twice that
- * `GROUND_RISE` meters above, growing as the square. Along the ground the tufts past their reach
- * are behind nearer ones and what stands among them: leaving them out changed 0.03% of a view's
- * pixels at most up to 12 m up, in four parks and suburbs. From the air they are the texture of a
- * field: 60 m over a park in Rome the same cut took most of what could be seen of them, and a
- * flight would have seen the rest arrive cell by cell. So with height the cells reach out until
- * none is left out, and from there up the batch is drawn whole, as it is without them.
- */
-const GROUND_EYE = 3;
-const GROUND_RISE = 20;
-/**
- * The shares of its cells' reach that the farthest corner of a ground cover batch must be within
- * for the batch to be drawn whole, and past for it to be drawn by cells. Both are under the share
- * at which a hidden cell comes back, so the two draw the same plants as one gives way to the other.
- */
-const GROUND_WHOLE = 0.72;
-const GROUND_APART = 0.84;
-const GROUND_RETURN = 0.85;
-/**
- * Triangles a batch of ground cover has at least for cells to be worth their draws: each is a few
- * microseconds of the main thread, which is about what the GPU takes for this many triangles.
- */
-const GROUND_TRIANGLES = 20_000;
-/** Batches of ground cover divide one at a time, this many milliseconds apart at least. */
-const GROUND_DIVIDE_MS = 4;
-
-/** The reach of a cell of ground cover, in reaches of its batch, seen from `above` meters over it. */
-const groundReach = (above: number): number =>
-  1 + (Math.max(0, above - GROUND_EYE) / GROUND_RISE) ** 2;
 
 /**
  * Projected error at which the horizon level (a fourth model, where one is given) takes over:
@@ -413,10 +377,6 @@ class InstancedDetailSwitch extends THREE.LOD {
   private asked: 'whole' | 'parts' | undefined;
   /** Eases the batch's widened plants as its host nears the handover (`handover`). */
   ease: HandoverEase | undefined;
-  /** For a batch of ground cover: the cells it is drawn by near the ground. */
-  ground: GroundCells | undefined;
-  /** Whether the last choice was to draw it by them. */
-  private apart = false;
   constructor(
     readonly policy: ScreenSpaceLodPolicy,
     readonly bounds: THREE.Box3,
@@ -540,7 +500,6 @@ class InstancedDetailSwitch extends THREE.LOD {
         if ((this.errors[i] ?? 0) * scale * pixelsPerMeter <= threshold) level = i;
       }
       this.selected = level;
-      this.apart = false;
       this.seen[0] = Number.NaN;
     } else if (this.moved(perspective, height, error, horizonError)) {
       const own = this.matrixWorld.elements;
@@ -560,8 +519,7 @@ class InstancedDetailSwitch extends THREE.LOD {
       const local = cameraPosition
         .setFromMatrixPosition(camera.matrixWorld)
         .applyMatrix4(inverseWorld.copy(this.matrixWorld).invert());
-      const { bounds } = this;
-      const distance = (bounds.distanceToPoint(local) * scale) / perspective.zoom;
+      const distance = (this.bounds.distanceToPoint(local) * scale) / perspective.zoom;
       const handover = (i: number): number =>
         (scale * (this.errors[i] ?? 0) * focal) / (i === this.horizonLevel ? horizonError : error);
       let level = 0;
@@ -586,26 +544,6 @@ class InstancedDetailSwitch extends THREE.LOD {
         gap(threshold * 0.85);
         gap(threshold * APPROACH);
         gap(threshold / APPROACH);
-      }
-      if (this.ground !== undefined) {
-        // Whole once every cell would be drawn: none is farther than the farthest corner, nor
-        // seen from less height than the batch's highest ground is.
-        const farthest =
-          (Math.hypot(
-            Math.max(local.x - bounds.min.x, bounds.max.x - local.x),
-            Math.max(local.y - bounds.min.y, bounds.max.y - local.y),
-            Math.max(local.z - bounds.min.z, bounds.max.z - local.z),
-          ) *
-            scale) /
-          perspective.zoom;
-        const every =
-          handover(this.geometries.length - 1) * groundReach((local.y - bounds.max.y) * scale);
-        this.apart = farthest > every * (this.apart ? GROUND_WHOLE : GROUND_APART);
-        for (const share of [GROUND_WHOLE, GROUND_APART]) {
-          const relative =
-            Math.abs(every * share - farthest) / Math.max(every * share, farthest, 1e-6);
-          if (relative < slack) slack = relative;
-        }
       }
       if (this.vanishPixels > 0) {
         const vanishAt = (scale * this.vanishSize * focal) / this.vanishPixels;
@@ -654,19 +592,8 @@ class InstancedDetailSwitch extends THREE.LOD {
     const visible = geometry !== undefined && !this.vanished;
     // At a level that draws leaf cards the parts stand in, each choosing its own level when three
     // comes to it after this (a level of detail is updated before its children are visited).
-    if (this.parts === undefined) {
-      this.mesh.visible = visible;
-      if (this.ground?.draw(this, visible && this.apart, now) === true)
-        this.ground.choose(
-          cameraPosition
-            .setFromMatrixPosition(camera.matrixWorld)
-            .applyMatrix4(inverseWorld.copy(this.matrixWorld).invert()),
-          this.matrixWorld.getMaxScaleOnAxis(),
-          ((this.errors[this.geometries.length - 1] ?? 0) * focalLength(perspective.fov, height)) /
-            error,
-          perspective.zoom,
-        );
-    } else {
+    if (this.parts === undefined) this.mesh.visible = visible;
+    else {
       this.drawAs(this.parts, !visible ? undefined : level < this.partsBelow ? 'parts' : 'whole');
       // Giving way to its parts, the batch stays as it was: every plant in it at their level is
       // what they are there to avoid.
@@ -744,18 +671,8 @@ class InstancedDetailSwitch extends THREE.LOD {
       const travel = Math.sqrt(dx * dx + dy * dy + dz * dz) * this.stretch;
       // NaN (a choice to make again) fails every comparison and falls through.
       if (this.slack > 0 && travel < this.measured) {
-        // A batch of ground cover compares against its cells' reach, which follows the camera's
-        // height (`groundReach`): its share of itself, by a `GROUND_RISE`th of the climb at most.
-        const climb =
-          this.ground !== undefined
-            ? Math.abs(
-                dx * (own[4] as number) + dy * (own[5] as number) + dz * (own[6] as number),
-              ) /
-              (Math.hypot(own[4] as number, own[5] as number, own[6] as number) * GROUND_RISE)
-            : 0;
         const change =
           travel / (this.measured - travel) +
-          climb +
           (budgets
             ? 0
             : relativeChange(error, seen[6] as number) +
@@ -800,170 +717,6 @@ class DetailCells extends THREE.Group {
     this.visible = drawn;
     if (drawn) this.updateMatrixWorld(true);
   }
-}
-
-/** When a batch of ground cover last made its cells, in any set. */
-let groundDividedAt = Number.NEGATIVE_INFINITY;
-
-/**
- * The cells a batch of ground cover is drawn by while the camera is near the ground (WebGL).
- *
- * A batch draws all of its plants from its nearest one's distance, and ground cover has one level
- * and then nothing: a walker at the edge of a batch a few hundred meters wide drew every tuft in
- * it, in every direction, most of them past the distance they stop at and behind the hedges and
- * houses between. In a Seattle suburb those were 2.0 million of a High frame's 10 million
- * triangles, and what stands within reach of the camera a sixth of that. By cells each chooses
- * for itself, and what is out of view is left out too. How far a cell reaches from above, and why
- * a flight draws what it did: see `GROUND_RISE`. On an M5 Max the triangles saved (0.6 to 1.6
- * million of 9 to 11 at High) were worth nothing that could be measured: all of the ground cover
- * together is 4 to 7% of a frame there.
- *
- * The cells hold no plants of their own. A batch is built with its plants in order of their cells
- * (`groundCells`), and each cell draws its run of the batch's buffers. They are made when a camera
- * first comes near enough to the batch and to the ground, one batch at a time, and until then the
- * batch is drawn whole: of the batches a view holds a few in a hundred ever need them.
- *
- * The batch stays on show while its cells are drawn, in no layer a camera sees: what copies its
- * plants for the sun's shadows near the camera (`SMALL_CASTER`) goes on copying them from there,
- * rather than losing them until it next looks for marked meshes.
- */
-class GroundCells {
-  private holder: DetailCells | undefined;
-  private parts: InstanceBatch[] = [];
-  private layers = 1;
-  constructor(
-    /** Each cell's first plant, and the batch's count after the last. */
-    private readonly starts: Uint32Array,
-    /** How far a plant of the batch reaches from its root, at most (local meters). */
-    private readonly plant: number,
-  ) {}
-
-  /** Draw `batch` by its cells, or whole; true where it is by its cells. */
-  draw(batch: InstancedDetailSwitch, apart: boolean, now: number): boolean {
-    if (this.holder === undefined) {
-      if (!apart || now - groundDividedAt < GROUND_DIVIDE_MS) return false;
-      this.holder = this.divide(batch);
-      if (this.holder === undefined) return false;
-      groundDividedAt = now;
-    }
-    const { holder } = this;
-    if (holder.visible === apart) return apart;
-    const { layers } = batch.mesh;
-    if (apart) this.layers = layers.mask;
-    layers.mask = apart ? 0 : this.layers;
-    holder.setDrawn(apart);
-    return apart;
-  }
-
-  /**
-   * Show the cells within reach of `eye` (the batch's own frame, `scale` world meters to one of
-   * its): `reach` is the batch's, in local meters at a zoom of one. A hidden cell comes back at
-   * the 15% of hysteresis that levels keep.
-   */
-  choose(eye: THREE.Vector3, scale: number, reach: number, zoom: number): void {
-    for (const part of this.parts) {
-      const bounds = part.boundingBox as THREE.Box3;
-      // Below a cell's ground as well as above it: a hillside across a valley shows its face as a
-      // field does from the air.
-      const above = Math.abs(eye.y - (bounds.min.y + bounds.max.y) / 2) * scale;
-      part.visible =
-        bounds.distanceToPoint(eye) <
-        reach * zoom * groundReach(above) * (part.visible ? 1 : GROUND_RETURN);
-    }
-  }
-
-  /** Whether the cells need no walk for their world matrices: they stand still in the batch. */
-  still(child: THREE.Object3D | undefined): boolean {
-    if (child !== this.holder || child === undefined || !standsStill(child)) return false;
-    for (const part of this.parts) if (!standsStill(part)) return false;
-    return child.children.length === this.parts.length;
-  }
-
-  /** Make the cells; undefined where it is not yet time. */
-  private divide(batch: InstancedDetailSwitch): DetailCells | undefined {
-    const { mesh } = batch;
-    // Not while the batch fades in with its tile (the cells would stand there at once), nor
-    // before it is in a scene: its host has yet to say whether it casts shadows.
-    if (lodFadeOriginal(mesh) !== mesh.material) return undefined;
-    let top: THREE.Object3D = batch;
-    while (top.parent !== null) top = top.parent;
-    if (!(top as THREE.Scene).isScene) return undefined;
-    const holder = new DetailCells();
-    holder.name = `${batch.name}:cells`;
-    holder.visible = false;
-    const buffer = (run: unknown): THREE.InstancedInterleavedBuffer =>
-      (run as THREE.InterleavedBufferAttribute).data as THREE.InstancedInterleavedBuffer;
-    const matrices = buffer(mesh.instanceMatrix);
-    const colors = mesh.instanceColor && buffer(mesh.instanceColor);
-    for (let i = 0; i + 1 < this.starts.length; i++) {
-      const from = this.starts[i] as number,
-        count = (this.starts[i + 1] as number) - from;
-      const part = new InstanceBatch(mesh.sourceGeometry, mesh.material, 0);
-      part.shareInstances(matrices, colors, from, count);
-      const bounds = new THREE.Box3();
-      const own = part.instanceMatrix.array;
-      for (let k = 0; k < count; k++)
-        bounds.expandByPoint(partCenter.fromArray(own as Float32Array, k * 16 + 12));
-      bounds.expandByScalar(this.plant);
-      part.boundingBox = bounds;
-      part.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere());
-      part.name = `${batch.name}:${i}:near`;
-      part.castShadow = mesh.castShadow;
-      part.receiveShadow = mesh.receiveShadow;
-      Object.assign(part.userData, mesh.userData);
-      delete part.userData[SMALL_CASTER];
-      part.matrixAutoUpdate = false;
-      holder.add(part);
-      this.parts.push(part);
-    }
-    holder.matrixAutoUpdate = false;
-    batch.add(holder);
-    return holder;
-  }
-}
-
-/** Whether an object's place is settled: nothing about it asks for its matrices to be made again. */
-const standsStill = (object: THREE.Object3D): boolean =>
-  !object.matrixAutoUpdate && !object.matrixWorldNeedsUpdate && !object.userData.dynamicTransform;
-
-/**
- * Put `indices` (a batch's plants in `data`, a set's placements) in order of the cells they stand
- * in, `size` meters across: where each cell starts, and the count after the last. Undefined, and
- * the order left alone, for a batch no wider than a cell.
- */
-function groundCells(data: Float32Array, indices: number[], size: number): Uint32Array | undefined {
-  if (!(size > 0)) return undefined;
-  const at = (index: number, axis: 0 | 2): number =>
-    data[index * PLACEMENT_STRIDE + axis] as number;
-  let minX = Number.POSITIVE_INFINITY,
-    minZ = Number.POSITIVE_INFINITY,
-    maxX = Number.NEGATIVE_INFINITY,
-    maxZ = Number.NEGATIVE_INFINITY;
-  for (const index of indices) {
-    minX = Math.min(minX, at(index, 0));
-    maxX = Math.max(maxX, at(index, 0));
-    minZ = Math.min(minZ, at(index, 2));
-    maxZ = Math.max(maxZ, at(index, 2));
-  }
-  const columns = cellsAcross(maxX - minX, size),
-    rows = cellsAcross(maxZ - minZ, size);
-  if (columns * rows < 2) return undefined;
-  const cells: number[][] = [];
-  for (const index of indices) {
-    const column = cellAt(at(index, 0) - minX, maxX - minX, columns);
-    const cell = cellAt(at(index, 2) - minZ, maxZ - minZ, rows) * columns + column;
-    const held = cells[cell];
-    if (held === undefined) cells[cell] = [index];
-    else held.push(index);
-  }
-  const starts: number[] = [];
-  let next = 0;
-  for (const cell of cells) {
-    if (cell === undefined) continue;
-    starts.push(next);
-    for (const index of cell) indices[next++] = index;
-  }
-  return Uint32Array.from([...starts, next]);
 }
 
 /**
@@ -1078,8 +831,7 @@ class InstancedSetSwitch extends THREE.LOD {
     } else if (distance >= limit) this.prune(camera);
   }
 
-  // The common generated shape has exactly one leaf per cell (and, for ground
-  // cover near the camera, the cells that stand still in it). Use the
+  // The common generated shape has exactly one leaf per cell. Use the
   // existing cell array, with no cache or mutation observers per tree.
   // Divided batches and host edits still get Three's ordinary walk.
   private settled = false;
@@ -1099,8 +851,7 @@ class InstancedSetSwitch extends THREE.LOD {
         cell.matrixAutoUpdate ||
         cell.matrixWorldNeedsUpdate ||
         cell.userData.dynamicTransform ||
-        (cell.children.length !== 1 &&
-          !(cell.children.length === 2 && cell.ground?.still(cell.children[1]) === true))
+        cell.children.length !== 1
       )
         return false;
       const leaf = cell.mesh;
@@ -1278,13 +1029,6 @@ const inverseWorld = new THREE.Matrix4();
 const partColor = new THREE.Color(1, 1, 1);
 const partCenter = new THREE.Vector3();
 
-/** Cells `size` meters across that an extent is divided in: `DETAIL_CELLS_PER_AXIS` at most. */
-const cellsAcross = (extent: number, size: number): number =>
-  Math.min(DETAIL_CELLS_PER_AXIS, Math.max(1, Math.ceil(extent / size)));
-/** Which of `cells` over `extent` a place `along` it is in. */
-const cellAt = (along: number, extent: number, cells: number): number =>
-  extent > 0 ? Math.min(cells - 1, Math.max(0, Math.floor((along * cells) / extent))) : 0;
-
 /**
  * A batch's instances again as one batch per cell of a grid over its bounds, cells `size` meters
  * across and at most `DETAIL_CELLS_PER_AXIS` to an axis: the same matrices and colors, in the
@@ -1300,18 +1044,26 @@ function detailParts(
   const count = batch.count;
   const box = batch.boundingBox;
   if (!(size > 0) || count < Math.max(2, minInstances) || box === null) return undefined;
-  const width = box.max.x - box.min.x,
-    depth = box.max.z - box.min.z;
-  const columns = cellsAcross(width, size),
-    rows = cellsAcross(depth, size);
+  const across = (extent: number): number =>
+    Math.min(DETAIL_CELLS_PER_AXIS, Math.max(1, Math.ceil(extent / size)));
+  const columns = across(box.max.x - box.min.x),
+    rows = across(box.max.z - box.min.z);
   if (columns * rows < 2) return undefined;
   const matrices = batch.instanceMatrix.array as Float32Array;
   const colors = batch.instanceColor?.array as Float32Array | undefined;
+  const width = (box.max.x - box.min.x) / columns,
+    depth = (box.max.z - box.min.z) / rows;
   const cellOf = new Uint16Array(count);
   const sizes = new Uint32Array(columns * rows);
   for (let i = 0; i < count; i++) {
-    const column = cellAt((matrices[i * 16 + 12] as number) - box.min.x, width, columns);
-    const row = cellAt((matrices[i * 16 + 14] as number) - box.min.z, depth, rows);
+    const column = Math.min(
+      columns - 1,
+      Math.max(0, Math.floor(((matrices[i * 16 + 12] as number) - box.min.x) / width)),
+    );
+    const row = Math.min(
+      rows - 1,
+      Math.max(0, Math.floor(((matrices[i * 16 + 14] as number) - box.min.z) / depth)),
+    );
     const cell = row * columns + column;
     cellOf[i] = cell;
     sizes[cell] = (sizes[cell] as number) + 1;
@@ -1432,25 +1184,7 @@ export function createInstancedPlacementLod(
   const drawn = (model: PreparedModel): boolean =>
     model.geometry.getAttribute('position').count > 0;
   if (!drawn(models[0])) return group;
-  // Ground cover on WebGL is drawn by cells near the ground (see `GroundCells`): its plants stand
-  // in the batch in order of them.
-  const detail = options.detailCells;
-  const scatter = models[0].material as THREE.Material & { isNodeMaterial?: boolean };
-  const nearTriangles =
-    (models[0].geometry.index ?? models[0].geometry.getAttribute('position')).count / 3;
-  const groundCover =
-    detail !== undefined &&
-    options.screenSpace !== undefined &&
-    !drawn(models[1]) &&
-    scatter.userData.worldgenMergeable === true &&
-    scatter.isNodeMaterial !== true;
   for (const [key, indices] of cells) {
-    const starts =
-      groundCover &&
-      indices.length >= (detail.minInstances ?? DETAIL_CELL_MIN_INSTANCES) &&
-      indices.length * nearTriangles >= GROUND_TRIANGLES
-        ? groundCells(set.data, indices, detail.size)
-        : undefined;
     const data = new Float32Array(indices.length * PLACEMENT_STRIDE);
     indices.forEach((index, i) => {
       data.set(
@@ -1586,22 +1320,7 @@ export function createInstancedPlacementLod(
       );
       lod.name = `${name}:${key}`;
       lod.position.copy(center);
-      if (starts !== undefined && geometries.length === 2) {
-        // The cells draw runs of the batch's own buffers, so its colors are laid out to share.
-        first.shareInstances(
-          (first.instanceMatrix as unknown as THREE.InterleavedBufferAttribute)
-            .data as THREE.InstancedInterleavedBuffer,
-          first.instanceColor &&
-            new THREE.InstancedInterleavedBuffer(first.instanceColor.array, 3, 1),
-          0,
-          indices.length,
-        );
-        const sphere = model.boundingSphere as THREE.Sphere;
-        lod.ground = new GroundCells(
-          starts,
-          (sphere.center.length() + sphere.radius) * largestScale,
-        );
-      }
+      const detail = options.detailCells;
       const parts =
         detail !== undefined && cardFreeFrom > 0 && cardFreeFrom < geometries.length
           ? detailParts(first, detail.size, detail.minInstances ?? DETAIL_CELL_MIN_INSTANCES)

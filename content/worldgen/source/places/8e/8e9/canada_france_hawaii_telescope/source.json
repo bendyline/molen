@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canada_france_hawaii_telescope",
+  "kind": "static-structure",
+  "title": "Canada-France-Hawaii Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canada_france_hawaii_telescope",
+        "output": "assets/places/8e/8e9/canada_france_hawaii_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6de4acb3a439ea0ef65ef1f9c37c144c9ebfcb4fad8228612ad5a6bb6e7173dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canada_france_hawaii_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

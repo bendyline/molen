@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kapitan_keling_mosque",
+  "kind": "static-structure",
+  "title": "Kapitan Keling Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kapitan_keling_mosque",
+        "output": "assets/places/w0/w0z/kapitan_keling_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97c9d9c9c2fedf7e6db89367671ff7ff77d00af7e6e1551eb2bc2abe393b9517"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kapitan_keling_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

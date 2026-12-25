@@ -553,13 +553,7 @@ coarse terrain tile, and four per finest tile, so near detail stays around the c
 A model whose near levels draw leaf cards chooses them by 160 m cells while the camera is within
 their reach, and a closed canopy gives its cards up sooner than open ground (see
 [World generation](worldgen.md), `detailCells`): over dense forest the cards, not the tree count,
-were most of the GPU's frame. Near the ground the same cells, on WebGL, leave out ground cover past
-its reach. Judge a cut like that from the air as well as the street: at eye level leaving those
-tufts out changed almost nothing of a Seattle suburb, but from 60 m over a park in Rome it wiped the
-texture off its fields. The cells therefore reach farther with height, until the batch is drawn
-whole. They save 0.6 to 1.6 million of a street-level frame's 9 to 11 million triangles at High, for
-20 to 50 draws more; on an M5 Max that made no difference to the frame time that could be measured,
-where all of the ground cover together is 4 to 7% of it. Slower GPUs have not been measured.
+were most of the GPU's frame.
 On WebGL the plants of a cell are drawn together from a distance, whatever their species: one draw
 covers every species the camera is far enough from to see at its distant level, and each of the
 others keeps its own. Over central Osaka that took a frame at High from 1,390 draws to 901 and the

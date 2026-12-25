@@ -8,6 +8,22 @@ import { describe, expect, it } from 'vitest';
 import { stageContentPacks } from '../../../docs-site/scripts/stage-content-packs.mjs';
 import { buildRegionalPacks, groupRegionalModels } from '../scripts/build-regional-packs.mjs';
 
+/** A model's metadata, and its file unless `bytes` is left out (a model not fetched yet). */
+async function writeModel(source: string, name: string, bytes: Uint8Array | undefined) {
+  await mkdir(join(source, name), { recursive: true });
+  await writeFile(
+    join(source, name, 'asset.json'),
+    JSON.stringify({
+      format: 'molen/asset@1',
+      kind: 'model',
+      id: `example.${name}`,
+      files: { main: 'model.glb' },
+      hash: await sha256(bytes ?? new Uint8Array(8)),
+    }),
+  );
+  if (bytes) await writeFile(join(source, name, 'model.glb'), bytes);
+}
+
 describe('regional content build', () => {
   it('rejects stale model metadata before building archives and still detects changes during a build', async () => {
     const root = await mkdtemp(join(tmpdir(), 'molen-regional-hashes-'));
@@ -55,6 +71,37 @@ describe('regional content build', () => {
         }),
       ).rejects.toThrow('Model changed during regional build: model/asset.json');
       expect(await readFile(join(outDir, 'index.json'), 'utf8')).toBe(repaired);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it('leaves out a model not on this machine only when asked to, and still takes style edits', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'molen-regional-missing-'));
+    if (!resolve(root).startsWith(join(resolve(tmpdir()), 'molen-regional-missing-')))
+      throw new Error('Unexpected temporary directory');
+    try {
+      const source = join(root, 'source');
+      const outDir = join(root, 'out');
+      await writeModel(source, 'here', new Uint8Array(1000).fill(17));
+      await writeModel(source, 'gone', undefined);
+      await writeFile(
+        join(source, 'molen-pack.source.json'),
+        JSON.stringify({ format: 'molen/pack-source@1', id: 'example.styles', version: '1' }),
+      );
+      await writeFile(join(source, 'styles.json'), '{"edit":1}');
+      await expect(buildRegionalPacks(source, { outDir })).rejects.toThrow('gone/model.glb');
+      const built = await buildRegionalPacks(source, { outDir, allowMissingModels: true });
+      expect(built.missingModels).toEqual(['gone/asset.json']);
+      expect(Object.keys(built.routes.files)).toEqual(['here/model.glb']);
+      expect(built.routes.ids).not.toHaveProperty('example.gone');
+      const core = await openFilePack(join(outDir, built.core.file));
+      try {
+        expect(await core.readText('styles.json')).toBe('{"edit":1}');
+        expect(core.manifest.entries).toHaveProperty('gone/asset.json');
+      } finally {
+        core.close();
+      }
     } finally {
       await rm(root, { recursive: true, force: true });
     }

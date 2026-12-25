@@ -1,0 +1,399 @@
+{
+  "id": "pagoda_of_fogong_temple",
+  "planId": "pagoda_of_fogong_temple",
+  "title": "Pagoda of Fogong Temple",
+  "assetId": "molen.worldgen.structure.pagoda_of_fogong_temple",
+  "wikidataId": "Q117697",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.1819933,
+    "latitude": 39.5652658
+  },
+  "visualBrief": "The wooden pagoda of Yingxian, 1056: an octagonal timber tower of five storeys under six grey tiled roofs, each storey with a railed balcony on a ring of brackets and heavy bracket sets under the eaves, a red masonry ground storey behind a ring of columns, and an iron finial, on a stone platform of two steps.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wx/wx0/pagoda_of_fogong_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/39.56527/113.18199",
+    "https://en.wikipedia.org/wiki/Pagoda_of_Fogong_Temple",
+    "https://zh.wikipedia.org/wiki/%E6%87%89%E7%B8%A3%E6%9C%A8%E5%A1%94",
+    "https://commons.wikimedia.org/wiki/File:Pagodaoffogongtemple2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Muta_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Fugong_Temple_Wooden_Pagoda.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wooden_Pagoda_Shanxi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fogong_temple_corner_dougong.JPG",
+    "https://qualla.com/pagoda-of-fogong-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "67.31 m to the top, on a stone platform about 4 m high, with a steeple of about 10 m; five storeys outside, built in 1056",
+      "source": "https://en.wikipedia.org/wiki/Pagoda_of_Fogong_Temple"
+    },
+    {
+      "fact": "Tower 30.27 m across (taken as the ring of outer columns), upper platform step 35.47 m, lower step about 40 m square, finial 12 m; terraces on four sides below and three above",
+      "source": "https://zh.wikipedia.org/wiki/%E6%87%89%E7%B8%A3%E6%9C%A8%E5%A1%94"
+    },
+    {
+      "fact": "Mapped octagon 33.8 m by 33.6 m, mapped height 67.31 m",
+      "source": "https://www.openstreetmap.org/#map=19/39.56527/113.18199"
+    },
+    {
+      "fact": "Heights of eaves, balconies and finial, and the widths of the storeys, scaled from a level aerial view by the published height and ground width",
+      "source": "https://commons.wikimedia.org/wiki/File:Pagodaoffogongtemple2019.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1007.9,
+    "anchor": [
+      113.1819933,
+      39.5652658
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level court, at the height the ground tiles have on open ground north and south of the tower; the platform goes down 3 m below it.",
+    "bounds": [
+      113.1817872,
+      39.5651081,
+      113.1821992,
+      39.5654236
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.69,
+          -8.42
+        ],
+        [
+          -6.87,
+          -17.57
+        ],
+        [
+          8.53,
+          -17.33
+        ],
+        [
+          17.43,
+          -8.66
+        ],
+        [
+          17.67,
+          8.65
+        ],
+        [
+          8.29,
+          17.56
+        ],
+        [
+          -6.63,
+          17.56
+        ],
+        [
+          -17.45,
+          8.89
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped pagoda, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/39.56527/113.18199",
+    "notes": "Origin in the middle of the mapped octagon, sides square to north; the front faces south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wx/wx0/pagoda_of_fogong_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.85
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-air",
+      "position": [
+        4,
+        43,
+        200
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 22
+    },
+    {
+      "name": "southeast",
+      "position": [
+        48,
+        1.7,
+        48
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "south-front",
+      "position": [
+        2,
+        2,
+        46
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "from-below",
+      "position": [
+        3,
+        6,
+        25
+      ],
+      "lookAt": [
+        0,
+        24,
+        8
+      ],
+      "fov": 70
+    },
+    {
+      "name": "brackets",
+      "position": [
+        16,
+        27,
+        24
+      ],
+      "lookAt": [
+        2,
+        28,
+        8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "air",
+      "position": [
+        -60,
+        70,
+        -60
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "Heights between ground and top are scaled from photographs, not from a survey.",
+    "Bracket sets are simplified to stepped arms; there are more kinds on the real tower.",
+    "The slight lean of the tower is not modelled.",
+    "Name boards are placed where photographs show them and carry no lettering.",
+    "The depth of the terraces and the place of their stairs are estimated from photographs; the north side was not seen.",
+    "The interior with its statues is not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.200000762939453,
+      -3,
+      -23.200000762939453
+    ],
+    "max": [
+      23.200000762939453,
+      67.30999755859375,
+      23.200000762939453
+    ]
+  },
+  "size": [
+    46.400001525878906,
+    70.30999755859375,
+    46.400001525878906
+  ],
+  "mesh": {
+    "triangles": 60567,
+    "vertices": 122225,
+    "materials": 6,
+    "bytes": 5130532,
+    "sha256": "sha256:44c429830b078b120d585190f739ee29ffda9ec96f0e1692683b6c411d6a7424"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

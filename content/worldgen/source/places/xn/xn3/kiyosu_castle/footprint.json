@@ -1,0 +1,75 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/xn3.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/xn3.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=136.8436082,35.2165632 --map=https://qualla.com/_data/tiles/hd/20261127/g3/xn3.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/xn3.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --features=35184522708763,35185342699852,35185342699850 --anchor=136.8436082,35.2165632 --heading=edge:35184522708763 --radius=160"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [136.8436082, 35.2165632],
+  "heading": -1.76566,
+  "headingBasis": "longest mapped edge of feature 35184522708763",
+  "groundAtAnchor": 6.28,
+  "groundRelative": {
+    "min": -1.77,
+    "max": 2.74
+  },
+  "features": [
+    {
+      "id": "35184522708763",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/28839/12955",
+          "crossesTileEdge": false,
+          "outline": [[9.49, -8.6], [9.4, 8.58], [-9.5, 8.58], [-9.4, -8.6], [9.49, -8.6]],
+          "holes": [],
+          "groundAtVertices": [0.39, 1.04, -1.21, -1.14, 0.39]
+        }
+      ]
+    },
+    {
+      "id": "35185342699852",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/28839/12955",
+          "crossesTileEdge": false,
+          "outline": [
+            [-10.26, 7.23],
+            [-14.28, 7.03],
+            [-14.24, -5.4],
+            [-10.23, -5.2],
+            [-10.26, 7.23]
+          ],
+          "holes": [],
+          "groundAtVertices": [-1.28, -1.77, -1.59, -1.14, -1.28]
+        }
+      ]
+    },
+    {
+      "id": "35185342699850",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/28839/12955",
+          "crossesTileEdge": false,
+          "outline": [
+            [25.59, 1.15],
+            [21.01, -1.92],
+            [21.12, -7.66],
+            [25.81, -10.33],
+            [30.83, -7.59],
+            [30.72, -1.85],
+            [25.59, 1.15]
+          ],
+          "holes": [],
+          "groundAtVertices": [2.61, 1.81, 1.33, 1.56, 2.15, 2.74, 2.61]
+        }
+      ]
+    }
+  ]
+}

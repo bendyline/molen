@@ -19,6 +19,11 @@ import {
 } from './elevation-worker';
 import { WEB_MERCATOR_HALF_WORLD_METERS, wgs84ToWebMercator } from './geospatial';
 import { Heightfield } from './heightfield';
+import {
+  type TerrainLevelGround,
+  terrainLevelGroundCircles,
+  withTerrainLevelGround,
+} from './level-ground';
 import { terrainPackageMetersPerUnit } from './package-frame';
 import type {
   TerrainArchiveEntryInfo,
@@ -97,6 +102,12 @@ export interface TerrainPackageStream extends OpenTerrainPackageElevation {
 export interface OpenTerrainPackagePyramidOptions {
   /** Remove isolated extreme DEM samples before resampling; defaults on for geospatial packages. */
   filterElevation?: boolean;
+  /**
+   * Low, flat towns whose elevation measured their roofs, brought down to their streets for every
+   * reader of the pyramid (geospatial packages; level-ground.ts). Give the same towns to the water
+   * staging (`TerrainWaterStagesOptions.levelGround`), which levels their canals.
+   */
+  levelGround?: readonly TerrainLevelGround[];
   /** Worker runs decoded-grid caching, resampling and meshing; host retains archive I/O. */
   elevationWorker?: ElevationWorkerLike;
   onElevationTiming?: (timing: ElevationStageTiming) => void;
@@ -156,6 +167,8 @@ export interface TerrainPackageHeightSourceOptions {
 export interface TerrainPackagePyramidHeightSourceOptions {
   /** Defaults on for geospatial packages; false preserves raw DEM samples. */
   filterElevation?: boolean;
+  /** Towns whose ground is brought down to their streets as tiles are read (level-ground.ts). */
+  levelGround?: readonly TerrainLevelGround[];
   onTiming?: (timing: ElevationStageTiming) => void;
   parentFallback?: boolean;
   /** LRU capacity for raw and corrected tiles, shared by exact and ancestor fallback requests. */
@@ -999,6 +1012,13 @@ export function createTerrainPackagePyramidHeightSource(
     maxTiles: maxDecodedArchiveTiles,
     onDecode: (milliseconds) => options.onTiming?.({ stage: 'decode', milliseconds }),
   });
+  // Places are fractions of the Web Mercator square, which only a geospatial package tiles.
+  const towns =
+    pkg.coordinateSpace?.kind === 'geospatial' && options.levelGround
+      ? terrainLevelGroundCircles(options.levelGround)
+      : [];
+  const leveled = (heightfield: Heightfield, address: TerrainPyramidTileAddress): Heightfield =>
+    towns.length > 0 ? withTerrainLevelGround(heightfield, address, towns) : heightfield;
   return {
     async load(address: TerrainPyramidTileAddress, signal: AbortSignal) {
       if (address.level < descriptor.minLevel || address.level > descriptor.maxLevel) {
@@ -1026,11 +1046,12 @@ export function createTerrainPackagePyramidHeightSource(
         if (resolvedLevel === address.level) {
           const origin = terrainPyramidTileOrigin(descriptor, address);
           const size = terrainPyramidTileSize(descriptor, address.level);
-          return new Heightfield(grid.data, grid.width, grid.height, {
+          const field = new Heightfield(grid.data, grid.width, grid.height, {
             origin,
             worldSize: [size, size],
             height: descriptor.height,
           });
+          return leveled(field, address);
         }
         options.onParentFallback?.({
           requestedLevel: address.level,
@@ -1050,7 +1071,7 @@ export function createTerrainPackagePyramidHeightSource(
           },
         );
         options.onTiming?.({ stage: 'resample', milliseconds: performance.now() - resampleStart });
-        return heightfield;
+        return leveled(heightfield, address);
       }
       return undefined;
     },
@@ -1137,6 +1158,7 @@ export async function openTerrainPackagePyramid(
         ...(options.filterElevation !== undefined
           ? { filterElevation: options.filterElevation }
           : {}),
+        ...(options.levelGround !== undefined ? { levelGround: options.levelGround } : {}),
         ...(options.onElevationTiming ? { onTiming: options.onElevationTiming } : {}),
         ...(options.onParentFallback ? { onParentFallback: options.onParentFallback } : {}),
         ...(options.parentFallback !== undefined ? { parentFallback: options.parentFallback } : {}),
@@ -1148,6 +1170,7 @@ export async function openTerrainPackagePyramid(
         ...(options.filterElevation !== undefined
           ? { filterElevation: options.filterElevation }
           : {}),
+        ...(options.levelGround !== undefined ? { levelGround: options.levelGround } : {}),
         ...(options.onElevationTiming ? { onTiming: options.onElevationTiming } : {}),
         ...(options.maxDecodedArchiveTiles !== undefined
           ? { maxDecodedArchiveTiles: options.maxDecodedArchiveTiles }
@@ -1207,11 +1230,13 @@ export async function createTerrainPackagePyramidStream(
     elevationWorker,
     onElevationTiming,
     maxDecodedArchiveTiles,
+    levelGround,
     frame,
     ...streamOptions
   } = options;
   const opened = await openTerrainPackagePyramid(pkg, {
     ...(maxDecodedArchiveTiles !== undefined ? { maxDecodedArchiveTiles } : {}),
+    ...(levelGround !== undefined ? { levelGround } : {}),
     ...(filterElevation !== undefined ? { filterElevation } : {}),
     ...(frame !== undefined ? { frame } : {}),
     ...(elevationWorker ? { elevationWorker } : {}),

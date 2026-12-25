@@ -1,0 +1,416 @@
+{
+  "id": "hsbc_building_hong_kong",
+  "planId": "hsbc_building_hong_kong",
+  "title": "HSBC Building, Hong Kong",
+  "assetId": "molen.worldgen.structure.hsbc_building_hong_kong",
+  "wikidataId": "Q1372014",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.159555,
+    "latitude": 22.280281
+  },
+  "visualBrief": "Norman Foster's bank of 1985: three slabs of dark glass hung from pairs of ladder-like steel masts by coat-hanger trusses at five levels, white risers and glazed stairs outside them, a long round-ended deck with the name on the roof and maintenance cranes on the mast heads.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/we/wec/hsbc_building_hong_kong/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/22.28028/114.15956",
+    "https://en.wikipedia.org/wiki/HSBC_Building_(Hong_Kong)",
+    "https://commons.wikimedia.org/wiki/File:HK_HSBC_Main_Building_2008.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cannons_of_HSBC_building.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_HSBC_Main_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:HSBC_Building_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:HSBC_HK_Headquarters.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250906_HSBC_Hong_Kong_(124056).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_CH_中環_Central_德輔道中_Des_Voeux_Road_Central_匯豐總行_HSBC_HQ_facade_December_2025_N13P_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HSBC_Entrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:HSBC_Main_Building_GF_Plaza_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_HSBC_Lion_1.jpg",
+    "https://qualla.com/hsbc-building-hong-kong/"
+  ],
+  "dimensions": [
+    {
+      "fact": "178.8 m high, 47 storeys, eight steel masts in groups of four tubes",
+      "source": "https://en.wikipedia.org/wiki/HSBC_Building_(Hong_Kong)"
+    },
+    {
+      "fact": "Hung blocks between 10 and 40, 48 and 75, 84 and 108, 116 and 135, and 143 and 160 m; roof deck 160 to 179 m",
+      "source": "https://www.openstreetmap.org/#map=19/22.28028/114.15956"
+    },
+    {
+      "fact": "Storeys of 3.9 m and lower chords of the trusses at 40, 75.1, 106.3, 133.6 and 157 m, fitted to the mapped heights and the counted floors",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_HSBC_Main_Building_2008.jpg"
+    },
+    {
+      "fact": "Trusses 65 m from tip to tip, mast middles 38.4 m apart, scaled from the frontal photograph by those heights",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_HSBC_Main_Building_2008.jpg"
+    },
+    {
+      "fact": "Depth over the masts 54 m; mapped 57 m",
+      "source": "https://www.openstreetmap.org/#map=19/22.28028/114.15956"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.5,
+    "anchor": [
+      114.159555,
+      22.280281
+    ],
+    "heading": 2.883937,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the plaza, level with the streets at 4.5 m over the sea (the site grade); masts, risers and paving go down 1 to 2 m below it.",
+    "bounds": [
+      114.1592087,
+      22.2799601,
+      114.1599032,
+      22.2806015
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -29.4,
+          -29.2
+        ],
+        [
+          29.2,
+          -29.2
+        ],
+        [
+          29.2,
+          29.2
+        ],
+        [
+          -29.4,
+          29.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped bank, which the model replaces; the covered walk to the south and the towers on both sides stay."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/22.28028/114.15956",
+    "notes": "Origin in the middle of the mapped block, square to its walls, +Z to Statue Square. The elevation data is a surface model here and gives 32.6 m for ground that is a few metres over the sea; the site grade replaces it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/we/wec/hsbc_building_hong_kong/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22,
+        "metallic": 0.1
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.15
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.1
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.1
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.1
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "harbour",
+      "position": [
+        -30,
+        25,
+        620
+      ],
+      "lookAt": [
+        0,
+        92,
+        0
+      ],
+      "fov": 19
+    },
+    {
+      "name": "peak",
+      "position": [
+        150,
+        330,
+        -620
+      ],
+      "lookAt": [
+        4,
+        120,
+        0
+      ],
+      "fov": 11
+    },
+    {
+      "name": "queens-road",
+      "position": [
+        -110,
+        3,
+        -150
+      ],
+      "lookAt": [
+        -4,
+        82,
+        -10
+      ],
+      "fov": 58
+    },
+    {
+      "name": "statue-square",
+      "position": [
+        -40,
+        2,
+        110
+      ],
+      "lookAt": [
+        0,
+        72,
+        20
+      ],
+      "fov": 70
+    },
+    {
+      "name": "plaza",
+      "position": [
+        -6,
+        2,
+        46
+      ],
+      "lookAt": [
+        2,
+        8,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "trusses",
+      "position": [
+        -30,
+        96,
+        75
+      ],
+      "lookAt": [
+        -8,
+        92,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof",
+      "position": [
+        -40,
+        205,
+        -75
+      ],
+      "lookAt": [
+        8,
+        160,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The mapped block is 57 m wide; the photographs show about 65 m between the truss tips at the published height, and the model follows the photographs.",
+    "The service cabins of the west side and the recesses of the east side are simplified; no open photograph shows them whole.",
+    "The interior is not modelled beyond the plaza, its glass belly and two escalators.",
+    "The lions are plain shapes and their places before the north front are estimated.",
+    "Lights and hoardings, which change, are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.9215202331543,
+      -2.259999990463257,
+      -32.15999984741211
+    ],
+    "max": [
+      35.619544982910156,
+      183.60000610351562,
+      29.600000381469727
+    ]
+  },
+  "size": [
+    69.54106521606445,
+    185.86000609397888,
+    61.760000228881836
+  ],
+  "mesh": {
+    "triangles": 28738,
+    "vertices": 56600,
+    "materials": 6,
+    "bytes": 2386108,
+    "sha256": "sha256:897e863ce25f3fee58b20d2745f2c82b980128832b563ed30a87af3edaea1b2d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

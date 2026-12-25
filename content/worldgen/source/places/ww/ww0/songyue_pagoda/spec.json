@@ -1,0 +1,409 @@
+{
+  "id": "songyue_pagoda",
+  "planId": "songyue_pagoda",
+  "title": "Songyue Pagoda",
+  "assetId": "molen.worldgen.structure.songyue_pagoda",
+  "wikidataId": "Q2046262",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.0158612,
+    "latitude": 34.5015523
+  },
+  "visualBrief": "The brick pagoda of about 523 on Mount Song: twelve sides plastered ochre, a plain lower body and an upper body with corner columns, stupa-shaped niches and four arched doors, then fifteen close-set corbelled eaves that swell and draw in like a loaf, under a pale stone finial of lotus, seven rings and a pearl.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ww/ww0/songyue_pagoda/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/34.50155/113.01586",
+    "https://en.wikipedia.org/wiki/Songyue_Pagoda",
+    "https://zh.wikipedia.org/wiki/%E5%B5%A9%E5%B2%B3%E5%AF%BA%E5%A1%94",
+    "https://commons.wikimedia.org/wiki/File:20250629_Pagoda_of_Songyue_Temple_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pagoda_of_Songyue_Temple,_2015-09-25_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pagoda_of_Songyue_Temple,_2015-09-25_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:20250629_Pagoda_of_Songyue_Temple_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Songyue_Pagoda_in_Nov_2014.jpg",
+    "https://qualla.com/songyue-pagoda/"
+  ],
+  "dimensions": [
+    {
+      "fact": "About 40 m high, fifteen eaves, twelve sides, built in 523",
+      "source": "https://en.wikipedia.org/wiki/Songyue_Pagoda"
+    },
+    {
+      "fact": "39.8 m high; body 10.6 m across; platform 1.11 m; lower body 3.59 m; corbelled waist 0.955 m; doors 1.55 m wide; niches 2.04 to 2.13 m wide and 4.27 to 4.37 m high; columns 4.23 m with foot and capital; south terrace 3.83 by 3.10 by 0.90 m; wall between eaves 0.43 m below to 0.205 m above",
+      "source": "https://zh.wikipedia.org/wiki/%E5%B5%A9%E5%B2%B3%E5%AF%BA%E5%A1%94"
+    },
+    {
+      "fact": "Heights and widths of the fifteen eaves and the parts of the finial, scaled by the published 39.8 m",
+      "source": "https://commons.wikimedia.org/wiki/File:20250629_Pagoda_of_Songyue_Temple_03.jpg"
+    },
+    {
+      "fact": "Niches, columns, door hoods and corbels, scaled by the published size of the niches",
+      "source": "https://commons.wikimedia.org/wiki/File:Pagoda_of_Songyue_Temple,_2015-09-25_08.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 644,
+    "anchor": [
+      113.0158612,
+      34.5015523
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level court round the platform; the platform goes down 2 m below it.",
+    "bounds": [
+      113.0158012,
+      34.5015024,
+      113.0159215,
+      34.5016014
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.9,
+          -4.9
+        ],
+        [
+          -0.57,
+          -5.47
+        ],
+        [
+          2.04,
+          -5.18
+        ],
+        [
+          4.36,
+          -3.73
+        ],
+        [
+          5.53,
+          -1.12
+        ],
+        [
+          5.23,
+          2.36
+        ],
+        [
+          3.2,
+          4.69
+        ],
+        [
+          0.3,
+          5.56
+        ],
+        [
+          -2.6,
+          4.98
+        ],
+        [
+          -4.64,
+          2.66
+        ],
+        [
+          -5.5,
+          -0.25
+        ],
+        [
+          -4.93,
+          -2.87
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped pagoda, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/34.50155/113.01586",
+    "notes": "Origin in the middle of the mapped outline, one side square to the south, where the main door is."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/ww/ww0/songyue_pagoda/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "top": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "top": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "top": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "top": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-tele",
+      "position": [
+        8,
+        19,
+        190
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 14.5
+    },
+    {
+      "name": "south-front",
+      "position": [
+        1,
+        0.5,
+        42
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-below",
+      "position": [
+        14,
+        1.7,
+        17
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 74
+    },
+    {
+      "name": "niche",
+      "position": [
+        3.4,
+        8.4,
+        14.5
+      ],
+      "lookAt": [
+        1.9,
+        8,
+        5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "eaves",
+      "position": [
+        4,
+        15.5,
+        11.5
+      ],
+      "lookAt": [
+        1,
+        15,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "finial",
+      "position": [
+        4,
+        37,
+        12
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "air",
+      "position": [
+        -40,
+        55,
+        -40
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Widths and heights of the eaves are scaled from one telephoto photograph, not from a survey.",
+    "The eaves have fewer, thicker courses than the real brickwork.",
+    "The small doors and windows between the eaves are alike on all sides; the real ones differ from storey to storey.",
+    "The north side was not seen in the photographs and repeats the others.",
+    "Plants on the eaves and the lightning rod are left out.",
+    "The hollow inside is not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.880000114440918,
+      -2,
+      -6.880000114440918
+    ],
+    "max": [
+      6.880000114440918,
+      39.79999923706055,
+      11.800000190734863
+    ]
+  },
+  "size": [
+    13.760000228881836,
+    41.79999923706055,
+    18.68000030517578
+  ],
+  "mesh": {
+    "triangles": 37518,
+    "vertices": 72764,
+    "materials": 5,
+    "bytes": 3072984,
+    "sha256": "sha256:d5d20e52697ed13d64680c22a16e5f4eb962ea6cd1a1e0d3915f411ddeedb12a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

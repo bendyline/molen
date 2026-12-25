@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kilauea_point_lighthouse",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:9dd890e398b43d069b0b0e2c58a832e3769b3e5d1b6844fe7818d093938f5c90",
+  "sourceHash": "sha256:107bbae3921171dcf673b2302b84cf345e6b4a027338d0b5ccceaf0754e4734e",
+  "runtimeHash": "sha256:9445ff208f66097d46ca1d1b2a0382358788c710bea8793912f9ff7110411d67",
+  "captureReportHash": "sha256:7c5b03ba0683f3917f2e546fdb398e1a44cb501c6f0be4a5e0f2c0797d210fd1",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/from-west.png",
+      "shots/front.png",
+      "shots/lantern-level.png",
+      "shots/lantern-low.png",
+      "shots/porch.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared side by side with the frontal photograph of 2015 (Kilauea Lighthouse 04), the Fish and Wildlife Service photograph of 2013 and the 2005 to 2008 views from the west and from below. The ten louvres and ten curved brackets, the band under them, window, porch with its grey edges, plaque and step, the cage on the west side, the diamond bars, gallery door, roof rail, ball and spike all agree in place and size. Weaker than the photographs: the red of the roof is a little brighter, and the lens is a solid green ribbed body where the real one is clear glass that light passes through.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kilauea_point_lighthouse --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-west.png",
+      "medium-fi/front.png",
+      "medium-fi/lantern-level.png",
+      "medium-fi/lantern-low.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "White shaft, dark gallery and red cap stay readable in the street, block and skyline frames at noon and in late light. The four levels keep the same height, taper and colours; the lattice thins with distance without the lantern closing up.",
+    "captureReportHash": "sha256:ba3f37dc4482b444506b2f7aedc72c611504e0f835b8e70682f2680514ef146b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kilauea_point_lighthouse"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 52 feet (15.85 m) to the ball, the material and the year are published. All widths and the other heights are read from the frontal photograph by that height and are given as such; the mapped outline of 5.6 m, which includes the slab at the foot, is consistent with the 5.0 m base. The lens, the missing panes and the undocumented north side are stated as limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:1d8cd44722376d84a894b15796cbab7228fee45e3c4866df2a26b81f06fe4349",
+    "notes": [
+      "The tower stands in the middle of the mapped round outline; the porch looks about 5 degrees east of south, towards the road, as in the photograph from the bluff where porch, beacon house on the left and oil house on the right appear together.",
+      "The place check reports ok: one building cleared, 1 m2 of bare ground, the beacon house 7 m away left standing.",
+      "The ground is level at the graded lawn and the base goes down 1.5 m below it, so there is no gap at the foot."
+    ]
+  }
+}

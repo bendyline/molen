@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.jardine_house",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:858393ebf3a8e080a8c4c236ecf2a1ad2f7e221bb439ccd8060676b14a4c439e",
+  "sourceHash": "sha256:89d85c0107a8e31a965d9ce4f47d7f330af4b9964ee012c839d98a0d4d274f5e",
+  "runtimeHash": "sha256:e746ff608ddcf381e10251c77cef9687563b59ba143f8fa7ebf9d0e2d92a00fc",
+  "captureReportHash": "sha256:3757b0dbb3eb19da61cf198adf0174796050f91d6d8d188922d9d6ba2d92146e",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/corner.png",
+      "shots/eaves.png",
+      "shots/garden.png",
+      "shots/harbour.png",
+      "shots/ifc.png",
+      "shots/legs.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the view from IFC2, the Peak and harbour photographs and the street photographs on the evidence sheets. The 46 rows of round windows, 12 on the long and 7 on the short sides, the thin ledges every few storeys, the cut corners, the splayed legs and the hipped roof floating over a dark gap agree. A first version had the legs too low and too stout and was refitted. Weaker: the windows of the upper rows are flat discs without the depth of the lower ones, and the lobby behind the legs is one plain glass box.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=jardine_house --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/corner.png",
+      "medium-fi/eaves.png",
+      "medium-fi/garden.png",
+      "medium-fi/harbour.png",
+      "medium-fi/ifc.png",
+      "medium-fi/legs.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the round windows with their deep reveals and the legs read well at noon and in late light. At block distance the windows are squares of the same size and spacing, and at skyline distance fewer, larger and paler squares, so the grid coarsens visibly there while the outline, the roof and the grey stay. The economy and high settings show the same shapes.",
+    "captureReportHash": "sha256:425bdf1b7cac2a17be73df05d1676c2d5438be67a02d2eccc8e292a6e404e56f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=jardine_house"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 178.5 m is published and the plan is the mapped outline. The ledge over the legs (11.4 m), the openings (7.6 m) and the row height are scaled from the view from IFC2 with the known width and height as the scale, so they may be some decimetres off. The roof plant is simplified to three boxes in the sunk deck."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7a72f672c6b6a1c923c0277f1d12b0dd8c1fbfd7c4f4f9acd5563e7bd0976442",
+    "notes": [
+      "The model covers the mapped tower with its cut corners and stands square to it; the three map parts of its roof are replaced.",
+      "The mapped footbridge roof on the harbour side stays with the map and touches the model by a sliver; the place check gives ok, level ground and no bared footing."
+    ]
+  }
+}

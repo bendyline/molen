@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nasa_infrared_telescope_facility",
+  "kind": "static-structure",
+  "title": "NASA Infrared Telescope Facility",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nasa_infrared_telescope_facility",
+        "output": "assets/places/8e/8e9/nasa_infrared_telescope_facility/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4589245de06294795fb16a582f0936c207031218b0d588fb21ffc2139c6c8a03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nasa_infrared_telescope_facility",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

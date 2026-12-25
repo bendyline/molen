@@ -1,0 +1,432 @@
+{
+  "id": "mauna_ala_royal_mausoleum",
+  "planId": "mauna_ala_royal_mausoleum",
+  "title": "Royal Mausoleum (Mauna ʻAla)",
+  "assetId": "molen.worldgen.structure.mauna_ala_royal_mausoleum",
+  "wikidataId": "Q5574219",
+  "category": "mausoleum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.8472902,
+    "latitude": 21.3252491
+  },
+  "visualBrief": "A small Gothic chapel of pale grey stone in the shape of a cross, completed in 1865 as a royal tomb: four steep coped gables with copper crosses, grey-violet slate roofs, stepped buttresses, narrow pointed windows, a cross-shaped slit over a gabled porch with black and gold gates, and a dark granite shaft on the lawn beside it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87z/mauna_ala_royal_mausoleum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/440170139",
+    "https://en.wikipedia.org/wiki/Royal_Mausoleum_(Mauna_ʻAla)",
+    "https://commons.wikimedia.org/wiki/File:Chapel_-_Royal_Mausoleum,_Honolulu,_HI.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chapel_at_Mauna_Ala_-_Royal_Mausoleum,_Honolulu,_HI.jpg",
+    "https://commons.wikimedia.org/wiki/File:HI_Honolulu_Royal_Mausoleum01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Royal_Crown_embellished_Pylon.jpg",
+    "https://qualla.com/royal-mausoleum-mauna-ala/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped cross plan: nave 9.4 to 9.6 m wide and 18 m long, arms 7.3 to 7.7 m wide and 15.5 m from end to end, porch 4.3 m wide and 2 m deep",
+      "source": "https://www.openstreetmap.org/way/440170139"
+    },
+    {
+      "fact": "Gable of the nave 10.5 m high, gables of the arms 10.2 m, eaves 4.35 m, porch 5.15 m, from three photographs solved together and set to the mapped width of the nave",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapel_-_Royal_Mausoleum,_Honolulu,_HI.JPG"
+    },
+    {
+      "fact": "Lancets 0.4 m wide from 1 m to 3 m, cross-shaped slit 1.5 m high, gate opening 1.9 m wide and 2.7 m high, measured on the front in the same solution",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapel_at_Mauna_Ala_-_Royal_Mausoleum,_Honolulu,_HI.jpg"
+    },
+    {
+      "fact": "Round windows of the arms 1 m across with centres 5.1 m up; granite shaft about 6.3 m high some 22 m north-west of the crossing",
+      "source": "https://commons.wikimedia.org/wiki/File:HI_Honolulu_Royal_Mausoleum01.jpg"
+    },
+    {
+      "fact": "Designed by Theodore Heuck, begun for Kamehameha IV and completed in 1865; made a chapel in 1922",
+      "source": "https://en.wikipedia.org/wiki/Royal_Mausoleum_(Mauna_ʻAla)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 62.8,
+    "anchor": [
+      -157.8472902,
+      21.3252491
+    ],
+    "heading": -0.785398,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the lawn at the walls. The photographs show the plinth standing equally high all round; the walls go down 1.4 m below it.",
+    "bounds": [
+      -157.8474048,
+      21.3251424,
+      -157.8471934,
+      21.3253393
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.5,
+          -5
+        ],
+        [
+          -5.6,
+          -5
+        ],
+        [
+          -5.6,
+          -8.6
+        ],
+        [
+          5.6,
+          -8.6
+        ],
+        [
+          5.6,
+          -5
+        ],
+        [
+          8.5,
+          -5
+        ],
+        [
+          8.5,
+          4.6
+        ],
+        [
+          5.6,
+          4.6
+        ],
+        [
+          5.6,
+          11.2
+        ],
+        [
+          2.9,
+          11.2
+        ],
+        [
+          2.9,
+          13.4
+        ],
+        [
+          -2.9,
+          13.4
+        ],
+        [
+          -2.9,
+          11.2
+        ],
+        [
+          -5.6,
+          11.2
+        ],
+        [
+          -5.6,
+          4.6
+        ],
+        [
+          -8.5,
+          4.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped chapel and its four parts, which the model replaces; the next building is more than 30 m away."
+    },
+    "source": "https://www.openstreetmap.org/way/440170139",
+    "notes": "Origin where the ridges cross, square to the mapped walls; the porch faces south-west down the lawn."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87z/mauna_ala_royal_mausoleum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.75
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      },
+      "metal": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          },
+          "metal": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-right",
+      "position": [
+        14.9,
+        1.2,
+        22.1
+      ],
+      "lookAt": [
+        1.2,
+        4.9,
+        5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "front",
+      "position": [
+        -0.9,
+        0.7,
+        28
+      ],
+      "lookAt": [
+        0.3,
+        5,
+        10
+      ],
+      "fov": 42
+    },
+    {
+      "name": "porch",
+      "position": [
+        -3,
+        1.6,
+        17.6
+      ],
+      "lookAt": [
+        0.2,
+        2.4,
+        11.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-west-lawn",
+      "position": [
+        -50,
+        1.2,
+        3.4
+      ],
+      "lookAt": [
+        -5,
+        4.2,
+        2.4
+      ],
+      "fov": 26
+    },
+    {
+      "name": "south-east-arm",
+      "position": [
+        17,
+        1.6,
+        8
+      ],
+      "lookAt": [
+        5.5,
+        3.8,
+        -0.4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "air",
+      "position": [
+        24,
+        22,
+        26
+      ],
+      "lookAt": [
+        -2,
+        3,
+        1
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The north-east end of the nave is in none of the photographs; it repeats the front without the porch.",
+    "The place of the granite shaft is worked out from two photographs and may be 2 to 3 m off.",
+    "The chains and bollards round the crypt, the other tombs, the gates of the grounds and the trees are not part of the model.",
+    "The gold ornaments of the gates are simplified, without the crest in relief.",
+    "Weather stains on the slates and walls are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.100000381469727,
+      -2.299999952316284,
+      -7.739999771118164
+    ],
+    "max": [
+      7.940000057220459,
+      11.199999809265137,
+      16.799999237060547
+    ]
+  },
+  "size": [
+    31.040000438690186,
+    13.499999761581421,
+    24.53999900817871
+  ],
+  "mesh": {
+    "triangles": 7094,
+    "vertices": 13752,
+    "materials": 6,
+    "bytes": 583808,
+    "sha256": "sha256:4ea2ea2fd53dabc58c5b0927a9687520d7965156116f798ff78e2187528e6345"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

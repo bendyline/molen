@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.daniel_k_inouye_solar_telescope",
+  "kind": "static-structure",
+  "title": "Daniel K. Inouye Solar Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.daniel_k_inouye_solar_telescope",
+        "output": "assets/places/8e/8e8/daniel_k_inouye_solar_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fe960fcc00723889b310def6b546f51990b60af63c303e7fafc04f4fb9d770e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "daniel_k_inouye_solar_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

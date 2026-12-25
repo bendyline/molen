@@ -9,6 +9,7 @@ import {
   type TerrainGroundCutResult,
 } from './ground-cutout';
 import { Heightfield } from './heightfield';
+import type { TerrainLevelGround } from './level-ground';
 import { buildChunkGeometry, type ChunkGeometry } from './mesh';
 import {
   createTerrainPackagePyramidHeightSource,
@@ -54,6 +55,8 @@ export interface ElevationStageTiming {
 export interface ElevationWorkerOptions {
   /** Defaults on for geospatial packages; false preserves raw DEM samples. */
   filterElevation?: boolean;
+  /** Towns whose ground is brought down to their streets as tiles are read (level-ground.ts). */
+  levelGround?: readonly TerrainLevelGround[];
   /** Decoded height tiles the worker keeps, raw and corrected (default 64). */
   maxDecodedArchiveTiles?: number;
   onTiming?: (timing: ElevationStageTiming) => void;
@@ -103,6 +106,7 @@ type Request =
       descriptor: TerrainPyramidDescriptor;
       parentFallback: boolean;
       filterElevation?: boolean;
+      levelGround?: readonly TerrainLevelGround[];
       maxDecodedArchiveTiles?: number;
     }
   | { kind: 'prepare'; id: number; address: TerrainPyramidTileAddress; resolution: number }
@@ -232,6 +236,7 @@ export function installTerrainElevationWorker(port: ElevationWorkerLike): void {
         ...(request.filterElevation !== undefined
           ? { filterElevation: request.filterElevation }
           : {}),
+        ...(request.levelGround !== undefined ? { levelGround: request.levelGround } : {}),
         ...(request.maxDecodedArchiveTiles !== undefined
           ? { maxDecodedArchiveTiles: request.maxDecodedArchiveTiles }
           : {}),
@@ -486,6 +491,7 @@ export function createTerrainElevationWorkerSource(
     descriptor,
     parentFallback: options.parentFallback !== false,
     ...(options.filterElevation !== undefined ? { filterElevation: options.filterElevation } : {}),
+    ...(options.levelGround !== undefined ? { levelGround: options.levelGround } : {}),
     ...(options.maxDecodedArchiveTiles !== undefined
       ? { maxDecodedArchiveTiles: options.maxDecodedArchiveTiles }
       : {}),

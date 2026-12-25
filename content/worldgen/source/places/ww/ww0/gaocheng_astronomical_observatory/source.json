@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gaocheng_astronomical_observatory",
+  "kind": "static-structure",
+  "title": "Gaocheng Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gaocheng_astronomical_observatory",
+        "output": "assets/places/ww/ww0/gaocheng_astronomical_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38d8c6f32d2a26172280adace8b2e04242099d581896e5938d6c3c8667fd2c68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gaocheng_astronomical_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

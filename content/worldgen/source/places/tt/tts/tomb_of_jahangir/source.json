@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_jahangir",
+  "kind": "static-structure",
+  "title": "Tomb of Jahangir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_jahangir",
+        "output": "assets/places/tt/tts/tomb_of_jahangir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02c3b3d8dfbac2b9c022da58641a13fd286a9a7ea615ad9c16d9fa235483e8b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_jahangir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guia_fortress",
+  "kind": "static-structure",
+  "title": "Guia Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guia_fortress",
+        "output": "assets/places/we/web/guia_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a90ca39fdedf7acaa4b6ff38cc53d72e821c87001c46df6d2f14e893c43305f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guia_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "gothic",
+        "path": "models/gothic.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1445,6 +1445,7 @@ async function main(): Promise<void> {
           loaded.descriptor.surface?.seaLevel !== undefined
             ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
             : {}),
+          ...(content.levelGround ? { levelGround: content.levelGround } : {}),
           ...(content.waterFeatures?.size
             ? {
                 exclude: (feature: TerrainWaterFeature) =>
@@ -1718,6 +1719,8 @@ async function main(): Promise<void> {
         // Water and land cover also load for ground outside the view, and show as each is ready.
         independentLayers: EARTH_INDEPENDENT_LAYERS,
         ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
+        // Canal towns stand on their streets, not on their roofs (the water staging has them too).
+        ...(content.levelGround ? { levelGround: content.levelGround } : {}),
         ...(useWorker && params.get('elevationWorker') !== '0'
           ? {
               elevationWorker: new Worker(new URL('./elevation-worker.ts', import.meta.url), {

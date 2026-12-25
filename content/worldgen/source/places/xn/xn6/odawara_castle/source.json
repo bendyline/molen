@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.odawara_castle",
+  "kind": "static-structure",
+  "title": "Odawara Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.odawara_castle",
+        "output": "assets/places/xn/xn6/odawara_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8517b2820afdfe259f2974dc8fda2da8d39096f117fad8a1e17274d98678bb88"
+      }
+    ],
+    "generators": [
+      {
+        "id": "odawara_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_taiwan_museum",
+  "kind": "static-structure",
+  "title": "National Taiwan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_taiwan_museum",
+        "output": "assets/places/ws/wsq/national_taiwan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e6488715ea8d052a589a920c22da1b59206eb3a20f0a96252953c96bb86a65ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_taiwan_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "id": "waikiki_natatorium_war_memorial",
+  "planId": "waikiki_natatorium_war_memorial",
+  "title": "Waikiki Natatorium War Memorial",
+  "assetId": "molen.worldgen.structure.waikiki_natatorium_war_memorial",
+  "wikidataId": "Q7960023",
+  "category": "memorial",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.8221113,
+    "latitude": 21.2645379
+  },
+  "visualBrief": "Salt-water pool built out into the sea, with two long pink-cream concrete bleachers on its land side. Between them stands a round arch under the words The War Memorial, a tablet with a curved top and four eagles; to the road the bleachers show an arcade, tall green grilles, urns on piers and flagpoles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87z/waikiki_natatorium_war_memorial/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/277781258",
+    "https://en.wikipedia.org/wiki/Waikiki_Natatorium_War_Memorial",
+    "https://commons.wikimedia.org/wiki/File:Waikiki_Natatorium_gates.jpg",
+    "https://commons.wikimedia.org/wiki/File:DSC_0011_(18060100102).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bleachers--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach-sunny.jpg",
+    "https://commons.wikimedia.org/wiki/File:Waikiki_War_Memorial_Natatorium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ewa_Seawall--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach.jpg",
+    "https://commons.wikimedia.org/wiki/File:Waikiki_Beach_(15462679910).jpg",
+    "https://qualla.com/waikiki-natatorium-war-memorial/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Two bleachers of 43.7 m by 12.6 m with a gap of 13.6 m between them, in which the arch stands",
+      "source": "https://www.openstreetmap.org/way/277781258"
+    },
+    {
+      "fact": "Pool 100 m by about 34 m, deck 118 m by 56 m",
+      "source": "https://www.openstreetmap.org/#map=19/21.26448/-157.82236"
+    },
+    {
+      "fact": "Built in 1927 to a design by Lewis Hobart; pool of 100 by 40 metres in the published account",
+      "source": "https://en.wikipedia.org/wiki/Waikiki_Natatorium_War_Memorial"
+    },
+    {
+      "fact": "Arch block 7 m wide and 12.4 m high with an opening 3.6 m wide and 7.5 m high; land wall of the bleachers 6.6 m high; scaled by the mapped gap and length of the bleachers",
+      "source": "https://commons.wikimedia.org/wiki/File:Waikiki_Natatorium_gates.jpg"
+    },
+    {
+      "fact": "Thirteen rows of seats rising about 5.3 m, counted on the photograph from the ocean side",
+      "source": "https://commons.wikimedia.org/wiki/File:Bleachers--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach-sunny.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0.99,
+    "anchor": [
+      -157.8221113,
+      21.2645379
+    ],
+    "heading": 1.795685,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The ground at the gate and under the bleachers is level at 1 m over the sea in the tiles and in the photographs. The pool deck stands 0.25 m above it; deck and pool walls go down 3 m, below the sea.",
+    "bounds": [
+      -157.8223473,
+      21.264068,
+      -157.8219931,
+      21.2649883
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          6.2,
+          -13.4
+        ],
+        [
+          51.2,
+          -13.4
+        ],
+        [
+          51.2,
+          1
+        ],
+        [
+          6.2,
+          1
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            6.2,
+            -13.4
+          ],
+          [
+            51.2,
+            -13.4
+          ],
+          [
+            51.2,
+            1
+          ],
+          [
+            6.2,
+            1
+          ]
+        ],
+        [
+          [
+            -50.6,
+            -13.4
+          ],
+          [
+            -5.8,
+            -13.4
+          ],
+          [
+            -5.8,
+            1
+          ],
+          [
+            -50.6,
+            1
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The two mapped bleachers, which the model replaces. No other building is near."
+    },
+    "source": "https://www.openstreetmap.org/way/277781258",
+    "notes": "Origin under the arch on the land wall, square to the mapped bleachers; the front with the inscription looks inland to Kalakaua Avenue. The water of the pool and the sea is drawn by the map."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87z/waikiki_natatorium_war_memorial/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "cast": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "seats": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "iron": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "cast": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "seats": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "cast": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "seats": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "cast": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "seats": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "land-front",
+      "position": [
+        0,
+        1.7,
+        15
+      ],
+      "lookAt": [
+        0,
+        5.6,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "eagles",
+      "position": [
+        2.2,
+        6,
+        10
+      ],
+      "lookAt": [
+        1.4,
+        10.6,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "gate-far",
+      "position": [
+        0,
+        1.6,
+        34
+      ],
+      "lookAt": [
+        0,
+        6.4,
+        0
+      ],
+      "fov": 26
+    },
+    {
+      "name": "land-from-north",
+      "position": [
+        66,
+        3.5,
+        30
+      ],
+      "lookAt": [
+        24,
+        4,
+        -2
+      ],
+      "fov": 55
+    },
+    {
+      "name": "ocean-side",
+      "position": [
+        -16,
+        3,
+        -42
+      ],
+      "lookAt": [
+        6,
+        4.2,
+        -6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "arcade",
+      "position": [
+        30,
+        1.6,
+        12
+      ],
+      "lookAt": [
+        20,
+        3.4,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "air-north",
+      "position": [
+        150,
+        70,
+        -40
+      ],
+      "lookAt": [
+        0,
+        0,
+        -14
+      ],
+      "fov": 42
+    },
+    {
+      "name": "air-sea",
+      "position": [
+        -60,
+        55,
+        -110
+      ],
+      "lookAt": [
+        0,
+        0,
+        -14
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The monument is shown as it stood in the photographs of 2004 to 2015, without damage to the deck or fences.",
+    "The south bleacher and its end wall are drawn as a mirror of the north one.",
+    "Seat aisles and the ways in under the seats are placed by the notches of the mapped outlines.",
+    "The sculpture of the eagles, garlands and coat of arms is simplified.",
+    "A tall dark screen beside the south wall, seen from the air, and the furniture of the car park are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -59.42999267578125,
+      -3,
+      -55.93000030517578
+    ],
+    "max": [
+      60.5607795715332,
+      13.260000228881836,
+      28.962787628173828
+    ]
+  },
+  "size": [
+    119.99077224731445,
+    16.260000228881836,
+    84.89278793334961
+  ],
+  "mesh": {
+    "triangles": 23443,
+    "vertices": 46011,
+    "materials": 6,
+    "bytes": 1941340,
+    "sha256": "sha256:1c0131959471ce9eae06a7d462dbc81a0fb9f71309a73c5af023ed9bb8ea497e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

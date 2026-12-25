@@ -1,0 +1,410 @@
+{
+  "id": "daniel_k_inouye_solar_telescope",
+  "planId": "daniel_k_inouye_solar_telescope",
+  "title": "Daniel K. Inouye Solar Telescope",
+  "assetId": "molen.worldgen.structure.daniel_k_inouye_solar_telescope",
+  "wikidataId": "Q2825377",
+  "category": "observatory",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -156.2561598,
+    "latitude": 20.706771
+  },
+  "visualBrief": "A white enclosure about 27 m across on a twelve-sided building. A rounded shutter with a round opening cover runs over it between bands of slats, and leaning side faces carry rows of ventilation gates. A support building with a lift tower stands against the west side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e8/daniel_k_inouye_solar_telescope/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/20.70677/-156.25616",
+    "https://www.idom.com/wp-content/uploads/2019/03/DKIST-Daniel-K.Inouye-Solar-Telescope.pdf",
+    "https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-141106-2753-Dubautia_menziesii-habitat_view_DKIST_telescope_construction-Science_City-Maui_(24952929310).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-141106-2756-Dubautia_menziesii-panoram_view_Pan_Starrs_and_DKIST_telescopes-Science_City-Maui_(25155364751).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-140502-0489-Leptecophylla_tameiameiae-habitat_view_DKIST_construction_and_Science_City-Summit_HNP-Maui_(25215828576).jpg",
+    "https://qualla.com/daniel-k-inouye-solar-telescope/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Enclosure 26.6 m in diameter and about 22 m high",
+      "source": "https://www.idom.com/wp-content/uploads/2019/03/DKIST-Daniel-K.Inouye-Solar-Telescope.pdf"
+    },
+    {
+      "fact": "Building about 26 m across, support building 23 by 26 m on its west side",
+      "source": "https://www.openstreetmap.org/#map=19/20.70677/-156.25616"
+    },
+    {
+      "fact": "Gallery about 18 m and crown about 41 m above the ground, lift tower about 23 m, scaled from a photograph by the published diameter",
+      "source": "https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg"
+    },
+    {
+      "fact": "Radius of the shutter's drum 12.1 m, side planes leaning in by 0.35 m for every metre up, fitted to the edges in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3038.6,
+    "anchor": [
+      -156.2561598,
+      20.706771
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the levelled site beside the building; the concrete foot goes down 3.5 m below it.",
+    "bounds": [
+      -156.2564748,
+      20.7066389,
+      -156.2560207,
+      20.7069031
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.45,
+          11.26
+        ],
+        [
+          -5.03,
+          13.81
+        ],
+        [
+          0,
+          14.7
+        ],
+        [
+          5.03,
+          13.81
+        ],
+        [
+          9.45,
+          11.26
+        ],
+        [
+          12.73,
+          7.35
+        ],
+        [
+          14.48,
+          2.55
+        ],
+        [
+          14.48,
+          -2.55
+        ],
+        [
+          12.73,
+          -7.35
+        ],
+        [
+          9.45,
+          -11.26
+        ],
+        [
+          5.03,
+          -13.81
+        ],
+        [
+          0,
+          -14.7
+        ],
+        [
+          -5.03,
+          -13.81
+        ],
+        [
+          -9.45,
+          -11.26
+        ],
+        [
+          -13,
+          -13.4
+        ],
+        [
+          -32.8,
+          -13.4
+        ],
+        [
+          -32.8,
+          14.3
+        ],
+        [
+          -13,
+          14.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its round part, which the model replaces; the older solar observatory to the west is left alone."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/20.70677/-156.25616",
+    "notes": "Origin on the axis of the mapped round building, +X east, +Z south. The coordinate published for the telescope lies about 8 km to the east of the mapped building."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/8e/8e8/daniel_k_inouye_solar_telescope/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.8
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.8
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.8
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.8
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-summit",
+      "position": [
+        307,
+        14,
+        -329
+      ],
+      "lookAt": [
+        -4,
+        19,
+        0
+      ],
+      "fov": 7.5
+    },
+    {
+      "name": "north-east",
+      "position": [
+        36,
+        8,
+        -52
+      ],
+      "lookAt": [
+        -1,
+        20,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "opening",
+      "position": [
+        40,
+        31,
+        3
+      ],
+      "lookAt": [
+        0,
+        29.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "gates",
+      "position": [
+        14,
+        34,
+        -34
+      ],
+      "lookAt": [
+        1,
+        31,
+        -3
+      ],
+      "fov": 44
+    },
+    {
+      "name": "foot",
+      "position": [
+        13,
+        1.8,
+        -27
+      ],
+      "lookAt": [
+        4,
+        8,
+        -6
+      ],
+      "fov": 60
+    },
+    {
+      "name": "air",
+      "position": [
+        -70,
+        62,
+        58
+      ],
+      "lookAt": [
+        -6,
+        15,
+        0
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "The enclosure is shown closed with its opening toward the east, as in the photograph; in use it turns with the Sun.",
+    "Only the north-east side of the finished building is shown by an open photograph. The other leaning face repeats the visible one, and the back of the enclosure is plain.",
+    "The support building's heights are estimated from the parts that show behind the enclosure; its doors and windows are estimated.",
+    "Cooling plant, tanks and parked vehicles round the site are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.275001525878906,
+      -3.5,
+      -14.5
+    ],
+    "max": [
+      14.5,
+      42.50712966918945,
+      14.5
+    ]
+  },
+  "size": [
+    46.775001525878906,
+    46.00712966918945,
+    29
+  ],
+  "mesh": {
+    "triangles": 9872,
+    "vertices": 19632,
+    "materials": 5,
+    "bytes": 828352,
+    "sha256": "sha256:1fe960fcc00723889b310def6b546f51990b60af63c303e7fafc04f4fb9d770e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

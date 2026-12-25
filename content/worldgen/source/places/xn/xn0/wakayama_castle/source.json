@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wakayama_castle",
+  "kind": "static-structure",
+  "title": "Wakayama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wakayama_castle",
+        "output": "assets/places/xn/xn0/wakayama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39fcb79752bee38ea7b63023d06ce8f632c387dad669a22d8f8367c1e2374e1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wakayama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

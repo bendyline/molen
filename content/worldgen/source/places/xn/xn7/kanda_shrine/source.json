@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanda_shrine",
+  "kind": "static-structure",
+  "title": "Kanda Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanda_shrine",
+        "output": "assets/places/xn/xn7/kanda_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0de008b2edba2b5da08c95cf445420d089a58642a670a3244f272fcbfec0b0a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanda_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "halls",
+        "path": "models/halls.mjs"
+      },
+      {
+        "id": "precinct",
+        "path": "models/precinct.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

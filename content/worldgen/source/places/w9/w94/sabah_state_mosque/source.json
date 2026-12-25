@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabah_state_mosque",
+  "kind": "static-structure",
+  "title": "Sabah State Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabah_state_mosque",
+        "output": "assets/places/w9/w94/sabah_state_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4023027294e3e5e9b5b48e735f180284fead4e3d18592deb2a63db8f19178a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sabah_state_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}
